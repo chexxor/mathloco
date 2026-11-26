@@ -62,7 +62,7 @@ import { paletteTokens, declareCandidate } from './palette-tokens.mjs';
 import {
   FIGURE, frameOf, weightFor, colourPlan, artifactSvg, fixtureSvg, fixtureLayout, featureSizes,
   frameClip, clipLoss, shapeSurvival, runProfile, browserFixture, raster, stats, hexOf, GROUND_TOKEN, WARM_TOKEN,
-  xmlCommentFaults, stripComments,
+  xmlCommentFaults, stripComments, provenanceComment, withSolvedGold,
 } from './logo-tab.mjs';
 import { distState, staleLine } from './dist-fresh.mjs';
 
@@ -102,17 +102,26 @@ try {
   shippedCopy = { path: distCopy, state: d === shippedSrc ? 'identical' : 'DIFFERS from public/favicon.svg', srcSha: h(shippedSrc), distSha: h(d) };
 } catch { /* no built copy to compare; the state above says so */ }
 
-// ---------- 1. the incumbent, parsed out of the document that ships ----------
-// Nothing about I0 is typed here: size, viewBox, corner radius, the two paints and the glyph all come from the file.
+// ---------- 1. a DOCUMENT row, parsed out of the bytes it ships ----------
+// Nothing about a document row is typed here: size, viewBox, corner radius, the paints, the strokes and whether
+// there is a glyph at all all come from the file. THIS IS THE PART THAT BROKE (2026-11-26): the parser used to
+// assume the shipped tab is a text glyph, and the operator's D498 pick made the shipped tab the generated sphere,
+// so `INC.glyph['font-size']` threw a TypeError and the round could not run at all. A control that describes one
+// particular incumbent is not a control - it is a snapshot. It reads whatever the document IS.
 function parseIncumbent(svg) {
   const at = (re) => { const m = svg.match(re); return m ? m[1] : null; };
   const paints = [...new Set([...svg.matchAll(/\b(?:fill|stroke)\s*=\s*"([^"]+)"/g)].map((m) => m[1]).filter((v) => v !== 'none'))];
   const text = svg.match(/<text\b[^>]*>([^<]*)<\/text>/);
   const attrs = text ? Object.fromEntries([...text[0].matchAll(/(\w[\w-]*)="([^"]*)"/g)].map((m) => [m[1], m[2]])) : null;
+  const strokes = [...svg.matchAll(/<(path|circle|rect|line|polygon)\b[^>]*>/g)].map((m) => m[0])
+    .filter((t) => /\bstroke="[^"]+"/.test(t) && !/\bstroke="none"/.test(t))
+    .map((t) => Number((t.match(/stroke-width="([\d.]+)"/)?.[1]) ?? (t.match(/r="([\d.]+)"/)?.[1] ?? NaN)))
+    .filter((n) => Number.isFinite(n));
   return {
-    width: Number(at(/width="(\d+)"/)), height: Number(at(/height="(\d+)"/)),
+    width: Number(at(/width="([\d.]+)"/)), height: Number(at(/height="([\d.]+)"/)),
     viewBox: at(/viewBox="([^"]+)"/), rx: at(/rx="([\d.]+)"/), paints,
     glyph: text ? { char: text[1], ...attrs } : null,
+    strokes: strokes.length ? { n: strokes.length, min: Math.min(...strokes), max: Math.max(...strokes) } : null,
     shapesPainted: (svg.match(/<(rect|path|circle|text)\b/g) || []).length,
   };
 }
@@ -129,8 +138,12 @@ const INC_INK = INC.paints[1];
 // the pixel reading only — a rounded corner is transparent canvas, and librsvg hands back its raw triple as if it
 // were ink (logo-tab.mjs §4 measures a corner at RGB 42,0,0 alpha 6, whose contrast against paper is the
 // ground pair's own 17.15). The gate always sees the document exactly as shipped, rx included.
-const incumbentFixture = (n) => stripComments(shippedSrc)
-  .replace(/width="\d+"/, `width="${n}"`).replace(/height="\d+"/, `height="${n}"`)
+// The document's own width/height rewritten to the tab size (its viewBox stays, which is exactly what a browser
+// does when it fits a plate into a 16px slot). The number is `\d` in the retired glyph and `117.4` in the generated
+// sphere, so the pattern reads a decimal: a width it fails to rewrite leaves a 117px drawing in a 16px canvas, and
+// the browser crop then refuses the shot (@caught 2026-11-26, the first run against a generated incumbent).
+const docFixture = (src, n) => stripComments(src)
+  .replace(/width="[\d.]+"/, `width="${n}"`).replace(/height="[\d.]+"/, `height="${n}"`)
   .replace(/\s+rx="[\d.]+"/g, '');
 
 // Does the document that ships PARSE? XML 1.0 §7.4 forbids `--` inside a comment, and a tab artifact is read by a
@@ -230,33 +243,60 @@ const specFor = (row) => {
 const runGate = (p) => {
   const r = spawnSync(process.execPath, ['scripts/check-favicon.mjs', p], { encoding: 'utf8' });
   const out = `${r.stdout ?? ''}${r.stderr ?? ''}`.trim();
-  return { exit: r.status, findings: out.split('\n').filter((l) => l.startsWith('FAIL:')).map((l) => l.slice(5).trim()), headline: out.split('\n')[0] ?? '' };
+  // The PASS headline is kept VERBATIM so the record states the gate's own rule count. This round used to type
+  // "all seven rules" into its own print and its own specimen, and D498 made that false on the day it landed
+  // (nine rules in two halves) - a count the round restates is a count the round has to re-derive (D495).
+  return {
+    exit: r.status,
+    findings: out.split('\n').filter((l) => l.startsWith('FAIL:')).map((l) => l.slice(5).trim()),
+    pass: out.split('\n').filter((l) => l.startsWith('PASS:')).join(' ').replace(/^PASS: /, ''),
+    headline: out.split('\n')[0] ?? '',
+  };
 };
+// The gate's own parenthetical ("nine rules in two halves: ..."), so the round prints a count it did not type.
+const gateRulePhrase = (pass) => (pass?.match(/\(([^()]*\brules\b[^()]*)\)/) ?? [null, 'every rule the gate lists'])[1];
 
 // ---------- 2. every row: artifact through the gate, fixture through the rasterizer and the browser ----------
 const rows = ROWS.filter((r) => !ONLY || ONLY.includes(r.id)).map(specFor);
 const priced = [];
 for (const row of rows) {
-  const incumbent = !!row.incumbent;
-  const frame = incumbent ? { w: INC.width, h: INC.height, x: 0, y: 0, dx: 0, dy: 0, why: `the document's own viewBox ${INC.viewBox}` } : frameOf(row);
-  const weight = incumbent ? { k: 1, scale: +(INC.width / INC.width).toFixed(4), at: null, floorPx: null, swMin: null, swMax: null } : weightFor(row, frame, row.floorPx);
-  const incFraming = incumbent ? `viewBox "${INC.viewBox}" as shipped` : row.frame + (row.pad != null ? ` pad ${row.pad}` : '');
+  // A DOCUMENT row is measured as the bytes it carries, never regenerated: the shipped tab (the control, D481 §c)
+  // and the retired glyph the operator's pick replaced both arrive with their own document, and the gate reads
+  // those bytes. `incumbent` = the tab in public/; `doc` = some other tracked document, read for the price.
+  const docSrc = row.incumbent ? shippedSrc : (row.doc ? readFileSync(resolve(row.doc), 'utf8') : null);
+  const incumbent = !!docSrc;
+  const docPath = row.incumbent ? SHIPPED : (row.doc ? resolve(row.doc) : null);
+  const D = incumbent ? parseIncumbent(docSrc) : null;
+  const frame = incumbent ? { w: D.width, h: D.height, x: 0, y: 0, dx: 0, dy: 0, why: `the document's own viewBox ${D.viewBox}` } : frameOf(row);
+  const weight = incumbent
+    ? { k: 1, scale: 1, at: null, floorPx: null, swMin: D.strokes?.min ?? null, swMax: D.strokes?.max ?? null }
+    : weightFor(row, frame, row.floorPx);
+  const incFraming = incumbent ? `viewBox "${D.viewBox}" as shipped` : row.frame + (row.pad != null ? ` pad ${row.pad}` : '');
   const entry = {
-    id: row.id, label: row.label, incumbent,
+    id: row.id, label: row.label, incumbent, doc: row.doc ?? null,
     framing: incFraming,
     framingWhy: frame.why, byrne: row.byrne, reading: row.reading,
-    weight: incumbent ? { note: 'no stroke: the incumbent is one text glyph, not eight shapes' } : weight,
+    weight: incumbent
+      ? { note: D.strokes ? `no solved weight: the document carries its own ${D.strokes.n} stroke width(s), ${D.strokes.min}-${D.strokes.max} units` : 'no stroke at all: the document is one text glyph, not a logo table' }
+      : weight,
     grounds: {},
   };
   for (const ground of GROUNDS) {
     const g = { ground, sizes: {}, browser: {}, survival: [], runs: [], clip: {} };
     const entryImages = [];
     // 2a. the ARTIFACT and the REAL GATE reading it.
-    const gatePath = incumbent ? SHIPPED : `${TMP}/${row.id}.${ground}.svg`;
-    if (!incumbent) writeFileSync(gatePath, artifactSvg(row, ground, weight.k));
+    const gatePath = incumbent ? docPath : `${TMP}/${row.id}.${ground}.svg`;
+    // THE SPECIMEN CARRIES ITS PROVENANCE, because D498 made provenance one of the gate's nine rules. Writing the
+    // artifact bare used to produce a verdict about the framing; after the re-rule the same bytes were refused for
+    // carrying no provenance line, which is the gate answering a different question than the round was asking
+    // (D495's rule again, one level down: when a gate is re-ruled, re-derive the ARTIFACT you feed it too).
+    if (!incumbent) {
+      const r = withSolvedGold(row);
+      writeFileSync(gatePath, provenanceComment(r, ground, weight, null, null) + '\n' + artifactSvg(r, ground, weight.k));
+    }
     g.gate = runGate(resolve(gatePath));
-    const plan = incumbent ? INC.paints : [...new Set(LOGO_SLOTS.map((s) => colourPlan(row, ground)[s]))];
-    g.plan = incumbent ? { note: `as shipped: ground ${INC_GROUND}, glyph ${INC_INK}` } : { tokens: plan, hexes: plan.map(hexOf), distinct: plan.length };
+    const plan = incumbent ? D.paints : [...new Set(LOGO_SLOTS.map((s) => colourPlan(row, ground)[s]))];
+    g.plan = incumbent ? { note: `as shipped from ${docPath}: paints ${D.paints.join(' + ')}, ${D.shapesPainted} painted shape(s)` } : { tokens: plan, hexes: plan.map(hexOf), distinct: plan.length };
     // The GOLD PRICE for this row on this ground. A gold row paints a candidate the solve declared a few lines
     // above, so the record carries the candidate's own bytes and the window it was solved from — a reader must be
     // able to see that the colour in the artifact is the colour the arithmetic chose, not one typed in the options
@@ -280,13 +320,13 @@ for (const row of rows) {
     // load that made its numbers), and the builder only embeds the bytes. The record names the file, so a specimen
     // with a missing plate throws instead of showing a blank.
     for (const n of WIDTHS) {
-      const L = incumbent ? { canvas: n, drawW: n, drawH: n, rect: { left: 0, top: 0, width: n, height: n }, blankPx: 0, scale: +(n / INC.width).toFixed(4) } : fixtureLayout(row, n);
-      const svg = incumbent ? incumbentFixture(n) : fixtureSvg(row, ground, n, weight.k);
-      const img = await raster(svg, n, incumbent ? INC_GROUND : hexOf(GROUND_TOKEN[ground]));
-      const st = stats(img, incumbent ? INC_GROUND : hexOf(GROUND_TOKEN[ground]), incumbent ? [INC_INK] : g.plan.hexes);
+      const L = incumbent ? { canvas: n, drawW: n, drawH: n, rect: { left: 0, top: 0, width: n, height: n }, blankPx: 0, scale: +(n / D.width).toFixed(4) } : fixtureLayout(row, n);
+      const svg = incumbent ? docFixture(docSrc, n) : fixtureSvg(row, ground, n, weight.k);
+      const img = await raster(svg, n, incumbent ? D.paints[0] : hexOf(GROUND_TOKEN[ground]));
+      const st = stats(img, incumbent ? D.paints[0] : hexOf(GROUND_TOKEN[ground]), incumbent ? D.paints.slice(1) : g.plan.hexes);
       const plate = `${TMP}/plate-${row.id}-${ground}-${n}.png`;
       await sharp(Buffer.from(svg)).resize(n * DISPLAY_FACTOR, n * DISPLAY_FACTOR)
-        .flatten({ background: incumbent ? INC_GROUND : hexOf(GROUND_TOKEN[ground]) })
+        .flatten({ background: incumbent ? D.paints[0] : hexOf(GROUND_TOKEN[ground]) })
         .png().toFile(plate);
       entryImages.push(plate);
       entry.sizes ??= {};
@@ -294,16 +334,20 @@ for (const row of rows) {
         canvas: L.canvas, drawW: +L.drawW.toFixed(2), drawH: +L.drawH.toFixed(2), rect: L.rect,
         blankPx: L.blankPx, blankPct: +((100 * L.blankPx) / (L.canvas * L.canvas)).toFixed(1),
         ...st,
-        features: incumbent ? { glyphPctOfPlate: +((Number(INC.glyph['font-size']) ?? 0) / INC.width).toFixed(4) } : featureSizes(row, n, weight.k),
+        features: incumbent
+          ? (D.glyph
+              ? { glyphPctOfPlate: +((Number(D.glyph['font-size']) ?? 0) / D.width).toFixed(4) }
+              : { strokeMinPx: +((D.strokes?.min ?? 0) * L.scale).toFixed(2), strokeMaxPx: +((D.strokes?.max ?? 0) * L.scale).toFixed(2), shapesPainted: D.shapesPainted })
+          : featureSizes(row, n, weight.k),
         clipUnits: incumbent ? null : frameClip(row, weight.k),
       };
     }
     // 2c. the same fixture in a real browser, at the two sizes that decide the pick.
     for (const n of BROWSER_WIDTHS) {
       const L = incumbent ? { canvas: n } : fixtureLayout(row, n);
-      const svg = incumbent ? incumbentFixture(n) : fixtureSvg(row, ground, n, weight.k);
+      const svg = incumbent ? docFixture(docSrc, n) : fixtureSvg(row, ground, n, weight.k);
       const img = await browserFixture(svg, { width: L.canvas, height: L.canvas });
-      const st = stats(img, incumbent ? INC_GROUND : hexOf(GROUND_TOKEN[ground]), incumbent ? [INC_INK] : g.plan.hexes);
+      const st = stats(img, incumbent ? D.paints[0] : hexOf(GROUND_TOKEN[ground]), incumbent ? D.paints.slice(1) : g.plan.hexes);
       g.browser[n] = { canvas: L.canvas, box: [img.box.left, img.box.top, img.box.width, img.box.height], shot: `${img.shot.width}x${img.shot.height}`, ...st };
       const r2 = g.sizes[n];
       g.agreement ??= {};
@@ -314,7 +358,9 @@ for (const row of rows) {
       for (const slot of SURVIVAL_SLOTS) g.survival.push(await shapeSurvival(row, ground, 16, weight.k, slot));
       for (const slot of DASH_SLOTS) for (const n of [16, 32]) g.runs.push({ n, slot, ...(await runProfile(row, ground, n, weight.k, slot)) });
       for (const n of [16, 32]) g.clip[n] = await clipLoss(row, ground, n, weight.k);
-    } else g.note = 'survival/run/clip instruments are per-shape and the incumbent has no shapes: one glyph';
+    } else g.note = D.glyph
+      ? 'survival/run/clip instruments are per-shape and this document has none: one glyph'
+      : 'survival/run/clip instruments need a logo-tab row and its solved weight; this document is measured as the bytes it carries, so its strokes are reported from its own stroke-width attributes';
     g.plates = { factor: DISPLAY_FACTOR, files: Object.fromEntries(WIDTHS.map((n, i) => [n, entryImages[i]])) };
     entry.grounds[ground] = g;
   }
@@ -367,9 +413,9 @@ if (selftest.status !== 0 || !/0 wrong/.test(selfLine)) {
 }
 // THE FOUR GOLD PRICES, asserted. Each line is a claim the specimen page and NEXT.md make about the gate, so a
 // change in the gate or the palette has to fail this run rather than quietly change the specimen's wording.
-// Re-derived against the seven-rule gate (D494): `strings` lists every rule the gate actually names for that row,
-// because a row can be refused twice (G3 and G4 are refused by rule 2 AND rule 3) and requiring one finding to
-// carry one fragment would make a more honest gate read as a broken assertion.
+// Re-derived against the re-ruled gate (D494, then D498): `strings` lists every rule the gate actually names for
+// that row, because a row can be refused twice (G3 and G4 are refused by rule 2 AND rule 3) and requiring one
+// finding to carry one fragment would make a more honest gate read as a broken assertion.
 //   G1 the site's warm family on every line -> ADMITTED: two declared tokens, the pair clears 4.5. The prominent
 //      warm that costs no token and no ruling.
 //   G2 warm meridians on an ink body        -> ADMITTED: three paints, every one a line the logo names for its
@@ -429,7 +475,7 @@ const report = {
     candidates: Object.fromEntries(Object.entries(goldCandidates).map(([k, v]) => [k, { name: v.candidate.name, spec: v.candidate.spec, bytes: v.candidate.bytes, token: v.candidate.token, declaredBy: v.candidate.declaredBy, role: v.solve.role, ground: v.solve.ground, against: v.solve.against, windowPair: v.solve.window, L: v.solve.L, ratioAgainst: v.solve.ratioAgainst, readsAsGold: v.solve.readsAsGold, belowFloor: v.solve.belowFloor }])),
   },
   rows: priced.map((r) => ({
-    id: r.id, label: r.label, incumbent: r.incumbent, framing: r.framing, framingWhy: r.framingWhy,
+    id: r.id, label: r.label, incumbent: r.incumbent, doc: r.doc, framing: r.framing, framingWhy: r.framingWhy,
     byrne: r.byrne, reading: r.reading, weight: r.weight, grounds: r.grounds,
   })),
 };
@@ -440,13 +486,13 @@ writeFileSync(REPORT, JSON.stringify(report, null, 1) + '\n');
 // ---------- 5. print ----------
 console.log(`BYRNE ROUND 23 — the TAB. ${rows.length} rows x 2 grounds; tab slot ${report.tabSlot.px}px (MDN); librsvg at ${WIDTHS.join('/')}, firefox at ${BROWSER_WIDTHS.join('/')}.`);
 console.log(`figure: plate ${FIGURE.plate.w}x${FIGURE.plate.h}u, sphere span ${FIGURE.sphereSpanUnits}u, strokes ${FIGURE.minStrokeUnits}-${FIGURE.maxStrokeUnits}u, dot ${FIGURE.dotDiameterUnits}u, angle arm ${FIGURE.angleArmUnits}u, feet ${FIGURE.footSeparationUnits}u apart, equator dash ${FIGURE.equatorDash.join('/')}`);
-console.log(`control: ${SHIPPED} parsed -> ${INC.width}x${INC.height} viewBox "${INC.viewBox}" rx ${INC.rx}, paints ${INC.paints.join(' + ')}, glyph "${INC.glyph?.char}" ${INC.glyph?.['font-family']} ${INC.glyph?.['font-size']}. built copy: ${shippedCopy.state}${shippedCopy.srcSha ? ` ${shippedCopy.srcSha}/${shippedCopy.distSha}` : ''}`);
+console.log(`control: ${SHIPPED} parsed -> ${INC.width}x${INC.height} viewBox "${INC.viewBox}" rx ${INC.rx}, paints ${INC.paints.join(' + ')}, ${INC.shapesPainted} painted shape(s), ${INC.strokes ? `strokes ${INC.strokes.min}-${INC.strokes.max}u x${INC.strokes.n}` : 'no strokes'}, ${INC.glyph ? `glyph "${INC.glyph.char}" ${INC.glyph['font-family']} ${INC.glyph['font-size']}` : 'no glyph'}. built copy: ${shippedCopy.state}${shippedCopy.srcSha ? ` ${shippedCopy.srcSha}/${shippedCopy.distSha}` : ''}`);
 console.log(`document: ${docFaults.length ? 'NOT WELL-FORMED XML — ' + docFaults.length + ' comment(s) carry "--" (XML 1.0 7.4): ' + docFaults.map((f) => f.snippet).join(' / ') : 'well-formed'} | librsvg: ${docParse.librsvg}`);
 
 console.log('\n=== THE GATE, READ ALOUD (scripts/check-favicon.mjs on the artifact each row would ship) ===');
 for (const r of priced) for (const ground of GROUNDS) {
   const g = r.grounds[ground];
-  console.log(`${r.id} ${ground.padEnd(5)} exit ${g.gate.exit}  ${g.plan.note ?? `${g.plan.distinct} token(s): ${g.plan.tokens.join(', ')}`}  ${g.gate.findings.length ? 'REFUSED: ' + g.gate.findings.join(' || ') : 'PASSES all seven rules'}`);
+  console.log(`${r.id} ${ground.padEnd(5)} exit ${g.gate.exit}  ${g.plan.note ?? `${g.plan.distinct} token(s): ${g.plan.tokens.join(', ')}`}  ${g.gate.findings.length ? 'REFUSED: ' + g.gate.findings.join(' || ') : `PASSES the gate's whole list (${gateRulePhrase(g.gate.pass)})`}`);
 }
 
 console.log('\n=== GOLD (the operator\'s steer of 2026-11-25): the solved window for each job, then what was chosen ===');
@@ -469,7 +515,8 @@ for (const r of priced) for (const ground of GROUNDS) {
     const s = g.sizes[n];
     console.log(`  ${String(n).padStart(2)}px  canvas ${s.canvas} draw ${s.drawW}x${s.drawH} @${s.rect.left},${s.rect.top}  blank ${s.blankPx}px (${s.blankPct}%)  any ${s.anyPx} at3 ${s.at3Px} (${s.coveragePct}%) full ${s.fullPx} max ${s.maxContrast}`);
     if (s.features.ringDiameterPx != null) console.log(`        ring ${s.features.ringDiameterPx} stroke ${s.features.strokeMinPx}-${s.features.strokeMaxPx} dot ${s.features.dotDiameterPx} arm ${s.features.angleArmPx} feet ${s.features.footSeparationPx} dash ${s.features.dashOnPx}/${s.features.dashOffPx}`);
-    else console.log(`        glyph ${s.features.glyphPctOfPlate * 100}% of the plate`);
+    else if (s.features.glyphPctOfPlate != null) console.log(`        glyph ${s.features.glyphPctOfPlate * 100}% of the plate`);
+    else console.log(`        document's own stroke ${s.features.strokeMinPx}-${s.features.strokeMaxPx} device px across ${s.features.shapesPainted} painted shape(s)`);
     if (s.clipUnits) console.log(`        frame clip ${s.clipUnits.left}/${s.clipUnits.right}/${s.clipUnits.top}/${s.clipUnits.bottom}u max ${s.clipUnits.max}u`);
   }
 }

@@ -62,10 +62,18 @@ export const ROWS = [
   {
     id: 'I0',
     incumbent: true,
-    label: 'the tab as it ships today — a 32x32 ink plate with the club summand, no sphere',
+    label: 'the tab as it ships today — the generated T1 sphere plate, parsed out of public/favicon.svg',
     framing: 'derived from public/favicon.svg at run time (the document is parsed, not restated)',
-    byrne: 'none: the incumbent predates the Byrne rounds. It is here because a framing round that cannot reproduce the shipped tab is measuring a tab that does not exist.',
-    reading: 'one ground, one glyph, 17.15 contrast, a serif summand at 22/32 of the plate. It reads at 16px because a single thick glyph is what a 16px slot can actually hold. A logo row has to beat this, not merely differ from it.',
+    byrne: 'row C on the two pair tokens, emitted by design/logo-tab.mjs from src/lib/logo.mjs under ruling D498 — the control is now a Byrne tab, which is what the round was commissioned to make possible.',
+    reading: 'one plate, the eight lines the logo table declares, the pair colour plan. It is the control because it is what a visitor gets: every framing row is priced against this, and a row that cannot beat it is not a proposal (D481 §c).',
+  },
+  {
+    id: 'IR',
+    doc: 'design/grill/retired-tab-glyph.svg',
+    label: 'the RETIRED tab — a 32x32 ink plate with the club summand, no sphere (what shipped until the D498 pick)',
+    framing: 'derived from design/grill/retired-tab-glyph.svg at run time (the document is parsed, not restated)',
+    byrne: 'none: the retired glyph predates the Byrne rounds. It stays in the round because "the tab used to be a glyph, and here is what the glyph measured at" is a price the round should still be able to print after the glyph stops shipping (D481 §c: the incumbent is the control; D498: the incumbent changed).',
+    reading: 'one ground, one glyph, 17.15 contrast, a serif summand at 22/32 of the plate. It read at 16px because a single thick glyph is what a 16px slot can hold — the bar the logo tab had to clear, and the reason the weight-scaled rows exist.',
   },
   {
     id: 'N0',

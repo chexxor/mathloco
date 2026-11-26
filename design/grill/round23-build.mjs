@@ -131,7 +131,10 @@ for (const c of need(CONTROLS.goldGate, 'controls.goldGate')) {
 const gateBlock = (id, ground, g) => {
   const planTxt = g.plan?.note ?? `${g.plan?.distinct} colour token(s): ${g.plan?.tokens?.map((t) => `--color-${t}`).join(', ')}`;
   const verdict = g.gate.exit === 0
-    ? '<span class="pass">exit 0 \u00b7 PASSES all seven rules</span>'
+    // The rule count is the GATE's own words, copied out of its PASS line, not a number typed in this file:
+    // this specimen used to say "all seven rules", and D498 made the gate nine rules in two halves on the day it
+    // landed, so the specimen kept asserting a count that had already stopped being true (D495's rule).
+    ? `<span class="pass">exit 0 \u00b7 PASSES the gate's whole list (${esc((g.gate.pass?.match(/\(([^()]*\brules\b[^()]*)\)/) ?? [null, 'every rule the gate lists'])[1])})</span>`
     : `<span class="fail">exit ${g.gate.exit} \u00b7 REFUSED</span>`;
   const findings = g.gate.findings.length
     ? `<ul class="findings">${g.gate.findings.map((f) => `<li>${esc(f.replace(/^.*?\/tmp-round23\//, ''))}</li>`).join('')}</ul>`
@@ -140,12 +143,25 @@ const gateBlock = (id, ground, g) => {
   <p class="meta">gate headline as it printed: <code>${esc(g.gate.headline.replace(/^.*?\/home\/chexxor\/Git\/mathloco\//, ''))}</code></p>`;
 };
 
+// A DOCUMENT row (the shipped tab, the retired glyph) reports the features its own bytes carry: a glyph, or stroke
+// widths read off its own stroke-width attributes. Neither is a logo-table feature set, and saying so is the point.
+const featsOf = (s) => s.features.ringDiameterPx != null
+  ? `ring ${s.features.ringDiameterPx} \u00b7 stroke ${s.features.strokeMinPx}\u2013${s.features.strokeMaxPx} \u00b7 dot \u2300 ${s.features.dotDiameterPx} \u00b7 arm ${s.features.angleArmPx} \u00b7 feet ${s.features.footSeparationPx} \u00b7 dash ${s.features.dashOnPx}/${s.features.dashOffPx}`
+  : s.features.glyphPctOfPlate != null
+    ? `glyph ${num(s.features.glyphPctOfPlate * 100, 1)}% of the plate (a document with no logo-table shapes to size)`
+    : `the document's own stroke ${s.features.strokeMinPx}\u2013${s.features.strokeMaxPx} device px across ${s.features.shapesPainted} painted shape(s)`;
+
+// How a document row's drawing is described, in the document's own terms: a glyph, or the logo table's lines
+// with the stroke widths the bytes carry. The builder used to assert the summand here by name, which is what made
+// it throw the day the operator's pick replaced the glyph with the generated sphere (D498).
+const docShape = (d) => d.glyph
+  ? `with the club's summand \u201c${d.glyph.char}\u201d in ${d.glyph['font-family']} at ${d.glyph['font-size']}`
+  : `as ${d.shapesPainted - 1} line shapes${d.strokes ? ` at its own stroke widths ${d.strokes.min}\u2013${d.strokes.max} plate units` : ''}`;
+
 const fitRows = (g) => WIDTHS.map((n) => {
   const s = g.sizes?.[n];
   if (!s) throw new Error(`round23-build: no ${n}px measurement in this record`);
-  const feats = s.features.ringDiameterPx != null
-    ? `ring ${s.features.ringDiameterPx} \u00b7 stroke ${s.features.strokeMinPx}\u2013${s.features.strokeMaxPx} \u00b7 dot \u2300 ${s.features.dotDiameterPx} \u00b7 arm ${s.features.angleArmPx} \u00b7 feet ${s.features.footSeparationPx} \u00b7 dash ${s.features.dashOnPx}/${s.features.dashOffPx}`
-    : `glyph ${num(s.features.glyphPctOfPlate * 100, 1)}% of the plate (the incumbent has no shapes to size)`;
+  const feats = featsOf(s);
   const clip = s.clipUnits ? `${s.clipUnits.left}/${s.clipUnits.right}/${s.clipUnits.top}/${s.clipUnits.bottom}u (max ${s.clipUnits.max}u)` : '\u2014';
   return `<tr><td class="n"><strong>${n}px</strong></td><td class="n">${s.canvas} \u2192 ${s.drawW}\u00d7${s.drawH} @${s.rect.left},${s.rect.top}</td>
     <td class="n ${s.blankPx > 0 ? 'warn' : ''}">${s.blankPx} (${s.blankPct}%)</td>
@@ -341,11 +357,11 @@ blockquote { border-left: 3px solid var(--rule); margin: .5rem 0; padding: .4rem
 <p class="meta">measured ${esc(String(need(R.measuredAt, 'measuredAt')))} \u00b7 instrument: ${esc(GATE_INSTRUMENT)} \u00b7 tab slot <strong>${TAB.px}\u00d7${TAB.px}</strong> (${esc(TAB.source)}) \u00b7 tab pair bar <strong>${GOLD_BARS.pair}</strong> (check:favicon rule 4) \u00b7 graphic line bar <strong>3.0</strong> \u00b7 filled-region layer bar <strong>${GOLD_BARS.region}</strong> (D101) \u00b7 rows: <code>design/grill/round23-options.mjs</code> \u00b7 instrument: <code>logo-tab.mjs</code> \u00b7 record: <code>design/grill/round23/report.json</code></p>
 
 <h2>1. The control: the tab as it ships today (row I0)</h2>
-<p>Everything below is a delta from this. <code>${esc(INC.source)}</code> is a ${INC.parsed.width}\u00d7${INC.parsed.height} plate (viewBox "${esc(INC.parsed.viewBox)}", rx ${esc(INC.parsed.rx)}) painting ${INC.parsed.paints.map((p) => `<code>${esc(p)}</code>`).join(' and ')} with the club's summand <strong>${esc(INC.parsed.glyph.char)}</strong> in ${esc(INC.parsed.glyph['font-family'])} ${esc(INC.parsed.glyph['font-size'])} \u2014 ${INC.parsed.shapesPainted} paints, which is why it passes. Its built copy <code>${esc(INC.shippedCopy.path)}</code> is <span class="pass">${esc(INC.shippedCopy.state)}</span> (${esc(INC.shippedCopy.srcSha)} / ${esc(INC.shippedCopy.distSha)}), and the document parses: ${esc(INC.document.parse.librsvg)}.</p>
+<p>Everything below is a delta from this. <code>${esc(INC.source)}</code> is a ${INC.parsed.width}\u00d7${INC.parsed.height} plate (viewBox "${esc(INC.parsed.viewBox)}", rx ${esc(INC.parsed.rx)}) painting ${INC.parsed.paints.map((p) => `<code>${esc(p)}</code>`).join(' and ')} ${esc(docShape(INC.parsed))} \u2014 ${INC.parsed.shapesPainted} painted shapes in all, which is why it passes. Its built copy <code>${esc(INC.shippedCopy.path)}</code> is <span class="pass">${esc(INC.shippedCopy.state)}</span> (${esc(INC.shippedCopy.srcSha)} / ${esc(INC.shippedCopy.distSha)}), and the document parses: ${esc(INC.document.parse.librsvg)}.</p>
 <table><thead><tr><th>tab</th><th>canvas \u2192 draw box @offset</th><th>blank tab px</th><th>any ink px</th><th>at/over 3.0</th><th>full px</th><th>max contrast</th><th>what the features became</th></tr></thead>
 <tbody>${['paper', 'ink'].map((gr) => {
   const s = INC_ROW.grounds[gr].sizes['16'];
-  return `<tr><td class="n"><strong>16px</strong> on ${gr}</td><td class="n">${s.canvas} \u2192 ${s.drawW}\u00d7${s.drawH} @${s.rect.left},${s.rect.top}</td><td class="n">${s.blankPx} (${s.blankPct}%)</td><td class="n">${s.anyPx}</td><td class="n"><strong>${s.at3Px}</strong> (${s.coveragePct}%)</td><td class="n">${s.fullPx}</td><td class="n">${num(s.maxContrast)}</td><td>glyph ${num(s.features.glyphPctOfPlate * 100, 1)}% of the plate</td></tr>`;
+  return `<tr><td class="n"><strong>16px</strong> on ${gr}</td><td class="n">${s.canvas} \u2192 ${s.drawW}\u00d7${s.drawH} @${s.rect.left},${s.rect.top}</td><td class="n">${s.blankPx} (${s.blankPct}%)</td><td class="n">${s.anyPx}</td><td class="n"><strong>${s.at3Px}</strong> (${s.coveragePct}%)</td><td class="n">${s.fullPx}</td><td class="n">${num(s.maxContrast)}</td><td>${esc(featsOf(s))}</td></tr>`;
 }).join('')}</tbody></table>
 <div class="shots">${['paper', 'ink'].flatMap((gr) => [plate('I0', gr, 16, 16, `shipped tab, ${gr}, true size`), plate('I0', gr, 16, 128, `shipped tab, ${gr}, same raster at 8\u00d7`)]).join('')}</div>
 

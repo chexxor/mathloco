@@ -1,6 +1,6 @@
 {
  "round": 23,
- "measuredAt": "2026-11-25T17:00:10.469Z",
+ "measuredAt": "2026-11-26T12:17:41.214Z",
  "ask": "the third quarter of the Byrne logo item: put the ratified logo (row C, D483) in the tab. Operator framing of the ask: \"square sphere-centred variant, full 240x150 letterbox, weight-scaled variants\".",
  "instrument": "logo-tab.mjs (the tab instrument) + scripts/check-favicon.mjs run as a subprocess on every artifact, never reimplemented",
  "tabSlot": {
@@ -48,34 +48,29 @@
  "incumbent": {
   "source": "public/favicon.svg",
   "parsed": {
-   "width": 32,
-   "height": 32,
-   "viewBox": "0 0 32 32",
-   "rx": "6",
+   "width": 117.4,
+   "height": 117.46,
+   "viewBox": "61.3 19.24 117.4 117.46",
+   "rx": "22.01",
    "paints": [
     "#17130c",
     "#faf6ec"
    ],
-   "glyph": {
-    "char": "∑",
-    "x": "50%",
-    "y": "50%",
-    "text-anchor": "middle",
-    "dominant-baseline": "central",
-    "font-family": "serif",
-    "font-size": "22",
-    "font-weight": "bold",
-    "fill": "#faf6ec"
+   "glyph": null,
+   "strokes": {
+    "n": 7,
+    "min": 11.012,
+    "max": 11.859
    },
-   "shapesPainted": 2
+   "shapesPainted": 9
   },
   "groundHex": "#17130c",
   "inkHex": "#faf6ec",
   "shippedCopy": {
    "path": "dist/client/favicon.svg",
    "state": "identical",
-   "srcSha": "096094d983bfd5b2",
-   "distSha": "096094d983bfd5b2"
+   "srcSha": "2e84d0728dcdf086",
+   "distSha": "2e84d0728dcdf086"
   },
   "document": {
    "xmlCommentFaults": [],
@@ -102,7 +97,7 @@
   ],
   "gateSelftest": {
    "exit": 0,
-   "line": "19 planted favicon cases, 0 wrong (floor 1 device px, byte minimum 1 pixel)",
+   "line": "21 planted favicon cases, 0 wrong (floor 1 device px, byte minimum 1 pixel)",
    "why": "the live control for the rules this round asserts: the re-derived rule admits row C line colours, and the selftest plants a reserved path hue as the PLATE and must still fail it (D494, D495)"
   },
   "goldGate": [
@@ -798,14 +793,412 @@
  "rows": [
   {
    "id": "I0",
-   "label": "the tab as it ships today — a 32x32 ink plate with the club summand, no sphere",
+   "label": "the tab as it ships today — the generated T1 sphere plate, parsed out of public/favicon.svg",
    "incumbent": true,
+   "doc": null,
+   "framing": "viewBox \"61.3 19.24 117.4 117.46\" as shipped",
+   "framingWhy": "the document's own viewBox 61.3 19.24 117.4 117.46",
+   "byrne": "row C on the two pair tokens, emitted by design/logo-tab.mjs from src/lib/logo.mjs under ruling D498 — the control is now a Byrne tab, which is what the round was commissioned to make possible.",
+   "reading": "one plate, the eight lines the logo table declares, the pair colour plan. It is the control because it is what a visitor gets: every framing row is priced against this, and a row that cannot beat it is not a proposal (D481 §c).",
+   "weight": {
+    "note": "no solved weight: the document carries its own 7 stroke width(s), 11.012-11.859 units"
+   },
+   "grounds": {
+    "paper": {
+     "ground": "paper",
+     "sizes": {
+      "16": {
+       "canvas": 16,
+       "drawW": 16,
+       "drawH": 16,
+       "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+       },
+       "blankPx": 0,
+       "blankPct": 0,
+       "boxPx": 256,
+       "anyPx": 186,
+       "at3Px": 157,
+       "fullPx": 55,
+       "coveragePct": 61.33,
+       "maxContrast": 17.15,
+       "features": {
+        "strokeMinPx": 1.5,
+        "strokeMaxPx": 1.62,
+        "shapesPainted": 9
+       },
+       "clipUnits": null
+      },
+      "32": {
+       "canvas": 32,
+       "drawW": 32,
+       "drawH": 32,
+       "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 32,
+        "height": 32
+       },
+       "blankPx": 0,
+       "blankPct": 0,
+       "boxPx": 1024,
+       "anyPx": 648,
+       "at3Px": 553,
+       "fullPx": 347,
+       "coveragePct": 54,
+       "maxContrast": 17.15,
+       "features": {
+        "strokeMinPx": 3,
+        "strokeMaxPx": 3.23,
+        "shapesPainted": 9
+       },
+       "clipUnits": null
+      },
+      "48": {
+       "canvas": 48,
+       "drawW": 48,
+       "drawH": 48,
+       "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 48,
+        "height": 48
+       },
+       "blankPx": 0,
+       "blankPct": 0,
+       "boxPx": 2304,
+       "anyPx": 1359,
+       "at3Px": 1199,
+       "fullPx": 911,
+       "coveragePct": 52.04,
+       "maxContrast": 17.15,
+       "features": {
+        "strokeMinPx": 4.5,
+        "strokeMaxPx": 4.85,
+        "shapesPainted": 9
+       },
+       "clipUnits": null
+      },
+      "64": {
+       "canvas": 64,
+       "drawW": 64,
+       "drawH": 64,
+       "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 64,
+        "height": 64
+       },
+       "blankPx": 0,
+       "blankPct": 0,
+       "boxPx": 4096,
+       "anyPx": 2328,
+       "at3Px": 2130,
+       "fullPx": 1738,
+       "coveragePct": 52,
+       "maxContrast": 17.15,
+       "features": {
+        "strokeMinPx": 6,
+        "strokeMaxPx": 6.46,
+        "shapesPainted": 9
+       },
+       "clipUnits": null
+      }
+     },
+     "browser": {
+      "16": {
+       "canvas": 16,
+       "box": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "shot": "200x200",
+       "boxPx": 256,
+       "anyPx": 186,
+       "at3Px": 148,
+       "fullPx": 57,
+       "coveragePct": 57.81,
+       "maxContrast": 17.15
+      },
+      "32": {
+       "canvas": 32,
+       "box": [
+        0,
+        0,
+        32,
+        32
+       ],
+       "shot": "200x200",
+       "boxPx": 1024,
+       "anyPx": 646,
+       "at3Px": 555,
+       "fullPx": 372,
+       "coveragePct": 54.2,
+       "maxContrast": 17.15
+      }
+     },
+     "survival": [],
+     "runs": [],
+     "clip": {},
+     "gate": {
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
+      "headline": "/home/chexxor/Git/mathloco/public/favicon.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
+     },
+     "plan": {
+      "note": "as shipped from public/favicon.svg: paints #17130c + #faf6ec, 9 painted shape(s)"
+     },
+     "agreement": {
+      "16": {
+       "anyPx": [
+        186,
+        186
+       ],
+       "at3Px": [
+        157,
+        148
+       ],
+       "maxContrast": [
+        17.15,
+        17.15
+       ]
+      },
+      "32": {
+       "anyPx": [
+        648,
+        646
+       ],
+       "at3Px": [
+        553,
+        555
+       ],
+       "maxContrast": [
+        17.15,
+        17.15
+       ]
+      }
+     },
+     "note": "survival/run/clip instruments need a logo-tab row and its solved weight; this document is measured as the bytes it carries, so its strokes are reported from its own stroke-width attributes",
+     "plates": {
+      "factor": 8,
+      "files": {
+       "16": ".design/tmp-round23/plate-I0-paper-16.png",
+       "32": ".design/tmp-round23/plate-I0-paper-32.png",
+       "48": ".design/tmp-round23/plate-I0-paper-48.png",
+       "64": ".design/tmp-round23/plate-I0-paper-64.png"
+      }
+     }
+    },
+    "ink": {
+     "ground": "ink",
+     "sizes": {
+      "16": {
+       "canvas": 16,
+       "drawW": 16,
+       "drawH": 16,
+       "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+       },
+       "blankPx": 0,
+       "blankPct": 0,
+       "boxPx": 256,
+       "anyPx": 186,
+       "at3Px": 157,
+       "fullPx": 55,
+       "coveragePct": 61.33,
+       "maxContrast": 17.15,
+       "features": {
+        "strokeMinPx": 1.5,
+        "strokeMaxPx": 1.62,
+        "shapesPainted": 9
+       },
+       "clipUnits": null
+      },
+      "32": {
+       "canvas": 32,
+       "drawW": 32,
+       "drawH": 32,
+       "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 32,
+        "height": 32
+       },
+       "blankPx": 0,
+       "blankPct": 0,
+       "boxPx": 1024,
+       "anyPx": 648,
+       "at3Px": 553,
+       "fullPx": 347,
+       "coveragePct": 54,
+       "maxContrast": 17.15,
+       "features": {
+        "strokeMinPx": 3,
+        "strokeMaxPx": 3.23,
+        "shapesPainted": 9
+       },
+       "clipUnits": null
+      },
+      "48": {
+       "canvas": 48,
+       "drawW": 48,
+       "drawH": 48,
+       "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 48,
+        "height": 48
+       },
+       "blankPx": 0,
+       "blankPct": 0,
+       "boxPx": 2304,
+       "anyPx": 1359,
+       "at3Px": 1199,
+       "fullPx": 911,
+       "coveragePct": 52.04,
+       "maxContrast": 17.15,
+       "features": {
+        "strokeMinPx": 4.5,
+        "strokeMaxPx": 4.85,
+        "shapesPainted": 9
+       },
+       "clipUnits": null
+      },
+      "64": {
+       "canvas": 64,
+       "drawW": 64,
+       "drawH": 64,
+       "rect": {
+        "left": 0,
+        "top": 0,
+        "width": 64,
+        "height": 64
+       },
+       "blankPx": 0,
+       "blankPct": 0,
+       "boxPx": 4096,
+       "anyPx": 2328,
+       "at3Px": 2130,
+       "fullPx": 1738,
+       "coveragePct": 52,
+       "maxContrast": 17.15,
+       "features": {
+        "strokeMinPx": 6,
+        "strokeMaxPx": 6.46,
+        "shapesPainted": 9
+       },
+       "clipUnits": null
+      }
+     },
+     "browser": {
+      "16": {
+       "canvas": 16,
+       "box": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "shot": "200x200",
+       "boxPx": 256,
+       "anyPx": 186,
+       "at3Px": 148,
+       "fullPx": 57,
+       "coveragePct": 57.81,
+       "maxContrast": 17.15
+      },
+      "32": {
+       "canvas": 32,
+       "box": [
+        0,
+        0,
+        32,
+        32
+       ],
+       "shot": "200x200",
+       "boxPx": 1024,
+       "anyPx": 646,
+       "at3Px": 555,
+       "fullPx": 372,
+       "coveragePct": 54.2,
+       "maxContrast": 17.15
+      }
+     },
+     "survival": [],
+     "runs": [],
+     "clip": {},
+     "gate": {
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
+      "headline": "/home/chexxor/Git/mathloco/public/favicon.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
+     },
+     "plan": {
+      "note": "as shipped from public/favicon.svg: paints #17130c + #faf6ec, 9 painted shape(s)"
+     },
+     "agreement": {
+      "16": {
+       "anyPx": [
+        186,
+        186
+       ],
+       "at3Px": [
+        157,
+        148
+       ],
+       "maxContrast": [
+        17.15,
+        17.15
+       ]
+      },
+      "32": {
+       "anyPx": [
+        648,
+        646
+       ],
+       "at3Px": [
+        553,
+        555
+       ],
+       "maxContrast": [
+        17.15,
+        17.15
+       ]
+      }
+     },
+     "note": "survival/run/clip instruments need a logo-tab row and its solved weight; this document is measured as the bytes it carries, so its strokes are reported from its own stroke-width attributes",
+     "plates": {
+      "factor": 8,
+      "files": {
+       "16": ".design/tmp-round23/plate-I0-ink-16.png",
+       "32": ".design/tmp-round23/plate-I0-ink-32.png",
+       "48": ".design/tmp-round23/plate-I0-ink-48.png",
+       "64": ".design/tmp-round23/plate-I0-ink-64.png"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "IR",
+   "label": "the RETIRED tab — a 32x32 ink plate with the club summand, no sphere (what shipped until the D498 pick)",
+   "incumbent": true,
+   "doc": "design/grill/retired-tab-glyph.svg",
    "framing": "viewBox \"0 0 32 32\" as shipped",
    "framingWhy": "the document's own viewBox 0 0 32 32",
-   "byrne": "none: the incumbent predates the Byrne rounds. It is here because a framing round that cannot reproduce the shipped tab is measuring a tab that does not exist.",
-   "reading": "one ground, one glyph, 17.15 contrast, a serif summand at 22/32 of the plate. It reads at 16px because a single thick glyph is what a 16px slot can actually hold. A logo row has to beat this, not merely differ from it.",
+   "byrne": "none: the retired glyph predates the Byrne rounds. It stays in the round because \"the tab used to be a glyph, and here is what the glyph measured at\" is a price the round should still be able to print after the glyph stops shipping (D481 §c: the incumbent is the control; D498: the incumbent changed).",
+   "reading": "one ground, one glyph, 17.15 contrast, a serif summand at 22/32 of the plate. It read at 16px because a single thick glyph is what a 16px slot can hold — the bar the logo tab had to clear, and the reason the weight-scaled rows exist.",
    "weight": {
-    "note": "no stroke: the incumbent is one text glyph, not eight shapes"
+    "note": "no stroke at all: the document is one text glyph, not a logo table"
    },
    "grounds": {
     "paper": {
@@ -942,12 +1335,15 @@
      "runs": [],
      "clip": {},
      "gate": {
-      "exit": 0,
-      "findings": [],
-      "headline": "/home/chexxor/Git/mathloco/public/favicon.svg: paints #17130c / #faf6ec; 23 colour tokens in src/styles/global.css"
+      "exit": 1,
+      "findings": [
+       "/home/chexxor/Git/mathloco/design/grill/retired-tab-glyph.svg carries no provenance line naming the logo-tab row, ground and weight it was generated from — a tab glyph nobody can regenerate is a tab glyph nobody can check (the hand-copy class D485 found)"
+      ],
+      "pass": "",
+      "headline": "/home/chexxor/Git/mathloco/design/grill/retired-tab-glyph.svg: paints #17130c / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
-      "note": "as shipped: ground #17130c, glyph #faf6ec"
+      "note": "as shipped from /home/chexxor/Git/mathloco/design/grill/retired-tab-glyph.svg: paints #17130c + #faf6ec, 2 painted shape(s)"
      },
      "agreement": {
       "16": {
@@ -979,14 +1375,14 @@
        ]
       }
      },
-     "note": "survival/run/clip instruments are per-shape and the incumbent has no shapes: one glyph",
+     "note": "survival/run/clip instruments are per-shape and this document has none: one glyph",
      "plates": {
       "factor": 8,
       "files": {
-       "16": ".design/tmp-round23/plate-I0-paper-16.png",
-       "32": ".design/tmp-round23/plate-I0-paper-32.png",
-       "48": ".design/tmp-round23/plate-I0-paper-48.png",
-       "64": ".design/tmp-round23/plate-I0-paper-64.png"
+       "16": ".design/tmp-round23/plate-IR-paper-16.png",
+       "32": ".design/tmp-round23/plate-IR-paper-32.png",
+       "48": ".design/tmp-round23/plate-IR-paper-48.png",
+       "64": ".design/tmp-round23/plate-IR-paper-64.png"
       }
      }
     },
@@ -1124,12 +1520,15 @@
      "runs": [],
      "clip": {},
      "gate": {
-      "exit": 0,
-      "findings": [],
-      "headline": "/home/chexxor/Git/mathloco/public/favicon.svg: paints #17130c / #faf6ec; 23 colour tokens in src/styles/global.css"
+      "exit": 1,
+      "findings": [
+       "/home/chexxor/Git/mathloco/design/grill/retired-tab-glyph.svg carries no provenance line naming the logo-tab row, ground and weight it was generated from — a tab glyph nobody can regenerate is a tab glyph nobody can check (the hand-copy class D485 found)"
+      ],
+      "pass": "",
+      "headline": "/home/chexxor/Git/mathloco/design/grill/retired-tab-glyph.svg: paints #17130c / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
-      "note": "as shipped: ground #17130c, glyph #faf6ec"
+      "note": "as shipped from /home/chexxor/Git/mathloco/design/grill/retired-tab-glyph.svg: paints #17130c + #faf6ec, 2 painted shape(s)"
      },
      "agreement": {
       "16": {
@@ -1161,14 +1560,14 @@
        ]
       }
      },
-     "note": "survival/run/clip instruments are per-shape and the incumbent has no shapes: one glyph",
+     "note": "survival/run/clip instruments are per-shape and this document has none: one glyph",
      "plates": {
       "factor": 8,
       "files": {
-       "16": ".design/tmp-round23/plate-I0-ink-16.png",
-       "32": ".design/tmp-round23/plate-I0-ink-32.png",
-       "48": ".design/tmp-round23/plate-I0-ink-48.png",
-       "64": ".design/tmp-round23/plate-I0-ink-64.png"
+       "16": ".design/tmp-round23/plate-IR-ink-16.png",
+       "32": ".design/tmp-round23/plate-IR-ink-32.png",
+       "48": ".design/tmp-round23/plate-IR-ink-48.png",
+       "64": ".design/tmp-round23/plate-IR-ink-64.png"
       }
      }
     }
@@ -1178,6 +1577,7 @@
    "id": "N0",
    "label": "the logo exactly as the hero draws it, centred on the sphere, no tab tuning",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "row C as ratified, drawn the way the site draws it — this row is the price of the tuning the other rows do",
@@ -1543,6 +1943,7 @@
        "/home/chexxor/Git/mathloco/.design/tmp-round23/N0.paper.svg's thinnest line is 0.18 device px in the 16x16 tab slot (1.3u drawn on a 117.4x117.46u plate); the render gate states 1 device px as the floor a line can be read at (DESIGN.md, D119 as measured in S112), so this tab paints a line with no byte identity — tighten the frame or raise the weight (/home/chexxor/Git/mathloco/.design/tmp-round23/N0.paper.svg)",
        "/home/chexxor/Git/mathloco/.design/tmp-round23/N0.paper.svg paints 0 fully covered ink pixel(s) in the 16x16 tab slot (116 pixels differ from the ground at all, max painted contrast 3.9): no line of this glyph reaches its declared byte, so the tab has no byte identity — the D119 limit measured on this document rather than inferred from its stroke-width literals (/home/chexxor/Git/mathloco/.design/tmp-round23/N0.paper.svg)"
       ],
+      "pass": "",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/N0.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -1946,6 +2347,7 @@
        "/home/chexxor/Git/mathloco/.design/tmp-round23/N0.ink.svg's thinnest line is 0.18 device px in the 16x16 tab slot (1.3u drawn on a 117.4x117.46u plate); the render gate states 1 device px as the floor a line can be read at (DESIGN.md, D119 as measured in S112), so this tab paints a line with no byte identity — tighten the frame or raise the weight (/home/chexxor/Git/mathloco/.design/tmp-round23/N0.ink.svg)",
        "/home/chexxor/Git/mathloco/.design/tmp-round23/N0.ink.svg paints 0 fully covered ink pixel(s) in the 16x16 tab slot (116 pixels differ from the ground at all, max painted contrast 5.67): no line of this glyph reaches its declared byte, so the tab has no byte identity — the D119 limit measured on this document rather than inferred from its stroke-width literals (/home/chexxor/Git/mathloco/.design/tmp-round23/N0.ink.svg)"
       ],
+      "pass": "",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/N0.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -2003,6 +2405,7 @@
    "id": "T1",
    "label": "sphere-centred, strokes weighted to a 1.5 device px floor at 16px",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "Byrne's lines are thick relative to the figure they name; at 16px a line has to be thick or it is not ink at all",
@@ -2365,6 +2768,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T1.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -2765,6 +3169,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T1.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -2822,6 +3227,7 @@
    "id": "T2",
    "label": "sphere-centred, weighted to 1.0 device px at 16px (under the repo's own line floor)",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "the lighter end of the same idea — Byrne's line is a name, and a name can be thin as long as it is present",
@@ -3184,6 +3590,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T2.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -3584,6 +3991,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T2.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -3641,6 +4049,7 @@
    "id": "T3",
    "label": "sphere-centred, weighted to 2.5 device px at 16px (the heavy end)",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "the end of the logic where a colour is a line's name and the name is set in display weight",
@@ -4003,6 +4412,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T3.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -4403,6 +4813,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T3.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -4460,6 +4871,7 @@
    "id": "T4",
    "label": "sphere-centred, weighted for a 1.5px floor at 32px (the HiDPI tab), then read at 16 too",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "the same line colouring, tuned for the density most visitors actually have",
@@ -4825,6 +5237,7 @@
        "/home/chexxor/Git/mathloco/.design/tmp-round23/T4.paper.svg's thinnest line is 0.75 device px in the 16x16 tab slot (5.506u drawn on a 117.4x117.46u plate); the render gate states 1 device px as the floor a line can be read at (DESIGN.md, D119 as measured in S112), so this tab paints a line with no byte identity — tighten the frame or raise the weight (/home/chexxor/Git/mathloco/.design/tmp-round23/T4.paper.svg)",
        "/home/chexxor/Git/mathloco/.design/tmp-round23/T4.paper.svg paints 0 fully covered ink pixel(s) in the 16x16 tab slot (154 pixels differ from the ground at all, max painted contrast 13.23): no line of this glyph reaches its declared byte, so the tab has no byte identity — the D119 limit measured on this document rather than inferred from its stroke-width literals (/home/chexxor/Git/mathloco/.design/tmp-round23/T4.paper.svg)"
       ],
+      "pass": "",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T4.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -5228,6 +5641,7 @@
        "/home/chexxor/Git/mathloco/.design/tmp-round23/T4.ink.svg's thinnest line is 0.75 device px in the 16x16 tab slot (5.506u drawn on a 117.4x117.46u plate); the render gate states 1 device px as the floor a line can be read at (DESIGN.md, D119 as measured in S112), so this tab paints a line with no byte identity — tighten the frame or raise the weight (/home/chexxor/Git/mathloco/.design/tmp-round23/T4.ink.svg)",
        "/home/chexxor/Git/mathloco/.design/tmp-round23/T4.ink.svg paints 0 fully covered ink pixel(s) in the 16x16 tab slot (154 pixels differ from the ground at all, max painted contrast 13.94): no line of this glyph reaches its declared byte, so the tab has no byte identity — the D119 limit measured on this document rather than inferred from its stroke-width literals (/home/chexxor/Git/mathloco/.design/tmp-round23/T4.ink.svg)"
       ],
+      "pass": "",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T4.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -5285,6 +5699,7 @@
    "id": "T5",
    "label": "the full 240x150 plate, letterboxed in the tab, nothing cropped",
    "incumbent": false,
+   "doc": null,
    "framing": "plate",
    "framingWhy": "the drawing exactly as the hero draws it, non-square",
    "byrne": "the drawing exactly as the page shows it, in the tab, with its own aspect ratio",
@@ -5647,6 +6062,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T5.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -6047,6 +6463,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T5.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -6104,6 +6521,7 @@
    "id": "T6",
    "label": "the full plate in a 240x240 square ground, ground covering the whole tab",
    "incumbent": false,
+   "doc": null,
    "framing": "plateSquare",
    "framingWhy": "the whole plate in a 240-unit square slot",
    "byrne": "the drawing as a plate: a rectangle of ground with the figure on it, which is how 1847 printing shows a diagram",
@@ -6466,6 +6884,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T6.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -6866,6 +7285,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T6.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -6923,6 +7343,7 @@
    "id": "T7",
    "label": "sphere-centred with 10% breathing room at the tab edge",
    "incumbent": false,
+   "doc": null,
    "framing": "spherePad pad 0.1",
    "framingWhy": "the ink box padded 10% so the figure does not touch the tab edge",
    "byrne": "the same line colouring with margin, the way Byrne's diagrams sit inside their plate rather than out to its rules",
@@ -7285,6 +7706,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T7.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -7685,6 +8107,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T7.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -7742,6 +8165,7 @@
    "id": "T8",
    "label": "sphere-centred, every line in ONE colour (the lightest line the ground allows)",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "Byrne uses colour to DISTINGUISH; where a 16px slot cannot hold a distinction, a single colour says one thing instead of failing to say several",
@@ -8104,6 +8528,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T8.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -8504,6 +8929,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T8.ink.svg: paints #17130c / #f5f1e9 / #f5f1e9 / #f5f1e9 / #f5f1e9 / #f5f1e9 / #f5f1e9 / #f5f1e9 / #f5f1e9; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -8561,6 +8987,7 @@
    "id": "T9",
    "label": "sphere-centred, row C exactly as the hero paints it (6 paints on paper / 5 on ink; two reserved path hues)",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "the literal row C: a colour is a line's name, and the logo's names are red, yellow-equivalent, blue, green on black",
@@ -8923,6 +9350,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T9.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #a2432a / #007784 / #7e3320 / #7e3320 / #38763c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -9331,6 +9759,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/T9.ink.svg: paints #17130c / #f5f1e9 / #f5f1e9 / #f5f1e9 / #c77b67 / #009fac / #c77b67 / #c77b67 / #5f9e61; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -9394,6 +9823,7 @@
    "id": "G1",
    "label": "sphere-centred, every line in the site's warm accent family (the colour the role `gold` used to be)",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "Byrne prints a figure in one ink and lets the plate carry the colour: here the whole named figure is the club's warm red, and the ground stays the page's own",
@@ -9756,6 +10186,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/G1.paper.svg: paints #faf6ec / #a2432a / #a2432a / #a2432a / #a2432a / #a2432a / #a2432a / #a2432a / #a2432a; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -10166,6 +10597,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/G1.ink.svg: paints #17130c / #c77b67 / #c77b67 / #c77b67 / #c77b67 / #c77b67 / #c77b67 / #c77b67 / #c77b67; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -10233,6 +10665,7 @@
    "id": "G2",
    "label": "sphere-centred, warm meridians and warm marks on a dark sphere (the body stays ink)",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "the row Byrne would actually print: the given figure in black, the lines that NAME something in colour. It is row C's idea with the path hues taken out and one colour put in their place",
@@ -10595,6 +11028,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/G2.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #a2432a / #a2432a / #a2432a / #a2432a / #a2432a; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -11015,6 +11449,7 @@
      "gate": {
       "exit": 0,
       "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/G2.ink.svg: paints #17130c / #f5f1e9 / #f5f1e9 / #f5f1e9 / #c77b67 / #c77b67 / #c77b67 / #c77b67 / #c77b67; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -11092,6 +11527,7 @@
    "id": "G3",
    "label": "sphere-centred, every line in a TRUE GOLD hue (~75) — the gold the palette does not declare",
    "incumbent": false,
+   "doc": null,
    "framing": "sphere",
    "framingWhy": "the ink bounding box of the whole figure — the sphere fills the tab",
    "byrne": "Byrne's yellow is the one ink row C could not use here (round 21 solved that window); this row asks the same question at tab size instead of hero size",
@@ -11457,6 +11893,7 @@
        "/home/chexxor/Git/mathloco/.design/tmp-round23/G3.paper.svg: #a06200 is not a token (nearest: --color-accent renders #a2432a)",
        "/home/chexxor/Git/mathloco/.design/tmp-round23/G3.paper.svg: #a06200 is not a line the logo names on a paper plate — LOGO_COLOURS.paper paints ink, accent, path-calendar, accent-strong, path-mobilizon plus the surface tokens paper/ink (rule 3, D494)"
       ],
+      "pass": "",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/G3.paper.svg: paints #faf6ec / #a06200 / #a06200 / #a06200 / #a06200 / #a06200 / #a06200 / #a06200 / #a06200; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -11897,6 +12334,7 @@
        "/home/chexxor/Git/mathloco/.design/tmp-round23/G3.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
        "/home/chexxor/Git/mathloco/.design/tmp-round23/G3.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
       ],
+      "pass": "",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/G3.ink.svg: paints #17130c / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -11991,6 +12429,7 @@
    "id": "G4",
    "label": "the full 240x150 plate, and the PLATE ITSELF is the gold",
    "incumbent": false,
+   "doc": null,
    "framing": "plate",
    "framingWhy": "the drawing exactly as the hero draws it, non-square",
    "byrne": "1847 printing shows a diagram on a tinted plate: the colour is the surface the figure sits on, which is the one place a gold has room in this palette (the LAYER bar is 1.35, not 4.5)",
@@ -12356,6 +12795,7 @@
        "/home/chexxor/Git/mathloco/.design/tmp-round23/G4.paper.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
        "/home/chexxor/Git/mathloco/.design/tmp-round23/G4.paper.svg: its plate is #b07100, which is not one of the grounds LOGO_COLOURS is keyed to (paper, ink), so the logo has no line colours for it (rule 3, D494)"
       ],
+      "pass": "",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/G4.paper.svg: paints #b07100 / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
@@ -12796,6 +13236,7 @@
        "/home/chexxor/Git/mathloco/.design/tmp-round23/G4.ink.svg: #a06200 is not a token (nearest: --color-accent renders #a2432a)",
        "/home/chexxor/Git/mathloco/.design/tmp-round23/G4.ink.svg: its plate is #a06200, which is not one of the grounds LOGO_COLOURS is keyed to (paper, ink), so the logo has no line colours for it (rule 3, D494)"
       ],
+      "pass": "",
       "headline": "/home/chexxor/Git/mathloco/.design/tmp-round23/G4.ink.svg: paints #a06200 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css"
      },
      "plan": {
