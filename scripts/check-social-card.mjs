@@ -320,7 +320,7 @@ export async function checkCard(file, { page = null } = {}) {
     }
   }
 
-  // ---- the drawn logo (D120): two failures live here and only a per-shape check tells them apart.
+  // ---- the drawn logo (D120): three failures live here and only a per-shape check tells them apart.
   //   missing shape   - an <svg> drops children it treats as foreign content, silently; measured on this
   //                     card (D118 lesson 1). The band-level ink measure would still pass, because one
   //                     painted path is enough ink in the box. So the DOM count is checked against
@@ -328,18 +328,34 @@ export async function checkCard(file, { page = null } = {}) {
   //   under the bar   - a shape painted under the 3.0 graphic bar (D101): a colour that clears paper and
   //                     not ink, or a token retune. The colour is the browser's own paint for the author
   //                     syntax that shape asked for (D116), compared against the JPEG's own ground.
+  //   a filled REGION (D499) - a face. A region is not a line: it has area, so it is held to the LAYER bar
+  //                     (1.35, D101) against the ground, not the graphic bar. Before this ruling a face path
+  //                     in the document tripped the count check, so a priced face row could not be measured by
+  //                     this gate at all. The count is now counted per kind: lines against the table, fills
+  //                     against the faces. Nothing is turned off - the region is checked, at its own bar.
   if (page?.mark) {
-    if (page.mark.count !== LOGO_SHAPE_COUNT) {
-      fail(`the logo reports ${page.mark.count} shape(s) in the document, the geometry table has ${LOGO_SHAPE_COUNT} — a shape went missing (SVG treats an unknown element's subtree as foreign content and drops it without a word, D118)`);
+    const strokes = (page.mark.shapes ?? []).filter((s) => s.paintedStroke);
+    const fills = (page.mark.shapes ?? []).filter((s) => !s.paintedStroke && s.paintedFill);
+    const regionFills = fills.filter((s) => s.tag === 'path');
+    const expected = LOGO_SHAPE_COUNT + regionFills.length;   // table lines + the pole dot + one shape per painted face
+    if (strokes.length !== LOGO.shapes.length) {
+      fail(`the logo paints ${strokes.length} drawn line(s) against a table of ${LOGO.shapes.length} (${page.mark.count} shapes in the document): a line the table draws is not in the document — SVG treats an unknown element's subtree as foreign content and drops it without a word (D118), and a line repainted as a fill is the same loss wearing a different shape`);
+    } else if (page.mark.count !== expected) {
+      fail(`the logo reports ${page.mark.count} shape(s) in the document; the table's ${LOGO.shapes.length} lines, the pole dot and ${regionFills.length} filled region(s) make ${expected} — the count does not match the drawing`);
+    } else if (regionFills.length) {
+      pass(`logo "${page.mark.name}": ${strokes.length}/${LOGO.shapes.length} drawn lines plus ${regionFills.length} filled region(s), box ${page.mark.box.width}x${page.mark.box.height} at ${page.mark.box.x0},${page.mark.box.top}`);
     } else pass(`logo "${page.mark.name}": ${page.mark.count}/${LOGO_SHAPE_COUNT} shapes in the document, box ${page.mark.box.width}x${page.mark.box.height} at ${page.mark.box.x0},${page.mark.box.top}`);
     for (const s of page.mark.shapes ?? []) {
       const c = s.paintedStroke ?? s.paintedFill;
       if (!c) { fail(`logo shape <${s.tag}>: neither stroke (${s.stroke}) nor fill (${s.fill}) painted — the shape is invisible`); continue; }
       const r = contrast(c, g);
+      const region = !s.paintedStroke && s.paintedFill && s.tag === 'path';
+      const bar = region ? '1.35' : '3.0';
       const chan = s.paintedStroke ? 'stroke' : 'fill';
+      const kind = region ? 'region' : 'line';
       const at = `${s.tag} ${s.strokeWidth} units, ${chan}`;
-      if (r < 3.0) fail(`logo shape <${at}>: ${c.join(',')} reads ${r.toFixed(2)} against the ground, under the 3.0 graphic bar (D101) — asked for stroke ${s.stroke}, fill ${s.fill}`);
-      else pass(`logo shape <${at}>: ${c.join(',')} at ${r.toFixed(2)} vs ground (bar 3.0)`);
+      if (r < bar) fail(`logo ${kind} <${at}>: ${c.join(',')} reads ${r.toFixed(2)} against the ground, under the ${bar} ${region ? 'layer' : 'graphic'} bar (D101, D499) — asked for stroke ${s.stroke}, fill ${s.fill}`);
+      else pass(`logo ${kind} <${at}>: ${c.join(',')} at ${r.toFixed(2)} vs ground (bar ${bar})`);
     }
   } else {
     note('the page report carries no logo — shape count and per-shape contrast are SKIPPED (run npm run assets:social to make one)');
@@ -417,19 +433,39 @@ export async function selfTest() {
 
     // 6. a logo shape missing from the document. This is the failure mode that produced D118 lesson 1: SVG
     // treats an unknown element's subtree as foreign content and drops it without a word, and every
-    // box-level ink measure stays green because one painted path is enough ink in the box.
+    // box-level ink measure stays green because one painted path is enough ink in the box. The shape dropped
+    // here is a LINE, so the check that catches it is the line count, not the total.
     if (!real.mark) { console.error('the page report has no logo — selftest 6/7 cannot be exercised'); }
     else {
       const dropped = JSON.parse(JSON.stringify(real));
-      dropped.mark.shapes = dropped.mark.shapes.slice(0, LOGO_SHAPE_COUNT - 1);
+      dropped.mark.shapes.splice(1, 1);                         // the far arc, a drawn line
       dropped.mark.count = dropped.mark.shapes.length;
-      cases.push(['logo missing a shape', 'public/matheapolis-social-share.jpg', dropped, /shape went missing/]);
+      cases.push(['logo missing a shape', 'public/matheapolis-social-share.jpg', dropped, /a line the table draws is not in the document/]);
 
       // 7. a logo shape painted under the graphic bar (3.0, D101). Same box, same count, same everything —
       // one stroke's colour moved a hair towards the ground. Pixels alone cannot see which shape did it.
       const faint = JSON.parse(JSON.stringify(real));
       faint.mark.shapes[0].paintedStroke = [46, 62, 50];      // ~1.1 against the card's ink ground
       cases.push(['logo shape under the graphic bar', 'public/matheapolis-social-share.jpg', faint, /under the 3.0 graphic bar/]);
+
+      // 9. a painted FACE (region) under the LAYER bar (1.35, D101 + D499). A region is not a line, so it is not
+      // held to 3.0 — it is held to 1.35 against the ground, and this plants a face that clears neither. The
+      // control that proves the bar is real: the same shape at the ground's own colour measures 1.09.
+      const face = JSON.parse(JSON.stringify(real));
+      face.mark.shapes.unshift({ tag: 'path', stroke: 'none', fill: 'oklch(0.32 0.02 85)', strokeWidth: 0,
+        paintedStroke: null, paintedFill: [34, 27, 20], d: 'M178 78 C178 106 62 106 62 78 Z' });
+      face.mark.count = face.mark.shapes.length;
+      cases.push(['logo face under the layer bar', 'public/matheapolis-social-share.jpg', face, /under the 1.35 layer bar/]);
+
+      // 10. a face added to the document while the pole dot disappeared: the count comes back to exactly the
+      // table's number, so a count-only check reads it as a clean logo. The regions are counted on their own
+      // side of the ledger precisely so this substitution cannot hide (D499).
+      const swapped = JSON.parse(JSON.stringify(real));
+      swapped.mark.shapes.unshift({ tag: 'path', stroke: 'none', fill: 'oklch(0.82 0.14 75)', strokeWidth: 0,
+        paintedStroke: null, paintedFill: [250, 183, 81], d: 'M178 78 C178 106 62 106 62 78 Z' });
+      swapped.mark.shapes = swapped.mark.shapes.slice(0, LOGO_SHAPE_COUNT);
+      swapped.mark.count = swapped.mark.shapes.length;
+      cases.push(['a face painted where a shape should be', 'public/matheapolis-social-share.jpg', swapped, /filled region\(s\) make 9|the count does not match/]);
 
       // 8. a stale artifact: the JPEG and its report agree with each other, so every pixel check above is
       // green, but the colour the report records for one run is not a token this tree declares any more.

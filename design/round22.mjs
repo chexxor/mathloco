@@ -403,7 +403,7 @@ const report = {
   coverage,
   faceSolve,
   census, censusTally,
-  shapeCountPrice: { tableShapes: LOGO.shapes.length, LOGO_SHAPE_COUNT, acceptedReportLength: LOGO.shapes.length + 1, note: 'logo-geometry.mjs zips the painted report against the table and accepts exactly table+1 (the pole dot). A planted face makes 9 and both logo probes refuse: the refusal text is recorded per row in painted[].' },
+  shapeCountPrice: { tableShapes: LOGO.shapes.length, LOGO_SHAPE_COUNT, acceptedReportLength: LOGO.shapes.length + 1, note: 'logo-geometry.mjs zips the LINE shapes against the table and accepts exactly table+1 (the pole dot); face fills are recognised as regions and counted SEPARATELY, so a row that paints a face reports 9 shapes and is still measured (D499). Before this ruling the same row was refused outright, which is why D316 priced faces and no gate could read them.' },
   control: { id: CONTROL.id, derivedFrom: 'LOGO_COLOURS in src/lib/logo.mjs' },
   lines: LINES,
   gold: {
@@ -499,5 +499,5 @@ for (const row of painted) {
 }
 const broke = painted.some((r) => r.paper.some((p) => p.error) || r.ink.some((c) => c.error)) || ctrlFail.length > 0 || !cardAvailable;
 console.log(`\nwrote ${REPORT}${SUBSET ? ' (SUBSET run — the tracked record at design/grill/round22/report.json was NOT overwritten)' : ''}; crops in ${TMP}/crop-<id>-<ground>-<w>.png`);
-console.log(`SHAPE-COUNT PRICE: ${report.shapeCountPrice.acceptedReportLength} painted shapes is all logo-geometry.mjs accepts (table ${report.shapeCountPrice.tableShapes} + the pole dot). A row that fills a face reports 9.`);
+console.log(`SHAPE-COUNT PRICE: the line zip accepts ${report.shapeCountPrice.acceptedReportLength} shapes (table ${report.shapeCountPrice.tableShapes} + the pole dot) and counts face fills separately — a row that fills a face reports 9 and is measured against both bars, not refused (D499). Face rows whose measured numbers fail a bar are named below.`);
 if (broke) { console.error('MACHINERY: at least one row failed to measure, the card document was missing, or the CONTROL row did not pass its own probes — the numbers above are incomplete'); process.exit(1); }

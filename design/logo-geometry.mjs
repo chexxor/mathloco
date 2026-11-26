@@ -33,6 +33,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { oklchFromRgb, oklchToRgb } from './grill/okcolor.mjs';   // the repo's one OKLab implementation (D101)
+import { FACES, linesOnFace, FACE_LAYER_BAR, FACE_LINE_BAR } from './logo-faces.mjs';   // face geometry, one home (D499)
+import { LOGO_SLOTS } from '../src/lib/logo.mjs';
 
 const argv = process.argv.slice(2);
 process.stdout.on('error', () => process.exit(0));      // this report gets piped into `head`; a closed pipe is not a crash
@@ -285,6 +287,21 @@ clusters.sort((a, b) => b.n - a.n);
 // accent at 30% of paper is still H 45.0, rule at 50% is still H 86.9 (node design/grill/okcolor.mjs).
 const rp = m.shapes || [];
 const roleOfShape = (s) => (s.role === 'route' ? 'route' : s.role === 'accent' ? 'accent' : 'line');
+// A FACE is a filled REGION painted under the lines, not a line: it has no slot in the logo's line table, so a
+// report that carries one used to be refused outright ("reports 9 shape(s) against a table of 8") and the round
+// could not measure it at all (D316 priced faces, no gate could read them). The fill is identified by what it IS
+// — a path with paint in and no stroke out — not by position or colour, and it is NAMED by its own path against
+// the face boundaries in design/logo-faces.mjs, the one home for face geometry. Stripping the fills leaves the
+// table's own shape list, so every line check below runs unchanged on a face-painted logo (D499).
+const isFaceFill = (s) => s.tag === 'path' && s.fill && s.fill !== 'none' && !s.strokePaints;
+const faceFills = rp.filter(isFaceFill);
+const lineShapes = rp.filter((s) => !isFaceFill(s));
+const faceNameOf = (f) => {
+  const d = String(f.d || '').replace(/\s+/g, ' ').trim();
+  if (!d) return null;
+  const hit = FACES.find((x) => String(x.d).replace(/\s+/g, ' ').trim() === d);
+  return hit ? hit.name : null;
+};
 const refs = { line: [], route: [], accent: [] };
 const paint = { line: null, route: null, accent: null };         // the exact bytes each role paints, from the report
 const paintBytes = (spec) => {
@@ -293,16 +310,16 @@ const paintBytes = (spec) => {
   const L = Number(n[0]) > 1 ? Number(n[0]) / 100 : Number(n[0]);   // the report writes 0.6, the token writes 60%
   return oklchToRgb(L, Number(n[1]), Number(n[2])).bytes;
 };
-if (rp.length === LOGO.shapes.length + 1) {
+if (lineShapes.length === LOGO.shapes.length + 1) {
   LOGO.shapes.forEach((s, i) => {
     const role = roleOfShape(s);
-    const k = rp[i].strokeContrast ?? rp[i].fillContrast;
+    const k = lineShapes[i].strokeContrast ?? lineShapes[i].fillContrast;
     if (k) refs[role].push(k);
-    const spec = rp[i].stroke && rp[i].stroke !== 'none' ? rp[i].stroke : rp[i].fill;
+    const spec = lineShapes[i].stroke && lineShapes[i].stroke !== 'none' ? lineShapes[i].stroke : lineShapes[i].fill;
     const b = paintBytes(spec);
     if (b && !paint[role]) paint[role] = b;
   });
-  const dot = rp[LOGO.shapes.length];                             // the pole dot is not in the table; it is painted
+  const dot = lineShapes[LOGO.shapes.length];                             // the pole dot is not in the table; it is painted
   const dk = dot.fillContrast ?? dot.strokeContrast;
   if (dk) refs.accent.push(dk);
   const db = paintBytes(dot.fill && dot.fill !== 'none' ? dot.fill : dot.stroke);
@@ -311,7 +328,7 @@ if (rp.length === LOGO.shapes.length + 1) {
 const medOf = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : null; };
 const kLine = medOf(refs.line), kRoute = medOf(refs.route), kAccent = medOf(refs.accent);
 if (!kLine || !kRoute) {
-  console.error(`${jsonFile} reports ${rp.length} shape(s) against a table of ${LOGO.shapes.length} — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles`);
+  console.error(`${jsonFile} reports ${lineShapes.length} drawn shape(s) plus ${faceFills.length} face fill(s) against a table of ${LOGO.shapes.length} — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles`);
   process.exit(1);
 }
 const ang = (a, b) => { const d = Math.abs(((a - b) % 360 + 360) % 360); return d > 180 ? 360 - d : d; };
@@ -326,6 +343,37 @@ if (ang(hLine, hAccent) < 20) {
   process.exit(1);
 }
 check('the roles are told apart by hue', ang(hLine, hAccent) >= 20, `the surface line paints ${paint.line.join(',')} (H ${hLine.toFixed(1)}) and the accent paints ${paint.accent.join(',')} (H ${hAccent.toFixed(1)}) — ${ang(hLine, hAccent).toFixed(1)}deg apart. ${ang(hLine, hAccent) >= 20 ? 'A reader can tell the ring from the pole.' : 'Two roles that paint the same colour are the same role: the logo would carry one figure, not two.'}`);
+
+// ---------- FACES: A REGION CARRIES THE LAYER BAR, A LINE OVER IT CARRIES THE GRAPHIC BAR ----------
+// Two bars, both already in DESIGN.md (D101), neither invented here: a filled REGION is held to **1.35** against
+// the ground it sits on, and every line drawn ON that region is held to **3.0** against the FILL — because once a
+// face is painted, the fill is the ground under the line. Which lines are on which face is measured from the
+// shapes' own geometry (`design/logo-faces.mjs`), not asserted, and each face is NAMED by its own path against the
+// face boundaries in that same file. Before this rule a face-painted report was refused by the shape-count zip,
+// so a priced face could never be measured (**D316** priced faces; nothing could read them — **S118**, **D499**).
+const facePaints = faceFills.map((f) => paintBytes(f.fill)).filter(Boolean);
+if (faceFills.length) {
+  const named = faceFills.map((f) => ({ f, name: faceNameOf(f) }));
+  check('every face fill is a region the logo geometry names', named.every((x) => x.name),
+    named.map((x) => x.name ?? 'a filled path whose `d` matches no face in design/logo-faces.mjs').join(', '));
+  const bytesOfSlot = (slot) => {
+    if (slot === 'dot') return paintBytes(lineShapes[LOGO.shapes.length].fill);
+    const r = lineShapes[LOGO_SLOTS.indexOf(slot)];
+    return paintBytes(r && (r.stroke && r.stroke !== 'none' ? r.stroke : r.fill));
+  };
+  for (const { f, name } of named) {
+    const fb = paintBytes(f.fill);
+    check(`face ${name ?? 'unnamed'} clears the ${FACE_LAYER_BAR} layer bar against its ground`, (f.fillContrast ?? 0) >= FACE_LAYER_BAR,
+      `${name ?? 'unnamed'} paints ${f.fill} on the sampled ground: measured ${(f.fillContrast ?? 0).toFixed(2)}, bar ${FACE_LAYER_BAR}`);
+    if (!name || !fb) continue;
+    const on = linesOnFace(name);
+    if (!on.length) continue;
+    const pairs = on.map((slot) => { const b = bytesOfSlot(slot); return `${slot} ${b ? contrast(b, fb).toFixed(2) : '-'}`; });
+    check(`every line drawn on face ${name} clears the ${FACE_LINE_BAR} graphic bar against the FILL`,
+      on.every((slot) => { const b = bytesOfSlot(slot); return b && contrast(b, fb) >= FACE_LINE_BAR; }),
+      `${name} fill ${fb.join(',')} vs lines on it: ${pairs.join(' | ')} (bar ${FACE_LINE_BAR})`);
+  }
+}
 
 // ---------- WHICH DECLARED SHAPE IS EACH INK PIXEL ON? ----------
 // This used to be decided by colour, and the sixth ruling is what broke it. A 1.4-unit route stroke is 1.68
@@ -364,6 +412,8 @@ shapeGeom.forEach((g, i) => { for (const p of g.pl) stamp(p[0], p[1], i, g.band)
 if (LOGO.dot) stamp(LOGO.dot.cx, LOGO.dot.cy, DOT, LOGO.dot.r + 1 / scale);   // one stamp at the centre covers the disc
 const ownerIdx = (x, y) => (x < x0 || x > x1 || y < y0 || y > y1) ? -1 : own[(y - y0) * bw + (x - x0)];
 const ownerRole = (x, y) => { const i = ownerIdx(x, y); return i === -1 ? null : i === DOT ? roleOfShape(LOGO.dot) : shapeGeom[i].role; };
+// the paint the table DECLARES for whichever shape owns this pixel — the reference a fill is compared against
+const ownerBytes = (x, y) => { const i = ownerIdx(x, y); if (i === -1) return null; return declaredBytes(i === DOT ? lineShapes[LOGO.shapes.length] : lineShapes[i]); };
 
 // what each role actually painted (median of its own pixels) — for the header line, so a reader can see the
 // calibration is the page's, and spot a role with almost no pixels in it
@@ -372,8 +422,9 @@ const inkOn = shapeGeom.map(() => []);
 const dotInk = [];
 for (const [x, y, c] of inks) {
   const i = ownerIdx(x, y);
-  if (i === DOT) { seen[roleOfShape(LOGO.dot)].push(c); dotInk.push(c); }
-  else if (i >= 0) { seen[shapeGeom[i].role].push(c); inkOn[i].push(c); }
+  const d = ownD[(y - y0) * bw + (x - x0)];
+  if (i === DOT) { seen[roleOfShape(LOGO.dot)].push(c); dotInk.push([c, d]); }
+  else if (i >= 0) { seen[shapeGeom[i].role].push(c); inkOn[i].push([c, d]); }
 }
 const anchor = (role, ref) => {
   const a = seen[role];
@@ -396,16 +447,52 @@ const anchor = (role, ref) => {
 // probe: line H86 vs 86, route H82 vs 81, accent H39 vs 36 at the widest run), and the surface and accent hues
 // are 50.4deg apart. A bar at 30 catches a repainted role and never fires on antialiasing.
 const declaredBytes = (r) => paintBytes(r && r.stroke && r.stroke !== 'none' ? r.stroke : r && r.fill);
-const medHue = (a) => { const s = a.map((c) => pol(c).h).sort((x, y) => x - y); return s.length ? s[s.length >> 1] : null; };
+// A LINE DRAWN ON A PAINTED FACE is a blend: at this logo's stroke widths (1.4 viewBox units — 1.68 device px at
+// 320px) every antialiased edge of the stroke mixes with the fill behind it, and the fill itself is ink in the
+// old sense of the word: it differs from the page ground by far more than the 24-RGB-unit ink threshold.
+// @measured 2026-11-25 by this probe on round 22's gold row (F9, north face, 320/640/1240px): the gold face read
+// as unbroken line ink across the dashed far arc, so a broken half measured solid (longest run 61.7 units against
+// a declared dash of 5), the right meridian's MEDIAN pixel read H 133.7 where the report declares H 205, and the
+// separation walk lost the two route crossings. None of that is a defect in the drawing; it is what a fill does
+// to the pixels a line probe is reading. So the probes count a pixel as a LINE's ink only when it is nearer the
+// line's own declared paint than any face fill under it, and the hue identity of a line on a fill is read off the
+// pixel farthest from the fill — the stroke's core — because that is the only pixel on the path that can still be
+// the line's own colour. No bar is lowered: 30deg is still the bar, 24 units is still the ink threshold.
+const nearerToLineThanFill = (c, b) => !facePaints.length || facePaints.every((fc) => dist3(c, fc) >= dist3(c, b));
+// HUE IS READ OFF THE STROKE'S OWN CORE, not off the whole band. The band is half the stroke plus a device px
+// of antialias slack, so on a painted face the band's median pixel is a blend of line and fill, and the pixel
+// farthest from the fill in *contrast* is not the line's colour either — it is whichever crossing ink happens to
+// sit in the band. @measured 2026-11-25 by this probe on round 22's F7 row at 640px: the right meridian's band
+// (1.169u, declared 0,119,132 H 208) contains 296 pure teal pixels and 127 pure gold face pixels, and its
+// max-contrast-vs-fill pixel is the crossing ink 23,19,12 H 81.4 sitting 0.15u from the path — the rear/front arc
+// passes through exactly the point where the meridian starts. Restricting to pixels the stroke FULLY covers
+// (distance to the path <= half the stroke - half a device px) gives median H 208.07 against a declared H 208.1,
+// and the same restriction on every other shape gives 81.4, 77.2, 81.4, 35.7 — each within 4.2deg of declared.
+// The fallback to the full band is for strokes too thin to fully cover a pixel centre (a 1.4u stroke is 1.63
+// device px at 320px): the check then keeps its old form rather than refusing the row.
+const corePad = (sw) => Math.max(0, sw / 2 - 0.5 / scale);
+// A core pixel must ALSO be nearer the line's own paint than any fill under it: a DASHED line's gaps are pure
+// fill, and they sit inside the geometric core just as much as the dashes do. @measured 2026-11-25 by this probe
+// on F3 (north face club blue) at 640px: the dashed rear arc's geometric core is 462 px, and its median hue reads
+// H 185.7 — the gap pixels, not the ink — while the core filtered to pixels nearer ink than the blue reads H 81.4,
+// exactly the declared stroke.
+const coreHue = (arr, pad, b) => {
+  const keep = b ? arr.filter((p) => nearerToLineThanFill(p[0], b)) : arr;
+  const core = keep.filter((p) => p[1] <= pad);
+  const s = (core.length >= 8 ? core : keep).map((p) => pol(p[0]).h).sort((x, y) => x - y);
+  return s.length ? s[s.length >> 1] : null;
+};
 const offPaint = [], hueSeen = [];
 for (const [i, arr] of inkOn.entries()) {
-  const b = declaredBytes(rp[i]), h = b === null ? null : pol(b).h, got = medHue(arr);
+  const b = declaredBytes(lineShapes[i]), h = b === null ? null : pol(b).h;
+  const got = coreHue(arr, corePad(LOGO.shapes[i].sw ?? 0), b);
   if (got === null) { offPaint.push(`${shapeGeom[i].role} #${i}: no ink at all on its own path`); continue; }
   hueSeen.push(`${shapeGeom[i].role}#${i} H${got.toFixed(0)}${b === null ? ' (undeclared)' : ` vs ${h.toFixed(0)}`} x${arr.length}`);
   if (b === null || arr.length < 8 || ang(got, h) > 30) offPaint.push(`${shapeGeom[i].role} #${i}: median ink on its own path is H ${got.toFixed(1)} (${arr.length} px) but the report declares ${b ? b.join(',') + ' H ' + h.toFixed(1) : 'nothing'}`);
 }
 if (LOGO.dot) {
-  const b = declaredBytes(rp[LOGO.shapes.length]), h = b === null ? null : pol(b).h, got = medHue(dotInk);
+  const b = declaredBytes(lineShapes[LOGO.shapes.length]), h = b === null ? null : pol(b).h;
+  const got = coreHue(dotInk, LOGO.dot.r - 0.5 / scale, b);
   if (got === null) offPaint.push('the pole dot: no ink inside it');
   else {
     hueSeen.push(`dot H${got.toFixed(0)} vs ${h === null ? '?' : h.toFixed(0)} x${dotInk.length}`);
@@ -421,7 +508,7 @@ function runs(vy, role) {
   const out = []; let run = null;
   for (let x = x0; x <= x1; x++) {
     const c = at(x, y);
-    if (dist3(c, ground) > 24 && ownerRole(x, y) === role) { if (run) run.x1 = x; else run = { x0: x, x1: x }; }
+    if (dist3(c, ground) > 24 && ownerRole(x, y) === role && nearerToLineThanFill(c, ownerBytes(x, y))) { if (run) run.x1 = x; else run = { x0: x, x1: x }; }
     else if (run) { out.push(run); run = null; }
   }
   if (run) out.push(run);
@@ -434,7 +521,7 @@ function runsAtX(vx, role) {
   const out = []; let run = null;
   for (let y = y0; y <= y1; y++) {
     const c = at(x, y);
-    if (dist3(c, ground) > 24 && ownerRole(x, y) === role) { if (run) run.y1 = y; else run = { y0: y, y1: y }; }
+    if (dist3(c, ground) > 24 && ownerRole(x, y) === role && nearerToLineThanFill(c, ownerBytes(x, y))) { if (run) run.y1 = y; else run = { y0: y, y1: y }; }
     else if (run) { out.push(run); run = null; }
   }
   if (run) out.push(run);

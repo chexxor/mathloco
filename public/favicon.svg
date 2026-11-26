@@ -1,16 +1,12 @@
-<!-- The tab a visitor sees is the site's smallest rendered artifact, and it was the only one still
-     painted in a colour nothing else on the site uses: Tailwind's default blue #3b82f6 with a `white`
-     glyph (contrast 3.68, under the 4.5 text bar), sitting in the repo since the Init commit and
-     untouched by the design pass. 2026-11-14 (D310): the band's ground and the band's text. The 2026-11-14
-     palette round (D316) moved both to the adopted values — ink oklch(18.92% 0.0149 81.4) = #17130c under
-     paper oklch(97.35% 0.0139 88.7) = #faf6ec, 17.15 @measured 2026-11-14 by node scripts/check-favicon.mjs
-     (OKLab->linear sRGB, WCAG relative luminance; the same arithmetic design/grill/okcolor.mjs uses, and
-     the same pair `npm run check:contrast` asserts). rx 6 is the radius-control token, named here without its
-     double-hyphen prefix: XML 1.0 §7.4 forbids a double hyphen inside a comment, and a tab artifact is read by a
-     parser, not by a colour-literal regex — the version of this file that shipped until 2026-11-25 carried the
-     prefix and librsvg refused the document outright (D485).
-     The glyph is the club's summand, the same one the footer wordmark carries. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#17130c"/>
-  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="serif" font-size="22" font-weight="bold" fill="#faf6ec">∑</text>
+<!-- logo-tab artifact: row T1 (sphere framing, pair colour plan), ground ink, weight k=8.471 (thinnest stroke 11.01 device px at 16px), drawn from src/lib/logo.mjs by design/logo-tab.mjs, operator pick T1 (Operator ToDo 36) under ruling D498 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="117.4" height="117.46" viewBox="61.3 19.24 117.4 117.46">
+  <rect x="61.3" y="19.24" width="117.4" height="117.46" rx="22.01" fill="#17130c"/>
+  <circle cx="120" cy="78" r="58" fill="none" stroke="#faf6ec" stroke-width="11.012"/>
+  <path d="M62 78 C62 50, 178 50, 178 78" fill="none" stroke="#faf6ec" stroke-width="11.012" stroke-dasharray="42.36 33.88"/>
+  <path d="M62 78 C62 106, 178 106, 178 78" fill="none" stroke="#faf6ec" stroke-width="11.012"/>
+  <path d="M94 97 C94 67.14, 105.64 34.43, 120 23.94" fill="none" stroke="#faf6ec" stroke-width="11.859"/>
+  <path d="M146 97 C146 67.14, 134.36 34.43, 120 23.94" fill="none" stroke="#faf6ec" stroke-width="11.859"/>
+  <path d="M99.9 98 L99.9 92 L94 91" fill="none" stroke="#faf6ec" stroke-width="11.859"/>
+  <path d="M140.1 98 L140.1 92 L146 91" fill="none" stroke="#faf6ec" stroke-width="11.859"/>
+  <circle cx="120" cy="23.94" r="4" fill="#faf6ec" stroke="none"/>
 </svg>

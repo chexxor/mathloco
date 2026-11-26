@@ -40,7 +40,7 @@
 // 0.3621 r, so the axis stands 21.23 deg out of the screen plane) — and `assertAreas()` refuses the round if the
 // two disagree past 2%. A face whose stated geometry does not survive its own measurement is the defect this
 // repo calls a claim without a probe.
-import { LOGO } from '../src/lib/logo.mjs';
+import { LOGO, LOGO_SLOTS } from '../src/lib/logo.mjs';
 
 // The ring is a shape in the table, not a key on it: read it by slot so a change to the circle moves the faces
 // with it rather than leaving this file holding a second radius.
@@ -316,3 +316,68 @@ export const FACE_GEOMETRY = {
   samplesPerCubic: SAMPLES,
   arcFitConstant: +K.toFixed(6),
 };
+
+// ---------- WHICH DRAWN LINES SIT ON WHICH FACE ----------
+// One home for the rule, because two consumers need the same answer: `round22.mjs` prices the colour window and
+// `logo-geometry.mjs` measures a painted logo. A fill changes the bar a line is held to ONLY where the line
+// actually sits on the fill, so the answer is sampled from the shapes' own geometry rather than asserted:
+// strictly inside the face, or within 1.2 viewBox units of its edge (half a 1.4-unit stroke plus slack — ink
+// straddling the boundary is half on it). @measured 2026-11-25 (Linux native, Node 24.22.1) by this probe.
+export const COVER_SAMPLES = 160, ON_EDGE = 1.2;
+const sampleShape = (slot) => {
+  const sh = slot === 'dot' ? LOGO.dot : LOGO.shapes.find((s) => s.slot === slot);
+  if (!sh) throw new Error(`logo-faces: the table has no shape for slot "${slot}"`);
+  if (sh.tag === 'circle') {
+    const pts = [[sh.cx, sh.cy]];
+    for (let i = 0; i < COVER_SAMPLES; i++) { const a = 2 * Math.PI * i / COVER_SAMPLES; pts.push([sh.cx + sh.r * Math.cos(a), sh.cy + sh.r * Math.sin(a)]); }
+    return pts;
+  }
+  const nums = sh.d.match(/-?\d+(\.\d+)?/g).map(Number);
+  const cmds = [...sh.d.matchAll(/[MLC]/g)].map((m) => m[0]);
+  const pts = [[nums[0], nums[1]]];
+  let i = 2;
+  for (let c = 1; c < cmds.length; c++) {
+    if (cmds[c] === 'L') { pts.push([nums[i++], nums[i++]]); continue; }
+    const p0 = pts[pts.length - 1], c1 = [nums[i++], nums[i++]], c2 = [nums[i++], nums[i++]], p3 = [nums[i++], nums[i++]];
+    for (let s = 1; s <= COVER_SAMPLES; s++) {
+      const t = s / COVER_SAMPLES, u = 1 - t;
+      pts.push([u ** 3 * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t ** 3 * p3[0],
+                u ** 3 * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t ** 3 * p3[1]]);
+    }
+  }
+  return pts;
+};
+const inPoly = (pt, poly) => {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+const distToPoly = (pt, poly) => {
+  let best = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [ax, ay] = poly[j], [bx, by] = poly[i];
+    const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+    const t = L2 ? Math.max(0, Math.min(1, ((pt[0] - ax) * dx + (pt[1] - ay) * dy) / L2)) : 0;
+    best = Math.min(best, Math.hypot(pt[0] - (ax + t * dx), pt[1] - (ay + t * dy)));
+  }
+  return best;
+};
+export const COVERAGE = Object.fromEntries(FACES.map((f) => {
+  const poly = facePolygon(f.name);
+  return [f.name, Object.fromEntries(LOGO_SLOTS.map((slot) => {
+    const pts = sampleShape(slot);
+    let inside = 0, on = 0;
+    for (const p of pts) { if (inPoly(p, poly)) inside++; else if (distToPoly(p, poly) <= ON_EDGE) on++; }
+    return [slot, { frac: +((inside + on) / pts.length).toFixed(3), inside: +(inside / pts.length).toFixed(3), onEdge: +(on / pts.length).toFixed(3) }];
+  }))];
+}));
+// A shape that even touches the fill is drawn ON it, so it owes the fill the graphic bar (3.0, D101).
+export const linesOnFace = (face) => LOGO_SLOTS.filter((s) => (COVERAGE[face] ?? {})[s]?.frac >= 0.25);
+
+// A face is a REGION, not a line: it carries the LAYER bar against its ground, and every line drawn over it
+// carries the GRAPHIC bar against the FILL. Both numbers come from DESIGN.md's own bars, not from a new rule.
+export const FACE_LAYER_BAR = 1.35;      // D101
+export const FACE_LINE_BAR = 3.0;       // D101

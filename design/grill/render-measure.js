@@ -461,6 +461,12 @@
           ? cs.strokeDasharray.split(/[\s,]+/).map((v) => +(parseFloat(v) * (scale || 0)).toFixed(2)) : null,
         strokeContrast: sc && opaque(sc) && opaque(ground) ? ratio(sc, ground) : null,
         fillContrast: fc && opaque(fc) && opaque(ground) ? ratio(fc, ground) : null,
+        // A FILLED region has no role in the logo's line table, so the only way to know WHICH region it is
+        // without guessing is its own path. Round 22 paints faces and logo-geometry.mjs has to say which face
+        // each fill is before it can hold it to the layer bar; a fill matched by position or by colour would be
+        // a guess (D316 is exactly the failure that guessing about faces produced). Truncated the same way cls
+        // is, so the report stays a readable size.
+        d: (el.getAttribute('d') || '').replace(/\s+/g, ' ').trim().slice(0, 400),
         cls: (el.getAttribute('class') || '').slice(0, 60),
       };
     });

@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-11-25 17:51",
+ "measuredAt": "2026-11-26 08:24",
  "widths": [
   320,
   640,
@@ -1716,7 +1716,7 @@
   "tableShapes": 7,
   "LOGO_SHAPE_COUNT": 8,
   "acceptedReportLength": 8,
-  "note": "logo-geometry.mjs zips the painted report against the table and accepts exactly table+1 (the pole dot). A planted face makes 9 and both logo probes refuse: the refusal text is recorded per row in painted[]."
+  "note": "logo-geometry.mjs zips the LINE shapes against the table and accepts exactly table+1 (the pole dot); face fills are recognised as regions and counted SEPARATELY, so a row that paints a face reports 9 shapes and is still measured (D499). Before this ruling the same row was refused outright, which is why D316 priced faces and no gate could read them."
  },
  "control": {
   "id": "C0",
@@ -4101,8 +4101,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F1-320.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4190,8 +4189,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F1-640.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4279,8 +4277,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F1-1240.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4351,8 +4348,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F1.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4445,8 +4441,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F2-320.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4534,8 +4529,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F2-640.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4623,8 +4617,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F2-1240.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4695,8 +4688,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F2.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4789,8 +4781,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F3-320.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4878,8 +4869,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F3-640.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -4967,8 +4957,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F3-1240.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5039,8 +5028,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F3.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5141,7 +5129,7 @@
      ],
      "geometry": {
       "fail": true,
-      "out": ".design/tmp-round22/hero-F4-320.json reports 10 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "out": ""
      },
      "pixels": {
       "ok": true
@@ -5236,8 +5224,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F4-640.json reports 10 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5332,8 +5319,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F4-1240.json reports 10 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5409,8 +5395,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F4.json reports 10 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5503,8 +5488,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F5-320.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5592,8 +5576,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F5-640.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5681,8 +5664,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F5-1240.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5753,8 +5735,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F5.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5847,8 +5828,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F6-320.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -5936,8 +5916,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F6-640.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6025,8 +6004,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F6-1240.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6097,8 +6075,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F6.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6191,8 +6168,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F7-320.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6280,8 +6256,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F7-640.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6369,8 +6344,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F7-1240.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6441,8 +6415,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F7.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6542,8 +6515,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F8-320.json reports 10 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6638,8 +6610,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F8-640.json reports 10 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6734,8 +6705,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F8-1240.json reports 10 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6811,8 +6781,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F8.json reports 10 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6905,8 +6874,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F9-320.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -6994,8 +6962,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F9-640.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -7083,8 +7050,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/hero-F9-1240.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true
@@ -7155,8 +7121,7 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": ".design/tmp-round22/card-F9.json reports 9 shape(s) against a table of 7 — the painted contrasts cannot be matched to the table's roles, so the figure cannot be split into its roles"
+      "ok": true
      },
      "pixels": {
       "ok": true

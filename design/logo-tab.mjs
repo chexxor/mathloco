@@ -526,7 +526,8 @@ export async function browserFixture(svg, want) {
 // carried a comment its own parser refuses. So the artifact is generated here, from LOGO + LOGO_COLOURS, and the
 // check is "run the generator again and compare bytes" — a defect in either the drawing or the document reds it.
 //
-//   npm run tab:emit T1 --ground paper --out .design/tmp-tab/favicon.svg
+//   npm run tab:emit -- T1 --ground paper --out .design/tmp-tab/favicon.svg   (the `--` is not decoration:
+//     npm reads `--ground` as its own flag and drops it, so without it the emitter gets positionals and refuses)
 //   npm run tab:verify public/favicon.svg
 //   npm run tab:measure public/favicon.svg --widths 16,32,48,64
 //   npm run check:tab:selftest
@@ -587,18 +588,34 @@ export function provenanceComment(row, ground, w, pick, ruling) {
   return `<!-- ${s} -->`;
 }
 
+// The ONE way an artifact is assembled: provenance line + the drawing the table declares. The CLI, the gate's
+// selftest controls and grill round 23's specimens all call this, so a specimen and a ship can never be two
+// different documents (D190: a table typed by hand drifts from the table the code solves; a document typed by
+// hand drifts the same way).
+export function emitArtifact(row, ground, pick = null, ruling = null) {
+  const r = withSolvedGold(row);
+  const w = weightFor(r, frameOf(r), r.floorPx ?? null);
+  return provenanceComment(r, ground, w, pick, ruling) + '\n' + artifactSvg(r, ground, w.k);
+}
+
 export function parseProvenance(svg) {
   const m = svg.match(/<!--\s*logo-tab artifact:[\s\S]*?-->/);
   if (!m) return null;
   const s = m[0];
-  return {
-    raw: s,
-    row: (s.match(/row ([A-Za-z0-9]+) \(/) || [])[1] ?? null,
-    ground: (s.match(/ground (paper|ink),/) || [])[1] ?? null,
-    k: (s.match(/weight k=([0-9.]+)/) || [])[1] ?? null,
-    pick: (s.match(/operator pick ([A-Za-z0-9.]+) under/) || [])[1] ?? null,
-    ruling: (s.match(/ruling (D[0-9]+)/) || [])[1] ?? null,
-  };
+    // A pick is the operator's own words - "T1 (Operator ToDo 36)" - not a bare token, so the capture runs up to
+    // the phrase that closes it rather than to a whitespace boundary. An earlier capture of `[A-Za-z0-9.]+`
+    // silently returned null for a pick containing a space or parenthesis, and rule 4 then regenerated a
+    // "specimen only" line against an artifact that names its ruling, which is a false FAIL about a file that is
+    // exactly what the instrument wrote (@caught 2026-11-25, first ship attempt).
+    const pr = s.match(/operator pick (.+?) under ruling (D[0-9]+)/);
+    return {
+      raw: s,
+      row: (s.match(/row ([A-Za-z0-9]+) \(/) || [])[1] ?? null,
+      ground: (s.match(/ground (paper|ink),/) || [])[1] ?? null,
+      k: (s.match(/weight k=([0-9.]+)/) || [])[1] ?? null,
+      pick: pr ? pr[1] : null,
+      ruling: pr ? pr[2] : null,
+    };
 }
 
 // A hand-copied tab can carry any comment it likes; it cannot carry the table. The artifact must paint exactly
@@ -694,8 +711,10 @@ export async function tabFindings(svgPath) {
   const findings = [];
 
   // 1. a renderer must accept it (D485: four colour rules printed PASS on a document librsvg refuses).
+  // `never parses` is the phrase check:favicon:selftest names this defect with; it is in the sentence here so a
+  // change in the wording cannot leave a planting expecting a phrase the gate no longer prints.
   try { await sharp(Buffer.from(svg)).metadata(); }
-  catch (e) { findings.push(`${svgPath} is not a document a renderer will load: ${e.message}`); }
+  catch (e) { findings.push(`${svgPath} never parses: a renderer refuses it (${e.message}) — a colour literal in a document a parser refuses paints nothing (rule 1, D485)`); }
 
   // 2. no comment a parser refuses, and no comment at all other than the provenance one.
   const faults = xmlCommentFaults(svg);
@@ -766,6 +785,23 @@ export async function measureArtifact(svgPath, widths = [16, 32, 48, 64]) {
 
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 12);
 
+// npm swallows `--flag value` pairs that follow the script name (they become npm's own options), so a stray
+// positional reaching the emitter means the invocation lost a flag. A dropped `--ground` is worse than an error:
+// the emitter would silently write the default ground. Walk the argv, skip every known flag's value, and report
+// whatever is left over. @caught 2026-11-25: `npm run tab:emit T1 --ground ink --out .design/x.svg` reported it had
+// written `.design/tmp-tab/favicon-T1-paper.svg` - row T1, ground paper, a path nobody asked for.
+const EMIT_FLAGS = ['emit', 'ground', 'out', 'pick', 'ruling'];
+function strayPositionals(argv, id) {
+  const out = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith('--')) { if (a !== id) out.push(a); continue; }
+    const flag = a.slice(2);
+    if (EMIT_FLAGS.includes(flag) && i + 1 < argv.length && !argv[i + 1].startsWith('--')) i++;   // consume its value
+  }
+  return out;
+}
+
 export async function main(argv = process.argv.slice(2)) {
   // flag values are read by their bare name: opt('ground') answers `--ground paper`.
   const opt = (name, dflt = null) => { const i = argv.indexOf(`--${name}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : dflt; };
@@ -777,6 +813,14 @@ export async function main(argv = process.argv.slice(2)) {
   if (argv.includes('--emit')) {
     const id = opt('emit');
     if (!id) throw new Error(`logo-tab: --emit needs a row id. The framings this instrument knows: ${TAB_ROWS.map((x) => x.id).join(', ')} (I0 is the tab as it ships and is never generated). Run --rows to see them.`);
+    // WHY THE GUARD IS HERE. `npm run tab:emit T1 --ground ink` does NOT reach this program as four flags: npm
+    // reads `--ground` and `--out` as its own options and drops them, leaving positionals (`T1 ink`), and the
+    // emitter silently used its defaults - so the documented invocation emitted a paper specimen while the operator
+    // asked for ink (@caught 2026-11-25: `npm run tab:emit T1 --ground ink --out .design/tmp-tab/T1-ink.svg` wrote
+    // `.design/tmp-tab/favicon-T1-paper.svg`, row T1, ground paper). A flag a shell silently drops is worse than a
+    // flag that errors, so a stray positional after `--emit` is refused by name with the invocation that works.
+    const stray = strayPositionals(argv, id);
+    if (stray.length) throw new Error(`row id is "${id}" but the emitter also received arguments it cannot use: ${stray.join(', ')} (npm reads --ground/--out/--pick as its own options when they follow the script name). Run: npm run tab:emit -- ${id} --ground paper|ink [--out path] [--pick <ToDo 36 option> --ruling D###]`);
     const row = tabRow(id);
     const ground = opt('ground', 'paper');
     if (!['paper', 'ink'].includes(ground)) throw new Error(`logo-tab: --ground must be paper or ink, got "${ground}"`);
@@ -829,9 +873,7 @@ async function selftest() {
   const dir = path.join('.design', 'tmp-tab-selftest');
   mkdirSync(dir, { recursive: true });
   const emit = (id, ground) => {
-    const row = tabRow(id);
-    const w = weightFor(row, frameOf(row), row.floorPx ?? null);
-    const body = provenanceComment(withSolvedGold(row), ground, w, null, null) + '\n' + artifactSvg(withSolvedGold(row), ground, w.k);
+    const body = emitArtifact(tabRow(id), ground);
     const p = path.join(dir, `tab-${id}-${ground}.svg`);
     writeFileSync(p, body);
     return { p, body };
@@ -853,8 +895,11 @@ async function selftest() {
   add2('control: G3 (gold line, candidate from the round record)', emit('G3', 'paper').body, []);
   add2('control: G4 (gold plate, candidate from the round record)', emit('G4', 'ink').body, []);
 
-  // the shipped tab: the instrument reads it and refuses it, because it is a glyph no generator can reproduce.
-  add('the shipped summand glyph has no provenance to verify', SHIPPED_TAB, ['no provenance']);
+  // THE SHIPPED TAB IS A CONTROL NOW. Before the pick it was a planting: the summand glyph carried no provenance
+  // and no generator could reproduce it. After the pick the shipped file IS the instrument's output, so the
+  // detector's clean case is the artifact the site actually serves - if a hand edit lands in public/favicon.svg
+  // later, this case is what names it (D481 §c: a control has to be the thing that ships, not an approximation).
+  add('control: the shipped tab regenerates from the instrument', SHIPPED_TAB, []);
 
   // plantings, each one the defect class the rule exists to catch.
   add2('a hand-edited stroke width', cPaper.body.replace(/stroke-width="[\d.]+"/, 'stroke-width="2.4"'), ['does not regenerate']);
@@ -886,20 +931,26 @@ async function selftest() {
   const emitExit = await main(['--emit', 'T1', '--ground', 'paper', '--out', SHIPPED_TAB]);
   const stillSame = sha(SHIPPED_TAB) === before;
 
+  // `wrong` is declared before the first assertion: an earlier draft declared it after the measure checks, so a
+  // failing measure threw a TDZ ReferenceError instead of reporting itself (@caught 2026-11-25 while re-deriving
+  // this selftest for the shipped artifact).
+  let wrong = 0;
+
   // the measure instrument: it must print real numbers for the artifact it generated, and name the line floor.
   const mLegit = await measureArtifact(cPaper.p, [16]);
   const mUntuned = await measureArtifact(emit('N0', 'ink').p, [16]);
-  // The incumbent as a CONTROL for the byte rule (D481 §c): the shipped summand is a FILL, so it has no
-  // stroke-width literal at all. `null < 1.0` is true in JS, so a measure that compares the stroke minimum
-  // without naming its own nullity would report "too thin" for a glyph that has no lines to be thin. The
-  // incumbent must clear the measured byte bar (1 fully covered pixel at 16 @measured 2026-11-25 by
-  // npm run round23) or the bar is one the tab itself fails, which makes it not a bar.
-  const mIncumbent = await measureArtifact(SHIPPED_TAB, [16]);
-  const incumbentOk = mIncumbent.rows[0].strokeMinPx === null && mIncumbent.rows[0].fullPx >= TAB_FULL_PIXEL_MIN;
-  console.log(`measure incumbent @16px: no stroke literal (${mIncumbent.rows[0].strokeMinPx}), ${mIncumbent.rows[0].fullPx} fully covered pixel(s), ${mIncumbent.rows[0].coveragePct}% coverage`);
-  if (!incumbentOk) wrong++;
+  // The shipped artifact is the byte bar's control (D481 §c): the tab gate's floor is a bar the tab itself clears,
+  // not one invented for the candidates. It was read two ways before the pick - the summand glyph has no
+  // stroke-width literal at all, so `null < 1.0` in JS would have called it "too thin", and only the measured
+  // pixel count could say whether it had bytes. Both halves are asserted now: the shipped glyph has a stroke that
+  // reaches the floor AND the pixels to prove it. A null stroke is no longer a possible reading of the shipped
+  // file, so a null here is a defect in the artifact, not a control condition.
+  const mShipped = await measureArtifact(SHIPPED_TAB, [16]);
+  const shippedOk = mShipped.rows[0].strokeMinPx !== null && mShipped.rows[0].strokeMinPx >= TAB_LINE_FLOOR_PX
+    && mShipped.rows[0].fullPx >= TAB_FULL_PIXEL_MIN;
+  console.log(`measure shipped tab @16px: thinnest line ${mShipped.rows[0].strokeMinPx} device px, ${mShipped.rows[0].fullPx} fully covered pixel(s), ${mShipped.rows[0].coveragePct}% coverage`);
+  if (!shippedOk) { wrong++; console.log('WRONG measure: the shipped tab does not clear the floor and the byte bar it enforces'); }
 
-  let wrong = 0;
   for (const [name, p, expect] of cases) {
     const got = await tabFindings(p);
     // a planting must be named; every phrase the case expects must appear somewhere in the findings (one

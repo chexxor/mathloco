@@ -951,7 +951,36 @@ against the 4.5 text bar, in the tree since the Init commit and untouched by the
 2026-11-14 by `node design/grill/okcolor.mjs` (the repo's one OKLab implementation). It now paints
 `--color-ink` (#17130c) ground with a `--color-paper` (#faf6ec) glyph, **17.15** @measured 2026-11-14 by
 `node design/grill/palette-remap.mjs`, the same pair the band and
-`::selection` use, and `rx 6` is `--radius-control`. `npm run check:favicon` asserts seven things from the committed bytes (D485 + D494): the document parses; every paint literal is an `@theme` token's bytes; the mark sits on **one** covering plate and every other literal is a line the logo's own table names for that plate (`LOGO_COLOURS`, or the `paper`/`ink` surface tokens); each line clears the **3.0 graphic bar** against its plate, and a one-line mark still clears the **4.5 text bar**; a reserved `--color-path-*` hue may name a line but never the plate; the thinnest line reaches **1.0 device px** at the 16px slot; and at least one pixel actually reaches a declared ink byte. The old rule "at most two colours" is gone - round 23 priced it head-on and the ratified row C is six paints @measured 2026-11-25 by `npm run round23` (`design/grill/round23/report.json`, row T9: exit 1, "a logo is one ground and one glyph"). A count cap also left a 3+ paint mark with **no contrast check at all**; rule 4 measures every line now. Rules 6 and 7 are calls into `design/logo-tab.mjs`, the one home for the drawing at tab size (D491), not restated numbers. `check:favicon:selftest` plants every one of those defects - a named colour, a Tailwind hex, a token the logo never paints, a line under each bar, a channel hue as the ground, a mark painted in its own ground, two grounds on one frame, no plate, a 0.14 device px line, a comment carrying a token name (the D485 defect, reproduced byte-for-byte) and a missing file - beside seven clean controls, all of them **emitted by the instrument** rather than typed @measured 2026-11-25 by `node scripts/check-favicon.mjs --selftest`: **19 cases, 0 wrong**; the gate runs in **0.18s**, its selftest **0.21s** (up from 0.11/0.13 in D485, because rules 6-7 rasterize), both in `verify`.
+`::selection` use, and `rx 6` is `--radius-control`. On **2026-11-25** the `∑` glyph that had occupied the tab since the Init
+commit was **retired**: the tab now carries the logo itself — row **T1**, the sphere letterboxed on its own
+ground — the operator's pick of Operator ToDo **36** (**S117**, **D498**). Nobody types the bytes: `npm run
+tab:emit -- T1 --ground ink --pick "T1 (Operator ToDo 36)" --ruling D498 --out public/favicon.svg` writes them
+from `LOGO` + `LOGO_COLOURS` in `design/logo-tab.mjs`, and `npm run tab:verify` regenerates the file and compares
+octets. Ink is the ground because browser chrome is usually dark and the mark reads brightest against it; the
+paper variant is emitted and measured as a specimen, so the choice is a flag, not a rewrite. `npm run
+check:favicon` asserts **nine things in two halves** (D485 + D494 + D498): the document parses; every paint
+literal is an `@theme` token's bytes; the mark sits on **one** covering plate and every other literal is a line
+the logo's own table names for that plate (`LOGO_COLOURS`, or the `paper`/`ink` surface tokens); each line clears
+the **3.0 graphic bar** against its plate, and a one-line mark still clears the **4.5 text bar**; a reserved
+`--color-path-*` hue may name a line but never the plate; the provenance comment names the row, ground and weight
+it claims; the file regenerates from the instrument byte for byte; the mark paints exactly the shapes the logo
+table declares; every line holds the graphic bar and the **1.0 device px** tab floor at the 16px slot; and at
+least one pixel actually reaches a declared ink byte. The old rule "at most two colours" is gone - round 23 priced it head-on and the ratified row C is six paints @measured 2026-11-25 by `npm run round23` (`design/grill/round23/report.json`, row T9: exit 1, "a logo is one ground and one glyph"). A count cap also left a 3+ paint mark with **no contrast check at all**; rule 4 measures every line now. Rules **1, 6, 7, 8 and 9** are calls into `design/logo-tab.mjs`, the one home for the drawing at tab size
+(D491), not restated numbers: only the instrument can know provenance, regeneration, shape roles and the pixel
+floor, and a gate that restates them is a second copy of them (S015). Rules **2, 3, 4, 5** stay in
+`scripts/check-favicon.mjs` because they read the committed palette and the plate, not the generator.
+@measured 2026-11-25 (Linux native, Node 24.22.1) by `npm run tab:measure -- public/favicon.svg --widths 16,32,64`:
+plate **117.4 x 117.46u**, paints `#17130c` / `#faf6ec`, pair contrast **17.15**; at 16px the thinnest line is
+**1.5–1.62 device px**, **186** pixels differ from the ground, **157** reach ≥3 of that pair, **55** are fully
+covered, coverage **61.33%**; 54% at 32px, 52% at 64px. `check:favicon:selftest` plants every one of those defects
+- a named colour, a Tailwind hex, a token the logo never paints, a line under each bar, a channel hue as the
+plate, a mark painted in its own ground, two grounds on one frame, no plate, a hairline under the 1.0 device px
+floor, a hand-edited stroke, a lying provenance weight, a stripped provenance line, a deleted pole dot, a
+comment carrying a token name (the D485 defect, reproduced byte-for-byte) and a missing file - beside **six**
+clean controls, every one of them **emitted by the instrument** rather than typed, the shipped tab among them
+(so a hand edit to the shipped file is itself a named failure) @measured 2026-11-25 by
+`node scripts/check-favicon.mjs --selftest`: **21 cases, 0 wrong**. `tab:verify` joins `verify` alongside them
+@measured 2026-11-25 at **0.36s** as the runner reports it.
 
 ## Graphics — the club's own diagram, drawn, one source of truth
 
