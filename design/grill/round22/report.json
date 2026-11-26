@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-11-26 12:16",
+ "measuredAt": "2026-11-26 13:51",
  "widths": [
   320,
   640,
@@ -1717,6 +1717,10 @@
   "LOGO_SHAPE_COUNT": 8,
   "acceptedReportLength": 8,
   "note": "logo-geometry.mjs zips the LINE shapes against the table and accepts exactly table+1 (the pole dot); face fills are recognised as regions and counted SEPARATELY, so a row that paints a face reports 9 shapes and is still measured (D499). Before this ruling the same row was refused outright, which is why D316 priced faces and no gate could read them."
+ },
+ "hueFloorPrice": {
+  "note": "A LINE PAINTED OVER A COLOURED FACE can fail the hue-identity rule at the 320px floor without being painted wrong, and this round says so rather than hiding it. The rule reads the MEDIAN painted hue on a shape's own path, with a 30deg bar. At 320px a 1.3-unit stroke is 1.39 device px, so most pixels on the path are PARTIAL coverage, and a partial pixel keeps the hue of whichever component is more CHROMATIC, not the thicker one: 70 % of this logo's near-black ink over club blue reads oklch H 193 because the ink has almost no chroma of its own to keep. @measured 2026-11-26 by `node design/logo-geometry.mjs .design/tmp-round22/hero-F4-320.png .design/tmp-round22/hero-F4-320.json` on row F4 (south cap + lune) at 320px: the front equator arc's band holds 88 px of EXACTLY the declared ink 23,19,12 at 0.07u from the path, 138 px of the pure fill, and a geometric core of 62 px of which only 14 are fully covered — so the median reads H 182.5 against a declared H 81.4 and the row FAILS the rule. The SAME row at 640 and 1240 passes (stroke 2.8 and 5.5 device px), and its face clears the 1.35 layer bar (1.91) with its worst line over it at 8.97. This is a property of the measuring statistic at a sub-pixel stroke width, not a colouring that cannot ship: re-ruling it is an operator act, and no bar here was lowered.",
+  "probe": "node design/logo-geometry.mjs <png> <json>"
  },
  "control": {
   "id": "C0",
@@ -5129,7 +5133,7 @@
      ],
      "geometry": {
       "fail": true,
-      "out": ""
+      "out": "  FAIL  every shape paints ink where the table draws it, in its declared hue — line #2: median ink on its own path is H 176.3 (516 px) but the report declares 23,19,12 H 81.4 || median painted hue on each shape's own path: line#0 H82 vs 81 x1051 line#1 H81 vs 81 x335 line#2 H176 vs 81 x516 route#3 H36 vs 36 x297 route#4 H208 vs 208 x295 accent#5 H36 vs 35 x49 accent#6 H36 vs 35 x49 dot H145 vs 145 x42 | LOGO GEOMETRY: 1 failure(s)"
      },
      "pixels": {
       "ok": true

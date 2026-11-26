@@ -47,6 +47,7 @@ const CENSUS = need(R.census, 'census');
 const TALLY = need(R.censusTally, 'censusTally');
 const GEOM = need(R.faceGeometry, 'faceGeometry');
 const SHAPE_PRICE = need(R.shapeCountPrice, 'shapeCountPrice');
+const HUE_FLOOR = R.hueFloorPrice || null;   // absent in a record older than this ruling; the section then says so
 const LINES = need(R.lines, 'lines');
 if (!LINES.paper || !LINES.ink) throw new Error('round22-build: the report\'s `lines` must carry both grounds');
 
@@ -233,12 +234,14 @@ const rowSection = (r) => {
 </section>`;
 };
 
-// The shape-count price: the probes' own words, quoted out of the run that was refused, not paraphrased here.
+// The shape-count price: the probes' own words, quoted out of the run, not paraphrased here.
 const refusals = [...new Set(PAINTED.flatMap((p) => [
   ...p.paper.map((x) => (!x.geometry?.ok ? x.geometry?.out : null)),
   ...(p.ink ?? []).map((x) => (!x.geometry?.ok ? x.geometry?.out : null)),
 ]).filter(Boolean))];
 const refusedIds = [...new Set(PAINTED.filter((p) => !p.paper.every((x) => x.geometry?.ok) || !(p.ink ?? []).every((x) => x.geometry?.ok)).map((p) => p.id))];
+const verdicts = PAINTED.flatMap((p) => [...p.paper, ...(p.ink ?? [])].map((x) => x.geometry)).filter(Boolean);
+const verdictPass = verdicts.filter((g) => g.ok).length;
 
 // The CONTROL is the row the report says is shipped — the round found it by matching the imported line maps against
 // LOGO_COLOURS in src/lib/logo.mjs (D481 §c), so this file does not get to name the incumbent off its own
@@ -343,9 +346,11 @@ ${goldSection}
 ${ROWS.map(rowSection).join('\n')}
 
 <h2>6. The shape-count price, in the probes' own words</h2>
-<p>This logo's gates count shapes. <code>logo-geometry.mjs</code> zips the painted report against the table and accepts exactly <strong>${SHAPE_PRICE.acceptedReportLength}</strong> \u2014 the table's ${SHAPE_PRICE.tableShapes} plus the pole dot, which is painted but not in the table. A filled face is a ninth shape, and both logo probes refuse to measure it at all. ${refusedIds.length ? `Rows ${esc(refusedIds.join(', '))} were refused in this run:` : 'No row in this run was refused, because the runner plants the face for the pixel probe and reports the refusal rather than hiding it:'}</p>
-${refusals.length ? refusals.map((q) => `<blockquote>${esc(q)}</blockquote>`).join('\n') : '<p class="meta">(no refusal text in this report \u2014 every row measured, so the price below is the standing rule rather than a fresh quote)</p>'}
-<p><strong>What this means for the ruling.</strong> "The gates went red" and "the gates need re-ruling" are different decisions, and only the second is a design choice (D479: a gate is re-derived, never bypassed). Shipping a face therefore means a new shape role in <code>src/lib/logo.mjs</code>'s table, and <code>check:logo</code> and <code>check:social</code> re-derived against it \u2014 which is a milestone, not a colour change. That is priced here so the choice is made with the cost on the table, not discovered after the pick.</p>
+<p>This logo's gates count shapes. <code>logo-geometry.mjs</code> zips the painted report against the table and accepts exactly <strong>${SHAPE_PRICE.acceptedReportLength}</strong> line shapes \u2014 the table's ${SHAPE_PRICE.tableShapes} plus the pole dot, which is painted but not in the table. ${esc(SHAPE_PRICE.note)}</p>
+<p>This run produced <strong>${verdicts.length}</strong> logo-geometry verdicts across the rows \u2014 <strong>${verdictPass} pass</strong>${refusedIds.length ? `, <strong>${verdicts.length - verdictPass} fail</strong>, on row${refusedIds.length > 1 ? 's' : ''} ${esc(refusedIds.join(', '))}` : ', none fail'}. ${refusedIds.length ? 'Those are measured failures against a bar, quoted in the probes\' own words below, not refusals to look:' : 'No row was refused and no row failed a bar: every face in this run was measured.'}</p>
+${refusals.length ? refusals.map((q) => `<blockquote>${esc(q)}</blockquote>`).join('\n') : '<p class="meta">(no failure text in this report \u2014 every row measured and every bar cleared)</p>'}
+${HUE_FLOOR ? `<p><strong>One failure shape worth naming before it is read as a colour defect.</strong> ${esc(HUE_FLOOR.note)}</p>` : '<p class="meta">(this record predates the 320px hue-floor note \u2014 re-run `node design/round22.mjs` to price it)</p>'}
+<p><strong>What this means for the ruling.</strong> "The gates went red" and "the gates need re-ruling" are different decisions, and only the second is a design choice (D479: a gate is re-derived, never bypassed). Since D499 the probes <em>measure</em> a filled face rather than refusing it, so shipping one no longer costs a new shape role in <code>src/lib/logo.mjs</code>'s table \u2014 a fill is a region, held to the layer bar (${BARS.layer}) against its ground with every line over it held to the graphic bar (${BARS.graphic}) against the FILL. What it still costs is a <strong>token per region</strong> (none of the 23 @theme colours can be reused for a face without renaming what it means, D316) and, where a bar fails, an explicit ruling about the bar rather than a quiet exception. That is priced here so the choice is made with the cost on the table, not discovered after the pick.</p>
 
 <h2>7. Coverage, the number that survives every row</h2>
 <p>The <em>at/over ${BARS.graphic}</em> column is the share of the logo's own ink whose painted pixels clear the graphic bar at that box size. Row ${esc(CONTROL_ID)} is the baseline: <strong>${covAt(CONTROL_ID, 640)}%</strong> at 640. ${ROWS.filter((r) => r.id !== CONTROL_ID && paintedRow(r.id, 'paper', 640).at30Pct !== null).map((r) => `${r.id} ${covAt(r.id, 640)}%`).join(' \u00b7 ')}. A fill that reads as a region also adds a large area of sub-bar pixels, so coverage is where a "nicer" face can quietly make the logo's own lines less legible.</p>

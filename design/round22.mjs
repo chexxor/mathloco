@@ -316,7 +316,20 @@ const txt = (args) => {
   try { return execFileSync(process.execPath, args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 180000 }); }
   catch (e) { return { __fail: true, stdout: String(e.stdout ?? ''), stderr: String(e.stderr ?? '') }; }
 };
-const refusalOf = (res) => (res.__fail ? (res.stdout + res.stderr).trim().split('\n').filter((l) => l.includes('table of') || l.includes('refuses') || l.includes('reports')).slice(0, 2).join(' | ') : null);
+const refusalOf = (res) => {
+  if (!res.__fail) return null;
+  const all = (res.stdout + res.stderr).trim().split('\n');
+  const named = all.filter((l) => l.includes('table of') || l.includes('refuses') || l.includes('reports')).slice(0, 2);
+  if (named.length) return named.join(' | ');
+  // A probe that measured the row and FAILED a bar is not a refusal, and its finding is on its own FAIL line.
+  // Falling through to "the first three lines of stdout" printed three PASS lines next to a FAIL and no reason
+  // at all - and before this branch the filter above returned the EMPTY string, which is not null, so `??` never
+  // fell back and the record stored geometry {fail:true, out:""}: a failure the specimen could not explain
+  // (@measured 2026-11-26 by this round on row F4, paper at 320px - the same class as a green set hiding a red
+  // round, D501: an instrument that prints no reason is an instrument a reader cannot check).
+  const found = all.filter((l) => /^\s*(FAIL|LOGO GEOMETRY|LOGO PIXELS)/.test(l)).slice(0, 3);
+  return found.length ? found.join(' | ') : null;
+};
 
 const painted = [];
 for (const r of priced) {
@@ -404,6 +417,10 @@ const report = {
   faceSolve,
   census, censusTally,
   shapeCountPrice: { tableShapes: LOGO.shapes.length, LOGO_SHAPE_COUNT, acceptedReportLength: LOGO.shapes.length + 1, note: 'logo-geometry.mjs zips the LINE shapes against the table and accepts exactly table+1 (the pole dot); face fills are recognised as regions and counted SEPARATELY, so a row that paints a face reports 9 shapes and is still measured (D499). Before this ruling the same row was refused outright, which is why D316 priced faces and no gate could read them.' },
+  hueFloorPrice: {
+    note: 'A LINE PAINTED OVER A COLOURED FACE can fail the hue-identity rule at the 320px floor without being painted wrong, and this round says so rather than hiding it. The rule reads the MEDIAN painted hue on a shape\'s own path, with a 30deg bar. At 320px a 1.3-unit stroke is 1.39 device px, so most pixels on the path are PARTIAL coverage, and a partial pixel keeps the hue of whichever component is more CHROMATIC, not the thicker one: 70 % of this logo\'s near-black ink over club blue reads oklch H 193 because the ink has almost no chroma of its own to keep. @measured 2026-11-26 by `node design/logo-geometry.mjs .design/tmp-round22/hero-F4-320.png .design/tmp-round22/hero-F4-320.json` on row F4 (south cap + lune) at 320px: the front equator arc\'s band holds 88 px of EXACTLY the declared ink 23,19,12 at 0.07u from the path, 138 px of the pure fill, and a geometric core of 62 px of which only 14 are fully covered — so the median reads H 182.5 against a declared H 81.4 and the row FAILS the rule. The SAME row at 640 and 1240 passes (stroke 2.8 and 5.5 device px), and its face clears the 1.35 layer bar (1.91) with its worst line over it at 8.97. This is a property of the measuring statistic at a sub-pixel stroke width, not a colouring that cannot ship: re-ruling it is an operator act, and no bar here was lowered.',
+    probe: 'node design/logo-geometry.mjs <png> <json>',
+  },
   control: { id: CONTROL.id, derivedFrom: 'LOGO_COLOURS in src/lib/logo.mjs' },
   lines: LINES,
   gold: {
@@ -473,13 +490,19 @@ for (const r of priced) {
 }
 console.log('\n=== PAINT: planted in a copy of the built page, measured by the logo probes ===');
 const ctrlRow = painted.find((r) => r.id === CONTROL.id);
-const ctrlFail = !ctrlRow ? 'was never painted (its probe rows are missing)'
+// A --only SUBSET run legitimately leaves the control row out: the control is a control only for a
+// run that measured everything the specimen claims, and a subset already cannot write the tracked
+// record (D486). It must not be reported as "the mutation is broken", and it must not print
+// "passes at every width" either - a subset never painted it. (This line crashing on a STRING's
+// missing .join is what `node design/round22.mjs --only F1` did: exit 1, no numbers, D501.)
+const ctrlSkipped = !ctrlRow && SUBSET;
+const ctrlFail = !ctrlRow ? (ctrlSkipped ? [] : ['was never painted (its probe rows are missing)'])
   : [...ctrlRow.paper.filter((p) => p.error).map((p) => `paper ${p.width}: ${p.error}`),
   ...ctrlRow.paper.filter((p) => !p.error && !p.geometry.ok).map((p) => `paper ${p.width}: logo-geometry FAIL ${p.geometry.out}`),
   ...ctrlRow.paper.filter((p) => !p.error && !p.pixels.ok).map((p) => `paper ${p.width}: logo-pixels FAIL ${p.pixels.out}`),
   ...ctrlRow.ink.filter((c) => c.error).map((c) => `card: ${c.error}`),
   ...ctrlRow.ink.filter((c) => !c.error && !c.geometry?.ok).map((c) => `card: logo-geometry FAIL ${c.geometry?.out}`)];
-console.log(`CONTROL row ${CONTROL.id} (derived from LOGO_COLOURS in src/lib/logo.mjs): ${ctrlFail.length ? ctrlFail.join('; ') : 'passes logo-geometry and logo-pixels at every width and on the card'}. ${ctrlFail.length ? 'THE MUTATION IS BROKEN: the shipped colouring does not reproduce itself, so no face price in this round is trustworthy.' : 'Every face row is a delta from this measured line.'}`);
+console.log(`CONTROL row ${CONTROL.id} (derived from LOGO_COLOURS in src/lib/logo.mjs): ${ctrlSkipped ? 'NOT MEASURED — this is a --only subset, so the control row is not in it; run without --only for the control check' : ctrlFail.length ? `${ctrlFail.join('; ')}. THE MUTATION IS BROKEN: the shipped colouring does not reproduce itself, so no face price in this round is trustworthy.` : 'passes logo-geometry and logo-pixels at every width and on the card. Every face row is a delta from this measured line.'}`);
 for (const row of painted) {
   console.log(`\n${row.id}${row.id === CONTROL.id ? ' (CONTROL)' : ''}`);
   for (const p of row.paper) {
@@ -500,4 +523,5 @@ for (const row of painted) {
 const broke = painted.some((r) => r.paper.some((p) => p.error) || r.ink.some((c) => c.error)) || ctrlFail.length > 0 || !cardAvailable;
 console.log(`\nwrote ${REPORT}${SUBSET ? ' (SUBSET run — the tracked record at design/grill/round22/report.json was NOT overwritten)' : ''}; crops in ${TMP}/crop-<id>-<ground>-<w>.png`);
 console.log(`SHAPE-COUNT PRICE: the line zip accepts ${report.shapeCountPrice.acceptedReportLength} shapes (table ${report.shapeCountPrice.tableShapes} + the pole dot) and counts face fills separately — a row that fills a face reports 9 and is measured against both bars, not refused (D499). Face rows whose measured numbers fail a bar are named below.`);
+console.log(`HUE AT THE 320 FLOOR: ${report.hueFloorPrice.note}`);
 if (broke) { console.error('MACHINERY: at least one row failed to measure, the card document was missing, or the CONTROL row did not pass its own probes — the numbers above are incomplete'); process.exit(1); }
