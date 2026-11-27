@@ -85,16 +85,14 @@ each of those and requires a named failure. Both are in `verify`.
    machine wearing a convenience hat - and, since D270, that the server is actually **live**: the gate spawns
    `astro-ls`, sends `initialize`, opens the smallest .astro in `src/`, and requires a non-empty
    `documentSymbol`. A config that reads perfectly and a server that never answers are the same defect to a
-   reader of the config only. Cost @measured 2026-11-10 by the gate itself (Linux native, node 24.22.1):
-   `check:lsp` 3.3s of work, its selftest 3.8s - spawn to `initialize` 0.6s, first `documentSymbol` 2.4s, the
-   embedded TypeScript service's warm-up. The 51ms `documentSymbol` quoted in D266 was a **warm** server inside
-   a session, and the first typescript LSP call in a session takes ~10s; the gate pays the warm-up once per run
-   instead of assuming it has already been paid.
+   reader of the config only. What the gate costs is per step in `design/gate-cost.json`, not in this file (**33b**,
+   **D503**); what this file states is the shape: the gate spawns `astro-ls` and **pays the embedded TypeScript
+   service's warm-up once per run** instead of assuming it has already been paid. The `documentSymbol` latency quoted
+   in D266 came from a **warm** server inside a session, which is exactly the number a cold gate may not borrow.
    - **The rig gates ride in their own set (S028, D291).** `check:lsp` and `check:lsp:selftest` are **not** in
      `verify`: a rig-config check proves nothing about what ships, and burying it in the deploy set makes a
      rig defect look like a product defect. `npm run verify:rig` runs them with `cost:selftest`; CI runs the
-     rig set as its own step. Cost @measured 2026-11-13 by `npm run verify:rig` (Linux native, Node 24.22.1,
-     16 CPU): 3 steps, 3.8s wall / 7.1s work.
+     rig set as its own step. Its cost per step lives in `design/gate-cost.json` (**33b**, **D503**).
    - **A second skill home exists, and it is host-local:** the vendored Cloudflare set from the
      `pi-cloudflare` pi package, at `.pi/npm/node_modules/pi-cloudflare/skills/` (`.pi/` is gitignored, so a
      fresh machine must reinstall the package to have them). 18 skills. They are **vendor** guidance, so this
@@ -120,24 +118,20 @@ each of those and requires a named failure. Both are in `verify`.
    once so you know whether the branch is green *before* you start changing it: **`npm run verify`**
    (the set lives in `scripts/gate-run.mjs`, and `node scripts/gate-run.mjs --list` prints it. It used to be
    enumerated in this file and went stale twice, so the enumeration is gone - read the list rather than trusting
-   this sentence). There are three sets (S028, D291), and **what a set holds today and what its baseline
-   holds are two different numbers — read both.** Today's run of each, @measured 2026-11-25 by the runner itself (Linux native, Node 24.22.1, 16 CPU, jobs=4, load 5.8 -> 5.9/16cpu):
-   `verify` is the deploy set, **101 steps**, 28.8s wall / **50.1s** of work; `verify:rig` is 3 steps, 4.0s wall /
-   7.6s of work (load 5.9 -> 5.7/16cpu); `verify:browser` is 10 steps, 107.7s wall / 107.7s of work (load
-   5.7 -> 4.1/16cpu). The **frozen** baselines in `design/gate-cost.json` were re-frozen **2026-11-25** off that
-   same run without `--force` - the **second** qualifying run in a row that both **started and ended at or below
-   6/16cpu**, the trigger **D443** parked (**D492** first, **D497** this time). So the bar and the set are the
-   **same 101 steps** today: deploy **101 steps / 50.1s of work / 28.8s wall**, browser **10 steps / 107.7s**, rig
-   **3 steps / 7.6s**. Earlier bars, kept for provenance because they are **different step sets** and are not
-   comparable to today's: **99 steps at 50.5s of work** (frozen 2026-11-25 at load 4.2 -> 4.8/16cpu),
-   **83 steps at 60.5s** (force-frozen 2026-11-19 at load 4.5 -> 7.0/16cpu),
-   **81 steps at 71.9s** (force-frozen 2026-11-18 at load 8.2 -> 14.2/16cpu) and **71 steps at 41.4s**
-   (frozen 2026-11-17 at load 5.2 -> 4.7/16cpu). The set grew between them - MS36's `check:token-usage` pair,
-   MS35's four gates and their selftests, `check:indexable`'s pair, and this item's `check:tab:selftest` and
-   `check:probe-paths` pair (**D496**) - so a bar moving **down** 60.5s -> 50.1s across a set that grew 83 -> 101
-   steps is a quieter rig on a bigger set, not a set that got cheaper. That is the
-   pair of figures this paragraph exists to keep apart: **read the step count with the work seconds, never either
-   alone.**
+   this sentence). There are three sets (S028, D291).
+
+   **This file carries no step count and no work-seconds for any set (@ruled 2026-11-26, Operator ToDo 33, D503).**
+   Those figures went stale within days of being written, twice, because a set changes the moment a gate lands - a
+   milestone's pair here, a selftest there - and a stale total is worse than none, because the next session reads it
+   as a fact and reasons about a set that no longer exists. The two homes for a step total are:
+   **`design/gate-cost.json`** (one entry per step: its work seconds, wall seconds, and the load the freeze was taken
+   at) and **`node .agents/skills/add-a-gate/scripts/gate-skeleton.mjs --audit`**, which reports a runner step with no
+   script behind it and a script with no reason for staying out of the set. The runner itself prints the count, the
+   wall seconds, the work seconds and the sampled load on every run, so the number you need is the number of the set
+   you just ran. Two rules survive the deletion, because they are about reading those numbers rather than about their
+   size: **a step count and its work seconds are one reading, never two** - a set that grew while its work seconds
+   fell is a quieter rig on a bigger set, not a cheaper set - and **what a set holds today and what its baseline
+   covers are two different things**, so read the baseline's own step list before calling a change a regression.
 
    It is
    one script so CI, the Cloudflare repo hook and your own shell run the identical gates - and
@@ -169,14 +163,12 @@ each of those and requires a named failure. Both are in `verify`.
    (the steps the baseline knows; new steps are listed with their cost) and **fails only when the run started
    and ended at or below 6/16cpu** - a contended rig is a WARN with the load printed, not a blocked ship step
    (D269). `npm run cost:save` refuses to freeze a baseline from a run above that load unless you pass
-   `--force` and say why. Baselines now exist per set, as `design/gate-cost.json` carries them @read 2026-11-25:
-   deploy **101 steps at 28.8s wall / 50.1s of work** frozen 2026-11-25 (load 5.8 -> 5.9/16cpu, no `--force`
-   needed), browser **10 steps at 107.7s** frozen 2026-11-25 (load 5.7 -> 4.1/16cpu), rig **3 steps at 4.0s wall /
-   7.6s of work** frozen 2026-11-25 (load 5.9 -> 5.7/16cpu). The deploy freeze covers **all 101 of the set's 101
-   steps**, per-step - including the two `check:probe-paths` steps, which a 99-step bar would have left unknown. Re-freezing needs a run that starts and ends at or below 6/16cpu, which a working session's
-   rig usually is not (2026-11-19: 4.5 -> 7.0/16cpu; 2026-11-16: 9.9 -> 16.7/16cpu) - which is why **D443**'s
-   quiet-window trigger sat un-fired for six days and why `--force` was the normal route; it has now fired twice
-   (2026-11-25, **D492** then **D497**), so a freeze is no longer an exception - it is what a quiet run does.
+   `--force` and say why. Baselines exist **per set**, one entry per step, in `design/gate-cost.json`; that file is
+   where a step's cost is recorded, and a step the baseline does not know is listed as unknown rather than folded into
+   a total. Re-freezing needs a run that starts and ends at or below 6/16cpu, which a working session's rig usually is
+   not - which is why **D443**'s quiet-window trigger sat un-fired for days and why `--force` used to be the normal
+   route. It has since fired (**D492**, **D497**), so a freeze taken without `--force` is what a quiet run does, and
+   the provenance of every freeze - which set, which load, which date - is in that file rather than in prose.
 
 5. If this session is an **operating situation a runbook covers** - deploy/bindings/secrets, a   Pages-vs-Worker mix-up, "which database is drizzle opening?", a migration that did not apply, an
    event feed that moved (a stale or duplicated meetup, a row to cancel, event art to mirror), or
@@ -272,14 +264,11 @@ Each of these paid for itself in a real session; each has a cost attached in `.n
 - **Every tool call carries a timeout, and none runs longer than 10 minutes.** The shell tool has **no
   default timeout**, so an unbounded command - a build, a browser probe, a `wrangler` call waiting on a
   network - runs until the session does. Guess the wall time first, then pass a timeout a little higher
-  than the guess, taken from **what the sets cost when run**, not from the frozen bars alone (today the two are the
-  same **101 steps**, but their work seconds need not be the same thing): measured
-  @measured 2026-11-25 by `npm run verify` / `npm run verify:rig` / `npm run verify:browser` (Linux native,
-  Node 24.22.1, 16 CPU, jobs=4, load 5.8 -> 5.9/16cpu) - deploy **101 steps** at 28.8s wall / 50.1s work, rig 3
-  steps at 4.0s / 7.6s, browser 10 steps at 107.7s / 107.7s; the frozen bars are the same 101 steps (deploy 50.1s
-  of work, rig 7.6s, browser 107.7s, re-frozen 2026-11-25 under **D443**'s rule, no `--force`, **D497**). So the honest
-  budgets are **90s rig, 180s deploy, 300s browser** - not 600s, and
-  not the 120s/180s a 40-step deploy set used to fit.
+  than the guess, taken from **what the sets cost when you run them** - the runner prints wall seconds, work seconds
+  and sampled load on every run, and `design/gate-cost.json` holds the frozen per-step figures. This file carries no
+  set-size figure at all (**33b**, **D503**), so the number you budget against is the number of the set you just ran,
+  never a number remembered from a note. The honest budgets are **90s rig, 180s deploy, 300s browser** - budgets for
+  a **whole set**, not for one step, and not 600s.
   Round up generously when the rig is loaded (a green `verify` has ended at 8.0/16cpu, D269), and when
   the command is new - an unmeasured command's timeout is a hypothesis, so give it room. If something
   genuinely cannot finish inside 600s it is not one command: run the gate steps individually, start the
