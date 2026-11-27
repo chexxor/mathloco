@@ -1,0 +1,3820 @@
+{
+ "measuredAt": "2026-11-27 02:11",
+ "ask": "operator, 2026-11-26 (Operator ToDo 35, recorded in D503 §b): \"I'd like the globe circle to be gold, though.\" … \"Applies to every surface, yes.\"",
+ "scope": "the ring is a LINE: bar 3.0 (D101), not a region's 1.35. Surfaces: the hero on paper (320/640/1240), the share card on ink (1200x630), the tab on its own plate (16/32/48/64) through scripts/check-favicon.mjs.",
+ "shipsNothing": "colour is operator-ratified (D316). Nothing gold lands in src/ by this round; the pick is Operator ToDo 38.",
+ "bars": {
+  "graphic": 3,
+  "layer": 1.35,
+  "sameColour": 0.05,
+  "probeHueTolerance": 30
+ },
+ "searchSpace": {
+  "hues": [
+   62,
+   75
+  ],
+  "chromas": [
+   0.12,
+   0.14
+  ],
+  "lFloor": 60,
+  "lFloorSource": "round 21's YELLOW_L_FLOOR (design/round21.mjs:131), carried here as GOLD_L_FLOOR — a STATED JUDGEMENT, not a ratified bar",
+  "home": "design/grill/round23-options.mjs, re-exported by round22-options.mjs and again by round24-options.mjs — one home for the gold arithmetic (D316)",
+  "family": {
+   "name": "gold",
+   "H": 75,
+   "C": 0.14,
+   "floor": 60,
+   "source": "the pair round 23's gold solve took from its own search space (design/grill/round23-options.mjs: GOLD_HUES 62/75, GOLD_CHROMAS 0.12/0.14)",
+   "floorSource": "round 21's YELLOW_L_FLOOR (design/round21.mjs:131), carried here as GOLD_L_FLOOR — a STATED JUDGEMENT, not a ratified bar",
+   "why": "the site's own warm family (accent, hue 35.7) is declared and shipped, so a warm FACE costs no token; a true gold at hue 75 does not exist in @theme, so every gold row below is priced as a candidate and refuses to ship until the operator declares it."
+  }
+ },
+ "control": {
+  "id": "R0",
+  "derivedFrom": "LOGO_COLOURS in src/lib/logo.mjs",
+  "lines": {
+   "paper": {
+    "ring": "ink",
+    "rear": "ink",
+    "front": "ink",
+    "left": "accent",
+    "right": "path-calendar",
+    "angleL": "accent-strong",
+    "angleR": "accent-strong",
+    "dot": "path-mobilizon"
+   },
+   "ink": {
+    "ring": "band-text",
+    "rear": "band-text",
+    "front": "band-text",
+    "left": "accent-on-ink",
+    "right": "path-calendar-on-ink",
+    "angleL": "accent-on-ink",
+    "angleR": "accent-on-ink",
+    "dot": "path-mobilizon-on-ink"
+   }
+  }
+ },
+ "windows": {
+  "h75c0.14-paper": {
+   "H": 75,
+   "C": 0.14,
+   "ground": "paper",
+   "bar": 3,
+   "window": {
+    "lo": 1,
+    "hi": 65.5,
+    "n": 130,
+    "gold": {
+     "lo": 60,
+     "hi": 65.5
+    },
+    "take": 65.5,
+    "takeWhy": "L 65.5 — the PALEST lightness that still clears 3 against paper, i.e. the most gold-shaped colour the bar allows (the gold-ness floor L 60 sits inside the window at 60)"
+   }
+  },
+  "h75c0.14-ink": {
+   "H": 75,
+   "C": 0.14,
+   "ground": "ink",
+   "bar": 3,
+   "window": {
+    "lo": 50,
+    "hi": 99,
+    "n": 99,
+    "gold": {
+     "lo": 60,
+     "hi": 99
+    },
+    "take": 60,
+    "takeWhy": "L 60 — the DEEPEST lightness at or above the gold-ness floor (the window runs to 50; the floor 60 is the binding end on a dark ground)"
+   }
+  },
+  "h62c0.14-paper": {
+   "H": 62,
+   "C": 0.14,
+   "ground": "paper",
+   "bar": 3,
+   "window": {
+    "lo": 1,
+    "hi": 65.5,
+    "n": 130,
+    "gold": {
+     "lo": 60,
+     "hi": 65.5
+    },
+    "take": 65.5,
+    "takeWhy": "L 65.5 — the PALEST lightness that still clears 3 against paper, i.e. the most gold-shaped colour the bar allows (the gold-ness floor L 60 sits inside the window at 60)"
+   }
+  },
+  "h62c0.14-ink": {
+   "H": 62,
+   "C": 0.14,
+   "ground": "ink",
+   "bar": 3,
+   "window": {
+    "lo": 50.5,
+    "hi": 99,
+    "n": 98,
+    "gold": {
+     "lo": 60,
+     "hi": 99
+    },
+    "take": 60,
+    "takeWhy": "L 60 — the DEEPEST lightness at or above the gold-ness floor (the window runs to 50.5; the floor 60 is the binding end on a dark ground)"
+   }
+  }
+ },
+ "candidates": {
+  "h75c0.14-paper": {
+   "name": "gold-line",
+   "spec": "oklch(65.5% 0.14 75)",
+   "bytes": [
+    194,
+    130,
+    0
+   ],
+   "declaredBy": "design/round24.mjs lineWindow",
+   "window": {
+    "lo": 1,
+    "hi": 65.5,
+    "n": 130,
+    "gold": {
+     "lo": 60,
+     "hi": 65.5
+    },
+    "take": 65.5,
+    "takeWhy": "L 65.5 — the PALEST lightness that still clears 3 against paper, i.e. the most gold-shaped colour the bar allows (the gold-ness floor L 60 sits inside the window at 60)"
+   }
+  },
+  "h75c0.14-ink": {
+   "name": "gold-line-on-ink",
+   "spec": "oklch(60.0% 0.14 75)",
+   "bytes": [
+    176,
+    113,
+    0
+   ],
+   "declaredBy": "design/round24.mjs lineWindow",
+   "window": {
+    "lo": 50,
+    "hi": 99,
+    "n": 99,
+    "gold": {
+     "lo": 60,
+     "hi": 99
+    },
+    "take": 60,
+    "takeWhy": "L 60 — the DEEPEST lightness at or above the gold-ness floor (the window runs to 50; the floor 60 is the binding end on a dark ground)"
+   }
+  },
+  "h62c0.14-paper": {
+   "name": "gold-line-h62",
+   "spec": "oklch(65.5% 0.14 62)",
+   "bytes": [
+    204,
+    122,
+    32
+   ],
+   "declaredBy": "design/round24.mjs lineWindow",
+   "window": {
+    "lo": 1,
+    "hi": 65.5,
+    "n": 130,
+    "gold": {
+     "lo": 60,
+     "hi": 65.5
+    },
+    "take": 65.5,
+    "takeWhy": "L 65.5 — the PALEST lightness that still clears 3 against paper, i.e. the most gold-shaped colour the bar allows (the gold-ness floor L 60 sits inside the window at 60)"
+   }
+  },
+  "h62c0.14-ink": {
+   "name": "gold-line-on-ink-h62",
+   "spec": "oklch(60.0% 0.14 62)",
+   "bytes": [
+    186,
+    105,
+    0
+   ],
+   "declaredBy": "design/round24.mjs lineWindow",
+   "window": {
+    "lo": 50.5,
+    "hi": 99,
+    "n": 98,
+    "gold": {
+     "lo": 60,
+     "hi": 99
+    },
+    "take": 60,
+    "takeWhy": "L 60 — the DEEPEST lightness at or above the gold-ness floor (the window runs to 50.5; the floor 60 is the binding end on a dark ground)"
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "R0",
+   "label": "the shipped colouring (row C) — the CONTROL, painted as the site has it",
+   "reading": "the ring is `ink` on paper and `band-text` on ink: the sphere outline is the same colour as every other surface line, so the figure carries no second colour on its body at all. Everything below is priced against this row, and a candidate that cannot reproduce it measures nothing (D481 §c).",
+   "slots": [],
+   "kind": null,
+   "family": null,
+   "control": true,
+   "grounds": {
+    "paper": {
+     "map": {
+      "ring": "ink",
+      "rear": "ink",
+      "front": "ink",
+      "left": "accent",
+      "right": "path-calendar",
+      "angleL": "accent-strong",
+      "angleR": "accent-strong",
+      "dot": "path-mobilizon"
+     },
+     "paints": [],
+     "distinctPaints": 5,
+     "newTokens": 0,
+     "tokenNames": [],
+     "mapSpecs": {
+      "ring": "oklch(18.92% 0.0149 81.4)",
+      "rear": "oklch(18.92% 0.0149 81.4)",
+      "front": "oklch(18.92% 0.0149 81.4)",
+      "left": "oklch(50.57% 0.1321 35.7)",
+      "right": "oklch(51% 0.11 205)",
+      "angleL": "oklch(42.22% 0.109 35.35)",
+      "angleR": "oklch(42.22% 0.109 35.35)",
+      "dot": "oklch(51% 0.11 145)"
+     }
+    },
+    "ink": {
+     "map": {
+      "ring": "band-text",
+      "rear": "band-text",
+      "front": "band-text",
+      "left": "accent-on-ink",
+      "right": "path-calendar-on-ink",
+      "angleL": "accent-on-ink",
+      "angleR": "accent-on-ink",
+      "dot": "path-mobilizon-on-ink"
+     },
+     "paints": [],
+     "distinctPaints": 4,
+     "newTokens": 0,
+     "tokenNames": [],
+     "mapSpecs": {
+      "ring": "oklch(96% 0.012 88)",
+      "rear": "oklch(96% 0.012 88)",
+      "front": "oklch(96% 0.012 88)",
+      "left": "oklch(66% 0.10 35.7)",
+      "right": "oklch(64% 0.11 205)",
+      "angleL": "oklch(66% 0.10 35.7)",
+      "angleR": "oklch(66% 0.10 35.7)",
+      "dot": "oklch(64% 0.11 145)"
+     }
+    }
+   }
+  },
+  {
+   "id": "R1",
+   "label": "the ring in the site's own warm family (`accent` / `accent-on-ink`) — costs NO new token",
+   "reading": "the cheapest reading of \"gold\": the role called `gold` before D316 renamed it is `--color-accent`, already painted by the left meridian. It costs no token, and it is the option most likely to fail on arithmetic rather than taste — the warm token is under the graphic bar on the ink ground, and it puts the sphere's outline and one meridian in the same colour, which under Byrne's rule says they are the same kind of line (D481).",
+   "slots": [
+    "ring"
+   ],
+   "kind": "warm",
+   "family": null,
+   "control": false,
+   "grounds": {
+    "paper": {
+     "map": {
+      "ring": "accent",
+      "rear": "ink",
+      "front": "ink",
+      "left": "accent",
+      "right": "path-calendar",
+      "angleL": "accent-strong",
+      "angleR": "accent-strong",
+      "dot": "path-mobilizon"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(50.57% 0.1321 35.7)",
+       "paintAs": "--color-accent",
+       "vsGround": 5.77,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "left",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(50.57% 0.1321 35.7)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Target red #CC0000",
+       "brandDist": 0.091,
+       "sameAsBrand": false,
+       "nearestToken": "accent",
+       "nearestTokenDist": 0
+      }
+     ],
+     "distinctPaints": 5,
+     "newTokens": 0,
+     "tokenNames": [
+      "--color-accent (already declared)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(50.57% 0.1321 35.7)",
+      "rear": "oklch(18.92% 0.0149 81.4)",
+      "front": "oklch(18.92% 0.0149 81.4)",
+      "left": "oklch(50.57% 0.1321 35.7)",
+      "right": "oklch(51% 0.11 205)",
+      "angleL": "oklch(42.22% 0.109 35.35)",
+      "angleR": "oklch(42.22% 0.109 35.35)",
+      "dot": "oklch(51% 0.11 145)"
+     }
+    },
+    "ink": {
+     "map": {
+      "ring": "accent-on-ink",
+      "rear": "band-text",
+      "front": "band-text",
+      "left": "accent-on-ink",
+      "right": "path-calendar-on-ink",
+      "angleL": "accent-on-ink",
+      "angleR": "accent-on-ink",
+      "dot": "path-mobilizon-on-ink"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(66% 0.10 35.7)",
+       "paintAs": "--color-accent-on-ink",
+       "vsGround": 5.69,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "left",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(66% 0.10 35.7)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.082,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0
+      }
+     ],
+     "distinctPaints": 4,
+     "newTokens": 0,
+     "tokenNames": [
+      "--color-accent-on-ink (already declared)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(66% 0.10 35.7)",
+      "rear": "oklch(96% 0.012 88)",
+      "front": "oklch(96% 0.012 88)",
+      "left": "oklch(66% 0.10 35.7)",
+      "right": "oklch(64% 0.11 205)",
+      "angleL": "oklch(66% 0.10 35.7)",
+      "angleR": "oklch(66% 0.10 35.7)",
+      "dot": "oklch(64% 0.11 145)"
+     }
+    }
+   }
+  },
+  {
+   "id": "R2",
+   "label": "the ring in a true gold (hue 75 C 0.14), solved per ground — one new token per ground",
+   "reading": "the operator's sentence read literally: only the globe's circle turns, the naming lines keep the Byrne row-C colours, so the notation still says which lines are which. This is the row the pick is most likely to be.",
+   "slots": [
+    "ring"
+   ],
+   "kind": "gold",
+   "family": {
+    "H": 75,
+    "C": 0.14
+   },
+   "control": false,
+   "grounds": {
+    "paper": {
+     "map": {
+      "ring": "oklch(65.5% 0.14 75)",
+      "rear": "ink",
+      "front": "ink",
+      "left": "accent",
+      "right": "path-calendar",
+      "angleL": "accent-strong",
+      "angleR": "accent-strong",
+      "dot": "path-mobilizon"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(65.5% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line",
+       "vsGround": 3,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "left",
+        "dist": 0.175,
+        "hueGap": 39,
+        "otherSpec": "oklch(50.57% 0.1321 35.7)",
+        "sameColour": false,
+        "insideProbeHueTolerance": false
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.064,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.089
+      }
+     ],
+     "distinctPaints": 6,
+     "newTokens": 1,
+     "tokenNames": [
+      "--color-gold-line (NEW: @theme declares no gold)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(65.5% 0.14 75)",
+      "rear": "oklch(18.92% 0.0149 81.4)",
+      "front": "oklch(18.92% 0.0149 81.4)",
+      "left": "oklch(50.57% 0.1321 35.7)",
+      "right": "oklch(51% 0.11 205)",
+      "angleL": "oklch(42.22% 0.109 35.35)",
+      "angleR": "oklch(42.22% 0.109 35.35)",
+      "dot": "oklch(51% 0.11 145)"
+     }
+    },
+    "ink": {
+     "map": {
+      "ring": "oklch(60.0% 0.14 75)",
+      "rear": "band-text",
+      "front": "band-text",
+      "left": "accent-on-ink",
+      "right": "path-calendar-on-ink",
+      "angleL": "accent-on-ink",
+      "angleR": "accent-on-ink",
+      "dot": "path-mobilizon-on-ink"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(60.0% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line-on-ink",
+       "vsGround": 4.59,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "left",
+        "dist": 0.107,
+        "hueGap": 39,
+        "otherSpec": "oklch(66% 0.10 35.7)",
+        "sameColour": false,
+        "insideProbeHueTolerance": false
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.102,
+       "sameAsBrand": false,
+       "nearestToken": "rule",
+       "nearestTokenDist": 0.101
+      }
+     ],
+     "distinctPaints": 5,
+     "newTokens": 1,
+     "tokenNames": [
+      "--color-gold-line-on-ink (NEW: @theme declares no gold)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(60.0% 0.14 75)",
+      "rear": "oklch(96% 0.012 88)",
+      "front": "oklch(96% 0.012 88)",
+      "left": "oklch(66% 0.10 35.7)",
+      "right": "oklch(64% 0.11 205)",
+      "angleL": "oklch(66% 0.10 35.7)",
+      "angleR": "oklch(66% 0.10 35.7)",
+      "dot": "oklch(64% 0.11 145)"
+     }
+    }
+   }
+  },
+  {
+   "id": "R3",
+   "label": "the ring AND the pole dot in gold",
+   "reading": "gold on the two things that are not lines-with-a-name: the sphere's body and the point where the meridians meet. The dot currently carries `path-mobilizon`, a reserved join-path hue, so repainting it spends a hue the join pages use as a channel (round 3b) — that cost is printed in the row's own token table, not assumed.",
+   "slots": [
+    "ring",
+    "dot"
+   ],
+   "kind": "gold",
+   "family": {
+    "H": 75,
+    "C": 0.14
+   },
+   "control": false,
+   "grounds": {
+    "paper": {
+     "map": {
+      "ring": "oklch(65.5% 0.14 75)",
+      "rear": "ink",
+      "front": "ink",
+      "left": "accent",
+      "right": "path-calendar",
+      "angleL": "accent-strong",
+      "angleR": "accent-strong",
+      "dot": "oklch(65.5% 0.14 75)"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(65.5% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line",
+       "vsGround": 3,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "dot",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(65.5% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.064,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.089
+      },
+      {
+       "slot": "dot",
+       "spec": "oklch(65.5% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line",
+       "vsGround": 3,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "ring",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(65.5% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.064,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.089
+      }
+     ],
+     "distinctPaints": 5,
+     "newTokens": 1,
+     "tokenNames": [
+      "--color-gold-line (NEW: @theme declares no gold)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(65.5% 0.14 75)",
+      "rear": "oklch(18.92% 0.0149 81.4)",
+      "front": "oklch(18.92% 0.0149 81.4)",
+      "left": "oklch(50.57% 0.1321 35.7)",
+      "right": "oklch(51% 0.11 205)",
+      "angleL": "oklch(42.22% 0.109 35.35)",
+      "angleR": "oklch(42.22% 0.109 35.35)",
+      "dot": "oklch(65.5% 0.14 75)"
+     }
+    },
+    "ink": {
+     "map": {
+      "ring": "oklch(60.0% 0.14 75)",
+      "rear": "band-text",
+      "front": "band-text",
+      "left": "accent-on-ink",
+      "right": "path-calendar-on-ink",
+      "angleL": "accent-on-ink",
+      "angleR": "accent-on-ink",
+      "dot": "oklch(60.0% 0.14 75)"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(60.0% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line-on-ink",
+       "vsGround": 4.59,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "dot",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(60.0% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.102,
+       "sameAsBrand": false,
+       "nearestToken": "rule",
+       "nearestTokenDist": 0.101
+      },
+      {
+       "slot": "dot",
+       "spec": "oklch(60.0% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line-on-ink",
+       "vsGround": 4.59,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "ring",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(60.0% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.102,
+       "sameAsBrand": false,
+       "nearestToken": "rule",
+       "nearestTokenDist": 0.101
+      }
+     ],
+     "distinctPaints": 4,
+     "newTokens": 1,
+     "tokenNames": [
+      "--color-gold-line-on-ink (NEW: @theme declares no gold)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(60.0% 0.14 75)",
+      "rear": "oklch(96% 0.012 88)",
+      "front": "oklch(96% 0.012 88)",
+      "left": "oklch(66% 0.10 35.7)",
+      "right": "oklch(64% 0.11 205)",
+      "angleL": "oklch(66% 0.10 35.7)",
+      "angleR": "oklch(66% 0.10 35.7)",
+      "dot": "oklch(60.0% 0.14 75)"
+     }
+    }
+   }
+  },
+  {
+   "id": "R4",
+   "label": "the ring, the dot AND both right-angle marks in gold — maximum gold",
+   "reading": "the most gold the logo can carry while staying row C elsewhere. The right-angle marks are Byrne's naming device — the marks that say \"these two lines are the ones being related\" — so painting them in the sphere's colour is the option that costs the notation most, and the round prices that rather than deciding it.",
+   "slots": [
+    "ring",
+    "dot",
+    "angleL",
+    "angleR"
+   ],
+   "kind": "gold",
+   "family": {
+    "H": 75,
+    "C": 0.14
+   },
+   "control": false,
+   "grounds": {
+    "paper": {
+     "map": {
+      "ring": "oklch(65.5% 0.14 75)",
+      "rear": "ink",
+      "front": "ink",
+      "left": "accent",
+      "right": "path-calendar",
+      "angleL": "oklch(65.5% 0.14 75)",
+      "angleR": "oklch(65.5% 0.14 75)",
+      "dot": "oklch(65.5% 0.14 75)"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(65.5% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line",
+       "vsGround": 3,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "angleL",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(65.5% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.064,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.089
+      },
+      {
+       "slot": "dot",
+       "spec": "oklch(65.5% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line",
+       "vsGround": 3,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "ring",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(65.5% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.064,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.089
+      },
+      {
+       "slot": "angleL",
+       "spec": "oklch(65.5% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line",
+       "vsGround": 3,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "ring",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(65.5% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.064,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.089
+      },
+      {
+       "slot": "angleR",
+       "spec": "oklch(65.5% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line",
+       "vsGround": 3,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "ring",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(65.5% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.064,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.089
+      }
+     ],
+     "distinctPaints": 4,
+     "newTokens": 1,
+     "tokenNames": [
+      "--color-gold-line (NEW: @theme declares no gold)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(65.5% 0.14 75)",
+      "rear": "oklch(18.92% 0.0149 81.4)",
+      "front": "oklch(18.92% 0.0149 81.4)",
+      "left": "oklch(50.57% 0.1321 35.7)",
+      "right": "oklch(51% 0.11 205)",
+      "angleL": "oklch(65.5% 0.14 75)",
+      "angleR": "oklch(65.5% 0.14 75)",
+      "dot": "oklch(65.5% 0.14 75)"
+     }
+    },
+    "ink": {
+     "map": {
+      "ring": "oklch(60.0% 0.14 75)",
+      "rear": "band-text",
+      "front": "band-text",
+      "left": "accent-on-ink",
+      "right": "path-calendar-on-ink",
+      "angleL": "oklch(60.0% 0.14 75)",
+      "angleR": "oklch(60.0% 0.14 75)",
+      "dot": "oklch(60.0% 0.14 75)"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(60.0% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line-on-ink",
+       "vsGround": 4.59,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "angleL",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(60.0% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.102,
+       "sameAsBrand": false,
+       "nearestToken": "rule",
+       "nearestTokenDist": 0.101
+      },
+      {
+       "slot": "dot",
+       "spec": "oklch(60.0% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line-on-ink",
+       "vsGround": 4.59,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "ring",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(60.0% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.102,
+       "sameAsBrand": false,
+       "nearestToken": "rule",
+       "nearestTokenDist": 0.101
+      },
+      {
+       "slot": "angleL",
+       "spec": "oklch(60.0% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line-on-ink",
+       "vsGround": 4.59,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "ring",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(60.0% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.102,
+       "sameAsBrand": false,
+       "nearestToken": "rule",
+       "nearestTokenDist": 0.101
+      },
+      {
+       "slot": "angleR",
+       "spec": "oklch(60.0% 0.14 75)",
+       "paintAs": "CANDIDATE --color-gold-line-on-ink",
+       "vsGround": 4.59,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "ring",
+        "dist": 0,
+        "hueGap": 0,
+        "otherSpec": "oklch(60.0% 0.14 75)",
+        "sameColour": true,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.102,
+       "sameAsBrand": false,
+       "nearestToken": "rule",
+       "nearestTokenDist": 0.101
+      }
+     ],
+     "distinctPaints": 4,
+     "newTokens": 1,
+     "tokenNames": [
+      "--color-gold-line-on-ink (NEW: @theme declares no gold)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(60.0% 0.14 75)",
+      "rear": "oklch(96% 0.012 88)",
+      "front": "oklch(96% 0.012 88)",
+      "left": "oklch(66% 0.10 35.7)",
+      "right": "oklch(64% 0.11 205)",
+      "angleL": "oklch(60.0% 0.14 75)",
+      "angleR": "oklch(60.0% 0.14 75)",
+      "dot": "oklch(60.0% 0.14 75)"
+     }
+    }
+   }
+  },
+  {
+   "id": "R5",
+   "label": "the ring in gold at hue 62 (the other pair in the search space) — the wider hue gap",
+   "reading": "the same ask one step round the hue wheel. The ink lines sit at oklch hue 81.4, so a gold at 75 is 6.4 degrees from the colour of the meridians and a gold at 62 is 19.4: still one hue family, and the question is whether the ring should be told from the meridians by HUE at all or only by lightness.",
+   "slots": [
+    "ring"
+   ],
+   "kind": "gold",
+   "family": {
+    "H": 62,
+    "C": 0.14
+   },
+   "control": false,
+   "grounds": {
+    "paper": {
+     "map": {
+      "ring": "oklch(65.5% 0.14 62)",
+      "rear": "ink",
+      "front": "ink",
+      "left": "accent",
+      "right": "path-calendar",
+      "angleL": "accent-strong",
+      "angleR": "accent-strong",
+      "dot": "path-mobilizon"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(65.5% 0.14 62)",
+       "paintAs": "CANDIDATE --color-gold-line-h62",
+       "vsGround": 3.05,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "left",
+        "dist": 0.162,
+        "hueGap": 26,
+        "otherSpec": "oklch(50.57% 0.1321 35.7)",
+        "sameColour": false,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.042,
+       "sameAsBrand": true,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.067
+      }
+     ],
+     "distinctPaints": 6,
+     "newTokens": 1,
+     "tokenNames": [
+      "--color-gold-line-h62 (NEW: @theme declares no gold)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(65.5% 0.14 62)",
+      "rear": "oklch(18.92% 0.0149 81.4)",
+      "front": "oklch(18.92% 0.0149 81.4)",
+      "left": "oklch(50.57% 0.1321 35.7)",
+      "right": "oklch(51% 0.11 205)",
+      "angleL": "oklch(42.22% 0.109 35.35)",
+      "angleR": "oklch(42.22% 0.109 35.35)",
+      "dot": "oklch(51% 0.11 145)"
+     }
+    },
+    "ink": {
+     "map": {
+      "ring": "oklch(60.0% 0.14 62)",
+      "rear": "band-text",
+      "front": "band-text",
+      "left": "accent-on-ink",
+      "right": "path-calendar-on-ink",
+      "angleL": "accent-on-ink",
+      "angleR": "accent-on-ink",
+      "dot": "path-mobilizon-on-ink"
+     },
+     "paints": [
+      {
+       "slot": "ring",
+       "spec": "oklch(60.0% 0.14 62)",
+       "paintAs": "CANDIDATE --color-gold-line-on-ink-h62",
+       "vsGround": 4.5,
+       "clearsGraphic": true,
+       "nearestLine": {
+        "slot": "left",
+        "dist": 0.09,
+        "hueGap": 26,
+        "otherSpec": "oklch(66% 0.10 35.7)",
+        "sameColour": false,
+        "insideProbeHueTolerance": true
+       },
+       "nearestBrand": "Amazon deep orange #E47911",
+       "brandDist": 0.089,
+       "sameAsBrand": false,
+       "nearestToken": "accent-on-ink",
+       "nearestTokenDist": 0.09
+      }
+     ],
+     "distinctPaints": 5,
+     "newTokens": 1,
+     "tokenNames": [
+      "--color-gold-line-on-ink-h62 (NEW: @theme declares no gold)"
+     ],
+     "mapSpecs": {
+      "ring": "oklch(60.0% 0.14 62)",
+      "rear": "oklch(96% 0.012 88)",
+      "front": "oklch(96% 0.012 88)",
+      "left": "oklch(66% 0.10 35.7)",
+      "right": "oklch(64% 0.11 205)",
+      "angleL": "oklch(66% 0.10 35.7)",
+      "angleR": "oklch(66% 0.10 35.7)",
+      "dot": "oklch(64% 0.11 145)"
+     }
+    }
+   }
+  }
+ ],
+ "painted": [
+  {
+   "id": "R0",
+   "paper": [
+    {
+     "width": 320,
+     "shot": ".design/tmp-round24/hero-R0-320.png",
+     "rep": ".design/tmp-round24/hero-R0-320.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 1.68,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 1.68,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 1.2,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 2223,
+     "at30": 1435,
+     "at30Pct": 64.6,
+     "strongest": {
+      "c": [
+       23,
+       19,
+       12
+      ],
+      "contrast": 17.15
+     }
+    },
+    {
+     "width": 640,
+     "shot": ".design/tmp-round24/hero-R0-640.png",
+     "rep": ".design/tmp-round24/hero-R0-640.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.99,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.99,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 2.13,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5944,
+     "at30": 4541,
+     "at30Pct": 76.4,
+     "strongest": {
+      "c": [
+       25,
+       21,
+       14
+      ],
+      "contrast": 16.87
+     }
+    },
+    {
+     "width": 1240,
+     "shot": ".design/tmp-round24/hero-R0-1240.png",
+     "rep": ".design/tmp-round24/hero-R0-1240.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.19,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.19,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 1.57,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 3460,
+     "at30": 2451,
+     "at30Pct": 70.8,
+     "strongest": {
+      "c": [
+       24,
+       20,
+       13
+      ],
+      "contrast": 17.03
+     }
+    }
+   ],
+   "ink": [
+    {
+     "shot": ".design/tmp-round24/card-R0.png",
+     "rep": ".design/tmp-round24/card-R0.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "rear",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "front",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "left",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "contrast": 5.78,
+       "swDevice": 2.45,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "angleR",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "dot",
+       "contrast": 5.77,
+       "swDevice": 1.75,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5534,
+     "at30": 4359,
+     "at30Pct": 78.8,
+     "strongest": {
+      "c": [
+       242,
+       238,
+       230
+      ],
+      "contrast": 15.94
+     }
+    }
+   ]
+  },
+  {
+   "id": "R1",
+   "paper": [
+    {
+     "width": 320,
+     "shot": ".design/tmp-round24/hero-R1-320.png",
+     "rep": ".design/tmp-round24/hero-R1-320.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 5.77,
+       "swDevice": 1.56,
+       "hue": 35.7
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 1.68,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 1.68,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 1.2,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "fail": true,
+      "out": "the surface line (162,67,42 H 35.7) and the accent (126,51,32 H 35.3) are 0.4 degrees apart — the logo's roles cannot be told apart by hue, so this probe cannot tell the ring from the pole. Two roles that paint the same colour are the same role."
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 2179,
+     "at30": 1288,
+     "at30Pct": 59.1,
+     "strongest": {
+      "c": [
+       28,
+       23,
+       16
+      ],
+      "contrast": 16.49
+     }
+    },
+    {
+     "width": 640,
+     "shot": ".design/tmp-round24/hero-R1-640.png",
+     "rep": ".design/tmp-round24/hero-R1-640.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 5.77,
+       "swDevice": 2.77,
+       "hue": 35.7
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.99,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.99,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 2.13,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "fail": true,
+      "out": "the surface line (162,67,42 H 35.7) and the accent (126,51,32 H 35.3) are 0.4 degrees apart — the logo's roles cannot be told apart by hue, so this probe cannot tell the ring from the pole. Two roles that paint the same colour are the same role."
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5903,
+     "at30": 4251,
+     "at30Pct": 72,
+     "strongest": {
+      "c": [
+       25,
+       21,
+       14
+      ],
+      "contrast": 16.82
+     }
+    },
+    {
+     "width": 1240,
+     "shot": ".design/tmp-round24/hero-R1-1240.png",
+     "rep": ".design/tmp-round24/hero-R1-1240.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 5.77,
+       "swDevice": 2.04,
+       "hue": 35.7
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.19,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.19,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 1.57,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "fail": true,
+      "out": "the surface line (162,67,42 H 35.7) and the accent (126,51,32 H 35.3) are 0.4 degrees apart — the logo's roles cannot be told apart by hue, so this probe cannot tell the ring from the pole. Two roles that paint the same colour are the same role."
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 3418,
+     "at30": 2251,
+     "at30Pct": 65.9,
+     "strongest": {
+      "c": [
+       26,
+       22,
+       15
+      ],
+      "contrast": 16.7
+     }
+    }
+   ],
+   "ink": [
+    {
+     "shot": ".design/tmp-round24/card-R1.png",
+     "rep": ".design/tmp-round24/card-R1.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "contrast": 5.69,
+       "swDevice": 2.27,
+       "hue": 35.7
+      },
+      {
+       "role": "rear",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "front",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "left",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "contrast": 5.78,
+       "swDevice": 2.45,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "angleR",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "dot",
+       "contrast": 5.77,
+       "swDevice": 1.75,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "fail": true,
+      "out": "the surface line (199,123,103 H 35.5) and the accent (199,123,103 H 35.5) are 0.0 degrees apart — the logo's roles cannot be told apart by hue, so this probe cannot tell the ring from the pole. Two roles that paint the same colour are the same role."
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5465,
+     "at30": 4056,
+     "at30Pct": 74.2,
+     "strongest": {
+      "c": [
+       241,
+       237,
+       229
+      ],
+      "contrast": 15.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "paper": [
+    {
+     "width": 320,
+     "shot": ".design/tmp-round24/hero-R2-320.png",
+     "rep": ".design/tmp-round24/hero-R2-320.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 1.56,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 1.68,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 1.68,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 1.2,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 2175,
+     "at30": 928,
+     "at30Pct": 42.7,
+     "strongest": {
+      "c": [
+       27,
+       23,
+       15
+      ],
+      "contrast": 16.56
+     }
+    },
+    {
+     "width": 640,
+     "shot": ".design/tmp-round24/hero-R2-640.png",
+     "rep": ".design/tmp-round24/hero-R2-640.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 2.77,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.99,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.99,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 2.13,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5895,
+     "at30": 3677,
+     "at30Pct": 62.4,
+     "strongest": {
+      "c": [
+       24,
+       20,
+       13
+      ],
+      "contrast": 16.97
+     }
+    },
+    {
+     "width": 1240,
+     "shot": ".design/tmp-round24/hero-R2-1240.png",
+     "rep": ".design/tmp-round24/hero-R2-1240.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 2.04,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.19,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.19,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 1.57,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 3412,
+     "at30": 1804,
+     "at30Pct": 52.9,
+     "strongest": {
+      "c": [
+       26,
+       22,
+       15
+      ],
+      "contrast": 16.7
+     }
+    }
+   ],
+   "ink": [
+    {
+     "shot": ".design/tmp-round24/card-R2.png",
+     "rep": ".design/tmp-round24/card-R2.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "contrast": 4.59,
+       "swDevice": 2.27,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "front",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "left",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "contrast": 5.78,
+       "swDevice": 2.45,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "angleR",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "dot",
+       "contrast": 5.77,
+       "swDevice": 1.75,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5415,
+     "at30": 3940,
+     "at30Pct": 72.8,
+     "strongest": {
+      "c": [
+       241,
+       237,
+       229
+      ],
+      "contrast": 15.91
+     }
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "paper": [
+    {
+     "width": 320,
+     "shot": ".design/tmp-round24/hero-R3-320.png",
+     "rep": ".design/tmp-round24/hero-R3-320.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 1.56,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 1.68,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 1.68,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 1.2,
+       "hue": 75
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 2175,
+     "at30": 920,
+     "at30Pct": 42.3,
+     "strongest": {
+      "c": [
+       27,
+       23,
+       15
+      ],
+      "contrast": 16.56
+     }
+    },
+    {
+     "width": 640,
+     "shot": ".design/tmp-round24/hero-R3-640.png",
+     "rep": ".design/tmp-round24/hero-R3-640.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 2.77,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.99,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.99,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 2.13,
+       "hue": 75
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5895,
+     "at30": 3667,
+     "at30Pct": 62.2,
+     "strongest": {
+      "c": [
+       24,
+       20,
+       13
+      ],
+      "contrast": 17.01
+     }
+    },
+    {
+     "width": 1240,
+     "shot": ".design/tmp-round24/hero-R3-1240.png",
+     "rep": ".design/tmp-round24/hero-R3-1240.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 2.04,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.19,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.19,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 1.57,
+       "hue": 75
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 3412,
+     "at30": 1792,
+     "at30Pct": 52.5,
+     "strongest": {
+      "c": [
+       26,
+       22,
+       15
+      ],
+      "contrast": 16.7
+     }
+    }
+   ],
+   "ink": [
+    {
+     "shot": ".design/tmp-round24/card-R3.png",
+     "rep": ".design/tmp-round24/card-R3.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "contrast": 4.59,
+       "swDevice": 2.27,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "front",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "left",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "contrast": 5.78,
+       "swDevice": 2.45,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "angleR",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "dot",
+       "contrast": 4.59,
+       "swDevice": 1.75,
+       "hue": 75
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5415,
+     "at30": 3939,
+     "at30Pct": 72.7,
+     "strongest": {
+      "c": [
+       241,
+       237,
+       229
+      ],
+      "contrast": 15.91
+     }
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "paper": [
+    {
+     "width": 320,
+     "shot": ".design/tmp-round24/hero-R4-320.png",
+     "rep": ".design/tmp-round24/hero-R4-320.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 1.56,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 1.68,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 1.68,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 3,
+       "swDevice": 1.68,
+       "hue": 75
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 3,
+       "swDevice": 1.68,
+       "hue": 75
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 1.2,
+       "hue": 75
+      }
+     ],
+     "geometry": {
+      "fail": true,
+      "out": "the surface line (194,130,0 H 74.4) and the accent (194,130,0 H 74.4) are 0.0 degrees apart — the logo's roles cannot be told apart by hue, so this probe cannot tell the ring from the pole. Two roles that paint the same colour are the same role."
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 2175,
+     "at30": 886,
+     "at30Pct": 40.7,
+     "strongest": {
+      "c": [
+       27,
+       23,
+       15
+      ],
+      "contrast": 16.59
+     }
+    },
+    {
+     "width": 640,
+     "shot": ".design/tmp-round24/hero-R4-640.png",
+     "rep": ".design/tmp-round24/hero-R4-640.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 2.77,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.99,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.99,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 3,
+       "swDevice": 2.99,
+       "hue": 75
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 3,
+       "swDevice": 2.99,
+       "hue": 75
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 2.13,
+       "hue": 75
+      }
+     ],
+     "geometry": {
+      "fail": true,
+      "out": "the surface line (194,130,0 H 74.4) and the accent (194,130,0 H 74.4) are 0.0 degrees apart — the logo's roles cannot be told apart by hue, so this probe cannot tell the ring from the pole. Two roles that paint the same colour are the same role."
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5895,
+     "at30": 3619,
+     "at30Pct": 61.4,
+     "strongest": {
+      "c": [
+       24,
+       20,
+       13
+      ],
+      "contrast": 17.01
+     }
+    },
+    {
+     "width": 1240,
+     "shot": ".design/tmp-round24/hero-R4-1240.png",
+     "rep": ".design/tmp-round24/hero-R4-1240.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 2.04,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.19,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.19,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 3,
+       "swDevice": 2.19,
+       "hue": 75
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 3,
+       "swDevice": 2.19,
+       "hue": 75
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 3,
+       "swDevice": 1.57,
+       "hue": 75
+      }
+     ],
+     "geometry": {
+      "fail": true,
+      "out": "the surface line (194,130,0 H 74.4) and the accent (194,130,0 H 74.4) are 0.0 degrees apart — the logo's roles cannot be told apart by hue, so this probe cannot tell the ring from the pole. Two roles that paint the same colour are the same role."
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 3412,
+     "at30": 1749,
+     "at30Pct": 51.3,
+     "strongest": {
+      "c": [
+       26,
+       22,
+       15
+      ],
+      "contrast": 16.72
+     }
+    }
+   ],
+   "ink": [
+    {
+     "shot": ".design/tmp-round24/card-R4.png",
+     "rep": ".design/tmp-round24/card-R4.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "contrast": 4.59,
+       "swDevice": 2.27,
+       "hue": 75
+      },
+      {
+       "role": "rear",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "front",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "left",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "contrast": 5.78,
+       "swDevice": 2.45,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "contrast": 4.59,
+       "swDevice": 2.45,
+       "hue": 75
+      },
+      {
+       "role": "angleR",
+       "contrast": 4.59,
+       "swDevice": 2.45,
+       "hue": 75
+      },
+      {
+       "role": "dot",
+       "contrast": 4.59,
+       "swDevice": 1.75,
+       "hue": 75
+      }
+     ],
+     "geometry": {
+      "fail": true,
+      "out": "the surface line (176,113,0 H 71.1) and the accent (176,113,0 H 71.1) are 0.0 degrees apart — the logo's roles cannot be told apart by hue, so this probe cannot tell the ring from the pole. Two roles that paint the same colour are the same role."
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5415,
+     "at30": 3937,
+     "at30Pct": 72.7,
+     "strongest": {
+      "c": [
+       241,
+       237,
+       229
+      ],
+      "contrast": 15.91
+     }
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "paper": [
+    {
+     "width": 320,
+     "shot": ".design/tmp-round24/hero-R5-320.png",
+     "rep": ".design/tmp-round24/hero-R5-320.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3.05,
+       "swDevice": 1.56,
+       "hue": 62
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 1.56,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 1.68,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 1.68,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 1.68,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 1.2,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 2167,
+     "at30": 953,
+     "at30Pct": 44,
+     "strongest": {
+      "c": [
+       27,
+       23,
+       15
+      ],
+      "contrast": 16.58
+     }
+    },
+    {
+     "width": 640,
+     "shot": ".design/tmp-round24/hero-R5-640.png",
+     "rep": ".design/tmp-round24/hero-R5-640.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3.05,
+       "swDevice": 2.77,
+       "hue": 62
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.77,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.99,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.99,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.99,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 2.13,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5876,
+     "at30": 3728,
+     "at30Pct": 63.4,
+     "strongest": {
+      "c": [
+       24,
+       20,
+       13
+      ],
+      "contrast": 17
+     }
+    },
+    {
+     "width": 1240,
+     "shot": ".design/tmp-round24/hero-R5-1240.png",
+     "rep": ".design/tmp-round24/hero-R5-1240.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "tag": "circle",
+       "contrast": 3.05,
+       "swDevice": 2.04,
+       "hue": 62
+      },
+      {
+       "role": "rear",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "front",
+       "tag": "path",
+       "contrast": 17.15,
+       "swDevice": 2.04,
+       "hue": 81.4
+      },
+      {
+       "role": "left",
+       "tag": "path",
+       "contrast": 5.77,
+       "swDevice": 2.19,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "tag": "path",
+       "contrast": 4.9,
+       "swDevice": 2.19,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "angleR",
+       "tag": "path",
+       "contrast": 8.17,
+       "swDevice": 2.19,
+       "hue": 35.35
+      },
+      {
+       "role": "dot",
+       "tag": "circle",
+       "contrast": 5.09,
+       "swDevice": 1.57,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 3402,
+     "at30": 1828,
+     "at30Pct": 53.7,
+     "strongest": {
+      "c": [
+       26,
+       22,
+       15
+      ],
+      "contrast": 16.7
+     }
+    }
+   ],
+   "ink": [
+    {
+     "shot": ".design/tmp-round24/card-R5.png",
+     "rep": ".design/tmp-round24/card-R5.json",
+     "shapeCount": 8,
+     "shapes": [
+      {
+       "role": "ring",
+       "contrast": 4.5,
+       "swDevice": 2.27,
+       "hue": 62
+      },
+      {
+       "role": "rear",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "front",
+       "contrast": 16.43,
+       "swDevice": 2.27,
+       "hue": 88
+      },
+      {
+       "role": "left",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "right",
+       "contrast": 5.78,
+       "swDevice": 2.45,
+       "hue": 205
+      },
+      {
+       "role": "angleL",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "angleR",
+       "contrast": 5.69,
+       "swDevice": 2.45,
+       "hue": 35.7
+      },
+      {
+       "role": "dot",
+       "contrast": 5.77,
+       "swDevice": 1.75,
+       "hue": 145
+      }
+     ],
+     "geometry": {
+      "ok": true
+     },
+     "pixels": {
+      "ok": true
+     },
+     "inkPixels": 5419,
+     "at30": 3925,
+     "at30Pct": 72.4,
+     "strongest": {
+      "c": [
+       241,
+       237,
+       229
+      ],
+      "contrast": 15.9
+     }
+    }
+   ]
+  }
+ ],
+ "tab": {
+  "framing": {
+   "spec": {
+    "id": "T1",
+    "frame": "sphere",
+    "colours": "pair",
+    "weightAt": 16,
+    "floorPx": 1.5
+   },
+   "weight": {
+    "k": 8.471,
+    "scale": 0.1362,
+    "at": 16,
+    "floorPx": 1.5,
+    "swMin": 11.01,
+    "swMax": 11.86
+   },
+   "artifactBytesIdenticalToShipped": true
+  },
+  "shippedGate": {
+   "path": "/home/chexxor/Git/mathloco/public/favicon.svg",
+   "exit": 0,
+   "findings": [],
+   "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
+   "headline": "/home/chexxor/Git/mathloco/public/favicon.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+   "crash": null
+  },
+  "gateRulePhrase": "nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498",
+  "rows": [
+   {
+    "id": "R0",
+    "control": true,
+    "artifact": "public/favicon.svg (the shipped tab, read as the bytes it carries)",
+    "plan": {
+     "ring": "paper",
+     "rear": "paper",
+     "front": "paper",
+     "left": "paper",
+     "right": "paper",
+     "angleL": "paper",
+     "angleR": "paper",
+     "dot": "paper"
+    },
+    "hexes": [
+     "#faf6ec"
+    ],
+    "weight": {
+     "k": 8.471,
+     "scale": 0.1362,
+     "at": 16,
+     "floorPx": 1.5,
+     "swMin": 11.01,
+     "swMax": 11.86
+    },
+    "gate": {
+     "path": "/home/chexxor/Git/mathloco/public/favicon.svg",
+     "exit": 0,
+     "findings": [],
+     "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
+     "headline": "/home/chexxor/Git/mathloco/public/favicon.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+     "crash": null
+    },
+    "sizes": {
+     "16": {
+      "canvas": 16,
+      "boxPx": 256,
+      "anyPx": 186,
+      "at3Px": 157,
+      "fullPx": 55,
+      "coveragePct": 61.33,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.1362,
+       "ringDiameterPx": 15.8,
+       "strokeMinPx": 1.5,
+       "strokeMaxPx": 1.62,
+       "dotDiameterPx": 1.09,
+       "angleArmPx": 6.92,
+       "footSeparationPx": 7.08,
+       "dashOnPx": 5.77,
+       "dashOffPx": 4.62
+      }
+     },
+     "32": {
+      "canvas": 32,
+      "boxPx": 1024,
+      "anyPx": 648,
+      "at3Px": 553,
+      "fullPx": 347,
+      "coveragePct": 54,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.2724,
+       "ringDiameterPx": 31.6,
+       "strokeMinPx": 3,
+       "strokeMaxPx": 3.23,
+       "dotDiameterPx": 2.18,
+       "angleArmPx": 13.85,
+       "footSeparationPx": 14.17,
+       "dashOnPx": 11.54,
+       "dashOffPx": 9.23
+      }
+     },
+     "48": {
+      "canvas": 48,
+      "boxPx": 2304,
+      "anyPx": 1359,
+      "at3Px": 1199,
+      "fullPx": 911,
+      "coveragePct": 52.04,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.4086,
+       "ringDiameterPx": 47.4,
+       "strokeMinPx": 4.5,
+       "strokeMaxPx": 4.85,
+       "dotDiameterPx": 3.27,
+       "angleArmPx": 20.77,
+       "footSeparationPx": 21.25,
+       "dashOnPx": 17.31,
+       "dashOffPx": 13.85
+      }
+     },
+     "64": {
+      "canvas": 64,
+      "boxPx": 4096,
+      "anyPx": 2328,
+      "at3Px": 2130,
+      "fullPx": 1738,
+      "coveragePct": 52,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.5449,
+       "ringDiameterPx": 63.2,
+       "strokeMinPx": 6,
+       "strokeMaxPx": 6.46,
+       "dotDiameterPx": 4.36,
+       "angleArmPx": 27.69,
+       "footSeparationPx": 28.33,
+       "dashOnPx": 23.08,
+       "dashOffPx": 18.46
+      }
+     }
+    },
+    "survival": [
+     {
+      "slot": "ring",
+      "swDevice": 1.5,
+      "boxPx": 256,
+      "anyPx": 98,
+      "at3Px": 76,
+      "fullPx": 26,
+      "coveragePct": 29.69,
+      "maxContrast": 17.15,
+      "drawn": "stroke"
+     }
+    ]
+   },
+   {
+    "id": "R1",
+    "control": false,
+    "artifact": ".design/tmp-round24/R1.ink.svg",
+    "plan": {
+     "ring": "accent-on-ink",
+     "rear": "paper",
+     "front": "paper",
+     "left": "paper",
+     "right": "paper",
+     "angleL": "paper",
+     "angleR": "paper",
+     "dot": "paper"
+    },
+    "hexes": [
+     "#c77b67",
+     "#faf6ec"
+    ],
+    "weight": {
+     "k": 8.471,
+     "scale": 0.1362,
+     "at": 16,
+     "floorPx": 1.5,
+     "swMin": 11.01,
+     "swMax": 11.86
+    },
+    "gate": {
+     "path": "/home/chexxor/Git/mathloco/.design/tmp-round24/R1.ink.svg",
+     "exit": 0,
+     "findings": [],
+     "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
+     "headline": "/home/chexxor/Git/mathloco/.design/tmp-round24/R1.ink.svg: paints #17130c / #c77b67 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+     "crash": null
+    },
+    "sizes": {
+     "16": {
+      "canvas": 16,
+      "boxPx": 256,
+      "anyPx": 183,
+      "at3Px": 135,
+      "fullPx": 42,
+      "coveragePct": 52.73,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.1362,
+       "ringDiameterPx": 15.8,
+       "strokeMinPx": 1.5,
+       "strokeMaxPx": 1.62,
+       "dotDiameterPx": 1.09,
+       "angleArmPx": 6.92,
+       "footSeparationPx": 7.08,
+       "dashOnPx": 5.77,
+       "dashOffPx": 4.62
+      }
+     },
+     "32": {
+      "canvas": 32,
+      "boxPx": 1024,
+      "anyPx": 640,
+      "at3Px": 517,
+      "fullPx": 339,
+      "coveragePct": 50.49,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.2724,
+       "ringDiameterPx": 31.6,
+       "strokeMinPx": 3,
+       "strokeMaxPx": 3.23,
+       "dotDiameterPx": 2.18,
+       "angleArmPx": 13.85,
+       "footSeparationPx": 14.17,
+       "dashOnPx": 11.54,
+       "dashOffPx": 9.23
+      }
+     },
+     "48": {
+      "canvas": 48,
+      "boxPx": 2304,
+      "anyPx": 1347,
+      "at3Px": 1167,
+      "fullPx": 893,
+      "coveragePct": 50.65,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.4086,
+       "ringDiameterPx": 47.4,
+       "strokeMinPx": 4.5,
+       "strokeMaxPx": 4.85,
+       "dotDiameterPx": 3.27,
+       "angleArmPx": 20.77,
+       "footSeparationPx": 21.25,
+       "dashOnPx": 17.31,
+       "dashOffPx": 13.85
+      }
+     },
+     "64": {
+      "canvas": 64,
+      "boxPx": 4096,
+      "anyPx": 2313,
+      "at3Px": 2057,
+      "fullPx": 1721,
+      "coveragePct": 50.22,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.5449,
+       "ringDiameterPx": 63.2,
+       "strokeMinPx": 6,
+       "strokeMaxPx": 6.46,
+       "dotDiameterPx": 4.36,
+       "angleArmPx": 27.69,
+       "footSeparationPx": 28.33,
+       "dashOnPx": 23.08,
+       "dashOffPx": 18.46
+      }
+     }
+    },
+    "survival": [
+     {
+      "slot": "ring",
+      "swDevice": 1.5,
+      "boxPx": 256,
+      "anyPx": 95,
+      "at3Px": 56,
+      "fullPx": 28,
+      "coveragePct": 21.88,
+      "maxContrast": 8.34,
+      "drawn": "stroke"
+     }
+    ]
+   },
+   {
+    "id": "R2",
+    "control": false,
+    "artifact": ".design/tmp-round24/R2.ink.svg",
+    "plan": {
+     "ring": "gold-line-on-ink",
+     "rear": "paper",
+     "front": "paper",
+     "left": "paper",
+     "right": "paper",
+     "angleL": "paper",
+     "angleR": "paper",
+     "dot": "paper"
+    },
+    "hexes": [
+     "#b07100",
+     "#faf6ec"
+    ],
+    "weight": {
+     "k": 8.471,
+     "scale": 0.1362,
+     "at": 16,
+     "floorPx": 1.5,
+     "swMin": 11.01,
+     "swMax": 11.86
+    },
+    "gate": {
+     "path": "/home/chexxor/Git/mathloco/.design/tmp-round24/R2.ink.svg",
+     "exit": 1,
+     "findings": [
+      "/home/chexxor/Git/mathloco/.design/tmp-round24/R2.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
+      "/home/chexxor/Git/mathloco/.design/tmp-round24/R2.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
+     ],
+     "pass": "",
+     "headline": "/home/chexxor/Git/mathloco/.design/tmp-round24/R2.ink.svg: paints #17130c / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+     "crash": null
+    },
+    "sizes": {
+     "16": {
+      "canvas": 16,
+      "boxPx": 256,
+      "anyPx": 183,
+      "at3Px": 131,
+      "fullPx": 41,
+      "coveragePct": 51.17,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.1362,
+       "ringDiameterPx": 15.8,
+       "strokeMinPx": 1.5,
+       "strokeMaxPx": 1.62,
+       "dotDiameterPx": 1.09,
+       "angleArmPx": 6.92,
+       "footSeparationPx": 7.08,
+       "dashOnPx": 5.77,
+       "dashOffPx": 4.62
+      }
+     },
+     "32": {
+      "canvas": 32,
+      "boxPx": 1024,
+      "anyPx": 640,
+      "at3Px": 506,
+      "fullPx": 342,
+      "coveragePct": 49.41,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.2724,
+       "ringDiameterPx": 31.6,
+       "strokeMinPx": 3,
+       "strokeMaxPx": 3.23,
+       "dotDiameterPx": 2.18,
+       "angleArmPx": 13.85,
+       "footSeparationPx": 14.17,
+       "dashOnPx": 11.54,
+       "dashOffPx": 9.23
+      }
+     },
+     "48": {
+      "canvas": 48,
+      "boxPx": 2304,
+      "anyPx": 1347,
+      "at3Px": 1152,
+      "fullPx": 896,
+      "coveragePct": 50,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.4086,
+       "ringDiameterPx": 47.4,
+       "strokeMinPx": 4.5,
+       "strokeMaxPx": 4.85,
+       "dotDiameterPx": 3.27,
+       "angleArmPx": 20.77,
+       "footSeparationPx": 21.25,
+       "dashOnPx": 17.31,
+       "dashOffPx": 13.85
+      }
+     },
+     "64": {
+      "canvas": 64,
+      "boxPx": 4096,
+      "anyPx": 2313,
+      "at3Px": 2044,
+      "fullPx": 1721,
+      "coveragePct": 49.9,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.5449,
+       "ringDiameterPx": 63.2,
+       "strokeMinPx": 6,
+       "strokeMaxPx": 6.46,
+       "dotDiameterPx": 4.36,
+       "angleArmPx": 27.69,
+       "footSeparationPx": 28.33,
+       "dashOnPx": 23.08,
+       "dashOffPx": 18.46
+      }
+     }
+    },
+    "survival": [
+     {
+      "slot": "ring",
+      "swDevice": 1.5,
+      "boxPx": 256,
+      "anyPx": 95,
+      "at3Px": 52,
+      "fullPx": 28,
+      "coveragePct": 20.31,
+      "maxContrast": 7.43,
+      "drawn": "stroke"
+     }
+    ]
+   },
+   {
+    "id": "R3",
+    "control": false,
+    "artifact": ".design/tmp-round24/R3.ink.svg",
+    "plan": {
+     "ring": "gold-line-on-ink",
+     "rear": "paper",
+     "front": "paper",
+     "left": "paper",
+     "right": "paper",
+     "angleL": "paper",
+     "angleR": "paper",
+     "dot": "gold-line-on-ink"
+    },
+    "hexes": [
+     "#b07100",
+     "#faf6ec"
+    ],
+    "weight": {
+     "k": 8.471,
+     "scale": 0.1362,
+     "at": 16,
+     "floorPx": 1.5,
+     "swMin": 11.01,
+     "swMax": 11.86
+    },
+    "gate": {
+     "path": "/home/chexxor/Git/mathloco/.design/tmp-round24/R3.ink.svg",
+     "exit": 1,
+     "findings": [
+      "/home/chexxor/Git/mathloco/.design/tmp-round24/R3.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
+      "/home/chexxor/Git/mathloco/.design/tmp-round24/R3.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
+     ],
+     "pass": "",
+     "headline": "/home/chexxor/Git/mathloco/.design/tmp-round24/R3.ink.svg: paints #17130c / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #b07100; 23 colour tokens in src/styles/global.css",
+     "crash": null
+    },
+    "sizes": {
+     "16": {
+      "canvas": 16,
+      "boxPx": 256,
+      "anyPx": 183,
+      "at3Px": 131,
+      "fullPx": 41,
+      "coveragePct": 51.17,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.1362,
+       "ringDiameterPx": 15.8,
+       "strokeMinPx": 1.5,
+       "strokeMaxPx": 1.62,
+       "dotDiameterPx": 1.09,
+       "angleArmPx": 6.92,
+       "footSeparationPx": 7.08,
+       "dashOnPx": 5.77,
+       "dashOffPx": 4.62
+      }
+     },
+     "32": {
+      "canvas": 32,
+      "boxPx": 1024,
+      "anyPx": 640,
+      "at3Px": 506,
+      "fullPx": 336,
+      "coveragePct": 49.41,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.2724,
+       "ringDiameterPx": 31.6,
+       "strokeMinPx": 3,
+       "strokeMaxPx": 3.23,
+       "dotDiameterPx": 2.18,
+       "angleArmPx": 13.85,
+       "footSeparationPx": 14.17,
+       "dashOnPx": 11.54,
+       "dashOffPx": 9.23
+      }
+     },
+     "48": {
+      "canvas": 48,
+      "boxPx": 2304,
+      "anyPx": 1347,
+      "at3Px": 1152,
+      "fullPx": 888,
+      "coveragePct": 50,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.4086,
+       "ringDiameterPx": 47.4,
+       "strokeMinPx": 4.5,
+       "strokeMaxPx": 4.85,
+       "dotDiameterPx": 3.27,
+       "angleArmPx": 20.77,
+       "footSeparationPx": 21.25,
+       "dashOnPx": 17.31,
+       "dashOffPx": 13.85
+      }
+     },
+     "64": {
+      "canvas": 64,
+      "boxPx": 4096,
+      "anyPx": 2313,
+      "at3Px": 2044,
+      "fullPx": 1711,
+      "coveragePct": 49.9,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.5449,
+       "ringDiameterPx": 63.2,
+       "strokeMinPx": 6,
+       "strokeMaxPx": 6.46,
+       "dotDiameterPx": 4.36,
+       "angleArmPx": 27.69,
+       "footSeparationPx": 28.33,
+       "dashOnPx": 23.08,
+       "dashOffPx": 18.46
+      }
+     }
+    },
+    "survival": [
+     {
+      "slot": "ring",
+      "swDevice": 1.5,
+      "boxPx": 256,
+      "anyPx": 95,
+      "at3Px": 52,
+      "fullPx": 28,
+      "coveragePct": 20.31,
+      "maxContrast": 4.59,
+      "drawn": "stroke"
+     },
+     {
+      "slot": "dot",
+      "swDevice": 1.09,
+      "boxPx": 256,
+      "anyPx": 4,
+      "at3Px": 0,
+      "fullPx": 0,
+      "coveragePct": 0,
+      "maxContrast": 1.68,
+      "drawn": "fill"
+     }
+    ]
+   },
+   {
+    "id": "R4",
+    "control": false,
+    "artifact": ".design/tmp-round24/R4.ink.svg",
+    "plan": {
+     "ring": "gold-line-on-ink",
+     "rear": "paper",
+     "front": "paper",
+     "left": "paper",
+     "right": "paper",
+     "angleL": "gold-line-on-ink",
+     "angleR": "gold-line-on-ink",
+     "dot": "gold-line-on-ink"
+    },
+    "hexes": [
+     "#b07100",
+     "#faf6ec"
+    ],
+    "weight": {
+     "k": 8.471,
+     "scale": 0.1362,
+     "at": 16,
+     "floorPx": 1.5,
+     "swMin": 11.01,
+     "swMax": 11.86
+    },
+    "gate": {
+     "path": "/home/chexxor/Git/mathloco/.design/tmp-round24/R4.ink.svg",
+     "exit": 1,
+     "findings": [
+      "/home/chexxor/Git/mathloco/.design/tmp-round24/R4.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
+      "/home/chexxor/Git/mathloco/.design/tmp-round24/R4.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
+     ],
+     "pass": "",
+     "headline": "/home/chexxor/Git/mathloco/.design/tmp-round24/R4.ink.svg: paints #17130c / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #b07100 / #b07100 / #b07100; 23 colour tokens in src/styles/global.css",
+     "crash": null
+    },
+    "sizes": {
+     "16": {
+      "canvas": 16,
+      "boxPx": 256,
+      "anyPx": 183,
+      "at3Px": 131,
+      "fullPx": 35,
+      "coveragePct": 51.17,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.1362,
+       "ringDiameterPx": 15.8,
+       "strokeMinPx": 1.5,
+       "strokeMaxPx": 1.62,
+       "dotDiameterPx": 1.09,
+       "angleArmPx": 6.92,
+       "footSeparationPx": 7.08,
+       "dashOnPx": 5.77,
+       "dashOffPx": 4.62
+      }
+     },
+     "32": {
+      "canvas": 32,
+      "boxPx": 1024,
+      "anyPx": 640,
+      "at3Px": 504,
+      "fullPx": 320,
+      "coveragePct": 49.22,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.2724,
+       "ringDiameterPx": 31.6,
+       "strokeMinPx": 3,
+       "strokeMaxPx": 3.23,
+       "dotDiameterPx": 2.18,
+       "angleArmPx": 13.85,
+       "footSeparationPx": 14.17,
+       "dashOnPx": 11.54,
+       "dashOffPx": 9.23
+      }
+     },
+     "48": {
+      "canvas": 48,
+      "boxPx": 2304,
+      "anyPx": 1347,
+      "at3Px": 1148,
+      "fullPx": 860,
+      "coveragePct": 49.83,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.4086,
+       "ringDiameterPx": 47.4,
+       "strokeMinPx": 4.5,
+       "strokeMaxPx": 4.85,
+       "dotDiameterPx": 3.27,
+       "angleArmPx": 20.77,
+       "footSeparationPx": 21.25,
+       "dashOnPx": 17.31,
+       "dashOffPx": 13.85
+      }
+     },
+     "64": {
+      "canvas": 64,
+      "boxPx": 4096,
+      "anyPx": 2313,
+      "at3Px": 2042,
+      "fullPx": 1675,
+      "coveragePct": 49.85,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.5449,
+       "ringDiameterPx": 63.2,
+       "strokeMinPx": 6,
+       "strokeMaxPx": 6.46,
+       "dotDiameterPx": 4.36,
+       "angleArmPx": 27.69,
+       "footSeparationPx": 28.33,
+       "dashOnPx": 23.08,
+       "dashOffPx": 18.46
+      }
+     }
+    },
+    "survival": [
+     {
+      "slot": "ring",
+      "swDevice": 1.5,
+      "boxPx": 256,
+      "anyPx": 95,
+      "at3Px": 52,
+      "fullPx": 28,
+      "coveragePct": 20.31,
+      "maxContrast": 4.59,
+      "drawn": "stroke"
+     },
+     {
+      "slot": "dot",
+      "swDevice": 1.09,
+      "boxPx": 256,
+      "anyPx": 4,
+      "at3Px": 0,
+      "fullPx": 0,
+      "coveragePct": 0,
+      "maxContrast": 1.68,
+      "drawn": "fill"
+     },
+     {
+      "slot": "angleL",
+      "swDevice": 1.615,
+      "boxPx": 256,
+      "anyPx": 10,
+      "at3Px": 2,
+      "fullPx": 0,
+      "coveragePct": 0.78,
+      "maxContrast": 3.73,
+      "drawn": "stroke"
+     },
+     {
+      "slot": "angleR",
+      "swDevice": 1.615,
+      "boxPx": 256,
+      "anyPx": 10,
+      "at3Px": 2,
+      "fullPx": 0,
+      "coveragePct": 0.78,
+      "maxContrast": 3.73,
+      "drawn": "stroke"
+     }
+    ]
+   },
+   {
+    "id": "R5",
+    "control": false,
+    "artifact": ".design/tmp-round24/R5.ink.svg",
+    "plan": {
+     "ring": "gold-line-on-ink-h62",
+     "rear": "paper",
+     "front": "paper",
+     "left": "paper",
+     "right": "paper",
+     "angleL": "paper",
+     "angleR": "paper",
+     "dot": "paper"
+    },
+    "hexes": [
+     "#ba6900",
+     "#faf6ec"
+    ],
+    "weight": {
+     "k": 8.471,
+     "scale": 0.1362,
+     "at": 16,
+     "floorPx": 1.5,
+     "swMin": 11.01,
+     "swMax": 11.86
+    },
+    "gate": {
+     "path": "/home/chexxor/Git/mathloco/.design/tmp-round24/R5.ink.svg",
+     "exit": 1,
+     "findings": [
+      "/home/chexxor/Git/mathloco/.design/tmp-round24/R5.ink.svg: #ba6900 is not a token (nearest: --color-accent renders #a2432a)",
+      "/home/chexxor/Git/mathloco/.design/tmp-round24/R5.ink.svg: #ba6900 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
+     ],
+     "pass": "",
+     "headline": "/home/chexxor/Git/mathloco/.design/tmp-round24/R5.ink.svg: paints #17130c / #ba6900 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+     "crash": null
+    },
+    "sizes": {
+     "16": {
+      "canvas": 16,
+      "boxPx": 256,
+      "anyPx": 182,
+      "at3Px": 131,
+      "fullPx": 41,
+      "coveragePct": 51.17,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.1362,
+       "ringDiameterPx": 15.8,
+       "strokeMinPx": 1.5,
+       "strokeMaxPx": 1.62,
+       "dotDiameterPx": 1.09,
+       "angleArmPx": 6.92,
+       "footSeparationPx": 7.08,
+       "dashOnPx": 5.77,
+       "dashOffPx": 4.62
+      }
+     },
+     "32": {
+      "canvas": 32,
+      "boxPx": 1024,
+      "anyPx": 640,
+      "at3Px": 506,
+      "fullPx": 339,
+      "coveragePct": 49.41,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.2724,
+       "ringDiameterPx": 31.6,
+       "strokeMinPx": 3,
+       "strokeMaxPx": 3.23,
+       "dotDiameterPx": 2.18,
+       "angleArmPx": 13.85,
+       "footSeparationPx": 14.17,
+       "dashOnPx": 11.54,
+       "dashOffPx": 9.23
+      }
+     },
+     "48": {
+      "canvas": 48,
+      "boxPx": 2304,
+      "anyPx": 1347,
+      "at3Px": 1150,
+      "fullPx": 896,
+      "coveragePct": 49.91,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.4086,
+       "ringDiameterPx": 47.4,
+       "strokeMinPx": 4.5,
+       "strokeMaxPx": 4.85,
+       "dotDiameterPx": 3.27,
+       "angleArmPx": 20.77,
+       "footSeparationPx": 21.25,
+       "dashOnPx": 17.31,
+       "dashOffPx": 13.85
+      }
+     },
+     "64": {
+      "canvas": 64,
+      "boxPx": 4096,
+      "anyPx": 2306,
+      "at3Px": 2044,
+      "fullPx": 1720,
+      "coveragePct": 49.9,
+      "maxContrast": 17.15,
+      "features": {
+       "scale": 0.5449,
+       "ringDiameterPx": 63.2,
+       "strokeMinPx": 6,
+       "strokeMaxPx": 6.46,
+       "dotDiameterPx": 4.36,
+       "angleArmPx": 27.69,
+       "footSeparationPx": 28.33,
+       "dashOnPx": 23.08,
+       "dashOffPx": 18.46
+      }
+     }
+    },
+    "survival": [
+     {
+      "slot": "ring",
+      "swDevice": 1.5,
+      "boxPx": 256,
+      "anyPx": 94,
+      "at3Px": 52,
+      "fullPx": 28,
+      "coveragePct": 20.31,
+      "maxContrast": 7.34,
+      "drawn": "stroke"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -46,9 +46,12 @@ function shapeTags(block) {
 // fills: [{ d, token }] — painted first, in the order given. `token` is a DECLARED token name, or a literal
 // `oklch(...)` spec for a colour a round is PRICING but has not adopted: a candidate face colour is not in the
 // stylesheet yet, so a var() for it would resolve to nothing and the specimen would paint the page ground.
-const paintValue = (TOKENS) => (v) => (v.startsWith('oklch(') ? v : `var(--color-${tokFor(TOKENS)(v).name})`);
+// A line or a fill is painted with EITHER a declared token's var() or a literal oklch() spec. The literal case is
+// not a loophole: a round pricing a colour @theme does not declare (round 24's gold line, round 22's gold face)
+// has no var() that resolves, so a var() for it would paint the page ground and measure nothing. Both forms go
+// through this one function so a candidate's bytes come from the same oklch->bytes path a token's do (D485).
+const paintValue = (TOKENS) => (v) => (String(v).startsWith('oklch(') ? v : `var(--color-${tokFor(TOKENS)(v).name})`);
 export function recolourPage(html, map, fills, TOKENS) {
-  const tok = tokFor(TOKENS);
   const keep = isColourClass(new Set(Object.keys(TOKENS)));
   const open = html.indexOf('<svg data-logo="hero"');
   if (open < 0) throw new Error('paint-logo: the built page carries no svg[data-logo="hero"] — the specimen cannot be planted');
@@ -56,16 +59,17 @@ export function recolourPage(html, map, fills, TOKENS) {
   const block = html.slice(open, close);
   const tags = shapeTags(block);
   let out = block;
+  const val = paintValue(TOKENS);
   tags.forEach((m, i) => {
-    const t = tok(map[LOGO_SLOTS[i]]);
     let tag = m[0].replace(/\sclass="([^"]*)"/, (_a, c) => ` class="${c.split(/\s+/).filter((k) => !keep(k)).join(' ')}"`);
-    tag = tag.replace(/>$/, ` style="stroke:var(--color-${t.name})">`);
+    tag = tag.replace(/>$/, ` style="stroke:${val(map[LOGO_SLOTS[i]])}">`);
     out = out.replace(m[0], tag);
   });
-  // the meeting point is a FILLED disc: it takes `fill`, not `stroke`
-  out = out.replace(/(<circle[^>]*cy="23\.94"[^>]*?)style="stroke:var\(--color-[a-z0-9-]+\)"(>)/,
-    (_a, pre, post) => `${pre}style="fill:var(--color-${tok(map.dot).name})" stroke="none"${post}`);
-  const val = paintValue(TOKENS);
+  // the meeting point is a FILLED disc: it takes `fill`, not `stroke`. The pattern matches whatever the line pass
+  // just wrote, because every line pass writes `style="stroke:..."` — for a token that is a var(), for a candidate
+  // an oklch() literal — so the value pattern accepts both forms rather than assuming the var() shape.
+  out = out.replace(/(<circle[^>]*cy="23\.94"[^>]*?)style="stroke:[^"]*"(>)/,
+    (_a, pre, post) => `${pre}style="fill:${val(map.dot)}" stroke="none"${post}`);
   for (const f of fills ?? [])
     out = out.replace(/(<svg data-logo="hero"[^>]*>)/, `$1\n<path d="${f.d}" style="fill:${val(f.token)};stroke:none"/>`);
   return html.slice(0, open) + out + html.slice(close);
@@ -82,7 +86,6 @@ export function recolourPage(html, map, fills, TOKENS) {
 // the figure into roles. Declaring the same token on <body> changes no painted pixel (the div covers the frame
 // exactly) and makes the per-shape contrast computable.
 export function recolourCard(html, map, fills, TOKENS) {
-  const tok = tokFor(TOKENS);
   let out = html.replace(/(<style[^>]*>)/, `$1\nbody{background:var(--color-ink)}`);
   if (out === html) out = out.replace('</head>', '<style>body{background:var(--color-ink)}</style></head>');
   const open = out.indexOf('<svg');
@@ -91,13 +94,17 @@ export function recolourCard(html, map, fills, TOKENS) {
   const block = out.slice(open, close);
   const tags = shapeTags(block);
   let body = block;
+  const val = paintValue(TOKENS);
   tags.forEach((m, i) => {
-    const t = tok(map[LOGO_SLOTS[i]]);
-    let tag = m[0].replace(/stroke="var\(--color-[a-z0-9-]+\)"/, `stroke="var(--color-${t.name})"`);
-    tag = tag.replace(/fill="var\(--color-[a-z0-9-]+\)"/, `fill="var(--color-${t.name})"`);
+    // A paint is REPLACED, never invented: `fill="none"` must survive, because the logo is a line drawing and a
+    // round that fills its shapes measures a filled disc, not the shipped card. (@caught 2026-11-26: an unanchored
+    // fill="[^"]*" rewrite filled every shape with its own line colour — the crop went from 1,576 light px to
+    // 29,515, and logo-geometry's dash rule reported the far arc as unbroken. The committed version only rewrote
+    // an existing var() fill; this keeps that behaviour and still accepts a candidate's oklch() literal.)
+    let tag = m[0].replace(/stroke="(?!none)[^"]*"/, `stroke="${val(map[LOGO_SLOTS[i]])}"`);
+    tag = tag.replace(/fill="(?!none)[^"]*"/, `fill="${val(map[LOGO_SLOTS[i]])}"`);
     body = body.replace(m[0], tag);
   });
-  const val = paintValue(TOKENS);
   for (const f of fills ?? [])
     body = body.replace(/(<svg[^>]*>)/, `$1\n    <path d="${f.d}" fill="${val(f.token)}" stroke="none"/>`);
   return out.slice(0, open) + body + out.slice(close);

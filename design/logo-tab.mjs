@@ -33,7 +33,22 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { LOGO, LOGO_SLOTS, LOGO_COLOURS } from '../src/lib/logo.mjs';
 import { colourEntry, declareCandidate } from './palette-tokens.mjs';
-import { ROWS as TAB_ROWS } from './grill/round23-options.mjs';   // imports only src/lib/logo.mjs, so this adds no cycle
+import { ROWS as TAB_ROWS_23 } from './grill/round23-options.mjs';       // imports only src/lib/logo.mjs, so this adds no cycle
+import { TAB_ROWS as TAB_ROWS_24 } from './grill/round24-options.mjs';   // round 24's ring rows (the gold ask, D503)
+
+// ONE row registry, two homes. `check:favicon` delegates its document half here, and the regeneration rule looks a
+// row id up in this list, so a priced tab row that is not registered produces a finding about the HARNESS
+// ("no tab row X") where the operator needs a finding about the COLOUR. Registering round 24's rows is what makes
+// its gold tab's refusal say "this colour is not a token and not a line the logo names" — the two rules that
+// actually gate shipping — and those refusals are still printed, not edited away (D479).
+const TAB_ROWS = [...TAB_ROWS_23, ...TAB_ROWS_24];
+const ROW_HOME = new Map();
+for (const [home, rows] of [['round23-options.mjs', TAB_ROWS_23], ['round24-options.mjs', TAB_ROWS_24]])
+  for (const r of rows) {
+    if (ROW_HOME.has(r.id))
+      throw new Error(`logo-tab: tab row id "${r.id}" is claimed by two row homes (${ROW_HOME.get(r.id)} and ${home}). Ids are append-only and never reused: give the newer row a fresh id.`);
+    ROW_HOME.set(r.id, home);
+  }
 import { contrastBytes } from './grill/okcolor.mjs';   // the ONE contrast implementation in this repo
 
 // Colour names resolve through `palette-tokens.colourEntry`: a shipped @theme token first, then a candidate the
@@ -150,6 +165,26 @@ export function colourPlan(spec, ground) {
   if (plan === 'warm') return Object.fromEntries(LOGO_SLOTS.map((s) => [s, WARM_TOKEN[ground]]));
   if (plan === 'splitWarm') return Object.fromEntries(LOGO_SLOTS.map((s) => [s, SURFACE_SLOTS.includes(s) ? SURFACE_TOKEN[ground] : WARM_TOKEN[ground]]));
   if (plan === 'goldLine') return Object.fromEntries(LOGO_SLOTS.map((s) => [s, named(spec, 'candidate', ground)]));
+  // Round 24's question (operator, 2026-11-26: "I'd like the globe circle to be gold"): the shipped row C with the
+  // sphere's OWN body repainted and every naming line left alone. `goldSlots` says which slots (default: the ring
+  // alone); `goldRing` names the paint per ground, and for a true gold that is a declared CANDIDATE, because @theme
+  // declares no gold (D316 retired the name). `warmRing` is the same shape using the site's own warm family, which
+  // costs no token. Asserted rather than defaulted for the paint: a row that means gold and gets the warm family
+  // measures a row that does not exist.
+  if (plan === 'goldRing' || plan === 'warmRing') {
+    const slots = new Set(spec.goldSlots ?? ['ring']);
+    for (const s of slots)
+      if (!LOGO_SLOTS.includes(s)) throw new Error(`logo-tab: the ${plan} plan names slot "${s}", which the logo table does not draw (options: ${LOGO_SLOTS.join(', ')})`);
+    // The slots this plan does NOT repaint keep the colour the surface ships with today, which is `rowC` on the hero
+    // and the share card and `pair` on the tab. A round that hardcoded LOGO_COLOURS as the fallback would price a
+    // gold tab whose other lines are not the lines the shipped tab draws, and the delta would be about the framing
+    // rather than about the colour (`base`, asserted against the shipped bytes by the round that uses it).
+    const basePlan = spec.base ?? 'rowC';
+    if (basePlan === plan) throw new Error(`logo-tab: the ${plan} plan cannot be its own base plan`);
+    const base = colourPlan({ ...spec, colours: basePlan }, ground);
+    return Object.fromEntries(LOGO_SLOTS.map((s) => [s,
+      slots.has(s) ? (plan === 'warmRing' ? WARM_TOKEN[ground] : named(spec, 'goldRing', ground)) : base[s]]));
+  }
   // The GROUND is the gold. The lines take the lightest colour the ground on the other side of the band allows,
   // exactly as `pair` does, so the only new colour in the row is the plate itself.
   if (plan === 'goldPlate') return Object.fromEntries(LOGO_SLOTS.map((s) => [s, GROUND_TOKEN[ground] === 'paper' ? 'ink' : 'paper']));
@@ -552,7 +587,28 @@ export function shipGuard(outPath, pick, ruling) {
 // same token->bytes path a shipped token uses and refuses a name that shadows one (D485's unit trap, D316's rule
 // that inventing a token is the operator's act).
 const GOLD_RECORD = 'design/grill/round23/report.json';
+const RING_GOLD_RECORD = 'design/grill/round24/report.json';
+// A `goldRing` row names CANDIDATE tokens (`gold-line`, `gold-line-on-ink`), and a candidate exists only as long
+// as some process declared it. So the instrument re-declares them from the record that solved them — the same
+// rule that makes round 23's gold tab regenerable, and the reason a gold artifact cannot be produced before its
+// round has run: an artifact whose colour no file carries is a claim without an artifact (D501).
+function withRingGold(row) {
+  if (row.goldResolved) return row;
+  let rec;
+  try { rec = JSON.parse(readFileSync(RING_GOLD_RECORD, 'utf8')); }
+  catch (e) {
+    throw new Error(`logo-tab: row ${row.id} paints round 24's gold ring, and ${RING_GOLD_RECORD} is not readable (${e.message}). Run npm run round24 before generating or checking a gold tab — the colour lives in its record.`);
+  }
+  const cands = rec?.candidates;
+  if (!cands || !Object.keys(cands).length)
+    throw new Error(`logo-tab: ${RING_GOLD_RECORD} carries no candidates, so row ${row.id} has no colour to paint. Run npm run round24 to re-solve it.`);
+  for (const c of Object.values(cands))
+    if (c?.name && c?.spec) declareCandidate(c.name, c.spec, `design/logo-tab.mjs (the ring solve carried from ${RING_GOLD_RECORD})`);
+  return { ...row, goldResolved: true };
+}
+
 export function withSolvedGold(row) {
+  if (row.colours === 'goldRing') return withRingGold(row);
   if (row.colours !== 'goldLine' && row.colours !== 'goldPlate') return row;
   if (row.candidate || row.ground) return row;
   let rec;
@@ -582,8 +638,20 @@ export function tabRow(id) {
 // The provenance line is part of the artifact. XML 1.0 §7.4 forbids `--` inside a comment and the shipped tab
 // broke it (D485), so the emitter asserts its own comment rather than trusting a hand-written one — the class of
 // defect this instrument exists to prevent is the one it caused once.
+// WHERE THE COLOUR CAME FROM, in the artifact's own words. The tab's gold rows (round 23's `goldLine`/`goldPlate`)
+// take a colour the round 23 record solved; round 24's `goldRing` takes one its own record solves, and a provenance
+// line naming the wrong record is a claim about bytes that no file supports (D501's rule, applied to a comment).
+// `warmRing` needs no record at all: its colours are shipped @theme tokens.
+function provenanceColourNote(row) {
+  const plan = row.colours ?? 'rowC';
+  if (plan === 'goldLine' || plan === 'goldPlate') return ', gold from design/grill/round23/report.json';
+  if (plan === 'goldRing') return ', gold from design/grill/round24/report.json';
+  if (plan === 'warmRing') return ', warm family from src/styles/global.css';
+  return '';
+}
+
 export function provenanceComment(row, ground, w, pick, ruling) {
-  const s = `logo-tab artifact: row ${row.id} (${row.frame} framing, ${row.colours} colour plan), ground ${ground}, weight k=${w.k} (thinnest stroke ${w.swMin} device px at ${w.at}px), drawn from src/lib/logo.mjs by design/logo-tab.mjs${pick && ruling ? `, operator pick ${pick} under ruling ${ruling}` : ', specimen only: no operator pick yet'}${row.colours.startsWith('gold') ? ', gold from design/grill/round23/report.json' : ''}`;
+  const s = `logo-tab artifact: row ${row.id} (${row.frame} framing, ${row.colours} colour plan), ground ${ground}, weight k=${w.k} (thinnest stroke ${w.swMin} device px at ${w.at}px), drawn from src/lib/logo.mjs by design/logo-tab.mjs${pick && ruling ? `, operator pick ${pick} under ruling ${ruling}` : ', specimen only: no operator pick yet'}${provenanceColourNote(row)}`;
   if (s.includes('--')) throw new Error(`logo-tab: the provenance comment would contain a double hyphen, which XML 1.0 §7.4 forbids inside a comment (the defect D485 found in the shipped tab): "${s}"`);
   return `<!-- ${s} -->`;
 }
