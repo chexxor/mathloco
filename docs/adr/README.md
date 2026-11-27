@@ -58,8 +58,9 @@ chosen by **which artifact a session could undo**, measured over `DECISIONS.inde
 | 0008 | One name per page at every surface, and the retired URL answers 301 | `astro.config.mjs` `redirects`, `NOINDEX_ROUTES`, sitemap `filter` | **D373** **D408** **D309** **D404** |
 | 0009 | The `/chat` archive is harvested offline, signed by hand, and rendered through one narrow view | `data/discord-threads.json`, `scripts/harvest-threads.mjs`, `src/lib/threads-view.mjs`, the `check:thread-topics` steps | **D461** **D464** **D465** **D73** |
 | 0010 | Event data arrives as a handoff commit; this repo reads `data/events.json` and never fetches | the four deleted fetchers and their `package.json` entries, `scripts/gate-run.mjs`, `check-ics.mjs`'s rule array | **D471** **D70** **D73** **D72** **D236** |
+| 0011 | The Mobilizon cadence integration retires, and the **live** trigger is deactivated before the code that describes it is deleted | `integrations/mobilizon-cadence/` (**47** tracked files), `check:cadence` at `scripts/gate-run.mjs:243`, `package.json:182`, the two `docs/howto/` cadence runbooks, and instance workflow `rCSdarhTstt3jILw` on a host this repo does not own | **D194** **D205** **D206** **D213** **D472** **D473** **D474** **D503** |
 
-Only **0001**, **0009** and **0010** are written so far. The others are listed with their decision ids so the next session does
+Only **0001**, **0009**, **0010** and **0011** are written so far. The others are listed with their decision ids so the next session does
 not have to re-derive the set; each lands as its own commit, with `DECISIONS.index.md` regenerated in the same commit
 if it mints a `D###`.
 
@@ -70,7 +71,10 @@ could undo are named in its row, and the reason a later harvest may add entries 
 third condition rather than by the probe: the undo is the most natural refactor in the repo — a date on the site
 looks wrong, a session greps for what writes `data/events.json`, finds no harvester, and writes one, creating a
 second writer to a path another repository commits to. Its id is the next free one — ids **0002**–**0008** are
-untouched and never renumbered.
+untouched and never renumbered. **0011** was added 2026-11-27 as **MS43**'s first deliverable, and it is admitted by the
+second condition more sharply than any record above: the artifact it governs is a **workflow that is ACTIVE on a host
+this repository does not own**, so the subtree's own status table is the only place the liveness is written, and the
+deletion would remove it. That is why its gate puts the operator's deactivation between the ADR and the deletion.
 
 ## Rules for writing one
 
