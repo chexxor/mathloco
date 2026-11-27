@@ -144,6 +144,8 @@
     "round23:specimen": "node design/grill/round23-build.mjs",
     "round24": "node design/round24.mjs",
     "round24:specimen": "node design/grill/round24-build.mjs",
+    "round25": "node design/round25.mjs",
+    "round25:specimen": "node design/grill/round25-build.mjs",
     "round17:specimen": "node design/grill/round17-build.mjs",
     "plates": "node scripts/plate-asset.mjs",
     "photos": "node scripts/prepare-photos.mjs",
