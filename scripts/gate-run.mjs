@@ -401,8 +401,11 @@ const DEPLOY = [
   // MS48 (S126, D509): the map exit. "One link, not four" is a promise about the artifact, so it is gated
   // against the artifact. Cost @measured 2026-11-28 by `node scripts/gate-run.mjs build check:venue-map
   // check:venue-map:selftest` (Linux native, Node 24.22.1, no browser, load 3.5 -> 3.8/16cpu): gate 0.13s,
-  // selftest 0.16s — a tenth of the build whose artifact it reads.
-  { name: 'check:venue-map:selftest', desc: 'the map-exit gate can still fail (8 cases: a row with coordinates and no anchor, the anchor painted twice, a Google Maps href in place of geo:, a data-venue-geo handle disagreeing with the href, coordinates the feed does not carry, a q= half that disagrees with the point, a label naming no destination — plus the shipped artifact as the clean control and the provider-list mutation that proves the refusal is the list (D471))' },
+  // selftest 0.16s — a tenth of the build whose artifact it reads. In the full 106-step deploy set the same two
+  // steps read 0.12s and 0.17s @measured 2026-11-28.
+  // It reads dist/, so it declares the same dependency as the gate (D118): the ordering in this list is not
+  // the contract, the `needs` field is.
+  { name: 'check:venue-map:selftest', desc: 'the map-exit gate can still fail (10 cases: a row with coordinates and no anchor, the anchor painted twice, a Google Maps href in place of geo:, the maps.google.com subdomain form of the same crime, a data-venue-geo handle disagreeing with the href, coordinates the feed does not carry, a row keeping its coordinates but claiming a different venue, a q= half that disagrees with the point, a label naming no destination — plus the shipped artifact as the clean control and the provider-list mutation that proves the refusal is the list (D471)) @measured 2026-11-28 by `node scripts/check-venue-map.mjs --selftest` (10 cases + the mutation, 0 wrong, 0.17s)', needs: ['build'] },
   { name: 'check:venue-map', desc: 'after build every printed date row carries exactly one map exit, in the vendor-neutral geo: form, with the coordinates data/events.json carries for that date and no provider URL painted anywhere in the row (MS48, S126, D509)', needs: ['build'] },
   // The artifact side of the promise gate: it opens the built pages, so it waits for `build` (D118).
   { name: "check:rsvp-promise", desc: "the platforms MS12's row promises are exactly the platforms the config declares and the built pages paint, in the plan and in the tracked projection alike", needs: ['build'] },
@@ -470,7 +473,7 @@ const RIG = [
   // the card gate that CI can run is its threshold pins - the mutation test the pitfall register demands
   // (D471: a selftest that stays green when a threshold constant is mutated). No Firefox, no artifact, no
   // build: the pins are pure verdict() calls over synthetic reports. Cost @measured 2026-11-28 by
-  // `node scripts/check-card-size.mjs --selftest --pins-only` (Linux native, Node 24.22.1): 0.03s, 11 pins.
+  // `node scripts/check-card-size.mjs --selftest --pins-only` (Linux native, Node 24.22.1): 0.03s, 9 pins.
   // It needs `dist/` for nothing, so it runs before `build` (D118).
   { name: 'check:card-size:pins', desc: 'the card-size thresholds are pinned from both sides (MIN_CPL 20ch, WIDE_CARD 400px, FOLD_HEADROOM 40px at each of the 320x844 and 390x844 folds) with no Firefox, so CI can run the mutation test the browser gate cannot' },
 ];
@@ -508,7 +511,7 @@ const BROWSER = [
   // date TEXT in the rail (58 chars, 369px needed) — the copy column got 86.8px @measured 2026-11-28 by this step,
   // measured in Firefox on the built page at the four widths the rig owns.
   { name: 'check:card-size', desc: 'the hero event card at 320/390/640/1240: the copy zone holds >= 20 characters on any wrapped line, a card >= 400px wide is never taller than it is wide, and the card+stack block ends above the 390x844 fold (D340)', needs: ['check:render:dist'], alone: true },
-  { name: 'check:card-size:selftest', desc: 'the card-size gate can still fail (7 plantings in copies of dist: the row layout with a shrink-0 rail put back, an inline 88px copy zone, a card padded taller than it is wide, the block pushed past the fold, a block sitting inside the headroom bar, plus clean controls incl. the shipped artifact; and 9 threshold pins straddling MIN_CPL, WIDE_CARD and FOLD_HEADROOM from both sides at BOTH folds, which run with no firefox via `node scripts/check-card-size.mjs --selftest --pins-only`, 0.03s) @measured 2026-11-28 by `node scripts/gate-run.mjs --browser check:render:dist check:card-size check:card-size:selftest` (gate 30.81s, selftest 169.70s at load 4.3->3.9/16cpu; 8 cases + 9 pins, 0 wrong)', needs: ['check:render:dist', 'check:card-size'], alone: true },
+  { name: 'check:card-size:selftest', desc: 'the card-size gate can still fail (5 plantings in copies of dist: the row layout with a shrink-0 rail put back, an inline 88px copy zone, a card padded taller than it is wide, the block pushed past the fold, a block sitting inside the headroom bar; 3 clean controls incl. the shipped artifact; and 9 threshold pins straddling MIN_CPL, WIDE_CARD and FOLD_HEADROOM from both sides at BOTH folds, which run with no firefox via `node scripts/check-card-size.mjs --selftest --pins-only`, 0.03s) @measured 2026-11-28 by `node scripts/gate-run.mjs --browser check:render:dist check:card-size check:card-size:selftest` (gate 18.47s, selftest 138.22s at load 4.8->1.6/16cpu; 8 cases + 9 pins, 0 wrong)', needs: ['check:render:dist', 'check:card-size'], alone: true },
   // what the page PAINTS as its ground, and what a hairline measures off those bytes (D143). The rest of the
   // render gate is colour-string arithmetic, so a background-image moves none of its numbers — this is the step
   // that sees pixels, and the only one that can go red on a texture.

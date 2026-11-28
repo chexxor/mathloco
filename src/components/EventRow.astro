@@ -142,10 +142,6 @@ const { item, zone = false } = Astro.props;
 // `signUpPaths()` would then be comparing the wrong thing (D264).
 const zoneWord = zone ? ' Central' : '';
 const paths = signUpPaths(item, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord);
-// MS48 (S126, D509): the row's declared context block now names BOTH destinations the row prints — the date's
-// own sign-up page and the venue's location on a map. `check:cta-context` reads this list off the artifact, so a
-// map anchor painted without its block named is a build failure, not a missed detail (D301: a part that reports
-// is not a part that gates).
 // The label already names the platform, so the suffix is the mode of opening only — and it is glued to the
 // label with no whitespace between the two. The round-4 brief §4 quoted the built page as
 // "Sign up on Meetup , opens in a new tab": Astro keeps the newline and indent between two expressions,
@@ -164,8 +160,13 @@ const ctaBlock = [primary?.cta, item.geo ? 'venue-map' : null].filter(Boolean).j
 {/* `data-venue-key` is the handle `scripts/check-row-geometry.mjs` re-derives venue groups from, so the gate
       decides where the zone word belongs from the same grouping this component was handed, rather than from
       a flag that can be dropped without the page noticing. It is the venue's own name — the text before the
-      first comma in `UpcomingItem.venue`, which `src/lib/content.ts` documents as "name, street, city". */}
-<li class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6" data-surface="row" data-date={item.date} data-cta-block={ctaBlock} data-venue-key={String(item.venue ?? '').split(',')[0].trim() || undefined}>
+      first comma in `UpcomingItem.venue`, which `src/lib/content.ts` documents as "name, street, city". MS48
+      (S126, D509) put that name in one place — `venueName()` in `src/lib/event-item.mjs` — so the handle reads
+      the same value the hero card prints instead of re-splitting the address line here. `venueLine()` joins
+      name, street and city with commas, so `split(',')[0]` and `venueName()` are the same string by
+      construction @measured 2026-11-28 by `npm run check:row-geometry` (0 findings) and
+      `node scripts/check-venue-map.mjs` (0 findings). */}
+<li class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6" data-surface="row" data-date={item.date} data-cta-block={ctaBlock} data-venue-key={item.venueName ?? undefined}>
   {/* The date rail (2026-11-14, D313, from the MS04 read). Before this the row stacked seven separate things:
      leaf, title, date sentence, series line, venue line, three links. Below `lg` the visitor met the date twice
      with the title in between - leaf above, sentence under the title - so the two drawings of one fact were three

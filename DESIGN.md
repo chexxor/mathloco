@@ -1310,9 +1310,9 @@ npm run check:card-size         # the hero meeting card measured as a BOX in Fir
                                 # (MS46, D507). Reads dist, so it rides in verify:browser beside check:render:dist.
 npm run check:card-size:selftest # 8 cases in copies of dist — the row layout with a shrink-0 rail put back, an inline
                                 # 88px copy zone, a card padded taller than it is wide, the block pushed past the fold,
-                                # a block sitting inside the 40px headroom bar,
-                                # and three controls that must stay silent (D118) - plus 6 threshold pins that straddle
-                                # each bar from both sides, runnable with no Firefox:
+                                # a block sitting inside the 40px headroom bar, and three controls that must stay
+                                # silent (D118) - plus 9 threshold pins that straddle each bar from both sides at
+                                # both folds, runnable with no Firefox:
                                 # `node scripts/check-card-size.mjs --selftest --pins-only` (0.03s)
 npm run check:rhythm            # the same page with each proposed spacing option applied to a COPY of dist, measured
                                 # at 1240, 390 and 320: edges / edges+rules / interior / slots / all. Writes

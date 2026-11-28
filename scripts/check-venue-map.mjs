@@ -19,13 +19,15 @@
 // Rules, each one named in its own finding:
 //   map-exit-missing        a row whose feed carries coordinates paints no map anchor
 //   map-exit-duplicate      a row paints more than one anchor that opens a place
-//   map-provider-form       a row opens a PROVIDER's URL (google.com/maps, maps.apple.com, openstreetmap.org,
-//                           citymapper.com) instead of the vendor-neutral `geo:` - the four-provider shape,
-//                           in one copy
+//   map-provider-form       a row opens a PROVIDER's URL (any google.com/maps form including the
+//                           maps.google.com subdomain, maps.apple.com, openstreetmap.org, citymapper.com,
+//                           bing.com/maps, mapbox.com) instead of the vendor-neutral `geo:` - the four-provider
+//                           shape, in one copy
 //   map-href-shape          the href is not exactly `geo:<lat>,<lon>?q=<lat>,<lon>` with the same pair twice
 //   map-handle-disagrees    the `data-venue-geo` handle and the href name different numbers (D173: a handle
 //                           is part of the interface, so two copies of one fact must agree)
-//   map-coords-unsourceable the printed pair is not the pair `data/events.json` carries for that date
+//   map-coords-unsourceable the printed pair is not the pair `data/events.json` carries for that date AND
+//                           that venue (the row's own `data-venue-key` handle picks the feed row)
 //   map-label-silent        the anchor's visible text names no destination (no "map" and no "location")
 // Cost @measured 2026-11-28 by `node scripts/gate-run.mjs build check:venue-map check:venue-map:selftest`
 // (Linux native, Node 24.22.1, no browser, load 3.5 -> 3.8/16cpu): gate 0.13s, selftest 0.16s - the two together
@@ -48,22 +50,74 @@ const GEO_ANCHOR = /<a\b[^>]*href="geo:([^"]*)"[^>]*>([\s\S]*?)<\/a>/g;
 // The list is a parameter of the rule rather than a literal inside it, so the selftest can run the same
 // verdict with the list narrowed and show that the provider refusal is the list, not a general "is it
 // external?" test (D471: a selftest that stays green when a threshold is mutated is not a detector).
-const PROVIDER_HOSTS = ['google\.com\/maps', 'maps\.apple\.com', 'openstreetmap\.org', 'citymapper\.com'];
+// Every spelling a provider link actually takes. `maps.google.com/?q=` is the same defect as
+// `google.com/maps/search`, so a list that only matched the path form would let the subdomain form through
+// while claiming to refuse provider URLs (measured: `href="https://maps.google.com/?q=44.95,-93.38"` does not
+// contain the substring `google.com/maps`, so the shipped list missed it @measured 2026-11-28).
+const PROVIDER_HOSTS = ['google\.com\/maps', 'maps\.google\.com', 'maps\.apple\.com', 'openstreetmap\.org', 'citymapper\.com', 'bing\.com\/maps', 'mapbox\.com'];
 const providerRe = (hosts) => new RegExp('<a\\b[^>]*href="https?:\\/\\/[^"]*(' + hosts.join('|') + ')[^"]*"', 'g');
 const VENUE_DATE = /data-date="(\d{4}-\d{2}-\d{2})"/;
 const VENUE_HANDLE = /data-venue-geo="(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)"/;
+const VENUE_KEY = /data-venue-key="([^"]*)"/;
 
-/** One entry per printed date: the coordinates the feed carries for it. `upcoming` is derived in
- *  src/lib/event-window.mjs, so the gate does not re-derive the window - it only asks, for a date the page
- *  already printed, what the feed says about that date's place. */
+/** The coordinates the feed carries, keyed by DATE AND VENUE, not by date alone. Keying by date is the easy
+ *  version and it is wrong in exactly the case this gate exists to catch: two meetings on one date at two
+ *  places would make the second row's anchor be checked against the first place's pair, so a typed number
+ *  could pass by matching the wrong venue. @measured 2026-11-28 by `node design/venue-geo.mjs`: the current
+ *  snapshot has 8 rows over 7 dates - the one repeated date, 2026-11-21, is the same venue twice - so today
+ *  the two keys agree, and the gate is being made correct before the feed ever disagrees. `upcoming` is derived
+ *  in src/lib/event-window.mjs, so the gate does not re-derive the window; it only asks, for a date and a
+ *  venue the page already printed, what the feed says about that place. */
 const feedGeoByDate = () => {
   const map = new Map();
   for (const row of events.events ?? []) {
     const date = String(row.start ?? '').slice(0, 10);
     if (!date) continue;
-    if (!map.has(date)) map.set(date, parseGeo(row.geo));
+    const geo = parseGeo(row.geo);
+    const name = String(row.venue?.name ?? '').trim().toLowerCase();
+    map.set(`${date}|${name}`, geo);
+    // The date-only key is the fallback for a printed row that carries no `data-venue-key` handle.
+    if (!map.has(`${date}|`)) map.set(`${date}|`, geo);
   }
   return map;
+};
+
+/** Which feed row a printed row is claiming: its own venue if the row names one, otherwise whatever the feed
+ *  carries for that date. A miss is not silently "no coordinates" - it is a row claiming a place the source
+ *  does not have for that date, which is the same finding class as a typed number. */
+const feedGeoFor = (feed, date, venueKey) =>
+  venueKey ? feed.get(`${date}|${venueKey.trim().toLowerCase()}`) : feed.get(`${date}|`);
+
+/** The one anchor a row paints: is it the ruled shape, does its handle agree with it, and is its pair the pair
+ *  the feed carries for THAT date and THAT venue? Split out of `rowFindings` so each function holds one
+ *  decision - "how many exits does this row paint, and do any of them name a provider?" versus "is this exit's
+ *  number the source's number?" - instead of one 30-line loop holding both.
+ */
+const anchorFindings = (anchor, n, date, handle, venueKey, feed) => {
+  const fails = [];
+  const hrefRaw = anchor[1];        // matchAll groups: [full, the href after `geo:`, the anchor's text]
+  const parsed = parseGeo(hrefRaw.replace('?q=', ';'));
+  if (!parsed) {
+    return [{ rule: 'map-href-shape', detail: `row ${n} (${date}) href is \`geo:${hrefRaw}\`; the ruled shape is \`geo:<lat>,<lon>?q=<lat>,<lon>\` with the same pair in both halves (src/lib/venue-geo.mjs).` }];
+  }
+  const q = /q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(hrefRaw);
+  if (!q || Number(q[1]) !== parsed.lat || Number(q[2]) !== parsed.lon) {
+    fails.push({ rule: 'map-href-shape', detail: `row ${n} (${date}) gives the map a point and a query that disagree (${hrefRaw}). A client that ignores the coordinate lands on the wrong place.` });
+  }
+  if (handle && (Number(handle[1]) !== parsed.lat || Number(handle[2]) !== parsed.lon)) {
+    fails.push({ rule: 'map-handle-disagrees', detail: `row ${n} (${date}) href says ${parsed.lat},${parsed.lon} and its data-venue-geo handle says ${handle[1]},${handle[2]}. D173: a handle is part of the interface, so a probe reading one and a gate reading the other get two facts.` });
+  }
+  const want = feedGeoFor(feed, date, venueKey);
+  if (!want) {
+    fails.push({ rule: 'map-coords-unsourceable', detail: `row ${n} (${date}, venue "${venueKey || '(none)'}") prints ${parsed.lat},${parsed.lon} and data/events.json carries no coordinates for that date and place. Every pair on a date row must be the pair the feed carries for THAT venue (src/lib/venue-geo.mjs names the source and the date); a typed number is a number nobody can re-check (D92).` });
+  } else if (want.lat !== parsed.lat || want.lon !== parsed.lon) {
+    fails.push({ rule: 'map-coords-unsourceable', detail: `row ${n} (${date}) prints ${parsed.lat},${parsed.lon} where the feed says ${want.lat},${want.lon} for "${venueKey || '(no venue named)'}". The artifact and its source disagree about where the meeting is.` });
+  }
+  const visible = anchor[2].replace(/<[^>]*>/g, ' ').toLowerCase();
+  if (!/map/.test(visible) || !/location|venue|place/.test(visible)) {
+    fails.push({ rule: 'map-label-silent', detail: `row ${n} (${date}) labels the anchor "${visible.trim()}" - it names no destination. check:cta-context already requires the block to say where it leads; the label itself has to say it too (D273).` });
+  }
+  return fails;
 };
 
 /** Pure verdict over the rows of one page - the selftest plants markup without a build. */
@@ -74,6 +128,7 @@ export const rowFindings = (rows, feed, providerHosts = PROVIDER_HOSTS) => {
     const providers = [...row.matchAll(providerRe(providerHosts))];
     const date = VENUE_DATE.exec(row)?.[1];
     const handle = VENUE_HANDLE.exec(row);
+    const venueKey = VENUE_KEY.exec(row)?.[1];
 
     if (providers.length) {
       fails.push({ rule: 'map-provider-form', detail: `row ${i + 1} (${date}) opens a provider's URL (${providers[0][0].slice(0, 60)}...). The ruled form is the vendor-neutral \`geo:\` anchor (S126): one exit, no brand, no hue borrowed (D101), and the visitor's own map app answers it.` });
@@ -82,35 +137,13 @@ export const rowFindings = (rows, feed, providerHosts = PROVIDER_HOSTS) => {
       fails.push({ rule: 'map-exit-duplicate', detail: `row ${i + 1} (${date}) paints ${anchors.length} map anchors. One date, one way to find it (Q4/Q76) - more than one is the four-provider confusion the comparison measured, in miniature.` });
     }
     if (anchors.length === 0) {
-      const want = feed.get(date);
+      const want = feedGeoFor(feed, date, venueKey);
       if (want) {
         fails.push({ rule: 'map-exit-missing', detail: `row ${i + 1} (${date}) has coordinates in data/events.json (${geoHref(want)}) and paints no map anchor. The row answers "where" without saying how to get there.` });
       }
       continue;
     }
-    const [, hrefRaw, label] = anchors[0];   // matchAll gives [full, group1, group2]: the href, then the text
-    const parsed = parseGeo(hrefRaw.replace('?q=', ';'));
-    if (!parsed) {
-      fails.push({ rule: 'map-href-shape', detail: `row ${i + 1} (${date}) href is \`geo:${hrefRaw}\`; the ruled shape is \`geo:<lat>,<lon>?q=<lat>,<lon>\` with the same pair in both halves (src/lib/venue-geo.mjs).` });
-      continue;
-    }
-    const q = /q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(hrefRaw);
-    if (!q || Number(q[1]) !== parsed.lat || Number(q[2]) !== parsed.lon) {
-      fails.push({ rule: 'map-href-shape', detail: `row ${i + 1} (${date}) gives the map a point and a query that disagree (${hrefRaw}). A client that ignores the coordinate lands on the wrong place.` });
-    }
-    if (handle && (Number(handle[1]) !== parsed.lat || Number(handle[2]) !== parsed.lon)) {
-      fails.push({ rule: 'map-handle-disagrees', detail: `row ${i + 1} (${date}) href says ${parsed.lat},${parsed.lon} and its data-venue-geo handle says ${handle[1]},${handle[2]}. D173: a handle is part of the interface, so a probe reading one and a gate reading the other get two facts.` });
-    }
-    const want = feed.get(date);
-    if (!want) {
-      fails.push({ rule: 'map-coords-unsourceable', detail: `row ${i + 1} (${date}) prints ${parsed.lat},${parsed.lon} and data/events.json carries no coordinates for that date. Every pair on a date row must be the pair the feed carries (src/lib/venue-geo.mjs names the source and the date); a typed number is a number nobody can re-check (D92).` });
-    } else if (want.lat !== parsed.lat || want.lon !== parsed.lon) {
-      fails.push({ rule: 'map-coords-unsourceable', detail: `row ${i + 1} (${date}) prints ${parsed.lat},${parsed.lon} where the feed says ${want.lat},${want.lon}. The artifact and its source disagree about where the meeting is.` });
-    }
-    const visible = label.replace(/<[^>]*>/g, ' ').toLowerCase();
-    if (!/map/.test(visible) || !/location|venue|place/.test(visible)) {
-      fails.push({ rule: 'map-label-silent', detail: `row ${i + 1} (${date}) labels the anchor "${visible.trim()}" - it names no destination. check:cta-context already requires the block to say where it leads; the label itself has to say it too (D273).` });
-    }
+    fails.push(...anchorFindings(anchors[0], i + 1, date, handle, venueKey, feed));
   }
   return fails;
 };
@@ -134,7 +167,8 @@ if (!SELFTEST) {
   const result = pages(DIST);
   const totalRows = result.reduce((n, p) => n + p.rows.length, 0);
   const totalAnchors = result.reduce((n, p) => n + p.rows.reduce((m, r) => m + (r.match(GEO_ANCHOR) || []).length, 0), 0);
-  console.log(`check:venue-map - ${result.length} page(s) with date rows, ${totalRows} row(s), ${totalAnchors} map anchor(s), coordinates read from data/events.json (${feedGeoByDate().size} date(s))`);
+  const dates = new Set((events.events ?? []).map((r) => String(r.start ?? '').slice(0, 10)).filter(Boolean));
+  console.log(`check:venue-map - ${result.length} page(s) with date rows, ${totalRows} row(s), ${totalAnchors} map anchor(s), coordinates read from data/events.json (${dates.size} date(s), ${feedGeoByDate().size} date+venue keys))`);
   const fails = result.flatMap((p) => p.findings.map((f) => ({ ...f, page: p.route })));
   if (fails.length) {
     console.log(`FAIL ${fails.length} finding(s):`);
@@ -176,8 +210,15 @@ const CASES = [
   ['map-exit-missing', (h) => h.replace(SHIPPED, '')],
   ['map-exit-duplicate', (h) => h.replace(SHIPPED, SHIPPED + '\n' + SHIPPED)],
   ['map-provider-form', (h) => h.replace(SHIPPED, SHIPPED.replace('href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443"', 'href="https://www.google.com/maps/search/?api=1&amp;query=44.9498412,-93.3824443"').replace('data-venue-geo="44.9498412,-93.3824443"', 'data-cta="venue-map"'))],
+  // The same crime in the spelling a provider actually uses when you paste a link: the host is a subdomain,
+  // not a path. A list that only matched `google.com/maps` would call this clean.
+  ['map-provider-form', (h) => h.replace(SHIPPED, SHIPPED.replace('href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443"', 'href="https://maps.google.com/?q=44.9498412,-93.3824443"').replace('data-venue-geo="44.9498412,-93.3824443"', 'data-cta="venue-map"'))],
   ['map-handle-disagrees', (h) => h.replace(SHIPPED, SHIPPED.replace('data-venue-geo="44.9498412,-93.3824443"', 'data-venue-geo="44.9501,-93.3830"'))],
   ['map-coords-unsourceable', (h) => h.replace(SHIPPED, SHIPPED.replace(/44\.9498412,-93\.3824443/g, '44.9800000,-93.2650000'))],
+  // The keying, not just the number: this row keeps its real Angel Food Bakery coordinates and only changes
+  // the venue it claims. Keyed by date alone the pair would still match the feed and the row would read clean;
+  // keyed by date AND venue the row is claiming a place the source has no coordinates for on that date.
+  ['map-coords-unsourceable', (h) => h.replace(SHIPPED, SHIPPED).replace(/data-venue-key="Angel Food Bakery"/, 'data-venue-key="Kowalski\u2019s Market"')],
   ['map-href-shape', (h) => h.replace(SHIPPED, SHIPPED.replace('geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443', 'geo:44.9498412,-93.3824443?q=44.9499,-93.3824'))],
   ['map-label-silent', (h) => h.replace(SHIPPED, SHIPPED.replace('View location on a map', 'Click here'))],
 ];

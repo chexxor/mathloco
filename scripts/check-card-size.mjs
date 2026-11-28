@@ -31,15 +31,15 @@
  * It is a BROWSER gate and deliberately NOT in `npm run verify`: the runner has no Firefox (D123). It runs in
  * `npm run verify:browser` beside check:render:dist, check:space and check:ground.
  * Cost @measured 2026-11-28 by `node scripts/gate-run.mjs --browser check:render:dist check:card-size
- * check:card-size:selftest` (Linux native, Node 24.22.1, Firefox, load 4.3 -> 3.9/16cpu): the gate **30.81s**
- * (6 firefox spawns: the four widths plus the two fold viewports); the selftest **169.70s** (6 spawns for the
- * shipped control plus 4 per planting - the two plant widths plus both folds). The same pair read **6.27s** and
- * **65.09s** earlier the same day at load 7.2 -> 10.0/16cpu, when the fold rule had one viewport and plantings
- * ran three spawns: the second fold doubled the spawns, so the new number is the cost of the new rule, not a
- * regression in the machine. A Firefox step's wall time is the machine's moment, so the load is quoted with it and
- * only a run that starts and ends at or below 6/16cpu may call a rise a defect (D269). Unscoped plantings ran all
- * five viewports and cost 129.35s @measured 2026-11-28 - a selftest that costs seven gate runs is one the ritual
- * skips (D282).
+ * check:card-size:selftest` (Linux native, Node 24.22.1, Firefox, load 4.8 -> 1.6/16cpu): the gate **18.47s**
+ * (6 firefox spawns: the four widths plus the two fold viewports); the selftest **138.22s** run alone, and
+ * **30.76s / 92.76s** inside the full 12-step `verify:browser` set at load 6.1 -> 7.7/16cpu @measured 2026-11-28
+ * by `npm run verify:browser`. Before the plantings were scoped to the rule they test, the same pair read
+ * **30.81s** and **169.70s** (load 4.3 -> 3.9), and before MS48 added the second fold **6.27s** and **65.09s**
+ * (load 7.2 -> 10.0). A Firefox step's wall time is the machine's moment, so the load is quoted with it and only
+ * a run that starts and ends at or below 6/16cpu may call a rise a defect (D269). Unscoped plantings ran all five
+ * viewports and cost 129.35s @measured 2026-11-28 - a selftest that costs seven gate runs is one the ritual skips
+ * (D282).
  */
 import { existsSync, readFileSync, writeFileSync, readdirSync, cpSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -165,13 +165,13 @@ const STACK_RE = /class="rounded-card inset-shadow-rule[^"]*"/;
 const CASES = [];
 
 // Every planting edits a COPY of dist/client, never the artifact (design/README.md: a measurement step must
-// not mutate what gets deployed). A planting runs at 640/1240 plus BOTH fold viewports, not all six: every rule
-// a planting tests fires in that band (R2 needs a card >= 400px wide, R1 fires wherever the copy zone is
-// squeezed, R3 is the fold itself), and 4 firefox spawns per case instead of 5 is the difference between a
-// selftest that costs one more gate run and one that costs seven @measured 2026-11-28 by
-// `node scripts/gate-run.mjs --browser check:render:dist check:card-size check:card-size:selftest` (Linux native,
-// Node 24.22.1, Firefox: 34 spawns, 169.70s).
+// not mutate what gets deployed). A planting runs at 640/1240 plus BOTH fold viewports only when its own rule
+// is the fold rule: R1 and R2 fire at 640/1240, so measuring those plantings at 320x844 and 390x844 buys no
+// verdict and costs two Firefox spawns each @measured 2026-11-28 by `node scripts/gate-run.mjs --browser
+// check:render:dist check:card-size check:card-size:selftest` (Linux native, Node 24.22.1, Firefox). A
+// selftest that costs seven gate runs is one the ritual skips (D282), so the spawn count is part of the rule.
 const PLANT_WIDTHS = [640, 1240];
+const NO_FOLDS = [];
 function plant(name, mutator, widths = PLANT_WIDTHS, folds = FOLDS) {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
@@ -200,16 +200,16 @@ CASES.push({ id: 'rail-beside-copy-shrink-0', expect: ['copy-squeeze'], run: () 
   // planted `w-[424px]` is a class with no rule behind it and the planting changes nothing - the same silent
   // planting in a different costume @measured 2026-11-28.
   plant('rail-beside-copy', (h) => h.replace(STACK_RE, 'class="rounded-card inset-shadow-rule" style="display:flex;flex-direction:row;gap:24px;align-items:start"')
-    .replace(LEAF_RE, 'data-leaf data-event-rail style="width:424px;flex-shrink:0"')) });
+    .replace(LEAF_RE, 'data-leaf data-event-rail style="width:424px;flex-shrink:0"'), PLANT_WIDTHS, NO_FOLDS) });
 
 // 2. the same squeeze without the row: an inline width on the copy zone.
 CASES.push({ id: 'copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
-  plant('copy-narrow', (h) => h.replace(COPY_RE, '<div data-copy data-event-copy class="min-w-0 flex-1" style="width:88px"')) });
+  plant('copy-narrow', (h) => h.replace(COPY_RE, '<div data-copy data-event-copy class="min-w-0 flex-1" style="width:88px"'), PLANT_WIDTHS, NO_FOLDS) });
 
 // 3. a card inflated past its own width by adding lines (R2, independent of R1's text).
 CASES.push({ id: 'card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
   plant('card-tall', (h) => h.replace('</p></div></div><div data-event-stack',
-    '</p><div style="height:420px"></div></div></div><div data-event-stack')) });
+    '</p><div style="height:420px"></div></div></div><div data-event-stack'), PLANT_WIDTHS, NO_FOLDS) });
 
 // 4. the block pushed below the fold - and it must fire at BOTH folds, because the two widths wrap the copy
 // differently and a rule that only checks one of them misses the width that breaks first.

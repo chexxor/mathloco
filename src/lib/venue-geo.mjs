@@ -47,9 +47,3 @@ export const geoHref = (geo) => {
   if (!geo) return null;
   return `geo:${geo.lat},${geo.lon}?q=${geo.lat},${geo.lon}`;
 };
-
-/** A human label for the anchor's screen-reader text: which place this opens, so three rows on one page do
- *  not all read "View location on a map" to a person navigating by link names (SC 2.4.4, the same rule
- *  `check:cta-context` enforces for every other action). */
-export const geoLabel = (geo, name) =>
-  geo ? `View location on a map — ${name || 'the venue'}` : null;
