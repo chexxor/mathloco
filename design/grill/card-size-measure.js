@@ -1,0 +1,85 @@
+// design/grill/card-size-measure.js — measure the hero "Next meeting" card as the browser lays it out.
+//
+// Injected by design/grill/dist-measure.mjs into a BUILT page at a stated viewport. It reports the card's
+// boxes, the two zones inside it, and - for every paragraph in the copy zone - how many lines it wrapped to
+// and how many characters its longest line actually held.
+//
+// Why the line count and the characters per line matter as much as the height (the operator's 2026-11-28
+// walk: "the event card is way too big"): a card can sit inside every token in DESIGN.md and still read
+// enormous, because its height is made of wrapped lines. The hero card is capped at `max-w-measure` (32em,
+// 512px) and its date line is 58 characters of the chrome tier, so when the two zones are laid out side by
+// side the prose gets whatever is left of 480px after the rail and the gap - measured 87px @measured
+// 2026-11-28, which is 6-10 characters per line. A class scanner cannot see that; a rendered box can.
+//
+// Characters per line are counted the way design/grill/line-length-measure.js counts them: a Range over each
+// WORD, one rect per line box, so the number is what painted rather than an estimate from `chars / (box/0.5em)`.
+(() => {
+  const send = (p) => fetch(window.__MEASURE_ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ ...p, done: true }) });
+  const box = (el) => {
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { x: +r.left.toFixed(1), y: +(r.top + scrollY).toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) };
+  };
+  const linesOf = (el) => {
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || 0;
+    return { rects: el.getClientRects().length, byHeight: lh ? Math.round(el.getBoundingClientRect().height / lh) : null, lh };
+  };
+  // words -> lines, exactly as line-length-measure does it: a word's range rect top names its line.
+  const cpl = (el) => {
+    const words = (el.textContent || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    const lines = new Map();
+    let broken = false;
+    for (const w of words) {
+      const r = document.createRange();
+      r.setStart(el.firstChild, 0);   // every copy paragraph here is a single text node
+      r.setEnd(el.firstChild, 0);
+      const idx = (el.textContent || '').indexOf(w);
+      if (idx < 0 || !el.firstChild) { broken = true; break; }
+      r.setStart(el.firstChild, idx);
+      r.setEnd(el.firstChild, idx + w.length);
+      const rects = r.getClientRects();
+      if (rects.length > 1) { broken = true; continue; }   // CSS split the word mid-letter
+      const top = Math.round(rects[0].top);
+      lines.set(top, (lines.get(top) || 0) + w.length + 1);  // +1 for the space; trimmed below
+    }
+    const perLine = [...lines.values()].map((n) => n - 1);
+    return {
+      lines: perLine.length,
+      maxChars: perLine.length ? Math.max(...perLine) : 0,
+      minChars: perLine.length ? Math.min(...perLine) : 0,
+      broken,
+    };
+  };
+  const run = () => {
+    const outer = document.querySelector('[data-surface="next-meeting"][data-event-card]');
+    const card = outer ? outer.querySelector('.rounded-card') : null;
+    const rail = card ? card.querySelector('[data-event-rail]') : null;
+    const copy = card ? card.querySelector('[data-event-copy]') : null;
+    const stack = outer ? outer.querySelector('[data-event-stack]') : null;
+    if (!card) { send({ error: 'no hero event card on this page' }); return; }
+
+    const paras = copy ? [...copy.querySelectorAll('p')].map((p) => ({
+      text: (p.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90),
+      fs: getComputedStyle(p).fontSize,
+      ...box(p), ...linesOf(p), ...cpl(p),
+    })) : [];
+    const railLine = rail ? (rail.textContent || '').replace(/\s+/g, ' ').trim() : '';
+
+    send({
+      vw: innerWidth, vh: innerHeight,
+      card: { outer: box(outer), box: box(card) },
+      rail: { ...box(rail), text: railLine, chars: railLine.length, neededIfNoWrap: +(rail ? rail.scrollWidth : 0).toFixed(1) },
+      copy: { ...box(copy), flex: getComputedStyle(copy).flex, shrink: getComputedStyle(copy).flexShrink,
+              cardFlexDir: getComputedStyle(card).flexDirection },
+      paras,
+      stack: box(stack),
+      gap: parseFloat(getComputedStyle(card).columnGap) || 0,
+      pad: getComputedStyle(card).padding,
+      // The block a visitor sees: the card plus the stack line under it.
+      blockBottom: stack ? +(stack.getBoundingClientRect().bottom + scrollY).toFixed(1)
+                        : +(card.getBoundingClientRect().bottom + scrollY).toFixed(1),
+      docHeight: document.documentElement.scrollHeight,
+    });
+  };
+  run();
+})();

@@ -307,13 +307,18 @@ const heroLabel = signUpFor
           is the placement, not the number. */}
       {nextMeeting && (
         <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card class="mt-6 sm:mt-8 max-w-measure">
-          <div class="rounded-card inset-shadow-rule px-4 py-4 flex flex-col sm:flex-row gap-6 items-start">
+          <div class="rounded-card inset-shadow-rule px-4 py-4 flex flex-col gap-4">
           {/* The rail is the date, in the register the site already uses for a date (text-label, ink-3,
                 tabular-nums), and the `<time>` inside it is what `check:row-geometry`'s `row-date-not-time`
-                rule insists on for a row. It is `shrink-0` so the copy zone cannot squeeze the date away at 320:
-                round 25 measured the two zones stacking as columns below `sm` precisely because a fixed row
-                squeezed the copy to 96px of width at the floor. */}
-            <div data-event-rail class="shrink-0">
+                rule insists on for a row. The two zones STACK at every width (MS46, S124, D507): the rail line
+                is 58 characters and needs 369px at the chrome tier, and the card is capped at `max-w-measure`
+                (32em = 512px, DESIGN.md's measure), so beside it the prose would get 512 - 32 padding - 24 gap
+                - 369 = 87px, which is what it got: the venue line wrapped to 10 lines of 6-10 characters
+                @measured 2026-11-28 by `node design/grill/dist-measure.mjs dist/client / design/grill/card-size-measure.js 1240 1400`. A row is only
+                readable when the rail is short - `/dates` uses the 112px leaf there (D313) - and this card has
+                no leaf, so the date is a line and the lines follow it. `check:card-size` measures the column
+                this leaves and fails it below 20 characters of the body face at any of the four widths. */}
+            <div data-event-rail>
               <p class="tabular-nums"><time datetime={nextMeeting.date}><span class="text-label text-ink-3">Next meeting: {formatDate(nextMeeting.date, 'wide')} · {timeSpan(nextMeeting)} Central</span></time></p>
             </div>
             <div data-event-copy class="min-w-0 flex-1">

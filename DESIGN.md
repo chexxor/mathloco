@@ -701,6 +701,19 @@ paints **323x156** for the socials and **323x185** for the study sessions, with 
 keyline. **The plate's painted height belongs to the event's art, not to the rule** — the 323 cap is the rule, 156
 and 185 are these dates' images, and the box heights above move when the schedule does.
 
+**The homepage's meeting card has no leaf, so its two zones stack at every width (MS46, S124, D507).** A `/dates`
+row can put a rail beside its copy because that rail is the **112px leaf** (D313); the hero card's rail is a
+58-character date line that needs **369px** of the chrome tier, and the card is capped at `max-w-measure` (512px),
+so laid beside it the prose gets **87px** — which is what it had, and the venue line wrapped to ten lines of 6-10
+characters @measured 2026-11-28 by `node design/grill/dist-measure.mjs dist/client / design/grill/card-size-measure.js
+1240 1400` (Linux native, Firefox). Stacked, the card is **276x305** at 320, **346x305** at 390 and **512x208.7** at
+640 and 1240; its copy column is **244 / 314 / 480 / 480px**, and the **tightest** paragraph in it keeps **27 / 34 /
+51 / 51 characters** on its longest wrapped line (the column's longest line at all is **35 / 46 / 56 / 56**) — the
+tightest paragraph is the number R1 checks, not the longest one @measured 2026-11-28 by `npm run check:card-size`. Three rules run on every built page carrying
+`data-event-card`: **R1** a wrapped paragraph in `[data-event-copy]` may not drop below **20 characters** on its
+longest line; **R2** a card **400px or wider** may not be taller than it is wide; **R3** at the **390x844** fold
+(D340) the card plus its stack line must end above the fold — today **799.6px**, 44px of slack.
+
 What the sign-up cluster costs, measured by running the same probe against a copy of the built page with every
 cluster stripped @measured 2026-11-13 by `node design/grill/strip-clusters.mjs` then
 `node design/schedule-geometry.mjs --dist .design/tmp-no-cluster --widths 1240 1024 900 768 640 390 320` (the two
@@ -1280,6 +1293,15 @@ npm run check:space             # where emptiness is: per-surface painted share,
                                 # copy-to-copy gaps, every media box, and the grid/flex CHILD columns a photo slot
                                 # would take (matched by computed display, so a lg:grid that only exists at 1024px
                                 # is not missed). position:fixed elements are excluded and the count is printed.
+npm run check:card-size         # the hero meeting card measured as a BOX in Firefox at 320/390/640/1240 and at the
+                                # 390x844 fold: the copy column's longest wrapped line at least 20 characters, a card
+                                # 400px or wider never taller than it is wide, the card+stack block above the fold
+                                # (MS46, D507). Reads dist, so it rides in verify:browser beside check:render:dist.
+npm run check:card-size:selftest # 7 cases in copies of dist — the row layout with a shrink-0 rail put back, an inline
+                                # 88px copy zone, a card padded taller than it is wide, the block pushed past the fold,
+                                # and three controls that must stay silent (D118) - plus 6 threshold pins that straddle
+                                # each bar from both sides, runnable with no Firefox:
+                                # `node scripts/check-card-size.mjs --selftest --pins-only` (0.03s)
 npm run check:rhythm            # the same page with each proposed spacing option applied to a COPY of dist, measured
                                 # at 1240, 390 and 320: edges / edges+rules / interior / slots / all. Writes
                                 # design/rhythm/report.json. Nothing here mutates the shipped artifact.

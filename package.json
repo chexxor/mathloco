@@ -154,6 +154,8 @@
     "plates": "node scripts/plate-asset.mjs",
     "photos": "node scripts/prepare-photos.mjs",
     "check:space": "node design/whitespace-survey.mjs",
+    "check:card-size": "node scripts/check-card-size.mjs",
+    "check:card-size:selftest": "node scripts/check-card-size.mjs --selftest",
     "check:ground": "node design/pixel-ground.mjs",
     "check:ground:selftest": "node design/pixel-ground.mjs --selftest",
     "check:area": "node design/area-survey.mjs",

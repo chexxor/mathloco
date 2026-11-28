@@ -489,6 +489,13 @@ const BROWSER = [
   { name: 'check:logo:selftest', desc: 'the logo gate can still fail (2 probe-wiring plantings, 5 decoy geometry tables, 1 report with the logo outside the shot, plus controls)', needs: ['check:render:dist', 'check:logo'], alone: true },
   { name: 'check:social:live', desc: 'the card producer itself, into a gitignored temp file', needs: ['check:render:dist'], alone: true },
   { name: 'check:space', desc: 'where the emptiness is, and what each reserved slot measures', needs: ['check:render:dist'], alone: true },
+  // The operator's 2026-11-28 walk: the hero meeting card was far too big and no gate could see it. MS44's
+  // gate counts paragraphs per region (check:section-scope); the card's cost was PRICED on a round-25 specimen
+  // measured 247px on a round-25 SPECIMEN whose rail is a 175x96 plate, while the artifact carried 655px with the
+  // date TEXT in the rail (58 chars, 369px needed) — the copy column got 86.8px @measured 2026-11-28 by this step,
+  // measured in Firefox on the built page at the four widths the rig owns.
+  { name: 'check:card-size', desc: 'the hero event card at 320/390/640/1240: the copy zone holds >= 20 characters on any wrapped line, a card >= 400px wide is never taller than it is wide, and the card+stack block ends above the 390x844 fold (D340)', needs: ['check:render:dist'], alone: true },
+  { name: 'check:card-size:selftest', desc: 'the card-size gate can still fail (4 plantings in copies of dist: the row layout with a shrink-0 rail put back, an inline 88px copy zone, a card padded taller than it is wide, the block pushed past the fold; 3 clean controls incl. the shipped artifact; plus 6 threshold pins straddling MIN_CPL, WIDE_CARD and FOLD_H from both sides, which run with no firefox via `node scripts/check-card-size.mjs --selftest --pins-only`, 0.03s) @measured 2026-11-28 by `node scripts/gate-run.mjs --browser check:render:dist check:card-size check:card-size:selftest` (gate 6.27s, selftest 65.09s run alone at load 7.2->10.0/16cpu; 6.36s and 112.71s inside the 12-step browser set at load 8.8->5.3; 7 cases + 6 pins, 0 wrong)', needs: ['check:render:dist', 'check:card-size'], alone: true },
   // what the page PAINTS as its ground, and what a hairline measures off those bytes (D143). The rest of the
   // render gate is colour-string arithmetic, so a background-image moves none of its numbers — this is the step
   // that sees pixels, and the only one that can go red on a texture.
