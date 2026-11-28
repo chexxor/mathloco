@@ -55,7 +55,7 @@ for (const { width, gap, rows, lockups, fonts } of out) {
   console.log(`\n@ ${width}px viewport — container content box ${rows[0].available}px, gap ${gap}px, faces: ${fonts.join(', ') || 'none matched'}`);
   for (const r of rows) {
     const verdict = r.slack >= 0 ? `fits by ${r.slack}px` : `OVERFLOWS by ${-r.slack}px`;
-    console.log(`  ${r.labels.join(' · ').padEnd(28)} needs ${String(r.needed).padStart(6)}  ${verdict.padEnd(20)}  [${r.perLabel.join(' ')}]  tier ${r.tier.join('/')} ${r.family}`);
+    console.log(`  ${r.labels.join(' · ').padEnd(28)} needs ${String(r.needed).padStart(6)}  ${verdict.padEnd(20)}  [${r.perLabel.join(' ')}]  tier ${r.tier.join('/')} ${r.family}  ${r.shipped ? 'CONTROL — the shipped row' : 'candidate'}`);
   }
   // The wordmark lockup, priced against the set that is actually shipped (read §6.5).
   if (lockups.length) {

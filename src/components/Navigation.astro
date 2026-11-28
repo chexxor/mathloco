@@ -11,7 +11,10 @@
 // label costs a gap plus a word no wider than 43px. `Schedule` + `Chat` + `Ways in` is 280 — four pixels
 // over the floor, and `flex-nowrap` means that shows up as a failed probe rather than a silent wrap.
 // Keeping `Ways in` therefore means paying for it with `Schedule` -> `Dates`: 97 + 36 + 29 + 47 + 3 gaps
-// = 257, 19px inside the floor.
+// = 257, 19px inside the floor. That 257 is a CANDIDATE, not the shipped row: D390 replaced `Ways in` with
+// `Join` on 2026-11-16 and nobody re-derived the sum. The shipped row is 97 + 36 + 29 + 24 + 3 gaps = **234**,
+// 42px inside the floor @measured 2026-11-28 by `node design/nav-fit.mjs --no-build` (Linux native, Node
+// 24.22.1, Firefox, faces settled) — the row the probe now prints as its CONTROL.
 //
 // Headroom, as it was measured before the schedule page existed, kept so a later reader does not re-argue it:
 // the row was the wordmark plus `Chat` (171px of the 276 the floor offers), and `Schedule` at 57.6px would have
@@ -22,8 +25,8 @@
 // 2026-11-14 (S034, D308): the third path is the join page. The label is the page's own heading - "Ways in" -
 // and `Schedule` came down to `Dates` to pay for it, because the floor cannot hold both words and the shorter
 // candidates (`Join` 24, `Visit` 28, `Meet` 32, `Attend` 42 at 1px of margin) say less than the page does.
-// Every label behind it is a page the build emits (D117), and `check:render` reports the shipped row at
-// **257 needed of 276 offered** at 320 @measured 2026-11-14.
+// Every label behind it is a page the build emits (D117), and `check:render` holds the shipped row inside the
+// floor: **234 needed of 276 offered** at 320 @measured 2026-11-28 by `node design/nav-fit.mjs --no-build`.
 // The nav's subordinate date (2026-11-14, S036/D311): the commissioned read asked for "the next date in the
 // nav". It is taken from the SAME call `/schedule` makes - `scheduleWindow(upcoming(), todayIn())` - so the
 // chip cannot disagree with the page it points at; there is no second calendar in this file. `shown[0]` is the
@@ -31,12 +34,15 @@
 //
 // Width, measured on the built row by `node design/nav-fit.mjs --no-build` (Linux native, Firefox 159.0):
 // `Dates` 36px, the chip `21 Nov` 41px, and the pair inside one anchor 80px. At the 320px floor (D114, 276px of
-// content box, 16px gaps) the shipped row needs 257px; with the chip it needs 301px - 25px OVER the floor, and
+// content box, 16px gaps) the shipped row needs 234px; forcing the chip in at the floor needs 234 + 41 + 16 =
+// 291px - 15px OVER it, and
 // `flex-nowrap` means that is a failed probe, not a wrap. So the chip is hidden below the tier where it fits:
 // `hidden xs:inline` with `--breakpoint-xs: 380px` in src/styles/global.css. It paints from 390 up - the row
-// needs 306 of the 346 that width offers @measured 2026-11-15 by `npm run check:render:dist` - and stays hidden
-// at the 320 floor, where the shipped row needs 257 of 276 and the same row with the chip needs 314, 38px over
-// @measured 2026-11-15 by `node design/nav-fit.mjs --no-build`. The round-3 read (§12 criterion 5) asked for the chip
+// with the chip needs 274 of the 346 that width offers @measured 2026-11-28 by `node design/nav-fit.mjs
+// --no-build --widths 390` - and stays hidden at the 320 floor, where the shipped row needs 234 of 276.
+// The figures here were the 2026-11-15 row (the `21 Nov` chip, the `Ways in`-era sum); they were corrected in
+// the same commit that re-measured them, because a remembered millimetre is how a nav decision gets made
+// against a row the visitor never sees. The round-3 read (§12 criterion 5) asked for the chip
 // at 390px; `sm` (640) was hiding it at a width the measurement says can hold it.
 // 2026-11-16 (D373): the route the `Dates` label points at moved from `/schedule` to `/dates`. The label never
 // said `schedule` — the nav, the band and the page's own h1 all said `Dates` while the URL said something else,

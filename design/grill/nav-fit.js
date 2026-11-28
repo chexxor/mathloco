@@ -66,9 +66,28 @@
     // row had before the probe touched it.
     const shipped = [...navEl.querySelectorAll('a')].filter((a) => a !== mark);
     const labelBox = shipped[0] ? shipped[0].parentElement : row;
+
+    // The incumbent is the control (D481 §c). Nothing has been removed yet, so this measures the row the
+    // visitor actually gets. No entry in CANDIDATES is the shipped label set, so until this row existed every
+    // "the shipped nav costs N px" figure quoted from this probe in prose was a candidate, not the artifact.
+    const shippedLeaves = [mark, ...shipped];
+    const shippedNeeded = shippedLeaves.reduce((s, l) => s + l.scrollWidth, 0) + gap * Math.max(0, shippedLeaves.length - 1);
+    const shippedRow = {
+      labels: ['SHIPPED', ...shipped.map((a) => a.textContent.trim())],
+      shipped: true,
+      needed: +shippedNeeded.toFixed(1),
+      available: row.clientWidth,
+      slack: +(row.clientWidth - shippedNeeded).toFixed(1),
+      perLabel: shippedLeaves.map((l) => `${l.textContent.trim()}:${l.scrollWidth}`),
+      shortestTarget: Math.min(...shippedLeaves.map((l) => l.getBoundingClientRect().height)),
+      tier: [...new Set(shippedLeaves.slice(1).map((l) => getComputedStyle(l).fontSize))],
+      family: getComputedStyle(shippedLeaves[1] || mark).fontFamily.split(',')[0].replace(/["']/g, ''),
+      documentOverflowX: document.documentElement.scrollWidth,
+    };
+
     shipped.forEach((n) => n.parentNode.removeChild(n));
 
-    const rows = [];
+    const rows = [shippedRow];
     for (const labels of CANDIDATES) {
       const added = labels.map(([href, label]) => {
         const a = document.createElement('a');
