@@ -33,17 +33,20 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { LOGO, LOGO_SLOTS, LOGO_COLOURS } from '../src/lib/logo.mjs';
 import { colourEntry, declareCandidate } from './palette-tokens.mjs';
+import { faceBy, facePolygon, linesOnFace, FACE_LAYER_BAR, FACE_LINE_BAR } from './logo-faces.mjs';
+import { dist as okDist, SAME_COLOUR_BAR } from './grill/okcolor.mjs';
 import { ROWS as TAB_ROWS_23 } from './grill/round23-options.mjs';       // imports only src/lib/logo.mjs, so this adds no cycle
 import { TAB_ROWS as TAB_ROWS_24 } from './grill/round24-options.mjs';   // round 24's ring rows (the gold ask, D503)
+import { TAB_ROWS as TAB_ROWS_26 } from './grill/round26-options.mjs';   // round 26: the equator's colour and the ABBREVIATED mark (the 2026-11-27 letter, S118)
 
-// ONE row registry, two homes. `check:favicon` delegates its document half here, and the regeneration rule looks a
+// ONE row registry, three homes. `check:favicon` delegates its document half here, and the regeneration rule looks a
 // row id up in this list, so a priced tab row that is not registered produces a finding about the HARNESS
 // ("no tab row X") where the operator needs a finding about the COLOUR. Registering round 24's rows is what makes
 // its gold tab's refusal say "this colour is not a token and not a line the logo names" — the two rules that
 // actually gate shipping — and those refusals are still printed, not edited away (D479).
-const TAB_ROWS = [...TAB_ROWS_23, ...TAB_ROWS_24];
+const TAB_ROWS = [...TAB_ROWS_23, ...TAB_ROWS_24, ...TAB_ROWS_26];
 const ROW_HOME = new Map();
-for (const [home, rows] of [['round23-options.mjs', TAB_ROWS_23], ['round24-options.mjs', TAB_ROWS_24]])
+for (const [home, rows] of [['round23-options.mjs', TAB_ROWS_23], ['round24-options.mjs', TAB_ROWS_24], ['round26-options.mjs', TAB_ROWS_26]])
   for (const r of rows) {
     if (ROW_HOME.has(r.id))
       throw new Error(`logo-tab: tab row id "${r.id}" is claimed by two row homes (${ROW_HOME.get(r.id)} and ${home}). Ids are append-only and never reused: give the newer row a fresh id.`);
@@ -73,6 +76,40 @@ export const WARM_TOKEN = { paper: 'accent', ink: 'accent-on-ink' };
 export const SURFACE_SLOTS = ['ring', 'rear', 'front'];
 export const NAMING_SLOTS = LOGO_SLOTS.filter((s) => !SURFACE_SLOTS.includes(s));
 
+// ---------- 0b. WHICH shapes a row draws, and whether it fills a face ----------
+// A row is not only a framing and a colour plan; it is also a SUBSET of the table. The operator's 2026-11-27
+// letter asks for the abbreviated mark — "the north-pole mark, the right-angle indicators, and the curved
+// triangular slice they enclose ... remove the full circle and sphere" — which is the same figure with four of
+// the eight declared shapes not drawn and one region filled. Declaring that in the row (rather than hand-editing
+// an SVG) is what keeps the regeneration rule true: the artifact is still generated from `LOGO` (D190).
+// `spec.mark` is the slot list drawn, in paint order; `spec.fill` is a face name from design/logo-faces.mjs
+// painted UNDER the lines. A row with neither is the whole figure, so every row priced before this one is
+// byte-identical to what it was.
+export const markOf = (spec) => {
+  const m = spec?.mark;
+  if (m == null) return LOGO_SLOTS;
+  const unknown = m.filter((s) => !LOGO_SLOTS.includes(s));
+  if (unknown.length) throw new Error(`logo-tab: row ${spec.id ?? '?'} declares mark slot(s) ${unknown.join(', ')} the logo table does not draw. Slots: ${LOGO_SLOTS.join(', ')}`);
+  return m;
+};
+export const fillOf = (spec) => {
+  const f = spec?.fill;
+  if (f == null) return [];
+  const list = Array.isArray(f) ? f : [f];
+  for (const name of list) faceBy(name);   // refuses a face name the faces instrument does not know
+  return list;
+};
+// A filled region is not a line. D101 gives a REGION the LAYER bar (1.35), not a graphic line's 3.0, and
+// design/logo-faces.mjs already states those two bars for exactly this question (FACE_LAYER_BAR / FACE_LINE_BAR,
+// the machinery round 22 used to price the colour window). Default: the surface on the other side of the band,
+// i.e. the ratified pair — so a mark row that says nothing about its fill paints the same two colours the
+// shipped tab does.
+export function fillColour(spec, ground) {
+  if (!fillOf(spec).length) return null;
+  if (spec.fillToken != null) return named(spec, 'fillToken', ground);
+  return GROUND_TOKEN[ground] === 'paper' ? 'ink' : 'paper';
+}
+
 // Which colour a spec's GROUND is. `spec.ground` is absent for every row that uses the palette's own grounds; a
 // gold-plate row names a declared candidate, either one name for both grounds or a per-ground pair (the lightness
 // a gold plate may take against `ink` lines and the one it may take against `paper` lines are different colours,
@@ -94,18 +131,41 @@ export const named = (spec, field, ground) => {
 
 // ---------- 1. the figure's own measurements, solved off the table (never typed) ----------
 const numPairs = (d) => { const n = d.match(/-?\d+(\.\d+)?/g).map(Number); const p = []; for (let i = 0; i + 1 < n.length; i += 2) p.push([n[i], n[i + 1]]); return p; };
-export function inkBox() {
+// Area of a closed polygon in viewBox units (shoelace). `design/logo-faces.mjs` uses the same arithmetic for the
+// face areas it asserts; this is the tab instrument's own copy because it needs the pixel figure, not the
+// spherical one, and importing a private function from the other file is not possible.
+export const polygonArea = (pts) => { let s = 0; for (let i = 0; i < pts.length; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length]; s += x1 * y2 - x2 * y1; } return Math.abs(s) / 2; };
+// The ink box of a DECLARED SET of shapes: the strokes drawn, the pole dot if it is drawn, and every filled face
+// (a fill has no stroke, so it adds no half-stroke pad). Derived from the table, never typed. A row that draws
+// the whole figure gets exactly the box `INK_BOX` reports, which is why the rows priced before the abbreviated
+// mark regenerate byte for byte.
+export function inkBox(slots = LOGO_SLOTS, faces = []) {
   const pts = [];
   for (const s of LOGO.shapes) {
+    if (!slots.includes(s.slot)) continue;
     if (s.tag === 'circle') pts.push([s.cx - s.r, s.cy - s.r], [s.cx + s.r, s.cy + s.r]);
     else pts.push(...numPairs(s.d));
   }
-  pts.push([LOGO.dot.cx - LOGO.dot.r, LOGO.dot.cy - LOGO.dot.r], [LOGO.dot.cx + LOGO.dot.r, LOGO.dot.cy + LOGO.dot.r]);
-  const pad = Math.max(...LOGO.shapes.map((s) => s.sw)) / 2;   // half a stroke overhang on every side
+  if (slots.includes('dot')) pts.push([LOGO.dot.cx - LOGO.dot.r, LOGO.dot.cy - LOGO.dot.r], [LOGO.dot.cx + LOGO.dot.r, LOGO.dot.cy + LOGO.dot.r]);
+  for (const f of faces) pts.push(...facePolygon(f));
+  const strokes = LOGO.shapes.filter((s) => slots.includes(s.slot) && s.sw);
+  const pad = strokes.length ? Math.max(...strokes.map((s) => s.sw)) / 2 : 0;
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   return { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, w: Math.max(...xs) - Math.min(...xs) + 2 * pad, h: Math.max(...ys) - Math.min(...ys) + 2 * pad };
 }
+export const inkBoxOf = (spec) => inkBox(markOf(spec), fillOf(spec));
 export const INK_BOX = inkBox();
+// The thinnest STROKE a row actually draws. The full figure's is 1.3 (the ring and the equator); the abbreviated
+// mark's is 1.4 (the two meridians and the two right-angle marks), so a mark row solves to a different k. A row
+// with no stroked shape at all has no line to hold to a floor, and its k is exactly 1.
+export const minStrokeOf = (spec) => {
+  const strokes = LOGO.shapes.filter((s) => markOf(spec).includes(s.slot) && s.sw);
+  return strokes.length ? Math.min(...strokes.map((s) => s.sw)) : null;
+};
+export const maxStrokeOf = (spec) => {
+  const strokes = LOGO.shapes.filter((s) => markOf(spec).includes(s.slot) && s.sw);
+  return strokes.length ? Math.max(...strokes.map((s) => s.sw)) : null;
+};
 
 export const FIGURE = {
   plate: { w: LOGO.vbW, h: LOGO.vbH },
@@ -128,6 +188,24 @@ export function frameOf(spec) {
   if (f === 'plate') return { x: 0, y: 0, w: LOGO.vbW, h: LOGO.vbH, dx: 0, dy: 0, why: 'the drawing exactly as the hero draws it, non-square' };
   if (f === 'plateSquare') { const s = Math.max(LOGO.vbW, LOGO.vbH); return { x: 0, y: 0, w: s, h: s, dx: 0, dy: (s - LOGO.vbH) / 2, why: `the whole plate in a ${s}-unit square slot` }; }
   if (f === 'sphere') return { x: +INK_BOX.x.toFixed(2), y: +INK_BOX.y.toFixed(2), w: +INK_BOX.w.toFixed(2), h: +INK_BOX.h.toFixed(2), dx: 0, dy: 0, why: 'the ink bounding box of the whole figure — the sphere fills the tab' };
+  // The ABBREVIATED mark's own ink box: the two meridians, the two right-angle marks and the pole are NOT square
+  // (53.4 x 80.5 units), so a `sphere`-style frame would leave the tab's chrome eating the sides of the mark.
+  if (f === 'mark') {
+    const b = inkBoxOf(spec);
+    return { x: +b.x.toFixed(2), y: +b.y.toFixed(2), w: +b.w.toFixed(2), h: +b.h.toFixed(2), dx: 0, dy: 0, why: 'the ink box of the shapes this row draws' };
+  }
+  if (f === 'markSquare') {
+    const b = inkBoxOf(spec);
+    const s = +Math.max(b.w, b.h).toFixed(2);
+    // THE PLATE GROWS, THE DRAWING DOES NOT MOVE. `artifactSvg` draws every shape at its logo coordinates inside a
+    // group translated by dx/dy, so the empty margin has to come from the viewBox origin (x = b.x - pad), not from
+    // a translate. The first version set dx = pad AND x = b.x - pad, which moved the mark by pad and widened the
+    // plate by pad on the same side: @measured 2026-11-27 (Linux native, Node 24.22.1, .design/tmp-mark-look.mjs)
+    // the 16px raster of the mark's 53.4u ink box sat in columns 5.5-15.9 of a 16px plate instead of 2.8-13.3 —
+    // half the mark hanging out of the tab. dx/dy are 0 here for exactly that reason.
+    const padX = +((s - b.w) / 2).toFixed(2), padY = +((s - b.h) / 2).toFixed(2);
+    return { x: +(b.x - padX).toFixed(2), y: +(b.y - padY).toFixed(2), w: s, h: s, dx: 0, dy: 0, why: `the drawn mark centred in an ${s}-unit square plate — the tab is a square slot, so the plate is too` };
+  }
   if (f === 'spherePad') {
     const m = +(INK_BOX.w * (spec.pad ?? 0.1)).toFixed(2);
     return { x: +(INK_BOX.x - m).toFixed(2), y: +(INK_BOX.y - m).toFixed(2), w: +(INK_BOX.w + 2 * m).toFixed(2), h: +(INK_BOX.h + 2 * m).toFixed(2), dx: 0, dy: 0, why: `the ink box padded ${((spec.pad ?? 0.1) * 100).toFixed(0)}% so the figure does not touch the tab edge` };
@@ -144,8 +222,10 @@ export const scaleAt = (frame, n) => Math.min(n / frame.w, n / frame.h);
 export function weightFor(spec, frame, floorPx) {
   const n = spec.weightAt;
   const s = scaleAt(frame, n);
-  const k = floorPx == null ? 1 : floorPx / (FIGURE.minStrokeUnits * s);
-  return { k: +k.toFixed(3), scale: +s.toFixed(4), at: n, floorPx, swMin: +(FIGURE.minStrokeUnits * k).toFixed(2), swMax: +(FIGURE.maxStrokeUnits * k).toFixed(2) };
+  const min = minStrokeOf(spec) ?? FIGURE.minStrokeUnits;
+  const max = maxStrokeOf(spec) ?? FIGURE.maxStrokeUnits;
+  const k = floorPx == null || min == null ? 1 : floorPx / (min * s);
+  return { k: +k.toFixed(3), scale: +s.toFixed(4), at: n, floorPx, swMin: +(min * k).toFixed(2), swMax: +(max * k).toFixed(2) };
 }
 
 // ---------- 3. colour plan (row C as shipped, or the tab reduction a 2-colour gate accepts) ----------
@@ -185,6 +265,27 @@ export function colourPlan(spec, ground) {
     return Object.fromEntries(LOGO_SLOTS.map((s) => [s,
       slots.has(s) ? (plan === 'warmRing' ? WARM_TOKEN[ground] : named(spec, 'goldRing', ground)) : base[s]]));
   }
+  // REPAINT a named SET of slots over a base plan, with a colour per ground. Round 26's asks are of this shape:
+  // "the two curved lines from the equator to the north pole in primary colours, the right-angle marks the same
+  // colour as the pole indicator" is TWO groups, not one, and `goldRing` prices one group only. Every token a
+  // `repaint` row names is checked against @theme by `check:favicon` rule 2 and against LOGO_COLOURS by rule 3, so
+  // this plan cannot smuggle in an undeclared ink; it only chooses which declared ink names which line.
+  if (plan === 'repaint') {
+    const groups = spec.paint ?? [];
+    if (!groups.length) throw new Error(`logo-tab: the repaint plan needs spec.paint: [{ slots: [...], token: "name" | { paper, ink } }]`);
+    const basePlan = spec.base ?? 'rowC';
+    if (basePlan === plan) throw new Error(`logo-tab: the repaint plan cannot be its own base plan`);
+    const out = colourPlan({ ...spec, colours: basePlan }, ground);
+    for (const g of groups) {
+      for (const s of g.slots) {
+        if (!LOGO_SLOTS.includes(s)) throw new Error(`logo-tab: the repaint plan names slot "${s}", which the logo table does not draw (options: ${LOGO_SLOTS.join(', ')})`);
+        const t = typeof g.token === 'string' ? g.token : g.token[ground];
+        if (!t) throw new Error(`logo-tab: the repaint group ${g.slots.join('+')} has no token for the "${ground}" ground: ${JSON.stringify(g.token)}`);
+        out[s] = t;
+      }
+    }
+    return out;
+  }
   // The GROUND is the gold. The lines take the lightest colour the ground on the other side of the band allows,
   // exactly as `pair` does, so the only new colour in the row is the plate itself.
   if (plan === 'goldPlate') return Object.fromEntries(LOGO_SLOTS.map((s) => [s, GROUND_TOKEN[ground] === 'paper' ? 'ink' : 'paper']));
@@ -211,10 +312,18 @@ function shapeTag(s, colour, k) {
 const RX_FRACTION = 6 / 32;   // the incumbent's rx 6 in a 32-unit viewBox: --radius-control as a fraction of width
 export function shapeList(spec, ground, k, onlySlots) {
   const map = colourPlan(spec, ground);
-  const slots = LOGO.shapes.filter((s) => (onlySlots ?? LOGO_SLOTS).includes(s.slot));
-  const tags = slots.map((s) => shapeTag(s, hexOf(map[s.slot]), k));
-  const dotColour = hexOf(map.dot);
-  tags.push(`<circle cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}" fill="${dotColour}" stroke="none"/>`);
+  const drawn = onlySlots ?? markOf(spec);
+  // A fill goes UNDER the lines: the slice is the surface, the meridians are the names drawn on it. Painting a
+  // region over its own boundary lines is how a Byrne mark loses the names it was built to carry.
+  const tags = fillOf(spec).map((face) => `<path d="${faceBy(face).d}" fill="${hexOf(fillColour(spec, ground))}" stroke="none"/>`);
+  tags.push(...LOGO.shapes.filter((s) => drawn.includes(s.slot)).map((s) => shapeTag(s, hexOf(map[s.slot]), k)));
+  // The pole dot belongs to the DOT slot. Before the mark rows existed this function was only ever called with the
+  // whole figure, so it appended the dot unconditionally — and `shapeSurvival`, which calls it with ONE slot to
+  // measure one shape's fate at 16px, therefore painted the pole dot in every single-shape fixture, counting its
+  // pixels as the shape under test. @measured 2026-11-27 (Linux native, Node 24.22.1): the ring-alone fixture for
+  // row R1 contains the dot's bytes. The dot is now emitted only when the dot is in the drawn set.
+  if (drawn.includes('dot'))
+    tags.push(`<circle cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}" fill="${hexOf(map.dot)}" stroke="none"/>`);
   return tags;
 }
 
@@ -463,17 +572,22 @@ export async function clipLoss(spec, ground, n, k) {
 // The figure's own features, converted to device px at a tab size — the numbers a reader can actually picture.
 export function featureSizes(spec, n, k) {
   const s = scaleAt(frameOf(spec), n);
+  const drawn = new Set(markOf(spec));
+  const box = inkBoxOf(spec);
   const [dashOn, dashOff] = FIGURE.equatorDash;
   return {
     scale: +s.toFixed(4),
-    ringDiameterPx: +(FIGURE.sphereSpanUnits * s).toFixed(2),
-    strokeMinPx: +(FIGURE.minStrokeUnits * k * s).toFixed(2),
-    strokeMaxPx: +(FIGURE.maxStrokeUnits * k * s).toFixed(2),
-    dotDiameterPx: +(FIGURE.dotDiameterUnits * s).toFixed(2),
-    angleArmPx: +(FIGURE.angleArmUnits * k * s).toFixed(2),
-    footSeparationPx: +(FIGURE.footSeparationUnits * s).toFixed(2),
-    dashOnPx: +(dashOn * k * s).toFixed(2),
-    dashOffPx: +(dashOff * k * s).toFixed(2),
+    drawn: [...drawn],
+    inkBoxPx: { w: +(box.w * s).toFixed(2), h: +(box.h * s).toFixed(2) },
+    filledAreaPx: fillOf(spec).length ? +polygonArea(facePolygon(fillOf(spec)[0])) * s * s : 0,
+    ringDiameterPx: drawn.has('ring') ? +(FIGURE.sphereSpanUnits * s).toFixed(2) : null,
+    strokeMinPx: minStrokeOf(spec) == null ? null : +(minStrokeOf(spec) * k * s).toFixed(2),
+    strokeMaxPx: maxStrokeOf(spec) == null ? null : +(maxStrokeOf(spec) * k * s).toFixed(2),
+    dotDiameterPx: drawn.has('dot') ? +(FIGURE.dotDiameterUnits * s).toFixed(2) : null,
+    angleArmPx: drawn.has('angleL') ? +(FIGURE.angleArmUnits * k * s).toFixed(2) : null,
+    footSeparationPx: drawn.has('left') && drawn.has('right') ? +(FIGURE.footSeparationUnits * s).toFixed(2) : null,
+    dashOnPx: drawn.has('rear') ? +(dashOn * k * s).toFixed(2) : null,
+    dashOffPx: drawn.has('rear') ? +(dashOff * k * s).toFixed(2) : null,
   };
 }
 
@@ -687,17 +801,55 @@ export function parseProvenance(svg) {
 }
 
 // A hand-copied tab can carry any comment it likes; it cannot carry the table. The artifact must paint exactly
-// the shapes the shipped logo declares: LOGO.shapes.length stroked shapes and one filled pole dot. Derived from
-// the table, never typed.
+// the shapes ITS ROW declares: the stroked slots in `markOf`, the pole dot if the row draws it, and one filled
+// region per face the row fills. Derived from the table, never typed. `EXPECTED_STROKED`/`EXPECTED_FILLED` stay
+// exported as the WHOLE-figure figures (the selftest quotes them); the count a row is held to is its own.
 export const EXPECTED_STROKED = LOGO.shapes.length;
 export const EXPECTED_FILLED = 1;
-export function shapeCountFindings(svg, label = 'the artifact') {
+export function expectedShapes(spec) {
+  const drawn = markOf(spec);
+  return {
+    stroked: LOGO.shapes.filter((s) => drawn.includes(s.slot)).length,
+    filled: (drawn.includes('dot') ? 1 : 0) + fillOf(spec).length,
+  };
+}
+export function shapeCountFindings(svg, spec = null, label = 'the artifact') {
+  const want = spec ? expectedShapes(spec) : { stroked: EXPECTED_STROKED, filled: EXPECTED_FILLED };
   const stroked = [...svg.matchAll(/<(?:circle|path)\b[^>]*\bfill="none"[^>]*\bstroke="#[0-9a-f]{6}"/g)].length;
   const filled = [...svg.matchAll(/<(?:circle|path)\b[^>]*\bfill="#[0-9a-f]{6}"[^>]*\bstroke="none"/g)].length;
   const out = [];
-  if (stroked !== EXPECTED_STROKED) out.push(`${label} paints ${stroked} stroked shape(s); src/lib/logo.mjs declares ${EXPECTED_STROKED} — the artifact's geometry disagrees with the table the hero draws from`);
-  if (filled !== EXPECTED_FILLED) out.push(`${label} paints ${filled} filled shape(s); the logo has exactly one (the pole dot) — a tab missing the meeting point is a different figure`);
+  if (stroked !== want.stroked) out.push(`${label} paints ${stroked} stroked shape(s); row ${spec?.id ?? 'the shipped figure'} draws ${want.stroked} of src/lib/logo.mjs's ${EXPECTED_STROKED} — the artifact's geometry disagrees with the table the hero draws from`);
+  if (filled !== want.filled) out.push(`${label} paints ${filled} filled shape(s); row ${spec?.id ?? 'the shipped figure'} declares ${want.filled} (the pole dot${fillOf(spec ?? {}).length ? ' plus its filled face(s)' : ''}) — a tab missing the meeting point is a different figure`);
   return out;
+}
+
+// A FILLED REGION and the LINES that sit on it (D101, and the bars design/logo-faces.mjs already states for it).
+// A region is held to the LAYER bar against the plate; a line that carries a DIFFERENT name from the region it
+// lies on is held to the graphic bar against that region as well as against the plate. "Different name" is the
+// gate here: a line painted in the region's own colour is not two things to measure, it is one paint (Byrne, D481),
+// and `check:favicon` rule 3 already admits it. Which lines lie on which face is sampled from the geometry by
+// design/logo-faces.mjs, not asserted here.
+export function faceBarFindings(svg, spec, ground, hexToToken) {
+  const faces = fillOf(spec);
+  if (!faces.length) return [];
+  const plateHex = (svg.match(/<rect[^>]*\bfill="(#[0-9a-f]{6})"/) || [])[1];
+  if (!plateHex) return [];
+  const findings = [];
+  for (const face of faces) {
+    const fillHex = hexOf(fillColour(spec, ground));
+    const vsPlate = +contrastRGB(hex2rgb(plateHex), hex2rgb(fillHex)).toFixed(2);
+    if (vsPlate < FACE_LAYER_BAR)
+      findings.push(`${fillHex}${hexToToken?.[fillHex] ? ` (--color-${hexToToken[fillHex]})` : ''} fills the ${face} (${faceBy(face).term}) at ${vsPlate} against its plate ${plateHex}, under the ${FACE_LAYER_BAR} region bar (D101, design/logo-faces.mjs) — a region the eye cannot separate from its ground is not a region`);
+    for (const slot of linesOnFace(face)) {
+      if (!markOf(spec).includes(slot)) continue;
+      const lineHex = hexOf(slot === 'dot' ? (colourPlan(spec, ground)).dot : (colourPlan(spec, ground))[slot]);
+      if (okDist(fillHex, lineHex) < SAME_COLOUR_BAR) continue;   // one name, not two paints: nothing to separate
+      const vsFill = +contrastRGB(hex2rgb(fillHex), hex2rgb(lineHex)).toFixed(2);
+      if (vsFill < FACE_LINE_BAR)
+        findings.push(`${slot} is drawn in ${lineHex}${hexToToken?.[lineHex] ? ` (--color-${hexToToken[lineHex]})` : ''} over the filled ${face} (${fillHex}) at ${vsFill}, under the ${FACE_LINE_BAR} graphic bar: the name drawn ON a region has to be readable ON that region, not just on the plate (D101, D481)`);
+    }
+  }
+  return findings;
 }
 
 // A tab glyph is drawn on a plate and the 16x16 slot scales the plate to FIT, so the effective scale is
@@ -810,8 +962,12 @@ export async function tabFindings(svgPath) {
         if (expected !== svg) {
           findings.push(`${svgPath} does not regenerate from design/logo-tab.mjs for row ${prov.row} on ${prov.ground}: ${byteDiff(expected, svg)} (the artifact is not the drawing the table declares)`);
         }
-        // 5. the geometry the document carries, independent of the comment.
-        findings.push(...shapeCountFindings(svg, svgPath));
+        // 5. the geometry the document carries, independent of the comment. The ROW is passed, not the whole figure:
+        // an abbreviated mark row declares five stroked slots and one filled face, so holding it to the eight-stroke
+        // count of the full logo would refuse the operator's own instruction (S118). A document whose provenance
+        // cannot be read falls back to the whole-figure counts, which is what `shapeCountFindings` does with a null
+        // spec.
+        findings.push(...shapeCountFindings(svg, withSolvedGold(row), svgPath));
         // 6. the drawing is legible in the slot it is drawn for (D119, the stated device-stroke floor).
         findings.push(...lineFloorFindings(svg, svgPath));
         // 7. and that is checked by counting the pixels, not by trusting the rule above.

@@ -134,8 +134,16 @@ export function lunePath() {
   if (near(lo, left[0]) > 0.5 || near(hi, right[0]) > 0.5) {
     throw new Error(`the near arc's sub-cubic runs ${fmt(lo)} -> ${fmt(hi)} but the route feet are at ${fmt(left[0])} and ${fmt(right[0])} — the wash would not meet the ink`);
   }
-  // forward: left foot -> pole -> right foot -> (arc reversed) right foot -> left foot
-  return `M${fmt(left[0])} ${cubic(left)} ${cubic(reverseCubic(right))} ${cubic(reverseCubic([sub[3], sub[2], sub[1], sub[0]]))} Z`;
+  // forward: left foot -> pole -> right foot -> (arc reversed) right foot -> left foot.
+  // THE REVERSAL, ONCE ONLY. `sub[3]` is the end the path is standing at (the right foot) and `sub[0]` the end it
+  // must reach (the left foot), so the closing edge is `reverseCubic(sub)`. The original line reversed the ARRAY
+  // and then reversed the result — two reversals, i.e. the forward arc — so the document stood at the right foot,
+  // drew a cubic back to the right foot, and `Z` closed the base as a STRAIGHT CHORD. @measured 2026-11-27 (Linux
+  // native, Node 24.22.1, .design/tmp-lune-check.mjs): emitted lune 2694.725 u2, correctly reversed 2772.902 u2,
+  // identical bbox 94 23.94 146 99 — a 2.8% area error the face assertion cannot see, because `assertAreas()`
+  // derives the projected/spherical comparison from the path's own area, so a wrong region is self-consistent.
+  // A face whose boundary is not the region its name claims is exactly the defect this file exists to prevent.
+  return `M${fmt(left[0])} ${cubic(left)} ${cubic(reverseCubic(right))} ${cubic(reverseCubic(sub))} Z`;
 }
 
 // THE NORTH FACE: the near arc reversed (from the ring's right crossing to its left crossing along the arc that

@@ -70,7 +70,8 @@ import { LOGO_COLOURS } from '../src/lib/logo.mjs';
 // number that drifts. `emitArtifact` is imported so every clean control in the selftest is a document the
 // instrument actually generated (D481 §c).
 import { tabFindings, TAB_LINE_FLOOR_PX, TAB_FULL_PIXEL_MIN, EXPECTED_FILLED,
-         tabRow, emitArtifact } from '../design/logo-tab.mjs';
+         tabRow, emitArtifact, faceBarFindings, parseProvenance } from '../design/logo-tab.mjs';
+import { FACE_LAYER_BAR } from '../design/logo-faces.mjs';
 
 const SVG = 'public/favicon.svg';
 const THEME = 'src/styles/global.css';
@@ -138,12 +139,29 @@ function groundAndLineFindings(svg, svgPath, hexToToken) {
     return { plate: null, lines: [], findings };
   }
   const plate = distinctPlate[0];
-  const lines = [...new Set(paintLiterals(svg).filter((v) => /^#[0-9a-f]{6}$/.test(v) && v !== plate))];
+  // WHICH literal is which SHAPE, decided from the document rather than from a spec, so a hand-copied tab is
+  // still policed. `artifactSvg` gives every stroked shape `fill="none"`, so the only path that carries a fill and
+  // no stroke is a filled face; the pole dot is the only filled circle. Strokes and the dot are LINES (rule 3's
+  // table test and rule 4's graphic bar are both about lines); a face fill is a REGION (rule 4b's layer bar).
+  // A hex that is both a line and a region — the pair plan fills the slice and draws its lines in the same paint —
+  // stays in both sets, so the stricter line bar still applies to it.
+  const regions = [...new Set(svg.matchAll(/<path\b[^>]*\bfill="(#[0-9a-f]{6})"[^>]*\bstroke="none"/g).map((m) => m[1]))];
+  const strokes = [...new Set(svg.matchAll(/\bstroke="(#[0-9a-f]{6})"/g).map((m) => m[1]))];
+  // The pole dot is a filled CIRCLE, not a stroked line, but it is still a mark the reader has to see, so it is
+  // held to the line bars like every other drawn mark. A face fill is not: D101 gives a REGION the layer bar, and
+  // rule 3's table test asks "is this a colour the logo names for a LINE?", which has no answer for a surface (S118).
+  const lines = [...new Set([...strokes, ...svg.matchAll(/<circle\b[^>]*\bfill="(#[0-9a-f]{6})"[^>]*\bstroke="none"/g).map((m) => m[1])])].filter((v) => v !== plate);
   const plateToken = hexToToken[plate];
 
-  // Rule 5, the part of it that survives the re-derivation: a channel's hue may name a line, never a ground.
+  // Rule 5, the part of it that survives the re-derivation: a channel's hue may name a line, never a ground — and
+  // never a face of the sphere either, for the same reason (the tab is the club, not a channel).
   if (plateToken && plateToken.startsWith('path-')) {
     findings.push(`${svgPath}: the plate is ${plate}, --color-${plateToken}, a hue reserved for a join path (round 3b) — the tab's ground belongs to the club, not to a channel the visitor is being sent to (rule 5, D494)`);
+  }
+  for (const r of regions) {
+    const tok = hexToToken[r];
+    if (tok && tok.startsWith('path-'))
+      findings.push(`${svgPath}: a filled face is painted ${r}, --color-${tok} — a reserved join-path hue cannot be the body of the club's own sphere either (rule 5, D494 + S118)`);
   }
 
   // Rule 3's membership test. Ground must be one of the two grounds the logo table is keyed to, otherwise the
@@ -171,7 +189,16 @@ function groundAndLineFindings(svg, svgPath, hexToToken) {
       findings.push(`${svgPath}: ${v} against its plate ${plate} measures ${r}, under the ${bar.toFixed(1)} ${lines.length === 1 ? 'text' : 'graphic'} bar (DESIGN.md contrast table, D101) (rule 4, D494)`);
     }
   }
-  return { plate, lines, findings, ground };
+  // Rule 4b, the region bar. A fill is held to the LAYER bar against its plate here, so a document the provenance
+  // line cannot identify still gets its surface measured; `faceBarFindings` adds the line-ON-the-region bar when
+  // the row is known. `lines` above still counts a region's hex when it is also a stroke, so the pair plan (slice
+  // and lines in one paint) is never checked less strictly than it was.
+  for (const v of regions) {
+    const r = contrastBytes(rgb(plate), rgb(v));
+    if (r < FACE_LAYER_BAR)
+      findings.push(`${svgPath}: ${v}${hexToToken[v] ? ` (--color-${hexToToken[v]})` : ''} fills a face on its plate ${plate} at ${r}, under the ${FACE_LAYER_BAR} region bar (D101, design/logo-faces.mjs) — a region the eye cannot separate from its ground is not a region (rule 4b, S118)`);
+  }
+  return { plate, lines, regions, findings, ground };
 }
 
 const faviconFindings = async (svgPath) => {
@@ -209,6 +236,15 @@ const faviconFindings = async (svgPath) => {
 
   const { findings: glf } = groundAndLineFindings(svg, svgPath, hexToToken);
   findings.push(...glf);
+
+  // Rule 4b's second half needs the ROW: which lines lie on which face is geometry, and the bar a name drawn ON a
+  // region must clear is against that region, not only against the plate. A document with no readable provenance
+  // has already been refused by the document half, so there is nothing here to measure.
+  const prov = parseProvenance(svg);
+  if (prov && prov.row && prov.ground) {
+    try { findings.push(...faceBarFindings(svg, tabRow(prov.row), prov.ground, hexToToken)); }
+    catch (e) { findings.push(e.message); }
+  }
 
   return findings;
 };
