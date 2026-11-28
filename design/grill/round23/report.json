@@ -1,6 +1,6 @@
 {
  "round": 23,
- "measuredAt": "2026-11-26T12:17:41.214Z",
+ "measuredAt": "2026-11-28T02:03:05.285Z",
  "ask": "the third quarter of the Byrne logo item: put the ratified logo (row C, D483) in the tab. Operator framing of the ask: \"square sphere-centred variant, full 240x150 letterbox, weight-scaled variants\".",
  "instrument": "logo-tab.mjs (the tab instrument) + scripts/check-favicon.mjs run as a subprocess on every artifact, never reimplemented",
  "tabSlot": {
@@ -1614,6 +1614,21 @@
        "maxContrast": 3.96,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 0.18,
         "strokeMaxPx": 0.19,
@@ -1651,6 +1666,21 @@
        "maxContrast": 16.69,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 0.35,
         "strokeMaxPx": 0.38,
@@ -1688,6 +1718,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 0.53,
         "strokeMaxPx": 0.57,
@@ -1725,6 +1770,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 0.71,
         "strokeMaxPx": 0.76,
@@ -1782,77 +1842,77 @@
        "slot": "ring",
        "swDevice": 0.177,
        "boxPx": 256,
-       "anyPx": 62,
-       "at3Px": 2,
+       "anyPx": 60,
+       "at3Px": 0,
        "fullPx": 0,
-       "coveragePct": 0.78,
-       "maxContrast": 3.36,
+       "coveragePct": 0,
+       "maxContrast": 1.65,
        "drawn": "stroke"
       },
       {
        "slot": "rear",
        "swDevice": 0.177,
        "boxPx": 256,
-       "anyPx": 24,
+       "anyPx": 20,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
-       "maxContrast": 2.47,
+       "maxContrast": 1.32,
        "drawn": "stroke"
       },
       {
        "slot": "front",
        "swDevice": 0.177,
        "boxPx": 256,
-       "anyPx": 24,
+       "anyPx": 20,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
-       "maxContrast": 2.47,
+       "maxContrast": 1.53,
        "drawn": "stroke"
       },
       {
        "slot": "left",
        "swDevice": 0.191,
        "boxPx": 256,
-       "anyPx": 16,
+       "anyPx": 14,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
-       "maxContrast": 2.91,
+       "maxContrast": 1.6,
        "drawn": "stroke"
       },
       {
        "slot": "right",
        "swDevice": 0.191,
        "boxPx": 256,
-       "anyPx": 16,
+       "anyPx": 14,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
-       "maxContrast": 2.84,
+       "maxContrast": 1.6,
        "drawn": "stroke"
       },
       {
        "slot": "angleL",
        "swDevice": 0.191,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 3,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
-       "maxContrast": 2.47,
+       "maxContrast": 1.33,
        "drawn": "stroke"
       },
       {
        "slot": "angleR",
        "swDevice": 0.191,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 3,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
-       "maxContrast": 2.47,
+       "maxContrast": 1.33,
        "drawn": "stroke"
       },
       {
@@ -2018,6 +2078,21 @@
        "maxContrast": 5.74,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 0.18,
         "strokeMaxPx": 0.19,
@@ -2055,6 +2130,21 @@
        "maxContrast": 16.56,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 0.35,
         "strokeMaxPx": 0.38,
@@ -2092,6 +2182,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 0.53,
         "strokeMaxPx": 0.57,
@@ -2129,6 +2234,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 0.71,
         "strokeMaxPx": 0.76,
@@ -2186,77 +2306,77 @@
        "slot": "ring",
        "swDevice": 0.177,
        "boxPx": 256,
-       "anyPx": 62,
-       "at3Px": 2,
+       "anyPx": 60,
+       "at3Px": 0,
        "fullPx": 0,
-       "coveragePct": 0.78,
-       "maxContrast": 4.9,
+       "coveragePct": 0,
+       "maxContrast": 2,
        "drawn": "stroke"
       },
       {
        "slot": "rear",
        "swDevice": 0.177,
        "boxPx": 256,
-       "anyPx": 24,
-       "at3Px": 2,
+       "anyPx": 20,
+       "at3Px": 0,
        "fullPx": 0,
-       "coveragePct": 0.78,
-       "maxContrast": 3.47,
+       "coveragePct": 0,
+       "maxContrast": 1.43,
        "drawn": "stroke"
       },
       {
        "slot": "front",
        "swDevice": 0.177,
        "boxPx": 256,
-       "anyPx": 24,
-       "at3Px": 2,
+       "anyPx": 20,
+       "at3Px": 0,
        "fullPx": 0,
-       "coveragePct": 0.78,
-       "maxContrast": 3.47,
+       "coveragePct": 0,
+       "maxContrast": 1.8,
        "drawn": "stroke"
       },
       {
        "slot": "left",
        "swDevice": 0.191,
        "boxPx": 256,
-       "anyPx": 16,
-       "at3Px": 2,
+       "anyPx": 14,
+       "at3Px": 0,
        "fullPx": 0,
-       "coveragePct": 0.78,
-       "maxContrast": 4.21,
+       "coveragePct": 0,
+       "maxContrast": 1.91,
        "drawn": "stroke"
       },
       {
        "slot": "right",
        "swDevice": 0.191,
        "boxPx": 256,
-       "anyPx": 16,
-       "at3Px": 2,
+       "anyPx": 14,
+       "at3Px": 0,
        "fullPx": 0,
-       "coveragePct": 0.78,
-       "maxContrast": 4.09,
+       "coveragePct": 0,
+       "maxContrast": 1.91,
        "drawn": "stroke"
       },
       {
        "slot": "angleL",
        "swDevice": 0.191,
        "boxPx": 256,
-       "anyPx": 7,
-       "at3Px": 2,
+       "anyPx": 3,
+       "at3Px": 0,
        "fullPx": 0,
-       "coveragePct": 0.78,
-       "maxContrast": 3.47,
+       "coveragePct": 0,
+       "maxContrast": 1.45,
        "drawn": "stroke"
       },
       {
        "slot": "angleR",
        "swDevice": 0.191,
        "boxPx": 256,
-       "anyPx": 7,
-       "at3Px": 2,
+       "anyPx": 3,
+       "at3Px": 0,
        "fullPx": 0,
-       "coveragePct": 0.78,
-       "maxContrast": 3.47,
+       "coveragePct": 0,
+       "maxContrast": 1.45,
        "drawn": "stroke"
       },
       {
@@ -2442,6 +2562,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -2479,6 +2614,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -2516,6 +2666,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -2553,6 +2718,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -2610,7 +2790,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 68,
        "fullPx": 26,
        "coveragePct": 26.56,
@@ -2621,7 +2801,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 17,
        "fullPx": 5,
        "coveragePct": 6.64,
@@ -2632,7 +2812,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 28,
        "fullPx": 7,
        "coveragePct": 10.94,
@@ -2665,7 +2845,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 3,
        "fullPx": 0,
        "coveragePct": 1.17,
@@ -2676,7 +2856,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 3,
        "fullPx": 0,
        "coveragePct": 1.17,
@@ -2843,6 +3023,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -2880,6 +3075,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -2917,6 +3127,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -2954,6 +3179,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -3011,7 +3251,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 76,
        "fullPx": 26,
        "coveragePct": 29.69,
@@ -3022,10 +3262,10 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
-       "at3Px": 21,
+       "anyPx": 33,
+       "at3Px": 19,
        "fullPx": 5,
-       "coveragePct": 8.2,
+       "coveragePct": 7.42,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -3033,10 +3273,10 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
-       "at3Px": 32,
+       "anyPx": 42,
+       "at3Px": 30,
        "fullPx": 7,
-       "coveragePct": 12.5,
+       "coveragePct": 11.72,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -3045,9 +3285,9 @@
        "swDevice": 1.615,
        "boxPx": 256,
        "anyPx": 34,
-       "at3Px": 22,
+       "at3Px": 21,
        "fullPx": 6,
-       "coveragePct": 8.59,
+       "coveragePct": 8.2,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -3056,9 +3296,9 @@
        "swDevice": 1.615,
        "boxPx": 256,
        "anyPx": 34,
-       "at3Px": 22,
+       "at3Px": 21,
        "fullPx": 6,
-       "coveragePct": 8.59,
+       "coveragePct": 8.2,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -3066,10 +3306,10 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
-       "at3Px": 6,
+       "anyPx": 6,
+       "at3Px": 4,
        "fullPx": 0,
-       "coveragePct": 2.34,
+       "coveragePct": 1.56,
        "maxContrast": 13.04,
        "drawn": "stroke"
       },
@@ -3077,10 +3317,10 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
-       "at3Px": 6,
+       "anyPx": 6,
+       "at3Px": 4,
        "fullPx": 0,
-       "coveragePct": 2.34,
+       "coveragePct": 1.56,
        "maxContrast": 13.04,
        "drawn": "stroke"
       },
@@ -3264,6 +3504,21 @@
        "maxContrast": 16.69,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1,
         "strokeMaxPx": 1.08,
@@ -3301,6 +3556,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 2,
         "strokeMaxPx": 2.15,
@@ -3338,6 +3608,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -3375,6 +3660,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 4,
         "strokeMaxPx": 4.31,
@@ -3432,7 +3732,7 @@
        "slot": "ring",
        "swDevice": 1,
        "boxPx": 256,
-       "anyPx": 86,
+       "anyPx": 84,
        "at3Px": 52,
        "fullPx": 0,
        "coveragePct": 20.31,
@@ -3443,7 +3743,7 @@
        "slot": "rear",
        "swDevice": 1,
        "boxPx": 256,
-       "anyPx": 31,
+       "anyPx": 27,
        "at3Px": 12,
        "fullPx": 0,
        "coveragePct": 4.69,
@@ -3454,7 +3754,7 @@
        "slot": "front",
        "swDevice": 1,
        "boxPx": 256,
-       "anyPx": 38,
+       "anyPx": 34,
        "at3Px": 18,
        "fullPx": 0,
        "coveragePct": 7.03,
@@ -3487,7 +3787,7 @@
        "slot": "angleL",
        "swDevice": 1.077,
        "boxPx": 256,
-       "anyPx": 8,
+       "anyPx": 4,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -3498,7 +3798,7 @@
        "slot": "angleR",
        "swDevice": 1.077,
        "boxPx": 256,
-       "anyPx": 8,
+       "anyPx": 4,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -3665,6 +3965,21 @@
        "maxContrast": 16.7,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1,
         "strokeMaxPx": 1.08,
@@ -3702,6 +4017,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 2,
         "strokeMaxPx": 2.15,
@@ -3739,6 +4069,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -3776,6 +4121,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 4,
         "strokeMaxPx": 4.31,
@@ -3833,7 +4193,7 @@
        "slot": "ring",
        "swDevice": 1,
        "boxPx": 256,
-       "anyPx": 86,
+       "anyPx": 84,
        "at3Px": 52,
        "fullPx": 0,
        "coveragePct": 20.31,
@@ -3844,10 +4204,10 @@
        "slot": "rear",
        "swDevice": 1,
        "boxPx": 256,
-       "anyPx": 31,
-       "at3Px": 16,
+       "anyPx": 27,
+       "at3Px": 14,
        "fullPx": 0,
-       "coveragePct": 6.25,
+       "coveragePct": 5.47,
        "maxContrast": 12.76,
        "drawn": "stroke"
       },
@@ -3855,10 +4215,10 @@
        "slot": "front",
        "swDevice": 1,
        "boxPx": 256,
-       "anyPx": 38,
-       "at3Px": 22,
+       "anyPx": 34,
+       "at3Px": 20,
        "fullPx": 0,
-       "coveragePct": 8.59,
+       "coveragePct": 7.81,
        "maxContrast": 15.27,
        "drawn": "stroke"
       },
@@ -3867,9 +4227,9 @@
        "swDevice": 1.077,
        "boxPx": 256,
        "anyPx": 27,
-       "at3Px": 15,
+       "at3Px": 14,
        "fullPx": 0,
-       "coveragePct": 5.86,
+       "coveragePct": 5.47,
        "maxContrast": 16.41,
        "drawn": "stroke"
       },
@@ -3878,9 +4238,9 @@
        "swDevice": 1.077,
        "boxPx": 256,
        "anyPx": 27,
-       "at3Px": 15,
+       "at3Px": 14,
        "fullPx": 0,
-       "coveragePct": 5.86,
+       "coveragePct": 5.47,
        "maxContrast": 16.41,
        "drawn": "stroke"
       },
@@ -3888,10 +4248,10 @@
        "slot": "angleL",
        "swDevice": 1.077,
        "boxPx": 256,
-       "anyPx": 8,
-       "at3Px": 5,
+       "anyPx": 4,
+       "at3Px": 3,
        "fullPx": 0,
-       "coveragePct": 1.95,
+       "coveragePct": 1.17,
        "maxContrast": 6.5,
        "drawn": "stroke"
       },
@@ -3899,10 +4259,10 @@
        "slot": "angleR",
        "swDevice": 1.077,
        "boxPx": 256,
-       "anyPx": 8,
-       "at3Px": 5,
+       "anyPx": 4,
+       "at3Px": 3,
        "fullPx": 0,
-       "coveragePct": 1.95,
+       "coveragePct": 1.17,
        "maxContrast": 6.5,
        "drawn": "stroke"
       },
@@ -4086,6 +4446,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 2.5,
         "strokeMaxPx": 2.69,
@@ -4123,6 +4498,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 5,
         "strokeMaxPx": 5.38,
@@ -4160,6 +4550,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 7.5,
         "strokeMaxPx": 8.08,
@@ -4197,6 +4602,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 10,
         "strokeMaxPx": 10.77,
@@ -4265,7 +4685,7 @@
        "slot": "rear",
        "swDevice": 2.5,
        "boxPx": 256,
-       "anyPx": 42,
+       "anyPx": 38,
        "at3Px": 25,
        "fullPx": 12,
        "coveragePct": 9.77,
@@ -4276,7 +4696,7 @@
        "slot": "front",
        "swDevice": 2.5,
        "boxPx": 256,
-       "anyPx": 60,
+       "anyPx": 56,
        "at3Px": 44,
        "fullPx": 24,
        "coveragePct": 17.19,
@@ -4309,7 +4729,7 @@
        "slot": "angleL",
        "swDevice": 2.692,
        "boxPx": 256,
-       "anyPx": 16,
+       "anyPx": 12,
        "at3Px": 5,
        "fullPx": 1,
        "coveragePct": 1.95,
@@ -4320,7 +4740,7 @@
        "slot": "angleR",
        "swDevice": 2.692,
        "boxPx": 256,
-       "anyPx": 16,
+       "anyPx": 12,
        "at3Px": 5,
        "fullPx": 1,
        "coveragePct": 1.95,
@@ -4487,6 +4907,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 2.5,
         "strokeMaxPx": 2.69,
@@ -4524,6 +4959,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 5,
         "strokeMaxPx": 5.38,
@@ -4561,6 +5011,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 7.5,
         "strokeMaxPx": 8.08,
@@ -4598,6 +5063,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 10,
         "strokeMaxPx": 10.77,
@@ -4666,10 +5146,10 @@
        "slot": "rear",
        "swDevice": 2.5,
        "boxPx": 256,
-       "anyPx": 42,
-       "at3Px": 29,
+       "anyPx": 38,
+       "at3Px": 27,
        "fullPx": 12,
-       "coveragePct": 11.33,
+       "coveragePct": 10.55,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -4677,10 +5157,10 @@
        "slot": "front",
        "swDevice": 2.5,
        "boxPx": 256,
-       "anyPx": 60,
-       "at3Px": 50,
+       "anyPx": 56,
+       "at3Px": 48,
        "fullPx": 24,
-       "coveragePct": 19.53,
+       "coveragePct": 18.75,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -4689,9 +5169,9 @@
        "swDevice": 2.692,
        "boxPx": 256,
        "anyPx": 42,
-       "at3Px": 36,
+       "at3Px": 35,
        "fullPx": 14,
-       "coveragePct": 14.06,
+       "coveragePct": 13.67,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -4700,9 +5180,9 @@
        "swDevice": 2.692,
        "boxPx": 256,
        "anyPx": 42,
-       "at3Px": 36,
+       "at3Px": 35,
        "fullPx": 14,
-       "coveragePct": 14.06,
+       "coveragePct": 13.67,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -4710,10 +5190,10 @@
        "slot": "angleL",
        "swDevice": 2.692,
        "boxPx": 256,
-       "anyPx": 16,
-       "at3Px": 9,
+       "anyPx": 12,
+       "at3Px": 7,
        "fullPx": 1,
-       "coveragePct": 3.52,
+       "coveragePct": 2.73,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -4721,10 +5201,10 @@
        "slot": "angleR",
        "swDevice": 2.692,
        "boxPx": 256,
-       "anyPx": 16,
-       "at3Px": 9,
+       "anyPx": 12,
+       "at3Px": 7,
        "fullPx": 1,
-       "coveragePct": 3.52,
+       "coveragePct": 2.73,
        "maxContrast": 17.15,
        "drawn": "stroke"
       },
@@ -4908,6 +5388,21 @@
        "maxContrast": 13.23,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 0.75,
         "strokeMaxPx": 0.81,
@@ -4945,6 +5440,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -4982,6 +5492,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 2.25,
         "strokeMaxPx": 2.42,
@@ -5019,6 +5544,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -5076,7 +5616,7 @@
        "slot": "ring",
        "swDevice": 0.75,
        "boxPx": 256,
-       "anyPx": 86,
+       "anyPx": 84,
        "at3Px": 44,
        "fullPx": 0,
        "coveragePct": 17.19,
@@ -5087,7 +5627,7 @@
        "slot": "rear",
        "swDevice": 0.75,
        "boxPx": 256,
-       "anyPx": 27,
+       "anyPx": 23,
        "at3Px": 9,
        "fullPx": 0,
        "coveragePct": 3.52,
@@ -5098,7 +5638,7 @@
        "slot": "front",
        "swDevice": 0.75,
        "boxPx": 256,
-       "anyPx": 34,
+       "anyPx": 30,
        "at3Px": 16,
        "fullPx": 0,
        "coveragePct": 6.25,
@@ -5110,9 +5650,9 @@
        "swDevice": 0.808,
        "boxPx": 256,
        "anyPx": 22,
-       "at3Px": 10,
+       "at3Px": 9,
        "fullPx": 0,
-       "coveragePct": 3.91,
+       "coveragePct": 3.52,
        "maxContrast": 10.31,
        "drawn": "stroke"
       },
@@ -5121,9 +5661,9 @@
        "swDevice": 0.808,
        "boxPx": 256,
        "anyPx": 22,
-       "at3Px": 10,
+       "at3Px": 9,
        "fullPx": 0,
-       "coveragePct": 3.91,
+       "coveragePct": 3.52,
        "maxContrast": 10.16,
        "drawn": "stroke"
       },
@@ -5131,7 +5671,7 @@
        "slot": "angleL",
        "swDevice": 0.808,
        "boxPx": 256,
-       "anyPx": 8,
+       "anyPx": 4,
        "at3Px": 1,
        "fullPx": 0,
        "coveragePct": 0.39,
@@ -5142,7 +5682,7 @@
        "slot": "angleR",
        "swDevice": 0.808,
        "boxPx": 256,
-       "anyPx": 8,
+       "anyPx": 4,
        "at3Px": 1,
        "fullPx": 0,
        "coveragePct": 0.39,
@@ -5312,6 +5852,21 @@
        "maxContrast": 13.94,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 0.75,
         "strokeMaxPx": 0.81,
@@ -5349,6 +5904,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -5386,6 +5956,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 2.25,
         "strokeMaxPx": 2.42,
@@ -5423,6 +6008,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -5480,7 +6080,7 @@
        "slot": "ring",
        "swDevice": 0.75,
        "boxPx": 256,
-       "anyPx": 86,
+       "anyPx": 84,
        "at3Px": 52,
        "fullPx": 0,
        "coveragePct": 20.31,
@@ -5491,10 +6091,10 @@
        "slot": "rear",
        "swDevice": 0.75,
        "boxPx": 256,
-       "anyPx": 27,
-       "at3Px": 14,
+       "anyPx": 23,
+       "at3Px": 12,
        "fullPx": 0,
-       "coveragePct": 5.47,
+       "coveragePct": 4.69,
        "maxContrast": 10.2,
        "drawn": "stroke"
       },
@@ -5502,10 +6102,10 @@
        "slot": "front",
        "swDevice": 0.75,
        "boxPx": 256,
-       "anyPx": 34,
-       "at3Px": 20,
+       "anyPx": 30,
+       "at3Px": 18,
        "fullPx": 0,
-       "coveragePct": 7.81,
+       "coveragePct": 7.03,
        "maxContrast": 10.17,
        "drawn": "stroke"
       },
@@ -5514,9 +6114,9 @@
        "swDevice": 0.808,
        "boxPx": 256,
        "anyPx": 22,
-       "at3Px": 15,
+       "at3Px": 14,
        "fullPx": 0,
-       "coveragePct": 5.86,
+       "coveragePct": 5.47,
        "maxContrast": 11.78,
        "drawn": "stroke"
       },
@@ -5525,9 +6125,9 @@
        "swDevice": 0.808,
        "boxPx": 256,
        "anyPx": 22,
-       "at3Px": 15,
+       "at3Px": 14,
        "fullPx": 0,
-       "coveragePct": 5.86,
+       "coveragePct": 5.47,
        "maxContrast": 11.66,
        "drawn": "stroke"
       },
@@ -5535,10 +6135,10 @@
        "slot": "angleL",
        "swDevice": 0.808,
        "boxPx": 256,
-       "anyPx": 8,
-       "at3Px": 3,
+       "anyPx": 4,
+       "at3Px": 1,
        "fullPx": 0,
-       "coveragePct": 1.17,
+       "coveragePct": 0.39,
        "maxContrast": 4.83,
        "drawn": "stroke"
       },
@@ -5546,10 +6146,10 @@
        "slot": "angleR",
        "swDevice": 0.808,
        "boxPx": 256,
-       "anyPx": 8,
-       "at3Px": 3,
+       "anyPx": 4,
+       "at3Px": 1,
        "fullPx": 0,
-       "coveragePct": 1.17,
+       "coveragePct": 0.39,
        "maxContrast": 4.83,
        "drawn": "stroke"
       },
@@ -5736,6 +6336,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.0667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 7.83,
+         "h": 7.83
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 7.73,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -5773,6 +6388,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.1333,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.65,
+         "h": 15.66
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.47,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -5810,6 +6440,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.2,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 23.48,
+         "h": 23.49
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 23.2,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -5847,6 +6492,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.2667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.31,
+         "h": 31.32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 30.93,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -5915,7 +6575,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 18,
+       "anyPx": 16,
        "at3Px": 9,
        "fullPx": 1,
        "coveragePct": 3.52,
@@ -5926,7 +6586,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 26,
        "at3Px": 12,
        "fullPx": 6,
        "coveragePct": 4.69,
@@ -5959,7 +6619,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -5970,7 +6630,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -6137,6 +6797,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.0667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 7.83,
+         "h": 7.83
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 7.73,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -6174,6 +6849,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1333,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.65,
+         "h": 15.66
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.47,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -6211,6 +6901,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 23.48,
+         "h": 23.49
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 23.2,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -6248,6 +6953,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.31,
+         "h": 31.32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 30.93,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -6316,7 +7036,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 18,
+       "anyPx": 16,
        "at3Px": 10,
        "fullPx": 1,
        "coveragePct": 3.91,
@@ -6327,7 +7047,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 26,
        "at3Px": 14,
        "fullPx": 6,
        "coveragePct": 5.47,
@@ -6360,7 +7080,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -6371,7 +7091,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -6558,6 +7278,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.0667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 7.83,
+         "h": 7.83
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 7.73,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -6595,6 +7330,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.1333,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.65,
+         "h": 15.66
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.47,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -6632,6 +7382,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.2,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 23.48,
+         "h": 23.49
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 23.2,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -6669,6 +7434,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.2667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.31,
+         "h": 31.32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 30.93,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -6737,7 +7517,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 18,
+       "anyPx": 16,
        "at3Px": 9,
        "fullPx": 1,
        "coveragePct": 3.52,
@@ -6748,7 +7528,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 26,
        "at3Px": 12,
        "fullPx": 6,
        "coveragePct": 4.69,
@@ -6781,7 +7561,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -6792,7 +7572,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -6959,6 +7739,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.0667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 7.83,
+         "h": 7.83
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 7.73,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -6996,6 +7791,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1333,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.65,
+         "h": 15.66
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.47,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -7033,6 +7843,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 23.48,
+         "h": 23.49
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 23.2,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -7070,6 +7895,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.31,
+         "h": 31.32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 30.93,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -7138,7 +7978,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 18,
+       "anyPx": 16,
        "at3Px": 10,
        "fullPx": 1,
        "coveragePct": 3.91,
@@ -7149,7 +7989,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 26,
        "at3Px": 14,
        "fullPx": 6,
        "coveragePct": 5.47,
@@ -7182,7 +8022,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -7193,7 +8033,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -7380,6 +8220,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1135,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 13.33,
+         "h": 13.33
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 13.17,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -7417,6 +8272,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.227,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 26.66,
+         "h": 26.67
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 26.34,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -7454,6 +8324,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.3406,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 39.98,
+         "h": 40
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 39.51,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -7491,6 +8376,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.4541,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 53.31,
+         "h": 53.34
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 52.67,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -7559,7 +8459,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 36,
+       "anyPx": 32,
        "at3Px": 18,
        "fullPx": 4,
        "coveragePct": 7.03,
@@ -7570,7 +8470,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 42,
+       "anyPx": 38,
        "at3Px": 26,
        "fullPx": 8,
        "coveragePct": 10.16,
@@ -7581,7 +8481,7 @@
        "slot": "left",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 27,
        "at3Px": 16,
        "fullPx": 5,
        "coveragePct": 6.25,
@@ -7592,7 +8492,7 @@
        "slot": "right",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 27,
        "at3Px": 16,
        "fullPx": 6,
        "coveragePct": 6.25,
@@ -7603,7 +8503,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 12,
+       "anyPx": 8,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -7614,7 +8514,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 12,
+       "anyPx": 8,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -7781,6 +8681,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1135,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 13.33,
+         "h": 13.33
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 13.17,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -7818,6 +8733,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.227,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 26.66,
+         "h": 26.67
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 26.34,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -7855,6 +8785,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.3406,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 39.98,
+         "h": 40
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 39.51,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -7892,6 +8837,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4541,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 53.31,
+         "h": 53.34
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 52.67,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -7960,7 +8920,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 36,
+       "anyPx": 32,
        "at3Px": 18,
        "fullPx": 4,
        "coveragePct": 7.03,
@@ -7971,7 +8931,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 42,
+       "anyPx": 38,
        "at3Px": 28,
        "fullPx": 8,
        "coveragePct": 10.94,
@@ -7982,7 +8942,7 @@
        "slot": "left",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 27,
        "at3Px": 17,
        "fullPx": 5,
        "coveragePct": 6.64,
@@ -7993,7 +8953,7 @@
        "slot": "right",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 27,
        "at3Px": 17,
        "fullPx": 6,
        "coveragePct": 6.64,
@@ -8004,7 +8964,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 12,
+       "anyPx": 8,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -8015,7 +8975,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 12,
+       "anyPx": 8,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -8202,6 +9162,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -8239,6 +9214,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -8276,6 +9266,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -8313,6 +9318,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -8370,7 +9390,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 68,
        "fullPx": 26,
        "coveragePct": 26.56,
@@ -8381,7 +9401,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 17,
        "fullPx": 5,
        "coveragePct": 6.64,
@@ -8392,7 +9412,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 28,
        "fullPx": 7,
        "coveragePct": 10.94,
@@ -8425,7 +9445,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 3,
        "fullPx": 0,
        "coveragePct": 1.17,
@@ -8436,7 +9456,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 3,
        "fullPx": 0,
        "coveragePct": 1.17,
@@ -8603,6 +9623,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -8640,6 +9675,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -8677,6 +9727,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -8714,6 +9779,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -8771,7 +9851,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 75,
        "fullPx": 26,
        "coveragePct": 29.3,
@@ -8782,10 +9862,10 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
-       "at3Px": 21,
+       "anyPx": 33,
+       "at3Px": 19,
        "fullPx": 5,
-       "coveragePct": 8.2,
+       "coveragePct": 7.42,
        "maxContrast": 16.43,
        "drawn": "stroke"
       },
@@ -8793,10 +9873,10 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
-       "at3Px": 32,
+       "anyPx": 42,
+       "at3Px": 30,
        "fullPx": 7,
-       "coveragePct": 12.5,
+       "coveragePct": 11.72,
        "maxContrast": 16.43,
        "drawn": "stroke"
       },
@@ -8805,9 +9885,9 @@
        "swDevice": 1.615,
        "boxPx": 256,
        "anyPx": 34,
-       "at3Px": 22,
+       "at3Px": 21,
        "fullPx": 6,
-       "coveragePct": 8.59,
+       "coveragePct": 8.2,
        "maxContrast": 16.43,
        "drawn": "stroke"
       },
@@ -8816,9 +9896,9 @@
        "swDevice": 1.615,
        "boxPx": 256,
        "anyPx": 34,
-       "at3Px": 22,
+       "at3Px": 21,
        "fullPx": 6,
-       "coveragePct": 8.59,
+       "coveragePct": 8.2,
        "maxContrast": 16.43,
        "drawn": "stroke"
       },
@@ -8826,10 +9906,10 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
-       "at3Px": 6,
+       "anyPx": 6,
+       "at3Px": 4,
        "fullPx": 0,
-       "coveragePct": 2.34,
+       "coveragePct": 1.56,
        "maxContrast": 12.53,
        "drawn": "stroke"
       },
@@ -8837,10 +9917,10 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
-       "at3Px": 6,
+       "anyPx": 6,
+       "at3Px": 4,
        "fullPx": 0,
-       "coveragePct": 2.34,
+       "coveragePct": 1.56,
        "maxContrast": 12.53,
        "drawn": "stroke"
       },
@@ -9024,6 +10104,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -9061,6 +10156,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -9098,6 +10208,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -9135,6 +10260,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -9192,7 +10332,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 68,
        "fullPx": 26,
        "coveragePct": 26.56,
@@ -9203,7 +10343,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 17,
        "fullPx": 5,
        "coveragePct": 6.64,
@@ -9214,7 +10354,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 28,
        "fullPx": 7,
        "coveragePct": 10.94,
@@ -9247,7 +10387,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -9258,7 +10398,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -9433,6 +10573,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -9470,6 +10625,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -9507,6 +10677,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -9544,6 +10729,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -9601,7 +10801,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 75,
        "fullPx": 26,
        "coveragePct": 29.3,
@@ -9612,7 +10812,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 19,
        "fullPx": 5,
        "coveragePct": 7.42,
@@ -9623,7 +10823,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 30,
        "fullPx": 7,
        "coveragePct": 11.72,
@@ -9656,7 +10856,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -9667,7 +10867,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -9860,6 +11060,21 @@
        "maxContrast": 5.77,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -9897,6 +11112,21 @@
        "maxContrast": 5.77,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -9934,6 +11164,21 @@
        "maxContrast": 5.81,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -9971,6 +11216,21 @@
        "maxContrast": 5.77,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -10028,7 +11288,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 52,
        "fullPx": 28,
        "coveragePct": 20.31,
@@ -10039,7 +11299,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 13,
        "fullPx": 5,
        "coveragePct": 5.08,
@@ -10050,7 +11310,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 20,
        "fullPx": 10,
        "coveragePct": 7.81,
@@ -10083,7 +11343,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -10094,7 +11354,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -10271,6 +11531,21 @@
        "maxContrast": 5.69,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -10308,6 +11583,21 @@
        "maxContrast": 5.69,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -10345,6 +11635,21 @@
        "maxContrast": 5.69,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -10382,6 +11687,21 @@
        "maxContrast": 5.69,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -10439,7 +11759,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 95,
+       "anyPx": 93,
        "at3Px": 56,
        "fullPx": 28,
        "coveragePct": 21.88,
@@ -10450,7 +11770,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 13,
        "fullPx": 6,
        "coveragePct": 5.08,
@@ -10461,7 +11781,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 20,
        "fullPx": 10,
        "coveragePct": 7.81,
@@ -10494,7 +11814,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -10505,7 +11825,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -10702,6 +12022,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -10739,6 +12074,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -10776,6 +12126,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -10813,6 +12178,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -10870,7 +12250,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 68,
        "fullPx": 26,
        "coveragePct": 26.56,
@@ -10881,7 +12261,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 17,
        "fullPx": 5,
        "coveragePct": 6.64,
@@ -10892,7 +12272,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 28,
        "fullPx": 7,
        "coveragePct": 10.94,
@@ -10925,7 +12305,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -10936,7 +12316,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -11123,6 +12503,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -11160,6 +12555,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -11197,6 +12607,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -11234,6 +12659,21 @@
        "maxContrast": 16.43,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -11291,7 +12731,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 75,
        "fullPx": 26,
        "coveragePct": 29.3,
@@ -11302,7 +12742,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 19,
        "fullPx": 5,
        "coveragePct": 7.42,
@@ -11313,7 +12753,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 30,
        "fullPx": 7,
        "coveragePct": 11.72,
@@ -11346,7 +12786,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -11357,7 +12797,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -11564,6 +13004,21 @@
        "maxContrast": 4.59,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -11601,6 +13056,21 @@
        "maxContrast": 4.59,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -11638,6 +13108,21 @@
        "maxContrast": 4.63,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -11675,6 +13160,21 @@
        "maxContrast": 4.63,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -11732,7 +13232,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 98,
+       "anyPx": 96,
        "at3Px": 52,
        "fullPx": 28,
        "coveragePct": 20.31,
@@ -11743,7 +13243,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 11,
        "fullPx": 5,
        "coveragePct": 4.3,
@@ -11754,7 +13254,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 18,
        "fullPx": 8,
        "coveragePct": 7.03,
@@ -11766,9 +13266,9 @@
        "swDevice": 1.615,
        "boxPx": 256,
        "anyPx": 33,
-       "at3Px": 13,
+       "at3Px": 12,
        "fullPx": 6,
-       "coveragePct": 5.08,
+       "coveragePct": 4.69,
        "maxContrast": 4.59,
        "drawn": "stroke"
       },
@@ -11777,9 +13277,9 @@
        "swDevice": 1.615,
        "boxPx": 256,
        "anyPx": 33,
-       "at3Px": 13,
+       "at3Px": 12,
        "fullPx": 6,
-       "coveragePct": 5.08,
+       "coveragePct": 4.69,
        "maxContrast": 4.59,
        "drawn": "stroke"
       },
@@ -11787,7 +13287,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 1,
        "fullPx": 0,
        "coveragePct": 0.39,
@@ -11798,7 +13298,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 1,
        "fullPx": 0,
        "coveragePct": 0.39,
@@ -12005,6 +13505,21 @@
        "maxContrast": 4.59,
        "features": {
         "scale": 0.1362,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.99,
+         "h": 16
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.8,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -12042,6 +13557,21 @@
        "maxContrast": 4.59,
        "features": {
         "scale": 0.2724,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.98,
+         "h": 32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 31.6,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -12079,6 +13609,21 @@
        "maxContrast": 4.59,
        "features": {
         "scale": 0.4086,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 47.98,
+         "h": 48
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 47.4,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -12116,6 +13661,21 @@
        "maxContrast": 4.59,
        "features": {
         "scale": 0.5449,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 63.97,
+         "h": 64
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 63.2,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -12173,7 +13733,7 @@
        "slot": "ring",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 95,
+       "anyPx": 93,
        "at3Px": 52,
        "fullPx": 28,
        "coveragePct": 20.31,
@@ -12184,7 +13744,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 37,
+       "anyPx": 33,
        "at3Px": 11,
        "fullPx": 6,
        "coveragePct": 4.3,
@@ -12195,7 +13755,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 46,
+       "anyPx": 42,
        "at3Px": 18,
        "fullPx": 11,
        "coveragePct": 7.03,
@@ -12207,9 +13767,9 @@
        "swDevice": 1.615,
        "boxPx": 256,
        "anyPx": 32,
-       "at3Px": 13,
+       "at3Px": 12,
        "fullPx": 7,
-       "coveragePct": 5.08,
+       "coveragePct": 4.69,
        "maxContrast": 4.59,
        "drawn": "stroke"
       },
@@ -12218,9 +13778,9 @@
        "swDevice": 1.615,
        "boxPx": 256,
        "anyPx": 32,
-       "at3Px": 13,
+       "at3Px": 12,
        "fullPx": 7,
-       "coveragePct": 5.08,
+       "coveragePct": 4.69,
        "maxContrast": 4.59,
        "drawn": "stroke"
       },
@@ -12228,7 +13788,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -12239,7 +13799,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 10,
+       "anyPx": 6,
        "at3Px": 2,
        "fullPx": 0,
        "coveragePct": 0.78,
@@ -12466,6 +14026,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.0667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 7.83,
+         "h": 7.83
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 7.73,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -12503,6 +14078,21 @@
        "maxContrast": 17.18,
        "features": {
         "scale": 0.1333,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.65,
+         "h": 15.66
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.47,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -12540,6 +14130,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.2,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 23.48,
+         "h": 23.49
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 23.2,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -12577,6 +14182,21 @@
        "maxContrast": 17.25,
        "features": {
         "scale": 0.2667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.31,
+         "h": 31.32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 30.93,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -12645,7 +14265,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 18,
+       "anyPx": 16,
        "at3Px": 5,
        "fullPx": 1,
        "coveragePct": 1.95,
@@ -12656,7 +14276,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 26,
        "at3Px": 8,
        "fullPx": 6,
        "coveragePct": 3.13,
@@ -12689,7 +14309,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
@@ -12700,7 +14320,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
@@ -12907,6 +14527,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.0667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 7.83,
+         "h": 7.83
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 7.73,
         "strokeMinPx": 1.5,
         "strokeMaxPx": 1.62,
@@ -12944,6 +14579,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.1333,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 15.65,
+         "h": 15.66
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 15.47,
         "strokeMinPx": 3,
         "strokeMaxPx": 3.23,
@@ -12981,6 +14631,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 23.48,
+         "h": 23.49
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 23.2,
         "strokeMinPx": 4.5,
         "strokeMaxPx": 4.85,
@@ -13018,6 +14683,21 @@
        "maxContrast": 17.15,
        "features": {
         "scale": 0.2667,
+        "drawn": [
+         "ring",
+         "rear",
+         "front",
+         "left",
+         "right",
+         "angleL",
+         "angleR",
+         "dot"
+        ],
+        "inkBoxPx": {
+         "w": 31.31,
+         "h": 31.32
+        },
+        "filledAreaPx": 0,
         "ringDiameterPx": 30.93,
         "strokeMinPx": 6,
         "strokeMaxPx": 6.46,
@@ -13086,7 +14766,7 @@
        "slot": "rear",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 18,
+       "anyPx": 16,
        "at3Px": 5,
        "fullPx": 1,
        "coveragePct": 1.95,
@@ -13097,7 +14777,7 @@
        "slot": "front",
        "swDevice": 1.5,
        "boxPx": 256,
-       "anyPx": 28,
+       "anyPx": 26,
        "at3Px": 8,
        "fullPx": 6,
        "coveragePct": 3.13,
@@ -13130,7 +14810,7 @@
        "slot": "angleL",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,
@@ -13141,7 +14821,7 @@
        "slot": "angleR",
        "swDevice": 1.615,
        "boxPx": 256,
-       "anyPx": 7,
+       "anyPx": 5,
        "at3Px": 0,
        "fullPx": 0,
        "coveragePct": 0,

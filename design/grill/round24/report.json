@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-11-27 02:11",
+ "measuredAt": "2026-11-28 02:05",
  "ask": "operator, 2026-11-26 (Operator ToDo 35, recorded in D503 §b): \"I'd like the globe circle to be gold, though.\" … \"Applies to every surface, yes.\"",
  "scope": "the ring is a LINE: bar 3.0 (D101), not a region's 1.35. Surfaces: the hero on paper (320/640/1240), the share card on ink (1200x630), the tab on its own plate (16/32/48/64) through scripts/check-favicon.mjs.",
  "shipsNothing": "colour is operator-ratified (D316). Nothing gold lands in src/ by this round; the pick is Operator ToDo 38.",
@@ -1488,7 +1488,7 @@
       "ok": true
      },
      "inkPixels": 5903,
-     "at30": 4251,
+     "at30": 4250,
      "at30Pct": 72,
      "strongest": {
       "c": [
@@ -2782,7 +2782,7 @@
       "ok": true
      },
      "inkPixels": 5876,
-     "at30": 3728,
+     "at30": 3727,
      "at30Pct": 63.4,
      "strongest": {
       "c": [
@@ -3024,6 +3024,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.1362,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 15.99,
+        "h": 16
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 15.8,
        "strokeMinPx": 1.5,
        "strokeMaxPx": 1.62,
@@ -3044,6 +3059,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.2724,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 31.98,
+        "h": 32
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 31.6,
        "strokeMinPx": 3,
        "strokeMaxPx": 3.23,
@@ -3064,6 +3094,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.4086,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 47.98,
+        "h": 48
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 47.4,
        "strokeMinPx": 4.5,
        "strokeMaxPx": 4.85,
@@ -3084,6 +3129,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.5449,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 63.97,
+        "h": 64
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 63.2,
        "strokeMinPx": 6,
        "strokeMaxPx": 6.46,
@@ -3100,7 +3160,7 @@
       "slot": "ring",
       "swDevice": 1.5,
       "boxPx": 256,
-      "anyPx": 98,
+      "anyPx": 96,
       "at3Px": 76,
       "fullPx": 26,
       "coveragePct": 29.69,
@@ -3154,6 +3214,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.1362,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 15.99,
+        "h": 16
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 15.8,
        "strokeMinPx": 1.5,
        "strokeMaxPx": 1.62,
@@ -3174,6 +3249,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.2724,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 31.98,
+        "h": 32
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 31.6,
        "strokeMinPx": 3,
        "strokeMaxPx": 3.23,
@@ -3194,6 +3284,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.4086,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 47.98,
+        "h": 48
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 47.4,
        "strokeMinPx": 4.5,
        "strokeMaxPx": 4.85,
@@ -3214,6 +3319,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.5449,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 63.97,
+        "h": 64
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 63.2,
        "strokeMinPx": 6,
        "strokeMaxPx": 6.46,
@@ -3230,11 +3350,11 @@
       "slot": "ring",
       "swDevice": 1.5,
       "boxPx": 256,
-      "anyPx": 95,
+      "anyPx": 93,
       "at3Px": 56,
       "fullPx": 28,
       "coveragePct": 21.88,
-      "maxContrast": 8.34,
+      "maxContrast": 5.69,
       "drawn": "stroke"
      }
     ]
@@ -3287,6 +3407,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.1362,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 15.99,
+        "h": 16
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 15.8,
        "strokeMinPx": 1.5,
        "strokeMaxPx": 1.62,
@@ -3307,6 +3442,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.2724,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 31.98,
+        "h": 32
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 31.6,
        "strokeMinPx": 3,
        "strokeMaxPx": 3.23,
@@ -3327,6 +3477,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.4086,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 47.98,
+        "h": 48
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 47.4,
        "strokeMinPx": 4.5,
        "strokeMaxPx": 4.85,
@@ -3347,6 +3512,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.5449,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 63.97,
+        "h": 64
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 63.2,
        "strokeMinPx": 6,
        "strokeMaxPx": 6.46,
@@ -3363,11 +3543,11 @@
       "slot": "ring",
       "swDevice": 1.5,
       "boxPx": 256,
-      "anyPx": 95,
+      "anyPx": 93,
       "at3Px": 52,
       "fullPx": 28,
       "coveragePct": 20.31,
-      "maxContrast": 7.43,
+      "maxContrast": 4.59,
       "drawn": "stroke"
      }
     ]
@@ -3420,6 +3600,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.1362,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 15.99,
+        "h": 16
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 15.8,
        "strokeMinPx": 1.5,
        "strokeMaxPx": 1.62,
@@ -3440,6 +3635,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.2724,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 31.98,
+        "h": 32
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 31.6,
        "strokeMinPx": 3,
        "strokeMaxPx": 3.23,
@@ -3460,6 +3670,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.4086,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 47.98,
+        "h": 48
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 47.4,
        "strokeMinPx": 4.5,
        "strokeMaxPx": 4.85,
@@ -3480,6 +3705,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.5449,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 63.97,
+        "h": 64
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 63.2,
        "strokeMinPx": 6,
        "strokeMaxPx": 6.46,
@@ -3496,7 +3736,7 @@
       "slot": "ring",
       "swDevice": 1.5,
       "boxPx": 256,
-      "anyPx": 95,
+      "anyPx": 93,
       "at3Px": 52,
       "fullPx": 28,
       "coveragePct": 20.31,
@@ -3564,6 +3804,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.1362,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 15.99,
+        "h": 16
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 15.8,
        "strokeMinPx": 1.5,
        "strokeMaxPx": 1.62,
@@ -3584,6 +3839,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.2724,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 31.98,
+        "h": 32
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 31.6,
        "strokeMinPx": 3,
        "strokeMaxPx": 3.23,
@@ -3604,6 +3874,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.4086,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 47.98,
+        "h": 48
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 47.4,
        "strokeMinPx": 4.5,
        "strokeMaxPx": 4.85,
@@ -3624,6 +3909,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.5449,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 63.97,
+        "h": 64
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 63.2,
        "strokeMinPx": 6,
        "strokeMaxPx": 6.46,
@@ -3640,7 +3940,7 @@
       "slot": "ring",
       "swDevice": 1.5,
       "boxPx": 256,
-      "anyPx": 95,
+      "anyPx": 93,
       "at3Px": 52,
       "fullPx": 28,
       "coveragePct": 20.31,
@@ -3662,7 +3962,7 @@
       "slot": "angleL",
       "swDevice": 1.615,
       "boxPx": 256,
-      "anyPx": 10,
+      "anyPx": 6,
       "at3Px": 2,
       "fullPx": 0,
       "coveragePct": 0.78,
@@ -3673,7 +3973,7 @@
       "slot": "angleR",
       "swDevice": 1.615,
       "boxPx": 256,
-      "anyPx": 10,
+      "anyPx": 6,
       "at3Px": 2,
       "fullPx": 0,
       "coveragePct": 0.78,
@@ -3730,6 +4030,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.1362,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 15.99,
+        "h": 16
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 15.8,
        "strokeMinPx": 1.5,
        "strokeMaxPx": 1.62,
@@ -3750,6 +4065,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.2724,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 31.98,
+        "h": 32
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 31.6,
        "strokeMinPx": 3,
        "strokeMaxPx": 3.23,
@@ -3770,6 +4100,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.4086,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 47.98,
+        "h": 48
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 47.4,
        "strokeMinPx": 4.5,
        "strokeMaxPx": 4.85,
@@ -3790,6 +4135,21 @@
       "maxContrast": 17.15,
       "features": {
        "scale": 0.5449,
+       "drawn": [
+        "ring",
+        "rear",
+        "front",
+        "left",
+        "right",
+        "angleL",
+        "angleR",
+        "dot"
+       ],
+       "inkBoxPx": {
+        "w": 63.97,
+        "h": 64
+       },
+       "filledAreaPx": 0,
        "ringDiameterPx": 63.2,
        "strokeMinPx": 6,
        "strokeMaxPx": 6.46,
@@ -3806,11 +4166,11 @@
       "slot": "ring",
       "swDevice": 1.5,
       "boxPx": 256,
-      "anyPx": 94,
+      "anyPx": 92,
       "at3Px": 52,
       "fullPx": 28,
       "coveragePct": 20.31,
-      "maxContrast": 7.34,
+      "maxContrast": 4.5,
       "drawn": "stroke"
      }
     ]

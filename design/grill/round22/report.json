@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-11-26 13:51",
+ "measuredAt": "2026-11-28 02:00",
  "widths": [
   320,
   640,
@@ -45,9 +45,9 @@
    "name": "lune",
    "term": "spherical triangle (two meridians + the equator arc between their feet)",
    "where": "between the two meridians, on the visible face — the logo's own \"area\"",
-   "areaUnits": 2694.7,
-   "pctOfDisc": 25.5,
-   "pctOfRingCubic": 80.1,
+   "areaUnits": 2772.9,
+   "pctOfDisc": 26.24,
+   "pctOfRingCubic": 82.43,
    "sphericalFracPct": 7.4,
    "spherical": {
     "kind": "Girard excess",
@@ -56,7 +56,7 @@
     "note": "both foot angles are 90deg, which is what the two right-angle marks in the drawing state, so the excess is the pole angle alone"
    },
    "sphereAreaUnits": 3127.5,
-   "foreshorten": 0.8616
+   "foreshorten": 0.8866
   },
   {
    "name": "north",
@@ -123,14 +123,14 @@
     "onEdge": 0.025
    },
    "front": {
-    "frac": 0.193,
-    "inside": 0.118,
-    "onEdge": 0.075
+    "frac": 0.317,
+    "inside": 0.304,
+    "onEdge": 0.012
    },
    "left": {
     "frac": 1,
-    "inside": 0.491,
-    "onEdge": 0.509
+    "inside": 0.497,
+    "onEdge": 0.503
    },
    "right": {
     "frac": 1,
@@ -285,6 +285,7 @@
    "paper": {
     "over": [
      "rear",
+     "front",
      "left",
      "right",
      "angleL",
@@ -417,6 +418,7 @@
    "ink": {
     "over": [
      "rear",
+     "front",
      "left",
      "right",
      "angleL",
@@ -4110,9 +4112,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 5747,
-     "at30": 1473,
-     "at30Pct": 25.6,
+     "inkPixels": 5749,
+     "at30": 1479,
+     "at30Pct": 25.7,
      "strongest": {
       "c": [
        23,
@@ -4198,9 +4200,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 17236,
-     "at30": 4596,
-     "at30Pct": 26.7,
+     "inkPixels": 17367,
+     "at30": 4606,
+     "at30Pct": 26.5,
      "strongest": {
       "c": [
        25,
@@ -4286,9 +4288,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 9486,
-     "at30": 2502,
-     "at30Pct": 26.4,
+     "inkPixels": 9546,
+     "at30": 2507,
+     "at30Pct": 26.3,
      "strongest": {
       "c": [
        24,
@@ -4357,9 +4359,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 13109,
-     "at30": 4388,
-     "at30Pct": 33.5,
+     "inkPixels": 13185,
+     "at30": 4395,
+     "at30Pct": 33.3,
      "strongest": {
       "c": [
        242,
@@ -5132,15 +5134,14 @@
       }
      ],
      "geometry": {
-      "fail": true,
-      "out": "  FAIL  every shape paints ink where the table draws it, in its declared hue — line #2: median ink on its own path is H 176.3 (516 px) but the report declares 23,19,12 H 81.4 || median painted hue on each shape's own path: line#0 H82 vs 81 x1051 line#1 H81 vs 81 x335 line#2 H176 vs 81 x516 route#3 H36 vs 36 x297 route#4 H208 vs 208 x295 accent#5 H36 vs 35 x49 accent#6 H36 vs 35 x49 dot H145 vs 145 x42 | LOGO GEOMETRY: 1 failure(s)"
+      "ok": true
      },
      "pixels": {
       "ok": true
      },
-     "inkPixels": 10128,
-     "at30": 1551,
-     "at30Pct": 15.3,
+     "inkPixels": 10130,
+     "at30": 1557,
+     "at30Pct": 15.4,
      "strongest": {
       "c": [
        23,
@@ -5233,8 +5234,8 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 31246,
-     "at30": 4744,
+     "inkPixels": 31377,
+     "at30": 4754,
      "at30Pct": 15.2,
      "strongest": {
       "c": [
@@ -5328,8 +5329,8 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 17007,
-     "at30": 2593,
+     "inkPixels": 17067,
+     "at30": 2598,
      "at30Pct": 15.2,
      "strongest": {
       "c": [
@@ -5404,8 +5405,8 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 22461,
-     "at30": 4452,
+     "inkPixels": 22537,
+     "at30": 4459,
      "at30Pct": 19.8,
      "strongest": {
       "c": [
@@ -5837,9 +5838,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 5747,
-     "at30": 1484,
-     "at30Pct": 25.8,
+     "inkPixels": 5749,
+     "at30": 1492,
+     "at30Pct": 26,
      "strongest": {
       "c": [
        23,
@@ -5925,9 +5926,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 17236,
-     "at30": 4619,
-     "at30Pct": 26.8,
+     "inkPixels": 17367,
+     "at30": 4633,
+     "at30Pct": 26.7,
      "strongest": {
       "c": [
        25,
@@ -6013,9 +6014,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 9486,
-     "at30": 2516,
-     "at30Pct": 26.5,
+     "inkPixels": 9546,
+     "at30": 2521,
+     "at30Pct": 26.4,
      "strongest": {
       "c": [
        24,
@@ -6084,9 +6085,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 13109,
-     "at30": 4447,
-     "at30Pct": 33.9,
+     "inkPixels": 13185,
+     "at30": 4459,
+     "at30Pct": 33.8,
      "strongest": {
       "c": [
        242,
@@ -6524,9 +6525,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 10128,
-     "at30": 1552,
-     "at30Pct": 15.3,
+     "inkPixels": 10130,
+     "at30": 1560,
+     "at30Pct": 15.4,
      "strongest": {
       "c": [
        23,
@@ -6619,8 +6620,8 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 31246,
-     "at30": 4751,
+     "inkPixels": 31377,
+     "at30": 4765,
      "at30Pct": 15.2,
      "strongest": {
       "c": [
@@ -6714,9 +6715,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 17007,
-     "at30": 2597,
-     "at30Pct": 15.3,
+     "inkPixels": 17067,
+     "at30": 2602,
+     "at30Pct": 15.2,
      "strongest": {
       "c": [
        24,
@@ -6790,8 +6791,8 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 22461,
-     "at30": 4495,
+     "inkPixels": 22537,
+     "at30": 4507,
      "at30Pct": 20,
      "strongest": {
       "c": [

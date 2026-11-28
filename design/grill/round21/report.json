@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-11-26 12:20",
+ "measuredAt": "2026-11-28 01:56",
  "widths": [
   320,
   640,
@@ -1573,8 +1573,8 @@
      "geometry": {
       "ok": true
      },
-     "inkPixels": 5783,
-     "at30": 3741,
+     "inkPixels": 5782,
+     "at30": 3740,
      "at30Pct": 64.7,
      "strongest": {
       "c": [
@@ -2713,11 +2713,11 @@
      ],
      "geometry": {
       "fail": true,
-      "out": "logo \"hero\" box 288x180 at 16,1583.5 (scale 1.2) in a 320x4672 shot; 5705 ink pixels, 22 colour clusters |   role attribution, off the table's own geometry: line 108,104,96 (ref pair 17.15, 1722 px) | route 191,128,108 (ref pair 5.77, 588 px) | accent 99,151,110 (ref pair 5.09, 138 px); surface H 81.4, accent H 145.0 (63.6deg apart), ink = 24 RGB units from the sampled ground |   PASS  the surface — <circle> r 58 at 120,78 |   PASS  two lines, exactly — 2 role:\"route\" shape(s). The figure is TWO lines; a third line through the middle is the defect the 2026-11-02 correction removed (it turned the pair into an arrow) |   PASS  the equator exists |   PASS  the equator is drawn curved — the equator path(s) bow 28, 28 units off their endpoints (r 58; want at least 11.600000000000001) — that is the ellipse that makes the ring read as a sphere"
+      "out": "logo \"hero\" box 288x180 at 16,1443.1 (scale 1.2) in a 320x4732 shot; 5747 ink pixels, 22 colour clusters |   role attribution, off the table's own geometry: line 109,105,97 (ref pair 17.15, 1735 px) | route 187,118,97 (ref pair 5.77, 578 px) | accent 99,151,110 (ref pair 5.09, 134 px); surface H 81.4, accent H 145.0 (63.6deg apart), ink = 24 RGB units from the sampled ground |   PASS  the surface — <circle> r 58 at 120,78 |   PASS  two lines, exactly — 2 role:\"route\" shape(s). The figure is TWO lines; a third line through the middle is the defect the 2026-11-02 correction removed (it turned the pair into an arrow) |   PASS  the equator exists |   PASS  the equator is drawn curved — the equator path(s) bow 28, 28 units off their endpoints (r 58; want at least 11.600000000000001) — that is the ellipse that makes the ring read as a sphere"
      },
-     "inkPixels": 5705,
-     "at30": 1442,
-     "at30Pct": 25.3,
+     "inkPixels": 5747,
+     "at30": 1444,
+     "at30Pct": 25.1,
      "strongest": {
       "c": [
        23,
@@ -2799,11 +2799,11 @@
      ],
      "geometry": {
       "fail": true,
-      "out": "logo \"hero\" box 512x320 at 64,1373.3 (scale 2.133) in a 640x4064 shot; 17236 ink pixels, 23 colour clusters |   role attribution, off the table's own geometry: line 39,35,28 (ref pair 17.15, 4505 px) | route 0,119,132 (ref pair 5.77, 1495 px) | accent 0,119,132 (ref pair 5.09, 390 px); surface H 81.4, accent H 145.0 (63.6deg apart), ink = 24 RGB units from the sampled ground |   PASS  the surface — <circle> r 58 at 120,78 |   PASS  two lines, exactly — 2 role:\"route\" shape(s). The figure is TWO lines; a third line through the middle is the defect the 2026-11-02 correction removed (it turned the pair into an arrow) |   PASS  the equator exists |   PASS  the equator is drawn curved — the equator path(s) bow 28, 28 units off their endpoints (r 58; want at least 11.600000000000001) — that is the ellipse that makes the ring read as a sphere"
+      "out": "logo \"hero\" box 512x320 at 64,1810.6 (scale 2.133) in a 640x4599 shot; 17367 ink pixels, 23 colour clusters |   role attribution, off the table's own geometry: line 43,39,31 (ref pair 17.15, 4595 px) | route 0,119,132 (ref pair 5.77, 1433 px) | accent 0,119,132 (ref pair 5.09, 390 px); surface H 81.4, accent H 145.0 (63.6deg apart), ink = 24 RGB units from the sampled ground |   PASS  the surface — <circle> r 58 at 120,78 |   PASS  two lines, exactly — 2 role:\"route\" shape(s). The figure is TWO lines; a third line through the middle is the defect the 2026-11-02 correction removed (it turned the pair into an arrow) |   PASS  the equator exists |   PASS  the equator is drawn curved — the equator path(s) bow 28, 28 units off their endpoints (r 58; want at least 11.600000000000001) — that is the ellipse that makes the ring read as a sphere"
      },
-     "inkPixels": 17236,
-     "at30": 4545,
-     "at30Pct": 26.4,
+     "inkPixels": 17367,
+     "at30": 4547,
+     "at30Pct": 26.2,
      "strongest": {
       "c": [
        25,
@@ -2885,11 +2885,11 @@
      ],
      "geometry": {
       "fail": true,
-      "out": "logo \"hero\" box 376x235 at 840,567.6 (scale 1.567) in a 1240x2837 shot; 9483 ink pixels, 24 colour clusters |   role attribution, off the table's own geometry: line 80,76,68 (ref pair 17.15, 2664 px) | route 169,94,73 (ref pair 5.77, 834 px) | accent 76,162,171 (ref pair 5.09, 227 px); surface H 81.4, accent H 145.0 (63.6deg apart), ink = 24 RGB units from the sampled ground |   PASS  the surface — <circle> r 58 at 120,78 |   PASS  two lines, exactly — 2 role:\"route\" shape(s). The figure is TWO lines; a third line through the middle is the defect the 2026-11-02 correction removed (it turned the pair into an arrow) |   PASS  the equator exists |   PASS  the equator is drawn curved — the equator path(s) bow 28, 28 units off their endpoints (r 58; want at least 11.600000000000001) — that is the ellipse that makes the ring read as a sphere"
+      "out": "logo \"hero\" box 376x235 at 840,786.2 (scale 1.567) in a 1240x3405 shot; 9543 ink pixels, 24 colour clusters |   role attribution, off the table's own geometry: line 81,77,68 (ref pair 17.15, 2674 px) | route 177,102,81 (ref pair 5.77, 885 px) | accent 76,162,171 (ref pair 5.09, 224 px); surface H 81.4, accent H 145.0 (63.6deg apart), ink = 24 RGB units from the sampled ground |   PASS  the surface — <circle> r 58 at 120,78 |   PASS  two lines, exactly — 2 role:\"route\" shape(s). The figure is TWO lines; a third line through the middle is the defect the 2026-11-02 correction removed (it turned the pair into an arrow) |   PASS  the equator exists |   PASS  the equator is drawn curved — the equator path(s) bow 28, 28 units off their endpoints (r 58; want at least 11.600000000000001) — that is the ellipse that makes the ring read as a sphere"
      },
-     "inkPixels": 9483,
-     "at30": 2443,
-     "at30Pct": 25.8,
+     "inkPixels": 9543,
+     "at30": 2445,
+     "at30Pct": 25.6,
      "strongest": {
       "c": [
        24,
@@ -2954,11 +2954,11 @@
      ],
      "geometry": {
       "fail": true,
-      "out": "logo \"card\" box 420x262.5 at 700,190 (scale 1.75) in a 1200x630 shot; 13111 ink pixels, 20 colour clusters |   role attribution, off the table's own geometry: line 230,226,218 (ref pair 16.43, 3218 px) | route 199,123,103 (ref pair 5.69, 1040 px) | accent 0,159,172 (ref pair 5.77, 254 px); surface H 84.6, accent H 144.8 (60.3deg apart), ink = 24 RGB units from the sampled ground |   PASS  the surface — <circle> r 58 at 120,78 |   PASS  two lines, exactly — 2 role:\"route\" shape(s). The figure is TWO lines; a third line through the middle is the defect the 2026-11-02 correction removed (it turned the pair into an arrow) |   PASS  the equator exists |   PASS  the equator is drawn curved — the equator path(s) bow 28, 28 units off their endpoints (r 58; want at least 11.600000000000001) — that is the ellipse that makes the ring read as a sphere"
+      "out": "logo \"card\" box 420x262.5 at 700,190 (scale 1.75) in a 1200x630 shot; 13187 ink pixels, 20 colour clusters |   role attribution, off the table's own geometry: line 236,232,224 (ref pair 16.43, 3254 px) | route 199,123,103 (ref pair 5.69, 1040 px) | accent 0,159,172 (ref pair 5.77, 254 px); surface H 84.6, accent H 144.8 (60.3deg apart), ink = 24 RGB units from the sampled ground |   PASS  the surface — <circle> r 58 at 120,78 |   PASS  two lines, exactly — 2 role:\"route\" shape(s). The figure is TWO lines; a third line through the middle is the defect the 2026-11-02 correction removed (it turned the pair into an arrow) |   PASS  the equator exists |   PASS  the equator is drawn curved — the equator path(s) bow 28, 28 units off their endpoints (r 58; want at least 11.600000000000001) — that is the ellipse that makes the ring read as a sphere"
      },
-     "inkPixels": 13111,
-     "at30": 12133,
-     "at30Pct": 92.5,
+     "inkPixels": 13187,
+     "at30": 12227,
+     "at30Pct": 92.7,
      "strongest": {
       "c": [
        217,
