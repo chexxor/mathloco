@@ -3,7 +3,7 @@ import config from '../config.json';
 import EventRow from './EventRow.astro';
 import PhotoSlot from './PhotoSlot.astro';
 import {
-  content, upcoming, value, filled, copiedOn, formatDate, provenanceStamp,
+  content, upcoming, value, copiedOn, formatDate, provenanceStamp,
   scheduleConfigured,
 } from '../lib/content.ts';
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
@@ -210,8 +210,6 @@ let emptyBody = empty?.body ?? 'Dates are set in the club\'s Discord and posted 
 if (beyondWindow) {
   // Same notice grammar `check:render` measures (status word, lede title, body, dated line) — only the words
   // change, because the fact is different: the calendar has dates, this page just cannot show them yet.
-  // `beyondWindow` cannot be true with no open date, so `firstOpen` is read through a local rather than a `!`.
-  const far = win.firstOpen;
   status = 'Past this page’s window';
   // Date-free on purpose: this block also renders on the homepage, which prints no date at all (D306).
   emptyTitle = 'The next date is past the window this page shows.';

@@ -177,10 +177,10 @@ if (!built) {
 } else {
   const sameTitle = liveHome.title === builtTitle;
   const missing = tells
-    .filter(([label, needle], i) => built.includes(needle) && !liveHome.tells[i])
+    .filter(([, needle], i) => built.includes(needle) && !liveHome.tells[i])
     .map(([label]) => label);
   const extra = tells
-    .filter(([label, needle], i) => liveHome.tells[i] && !built.includes(needle))
+    .filter(([, needle], i) => liveHome.tells[i] && !built.includes(needle))
     .map(([label]) => label);
   console.log(`  built title:  ${builtTitle}`);
   console.log(`  live title:   ${liveHome.title}`);
