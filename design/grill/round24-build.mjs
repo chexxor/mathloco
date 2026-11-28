@@ -172,7 +172,10 @@ for (const r of ROWS) {
   parts.push(`<h3>the tab, in the framing the operator picked (${esc(TAB.framing.spec.frame)} framing, base plan <code>${esc(TAB.framing.spec.colours)}</code>, weight k=${need(TAB.framing.weight, 'framing weight').k})</h3><div class="tabs pictures">`);
   for (const n of [16, 32, 48, 64]) {
     const s = need(t.sizes?.[n], `tab row ${r.id} at ${n}px`);
-    parts.push(`<figure><div style="width:${n * 2}px;height:${n * 2}px;overflow:hidden">${body.replace(/<svg /, `<svg width="${n * 2}" height="${n * 2}" `)}</div>
+    // Replace the emitted width/height rather than prefixing a second pair: a tag with duplicate attributes is an
+    // invalid document (@caught 2026-11-27 by the HTML linter: 48 such tags in design/grill/round-24-gold.html,
+    // every one of them a tab figure). Same fix as design/grill/round26-build.mjs.
+    parts.push(`<figure><div style="width:${n * 2}px;height:${n * 2}px;overflow:hidden">${body.replace(/<svg\b[^>]*>/, (m) => m.replace(/\b(width|height)="[^"]*"/g, '').replace('>', ` width="${n * 2}" height="${n * 2}">`))}</div>
 <figcaption>${n} px (shown 2×) · ${s.anyPx} ink px · ${s.at3Px} at ≥${BARS.graphic} (${s.coveragePct}%) · stroke ${s.features.strokeMinPx}–${s.features.strokeMaxPx} device px</figcaption></figure>`);
   }
   parts.push(`</div>`);
