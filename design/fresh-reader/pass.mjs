@@ -18,8 +18,10 @@
 //   - --no-tools, so it cannot open a file, run a command, or reach the repository: only what it was
 //     handed;
 //   - --no-session, so nothing is written into the repo;
-//   - --model qwen3.8-flash-next-iq3_s: the host's own local model, served over loopback at
-//     127.0.0.1:8080, declared `input: ["text","image"]` in ~/.pi/agent/models.json. That is a model,
+//   - --model qwen3.8-flash-next-q2_0: the host's own local model, served over loopback at
+//     127.0.0.1:8080, declared `input: ["text","image"]` in ~/.pi/agent/models.json. The id is a moving
+//     target: the rig answered `qwen3.8-flash-next-iq3_s` with 404 "The model ... is not loaded; currently
+//     serving 'qwen3.8-flash-next-q2_0'" @measured 2026-11-28 by `pi -p --model strata/qwen3.8-flash-next-iq3_s "say ok"` (Linux native), which is why the default names the model that answers today and a round names the id it actually used in its own header. That is a model,
 //     not a human, and the answer file says so — "a stranger who has never been to the club" and "the
 //     model that can see pixels" are two different readers and the record has to name which answered.
 //     No provider credential and no internet is involved; the whole pass stays on this machine.
@@ -105,6 +107,20 @@ if (import.meta.main && process.argv.includes("--selftest")) {
   try { body = extractPersona(real); } catch (e) { body = ""; cases.push({ name: "control: the tracked persona extracts", pass: false, detail: e.message }); }
   ok("control: the tracked persona extracts a body over the floor", body.length > PERSONA_FLOOR, `${body.length} characters`);
   ok("control: the tracked persona lints clean", lintPersona(body).length === 0, lintPersona(body).join("; "));
+  // S125 / D508: the comparison round added a SECOND reader file. Two persona files is two readers a round
+  // can be run with, so both have to be linted here — a control that only ever checks persona.md means the
+  // second file's vocabulary is enforced by nobody. Both sides of each rule are planted against it.
+  const secondRaw = fs.existsSync(path.resolve(`${HERE}/persona-hackspace.md`))
+    ? fs.readFileSync(path.resolve(`${HERE}/persona-hackspace.md`), "utf8") : "";
+  let secondBody = "";
+  try { secondBody = extractPersona(secondRaw); } catch { secondBody = ""; }
+  ok("control: the second persona extracts a body over the floor", secondBody.length > PERSONA_FLOOR, `${secondBody.length} characters`);
+  ok("control: the second persona lints clean", lintPersona(secondBody).length === 0, lintPersona(secondBody).join("; "));
+  ok("second persona: plants one of our own nouns", lintPersona(`${secondBody}\nThe band under the dates is too wide.`).some((p) => p.includes("band")));
+  ok("second persona: plants a word about this exercise", lintPersona(`${secondBody}\nThe round was blind.`).some((p) => p.includes("round")));
+  ok("second persona: plants a tool the reader does not have", lintPersona(`${secondBody}\nYou keep the roster in a spreadsheet.`).some((p) => p.includes("family2")));
+  ok("second persona: plants the deleted 'what they lack' paragraph", lintPersona(secondBody.replace(/You do not have a spreadsheet[\s\S]*?worth\s+asking about\./, "")).some((p) => p.includes("has no spreadsheet")));
+  ok("second persona: plants a software list missing its contacts app", lintPersona(secondBody.replace(/contacts\nlist on your phone/, "note on your phone")).some((p) => p.includes("calendar, contacts and Discord")));
   ok("plants a missing BEGIN", (() => { try { extractPersona(real.replace(/^<<<PERSONA-BEGIN>>>$/m, "x")); return false; } catch { return true; } })());
   ok("plants a missing END", (() => { try { extractPersona(real.replace(/^<<<PERSONA-END>>>$/m, "x")); return false; } catch { return true; } })());
   ok("plants inverted markers", (() => { try { extractPersona(real.replace(/^<<<PERSONA-END>>>$/m, "@@TMP@@").replace(/^<<<PERSONA-BEGIN>>>$/m, "@@END-MOVED@@").replace(/@@TMP@@/, BEGIN).replace(/@@END-MOVED@@/, END)); return false; } catch { return true; } })());
@@ -168,7 +184,7 @@ if (process.argv.includes("--print-persona")) {
 
 const ROUND = arg("round", "1");
 const CAPTURE = path.resolve(arg("capture", `.design/fresh-reader/round-${ROUND}`));
-const MODEL = arg("model", "qwen3.8-flash-next-iq3_s");
+const MODEL = arg("model", "qwen3.8-flash-next-q2_0");
 const OUT_DIR = path.resolve(arg("out", `${HERE}/round-${ROUND}`));
 if (!fs.existsSync(CAPTURE)) {
   console.error(`no capture directory at ${CAPTURE} — run \`node design/fresh-reader/capture.mjs --round=${ROUND}\` first (the persona check above already passed, so the reader is defined; it is the material that is missing)`);

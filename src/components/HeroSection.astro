@@ -1,13 +1,11 @@
 ---
 import { LOGO, LOGO_COLOURS, LOGO_SLOTS } from '../lib/logo.mjs';
 import PhotoSlot from './PhotoSlot.astro';
+import EventLeaf from './EventLeaf.astro';
 import config from '../config.json';
-import { content, value, answers, upcoming, formatDate, timeSpan, copiedOn } from '../lib/content.ts';
+import { content, value, upcoming, formatDate, timeSpan, copiedOn } from '../lib/content.ts';
 import { todayIn, snapshot } from '../lib/events.mjs';
 import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
-// The rhythm is generated from the rows this build publishes, by the same module the schedule surfaces use,
-// so there is no hand-written cadence sentence to go stale (D383).
-import { rhythmSentence } from '../lib/rhythm.mjs';
 // The primary control's destination is the resolver's answer for the date the hero prints, so the hero cannot
 // point at a page the row under it disagrees with (D384). One call to the same `signUpPaths()` the rows use.
 // MS42 (S092, D471): the per-date page lists come from `EVENT_PAGES` in the resolver, and it is empty until the
@@ -110,15 +108,17 @@ const locator = 'Minneapolis math club';
 // sourced slot says, and an empty slot renders no line — the section below (What we take up) is what carries
 // a subject on the page now, undated by design (src/content.json `threads._rule`).
 const focus = value(content.focus);
-// The site's refusals (q05 cost, D376; q10 membership, D377) come out of `refusals()` in src/lib/content.ts
-// rather than from strings here, because they are claims with sources - the source is the ruling that decided
-// the gap stays open - and because `/join` paints the same two sentences out of the same call, so the pair
-// cannot be edited apart on one surface and left stale on the other (D247's defect class, inverted).
-const answerLines = answers();
-// The club's cadence, in one sentence, derived from the calendar file's own rows (D383). No cadence word:
-// `src/lib/cadence.mjs` is the list `check:content` fails a page on when a source does not name the word, and
-// this sentence names days and hours instead of a frequency.
-const rhythm = rhythmSentence(snapshot.events);
+// MS47 (S125, D508, the operator's walk of 2026-11-28): the two sentences answering cost and belonging, and
+// the club's cadence sentence, are no longer painted here. Both are about **how a meeting works**, which is
+// the subject of the schedule band's "How it works" card (`Schedule.astro`), not of the answer block: `check:section-scope`
+// R4 rules the hero answers and does not explain, and the fold measurement showed the cadence sentence has no
+// room inside the hero block at all (see the note on the head line below). `answers()` still has two call sites
+// - the card and `/join` - so the pair cannot be edited apart on one surface and left stale on the other
+// (D247's defect class, inverted), and `rhythmSentence()` still has one home in `src/lib/rhythm.mjs`.
+// Measured, not asserted: at 390x844 the hero block starts at y=438.6 with a 405.4px budget @measured 2026-11-28
+// by `node design/fold-answers.mjs --no-build`, and the cadence paragraph costs 87px (its `mt-2` plus three
+// wrapped lines), so any position inside the hero puts the card's own answers below the fold. `check:card-size`
+// R3 is the gate that holds that.
 // 2026-11-15 (round-4 design brief §5, ruling D340): **the home page states the next meeting**, and the
 // statement lives here rather than in the schedule band below the horizon, because the brief's acceptance test is
 // a stranger on a phone asking "when is the next meeting?" and the answer must be visible without scrolling past
@@ -279,8 +279,10 @@ const heroLabel = signUpFor
           and y=874 against a 390x844 fold, which is present-but-not-on-the-first-screen; the brief's own sketch
           puts the meeting and its controls at the top of the hero, so the block leads the prose now. */}
       {/* MS41 (S090, D467): the two controls below are the page's asks, and this element declares itself as their
-        context: the computed next meeting (which date), the venue, the rhythm, the freshness line, and the two
-        sentences answering cost and belonging. That is the block `scripts/check-cta-context.mjs` reads, and its id
+        context: the computed next meeting (which date, which hour, copied from which read), the venue, and the
+        two controls' destinations. The cadence sentence and the cost/belonging answers left this block with
+        MS47 (D508): they are "how a meeting works" copy and `check:section-scope` R4 keeps explanation out of
+        the answer block. That is the block `scripts/check-cta-context.mjs` reads, and its id
         list follows the resolver - `signUpFor.cta` is `src/lib/links.mjs` naming the destination `signUpPaths()`
         chose for this date (a date's own Meetup page, or the standing group when the date has no page), falling
         back to `/join` exactly as the href does. The controls stay hand-written rather than `CallToAction`s:
@@ -307,29 +309,35 @@ const heroLabel = signUpFor
           is the placement, not the number. */}
       {nextMeeting && (
         <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card class="mt-6 sm:mt-8 max-w-measure">
-          <div class="rounded-card inset-shadow-rule px-4 py-4 flex flex-col gap-4">
-          {/* The rail is the date, in the register the site already uses for a date (text-label, ink-3,
-                tabular-nums), and the `<time>` inside it is what `check:row-geometry`'s `row-date-not-time`
-                rule insists on for a row. The two zones STACK at every width (MS46, S124, D507): the rail line
-                is 58 characters and needs 369px at the chrome tier, and the card is capped at `max-w-measure`
-                (32em = 512px, DESIGN.md's measure), so beside it the prose would get 512 - 32 padding - 24 gap
-                - 369 = 87px, which is what it got: the venue line wrapped to 10 lines of 6-10 characters
-                @measured 2026-11-28 by `node design/grill/dist-measure.mjs dist/client / design/grill/card-size-measure.js 1240 1400`. A row is only
-                readable when the rail is short - `/dates` uses the 112px leaf there (D313) - and this card has
-                no leaf, so the date is a line and the lines follow it. `check:card-size` measures the column
-                this leaves and fails it below 20 characters of the body face at any of the four widths. */}
-            <div data-event-rail>
-              <p class="tabular-nums"><time datetime={nextMeeting.date}><span class="text-label text-ink-3">Next meeting: {formatDate(nextMeeting.date, 'wide')} · {timeSpan(nextMeeting)} Central</span></time></p>
-            </div>
-            <div data-event-copy class="min-w-0 flex-1">
-              {nextMeeting.venue && <p class="text-body leading-prose text-ink-2 font-body">{nextMeeting.venue}</p>}
-          {/* Round-6 review, Home/Add and "this week" item 2 (D383): the rhythm sits here, beside the date,
-              because a rhythm is only useful next to a date a visitor can act on. It is generated from the
-              rows the calendar publishes, so it cannot name a cadence the club stopped keeping. The review's
-              own wording ("Saturdays at noon, most months") is not used: "most months" is a cadence word in
-              `src/lib/cadence.mjs`, and `check:content` fails a page for a cadence word its source does not
-              name (D92, D301). */}
-          {rhythm && <p class="mt-1 text-body leading-prose text-ink-2 font-body">{rhythm}</p>}
+          <div class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+            <EventLeaf date={nextMeeting.date} />
+            <div data-copy data-event-copy class="min-w-0 flex-1">
+              <div data-head>
+                {/* MS47 ask 1 (the operator, 2026-11-28: "it includes the Date twice in that section. Remove the
+                   date on the top of the card"). The leaf is the card's date; a sentence beside it repeating
+                   "Saturday, Dec 5" is the same defect `EventRow.astro` already fixed on `/dates` (round-8 review,
+                   "row headings: date leads"), where the head line carries only the hour and the zone word. The
+                   class list on the visible span is exactly `text-label text-ink-3` — that is the handle
+                   `check:row-geometry` and `design/schedule-geometry.mjs` anchor on (D173) — and the `<time>` still
+                   carries the same ISO value as the surface's `data-date` handle (D173, D327).
+                   The date is not deleted, only moved: the leaf is `aria-hidden` (EventLeaf.astro), so without this
+                   span a screen reader would hear "Next meeting" and no date at all. One visible date, one spoken
+                   date — never two of either. The zone word rides only when there is an hour to zone: `timeSpan()`
+                   answers "time not set" for an unsettled row (D169/D172), and "time not set Central" is a sentence
+                   that says nothing about a clock. */}
+                <p class="tabular-nums"><time datetime={nextMeeting.date}><span class="sr-only">{formatDate(nextMeeting.date, 'wide')} at </span><span class="text-label text-ink-3">{timeSpan(nextMeeting)}{nextMeeting.time ? ' Central' : ''}</span></time></p>
+                {/* The card's title line. A `/dates` row's title is its event name ("Sat, Dec 5 — Social",
+                   round-8 review's "row headings: date leads"); this card prints one date and the leaf already
+                   carries the day, so what the title says is what the card IS — the next meeting. Stable words on
+                   purpose: `check:copy-contract` keys its section rows on heading text, and a heading built from
+                   the calendar would go stale with every handoff commit. */}
+                <h2 class="mt-1 text-lede font-bold text-ink font-body">Next meeting</h2>
+              </div>
+              {/* `data-copy-prose` + `max-w-measure`, the same pair a row's prose carries (EventRow.astro), so
+                  the two surfaces' copy zones are the same object with the same cap. */}
+              <div data-copy-prose class="max-w-measure">
+                {nextMeeting.venue && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{nextMeeting.venue}</p>}
+              </div>
           {/* MS38 (2026-11-19, D447, ruling S073): the freshness register, in the slot DESIGN.md rules it --
               `text-label text-ink-3 tabular-nums`, wording from `provenanceStamp()` via `copiedOn()` -- as the
               LAST line of the block, so the stamp closes the block the way `/dates` closes its list (D232's
@@ -343,7 +351,7 @@ const heroLabel = signUpFor
               S073 rather than reworded to satisfy a detector (D432's precedent, and the pair already in that file
               for `/dates`'s own two surfaces). `copied` is null only when no source is wired, in which case there
               is no read to name and no line -- the empty state belongs to `/dates`, which owns the calendar. */}
-              {copied && <p class="mt-1 text-label text-ink-3 tabular-nums">Copied from the club’s own calendar {copied}</p>}
+              {copied && <p class="mt-1 text-label text-ink-3 tabular-nums">Last checked {copied}</p>}
             </div>
           </div>
           {/* The stack. Two offset plates peek out under the card and the line beside them says how many dates
@@ -393,9 +401,12 @@ const heroLabel = signUpFor
           The paragraph this replaces — "Nothing here says what a meeting costs, and no price is printed."
           — is deleted, not reworded; the review's own verdict was that a sentence pointing at an unresolved
           cost converts an unasked question into an anxious one. */}
-      {answerLines.length > 0 && (
-        <p class='mt-3 text-body leading-prose text-ink-2 font-body'>{answerLines.join(' ')}</p>
-      )}
+      {/* MS47 ask 5 (the operator, 2026-11-28): "the 'Free. It's nice to buy a drink or a snack …' is a detail
+          that should not be part of the hero section … Where are we putting similar information, which is like
+          the club's policy for event attendees? Probably on the events/dates page, right?" It went to the
+          "How it works" card in the schedule band, which now paints on `/` and `/dates` alike (Schedule.astro).
+          Deleted, not reworded — the two sentences still ship from `answers()`, so `check:content`'s slot ledger
+          and `/join`'s copy still resolve to the same strings (D381, D415). */}
 
       <div>
         <div class='mt-6 sm:mt-8 sm:flex sm:justify-center lg:justify-start'>

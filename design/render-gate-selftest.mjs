@@ -24,6 +24,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { LOGO } from '../src/lib/logo.mjs';
+import { MARKS } from '../src/lib/platform-marks.mjs';
 
 const page = resolve('dist/client/index.html');
 if (!existsSync(page)) { console.error('dist/client/index.html missing — run npm run build first'); process.exit(1); }
@@ -36,6 +37,31 @@ const SCHEDULE = resolve('dist/client/dates/index.html');
 const scheduleHtml = existsSync(SCHEDULE) ? readFileSync(SCHEDULE, 'utf8') : null;
 if (!scheduleHtml) { console.error('dist/client/dates/index.html missing — the cluster cases need the page of record'); process.exit(1); }
 const target = (name) => (name === 'schedule' ? { file: SCHEDULE, html: scheduleHtml, route: '/dates' } : { file: page, html: original, route: '/' });
+
+// MS47 (S125, D508): the standing row now paints NO platform anchor, because `splitPaths` dedups out of it
+// every exit the exit band owns and MS47 moved all three platforms into the band. A rule about a mark that
+// no page paints has no surface, and its planting silently becomes a string that matches nothing - which is
+// exactly what the preflight below is built to report. The rule (render-gate 4c) stays CONDITIONAL, in the
+// D358/R1 shape: it fires on a cluster that paints an exit, and prints nothing on one that does not.
+// So the plantings here do what the artifact cannot: they seed the cluster with the anchor the island WOULD
+// render the day `splitPaths().standing` is non-empty (a per-date page the band does not paint), sprite and
+// all, taken from `src/lib/platform-marks.mjs` rather than typed out (D190: build the string from the table).
+// Each case then breaks exactly one number of that anchor. Trigger that un-parks the real surface: the day
+// docs/spec/event-data-handoff.md carries per-platform page links.
+const SPRITE = `<svg class="hidden" aria-hidden="true">${MARKS.map((m) => `<symbol id="pm-${String(m.platform).toLowerCase()}" viewBox="0 0 24 24"><path d="${m.d}"/></symbol>`).join('')}</svg>`;
+const MARK_16 = '<svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#pm-Meetup"/></svg>';
+const CLUSTER_OPEN = /<div class="[^"]*" data-rsvp-cluster[^>]*>/;
+const CLUSTER_NOTE = /<p class="text-label text-ink-3">No sign-up page for this date yet[^<]*<\/p>/;
+// The anchor `SignUpLinksCluster.svelte` renders for one destination, byte for byte in its class list and
+// its attributes; only the href is a stand-in (a per-date Meetup event page, the shape `signUpPaths()`
+// returns when EVENT_PAGES is filled).
+const seedExit = (h, mark = MARK_16) => {
+  if (!CLUSTER_OPEN.test(h) || !CLUSTER_NOTE.test(h)) {
+    throw new Error('the standing cluster on /dates no longer looks like what the island renders - re-read dist/client/dates/index.html');
+  }
+  const anchor = `<a href="https://www.meetup.com/minneapolis-mathematics-book-club/events/123456789/" target="_blank" rel="noopener noreferrer" data-cta="meetup-group" data-rsvp-platform="Meetup" data-rsvp-date="2026-12-05" class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">${mark}Sign up on Meetup<span class="sr-only">, opens in a new tab</span></a>`;
+  return h.replace(CLUSTER_OPEN, (open) => SPRITE + open).replace(CLUSTER_NOTE, (p) => p + anchor);
+};
 
 // Optional case-name substrings as arguments run a subset — each case is a firefox run, so iterating on
 // one case should not cost five.
@@ -189,7 +215,14 @@ const cases = [
   // an attribute is what the component owns.
   ['sign-up cluster given a fill', (h) => h.replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1bg-panel $2$3 data-rsvp-cluster'), /sign-up cluster on .* paints a fill/, 'schedule'],
   ['sign-up cluster given its own ring', (h) => h.replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1inset-shadow-rule $2$3 data-rsvp-cluster'), /sign-up cluster on .* carries its own inset ring/, 'schedule'],
-  ['sign-up label loses its 32px box', (h) => h.replace('min-h-8 inline-flex items-center gap-1 text-label', 'inline-flex items-center gap-1 text-label'), /sign-up link .* is [\d.]+px tall — the quiet label reserves min-h-8/, 'schedule'],
+  ['sign-up label loses its 32px box', (h) => seedExit(h).replace('min-h-8 inline-flex items-center gap-1 text-label', 'inline-flex items-center gap-1 text-label'), /sign-up link .* is [\d.]+px tall — the quiet label reserves min-h-8/, 'schedule'],
+  // 8a. the EMPTY standing cluster (D272), re-derived 2026-11-28 by S125 / D508. MS47 moved every club-wide
+  //  exit into the band, so the standing cluster now paints no platform link at all and stands on the
+  //  resolver's note. The rule used to fire on "no links" alone, which called that designed state a blank.
+  //  Two sides, because a one-sided planting cannot tell a corrected rule from a rule gone silent: delete the
+  //  note from the shipped empty cluster and the gate must name it; the shipped artifact (empty links, note
+  //  present) is the control the clean run already proves says nothing.
+  ['empty sign-up cluster loses its note too', (h) => h.replace(/<p class="text-label text-ink-3">No sign-up page for this date yet[^<]*<\/p>/, ''), /sign-up cluster on .* prints neither a sign-up link nor a note/, 'schedule'],
   ['sign-up label promoted to a control', (h) => h.replace(/ data-rsvp-platform="Meetup"/, ' data-control="primary" data-rsvp-platform="Meetup"'), /primary control .* is 32px tall, not 48/, 'schedule'],
   // 8b. the platform mark (S026, D294). Four defects the byte gate cannot see and this one can: the mark is
   // gone, the mark is the wrong size, the mark points at a symbol the sprite never declared (an EMPTY 16px
@@ -206,16 +239,16 @@ const cases = [
   // with D349's URL dedup (the exit band already paints that invite, so the standing row repeats no URL it does not
   // add). The sprite still defines three symbols (`pm-meetup`, `pm-discord`, `pm-facebook`), so the case that plants a
   // mark pointing at a symbol the sprite does NOT have still anchors on a definition rather than on a painted use.
-  ['sign-up mark deleted', (h) => h.replace('<svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#pm-facebook"></use></svg>', ''), /paints no platform mark/, 'schedule'],
-  ['sign-up mark grown to 24px', (h) => h.replace('class="w-4 h-4 shrink-0 fill-current"', 'class="shrink-0 fill-current" width="24" height="24"'), /mark is 24x24px, want the 16px mark/, 'schedule'],
+  ['sign-up mark deleted', (h) => seedExit(h, ''), /paints no platform mark/, 'schedule'],
+  ['sign-up mark grown to 24px', (h) => seedExit(h).replace('class="w-4 h-4 shrink-0 fill-current"', 'class="shrink-0 fill-current" width="24" height="24"'), /mark is 24x24px, want the 16px mark/, 'schedule'],
   // The case plants a **painted** mark that names a symbol the sprite does not have, not a symbol definition nothing
   // uses: since D349's URL dedup the standing row paints one mark (`#pm-facebook`), so renaming an unused `pm-discord`
   // definition plants a page whose defect is invisible to the gate — a planting the gate passes is a planting that proves
   // nothing, and this file's whole contract is that every case must FAIL the gate.
-  ['sign-up mark pointing at a symbol the sprite does not have', (h) => h.replace('<use href="#pm-facebook"></use>', '<use href="#pm-facebookX"></use>'), /sprite has no such symbol/, 'schedule'],
+  ['sign-up mark pointing at a symbol the sprite does not have', (h) => seedExit(h).replace('<use href="#pm-Meetup"/>', '<use href="#pm-myspace"/>'), /sprite has no such symbol/, 'schedule'],
   // The expected string names only the planted mark colour: the label's own rgb moved with the palette round
   // (D316), so a case that pinned `rgb(32,57,39)` went red on a page whose only defect was the mark.
-  ['sign-up mark painted a colour of its own', (h) => h.replace('class="w-4 h-4 shrink-0 fill-current"', 'class="w-4 h-4 shrink-0" fill="#111111"'), /mark painted rgb\(17,17,17\)/, 'schedule'],
+  ['sign-up mark painted a colour of its own', (h) => seedExit(h).replace('class="w-4 h-4 shrink-0 fill-current"', 'class="w-4 h-4 shrink-0" fill="#111111"'), /mark painted rgb\(17,17,17\)/, 'schedule'],
 ];
 
 const selected = only.length ? cases.filter(([name]) => only.some((o) => name.includes(o))) : cases;

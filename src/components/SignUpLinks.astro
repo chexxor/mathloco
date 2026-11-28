@@ -132,9 +132,11 @@ const paths = signUpPaths(item, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.dis
 // The second argument is what makes the split also a **dedup**: `src/lib/rsvp.mjs`'s `EXIT_BAND_PLATFORMS`
 // names the club-wide exits the site's exit band already paints on every page (the Meetup group and the
 // Discord invite), and a URL already painted at the bottom of the page is not painted a second time under
-// the rows. On the artifact today that leaves the standing row one exit — the Facebook group — which is
-// §10's "no page contains more than six outbound links outside the footer" at five primaries + one exit
-// @measured 2026-11-15 by `npm run check:rsvp-page` (see the standing-row line it prints).
+// the rows. Until MS47 that left the standing row one exit — the Facebook group — the only platform link the
+// row carried @measured 2026-11-15 by `npm run check:rsvp-page` (five primaries + one exit against §10's ceiling
+// of six). MS47 moves the Facebook group into the band too (S125, D508), so on today's artifact the standing row
+// carries no platform exit at all: only a per-date page the band does not paint — a guild **event page** — can
+// still reach the row. That is why the sprite above is now conditional.
 const standing = splitPaths(paths, config.URLs).standing;
 // The stamp the page gate will see. Stated here so a reader of the built HTML can tell *why* a date has no
 // page: `data-rsvp-snapshot` is the handoff file's one harvest stamp, and `check:ics` is the gate that rules on
@@ -164,8 +166,13 @@ const standingSay = standing.map((d: any) => ctaSays(d.cta)).filter(Boolean);
   plain array because it is serialised into the island tag: the snapshots and the config never leave the
   server. Astro server-renders the island, so the bytes `check:rsvp-page` reads are produced here at build
   time in the canonical order — the visitor's remembered platform is applied in the browser, never on the
-  server, so a JavaScript-off visitor, a crawler and a screen reader all get the order the gate asserts. -->
-{spriteFor(Astro.locals) && <PlatformMarks />}
+  server, so a JavaScript-off visitor, a crawler and a screen reader all get the order the gate asserts.
+  MS47 (S125, D508): the sprite is emitted only when this render actually paints a mark. `standing` is empty on
+  every page whose exits the band already owns, and the row primaries carry no glyph (D341), so an unconditioned
+  emit ships 3 unused glyphs to a page that draws nothing — the exact defect `check:rsvp-page` rule 9c prices at
+  +2,197 gzip (D294). `spriteFor` is not called when there is nothing to draw, so the render is not claimed and a
+  later cluster on the same page can still claim it. -->
+{standing.length > 0 && spriteFor(Astro.locals) && <PlatformMarks />}
 <div class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2" data-cta-block={`${standing.map((d: any) => d.cta).filter(Boolean).join(' ')} calendar-feed`}>
   <p class="text-label text-ink-3">{lead}</p>
   <SignUpLinksCluster

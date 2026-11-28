@@ -428,7 +428,7 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
       const link = c.links[i];
       if (!link) return;   // the count failure above already names it
       if (link.attrs['data-rsvp-platform'] !== d.platform) {
-        fails.push(`${pageName} cluster on ${date}: link ${i + 1} is "${link.attrs['data-rsvp-platform']}", expected ${d.platform} (the standing row's canonical order is Discord, Facebook — D-B keeps Meetup in the rows)`);
+        fails.push(`${pageName} cluster on ${date}: link ${i + 1} is "${link.attrs['data-rsvp-platform']}", expected ${d.platform} (the standing row keeps the resolver's destination order — the guild's per-date page(s), in order — while the band owns the club-wide exits; D-B keeps Meetup in the rows)`);
       }
       if (link.attrs.href !== d.href) {
         fails.push(`${pageName} cluster on ${date}: ${d.platform} link goes to ${link.attrs.href}, the resolver says ${d.href}`);
@@ -467,8 +467,6 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
       if (!urls[LINK_KEYS[key]]) fails.push(`${pageName} cluster on ${date} paints a ${platform} link while config.URLs.${LINK_KEYS[key]} is empty (D272: a closed platform is painted nowhere)`);
     }
 
-    // 3g. The mirror, for the standing half: a platform the config declares and the resolver puts in the
-    //     standing row must be painted in it (D280). Dropping one is a silent subtraction.
     // 3g. The mirror, for the standing half: a platform the config declares and the resolver puts in the
     //     standing row must be painted in it (D280). Dropping one is a silent subtraction. The two club-wide
     //     exits the band owns are not this row's to carry — rule 6c is what proves them there — and a
@@ -700,6 +698,11 @@ if (selftest) {
   const discord = [
     { id: 'd1', url: 'https://discord.com/events/111/222/', date: '2026-11-11', time: '18:00', status: 1, title: 'Study session' },
     { id: 'd2', url: 'https://discord.com/events/111/333/', date: '2026-11-21', time: '12:00', status: 2, title: 'Second guild event' },
+    // MS47 (S125, D508): the standing row's positional rule needs two entries to have an order to check, and
+    // after MS47 the band owns every club-wide exit (Meetup, the Discord invite, the Facebook group), so the
+    // only thing left in the standing row is a guild **event page**. Two of them on one hour is the shape that
+    // rule can still be exercised on — and it is a shape the guild really produces.
+    { id: 'd6', url: 'https://discord.com/events/111/666/', date: '2026-11-21', time: '12:00', status: 1, title: 'Guild page two, same hour' },
     { id: 'd3', url: 'https://discord.com/events/111/444/', date: '2026-11-28', time: '18:00', status: 3, title: 'Completed session' },
     { id: 'd4', url: 'https://discord.com/invite/x', date: '2026-11-25', time: '18:00', status: 1, title: 'Wrong shape' },
     { id: 'd5', url: 'https://discord.com/events/111/555/', date: null, time: null, status: 1, title: 'Undated' },
@@ -806,15 +809,20 @@ if (selftest) {
     { name: 'a note claiming a missing page where the resolver found one', html: page([['2026-11-21', '12:00']]).replace('data-rsvp-discord-age="unknown">', 'data-rsvp-discord-age="0.2"><p class="text-label text-ink-3">No sign-up page for this date yet — ask in the chat.</p>'), ctx, want: ['says the Meetup page is missing while the resolver found one']},
     { name: 'a state stamp that disagrees with the resolver', html: clean.replace(clusterHtml({ date: '2026-11-11', time: '18:00' }), clusterHtml({ date: '2026-11-11', time: '18:00' }, { state: 'none' })), ctx, want: ['state "none" but signUpPaths'] },
     { name: 'two Meetup pages on one hour printed as a single row link', html: page([['2026-11-11', '18:00']]).replace(rowAnchor({ date: '2026-11-11', time: '18:00' }), (() => { const p = signUpPaths({ date: '2026-11-11', time: '18:00' }, meetup, urls, discord); return rowAnchor({ date: '2026-11-11', time: '18:00' }, { links: splitPaths(p, urls).row.slice(0, 1) }); })()), ctx, want: ['paints 1 primary link(s)', 'the resolver returns 2 (Meetup, Meetup)']},
-    { name: 'the Facebook link quietly dropped from the standing row', html: page([['2026-11-11', '18:00']]).replace(clusterHtml({ date: '2026-11-11', time: '18:00' }), (() => { const p = signUpPaths({ date: '2026-11-11', time: '18:00' }, meetup, urls, discord); return clusterHtml({ date: '2026-11-11', time: '18:00' }, { links: splitPaths(p, urls).standing.filter((d) => d.platform !== PLATFORMS.facebook) }); })()), ctx, want: ['prints no Facebook link although config.URLs.facebookGroup declares one']},
-    { name: 'the Facebook link sent to a group page instead of the group', html: page([['2026-11-11', '18:00']]).replace('https://www.facebook.com/groups/planted', 'https://www.facebook.com/groups/planted/events/999/'), ctx, want: ['Facebook link goes to https://www.facebook.com/groups/planted/events/999/', 'the resolver says https://www.facebook.com/groups/planted']},
-    // The order class needs two standing exits to have anything to swap, and the dedup leaves `/schedule` today
-    // with one (the band owns the other two). The fixture that still has two is a date the guild holds an event
-    // page for — 2026-11-21 12:00, where the resolver's Discord destination is that page and not the invite the
-    // band paints. So this planting is also the proof that the dedup keeps a **per-date** page in the standing
-    // row: deduping by URL, not by platform name, is what keeps a guild event page from being swallowed because
-    // "Discord" happens to be one of the band's platforms.
-    { name: 'the guild event page painted after the Facebook group', html: page([['2026-11-21', '12:00']]).replace(clusterHtml({ date: '2026-11-21', time: '12:00' }), (() => { const p = signUpPaths({ date: '2026-11-21', time: '12:00' }, meetup, urls, discord); const st = splitPaths(p, urls).standing; return clusterHtml({ date: '2026-11-21', time: '12:00' }, { links: [st[1], st[0]] }); })()), ctx, want: ["the standing row's canonical order is Discord, Facebook"]},
+    // MS47 (S125, D508): the Facebook group moved from the standing row to the band, so "a declared platform is
+    // a choice a visitor can make" (D280) is now enforced at the band for Facebook. This planting drops the band's
+    // Facebook anchor; rule 6c is what names it. Deleting this case would have left the rule with no planted
+    // defect at all (D265).
+    { name: 'the Facebook group exit dropped from the exit band', html: clean.replace('<a href="https://www.facebook.com/groups/planted" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Facebook">Exit to Facebook<span class="sr-only">, opens in a new tab</span></a>', ''), ctx, want: ['exit band paints no Facebook path although config.URLs.facebookGroup declares one'] },
+    // MS47 moved the Facebook group into the band, so the URL-equality half of this rule now lives in rule 6c
+    // (the band path must equal config.URLs.facebookGroup) rather than in the standing row. Same defect, one home.
+    { name: 'the band Facebook exit sent to a group events page instead of the group', html: page([['2026-11-11', '18:00']]).replace('https://www.facebook.com/groups/planted', 'https://www.facebook.com/groups/planted/events/999/'), ctx, want: ['Facebook band path goes to https://www.facebook.com/groups/planted/events/999/; config.URLs.facebookGroup says https://www.facebook.com/groups/planted']},
+    // The order class needs two standing exits to have anything to swap, and since MS47 the band owns every
+    // club-wide exit, so the only thing the standing row can carry is a guild **event page**. Two of them for one
+    // hour (fixture entry d6) is therefore both the shape the order rule can still be exercised on and the proof
+    // that the dedup keeps a per-date page in the standing row: deduping by URL, not by platform name, is what
+    // keeps a guild event page from being swallowed because "Discord" happens to be one of the band's platforms.
+    { name: "the two guild pages for one hour painted in the resolver's opposite order", html: page([['2026-11-21', '12:00']]).replace(clusterHtml({ date: '2026-11-21', time: '12:00' }), (() => { const p = signUpPaths({ date: '2026-11-21', time: '12:00' }, meetup, urls, discord); const st = splitPaths(p, urls).standing; if (st.length < 2) throw new Error('the order planting needs two standing guild pages; splitPaths returned ' + st.length + ' (fixture d6 is what supplies the second)'); return clusterHtml({ date: '2026-11-21', time: '12:00' }, { links: [st[1], st[0]] }); })()), ctx, want: ['Discord link goes to https://discord.com/events/111/666/, the resolver says https://discord.com/events/111/333/'] },
     { name: 'a link to a Meetup page on the wrong date', html: page([['2026-11-11', '18:00']]).replace('https://www.meetup.com/g/events/111/', 'https://www.meetup.com/g/events/222/'), ctx, want: ['the resolver says'] },
     { name: 'a Facebook link painted for a platform the club closed', html: page([['2026-11-11', '18:00']], '', closedUrls).replace(clusterHtml({ date: '2026-11-11', time: '18:00' }, {}, closedUrls), (() => { const p = signUpPaths({ date: '2026-11-11', time: '18:00' }, meetup, closedUrls, discord); return clusterHtml({ date: '2026-11-11', time: '18:00' }, { links: [...p.destinations, { platform: 'Facebook', href: 'https://www.facebook.com/groups/g', label: 'Ask in the group', srOnly: ' on Facebook, opens in a new tab' }] }, closedUrls); })()), ctx: { ...ctx, urls: closedUrls }, want: ['config.URLs.facebookGroup is empty'] },
     { name: 'a link with no accessible name suffix', html: page([['2026-11-11', '18:00']]).replace('<span class="sr-only"> on Meetup, opens in a new tab</span>', ''), ctx, want: ['no accessible name suffix', 'opens in a new tab'] },
@@ -846,8 +854,11 @@ if (selftest) {
     { name: 'a paraphrase of the sourced turnout slot painted as its own words', html: `${clean}<section class="mt-8"><p>Six people at a table.</p></section>`, ctx, want: ['paints a headcount', 'Six people']},
     { name: 'clean control: the sourced turnout slot painted in its own words', html: `${clean}<section class="mt-8"><p>${turnoutWords}</p></section>`, ctx, want: []},
     { name: 'clean control: a tally that lives only in a shipped comment', html: `${clean}<!-- Twenty people at a table. -->`, ctx, want: []},
-    { name: 'the guild event link dropped from the standing row', html: page([['2026-11-11', '18:00']]).replace(clusterHtml({ date: '2026-11-11', time: '18:00' }), (() => { const p = signUpPaths({ date: '2026-11-11', time: '18:00' }, meetup, urls, discord); return clusterHtml({ date: '2026-11-11', time: '18:00' }, { links: splitPaths(p, urls).standing.filter((d) => d.platform !== 'Discord') }); })()), ctx, want: ['paints 1 link(s)', 'returns 2 standing link(s) (Discord, Facebook)']},
-    { name: 'a completed guild event painted as a standing link', html: page([['2026-11-28', '18:00']]).replace(clusterHtml({ date: '2026-11-28', time: '18:00' }), (() => { const p = signUpPaths({ date: '2026-11-28', time: '18:00' }, meetup, urls, discord); return clusterHtml({ date: '2026-11-28', time: '18:00' }, { links: [...splitPaths(p, urls).standing, { platform: 'Discord', href: 'https://discord.com/events/111/444/', label: 'Sign up on Discord', srOnly: ', opens in a new tab' }] }); })()), ctx, want: ['paints 2 link(s)', 'returns 1 standing link(s) (Facebook)'] },
+    { name: 'the guild event link dropped from the standing row', html: page([['2026-11-11', '18:00']]).replace(clusterHtml({ date: '2026-11-11', time: '18:00' }), (() => { const p = signUpPaths({ date: '2026-11-11', time: '18:00' }, meetup, urls, discord); return clusterHtml({ date: '2026-11-11', time: '18:00' }, { links: splitPaths(p, urls).standing.filter((d) => d.platform !== 'Discord') }); })()), ctx, want: ['paints 0 link(s)', 'returns 1 standing link(s) (Discord)']},
+    // MS47's own class: a club-wide exit the band already paints must not be smuggled back into the standing row.
+    // Before MS47 this was unreachable (Facebook was standing-row territory); now it is the row's only defect.
+    { name: 'the Facebook group the band paints, painted again in the standing row', html: page([['2026-11-11', '18:00']]).replace(clusterHtml({ date: '2026-11-11', time: '18:00' }), (() => { const p = signUpPaths({ date: '2026-11-11', time: '18:00' }, meetup, urls, discord); return clusterHtml({ date: '2026-11-11', time: '18:00' }, { links: [...splitPaths(p, urls).standing, { platform: 'Facebook', href: urls.facebookGroup, label: 'Ask in the group', srOnly: ' on Facebook, opens in a new tab' }] }); })()), ctx, want: ['standing row paints https://www.facebook.com/groups/planted, an exit the band already paints']},
+    { name: 'a completed guild event painted as a standing link', html: page([['2026-11-28', '18:00']]).replace(clusterHtml({ date: '2026-11-28', time: '18:00' }), (() => { const p = signUpPaths({ date: '2026-11-28', time: '18:00' }, meetup, urls, discord); return clusterHtml({ date: '2026-11-28', time: '18:00' }, { links: [...splitPaths(p, urls).standing, { platform: 'Discord', href: 'https://discord.com/events/111/444/', label: 'Sign up on Discord', srOnly: ', opens in a new tab' }] }); })()), ctx, want: ['paints 1 link(s)', 'returns 0 standing link(s) (none)'] },
     // Rule 6c (2026-11-15, round-4 §6 and §10): the band owns the club-wide exits, paints the URL the config
     // declares for each, carries no handle the shared list does not name, and no exit is painted twice on one
     // page. The anchor each of these plants is the band fixture's own label ("Exit to Discord"), so a mutation
@@ -856,7 +867,10 @@ if (selftest) {
     { name: 'the band carrying a platform the shared exit list does not name', html: clean.replace('data-rsvp-platform="Discord">Exit to Discord', 'data-rsvp-platform="Mobilizon">Exit to Discord'), ctx, want: ['which EXIT_BAND_PLATFORMS in src/lib/rsvp.mjs does not name'] },
     { name: 'the band Meetup path drifting from the URL the config declares', html: clean.replace('href="https://www.meetup.com/g" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup"', 'href="https://www.meetup.com/g/join" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup"'), ctx, want: ["band path goes to https://www.meetup.com/g/join; config.URLs.meetupGroup says https://www.meetup.com/g"] },
     { name: 'the standing row repeating an exit the band already paints', html: page([['2026-11-21', '12:00']]).replace(clusterHtml({ date: '2026-11-21', time: '12:00' }), (() => { const p = signUpPaths({ date: '2026-11-21', time: '12:00' }, meetup, urls, discord); return clusterHtml({ date: '2026-11-21', time: '12:00' }, { links: [...splitPaths(p, urls).standing, { platform: 'Discord', href: urls.discordInvite, label: 'Join the Discord chat', srOnly: ', opens in a new tab' }] }); })()), ctx, want: ['an exit the band already paints at the foot of the same page'] },
-    { name: 'a page with seven outbound exits outside the band', html: `${clean.replace('</main>', '<a href="https://example.com/a">One more</a><a href="https://example.com/b">Two more</a><a href="https://example.com/c">Three more</a><a href="https://example.com/d">Four more</a></main>')}`, ctx, want: ['9 outbound link(s) outside the exit band'] },
+    // The number in the message is derived from the fixture, so the want is the rule's own wording plus the cap,
+    // not a hard-coded count — a count hard-coded here drifts the moment the standing row changes (this case
+    // already drifted once, from 9 to 8, when MS47 moved the Facebook group to the band).
+    { name: 'four more outlets than the ceiling allows', html: `${clean.replace('</main>', '<a href="https://example.com/a">One more</a><a href="https://example.com/b">Two more</a><a href="https://example.com/c">Three more</a><a href="https://example.com/d">Four more</a></main>')}`, ctx, want: ['outbound link(s) outside the exit band', 'caps a page at 6'] },
     { name: 'a cluster stamped with a Discord snapshot the build did not read', html: page([['2026-11-11', '18:00']]).replace('data-rsvp-discord-snapshot="none"', 'data-rsvp-discord-snapshot="2026-10-01T00:00:00.000Z"'), ctx, want: ['Discord snapshot is 2026-10-01T00:00:00.000Z']},
     { name: 'a Discord age painted for a snapshot this build has no source for', html: page([['2026-11-11', '18:00']]).replace('data-rsvp-discord-age="unknown"', 'data-rsvp-discord-age="0.2"'), ctx, want: ['no Discord snapshot to be that old']},
     // (retired with MS42: the Discord freshness planting; its replacement is

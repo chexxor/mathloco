@@ -25,22 +25,31 @@
     return { rects: el.getClientRects().length, byHeight: lh ? Math.round(el.getBoundingClientRect().height / lh) : null, lh };
   };
   // words -> lines, exactly as line-length-measure does it: a word's range rect top names its line.
+  // The offsets are taken from the TEXT NODES, not from `el.firstChild` and an index into
+  // `el.textContent`: the head line of a date card is `<p><time><span>…</span></time></p>`, so
+  // `firstChild` is an element and an offset past its children is a child index, not a character
+  // offset — Firefox throws, the probe posts nothing, and the harness reports a timeout
+  // (the same defect `design/grill/event-anatomy.js` records @measured 2026-11-28).
   const cpl = (el) => {
-    const words = (el.textContent || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    const nodes = [];
+    const walk = (n) => { if (n.nodeType === 3) nodes.push(n); else for (const c of n.childNodes) walk(c); };
+    walk(el);
+    const words = [];
+    for (const n of nodes) {
+      const re = /\S+/g;
+      let m;
+      while ((m = re.exec(n.data)) !== null) words.push([n, m.index, m[0].length]);
+    }
     const lines = new Map();
     let broken = false;
-    for (const w of words) {
+    for (const [n, idx, len] of words) {
       const r = document.createRange();
-      r.setStart(el.firstChild, 0);   // every copy paragraph here is a single text node
-      r.setEnd(el.firstChild, 0);
-      const idx = (el.textContent || '').indexOf(w);
-      if (idx < 0 || !el.firstChild) { broken = true; break; }
-      r.setStart(el.firstChild, idx);
-      r.setEnd(el.firstChild, idx + w.length);
+      r.setStart(n, idx);
+      r.setEnd(n, idx + len);
       const rects = r.getClientRects();
-      if (rects.length > 1) { broken = true; continue; }   // CSS split the word mid-letter
+      if (rects.length !== 1) { broken = true; continue; }   // CSS split the word mid-letter
       const top = Math.round(rects[0].top);
-      lines.set(top, (lines.get(top) || 0) + w.length + 1);  // +1 for the space; trimmed below
+      lines.set(top, (lines.get(top) || 0) + len + 1);  // +1 for the space; trimmed below
     }
     const perLine = [...lines.values()].map((n) => n - 1);
     return {

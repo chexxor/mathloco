@@ -303,19 +303,23 @@ export const openMeetupEvents = (events = []) =>
 export const ROW_PRIMARY_PLATFORM = PLATFORMS.meetup;
 
 /** The club-wide exits the site's **exit band** (`src/components/Footer.astro`, which every page ends with)
- *  already paints: the group's own page and the Discord invite. Round-4 brief §6 and §10 ("no page contains
- *  more than six outbound links outside the footer"), 2026-11-15. A URL the band paints is not painted a
- *  second time under the rows — that duplication is what took the page from five links to seven, and the
- *  brief's own sketch of the standing row ("the chat · the Facebook group · add the calendar to yours") is
- *  the page the acceptance then forbids; the acceptance is the measurable half, so it wins and the standing
- *  row carries only what the band does not: the Facebook group. Declared here rather than in the component
- *  or in the gate, because both read it (D264: a rule written twice is a rule that drifts).
+ *  already paints: the group's own page, the Discord invite and — since MS47 (S125, D508), the operator's
+ *  2026-11-28 walk — the club's public Facebook group. Round-4 brief §6 and §10 ("no page contains more than
+ *  six outbound links outside the footer"), 2026-11-15. A URL the band paints is not painted a second time
+ *  under the rows — that duplication is what took the page from five links to seven, and the brief's own sketch
+ *  of the standing row ("the chat · the Facebook group · add the calendar to yours") is the page the acceptance
+ *  then forbids; the acceptance is the measurable half, so it wins and the standing row carries only what the
+ *  band does not. Until MS47 the Facebook group was that leftover, which is why it appeared on `/dates` and
+ *  nowhere else: a club-wide exit belongs in the band every page ends with, and a list that names two of the
+ *  three platforms the club uses is itself a ranking (S125). Declared here rather than in the component or in
+ *  the gate, because both read it (D264: a rule written twice is a rule that drifts).
  *  This is a list of **club-wide** exits, not a list of destinations: a Discord guild *event page* for a
  *  printed date carries a URL the band never paints, so it stays in the standing row, and rule 6c in
  *  `scripts/check-rsvp-page.mjs` is what prices that — seven cross-site anchors outside the band fails the
  *  build there, and the fix is the split this module owns: a page for a date belongs to the row.
  */
-export const EXIT_BAND_PLATFORMS = [PLATFORMS.meetup, PLATFORMS.discord];
+// Order is `PLATFORMS`' own declaration order, not a ranking: Meetup, Discord, Facebook.
+export const EXIT_BAND_PLATFORMS = [PLATFORMS.meetup, PLATFORMS.discord, PLATFORMS.facebook];
 
 /** The URLs the exit band paints, derived from the config the band itself reads, so the band and the
  *  standing row cannot disagree about which URLs are already on the page (D241's "one source per fact").

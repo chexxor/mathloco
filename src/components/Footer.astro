@@ -65,7 +65,7 @@ const pastLine = value(content.pastLine);
         `signUpPaths()` already prints "Join the Meetup group", and `check:join-page` already pins "Join the Meetup
         group" on `/join`. `check:rsvp-page` and `check:page-exit` read the `data-rsvp-platform` handles and the
         hrefs, not these words, so relabelling moves no gate. */}
-    <div data-cta-block="calendar-feed meetup-group discord-server">
+    <div data-cta-block="calendar-feed meetup-group discord-server facebook-group">
     <nav
       aria-label="Where to next"
       class="flex flex-wrap items-center gap-x-6 gap-y-2"
@@ -104,7 +104,7 @@ const pastLine = value(content.pastLine);
         rel="noopener noreferrer"
         data-cta="meetup-group"
         data-rsvp-platform={PLATFORMS.meetup}
-        class='py-2 text-label font-medium text-path-meetup-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
         >
         Join the Meetup group<span class="sr-only">{newTabQualifier('Join the Meetup group', PLATFORMS.meetup)}</span>
       </a>
@@ -114,9 +114,40 @@ const pastLine = value(content.pastLine);
         rel="noopener noreferrer"
         data-cta="discord-server"
         data-rsvp-platform={PLATFORMS.discord}
-        class='py-2 text-label font-medium text-path-discord-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
         >
         Join the Discord server<span class="sr-only">{newTabQualifier('Join the Discord server', PLATFORMS.discord)}</span>
+      </a>
+      {/* MS47 ask 4 (the operator, 2026-11-28: "we currently have a button for 'Join the Meetup Group', but why
+          is there no button for 'Join the Facebook Group'? If you do decide to add that button, ensure it's
+          organized cleanly on the website so we don't imply that we prefer one event platform over another").
+          The group was already on the site, but only in `/dates`' standing row, because `EXIT_BAND_PLATFORMS`
+          (src/lib/rsvp.mjs) named Meetup and Discord only and `splitPaths` dedups out of the row whatever the band
+          already paints. The band is where every page ends, so the group belongs there and stops being a
+          page-specific link; the row then carries what the band does not, which is the split rsvp.mjs already owns.
+          Equal weight is carried by construction, not by wording: all four exits in this nav now share one class
+          list. The two platform hues `text-path-meetup-on-ink` and `text-path-discord-on-ink` stop being painted
+          here because the palette has no ratified Facebook hue and cannot invent one under its own rule
+          (`src/styles/global.css`, "Join-path hues": a reserved hue sits >= 40 degrees from every other reserved
+          hue, and Facebook blue is ~12 degrees from Discord's 262). A platform carrying a colour the others lack
+          is a rank; every platform carrying the band's own ink is not. Whether the band should carry hues at all
+          is left as the operator's design question (D508). Order is `PLATFORMS`' own canonical order (Meetup,
+          Discord, Facebook) with the club's own feed first, not a ranking.
+          Detectors: `check:rsvp-page` rule 6c fails the build if a platform named in `EXIT_BAND_PLATFORMS` is not
+          painted by the band; `check:page-exit` keeps the band's two-path floor and its no-nav-repeat rule.
+          `facebookGroup` is probe-blind (`PROBE_BLIND_KEYS`, src/lib/rsvp.mjs:106 — every anonymous GET to
+          facebook.com answers 400 whatever the URL is, @measured 2026-11-11), so the evidence for this link is the
+          dated `_verified.facebookGroup.confirmedBy`/`confirmedAt` stamp inside the 60-day window, never a status
+          code. */}
+      <a
+        href={config.URLs.facebookGroup}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta="facebook-group"
+        data-rsvp-platform={PLATFORMS.facebook}
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+        >
+        Join the Facebook group<span class="sr-only">{newTabQualifier('Join the Facebook group', PLATFORMS.facebook)}</span>
       </a>
     </nav>
 
@@ -213,8 +244,8 @@ const pastLine = value(content.pastLine);
          the same probe before this round's copy changes, and `git grep "not sponsored" HEAD -- src` returns
          nothing, which is what says the `/join` half of D366's split had already left the tree. -->
     <p class="mt-1 text-micro max-w-measure">
-      Meetup and Discord are the platforms’ own names; this site is the club’s, and is not sponsored or
-      endorsed by either.
+      Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored
+      or endorsed by any of them.
     </p>
   </div>
 </footer>

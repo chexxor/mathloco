@@ -52,7 +52,7 @@
 import { existsSync, readFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { EVENT_PAGES, PLATFORMS, PREF_KEY, signUpPaths, splitPaths, preferredFirst } from '../src/lib/rsvp.mjs';
+import { EVENT_PAGES, PLATFORMS, PREF_KEY, EXIT_BAND_PLATFORMS, signUpPaths, splitPaths, preferredFirst } from '../src/lib/rsvp.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -94,6 +94,14 @@ const UNKNOWN_SEED = 'Myspace';
 /* ------------------------------------------------------------------ the artifact side (no browser) */
 
 const CLUSTER_RE = /<div[^>]*data-rsvp-cluster[\s\S]*?<\/div>/g;
+/** The exit band's platform order, read off the built page: the band is the one place every club-wide exit
+ *  lives (MS47, S125), so "the server paints the platforms in the canonical order" is testable there even when
+ *  the standing row owns none of them. `EXIT_BAND_PLATFORMS` is the same list `check:rsvp-page` rule 6c
+ *  checks for presence; this gate checks the ORDER, because order is what D281's promise is about. */
+const bandOrderIn = (html) => {
+  const band = html.slice(html.indexOf('<footer'));
+  return [...band.matchAll(/data-rsvp-platform="([^"]*)"/g)].map((m) => m[1]);
+};
 const attrsOf = (tag) => {
   const out = {};
   for (const m of tag.matchAll(/([a-zA-Z0-9_-]+)(?:="([^"]*)")?/g)) out[m[1]] = m[2] ?? '';
@@ -169,7 +177,7 @@ const seedLabel = (seed) => {
  * nothing on disk, which is what lets the selftest run it against a mutated copy of dist with no
  * special casing.
  */
-const verdict = (probe, clusters, pageName, seed) => {
+const verdict = (probe, clusters, pageName, seed, band = []) => {
   const fails = [];
   const say = (s) => fails.push(s);
   /** The order a cluster must read for this probe's seed. `preferredFirst` already returns platform names,
@@ -179,6 +187,13 @@ const verdict = (probe, clusters, pageName, seed) => {
   if (!probe.done || probe.error) {
     say(`${pageName}: the browser probe never reported (${probe.error || 'no report'}), so the reorder is unverified`);
     return fails;
+  }
+
+  // 0. the band's order. MS47 put every club-wide exit in the footer band, so the band is where the platform
+  //    order now lives; a band that paints Facebook before Meetup is a page disagreeing with the resolver,
+  //    which is the same defect rule 2 prices for the standing row.
+  if (band.length && band.join(', ') !== EXIT_BAND_PLATFORMS.join(', ')) {
+    say(`${pageName}: the exit band paints ${band.join(', ')} but EXIT_BAND_PLATFORMS (src/lib/rsvp.mjs) says ${EXIT_BAND_PLATFORMS.join(', ')} - the order a visitor sees is not the order the club declared (D281, D349)`);
   }
   if (probe.errors?.length) {
     for (const e of probe.errors) say(`${pageName}: ${e}`);
@@ -202,8 +217,13 @@ const verdict = (probe, clusters, pageName, seed) => {
     if (c.painted.join(', ') !== c.platforms.join(', ')) {
       say(`${where} is painted in the order ${c.painted.join(', ')} but splitPaths().standing says ${c.platforms.join(', ')} - the component is no longer ordering from the resolver`);
     }
-    if (!c.platforms.length) {
-      say(`${where} offers no platform, but the resolver's destinations for that date are empty while the row is printed - check src/config.json (D280)`);
+    if (!c.platforms.length && !band.length) {
+      /* D280's "a declared platform must reach a visitor somewhere on the page" is satisfied here by the exit
+         band, which MS47 (S125, D508) made the home of every club-wide exit; `splitPaths` then dedups the row
+         down to nothing @measured 2026-11-28 by `npm run check:rsvp-preference` ("/dates: 1 cluster(s) - none:").
+         A standing row with no exit is therefore the designed state, and this rule fires only when BOTH the row
+         and the band are empty — a page that prints a sign-up row and offers no way in at all. */
+      say(`${where} offers no platform and the exit band paints none either - the resolver's destinations for that date are empty while the row is printed: check src/config.json (D280, D349)`);
     }
       for (const [phase, list] of [['after load', probe.orderAfterSeed], ['after another row is clicked', probe.orderAfterEvent], ['after this row is clicked', probe.orderAfterClick]]) {
       const h = (list || []).find((x) => x.date === c.date);
@@ -245,7 +265,15 @@ const verdict = (probe, clusters, pageName, seed) => {
     if (c.platforms.length >= 2 && h.order.join(', ') !== want) {
       say(`${where}: with ${label}, the cluster reads ${h.order.join(', ')} - it should read ${want} (the island reads ${PREF_KEY} and reorders with orderByPreference())`);
     }
-    const wantPreferred = seed && c.platforms.includes(seed) ? seed : null;
+    /* MS47 (S125, D508) re-derives this expectation. It used to read `seed && c.platforms.includes(seed) ? seed : null`,
+       which assumed the standing row always offered the remembered platform; MS47 moved every club-wide exit into
+       the band, so the row now offers none @measured 2026-11-28 by `npm run check:rsvp-preference` (the control
+       failed with "data-rsvp-preferred is Facebook but should be unset" on a page whose only defect was the row
+       being empty). What the assertion can still price at zero anchors is the half that does not need an anchor:
+       the island READS the key and adopts the value ONLY when it names a platform the club declares (the same
+       guard `readPreference()` applies in SignUpLinksCluster.svelte), and an unrecognised value changes nothing.
+       The order half stays guarded on `c.platforms.length >= 2` above. */
+    const wantPreferred = seed && Object.values(PLATFORMS).includes(seed) ? seed : null;
     if ((h.preferred ?? null) !== wantPreferred) {
       say(`${where}: with ${label}, data-rsvp-preferred is ${h.preferred ?? 'unset'} but should be ${wantPreferred ?? 'unset'}`);
     }
@@ -301,6 +329,15 @@ const verdict = (probe, clusters, pageName, seed) => {
   }
 
   // 5. the click itself: it must write the key, and the island you clicked must reorder.
+  // MS47 (S125, D508) emptied the standing row: `EXIT_BAND_PLATFORMS` now names all three club-wide exits,
+  // `splitPaths` dedups out of the row whatever the band paints, and no date has a per-platform page yet
+  // (MS42 / docs/spec/event-data-handoff.md), so the shipped cluster paints ZERO anchors @measured 2026-11-28
+  // by `npm run check:rsvp-preference` ("/dates: 1 cluster(s) - none: ; Facebook: ; Myspace:"). There is no
+  // anchor to click, so the write half of D281 has no surface on this artifact. This is guarded the same way
+  // R1/D358 guards the two order assertions: CONDITIONAL, printed with its reason, never deleted. The trigger
+  // that re-activates it is the day `splitPaths(...).standing` is non-empty for a printed date; the planting
+  // that prices it then seeds that anchor in the selftest copy.
+  const paintedAnchors = clusters.reduce((n, c) => n + c.painted.length, 0);
   if (probe.clicked) {
     if (probe.storedAfterClick !== probe.clicked.platform) {
       say(`${pageName}: clicking the ${probe.clicked.platform} link stored ${probe.storedAfterClick ?? 'nothing'} in ${PREF_KEY} - the click is the signal the whole design rests on (D281), and it is not being stored`);
@@ -314,8 +351,10 @@ const verdict = (probe, clusters, pageName, seed) => {
         say(`${pageName} cluster for ${clickedCluster.date}: the island whose link was clicked reads ${h.order.join(', ')} after its own click; it should read ${want}`);
       }
     }
-  } else {
-    say(`${pageName}: the probe found no anchor to click, so the click path that records a preference is untested`);
+  } else if (paintedAnchors) {
+    say(`${pageName}: the probe found no anchor to click in a cluster that paints ${paintedAnchors} anchor(s), so the click path that records a preference is untested`);
+  } else if (seed === null) {
+    console.log(`  note: ${pageName}'s standing cluster paints no platform anchor at all (MS47, S125/D508: the exit band owns Meetup, Discord and Facebook, and no printed date has its own platform page yet), so the click that writes ${PREF_KEY} has nothing to click here. The rule is conditional, not deleted (D358): it re-activates the day splitPaths(...).standing is non-empty for a printed date. What this artifact DOES still prove at zero anchors: the island hydrates, it paints the resolver's standing list (empty) in the order the resolver gives it, and it ADOPTS the platform a seed or a dispatched event sends it.`);
   }
 
   return fails;
@@ -327,11 +366,12 @@ const runPage = (distDir, route, meetupEvents, urls, discordEvents) => {
   const file = resolve(distDir, pageRel(route));
   if (!existsSync(file)) return { name: route, clusters: [], fails: [`no built page for ${route} under ${distDir} (npm run build first)`], summaries: [] };
   const clusters = clustersIn(readFileSync(file, 'utf8'), meetupEvents, urls, discordEvents);
+  const band = bandOrderIn(readFileSync(file, 'utf8'));
   const fails = [];
   const summaries = [];
   for (const seed of [null, PREF_SEED, UNKNOWN_SEED]) {
     const probe = runProbe(distDir, route, seed);
-    fails.push(...verdict(probe, clusters, route, seed));
+    fails.push(...verdict(probe, clusters, route, seed, band));
     summaries.push(`${seed ?? 'none'}: ${(probe.orderAfterSeed || []).map((c) => c.order.join('/')).join(' | ')}`);
   }
   return { name: route, clusters, fails, summaries };
@@ -346,39 +386,34 @@ const plantings = (home, pageFile, chunkName, chunk) => {
   const islandMatch = home.match(/<astro-island[^>]*SignUpLinksCluster[^>]*>/);
   if (!islandMatch) return [];
   const island = islandMatch[0];
-  /** The reorder, found in the shipped chunk rather than hardcoded: minifiers rename the local, so a
-   *  literal `C=(e,t)=>...` stops matching the day the build changes a name - the selftest then reports
-   *  "the mutation changed nothing" and the class goes untested
-   *  @measured 2026-11-12 by `npm run check:rsvp-preference:selftest`. A body with no nested braces is
-   *  the shape orderByPreference compiles to. */
-  const reorderMatch = chunk.match(/\w+=\(\w+,\w+\)=>\{[^{}]*findIndex[^{}]*\}/);
-  const reorderName = reorderMatch ? reorderMatch[0].split('=')[0] : null;
   /** The island's write of the remembered platform, found by shape rather than by the minifier's letters: the
    *  built chunk spells it `p(V,`data-rsvp-preferred`,l(I)??void 0)` today, and a hardcoded copy of that line
    *  stops matching the day esbuild renames `p` or `V` — the selftest would then report "the mutation changed
    *  nothing" and the class would go untested. */
   const prefAttrMatch = chunk.match(/,[\w$]+\([\w$]+,`data-rsvp-preferred`,[^;{}]*\)/);
 
-  /** Paint the standing cluster's anchor with a platform the resolver does not offer for that date — the bytes
-   *  the server emitted are the only evidence. The old planting swapped the cluster's first two anchors and
-   *  therefore returned the page UNCHANGED on the artifact as shipped, which the selftest reported as
-   *  "the mutation changed nothing (the pattern it targets is not in the artifact)" @measured 2026-11-15 by
-   *  `npm run check:rsvp-preference:selftest`; since D342 the standing row has one anchor to swap, so the
-   *  claim this planting makes is the same claim the rule reads — painted handle ≠ resolver handle. */
-  const swapPaintedOrder = () => {
-    const i = home.indexOf(island);
-    const start = i + island.length;
-    const clusterStart = home.indexOf('<div', start);
-    if (i < 0 || clusterStart < 0) return home;
-    const clusterEnd = home.indexOf('</div>', clusterStart) + 6;
-    const cluster = home.slice(clusterStart, clusterEnd);
-    const painted = [...cluster.matchAll(/data-rsvp-platform="([^"]*)"/g)].map((m) => m[1]);
-    if (!painted.length) return home;
-    const foreign = Object.values(PLATFORMS).find((p) => !painted.includes(p));
-    if (!foreign) return home;
-    return home.slice(0, clusterStart)
-      + cluster.replace(`data-rsvp-platform="${painted[0]}"`, `data-rsvp-platform="${foreign}"`)
-      + home.slice(clusterEnd);
+  /** MS47 (S125, D508): the standing cluster paints no platform anchor, so the two plantings that anchored on
+   *  its anchors rotted - the selftest's own "the mutation changed nothing" class. The page's platform ORDER
+   *  now lives in the exit band, which every emitted page paints (rule 0 below), so the plantings move there:
+   *  a band that paints the platforms in an order the resolver does not declare, and a band that paints a name
+   *  the club never declared, are the same defect class the standing row used to show, one tier up.
+   *  @measured 2026-11-28 by `grep -o 'data-rsvp-platform="[^"]*"' dist/client/dates/index.html`: Meetup, Discord, Facebook, in the band, on every route this gate walks. */
+  const bandStart = home.indexOf('<footer');
+  const swapBandOrder = () => {
+    if (bandStart < 0) return home;
+    const band = home.slice(bandStart);
+    const swapped = band
+      .replace('data-rsvp-platform="Meetup"', 'data-rsvp-platform="__SWAP__"')
+      .replace('data-rsvp-platform="Discord"', 'data-rsvp-platform="Meetup"')
+      .replace('data-rsvp-platform="__SWAP__"', 'data-rsvp-platform="Discord"');
+    if (swapped === band) return home;
+    return home.slice(0, bandStart) + swapped;
+  };
+  const bandPaintsAnUndeclaredName = () => {
+    if (bandStart < 0) return home;
+    const band = home.slice(bandStart).replace('data-rsvp-platform="Facebook"', 'data-rsvp-platform="Myspace"');
+    if (band === home.slice(bandStart)) return home;
+    return home.slice(0, bandStart) + band;
   };
   const chunkKey = chunkName.replace(/^\//, '');
 
@@ -411,15 +446,22 @@ const plantings = (home, pageFile, chunkName, chunk) => {
       want: 'data-rsvp-preferred is unset',
     },
     {
-      /** The old 'the reorder is a filter (only the preferred platform survives)' planting was identity here
-       *  (the only platform survives), and a planting that drops it entirely leaves the probe with no anchor to
-       *  click, so the probe's own error swallows the verdict @measured 2026-11-15 by
-       *  `npm run check:rsvp-preference:selftest`. What a one-anchor row CAN show is a destination count that
-       *  disagrees with the resolver's — a reorder that re-adds the preferred entry instead of moving it is the
-       *  real bug of that shape, and the count is what rule 2 prices. */
-      name: 'the reorder repeats the preferred platform instead of moving it',
-      files: { [chunkKey]: reorderMatch ? chunk.replace(reorderMatch[0], `${reorderName}=(a,b)=>{if(!b)return a;let i=a.findIndex(a=>a.platform===b);return i<0?a:[a[i],...a]}`) : chunk },
-      want: 'but the resolver offers',
+      /** The two reorder-permutation classes ("a preference is a reorder, never a filter", "the reorder moves
+       *  the right entry") cannot be planted while the standing row paints zero anchors: with nothing in
+       *  `destinations`, every permutation of it is the empty list. They are NOT deleted - `verdict()` still
+       *  asserts them, guarded on `c.platforms.length >= 2` (R1/D358) - and this file prints them as a named
+       *  CONDITIONAL at the end of the run, with the trigger that re-activates them, so the next session can
+       *  see the hole instead of guessing at it. What IS plantable at zero anchors is the order the server
+       *  paints, which MS47 moved into the band: two plantings below.
+       *  @measured 2026-11-28 by `npm run check:rsvp-preference` ("/dates: 1 cluster(s) - none: ; Facebook: ; Myspace:"). */
+      name: 'the exit band paints the platforms in an order the resolver does not declare',
+      files: { [pageFile]: swapBandOrder() },
+      want: 'but EXIT_BAND_PLATFORMS',
+    },
+    {
+      name: 'the exit band paints a platform name the club never declared',
+      files: { [pageFile]: bandPaintsAnUndeclaredName() },
+      want: 'but EXIT_BAND_PLATFORMS',
     },
     {
       /* Every occurrence, not the first one. `String.prototype.replace` with a string pattern hits ONE
@@ -432,11 +474,6 @@ const plantings = (home, pageFile, chunkName, chunk) => {
       name: 'the cross-row event name is broken',
       files: { [chunkKey]: chunk.replace(/`rsvp-platform`/g, '`rsvp-platform-dead`') },
       want: "window event 'rsvp-platform' is not reaching every island",
-    },
-    {
-      name: 'the server paints a non-canonical order',
-      files: { [pageFile]: swapPaintedOrder() },
-      want: 'is painted in the order',
     },
   ];
 };
@@ -532,8 +569,9 @@ for (const planting of plantings(home, casePage, chunkName, chunk)) {
     planted = true;
   }
   if (planted) {
-    const clusters = clustersIn(readFileSync(join(copy, casePage), 'utf8'), meetupEvents, urls, discordEvents);
-    const fails = verdict(runProbe(copy, CASE_ROUTE, PREF_SEED), clusters, CASE_ROUTE, PREF_SEED);
+    const plantedHtml = readFileSync(join(copy, casePage), 'utf8');
+    const clusters = clustersIn(plantedHtml, meetupEvents, urls, discordEvents);
+    const fails = verdict(runProbe(copy, CASE_ROUTE, PREF_SEED), clusters, CASE_ROUTE, PREF_SEED, bandOrderIn(plantedHtml));
     const named = fails.some((f) => f.includes(planting.want));
     console.log(`${named ? 'ok   ' : 'WRONG '} ${planting.name.padEnd(52)} ${named ? 'caught' : 'NOT caught'}  ${fails.length ? `(${fails[0].slice(0, 120)})` : '(gate silent)'}`);
     if (!named) wrong++;
@@ -542,7 +580,8 @@ for (const planting of plantings(home, casePage, chunkName, chunk)) {
 }
 
 // The clean control: the unmutated artifact must pass, or the gate is crying at everything.
-const controlFails = verdict(runProbe(DIST, CASE_ROUTE, PREF_SEED), clustersIn(home, meetupEvents, urls, discordEvents), CASE_ROUTE, PREF_SEED);
+const controlHtml = readFileSync(resolve(DIST, pageRel(CASE_ROUTE)), 'utf8');
+const controlFails = verdict(runProbe(DIST, CASE_ROUTE, PREF_SEED), clustersIn(controlHtml, meetupEvents, urls, discordEvents), CASE_ROUTE, PREF_SEED, bandOrderIn(controlHtml));
 console.log(`${controlFails.length ? 'WRONG  ' : 'ok     '} control (unmutated dist) ${controlFails.length ? `failed: ${controlFails[0]}` : 'passed'}`);
 if (controlFails.length) wrong++;
 cases++;

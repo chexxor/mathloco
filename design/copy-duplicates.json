@@ -7,6 +7,16 @@
   "signatureNote": "A signature has its date stamps removed before anything else (DATE_STAMP in scripts/check-content.mjs). `npm run events:harvest` (deleted 2026-11-23 under MS42 / ADR-0010) used to rewrite \"Copied from the club's own calendar on <date>\" each time the feed was read, and a signature that carries the stamp's date is an exemption with an expiry — the stamp now moves when the publisher's handoff commit moves it, which is the same expiry with a different author: @measured 2026-11-13 by this gate, one harvest moved the stamp from Nov 6 to Nov 13 and made all 3 baseline rows stale — three FAILs for sentences nobody edited. The date the page prints is data, not the shape of the sentence. Since D322 the same line reads \"yesterday\" or \"11 days ago\" inside the 30-day window, so the relative ages are stripped too: a signature that matches only a calendar date expires every time anybody runs the build. @measured 2026-11-14 by `node scripts/check-content.mjs --print-baseline`, which prints exactly one live pair against the five emitted pages. A signature is also NOT derived from a section heading: on 2026-11-13 a row's `surfaces` prose named a heading that was the harvester's copy of the organizer's title, and the heading had to be corrected (D301) while the signature stayed valid.",
   "resolved": [
     {
+      "pair": "add to a calendar google apple and outlook can all follow it and it changes when the club changes a date <> google apple and outlook can all follow that link and it changes when the club changes a date",
+      "closedBy": "MS37 / the round-8 copy letter (2026-11-18)",
+      "how": "the standing row's second sentence was deleted: the round-8 review asked to remove 'repeated explanation', and one page printing the feed's qualification twice is the defect check:page-exit (D407) keeps the band from repeating. The band's copy is the only survivor, so nothing on a page pairs with it. `check:content` reported this baseline row as stale ('no longer matches anything on the page') until it was moved here @measured 2026-11-28 by `node scripts/check-content.mjs --print-baseline`."
+    },
+    {
+      "pair": "copied from the club's own calendar <> these dates are copied from the club's own calendar",
+      "closedBy": "S125 / D508 (MS47, 2026-11-28)",
+      "how": "the list stamp stopped printing the phrase. The operator asked for fewer words, so the stamp reads 'Last checked Nov 13, 2026'; the section lede still names the source, so the fact survives and only the repeat went. Deleted rather than kept, per ruleOfExit — @measured 2026-11-28 by `node scripts/check-content.mjs --print-baseline`, which returns no pair for it."
+    },
+    {
       "pair": "band's Meetup/chat twin <> hero's date-and-chat line",
       "closedBy": "S018 (2026-11-09)",
       "how": "the band's line deleted; the hero keeps the one statement of where dates and discussion live"
@@ -62,15 +72,15 @@
   },
   "pairs": [
     {
-      "signature": "copied from the club's own calendar <> these dates are copied from the club's own calendar",
-      "shared": 4,
-      "jaccard": 0.571,
-      "overlap": 0.8,
+      "signature": "meetup discord and facebook are the platforms' own names this site is the club's and is not sponsored or endorsed by any of them <> the club's own public facebook group",
+      "shared": 3,
+      "jaccard": 0.25,
+      "overlap": 0.6,
       "status": "deliberate",
-      "ruled": "D218 (the stamp is once for the list) and D322 (the stamp's wording)",
-      "surfaces": "section:When We Meet (/schedule page lede) <> section:MPLS Math Club Social (the list stamp, printed after the last row - it inherits that row's heading because the stamp line has no heading of its own)",
-      "why": "The same provenance rule on the schedule page: the page lede and the list stamp each say where the dates came from. D218 keeps the stamp once for the list rather than once per row. The stamp now reads 'yesterday' rather than a date, because D322 makes a provenance line say how long ago inside 30 days and when beyond it - the signature survives that change because DATE_STAMP strips relative ages too. Corrected 2026-11-13: this row's `surfaces` used to read `section:Matheapolis - Bimonthly Social`, because it was measured against rows whose page title was the harvester's copy of the organizer's SUMMARY. The title is D189's ruled name again (`MPLS Math Club Social`) and the cadence word lives only in the feed (D301), so the heading this stamp inherits no longer contains one. The signature is unchanged - it was never derived from the heading - and `check:content` now fails any page that prints a cadence word its source does not name.",
-      "measuredAt": "2026-11-14"
+      "ruled": "S125 / D508 (MS47, the operator's walk of 2026-11-28)",
+      "surfaces": "section:Sat, Dec 19 — Social (the standing row's Facebook path, whose words are CALL_TO_ACTION['facebook-group'].says in src/lib/links.mjs) <> footer:How it works (the band's trademark line on every built page)",
+      "why": "Opened by MS47: putting the Facebook exit in the band made the band's small print name all three platforms, and the row's destination label shares 'club', 'own' and 'Facebook' with it. They are not the same claim. One tells a reader what they are clicking into (the registry's `says`, the same string check:cta-context reads); the other is the disclaimer that keeps a platform's name from reading as an endorsement, and it has to name the platforms to do its job. Deleting either side would break a gate: drop the row sentence and check:cta-context has no destination named beside the anchor; drop the small print and check:naming's platform-name rule has no statement of it. @measured 2026-11-28 by `node scripts/check-content.mjs --print-baseline`.",
+      "measuredAt": "2026-11-28"
     },
     {
       "signature": "add to a calendar google apple and outlook can all follow it and it changes when the club changes a date <> google apple and outlook can all follow that link and it changes when the club changes a date",

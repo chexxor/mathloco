@@ -172,9 +172,12 @@ const PLANTINGS = [
     ...d,
     sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/spriteFor\(Astro\.locals\)/, 'spriteFor(Astro.url.pathname)') })),
   })],
+  // The anchor is the claim itself, not the whole conditional: MS47 wrapped the emit in a `standing.length > 0`
+  // guard, and a planting that matched the old byte-for-byte form went dead (D265). Removing `spriteFor(...) &&`
+  // leaves the guard standing and the sprite unclaimed, which is the defect this case exists to catch.
   ['sprite emitted with no claim at all', (d) => ({
     ...d,
-    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/\{spriteFor\(Astro\.locals\) && <PlatformMarks \/>\}/, '<PlatformMarks />') })),
+    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/spriteFor\(Astro\.locals\) && <PlatformMarks \/>/, '<PlatformMarks />') })),
   })],
   ['sprite moved into the layout', (d) => ({ ...d, layoutText: d.layoutText + '\n<PlatformMarks />\n' })],
 ];

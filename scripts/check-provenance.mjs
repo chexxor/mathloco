@@ -50,13 +50,17 @@ const DIST = (() => {
 // `WINDOW` comes from src/lib/provenance.mjs — the gate reads the same constant the site renders with,
 // so the threshold cannot be changed in one place and quietly missed by the other (D238).
 const AGE = /\b(today|yesterday|\d+ days? ago|\d+ months? ago|\d+ years? ago)\b/i;
-// "on Nov 13, 2026" (what formatSince prints), "on 13 Nov 2026", and an ISO date — the three shapes a
-// provenance line can carry.
-const DATE = /\bon\s(([A-Za-z]{3}) (\d{1,2}), (\d{4})|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2})\b/;
+// "Nov 13, 2026" (what formatSince prints), "on Nov 13, 2026", "13 Nov 2026", and an ISO date — the shapes a
+// provenance line can carry. MS47 (S125, D508): the preposition is optional. The register prints the bare date
+// and each sentence supplies its own "on", so a gate that required the preposition would read the shortened
+// stamp as "no register at all" and go green on a line it never saw — a detector that stops seeing the thing
+// it was built for is worse than no detector (D118).
+const DATE = /\b(?:on\s)?((?:[A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2}))\b/;
 // The phrases a provenance line uses on this site. "counted" and "as of" are here because a tally that
 // used to print a date (D276) is exactly the kind of line that would come back.
 const PHRASES = [
   /last read/gi,
+  /last checked/gi,   // MS47 ask 2: the stamp's own words, on / and /dates alike
   /was built/gi,
   /copied from[^<.]{0,60}/gi,
   /counted/gi,
@@ -164,6 +168,9 @@ const runSelftest = () => {
     { name: 'clean control: a date form at any age (D431 retires date-inside-window)', text: '<p>Copied from the club\u2019s own calendar on Nov 13, 2026</p>', want: [] },
     { name: 'both registers on one line', text: '<p>last read 12 days ago, on Nov 2, 2026</p>', want: ['mixed-register'] },
     { name: 'a phrase with no register is not a failure', text: '<p>Copied from the club\u2019s own calendar, which the club keeps itself.</p>', want: [] },
+    { name: 'MS47: the stamp with no preposition is still read (a bare date, no "on")', text: '<p>Last checked Sep 3, 2026</p>', want: [] },
+    { name: 'MS47: an age in the new stamp wording still goes red', text: '<p>Last checked 13 days ago</p>', want: ['age-past-honest'] },
+    { name: 'MS47: the new wording with both registers on one line', text: '<p>Last checked 12 days ago, Nov 2, 2026</p>', want: ['mixed-register'] },
     { name: 'a year in a URL is not a provenance line', text: '<a href="https://www.meetup.com/club/2026/">the calendar</a>', want: [] },
     { name: 'a future stamp is reported as an age, not a date', text: '<p>last read recently</p>', want: [] },
   ];

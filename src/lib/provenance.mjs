@@ -75,5 +75,10 @@ export const provenanceStamp = (iso, { allowDate = true, now = new Date() } = {}
   if (days === null || days < 0) return 'recently';
   const stamp = String(iso ?? '').slice(0, 10);
   if (!allowDate || days <= AGE_HONEST) return ageSince(stamp, now);
-  return `on ${formatSince(stamp)}`;
+  // MS47 (S125, D508, the operator's walk of 2026-11-28): the bare calendar date, not "on Nov 13, 2026".
+  // The preposition belongs to the sentence, not to the register: `/` prints "Last checked Nov 13, 2026"
+  // and `/dates`'s built line prints "built on Nov 13, 2026" from the same call, so one function keeps one
+  // format and each surface keeps its own grammar. `scripts/check-provenance.mjs` reads the phrase and the
+  // date, with or without a preposition in between, so shortening the wording does not blind the gate.
+  return formatSince(stamp);
 };

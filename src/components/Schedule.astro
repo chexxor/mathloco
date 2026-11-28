@@ -3,7 +3,7 @@ import config from '../config.json';
 import EventRow from './EventRow.astro';
 import PhotoSlot from './PhotoSlot.astro';
 import {
-  content, upcoming, value, copiedOn, formatDate, provenanceStamp,
+  content, value, answers, upcoming, copiedOn, formatDate, provenanceStamp,
   scheduleConfigured,
 } from '../lib/content.ts';
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
@@ -232,6 +232,10 @@ const turnout = value(content.turnout);
 // keeps the empty-slot case honest: `value()` returns null for a hole, so the paragraph disappears rather than
 // painting a bracket.
 const noSyllabus = value(content.noSyllabus);
+// MS47 (S125, D508): the club's policy for an attendee - what it costs, whether you have to belong - is the
+// "How it works" card's material, not the hero's. One call, two surfaces (`/` and `/dates`), the same helper
+// `/join` reads, so the pair cannot be edited apart (D247 inverted).
+const policy = answers();
 
 // D117: a path needs a page, and it has one now, so the compact band may point at it. The path moved from
 // `/schedule` to `/dates` under D373 (the round-5 read's Batch D: the nav, the band and the page's own h1 all
@@ -397,7 +401,7 @@ const lede = compact
                 days, the calendar date beyond it. `allowDate: !compact` is not a second format; it is D306's
                 rule expressed as an argument, because `check:dated-surfaces` refuses any date-shaped string on
                 `/` and lists `/schedule` as the one surface that may carry one. */}
-            <p class="mt-2 text-label text-ink-3 tabular-nums">This page was built {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
+            <p class="mt-2 text-label text-ink-3 tabular-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
           </div>
           {/* The primary button belongs to the band, and the compact band has one below with the chat path
               beside it. Printing it in the notice too would put two `data-control="primary"` controls in one
@@ -458,9 +462,18 @@ const lede = compact
           {/* D218's dated line, once for the list rather than once per row: "is this current?" is asked of the
               calendar, not of a row. The stamp is the feed's own `source.fetchedAt` (`copiedOn()`), which is
               what every published `DTSTAMP` in `/events.ics` derives from \u2014 so the page and the file a
-              subscriber holds cannot disagree about when the club was last read. */}
+              subscriber holds cannot disagree about when the club was last read.
+              MS47 ask 2 (the operator, 2026-11-28: "we should consider using fewer words to communicate 'Copied
+              from the club's own calendar on Nov 13, 2026'"). Four words carry what the reader needs: Last
+              checked <date>. The source is not lost — the section lede names it two lines above, and `copiedOn()`
+              is the feed this page and `/events.ics` both read. "Last checked 13 days ago" is refused by the
+              ruling already in the tree (D431, `AGE_HONEST = 1` in src/lib/provenance.mjs): an age "ages into an
+              apology" and a calendar date ages honestly. "Last checked X hours ago" is refused on evidence —
+              every route is prerendered (D73), so an hour would claim a read no run performed, the same ground
+              D115 used to refuse a live pulse chip. `scripts/check-provenance.mjs` reads the phrase and the bare
+              date, so the shortening does not blind the gate. */}
           {copied && (
-            <p class="mt-2 tabular-nums"><span class="text-label text-ink-3">Copied from the club’s own calendar {copied}</span></p>
+            <p class="mt-2 tabular-nums"><span class="text-label text-ink-3">Last checked {copied}</span></p>
           )}
           {/* What the window hid, as its own paragraph now that the standing row owns the calendar path. */}
           {omittedText && (
@@ -495,18 +508,20 @@ const lede = compact
           (3.85) @measured 2026-11-14 by node design/grill/palette-remap.mjs — two grounds, which D149-3c
           forbids whatever the numbers say. The 2.88 design/records/0018 measured was the pre-D316 `rule`; the
           straddle is the half of that record that still applies. */}
-          {compact && (
-            <>
-          {/* MS41 (S090, D467): the four asks this band makes - the dates page, the calendar file, `/join`, the
-              Discord invite - share one declared context: the card that says what a meeting is, plus the band's own
-              sentences. `data-cta-block` is the handle `scripts/check-cta-context.mjs` reads off the built bytes, and
-              its id list is the registry's, not this file's invention. Before this, "Join the chat" on `/` was one
-              of the controls the operator's complaint named: a labelled box with nothing around it saying that the
-              click enrols you in the club's server (the word appears nowhere in the band) or where it leads.
-              The sentence under the controls is printed from `CALL_TO_ACTION['discord-server'].says` in
-              `src/lib/links.mjs` - one home for one claim, the same mechanism `check:join-page` uses on the `/join`
-              rows - so the words the reader sees and the words the gate counts cannot be edited apart. */}
-          <div data-cta-block="dates-page calendar-feed join-page discord-server">
+          {/* MS47 (S125, D508): this card used to be `{compact && …}`, so the club's policy for anyone who turns
+              up - free, no membership, bring a question - existed on the homepage and nowhere else. The operator
+              asked where that policy lives and answered it themselves: "Probably on the events/dates page, right?"
+              The card is therefore painted on both surfaces. What stays compact-only is the join machinery around
+              it: the media column (PS-3 is a homepage slot, `check:space` ranks it by `data-slot`), the two
+              secondary controls and the paths row - `/dates` already owns the standing row (`SignUpLinks.astro`)
+              and its own primary paths in every row, and a page with two sets of join controls has no primary.
+              `data-role="how-it-works"` is what lets `check:section-scope` register the card as its own region on
+              both pages: `/dates`'s section subject is "the club's dates", and a paragraph about how a meeting
+              works inside it is R1-off-subject unless the card is a region with its own subject.
+              The heading keeps the probe id `when-we-meet` only where it is the section's own heading (the compact
+              band, which has no h1); on `/dates` the section's heading is the page h1 and this one takes its own
+              id, because a document with two `id="when-we-meet"` elements is a broken anchor, not a handle. */}
+          <div data-role="how-it-works">
           <div class="mt-2 bg-panel rounded-card p-6 sm:p-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div>
@@ -514,7 +529,7 @@ const lede = compact
                     heading the compact section opens under, so it takes the section's probe id and the level
                     the ladder needs (an h3 with no h2 above it would skip a level, which `check:outline`
                     fails). Its classes are unchanged: this is a level and an id, not a restyle. */}
-                <h2 id={headingId} class="text-subhead font-semibold text-ink">How it works</h2>
+                <h2 id={compact ? headingId : 'how-it-works'} class="text-subhead font-semibold text-ink">How it works</h2>
                 {/* Round-6 review (2026-11-16), Home/Revise + "what to do this week" item 4 (D388): this heading
                     spent itself on the website's data policy - 15 venues, the roster's age, no map pin - which is
                     the material the reviewer called "written for an auditor, not for a visitor". What ships here is
@@ -527,7 +542,25 @@ const lede = compact
                     command that corrects them. The one number is data, not markup, so the operator's corrected
                     figure is a one-line edit to `src/content.json`. */}
                 <div class="mt-2 space-y-3 text-body leading-prose text-ink-2 font-body">
+                  {/* MS47 ask 3 (the operator, 2026-11-28: "inside that event-card, it includes the high-level
+                      schedule … which doesn't make sense. The high-level schedule should be outside the card,
+                      perhaps above it to provide context"). The cadence sentence left the hero meeting card; it is
+                      generated from the published rows (`src/lib/rhythm.mjs`, D383), so it cannot name a cadence the
+                      club stopped keeping. It sits here, outside the card, on the surface that carries the card.
+                      On `/dates` the cadence is already the page's own lede, above the rows (line above this
+                      block), so it is not printed twice on one page. Placing it above the card **inside the hero**
+                      was measured and refused: at 390x844 the hero block starts at y=438.6 against a 405.4px
+                      budget and the paragraph costs 87px @measured 2026-11-28 by `node design/fold-answers.mjs
+                      --no-build` and `node scripts/check-card-size.mjs` - `check:card-size` R3 is the gate that
+                      would go red the day anyone tried it. */}
+                  {compact && rhythm && <p>{rhythm}</p>}
                   <p>Walk in, find a table, buy a coffee if you want one — that is the rent.</p>
+                  {/* MS47 ask 5: the attendee policy, in the club's own words, on the page a visitor is looking at
+                      when they are deciding whether to come. `answers()` is the one home for both sentences
+                      (src/content.json `cost` and `membershipRule`, operator-granted claims with correction paths,
+                      D381), and `/join` paints the same pair from the same call - so the two surfaces cannot be
+                      edited apart (D247 inverted). */}
+                  {policy.length > 0 && <p>{policy.join(' ')}</p>}
                   <p>Bring nothing, prepare nothing, and bring a question if you have one.</p>
                   {/* MS44 (R1, R4): the card's subject is what a meeting is, and the two sentences above say
                       what you bring and what it costs. The paragraph below says what a meeting is *not* — no
@@ -549,17 +582,33 @@ const lede = compact
                   before any round quotes it again.
                   The join path stays whether or not the plate does: art may add to the join path here, never
                   replace it (D149-1b, D94). */}
-              <div data-slot="PS-3">
-                <PhotoSlot
-                  slot="join"
-                  ratio="532 / 128"
-                  caption="the club mid-session, wide crop (532x128)"
-                  alt="A member writes in a notebook propped on a laptop"
-                  provenance="the club’s own photograph, taken at Angel Food Bakery"
-                />
-              </div>
+              {compact && (
+                <div data-slot="PS-3">
+                  <PhotoSlot
+                    slot="join"
+                    ratio="532 / 128"
+                    caption="the club mid-session, wide crop (532x128)"
+                    alt="A member writes in a notebook propped on a laptop"
+                    provenance="the club’s own photograph, taken at Angel Food Bakery"
+                  />
+                </div>
+              )}
             </div>
           </div>
+          </div>
+
+          {compact && (
+            <>
+          {/* MS41 (S090, D467): the four asks this band makes - the dates page, the calendar file, `/join`, the
+              Discord invite - share one declared context: the card that says what a meeting is, plus the band's own
+              sentences. `data-cta-block` is the handle `scripts/check-cta-context.mjs` reads off the built bytes, and
+              its id list is the registry's, not this file's invention. Before this, "Join the chat" on `/` was one
+              of the controls the operator's complaint named: a labelled box with nothing around it saying that the
+              click enrols you in the club's server (the word appears nowhere in the band) or where it leads.
+              The sentence under the controls is printed from `CALL_TO_ACTION['discord-server'].says` in
+              `src/lib/links.mjs` - one home for one claim, the same mechanism `check:join-page` uses on the `/join`
+              rows - so the words the reader sees and the words the gate counts cannot be edited apart. */}
+          <div data-cta-block="dates-page calendar-feed join-page discord-server">
 
           {/* Round-6 review, Home/Revise ("a heading that promises a fact and delivers navigation") and week item
               4 (D388): the two quiet paths come after the card that says what a meeting is, so the section opens

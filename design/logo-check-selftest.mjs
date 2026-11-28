@@ -19,7 +19,7 @@
 // Every case needs a clean control beside it: a run that is always green and a run that is always red are the
 // same useless gate.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, renameSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, renameSync, existsSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -131,12 +131,20 @@ if (!only.length || only.some((o) => 'control'.includes(o))) {
 // firefox --screenshot captures the WINDOW. When this gate still shot at the render gate's fixed 1400,
 // the PS-1 plate moved the logo to y=1421 at 320px and the probe measured an empty box for a logo that was
 // painted correctly. The planting is that exact artifact: the shipped report, and the shipped shot cut back
-// to the 1400 window that no longer contains the logo. A planted y in the report would be a number this
-// script invents; a cropped shot is the defect itself.
+// to a window that no longer contains the logo. A planted y in the report would be a number this script
+// invents; a cropped shot is the defect itself.
+// Re-derived 2026-11-28 (MS47, S125, D508): the crop used to be the remembered 1400 window. The hero moved
+// - the card is now measured rather than counted (check:card-size) - and the logo's centre sits at y 1379.9
+// @measured 2026-11-28 by design/grill/dist-measure.mjs through design/render-gate.mjs, i.e. INSIDE 1400, so
+// the planting stopped making the probe red: a selftest case that cannot fail is a hole, exactly as D118 says.
+// The crop is now derived from the report the probe is about to read: cut the shot at the logo's own top edge,
+// so the logo's vertical centre is outside it by construction, whatever the page height or the logo position is.
 if (!only.length || only.some((o) => 'window'.includes(o) || 'shot'.includes(o))) {
-  const shortFile = resolve(SCRATCH, 'logo-320-window-1400.png');
+  const shortFile = resolve(SCRATCH, 'logo-320-window-cut.png');
   const meta = await sharp(shot).metadata();
-  await sharp(shot).extract({ left: 0, top: 0, width: meta.width, height: Math.min(1400, meta.height) })
+  const logoTop = Math.floor(JSON.parse(readFileSync(rep, 'utf8')).marks[0].y);
+  if (!(logoTop > 0)) { console.error(`the report puts the logo at y=${logoTop}: there is no window that excludes it, so this case cannot be planted`); process.exit(1); }
+  await sharp(shot).extract({ left: 0, top: 0, width: meta.width, height: Math.min(logoTop, meta.height) })
     .png().toFile(shortFile);
   expect('pixels probe vs a 1400px window on a taller page (record 0015)', 'fail',
     run([resolve(HERE, 'logo-pixels.mjs'), shortFile, rep]), /outside the .*-tall shot/);

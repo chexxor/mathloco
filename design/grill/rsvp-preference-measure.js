@@ -98,7 +98,20 @@
     document.addEventListener('click', (e) => e.preventDefault(), true);
     const links = clusterEls().flatMap((el) => [...el.querySelectorAll('a[data-rsvp-platform]')]);
     const clicked = links.find((a) => a.getAttribute('data-rsvp-platform') === 'Meetup') || links[0];
-    if (!clicked) { out.errors.push('no sign-up link found to click'); send(out); return; }
+    if (!clicked) {
+      /* MS47 (S125, D508): the standing row now paints no platform anchor at all - every club-wide exit lives
+         in the exit band and no printed date has its own platform page yet. That is the artifact's state, not a
+         probe failure. Reporting it as an error made the gate return before any of its other assertions, so all
+         three seed cases printed "no sign-up link found to click" and the selftest could not tell whether the
+         island hydrated, adopted a seed or heard the cross-row event
+         @measured 2026-11-28 by `npm run check:rsvp-preference:selftest` (7 cases, 6 wrong, all from this line).
+         The probe records the absence and sends the rest of its report; the gate decides what an anchor-less
+         cluster proves (hydration, canonical order, adoption) and what it cannot (the click-write). */
+      out.clicked = null;
+      out.noClickTarget = true;
+      send(out);
+      return;
+    }
     const ownCluster = clicked.closest('[data-rsvp-cluster]');
     out.clicked = {
       platform: clicked.getAttribute('data-rsvp-platform'),

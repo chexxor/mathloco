@@ -139,7 +139,15 @@ if (!SELFTEST) {
 
 // ---------------------------------------------------------------- selftest: plant, require the named FAIL
 const SCRATCH = resolve('.design/tmp-card-size-selftest');
-const NPM_CARD = 'rounded-card inset-shadow-rule px-4 py-4 flex flex-col gap-4';
+// MS47 (S125, D508) put the `EventLeaf` back beside the copy at `lg`, so the class list these plantings used
+// to edit byte-for-byte is no longer the shipped one. An anchor typed as a literal string goes silent when the
+// markup moves, and a silent planting is a rule that stopped being tested (D265) - which is exactly what these
+// two were before this commit. The anchors are now regexes over the handles (`data-leaf`, `data-event-rail`,
+// `data-copy data-event-copy`), which are the things `check:row-geometry` and `check:section-scope` already
+// treat as the contract (D173), so a planting fails loudly by throwing rather than quietly by matching nothing.
+const LEAF_RE = /data-leaf data-event-rail class="[^"]*"/;
+const COPY_RE = /<div data-copy data-event-copy class="min-w-0 flex-1"/;
+const STACK_RE = /class="rounded-card inset-shadow-rule[^"]*"/;
 const CASES = [];
 
 // Every planting edits a COPY of dist/client, never the artifact (design/README.md: a measurement step must
@@ -168,15 +176,20 @@ const shipped = () => run(DIST, routesWithCards(DIST)).findings;
 CASES.push({ id: 'control-shipped-artifact', expect: 'clean', run: () => shipped() });
 
 // 1. the shipped defect, put back: rail beside copy, rail refusing to shrink.
-CASES.push({ id: 'rail-beside-copy-shrink-0', expect: ['copy-squeeze', 'card-taller-than-wide'], run: () =>
-  plant('rail-beside-copy', (h) => h.replace(NPM_CARD,
-    'rounded-card inset-shadow-rule px-4 py-4 flex flex-col sm:flex-row gap-6 items-start')
-    .replace('<div data-event-rail>', '<div data-event-rail class="shrink-0">')) });
+// MS47 put a 112px leaf beside the copy at `lg`, so this planting is the same defect at the width the card
+// actually takes: the rail steals the column. It fires R1 and pushes the block past the fold; R2 is pinned
+// separately by the threshold pins below, so the expectation names only what the planting produces @measured
+// 2026-11-28 by this selftest.
+CASES.push({ id: 'rail-beside-copy-shrink-0', expect: ['copy-squeeze'], run: () =>
+  // Inline style, not a Tailwind class: Tailwind 4 only emits CSS for classes it saw in the source, so a
+  // planted `w-[424px]` is a class with no rule behind it and the planting changes nothing - the same silent
+  // planting in a different costume @measured 2026-11-28.
+  plant('rail-beside-copy', (h) => h.replace(STACK_RE, 'class="rounded-card inset-shadow-rule" style="display:flex;flex-direction:row;gap:24px;align-items:start"')
+    .replace(LEAF_RE, 'data-leaf data-event-rail style="width:424px;flex-shrink:0"')) });
 
 // 2. the same squeeze without the row: an inline width on the copy zone.
 CASES.push({ id: 'copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
-  plant('copy-narrow', (h) => h.replace('<div data-event-copy class="min-w-0 flex-1">',
-    '<div data-event-copy class="min-w-0 flex-1" style="width:88px">')) });
+  plant('copy-narrow', (h) => h.replace(COPY_RE, '<div data-copy data-event-copy class="min-w-0 flex-1" style="width:88px"')) });
 
 // 3. a card inflated past its own width by adding lines (R2, independent of R1's text).
 CASES.push({ id: 'card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
@@ -193,7 +206,7 @@ CASES.push({ id: 'control-stacked-short-copy', expect: 'clean', run: () =>
   plant('short-copy', (h) => h.replace('Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota', 'Angel Food Bakery')
     .replace('Saturdays at noon for a social, Wednesdays at 6 pm for a study session.', 'Noons on Saturdays.')) });
 CASES.push({ id: 'control-wide-short-card', expect: 'clean', run: () =>
-  plant('wide-short', (h) => h.replace('class="mt-6 sm:mt-8 max-w-measure"', 'class="mt-6 sm:mt-8"')) });
+  plant('wide-short', (h) => h.replace(/(data-event-card class="mt-6 sm:mt-8) max-w-measure"/, '$1"')) });
 
 // The thresholds, pinned from BOTH sides (D471, the pitfall register's "a selftest that stays green when a
 // threshold constant is mutated"): the plantings above are all far below the bars, so nothing in them proves

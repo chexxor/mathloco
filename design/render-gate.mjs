@@ -388,7 +388,13 @@ for (const route of routes) {
       if (c.ring) fails.push(`${who} carries its own inset ring — the row is already one boundary, so this draws a second box inside it (D149-3c, D220)`);
       if (c.border) fails.push(`${who} is bordered ${c.border}px — the ratified keyline is a 1px inset ring and a cluster has no keyline at all (D272)`);
       if (c.control) fails.push(`${who} declares data-control="${c.control}" — a sign-up cluster is a quiet label, not a control (D140, D272)`);
-      if (!c.links.length) fails.push(`${who} prints no sign-up link and no note — an absent Meetup page is a named state, never a blank (DESIGN.md "States", D272)`);
+      // Re-derived 2026-11-28 (S125, D508). The rule's own sentence names TWO conditions — no link AND no note —
+      // and the code checked only the first. That was harmless while the standing row carried the Facebook group;
+      // MS47 moved every club-wide exit into the band, so on today's artifact the standing cluster legitimately
+      // paints zero platform links and one note (the resolver's "no sign-up page for this date yet" line), and
+      // the gate was calling a designed state a blank. A rule that fires on a state it cannot see is worse than
+      // no rule (D505's lesson, applied to a detector rather than an arithmetic).
+      if (!c.links.length && !c.note) fails.push(`${who} prints neither a sign-up link nor a note — an absent Meetup page is a named state, never a blank (DESIGN.md "States", D272)`);
       if (c.noteContrast !== null && c.noteContrast < 4.5) fails.push(`${who} note reads ${c.noteContrast} on its ground, under the 4.5 bar (D101)`);
       for (const l of c.links) {
         if (l.h < 31) fails.push(`${at}: sign-up link ${JSON.stringify(l.t)} (${l.platform}, ${c.date}) is ${l.h}px tall — the quiet label reserves min-h-8 = 32px, the box D100 accepted for a label target`);

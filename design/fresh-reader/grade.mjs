@@ -153,7 +153,7 @@ const ROUND = arg("round", "1");
 const RULE_FILE = path.resolve(`${HERE}/${arg("rule", "grading-rule.md")}`);
 const PASS_FILE = path.resolve(arg("pass", `${HERE}/round-${ROUND}/pass-answer.md`));
 const CAPTURE = path.resolve(arg("capture", `.design/fresh-reader/round-${ROUND}`));
-const MODEL = arg("model", "qwen3.8-flash-next-iq3_s");
+const MODEL = arg("model", "qwen3.8-flash-next-q2_0"); // the id the rig answers today; the round-1 records below name iq3_s because that is what answered then @measured 2026-11-28 by `pi -p --model strata/qwen3.8-flash-next-iq3_s "say ok"` (Linux native)
 const INDEX = arg("index", "DECISIONS.index.md");
 const OUT_DIR = path.resolve(arg("out", `${HERE}/round-${ROUND}`));
 
