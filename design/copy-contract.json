@@ -31,6 +31,7 @@
           "section": "Matheapolis",
           "audience": "first-visitor",
           "goal": "they can name the club, place it in a city, see the next date and the place it is at, and start by signing up for that date or reading the chat",
+          "ms44": "MS44 R4 (S119, the operator's walk of 2026-11-26): this block answers and does not explain. As of 2026-11-27 the meeting block is a two-zone card (`data-event-rail` before `data-event-copy`, the grammar /dates rows already carry) and the 'There is no syllabus...' paragraph sits under 'How it works' instead; design/section-scope.json is the record check:section-scope reads.",
           "style": "club-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         },
@@ -38,13 +39,14 @@
           "section": "What we take up",
           "audience": "first-visitor",
           "goal": "they can recognise at least one subject as something they would want to think about, and they know the chat is where a thread lives",
+          "ms44": "MS44 R1 (S119): as of 2026-11-27 this band paints threads and the chat pointer only. The host line, the first-year line and the Meetup sentence left it - two went to the closing block, one to the schedule band - and the more-topics action is a control-weighted keyline control that ends the section (round 25 priced it: 118x18 inline -> 159x32 control, +4px of section). check:section-scope fails the build if a fact comes back here.",
           "style": "club-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         },
         {
           "section": "How it works",
           "audience": "first-visitor",
-          "goal": "they can decide whether to come: what to carry, what it costs, how many people sit around the table, and where the dates are",
+          "goal": "they can decide whether to come: what to carry, what it costs, how many people sit around the table, that nobody sets an agenda, and where the dates are posted",
           "style": "invitation",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         }

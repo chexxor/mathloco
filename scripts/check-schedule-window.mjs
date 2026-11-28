@@ -47,7 +47,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  HORIZON_WEEKS, MAX_ROWS, addDays, dateOf, scheduleWindow, startDate, todayInZone, feedWindow,
+  HORIZON_WEEKS, MAX_ROWS, addDays, dateOf, scheduleWindow, startDate, todayInZone, feedWindow, heroStackCount,
 } from '../src/lib/event-window.mjs';
 import { publishableRows } from '../src/lib/event-groups.mjs';
 import { windowSentence } from '../src/lib/event-description.mjs';
@@ -61,6 +61,7 @@ const argOne = (flag, dflt) => {
 
 const DIST_DIR = resolve(argOne('--dist', 'dist/client'));
 const PAGE = resolve(DIST_DIR, 'dates/index.html');
+const HERO_PAGE = resolve(DIST_DIR, 'index.html');
 const LOCAL_DIR = 'src/content.local';
 
 /** The snapshot as the build saw it: the tracked file, then the gitignored overlays in filename order. */
@@ -96,6 +97,10 @@ const cancelledOnlyDates = (rows, today) => {
 const planFor = (rows, today) => {
   const plan = scheduleWindow(rows, today);
   plan.cancelledOnly = cancelledOnlyDates(rows, today);
+  // MS44 R3/R2: the hero prints ONE date, so "how many the hero is not printing" is the rest of the shown set
+  // plus everything the window hides. Same function the component calls (src/lib/event-window.mjs), so the gate
+  // and the page cannot disagree by construction.
+  plan.stack = heroStackCount(rows, today);
   // D371: the reach of the **file**, not of the page (D238 keeps those apart). Derived from the rows the grouping
   // publishes, which is what the subscriber and the lede both have to agree with.
   plan.reach = feedWindow(publishableRows(Array.isArray(rows) ? rows : []).rows);
@@ -157,6 +162,28 @@ const verdict = (html, plan, today) => {
     if (plan.hiddenCap > 0 && !new RegExp(`at most ${MAX_ROWS} dates`).test(html)) {
       fails.push(`${plan.hiddenCap} dates sit inside the window unprinted and the page never says so`);
     }
+  }
+  return fails;
+};
+
+/**
+ * The hero's stack line (MS44, S119). The card prints one date and says how many it is NOT printing; that number
+ * is `heroStackCount()` and nothing else. A typed digit in markup, a count left behind when the schedule moves,
+ * or an affordance painted when the window hides nothing are all findings, because a number on a page that no
+ * module derives is a number that will rot.
+ */
+const heroVerdict = (heroHtml, plan) => {
+  const fails = [];
+  if (!existsSync(HERO_PAGE) && heroHtml === '') return fails; // no hero in this artifact: nothing to check
+  const painted = [...heroHtml.matchAll(/data-event-stack[\s\S]{0,600}?(\d+) more (?:date|dates)/gi)].map((m) => Number(m[1]));
+  if (plan.stack > 0 && painted.length === 0) {
+    fails.push(`the window hides ${plan.stack} date(s) beyond the hero's one, and the hero card prints no stack line`);
+  }
+  if (plan.stack === 0 && painted.length > 0) {
+    fails.push(`the hero prints a stack line of ${painted.join('/')} dates when the window hides none`);
+  }
+  for (const n of painted) {
+    if (n !== plan.stack) fails.push(`the hero card says "${n} more"; heroStackCount() says ${plan.stack}`);
   }
   return fails;
 };
@@ -313,6 +340,18 @@ if (selftest) {
     },
   ];
 
+  // The hero half (MS44, S119): the card prints one date and a line saying how many it is not printing.
+  // Every case below is the same fixture with a different number, so the only variable is the count.
+  const heroOf = (n) => n > 0
+    ? `<div data-event-card><div data-event-stack><a href="/dates">${n} more ${n === 1 ? 'date' : 'dates'} →</a></div></div>`
+    : '<div data-event-card></div>';
+  const heroCases = [
+    { name: 'clean hero: the card prints the count the window hides', snap: long, html: () => heroOf(planFor(long, TODAY).stack), expect: [] },
+    { name: 'a typed count left behind when the schedule moves', snap: long, html: () => heroOf(7), expect: ['heroStackCount() says'] },
+    { name: 'the window hides dates and the card prints no stack line', snap: long, html: () => heroOf(0), expect: ['prints no stack line'] },
+    { name: 'nothing is hidden and the card still shows a stack', snap: [row('2026-11-09')], html: () => heroOf(1), expect: ['hides none'] },
+  ];
+
   let bad = 0;
   for (const c of ruleCases) {
     const plan = planFor(c.rows, c.today ?? TODAY);
@@ -342,7 +381,25 @@ if (selftest) {
       console.log(`ok    planting "${c.name}" -> ${fails.find((f) => c.expect.every((e) => f.includes(e)))}`);
     }
   }
-  console.log(`check:schedule-window selftest — ${ruleCases.length + pageCases.length} cases, ${bad} wrong`);
+  for (const c of heroCases) {
+    const plan = planFor(c.snap, TODAY);
+    const fails = heroVerdict(c.html(), plan);
+    if (c.expect.length === 0 && fails.length === 0) {
+      console.log(`ok    ${c.name}`);
+    } else if (c.expect.length === 0) {
+      bad++;
+      console.log(`FAIL  "${c.name}" is supposed to pass but failed: ${fails[0]}`);
+    } else if (!fails.length) {
+      bad++;
+      console.log(`FAIL  planting "${c.name}" produced NO failure — the gate cannot go red there`);
+    } else if (!fails.some((f) => c.expect.some((e) => f.includes(e)))) {
+      bad++;
+      console.log(`FAIL  planting "${c.name}" failed, but not for the named reason: ${fails[0]} (wanted "${c.expect.join(' + ')}")`);
+    } else {
+      console.log(`ok    planting "${c.name}" -> ${fails.find((f) => c.expect.some((e) => f.includes(e)))}`);
+    }
+  }
+  console.log(`check:schedule-window selftest — ${ruleCases.length + pageCases.length + heroCases.length} cases, ${bad} wrong`);
   process.exit(bad ? 1 : 0);
 }
 
@@ -359,17 +416,21 @@ const plan = planFor(snap.events ?? [], today);
 
 const html = readFileSync(PAGE, 'utf8');
 const fails = verdict(html, plan, today);
+// The hero is the same rule read at the other end of the site: one date printed, the rest counted.
+const heroFails = existsSync(HERO_PAGE) ? heroVerdict(readFileSync(HERO_PAGE, 'utf8'), plan) : [];
+if (!existsSync(HERO_PAGE)) heroFails.push(`no hero page at ${HERO_PAGE} — the artifact is incomplete`);
 
 if (overlaid.length) {
   console.log(`note  the built page was built over an overlay: ${overlaid.join(', ')} (gitignored, src/content.local/)`);
 }
-if (fails.length) {
-  for (const f of fails) console.log(`FAIL  ${f}`);
-  console.log(`check:schedule-window: ${fails.length} failure(s) — page prints ${printedDates(html).length} rows; the window lists ${plan.shown.length} of ${plan.total} open dates (${today} + ${HORIZON_WEEKS} weeks = ${plan.horizonEnd}, cap ${MAX_ROWS})`);
+if (fails.length || heroFails.length) {
+  for (const f of [...fails, ...heroFails]) console.log(`FAIL  ${f}`);
+  console.log(`check:schedule-window: ${fails.length + heroFails.length} failure(s) — page prints ${printedDates(html).length} rows; the window lists ${plan.shown.length} of ${plan.total} open dates (${today} + ${HORIZON_WEEKS} weeks = ${plan.horizonEnd}, cap ${MAX_ROWS}); the hero card stacks ${plan.stack}`);
   process.exit(1);
 }
 console.log(
   `ok    /dates prints ${plan.shown.length} of ${plan.total} open dates ` +
   `(${today} + ${HORIZON_WEEKS} weeks = ${plan.horizonEnd}, cap ${MAX_ROWS}, ` +
-  `hidden ${plan.hiddenHorizon} past the horizon / ${plan.hiddenCap} inside it)`,
+  `hidden ${plan.hiddenHorizon} past the horizon / ${plan.hiddenCap} inside it) ` +
+  `— hero card prints 1 and stacks ${plan.stack}`,
 );

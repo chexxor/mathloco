@@ -1,0 +1,307 @@
+{
+  "_what_this_is": "MS44 (S119) — the sweep `scripts/check-section-scope.mjs` reads. One row per region of every built page, one register row per body paragraph painted inside it. copy-contract.json owns why a section exists (reader, goal, register); this file owns what may be painted in it. A paragraph with no row, a row the build no longer paints, or a paragraph whose registered subject is not its section's subject is a build failure.",
+  "_how_to_read_a_region_row": "tag + attrs find the element in the emitted artifact; subject is the one thing that section is about; rows are the paragraphs it paints, each registered to the subject it serves; truncates/overflow state where a list prints N of M and which affordance says what is behind it.",
+  "_why_subjects_are_single": "R1 (\"one subject per section\") is only decidable if a section names exactly one. Two sections may share a subject (\"the next meeting\" is the hero card's and the schedule band's); one section may not carry two.",
+  "regions": [
+    {
+      "page": "/",
+      "tag": "main",
+      "attrs": [["id", "main"]],
+      "region": "hero",
+      "subject": "the club and its next meeting",
+      "answersOnly": true,
+      "forbiddenSubjects": ["how a meeting works", "club history"],
+      "rows": [
+        { "needle": "minneapolis math club", "about": "the club and its next meeting", "source": "HeroSection.astro locator under the wordmark", "note": "R4: a name is a label, not an explanation, so it stays in the answer block." },
+        { "needle": "we meet around a table in a coffee shop or a brewery", "about": "the club and its next meeting", "source": "HeroSection.astro, lede", "note": "R9/D357 put this sentence above the meeting block so the page says what it is before it says come." },
+        { "needle": "nice to buy a drink or a snack for yourself at the venue", "about": "the club and its next meeting", "source": "src/content.json answerLines", "note": "R4: cost and belonging are answers, so they stay. Explanation does not." }
+      ]
+    },
+    {
+      "page": "/",
+      "tag": "div",
+      "attrs": [["data-event-card", null]],
+      "region": "hero meeting card",
+      "subject": "the next meeting",
+      "truncates": true,
+      "overflow": { "needle": "more dates", "control": "the stack line ends the card; its count is heroStackCount() from src/lib/event-window.mjs, never a typed number" },
+      "rows": [
+        { "needle": "next meeting: ", "about": "the next meeting", "source": "HeroSection.astro, computed from scheduleWindow()" },
+        { "needle": "angel food bakery, 8100 minnetonka boulevard", "about": "the next meeting", "source": "data/events.json venue field" },
+        { "needle": "saturdays at noon for a social, wednesdays at 6 pm", "about": "the next meeting", "source": "src/lib/cadence.mjs rhythm line" },
+        { "needle": "copied from the club’s own calendar", "about": "the next meeting", "source": "provenanceStamp() via copiedOn()", "note": "MS38 D447: the freshness stamp closes the block the way /dates closes its list." }
+      ]
+    },
+    {
+      "page": "/",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "what-we-take-up"]],
+      "region": "What we take up",
+      "subject": "threads the club takes up",
+      "truncates": true,
+      "overflow": { "needle": "the rest of the list", "control": "the control is the last element of the section (MS44 R2, priced by round 25's ctl-keyline row: 118x18 -> 159x32, +4px of section)" },
+      "rows": [
+        { "needle": "threads that are open in the club's chat", "about": "threads the club takes up", "source": "WhyJoinUs.astro" },
+        { "needle": "the whole list is on the chat page", "about": "threads the club takes up", "source": "WhyJoinUs.astro" }
+      ],
+      "movedOut": [
+        { "needle": "the club’s first year was 2019", "was": "the foot of this band", "now": "closing block", "why": "R1, the operator's 2026-11-26 walk item 3: club history is not a thread. check:section-scope fails the build if either fact reappears here." },
+        { "needle": "ask for the host", "was": "the foot of this band", "now": "closing block", "why": "same ruling; the band's goal row in copy-contract.json is about recognising a subject, not about who hosts." },
+        { "needle": "dates and places go up on the club’s meetup group", "was": "the foot of this band", "now": "the schedule band", "why": "the band that prints dates is the band that should say where dates are posted." }
+      ]
+    },
+    {
+      "page": "/",
+      "tag": "section",
+      "attrs": [["aria-label", "Plate from a public-domain mathematics book"]],
+      "region": "the plate",
+      "subject": "a page from a book the club reads",
+      "rows": []
+    },
+    {
+      "page": "/",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "when-we-meet"]],
+      "region": "When we meet",
+      "subject": "how a meeting works",
+      "rows": [
+        { "needle": "walk in, find a table, buy a coffee if you want one", "about": "how a meeting works", "source": "Schedule.astro compact card" },
+        { "needle": "bring nothing, prepare nothing", "about": "how a meeting works", "source": "Schedule.astro compact card" },
+        { "needle": "there is no syllabus, no reading list to keep up with", "about": "how a meeting works", "source": "src/content.json noSyllabus", "note": "MS44 §C step 1: this paragraph had no slot before 2026-11-27. Round 25 priced the move — in the hero it costs the hero 122px at 320 and 118px at 1240; in this card it costs 96px at 1240. R4 says the hero answers and does not explain, so the explanation came here." },
+        { "needle": "usually three to seven people at a table", "about": "how a meeting works", "source": "src/content.json turnout" },
+        { "needle": "dates and places go up on the club’s meetup group", "about": "how a meeting works", "source": "Schedule.astro", "note": "Re-homed from the threads band by MS44 R1." },
+        { "needle": "the club keeps its own discord server", "about": "how a meeting works", "source": "ctaSays('discord-server')", "note": "The conversation is part of how a meeting works; the invite line is its own standing sentence (S022)." }
+      ]
+    },
+    {
+      "page": "/",
+      "tag": "footer",
+      "attrs": [["class", "bg-ink text-band-text"]],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        { "needle": "add to a calendar: google, apple and outlook", "about": "the club in its own words", "source": "Footer.astro standing row" },
+        { "needle": "ask for the host", "about": "the club in its own words", "source": "src/content.json hostLine", "note": "MS44 §C step 2: re-homed from the threads band to the closing block, priced by the NYC Resistor precedent in roadmap-home-sections §D." },
+        { "needle": "the club’s first year was 2019", "about": "the club in its own words", "source": "src/content.json pastLine", "note": "Same move as hostLine." },
+        { "needle": "formerly the minneapolis mathematics book club", "about": "the club in its own words", "source": "Footer.astro colophon" },
+        { "needle": "meetup and discord are the platforms’ own names", "about": "the club in its own words", "source": "Footer.astro small print" },
+        { "needle": "© 2026 matheapolis", "about": "the club in its own words", "source": "Footer.astro colophon line", "note": "the mark line is the closing block speaking as itself, not a source claim." }
+      ]
+    },
+    {
+      "page": "/chat",
+      "tag": "main",
+      "attrs": [["id", "main"]],
+      "region": "chat intro",
+      "subject": "the chat",
+      "rows": [
+        { "needle": "the live channel, and the threads worth reading", "about": "the chat", "source": "pages/chat.astro" },
+        { "needle": "the club keeps its own discord server", "about": "the chat", "source": "ctaSays('discord-server')" },
+        { "needle": "no summary this week. our bot writes this section", "about": "the chat", "source": "HorizonBand empty state", "note": "Record 0024 found the empty-state defects in this band; the sentence is the designed empty state, not a hole." }
+      ]
+    },
+    {
+      "page": "/chat",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "threads-heading"]],
+      "region": "threads",
+      "subject": "threads the club takes up",
+      "rows": [
+        { "needle": "thirty-one threads the club is pulling on", "about": "threads the club takes up", "source": "src/lib/threads.mjs count" }
+      ]
+    },
+    {
+      "page": "/chat",
+      "tag": "footer",
+      "attrs": [["class", "bg-ink text-band-text"]],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        { "needle": "add to a calendar: google, apple and outlook", "about": "the club in its own words", "source": "Footer.astro" },
+        { "needle": "ask for the host", "about": "the club in its own words", "source": "src/content.json hostLine" },
+        { "needle": "the club’s first year was 2019", "about": "the club in its own words", "source": "src/content.json pastLine" },
+        { "needle": "formerly the minneapolis mathematics book club", "about": "the club in its own words", "source": "Footer.astro colophon" },
+        { "needle": "meetup and discord are the platforms’ own names", "about": "the club in its own words", "source": "Footer.astro small print" },
+        { "needle": "© 2026 matheapolis", "about": "the club in its own words", "source": "Footer.astro colophon line", "note": "the mark line is the closing block speaking as itself, not a source claim." }
+      ]
+    },
+    {
+      "page": "/dates",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "when-we-meet"]],
+      "region": "When we meet",
+      "subject": "the club's dates",
+      "rows": [
+        { "needle": "saturdays at noon for a social, wednesdays at 6 pm for a study session", "about": "the club's dates", "source": "Schedule.astro lede" },
+        { "needle": "12:00 pm – 1:00 pm central", "about": "the club's dates", "source": "EventRow.astro rail" },
+        { "needle": "angel food bakery, 8100 minnetonka boulevard", "about": "the club's dates", "source": "EventRow.astro copy" },
+        { "needle": "6:00 pm – 8:00 pm central", "about": "the club's dates", "source": "EventRow.astro rail" },
+        { "needle": "kowalski's market, 5327 lyndale avenue south", "about": "the club's dates", "source": "EventRow.astro copy" },
+        { "needle": "copied from the club’s own calendar", "about": "the club's dates", "source": "provenanceStamp()" },
+        { "needle": "no sign-up page for this date yet", "about": "the club's dates", "source": "SignUpLinksCluster empty state" },
+        { "needle": "the club's own public facebook group", "about": "the club's dates", "source": "SignUpLinksCluster" }
+      ]
+    },
+    {
+      "page": "/dates",
+      "tag": "footer",
+      "attrs": [["class", "bg-ink text-band-text"]],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        { "needle": "add to a calendar: google, apple and outlook", "about": "the club in its own words", "source": "Footer.astro" },
+        { "needle": "ask for the host", "about": "the club in its own words", "source": "src/content.json hostLine" },
+        { "needle": "the club’s first year was 2019", "about": "the club in its own words", "source": "src/content.json pastLine" },
+        { "needle": "formerly the minneapolis mathematics book club", "about": "the club in its own words", "source": "Footer.astro colophon" },
+        { "needle": "meetup and discord are the platforms’ own names", "about": "the club in its own words", "source": "Footer.astro small print" },
+        { "needle": "© 2026 matheapolis", "about": "the club in its own words", "source": "Footer.astro colophon line", "note": "the mark line is the closing block speaking as itself, not a source claim." }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "main",
+      "attrs": [["id", "main"]],
+      "region": "join intro",
+      "subject": "the ways in",
+      "rows": [
+        { "needle": "three ways in, and you only need one to start", "about": "the ways in", "source": "pages/join.astro lede" },
+        { "needle": "nice to buy a drink or a snack for yourself at the venue", "about": "the ways in", "source": "src/content.json answerLines" },
+        { "needle": "usually three to seven people at a table", "about": "the ways in", "source": "src/content.json turnout" }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "join-what-we-do"]],
+      "region": "What a meeting is",
+      "subject": "how a meeting works",
+      "rows": [
+        { "needle": "a social: an afternoon around a table at a bakery", "about": "how a meeting works", "source": "pages/join.astro" },
+        { "needle": "people bring textbooks, problem sets, and half-finished projects", "about": "how a meeting works", "source": "src/content.json studyShape" },
+        { "needle": "the dates page names the next one", "about": "how a meeting works", "source": "pages/join.astro" }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "join-rsvp"]],
+      "region": "Signing up",
+      "subject": "signing up for a date",
+      "rows": [
+        { "needle": "pick a date that works and sign up for that one", "about": "signing up for a date", "source": "pages/join.astro" },
+        { "needle": "the dates page lists each date and whatever the club has posted", "about": "signing up for a date", "source": "pages/join.astro" }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "join-chat"]],
+      "region": "The chat",
+      "subject": "the chat",
+      "rows": [
+        { "needle": "the people, on an ordinary day, in the club’s own discord server", "about": "the chat", "source": "pages/join.astro" }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "join-social"]],
+      "region": "The feeds",
+      "subject": "the club's feeds",
+      "rows": [
+        { "needle": "two feeds, if you’d rather not use meetup", "about": "the club's feeds", "source": "pages/join.astro" },
+        { "needle": "where the club announces dates, and keeps the rsvp list", "about": "the club's feeds", "source": "SignUpLinksCluster" },
+        { "needle": "the club's own public facebook group", "about": "the club's feeds", "source": "SignUpLinksCluster" }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "section",
+      "attrs": [["aria-labelledby", "first-meeting"]],
+      "region": "Your first meeting",
+      "subject": "how a meeting works",
+      "rows": [
+        { "needle": "walk in, find a table, buy a coffee if you want one", "about": "how a meeting works", "source": "pages/join.astro" },
+        { "needle": "nothing is expected of you. people work on what they brought", "about": "how a meeting works", "source": "pages/join.astro" },
+        { "needle": "want to ask something before you turn up", "about": "how a meeting works", "source": "pages/join.astro" }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "footer",
+      "attrs": [["class", "bg-ink text-band-text"]],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        { "needle": "add to a calendar: google, apple and outlook", "about": "the club in its own words", "source": "Footer.astro" },
+        { "needle": "ask for the host", "about": "the club in its own words", "source": "src/content.json hostLine" },
+        { "needle": "the club’s first year was 2019", "about": "the club in its own words", "source": "src/content.json pastLine" },
+        { "needle": "formerly the minneapolis mathematics book club", "about": "the club in its own words", "source": "Footer.astro colophon" },
+        { "needle": "meetup and discord are the platforms’ own names", "about": "the club in its own words", "source": "Footer.astro small print" },
+        { "needle": "© 2026 matheapolis", "about": "the club in its own words", "source": "Footer.astro colophon line", "note": "the mark line is the closing block speaking as itself, not a source claim." }
+      ]
+    },
+    {
+      "page": "/past",
+      "tag": "main",
+      "attrs": [["id", "main"]],
+      "region": "past intro",
+      "subject": "meetings that have finished",
+      "rows": [
+        { "needle": "every date on our own calendar that has finished", "about": "meetings that have finished", "source": "pages/past.astro" },
+        { "needle": "the club keeps its sessions on its own meetup group page", "about": "meetings that have finished", "source": "pages/past.astro" },
+        { "needle": "the dates still to come are the page of record", "about": "meetings that have finished", "source": "pages/past.astro" }
+      ]
+    },
+    {
+      "page": "/past",
+      "tag": "footer",
+      "attrs": [["class", "bg-ink text-band-text"]],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        { "needle": "add to a calendar: google, apple and outlook", "about": "the club in its own words", "source": "Footer.astro" },
+        { "needle": "ask for the host", "about": "the club in its own words", "source": "src/content.json hostLine" },
+        { "needle": "the club’s first year was 2019", "about": "the club in its own words", "source": "src/content.json pastLine" },
+        { "needle": "formerly the minneapolis mathematics book club", "about": "the club in its own words", "source": "Footer.astro colophon" },
+        { "needle": "meetup and discord are the platforms’ own names", "about": "the club in its own words", "source": "Footer.astro small print" },
+        { "needle": "© 2026 matheapolis", "about": "the club in its own words", "source": "Footer.astro colophon line", "note": "the mark line is the closing block speaking as itself, not a source claim." }
+      ]
+    },
+    {
+      "page": "/404",
+      "tag": "main",
+      "attrs": [["id", "main"]],
+      "region": "not-found intro",
+      "subject": "where to go when a link is dead",
+      "rows": [
+        { "needle": "the link may be old, or the address may have a typo", "about": "where to go when a link is dead", "source": "pages/404.astro" },
+        { "needle": "looking for a specific meetup", "about": "where to go when a link is dead", "source": "pages/404.astro" }
+      ]
+    },
+    {
+      "page": "/404",
+      "tag": "footer",
+      "attrs": [["class", "bg-ink text-band-text"]],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        { "needle": "add to a calendar: google, apple and outlook", "about": "the club in its own words", "source": "Footer.astro" },
+        { "needle": "ask for the host", "about": "the club in its own words", "source": "src/content.json hostLine" },
+        { "needle": "the club’s first year was 2019", "about": "the club in its own words", "source": "src/content.json pastLine" },
+        { "needle": "formerly the minneapolis mathematics book club", "about": "the club in its own words", "source": "Footer.astro colophon" },
+        { "needle": "meetup and discord are the platforms’ own names", "about": "the club in its own words", "source": "Footer.astro small print" },
+        { "needle": "© 2026 matheapolis", "about": "the club in its own words", "source": "Footer.astro colophon line", "note": "the mark line is the closing block speaking as itself, not a source claim." }
+      ]
+    }
+  ],
+  "exemptions": [
+    {
+      "page": "/past",
+      "attr": "data-surface",
+      "value": "past-row",
+      "why": "A past row is a bare date and a name on one line: there is nothing to attend, nothing to sign up for, and no copy zone. R3 rules the two-zone grammar on surfaces that present an event; a finished date is not one.",
+      "trigger": "The day a past row carries a venue, a link or a photograph, it takes data-event-rail and data-event-copy and this exemption is deleted."
+    }
+  ]
+}

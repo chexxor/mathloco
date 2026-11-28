@@ -228,6 +228,22 @@ button:focus-visible {
   --font-body: "PT Serif", ui-serif, Georgia, serif;
 }
 
+/* ---- MS44 (S119, R3, the operator's 2026-11-26 walk): the hero event card's stack offset. The offset is a
+   TOKEN here rather than a bracket value in markup because the pile is one decision with two plates: if the
+   step changes, both plates move together and `check:scale` still sees nothing off the ladder (the plates
+   themselves take `border-rule`, `rounded-card` and `bg-tint` from utilities, all already ratified). One step
+   of the 4px grid (8px) is the smallest step that reads as an offset at 320 — round 25 measured the peeking
+   plate at 252x18px with this offset @measured 2026-11-27 by `npm run round25`
+   (design/grill/round25/report.json, row `stack-peek`). `check:section-scope` is the gate that proves the
+   plates are attached to the card and not floating free. ---- */
+.event-stack__plate {
+  margin-top: calc(-1 * var(--spacing) * 2);
+  margin-left: var(--spacing);
+}
+.event-stack__plate-2 {
+  margin-left: calc(var(--spacing) * 3);
+}
+
 /* ---- MS35 (S068): the reduced-motion guard, and `npm run check:reduced-motion` is what keeps it true.
    DESIGN.md's Motion section mandates it - "Always guard animation with `prefers-reduced-motion: reduce` -
    and a guard inside a comment does not count" - and until this round the mandate existed only as the prose

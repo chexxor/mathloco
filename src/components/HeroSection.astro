@@ -4,7 +4,7 @@ import PhotoSlot from './PhotoSlot.astro';
 import config from '../config.json';
 import { content, value, answers, upcoming, formatDate, timeSpan, copiedOn } from '../lib/content.ts';
 import { todayIn, snapshot } from '../lib/events.mjs';
-import { scheduleWindow } from '../lib/event-window.mjs';
+import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // The rhythm is generated from the rows this build publishes, by the same module the schedule surfaces use,
 // so there is no hand-written cadence sentence to go stale (D383).
 import { rhythmSentence } from '../lib/rhythm.mjs';
@@ -137,6 +137,12 @@ const rhythm = rhythmSentence(snapshot.events);
 // schedule." — is deleted in `Schedule.astro`, not reworded: a page that says where the answer is, instead of
 // what the answer is, has not answered.
 const nextMeeting = scheduleWindow(upcoming(), todayIn()).shown[0] ?? null;
+// MS44 (S119, R3): how many dates the card is NOT printing. One call to `heroStackCount` — the same
+// `scheduleWindow` the nav chip and `/dates` use — so the pile under the card cannot disagree with the list
+// behind it, and `scripts/check-section-scope.mjs` re-computes it from `data/events.json` to prove the digits
+// in the markup were derived rather than typed (@measured 2026-11-27: shown 3, hiddenHorizon 0, hiddenCap 0
+// -> 2).
+const stackCount = heroStackCount(upcoming(), todayIn());
 // MS38 (2026-11-19, D447): the hero's date carries the SAME freshness the page of record carries, so a visitor
 // reads it as data the club re-reads rather than as a sentence this page typed. `copiedOn()` is D232's rule --
 // the stamp is the feed's own `source.fetchedAt`, the value every published `DTSTAMP` in `/events.ics` derives
@@ -282,10 +288,36 @@ const heroLabel = signUpFor
         the `w-full` step and the `data-rsvp-date` handle are the hero's own. The idiom is the id and the declared
         block, which the gate reads off the artifact - not the component. */}
       <div data-cta-block={`${signUpFor?.cta ?? 'join-page'} dates-page`}>
+      {/* MS44 (S119, R3 — the operator's 2026-11-26 walk: "make the 'Next meeting' block on the root page look
+          more like a calendar event, and bring back that stack of cards look to show that there are more events
+          that they can view"). The block was three prose paragraphs; a visitor read a sentence, not an event.
+          It now carries the SAME two-zone grammar `/dates` rows already carry — `data-event-rail` before
+          `data-event-copy` — so the hero and the list speak one language, and `scripts/check-section-scope.mjs`
+          rule R3 reads that order off the built bytes instead of trusting this comment.
+          What it costs, priced rather than asserted @measured 2026-11-27 by `npm run round25`
+          (design/grill/round25/report.json, rows `card-plate` and `stack-both`, Firefox, Linux native):
+          the block goes 261 -> 367px at 320 (+106), 189 -> 311 at 390 (+122), 165 -> 247 at 640 and 1240 (+82);
+          the stack line adds 34px on top of the card at every width. The card takes the SAME construction a
+          `/dates` row already has - `rounded-card` + `inset-shadow-rule`, no fill (EventRow.astro:157) - for two
+          reasons that are rules, not taste: DESIGN.md bans a `border` as a keyline outright (a border adds 2px
+          and breaks the control-height arithmetic, D98), and `check:render` rule 4 fails a painted border
+          keyline on sight. The box is deliberately UNFILLED: a ring has two neighbours (DESIGN.md, D149-3c),
+          and an unfilled box on the paper page has paper on both sides of the ring (3.66/3.66), while a
+          `bg-panel` box here would put panel inside and paper outside - a straddle, and the fix D149-3c names
+          is the placement, not the number. */}
       {nextMeeting && (
-        <div data-surface="next-meeting" data-date={nextMeeting.date} class="mt-6 sm:mt-8 max-w-measure">
-          <p class="tabular-nums"><time datetime={nextMeeting.date}><span class="text-label text-ink-3">Next meeting: {formatDate(nextMeeting.date, 'wide')} · {timeSpan(nextMeeting)} Central</span></time></p>
-          {nextMeeting.venue && <p class="mt-1 text-body leading-prose text-ink-2 font-body">{nextMeeting.venue}</p>}
+        <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card class="mt-6 sm:mt-8 max-w-measure">
+          <div class="rounded-card inset-shadow-rule px-4 py-4 flex flex-col sm:flex-row gap-6 items-start">
+          {/* The rail is the date, in the register the site already uses for a date (text-label, ink-3,
+                tabular-nums), and the `<time>` inside it is what `check:row-geometry`'s `row-date-not-time`
+                rule insists on for a row. It is `shrink-0` so the copy zone cannot squeeze the date away at 320:
+                round 25 measured the two zones stacking as columns below `sm` precisely because a fixed row
+                squeezed the copy to 96px of width at the floor. */}
+            <div data-event-rail class="shrink-0">
+              <p class="tabular-nums"><time datetime={nextMeeting.date}><span class="text-label text-ink-3">Next meeting: {formatDate(nextMeeting.date, 'wide')} · {timeSpan(nextMeeting)} Central</span></time></p>
+            </div>
+            <div data-event-copy class="min-w-0 flex-1">
+              {nextMeeting.venue && <p class="text-body leading-prose text-ink-2 font-body">{nextMeeting.venue}</p>}
           {/* Round-6 review, Home/Add and "this week" item 2 (D383): the rhythm sits here, beside the date,
               because a rhythm is only useful next to a date a visitor can act on. It is generated from the
               rows the calendar publishes, so it cannot name a cadence the club stopped keeping. The review's
@@ -306,7 +338,34 @@ const heroLabel = signUpFor
               S073 rather than reworded to satisfy a detector (D432's precedent, and the pair already in that file
               for `/dates`'s own two surfaces). `copied` is null only when no source is wired, in which case there
               is no read to name and no line -- the empty state belongs to `/dates`, which owns the calendar. */}
-          {copied && <p class="mt-1 text-label text-ink-3 tabular-nums">Copied from the club’s own calendar {copied}</p>}
+              {copied && <p class="mt-1 text-label text-ink-3 tabular-nums">Copied from the club’s own calendar {copied}</p>}
+            </div>
+          </div>
+          {/* The stack. Two offset plates peek out under the card and the line beside them says how many dates
+              the card is not printing. The count is `heroStackCount()` from `src/lib/event-window.mjs` — the
+              same module `check:schedule-window` and the ICS feed read — never a number typed into markup, and
+              `check:schedule-window` re-derives the painted digits from that function on the built hero, so a
+              stale "2" fails the build (its selftest plants exactly that). The plates are `aria-hidden`: they are the visual half of a fact the line
+              already states in words, and a screen reader hearing "2 more dates" does not need a pile announced
+              twice (the same reasoning that keeps the leaf in an event row aria-hidden, D327).
+              The pointer is control-weighted (rounded-control + inset-shadow-rule + the label register) and it
+              ENDS the card, which is R2's requirement for any affordance that says "there is more behind this".
+              Its href and id are the registry's `dates-page`, the same pair `check:cta-context` checks, and it
+              sits inside the block this div already declares for that destination. */}
+          {stackCount > 0 && (
+            <div data-event-stack class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+              {Math.min(stackCount, 2) >= 1 && <div class="event-stack__plate rounded-card inset-shadow-rule py-2" aria-hidden="true"></div>}
+              {Math.min(stackCount, 2) >= 2 && <div class="event-stack__plate event-stack__plate-2 rounded-card inset-shadow-rule py-2" aria-hidden="true"></div>}
+              <a
+                href="/dates"
+                data-cta="dates-page"
+                data-control="secondary"
+                class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+              >
+                {stackCount} more {stackCount === 1 ? 'date' : 'dates'} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          )}
         </div>
       )}
 
@@ -396,13 +455,16 @@ const heroLabel = signUpFor
           in `src/content.json` behind it**: `node design/frame-words.mjs` prints its "curious" as the only frame word
           in the artifact with no slot at all. It is also the only sentence any artifact uses to decline q06 ("what is
           the club's current focus?"), so removing it is a reader-facing act, not a cleanup — `git log -S` on this file
-          and `node design/visitor-questions.mjs` are the two probes that price it. */}
-      <p
-        class='mt-3 text-lede leading-prose text-ink-2 sm:mt-6 font-body'
-      >
-        There is no syllabus, no reading list to keep up with, and no current focus. Nobody sets an agenda.
-        People bring what they are curious about, and the conversation runs in the club's chat.
-      </p>
+          and `node design/visitor-questions.mjs` are the two probes that price it.
+          **MS44 (2026-11-27) closes that debt in one act, two ways.** The paragraph is gone from the hero and
+          the words now live in a slot: `src/content.json`'s `noSyllabus`, with `source`, `asOf` and a
+          `correction` path, painted in the "How it works" card (`src/components/Schedule.astro`). Ruling R4
+          of `.notes/roadmap-home-sections.md` §B is the reason — "the top block answers, it does not explain" —
+          and `scripts/check-section-scope.mjs` is the instrument that keeps it true: an unregistered paragraph
+          in a named section is a finding. R1 is why it went to "How it works" rather than to "What we take up":
+          that band's subject is the threads, and a paragraph about what a meeting is not belongs with the
+          sentences that say what one is. Nothing was reworded; `node design/frame-words.mjs` now finds a slot
+          behind "curious" @measured 2026-11-27 by `npm run round25` (design/grill/round25/report.json). */}
 
       {/* Round-6 review, Home/Remove (D381): the refusal paragraph the round-5 read put here is gone. The two
           questions it declined to answer are answered above, in the hero, next to the date. `node

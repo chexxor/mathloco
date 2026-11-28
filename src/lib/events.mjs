@@ -15,7 +15,7 @@ import tracked from '../../data/events.json';
 // them instead of against a copy of them (the same split `ics-data.mjs` makes for the feed). Re-exported here so
 // every existing importer keeps importing one module.
 import { isUpcoming, todayInZone } from './event-window.mjs';
-export { addDays, HORIZON_WEEKS, MAX_ROWS, scheduleWindow } from './event-window.mjs';
+export { addDays, HORIZON_WEEKS, MAX_ROWS, scheduleWindow, heroStackCount } from './event-window.mjs';
 // The published-name vocabulary lives with the grouping rules, so one module decides both which rows are
 // one meeting and what that meeting is called on the page (D339, round-4 read §3 D-C). It reaches the page
 // through `event-item.mjs`, which imports it directly.

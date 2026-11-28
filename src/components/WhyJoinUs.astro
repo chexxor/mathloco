@@ -154,25 +154,32 @@ const rest = items.length - shown.length;
         // grounded by the artifact, not by a seat: every name in the archive on /chat is an entry the harvester read
         // out of the club's channels and the operator signed one at a time (D461, D464). The link's own words and the
         // `the rest of the list` coupling `scripts/check-threads.mjs` pins are unchanged.
-        <p class="mt-4 max-w-measure text-body leading-prose text-ink-2 font-body" data-cta-block="chat-page">
-          The whole list is on the chat page, and every name there is one the club has actually talked about.{' '}
+        // MS44 (S119, R2 - the operator's 2026-11-26 walk: "make the 'What we take up' list's link/action to view
+        // more topics appear more prominently. Right now it is tiny and it's not clear that that is the end of the
+        // section"). Two measurements made the change decidable @measured 2026-11-27 by `npm run round25`
+        // (design/grill/round25/report.json, rows `shipped`, `ctl-inline`, `ctl-keyline`, `ctl-block`, Firefox,
+        // Linux native):
+        //   - the shipped link is 118x18px at 390, 640 and 1240 - an 18px tap target against DESIGN.md's 32px floor;
+        //   - it sits 3rd of 7 children, and the section ENDS with the Meetup sentence, not with the list's exit;
+        //   - the keyline control measures 159x32px at every width and costs the section +4px of height
+        //     (1318 -> 1322 at 320, 1228x667 -> 671 at 1240); the full-width block costs +16px to +48px.
+        // The keyline row is the pick: it reaches the 32px floor, it takes the treatment DESIGN.md already rules
+        // for a control (`rounded-control` + `inset-shadow-rule` + the label register), and it is 3x cheaper in
+        // page height than the button-shaped one. The words and the href are untouched - `check:threads` pins
+        // `the rest of the list` and `/chat#threads`, and nothing here is allowed to rename them.
+        <div class="mt-4 max-w-measure flex flex-wrap items-center gap-x-4 gap-y-2" data-cta-block="chat-page">
+          <p class="text-body leading-prose text-ink-2 font-body">
+            The whole list is on the chat page, and every name there is one the club has actually talked about.
+          </p>
           <a
             href="/chat#threads"
             data-cta="chat-page"
-            class="text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            data-control="secondary"
+            class="inline-flex items-center gap-2 px-8 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
           >
             the rest of the list <span aria-hidden="true">→</span>
           </a>
-        </p>
-      )}
-      {/* Round-8 review, Home/Add: the two sentences the review asked for after the list, both from
-          slots above. They sit after the pointer, not before it, so the list and its rest-link stay
-          one node (S042) and what a reader meets last is a human, not another exit. */}
-      {hostLine && (
-        <p class="mt-4 max-w-measure text-body leading-prose text-ink-2 font-body">{hostLine}</p>
-      )}
-      {pastLine && (
-        <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">{pastLine}</p>
+        </div>
       )}
       </>
     )}
@@ -221,24 +228,21 @@ const rest = items.length - shown.length;
         they have decided, where it sits beside the two things the club does rather than at the end of the page.
         If the MS32 photograph ever ships, the reviewer's own condition makes the sentence unnecessary, and the
         row in the reply doc records that trigger. */}
-    {/* Round-6 review (2026-11-16), Home/Revise terminology (D386): "Four names for one page on one screen.
-        Pick `dates` everywhere, matching the nav chip." The standing row used to call this page `the schedule`
-        while the chip above it said `Dates`; the sentence now drops the name rather than coining a fifth one,
-        because the thing it states is about the dates the page prints, not about the page's label. `check:naming`'s
-        alias census over the built artifact prints 0 prose aliases for `/dates` after this (see the reply doc). */}
-    {/* MS41 (S090): this inline path out is an action, so its sentence is declared as its block, and the label now
-        says what it is a path to - the club's standing **group**, the same words `signUpPaths()` prints in the
-        standing row and `check:join-page` pins on `/join`. The bare platform name was one of the controls the
-        research counted: the sentence around it never named the kind of thing a visitor joins (D467). */}
-    <p class="mt-2 max-w-measure text-body leading-prose text-ink-2 font-body" data-cta-block="meetup-group">
-      Dates and places go up on{' '}
-      <a
-        class="underline hover:text-accent"
-        href={config.URLs.meetupGroup}
-        data-cta="meetup-group"
-        target="_blank"
-        rel="noopener noreferrer"
-      >the club’s Meetup group<span class="sr-only">{newTabQualifier('the club’s Meetup group', PLATFORMS.meetup)}</span></a>, and every date we list links to the page the club posts its sign-up on.
-    </p>
+    {/* MS44 (S119, R1 - "the root page has mixed concerns in the 'What we take up' block - it also has club
+        history/facts (the club's first year was 2019), which does not match that section"). Two paragraphs left
+        this band: the host sentence and the first-year sentence, which now sit in the page's closing block
+        (`src/components/Footer.astro`), and the Meetup sentence, which is about dates and now sits with the
+        schedule band that owns dates (`src/components/Schedule.astro`). The band's own copy-contract goal -
+        "recognise at least one subject as something they would want to think about, and they know the chat is
+        where a thread lives" - is served by the lede above and the list below it; nothing else in the section
+        serves it, and `scripts/check-section-scope.mjs` is the gate that keeps that true rather than a note
+        in this comment. Round 25 priced the move: the section goes 1318px -> 1206px tall at 320 and
+        1228x667 -> 1228x583 at 1240 @measured 2026-11-27 by `npm run round25` (row `facts-footer`). */}
+    {/* MS44 (S119, R1 — the paragraph this comment used to introduce is no longer here. Its whole text, with
+       the D273 and D386 reasoning attached to it, now sits in the schedule band (`src/components/Schedule.astro`),
+       the section that owns dates. A band about what the club takes up should not end with a sentence about
+       where dates are posted: that is the "mixed concerns" defect the operator named on 2026-11-26, and
+       `scripts/check-section-scope.mjs` registers every paragraph in this section against the section's subject,
+       so a sentence about dates coming back here is a build failure, not a taste disagreement. */}
   </div>
 </section>

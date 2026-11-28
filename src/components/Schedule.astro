@@ -228,6 +228,12 @@ if (beyondWindow) {
 // `scripts/check-rsvp-page.mjs`'s headcount rule now requires (D265, D385). `venues` and `membership` keep
 // their slots and their sources; they simply stop being painted on `/`.
 const turnout = value(content.turnout);
+// MS44 (2026-11-27 walk, §A item 4 / §C step 1): the syllabus paragraph left the hero for this card. It is a
+// slot, not markup — `src/content.json`'s `noSyllabus` — because D415's rule is that a claim about the club
+// ships with a source, an `asOf` and a correction path, and only a slot can carry those. `const noSyllabus`
+// keeps the empty-slot case honest: `value()` returns null for a hole, so the paragraph disappears rather than
+// painting a bracket.
+const noSyllabus = value(content.noSyllabus);
 
 // D117: a path needs a page, and it has one now, so the compact band may point at it. The path moved from
 // `/schedule` to `/dates` under D373 (the round-5 read's Batch D: the nav, the band and the page's own h1 all
@@ -525,6 +531,16 @@ const lede = compact
                 <div class="mt-2 space-y-3 text-body leading-prose text-ink-2 font-body">
                   <p>Walk in, find a table, buy a coffee if you want one — that is the rent.</p>
                   <p>Bring nothing, prepare nothing, and bring a question if you have one.</p>
+                  {/* MS44 (R1, R4): the card's subject is what a meeting is, and the two sentences above say
+                      what you bring and what it costs. The paragraph below says what a meeting is *not* — no
+                      syllabus, no agenda — which is the same subject told from the other side. It came here from
+                      the hero, where `check:section-scope`'s R4 counts it as explanation in the answer block,
+                      and it arrived with a slot behind it (`src/content.json`'s `noSyllabus`) for the same reason
+                      `turnout` has one: D415. The words are the ones the site has printed since 2026-11-02.
+                      It is painted on both surfaces, not only the compact band: `/dates`'s "Dates" section carries
+                      this same card, so one card states one thing on both pages rather than the homepage
+                      carrying a claim the calendar page does not. */}
+                  {noSyllabus && <p>{noSyllabus}</p>}
                   {turnout && <p>{turnout}</p>}
                 </div>
               </div>
@@ -552,6 +568,25 @@ const lede = compact
               with content rather than with navigation. D139's one-primary rule is untouched: these are inline
               links, not controls. The empty-state branch keeps its links where they were, because there the notice
               IS the content. */}
+          {/* MS44 (S119, R1) — this sentence lived in the threads band until 2026-11-27. It is about where
+              dates are posted, and the band that prints dates is the one that should say it; `check:section-scope`
+              registers every paragraph against its section's subject, so a dates sentence in a section about
+              threads is now a build failure rather than a style note. The words are the ones the site has printed
+              since round 6 (D273 took the sign-up claim out of it, D386 took the page name out of it) and the
+              label MS41 gave it (the standing **group**) is unchanged, so `check:cta-context`, `check:rsvp-page`
+              and `check:naming` read the same map as before. It paints on the compact band and the full band
+              alike: `/dates` prints this same card, so one sentence states one fact on both surfaces instead of
+              the homepage carrying a claim the calendar page does not. */}
+          <p class="mt-2 max-w-measure text-body leading-prose text-ink-2 font-body" data-cta-block="meetup-group">
+            Dates and places go up on{' '}
+            <a
+              class="underline hover:text-accent"
+              href={config.URLs.meetupGroup}
+              data-cta="meetup-group"
+              target="_blank"
+              rel="noopener noreferrer"
+            >the club’s Meetup group<span class="sr-only">{newTabQualifier('the club’s Meetup group', PLATFORMS.meetup)}</span></a>, and every date we list links to the page the club posts its sign-up on.
+          </p>
           {items.length > 0 && (
             <div class="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
               {hidden > 0 && (

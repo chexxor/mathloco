@@ -142,6 +142,14 @@ export type Content = {
    * (its DATE_TEXT wants a month name or an ISO date), so it adds no date string to the ruled set (D449).
    */
   pastLine: Slot;
+  /**
+   * MS44 (S119, the operator's 2026-11-26 walk, §A item 4): "There is no syllabus...". It moved from the hero
+   * to the "How it works" card because R4 says the hero answers and this paragraph explains, and it is a SLOT
+   * rather than markup because D415 requires a claim about the club to carry a source, an `asOf` and a
+   * correction path - three fields only a slot can hold. `check:census-rows` counts it as a painted row, so a
+   * hole here is a visible hole rather than a silent one.
+   */
+  noSyllabus: Slot;
   photos: { placeholders: boolean };
 };
 

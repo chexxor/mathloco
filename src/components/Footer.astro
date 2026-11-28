@@ -2,6 +2,7 @@
 import config from '../config.json';
 import { PLATFORMS } from '../lib/rsvp.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
+import { content, value } from '../lib/content.ts';
 
 // The band is the site's EXIT, so it answers the three things a visitor asks at the bottom of a page:
 // where do I go next, who is this, and when was this written. What used to sit here was a slogan
@@ -28,6 +29,10 @@ import { newTabQualifier } from '../lib/links.mjs';
 // standing row that repeated one of them is now a defect the gate reads off the built bytes instead of a
 // page with the same URL painted twice.
 const year = new Date().getFullYear();
+// MS44 (S119, R1): the club's two standing facts, read from the same slots the threads band used to paint.
+// `value()` is the hole-guard — a null slot renders nothing rather than a bracket (D415, record 0010).
+const hostLine = value(content.hostLine);
+const pastLine = value(content.pastLine);
 ---
 
 <footer class="bg-ink text-band-text">
@@ -154,6 +159,24 @@ const year = new Date().getFullYear();
       </a>
     </p>
 
+    <!-- MS44 (S119, R1 — the operator's 2026-11-26 walk: "the root page has mixed concerns in the 'What we take
+         up' block — it also has club history/facts (the club's first year was 2019), which does not match that
+         section"). Both sentences are `src/content.json` slots (`hostLine`, `pastLine`), so the move is a change
+     of home, not of wording, and each keeps the `source` / `asOf` / `correction` triple D415 requires of a
+     granted claim. Why the closing block rather than a new section: the precedent the roadmap §C.2 prices is
+     NYC Resistor's page, where the club's facts — what it is, where it is, how to talk to it — live in the
+     block that closes the page, and the body is the feed. That is exactly what this band already is: identity,
+     place, the feed's own sentence, the small print. Putting the facts here means every route a visitor lands on
+     ends with the same two standing facts, which is why they are `text-micro` with the colophon rather than a
+     paragraph competing with the exits above. `check:section-scope` registers both sentences against this band's
+     subject ("the club itself") and fails the build if either is painted anywhere else.
+     `value()` returns null for an empty slot, so a cleared slot paints no line and no hole (record 0010). -->
+    {(hostLine || pastLine) && (
+      <div class="mt-6 max-w-measure">
+        {hostLine && <p class="text-micro leading-prose">{hostLine}</p>}
+        {pastLine && <p class="mt-1 text-micro leading-prose">{pastLine}</p>}
+      </div>
+    )}
     <!-- Small print carries the place and the date, and nothing else: no frequency claim (D92), and the
          old "All rights reserved" boilerplate is gone with the rest of the old band. -->
     <p class="mt-6 text-micro">Minneapolis, Minnesota</p>

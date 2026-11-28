@@ -1,0 +1,426 @@
+#!/usr/bin/env node
+// check:section-scope — every paragraph on every built page belongs to the section that paints it.
+//
+//   npm run check:section-scope                 # over dist/client
+//   node scripts/check-section-scope.mjs --dump # print every recorded region and every paragraph it paints
+//   npm run check:section-scope:selftest        # plant each defect the rule exists to catch
+//
+// WHY THIS GATE EXISTS (MS44, S119, the operator's walk of 2026-11-26). Four defects were named in one
+// breath: the hero's meeting block reads as prose rather than as an event; the "view more" action is an 18px
+// inline clause buried mid-paragraph so the section does not end where the list ends; the topics band carries
+// club history that has nothing to do with topics; and the "There is no syllabus..." paragraph sits in the
+// hero, which is the answer block, not the explanation block. Each of those is a claim about WHICH SENTENCE
+// IS PAINTED IN WHICH BOX, and this repo has learned (D301, "a part that reports is not a part that gates")
+// that a claim of that kind lives in prose until a gate can fire on it. Round 25 priced the alternatives
+// (design/grill/round25/report.json); this file is the half that stops the chosen shape rotting back.
+//
+// THE FOUR RULES (§B of .notes/roadmap-home-sections.md):
+//   R1 one subject per section. Every region names a `subject`; every paragraph painted inside it is
+//      registered in design/section-scope.json with an `about`. An unregistered paragraph, or one registered
+//      to a subject other than its section's, is a finding. A `<section>` or `<footer>` the record has no row
+//      for is a finding too — coverage is measured, not assumed.
+//   R2 a truncation ends its section. Where a region declares `truncates: true`, the overflow affordance must
+//      carry control weight (`rounded-control`, an `inset-shadow-*` ring, or a `data-control` attribute — not
+//      an inline underlined clause) and sit in the region's LAST child element.
+//   R3 a printed date is an event, not a sentence. Every element carrying `data-event-card`,
+//      `data-surface="row"` or `data-surface="next-meeting"` must contain a `data-event-rail` before a
+//      `data-event-copy`. The hero card and the `/dates` rows then speak one grammar.
+//   R4 the top block answers, it does not explain. Encoded through R1: a paragraph in the hero whose `about`
+//      is not the hero's subject is a finding, so "how it works" prose cannot creep back into the answer block.
+//
+// WHAT IT DOES NOT DO. It does not write copy or judge voice — that is `design/copy-contract.json` (reader,
+// goal, register). This record owns WHAT MAY BE PAINTED IN A SECTION; copy-contract owns WHY THE SECTION
+// EXISTS. One rule, one home (S015).
+//
+// Exemptions are declared, not implicit: `scope.exemptions` names surfaces that carry a date without the
+// card grammar, each with the trigger that would end the exemption. An exemption that matches nothing on the
+// artifact is itself a finding — `check:cta-context` and `check:ext-links` both learned that a vacuous
+// exclusion reads as a green light (D118).
+//
+// The verdict is a pure function over [{page, html}] and the parsed record, so the selftest plants defects
+// with no build and no disk (D118).
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { emittedRoutes } from '../design/emitted-routes.mjs';
+
+const args = process.argv.slice(2);
+const selftest = args.includes('--selftest');
+const dump = args.includes('--dump');
+const distIdx = args.indexOf('--dist');
+const DIST = distIdx < 0 ? resolve('dist/client') : resolve(args[distIdx + 1]);
+const SCOPE_PATH = args.includes('--scope') ? resolve(args[args.indexOf('--scope') + 1]) : resolve('design/section-scope.json');
+
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+
+/**
+ * A stack-based walk: [{tag, attrs, open, close, parent}] for every element in document order, each carrying
+ * its enclosing element. Script and style bodies are blanked first — a JS bundle can contain a character that
+ * looks like a tag, and a paragraph is markup, not code (the same line `check:scale` draws when it strips
+ * comments before scanning).
+ */
+export function elements(html) {
+  const clean = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '<script></script>')
+    .replace(/<style[\s\S]*?<\/style>/gi, '<style></style>');
+  const out = [];
+  const stack = [];
+  const re = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)([^>]*)>/g;
+  let m;
+  while ((m = re.exec(clean)) !== null) {
+    const closing = m[1] === '/';
+    const tag = m[2].toLowerCase();
+    const attrs = m[3].trim();
+    if (VOID.has(tag) || attrs.endsWith('/')) {
+      out.push({ tag, attrs, open: m.index, close: m.index + m[0].length, parent: stack[stack.length - 1] ?? null });
+      continue;
+    }
+    if (closing) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].tag === tag) {
+          stack[i].close = m.index + m[0].length;
+          stack.splice(i, 1);
+          break;
+        }
+      }
+    } else {
+      const el = { tag, attrs, open: m.index, close: -1, parent: stack[stack.length - 1] ?? null };
+      out.push(el);
+      stack.push(el);
+    }
+  }
+  for (const el of stack) el.close = el.open;
+  out.sort((a, b) => a.open - b.open);
+  return { els: out, clean };
+}
+
+// A bare attribute (`data-event-card`, as Astro paints it) is matched by `null` in the record.
+const hasAttr = (attrs, name, value) =>
+  value === null || value === undefined
+    ? new RegExp(`\\b${name}\\b`, 'i').test(attrs)
+    : new RegExp(`\\b${name}\\s*=\\s*(["'])${value}\\1`, 'i').test(attrs);
+
+const classList = (attrs) => {
+  const m = attrs.match(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+  return m ? (m[1] ?? m[2] ?? '').split(/\s+/).filter(Boolean) : [];
+};
+// Entities are decoded before matching so a record row can read "the club's chat" and still match the
+// artifact's `the club&#39;s chat`; a needle written in escaped form is how a record quietly stops matching.
+const decode = (s) => s.replace(/&#(?:([0-9]+)|x([0-9a-f]+));/gi, (_m, d, h) => String.fromCodePoint(parseInt(d || h, d ? 10 : 16)))
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const norm = (s) => decode(String(s ?? ''))
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/[\u2018\u2019]/g, "'")   // a copy edit that flips a curly apostrophe is not a scope change
+  .replace(/[\u201C\u201D]/g, '"')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .toLowerCase();
+
+/** DESIGN.md's control treatment: a rounded control, an inset ring, or an element declaring itself a control. */
+const controlWeight = (attrs) =>
+  classList(attrs).some((c) => c === 'rounded-control' || c.startsWith('inset-shadow-')) || hasAttr(attrs, 'data-control');
+
+const childrenOf = (els, el) => els.filter((e) => e.parent === el);
+const isDateSurface = (attrs) =>
+  hasAttr(attrs, 'data-event-card') || hasAttr(attrs, 'data-surface', 'row') || hasAttr(attrs, 'data-surface', 'next-meeting');
+
+/**
+ * Pure verdict. Returns {fails, info}. `info` is the census the run prints (regions, paragraphs, rows).
+ */
+export function scopeFindings(pages, scope) {
+  const fails = [];
+  const info = [];
+  for (const { page, html } of pages) {
+    const { els, clean } = elements(html);
+    const declared = [];
+    for (const r of (scope.regions ?? []).filter((x) => x.page === page)) {
+      const hit = els.find((e) => e.tag === r.tag && (r.attrs ?? []).every(([k, v]) => hasAttr(e.attrs, k, v)));
+      if (!hit) {
+        fails.push({
+          rule: 'R1-region-missing', page, region: r.region,
+          msg: `the record names region "${r.region}" on ${page} as <${r.tag} ${(r.attrs ?? []).map(([k, v]) => `${k}="${v}"`).join(' ')}>, and the artifact has no such element`,
+        });
+        continue;
+      }
+      declared.push({ ...r, el: hit });
+    }
+
+    // Coverage: a section or footer the record has no row for is a region nobody has thought about.
+    for (const e of els) {
+      if (e.tag !== 'section' && e.tag !== 'footer') continue;
+      if (declared.some((d) => d.el.open === e.open)) continue;
+      const label = e.attrs.match(/aria-labelledby\s*=\s*"([^"]*)"/i);
+      const name = label ? label[1] : `<${e.tag}>`;
+      fails.push({ rule: 'R1-region-uncovered', page, region: name || `<${e.tag}>`, msg: `a <${e.tag}> is painted on ${page} and design/section-scope.json has no row for it` });
+    }
+
+    const innermostRegion = (idx) => {
+      let best = null;
+      for (const d of declared) {
+        if (d.el.open <= idx && d.el.close > idx && (!best || d.el.open > best.el.open)) best = d;
+      }
+      return best;
+    };
+
+    const matched = new Set();
+    let paragraphs = 0;
+    for (const e of els) {
+      if (e.tag !== 'p') continue;
+      const text = norm(clean.slice(e.open, e.close));
+      if (text.split(/\s+/).length < 3) continue; // a label is not a paragraph
+      paragraphs++;
+      const region = innermostRegion(e.open);
+      if (!region) {
+        fails.push({ rule: 'R1-paragraph-unlanded', page, msg: `"${text.slice(0, 60)}" is painted inside no recorded region` });
+        continue;
+      }
+      const rows = (region.rows ?? []).filter((row) => text.includes(norm(row.needle)));
+      if (rows.length === 0) {
+        fails.push({ rule: 'R1-paragraph-unregistered', page, region: region.region, msg: `"${text.slice(0, 70)}" is painted inside "${region.region}" and the record has no row for it` });
+        continue;
+      }
+      for (const row of rows) {
+        matched.add(row.needle);
+        if (row.about !== region.subject) {
+          fails.push({
+            rule: 'R1-off-subject', page, region: region.region,
+            msg: `"${text.slice(0, 60)}" is registered about "${row.about}"; "${region.region}" has subject "${region.subject}"`,
+          });
+        }
+      }
+    }
+
+    for (const region of declared) {
+      for (const row of region.rows ?? []) {
+        if (!matched.has(row.needle)) {
+          fails.push({ rule: 'R1-row-stale', page, region: region.region, msg: `the record registers "${row.needle}" in "${region.region}", and the build no longer paints it` });
+        }
+      }
+      if (!region.truncates) continue;
+      const kids = childrenOf(els, region.el).filter((k) => k.tag !== 'script' && k.tag !== 'style');
+      if (kids.length === 0) {
+        fails.push({ rule: 'R2-no-children', page, region: region.region, msg: `"${region.region}" declares a truncated list and has no child elements at all` });
+        continue;
+      }
+      const last = kids[kids.length - 1];
+      const lastText = norm(clean.slice(last.open, last.close));
+      const needle = norm(region.overflow.needle);
+      if (!lastText.includes(needle)) {
+        const where = kids.findIndex((k) => norm(clean.slice(k.open, k.close)).includes(needle));
+        fails.push({
+          rule: 'R2-overflow-not-last', page, region: region.region,
+          msg: `the overflow affordance "${region.overflow.needle}" is child ${where + 1} of ${kids.length} in "${region.region}"; R2 requires it to be the last`,
+        });
+        continue;
+      }
+      // Re-parse the last child so its own parent chain is local to it: `last` from the outer walk is a
+      // different object than the same element parsed in isolation.
+      const inner = elements(clean.slice(last.open, last.close));
+      const lastEl = inner.els[0] ?? last;
+      const carrier = inner.els.find((e) => hasAttr(e.attrs, 'href')) ?? lastEl;
+      const weighted = controlWeight(carrier.attrs) || inner.els.some((e) => e.parent === lastEl && controlWeight(e.attrs));
+      if (!weighted) {
+        fails.push({
+          rule: 'R2-overflow-not-control', page, region: region.region,
+          msg: `"${region.overflow.needle}" is last in "${region.region}" but carries no control treatment (rounded-control, inset-shadow-* or data-control)`,
+        });
+      }
+    }
+
+    // R3: a date surface must show rail before copy.
+    for (const e of els) {
+      if (!isDateSurface(e.attrs)) continue;
+      if (scope.exemptions?.some((x) => x.page === page && hasAttr(e.attrs, x.attr, x.value))) continue;
+      const inner = elements(clean.slice(e.open, e.close)).els;
+      const rail = inner.find((x) => hasAttr(x.attrs, 'data-event-rail'));
+      const copy = inner.find((x) => hasAttr(x.attrs, 'data-event-copy'));
+      if (!rail || !copy) {
+        fails.push({ rule: 'R3-no-rail-copy', page, msg: `a date surface on ${page} (${e.attrs.slice(0, 60)}) carries no ${!rail ? 'data-event-rail' : 'data-event-copy'} zone` });
+      } else if (rail.open > copy.open) {
+        fails.push({ rule: 'R3-rail-after-copy', page, msg: `a date surface on ${page} puts the copy zone before the date rail` });
+      }
+    }
+
+    // An exemption that matches nothing is a stale exemption: the element it described is gone, and the
+    // record still says a date surface may skip the card grammar. check:cta-context learned the same lesson
+    // about vacuous exclusions (D118).
+    for (const x of scope.exemptions ?? []) {
+      if (x.page !== page) continue;
+      if (!els.some((e) => hasAttr(e.attrs, x.attr, x.value))) {
+        fails.push({ rule: 'exemption-stale', page, msg: `the record exempts ${x.attr}="${x.value}" on ${page}, and the artifact paints no such element` });
+      }
+    }
+
+    info.push({ page, regions: declared.length, paragraphs });
+  }
+  return { fails, info };
+}
+
+/* ---------------------------------------------------------------- the selftest (D118) -------------------------------- */
+const FIXTURE_PAGE = `
+<main id="main">
+  <section aria-labelledby="t">
+    <h2 id="t">Topics</h2>
+    <p>Threads that are open in the club's chat.</p>
+    <ul><li>Proofs</li><li>Topology</li></ul>
+    <div class="mt-4 flex flex-wrap items-center gap-x-4">
+      <a href="/chat#threads" class="px-4 py-2 rounded-control inset-shadow-rule text-label font-semibold">the rest of the list</a>
+    </div>
+  </section>
+  <section aria-labelledby="d">
+    <h2 id="d">How it works</h2>
+    <div data-surface="row" data-date="2026-12-05">
+      <div data-event-rail><time datetime="2026-12-05">Sat, Dec 5, 2026</time></div>
+      <div data-event-copy><p>Walk in, find a table.</p></div>
+    </div>
+  </section>
+</main>
+<footer><p>The club's first year was 2019.</p></footer>
+`;
+
+const FIXTURE_SCOPE = {
+  regions: [
+    { page: '/', tag: 'section', attrs: [['aria-labelledby', 't']], region: 'Topics', subject: 'threads',
+      rows: [{ needle: "Threads that are open in the club's chat", about: 'threads' }],
+      truncates: true, overflow: { needle: 'the rest of the list' } },
+    { page: '/', tag: 'section', attrs: [['aria-labelledby', 'd']], region: 'How it works', subject: 'dates',
+      rows: [{ needle: 'Walk in, find a table', about: 'dates' }] },
+    { page: '/', tag: 'footer', attrs: [], region: 'Closing block', subject: 'the club itself',
+      rows: [{ needle: "The club's first year was 2019", about: 'the club itself' }] },
+  ],
+  exemptions: [],
+};
+
+function runSelftest() {
+  const cases = [];
+  cases.push({ name: 'clean control — the fixed artifact must pass', html: FIXTURE_PAGE, expect: [] });
+
+  cases.push({
+    name: 'R1 paragraph unregistered', rule: 'R1-paragraph-unregistered',
+    html: FIXTURE_PAGE.replace('<h2 id="t">Topics</h2>', '<h2 id="t">Topics</h2><p>We also read books about numbers on Tuesdays.</p>'),
+    expect: ['R1-paragraph-unregistered'],
+  });
+  cases.push({
+    name: 'R1 stale row', rule: 'R1-row-stale',
+    html: FIXTURE_PAGE.replace("<p>Threads that are open in the club's chat.</p>", ''),
+    expect: ['R1-row-stale'],
+  });
+  cases.push({
+    name: 'R1 off subject (club fact inside the topics band)', rule: 'R1-off-subject',
+    html: FIXTURE_PAGE.replace('<ul><li>Proofs</li>', '<p>The club\u2019s first year was 2019.</p><ul><li>Proofs</li>'),
+    expect: ['R1-off-subject'],
+    extraScope: { regions: [...FIXTURE_SCOPE.regions.map((r) => r.region === 'Topics' ? { ...r, rows: [...r.rows, { needle: "The club's first year was 2019", about: 'the club itself' }] } : r)] },
+  });
+  cases.push({
+    name: 'R1 uncovered section', rule: 'R1-region-uncovered',
+    html: FIXTURE_PAGE.replace('</main>', '<section aria-labelledby="z"><h2 id="z">Something new</h2><p>A band nobody registered.</p></section></main>')
+      .replace('<p>A band nobody registered.</p>', ''),
+    expect: ['R1-region-uncovered'],
+  });
+  cases.push({
+    name: 'R2 overflow not last', rule: 'R2-overflow-not-last',
+    html: FIXTURE_PAGE.replace('</div>\n  </section>', '</div>\n    <p>Ask the host if you need a seat at the table.</p>\n  </section>'),
+    expect: ['R2-overflow-not-last'],
+  });
+  cases.push({
+    name: 'R2 overflow not control-weighted', rule: 'R2-overflow-not-control',
+    html: FIXTURE_PAGE.replace('class="px-4 py-2 rounded-control inset-shadow-rule text-label font-semibold"', 'class="text-label font-medium underline"'),
+    expect: ['R2-overflow-not-control'],
+  });
+  cases.push({
+    name: 'R3 rail after copy', rule: 'R3-rail-after-copy',
+    html: FIXTURE_PAGE.replace(
+      '<div data-event-rail><time datetime="2026-12-05">Sat, Dec 5, 2026</time></div>\n      <div data-event-copy><p>Walk in, find a table.</p></div>',
+      '<div data-event-copy><p>Walk in, find a table.</p></div>\n      <div data-event-rail><time datetime="2026-12-05">Sat, Dec 5, 2026</time></div>'
+    ),
+    expect: ['R3-rail-after-copy'],
+  });
+  cases.push({
+    name: 'R3 rail missing entirely', rule: 'R3-no-rail-copy',
+    html: FIXTURE_PAGE.replace('<div data-event-rail><time datetime="2026-12-05">Sat, Dec 5, 2026</time></div>', '<time datetime="2026-12-05">Sat, Dec 5, 2026</time>'),
+    expect: ['R3-no-rail-copy'],
+  });
+  cases.push({
+    name: 'declared exemption that matches nothing is itself a finding', rule: 'exemption-stale',
+    html: FIXTURE_PAGE,
+    scope: { ...FIXTURE_SCOPE, exemptions: [{ page: '/', attr: 'data-surface', value: 'ghost-row', why: 'nothing paints this', trigger: 'never' }] },
+    expect: ['exemption-stale'],
+  });
+
+  let bad = 0;
+  for (const c of cases) {
+    const scope = c.scope ?? c.extraScope ?? FIXTURE_SCOPE;
+    const { fails } = scopeFindings([{ page: '/', html: c.html }], scope);
+    const got = fails.map((f) => f.rule);
+    if (c.expect.length === 0) {
+      if (fails.length !== 0) { bad++; console.log(`FAIL clean control: ${fails.length} finding(s) on a fixture that should pass: ${fails[0].msg}`); }
+      else console.log(`ok  ${c.name}`);
+      continue;
+    }
+    if (!got.includes(c.expect[0])) { bad++; console.log(`FAIL ${c.name}: expected ${c.expect[0]}, got ${got.length ? got.join(',') : 'nothing'}`); }
+    else console.log(`ok  ${c.name} -> ${c.expect[0]}`);
+  }
+  // The shipped artifact is the second clean control: a green production run must be green here too.
+  if (existsSync(DIST)) {
+    const scope = JSON.parse(readFileSync(SCOPE_PATH, 'utf8'));
+    const pages = emittedRoutes(DIST).map((p) => ({ page: p, html: readFileSync(pageFile(DIST, p), 'utf8') }));
+    const { fails } = scopeFindings(pages, scope);
+    if (fails.length) { bad++; console.log(`FAIL shipped artifact as clean control: ${fails.length} finding(s); first: ${fails[0].msg}`); }
+    else console.log(`ok  shipped artifact (${pages.length} pages) is the clean control`);
+  }
+  console.log(`\nsection-scope selftest: ${cases.length + 1} cases, ${bad} wrong`);
+  process.exit(bad ? 1 : 0);
+}
+
+// Astro emits `/` as index.html and every other route as <route>/index.html, except the 404 page, which
+// lands as 404.html. A gate that assumes the general rule for /404 reads an empty page and reports the
+// whole of it as missing regions (the same trap check:content and check:page-exit write down).
+const pageFile = (dist, route) => resolve(dist, route === '/' ? 'index.html' : route === '/404' ? '404.html' : route.replace(/^\//, '') + '/index.html');
+
+function main() {
+  if (selftest) return runSelftest();
+  if (!existsSync(SCOPE_PATH)) {
+    console.error(`check:section-scope: no record at ${SCOPE_PATH}`);
+    process.exit(1);
+  }
+  if (!existsSync(DIST)) {
+    console.error(`check:section-scope: no artifact at ${DIST} — run npm run build first`);
+    process.exit(1);
+  }
+  const scope = JSON.parse(readFileSync(SCOPE_PATH, 'utf8'));
+  const routes = emittedRoutes(DIST);
+  const pages = routes.map((p) => {
+    const path = pageFile(DIST, p);
+    return { page: p, html: existsSync(path) ? readFileSync(path, 'utf8') : '' };
+  });
+  const { fails, info } = scopeFindings(pages, scope);
+  if (dump) {
+    for (const { page, html } of pages) {
+      const { els } = elements(html);
+      for (const r of scope.regions.filter((x) => x.page === page)) {
+        const hit = els.find((e) => e.tag === r.tag && (r.attrs ?? []).every(([k, v]) => hasAttr(e.attrs, k, v)));
+        if (!hit) { console.log(`${page}  MISSING region ${r.region}`); continue; }
+        console.log(`${page}  <${r.tag} ${r.region}> subject=${r.subject}`);
+        for (const e of els) {
+          if (e.tag !== 'p' || e.open <= hit.open || e.open >= hit.close) continue;
+          console.log(`   | ${norm(html.slice(e.open, e.close)).slice(0, 100)}`);
+        }
+      }
+    }
+    process.exit(0);
+  }
+  const regions = scope.regions.length;
+  const rows = scope.regions.reduce((n, r) => n + (r.rows?.length ?? 0), 0);
+  console.log(`section-scope: ${routes.length} built pages, ${regions} recorded regions, ${rows} registered paragraphs`);
+  for (const i of info) console.log(`  ${i.page}: ${i.regions} region(s), ${i.paragraphs} paragraph(s)`);
+  if (fails.length) {
+    for (const f of fails) console.log(`FAIL ${f.rule} [${f.page}${f.region ? ' ' + f.region : ''}] ${f.msg}`);
+    console.log(`\n${fails.length} finding(s)`);
+    process.exit(1);
+  }
+  console.log('ok — every paragraph is registered to the section that paints it, every truncated list ends with a control, and every date surface has rail before copy');
+}
+
+// Guard so a caller can import `elements` and `scopeFindings` without running the gate.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

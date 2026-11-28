@@ -194,3 +194,25 @@ export const scheduleWindow = (rows, today) => {
     total: open.length,
   };
 };
+
+/**
+ * MS44 (R3, the operator's "bring back that stack of cards look to show that there are more events they can
+ * view", 2026-11-26): how many dates the hero's event card is NOT printing.
+ *
+ * Why not the bare `hiddenHorizon + hiddenCap` that R3 names. That pair counts dates the *window* drops, and
+ * the hero prints exactly ONE date: `shown[0]`. With three open dates inside the horizon and the cap unused,
+ * `hiddenHorizon + hiddenCap` is 0 while two dates sit behind the one the card shows — a stack affordance
+ * driven by that number would paint nothing on the day the operator asked for a stack, which is the defect
+ * R3 exists to prevent (a decorative pile is the same lie as a missing one). So the count is "dates this card
+ * is not printing": every shown date except the one on the card, plus everything the window hid. It is still
+ * derived from `scheduleWindow` and nothing else, and `scripts/check-section-scope.mjs` re-derives the painted
+ * number from this function rather than trusting the markup (@measured 2026-11-27 over `data/events.json`:
+ * shown 3, hiddenHorizon 0, hiddenCap 0 -> 2).
+ *
+ * `max(0, …)` is not decoration: `shown` is empty when the calendar has no open date, and `-1 + 0 + 0` would
+ * paint "-1 more dates".
+ */
+export const heroStackCount = (rows, today) => {
+  const w = scheduleWindow(rows, today);
+  return Math.max(0, (w.shown?.length ?? 0) - 1) + w.hiddenHorizon + w.hiddenCap;
+};

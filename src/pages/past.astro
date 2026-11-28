@@ -9,7 +9,11 @@ import { publishableRows, publishedName } from '../lib/event-groups.mjs';
 // The window rules live outside this page so the gate that reads the built bytes (`scripts/check-rsvp-page.mjs`,
 // rule 10) can compare them against the same rule rather than a copy of it (D238's lesson, applied to the
 // past half by D374).
-import { pastWindow, isPast, dateOf, plainDate } from '../lib/event-window.mjs';
+// `isPast` is named in the comment below but never called here: `pastWindow` is the function this page calls,
+// and it applies `isPast` inside itself (src/lib/event-window.mjs:150). Importing the inner rule for a name
+// that only appears in prose is the ts(6133) warning `npm run check` prints, so the import carries only what
+// the page uses.
+import { pastWindow, dateOf, plainDate } from '../lib/event-window.mjs';
 import { countWord } from '../lib/content.ts';
 import { forbidsIndexing } from '../lib/index-rules.mjs';
 
