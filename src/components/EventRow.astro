@@ -112,6 +112,7 @@ import config from '../config.json';
 import { EVENT_PAGES, signUpPaths, splitPaths, PLATFORMS } from '../lib/rsvp.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
 import EventLeaf from './EventLeaf.astro';
+import { geoHref } from '../lib/venue-geo.mjs';
 
 type Props = {
   item: UpcomingItem;
@@ -141,20 +142,30 @@ const { item, zone = false } = Astro.props;
 // `signUpPaths()` would then be comparing the wrong thing (D264).
 const zoneWord = zone ? ' Central' : '';
 const paths = signUpPaths(item, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord);
-const primary = splitPaths(paths, config.URLs).row[0] ?? null;
+// MS48 (S126, D509): the row's declared context block now names BOTH destinations the row prints — the date's
+// own sign-up page and the venue's location on a map. `check:cta-context` reads this list off the artifact, so a
+// map anchor painted without its block named is a build failure, not a missed detail (D301: a part that reports
+// is not a part that gates).
 // The label already names the platform, so the suffix is the mode of opening only — and it is glued to the
 // label with no whitespace between the two. The round-4 brief §4 quoted the built page as
 // "Sign up on Meetup , opens in a new tab": Astro keeps the newline and indent between two expressions,
 // so a label on its own line and its qualifier on the next paints a space before the comma. One line,
 // adjacent expressions, one sentence (S041's wording, D317's rule, round-4's grammar).
+const primary = splitPaths(paths, config.URLs).row[0] ?? null;
 const srOnly = primary.srOnly ?? newTabQualifier(primary?.label ?? '', PLATFORMS.meetup);
+// MS48 (S126, D509): the row's declared context block names BOTH destinations it prints — the date's own
+// sign-up page and the venue's location on a map. `check:cta-context` reads this list off the artifact, so a
+// map anchor painted without its block named is a build failure, not a missed detail (D301: a part that
+// reports is not a part that gates). Declared after `primary` because a `const` is not readable before its
+// own line runs — the first build of this line failed with `Cannot access 'primary' before initialization`.
+const ctaBlock = [primary?.cta, item.geo ? 'venue-map' : null].filter(Boolean).join(' ') || undefined;
 ---
 
 {/* `data-venue-key` is the handle `scripts/check-row-geometry.mjs` re-derives venue groups from, so the gate
       decides where the zone word belongs from the same grouping this component was handed, rather than from
       a flag that can be dropped without the page noticing. It is the venue's own name — the text before the
       first comma in `UpcomingItem.venue`, which `src/lib/content.ts` documents as "name, street, city". */}
-<li class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6" data-surface="row" data-date={item.date} data-cta-block={primary?.cta ?? undefined} data-venue-key={String(item.venue ?? '').split(',')[0].trim() || undefined}>
+<li class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6" data-surface="row" data-date={item.date} data-cta-block={ctaBlock} data-venue-key={String(item.venue ?? '').split(',')[0].trim() || undefined}>
   {/* The date rail (2026-11-14, D313, from the MS04 read). Before this the row stacked seven separate things:
      leaf, title, date sentence, series line, venue line, three links. Below `lg` the visitor met the date twice
      with the title in between - leaf above, sentence under the title - so the two drawings of one fact were three
@@ -210,6 +221,20 @@ const srOnly = primary.srOnly ?? newTabQualifier(primary?.label ?? '', PLATFORMS
       )}
       {filled(item.venue) && (
         <p class="mt-2 text-body leading-prose text-ink-2 font-body">{item.venue}</p>
+      )}
+      {/* MS48 (S126, D509), the operator's tick on item 1 of docs/nycresistor-comparison-2026-11-28.md §9: "one
+         map link, not four". ONE anchor per printed date, in the form the operator named — the vendor-neutral
+         `geo:<lat>,<long>?q=<lat>,<long>` — and nothing else: no Google, no Apple, no provider brand, no second
+         exit. The coordinates are the organizer's own field in the feed (see src/lib/venue-geo.mjs for the
+         source, the date and the independent cross-check), so nothing here is typed from memory. A row whose
+         feed carries no `geo` prints no map link rather than a guessed one.
+         Grammar: DESIGN.md's quiet label (D139/D140) — `text-label font-medium`, underline at `decoration-rule`,
+         `min-h-8`, focus ring, no fill, no keyline, no `data-control` — because a row is already one boundary
+         (D220) and a 48px block inside it is two boxes drawn twice (D149-3c). The sr-only tail names WHICH venue,
+         so five rows on one page are not five identical link names to a person navigating by them (SC 2.4.4).
+         `data-venue-geo` is the handle `scripts/check-venue-map.mjs` reads; it is not styling (D173). */}
+      {item.geo && (
+        <a href={geoHref(item.geo)} data-cta="venue-map" data-venue-geo={`${item.geo.lat},${item.geo.lon}`} class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">View location on a map{item.venueName && <span class="sr-only"> — {item.venueName}</span>}</a>
       )}
     </div>
     {/* Round-4 brief §6 + §4, rulings D-B and D341 (2026-11-15): ONE way out per row, and it is the per-date

@@ -85,6 +85,12 @@
   "schedule": {
     "source": "the club's own calendar: Mobilizon (self-hosted), read by social-event-publisher and handed to this repo as a commit at data/events.json, which is published as /events.ics (D70, D73; the fetch moved out of this repo on 2026-11-23, MS42, ADR-0010)",
     "_source": "Corrected 2026-11-04: the earlier line here said the operator still had to provision a calendar and so 'no date on this page is knowable'. That stopped being true the day the group feed was harvested (D169) — the rows now live in data/events.json, which `src/lib/events.mjs` reads, and `upcoming` below is retired in favour of it. `src/content.json` keeps the words around the dates (the empty state), not the dates.",
+    "changeNote": {
+      "value": "Dates can change - check here before you plan around one.",
+      "source": "MS48 (S126, D509). Derived from what this build already does, not from an opinion: `data/events.json` is a snapshot handed to this repo by social-event-publisher (ADR-0010, D471) and `/events.ics` publishes a raised SEQUENCE when a date moves (`scripts/check-ics.mjs`, D72), so every date on a page is the date as of the last read, never a promise. The sentence's whole job is to say that out loud to a visitor, which is why it is a slot rather than markup: the operator can re-word it from a phone without touching a component (the D381 mechanism).",
+      "asOf": "2026-11-28",
+      "note": "Painted on both surfaces from the same call - the 'How it works' card in `src/components/Schedule.astro`, which `check:section-scope` registers as its own region on both `/` and `/dates`. It does NOT sit in the hero meeting card: MS48's fold gate measures that card at 320x844 with a 40px headroom bar, and one more line in it is 24px @measured 2026-11-28 by `npm run check:card-size` (D509)."
+    },
     "upcoming": [],
     "_upcoming": "Retired: the rows moved to data/events.json so the page and /events.ics cannot disagree about a date. This stays an empty array on purpose — if anything ever reads it again, the gate would then be auditing a second source of truth.",
     "empty": {

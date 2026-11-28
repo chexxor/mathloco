@@ -76,6 +76,12 @@ export type UpcomingItem = {
   status?: string | null;
   /** One navigable line: name, street, city. The organizer's own full string stays in the feed. */
   venue?: string | null;
+  /** The venue's name on its own (MS48, S126): what the hero card prints, and what the map anchor's
+     screen-reader text attaches to. */
+  venueName?: string | null;
+  /** `{ lat, lon }` from the feed's `geo` field, or null. See `src/lib/venue-geo.mjs` for the source, the
+     date it was read and the independent cross-check. */
+  geo?: { lat: number; lon: number } | null;
   /** The organizer's page for this event, when the source has one. */
   url?: string | null;
 };
@@ -95,6 +101,13 @@ export type Content = {
     source: string | null;
     upcoming: UpcomingItem[];
     empty: { status: string; title: string; body: string; venueLine: Slot };
+    /**
+     * MS48 (S126, D509): the sentence that a printed date is the date as of the last read, not a promise.
+     * It sits under `schedule` because it is a claim about the calendar the schedule is built from, and it is
+     * a Slot rather than markup for the D415 reason: a claim about the club carries a source, an `asOf` and a
+     * correction path, and only a slot can hold all three.
+     */
+    changeNote: Slot;
   };
   venue: Slot;
   membership: Slot;

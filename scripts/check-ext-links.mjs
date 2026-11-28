@@ -18,7 +18,10 @@
 //
 // So the gate enforces four rules, none of which is about aesthetics:
 //   FAIL blank-no-rel        target="_blank" with no `noopener` in rel
-//   FAIL internal-blank      one of the club's own routes painted with target="_blank"
+//   FAIL internal-blank      a link that does not leave the site - a club route, or the MS48 `geo:` map exit -
+//                            painted with target="_blank" (S126: a `geo:` anchor opens the reader's own map app,
+//                            so it is not an exit and needs no new-tab qualifier, and forcing it into a second
+//                            window strands the reader in a page that is not the club's)
 //   FAIL external-no-blank   an outbound link that navigates the reader away in the same window
 //   FAIL qualifier-visible   the words "opens in a new tab" painted where a sighted reader sees them
 //   FAIL no-qualifier        an anchor that leaves the site with nothing in its accessible name saying so
@@ -83,7 +86,7 @@ export const extLinkFindings = (html, pageName = 'page') => {
     const target = attr(attrs, 'target');
     const rel = attr(attrs, 'rel') ?? '';
     const external = isExternal(href);
-    if (!external && !target) continue; // an internal link is not this gate's business
+    if (!external && !target) continue; // an internal link (or a `geo:` map exit) is not this gate's business
     checked++;
 
     // 1. A new tab must not be reachable through the opener's window.
@@ -93,7 +96,7 @@ export const extLinkFindings = (html, pageName = 'page') => {
 
     // 2. An internal route is not an exit; opening one in a new tab strands the reader in a second window.
     if (target === '_blank' && !external && !/^(mailto|tel):/i.test(href)) {
-      fails.push({ rule: 'internal-blank', detail: `${pageName} paints the club's own route ${href} with target="_blank"` });
+      fails.push({ rule: 'internal-blank', detail: `${pageName} paints ${href} - a link that does not leave the site - with target="_blank"` });
     }
 
     // 3. A club route is not an exit, so it never needs the qualifier.
@@ -149,6 +152,7 @@ if (selftest) {
     { name: 'clean control: a labelled link with its qualifier', html: ext('Sign up on Meetup', NEW_TAB_QUALIFIER), want: [] },
     { name: 'clean control: internal path, no target', html: '<a href="/schedule">Our schedule page</a>', want: [] },
     { name: 'clean control: aria-label carries the qualifier', html: '<a href="https://example.com/y" target="_blank" rel="noopener" aria-label="Discord, opens in a new tab">Chat</a>', want: [] },
+    { name: 'clean control: the shipped geo: map exit, byte for byte', html: '<a href="geo:40.7172269,-73.9583933?q=40.7172269,-73.9583933" data-cta="venue-map" data-venue-geo="40.7172269,-73.9583933" class="min-h-8 inline-flex items-center text-label">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a>', want: [] },
     { name: 'clean control: the shipped cluster anchor, byte for byte', html: ext('Sign up on Meetup', newTabQualifier('Sign up on Meetup', PLATFORMS.meetup)), want: [] },
     { name: 'blank with no rel at all', html: '<a href="https://example.com/z" target="_blank">Meetup</a>', want: ['blank-no-rel', 'no-qualifier'] },
     { name: 'rel noreferrer without noopener', html: '<a href="https://example.com/z" target="_blank" rel="noreferrer">Meetup<span class="sr-only">, opens in a new tab</span></a>', want: ['blank-no-rel'] },
@@ -159,6 +163,7 @@ if (selftest) {
     { name: 'a doubled word with no platform involved', html: ext('Join the the group on Discord', ', opens in a new tab'), want: ['label-repeats-word'] },
     { name: 'clean control: a hyphenated name is not a repeat', html: ext('Common Denominator - Study Session', ' on Meetup, opens in a new tab'), want: [] },
     { name: 'an internal route opening a new tab', html: '<a href="/join" target="_blank" rel="noopener">Ways in</a>', want: ['internal-blank'] },
+    { name: 'the geo: map exit forced into a new tab', html: '<a href="geo:40.7172269,-73.9583933?q=40.7172269,-73.9583933" target="_blank" rel="noopener noreferrer">View location on a map<span class="sr-only">, opens in a new tab</span></a>', want: ['internal-blank'] },
     { name: 'an outbound link that keeps the reader in the same tab', html: '<a href="https://example.com/x" rel="noopener">Meetup</a>', want: ['external-no-blank'] },
     { name: 'a mailto link with no rel', html: '<a href="mailto:club@example.com">Write to us</a>', want: [] },
     { name: 'a link that says new window instead of new tab', html: ext('Join the chat on Discord', ', opens in a new window'), want: ['no-qualifier'] },

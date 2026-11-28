@@ -551,10 +551,18 @@ export const JOIN_KIND_COPY = {
     heading: 'Follow the club',
     // Round-8 review (2026-11-18), `/join`/Revise line 44: "A feed you already read, where the club can put
     // a date." → "Two feeds, if you’d rather not use Meetup." The old line assumed the reader had already
-    // read a feed, which reads as a shrug; the new one names the choice the reader has. The count is the
-    // two `social` rows this module paints (Meetup’s group and Facebook’s group), and the noun is `feeds`,
-    // not a headcount noun, so D406’s tally rule has nothing to flag (D265 stays where it is).
-    line: 'Two feeds, if you’d rather not use Meetup.',
+    // read a feed, which reads as a shrug; the new one names the choice the reader has.
+    // MS48 (S126, D509) re-writes it again, on the reader's own words. The NYC Resistor comparison's Q59
+    // (@measured 2026-11-28, docs/nycresistor-comparison-2026-11-28.md §6): "'Follow the club: Two feeds, if
+    // you'd rather not use Meetup.' … so I had to ask: is 'Meetup' the real place for dates, with Facebook
+    // only as a backup?" A count ("two") plus a qualifier ("rather not") reads as a ranking even though the
+    // band deliberately paints all three exits at one weight (S125). The fix names what each platform is
+    // FOR, and each half is a claim this tree already carries: the Meetup row's own `gives` clause below says
+    // the group is "Where the club announces dates, and keeps the RSVP list" (round-8 line 48, sourced by
+    // `src/content.json` membership), and the Facebook row's says "The club's own public Facebook group"
+    // (S021, D280). Nothing new is asserted; the ordering is untouched (D304: `/join`'s shape must not move
+    // under a returning visitor), and the exit band's markup is byte-unchanged.
+    line: 'Meetup is where the club announces dates and keeps its RSVP list; Facebook is the club’s public group.',
   },
   rsvp: {
     heading: 'Come to a meeting',
@@ -570,7 +578,11 @@ export const JOIN_KIND_COPY = {
     // https://discord.com/developers/docs/resources/invite. Naming the **server** is the half the research bought,
     // and this line is the block `scripts/check-cta-context.mjs` reads for the row that has no clause of its own.
     // Wording is a delegate draft and is on the operator's ToDo (`.notes/NEXT.md`) with the specimen.
-    line: 'The people, on an ordinary day, in the club’s own Discord server.',
+    // MS48 (S126, D509): "people" → "conversation", the same word the `noSyllabus` slot uses ("the
+    // conversation runs in the club's chat", operator grant 2026-11-27), so the line names what the click is
+    // for instead of describing a crowd. Q51 in the comparison asks which platform answers "has a date
+    // changed?" - this line answers the other half: the talking is here, the dates are on /dates.
+    line: 'The conversation, on an ordinary day, in the club’s own Discord server.',
   },
 };
 

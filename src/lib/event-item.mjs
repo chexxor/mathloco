@@ -14,6 +14,7 @@
  */
 import { startDate } from './event-window.mjs';
 import { publishedName } from './event-groups.mjs';
+import { parseGeo } from './venue-geo.mjs';
 
 /** Whether the organizer has settled the hour. Until then the feed publishes a DATE, not an instant (D169). */
 export const hasConfirmedTime = (row) => row.timeConfirmed === true;
@@ -30,6 +31,18 @@ export const venueLine = (row) => {
   if (!v) return null;
   return [v.name, v.street, v.city].filter(Boolean).join(', ');
 };
+
+/** The venue's name alone — the half a card needs, and the half a map link can attach to. **MS48 (S126,
+ * D509)**: the hero card prints this, not the full three-part address, because the address is a fact the
+ * visitor acts on only after they have decided to come, and the page that carries the address now also
+ * carries the one way to find it (`/dates` rows). Measured on the artifact: the full line wraps to 3 lines
+ * at the 320 floor and the name to 1, which is the 56.3px of fold headroom MS48 was asked for @measured
+ * 2026-11-28 by `npm run check:card-size`. */
+export const venueName = (row) => String(row?.venue?.name ?? '').trim() || null;
+
+/** A venue's coordinates, from the feed's own `geo` field (see `src/lib/venue-geo.mjs` for the source and
+ *  the date it was read). A row with no `geo` gets no map link — the site never invents a coordinate. */
+export const venueGeo = (row) => parseGeo(row?.geo);
 
 /**
  * `content.ts`'s `upcoming()` shape, so the hero label and the schedule section read events exactly as they
@@ -58,5 +71,7 @@ export const asUpcomingItems = (rows) =>
     series: row.seriesNote ?? null,
     status: String(row.status ?? '').toUpperCase() === 'CANCELLED' ? 'Cancelled' : null,
     venue: venueLine(row),
+    venueName: venueName(row),
+    geo: venueGeo(row),
     url: row.url ?? null,
   }));

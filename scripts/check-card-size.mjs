@@ -22,17 +22,24 @@
  *                          below every column this site legitimately ships)
  *   R2 card-taller-than-wide  at any width where the card is >= 400px wide it may not be taller than it is
  *                          wide: a block 512 wide and 655 tall is a column, not a card
- *   R3 card-past-fold    at the fold viewport the site's own acceptance test uses (390x844, D340) the card
- *                          and the stack line under it must end above the fold
+ *   R3 fold-headroom     at BOTH fold viewports the rig owns (320x844, the mandatory floor D114, and
+ *                          390x844, the phone the round-4 brief names D340) the card and the stack line under
+ *                          it must end at least FOLD_HEADROOM px above the fold. MS48 (S126, D509) added the
+ *                          second viewport and the bar: the old rule passed at 320 with 3.1px of slack
+ *                          @measured 2026-11-28, which is a rule that passes by accident and says nothing about
+ *                          the next paragraph anybody adds.
  * It is a BROWSER gate and deliberately NOT in `npm run verify`: the runner has no Firefox (D123). It runs in
  * `npm run verify:browser` beside check:render:dist, check:space and check:ground.
  * Cost @measured 2026-11-28 by `node scripts/gate-run.mjs --browser check:render:dist check:card-size
- * check:card-size:selftest` (Linux native, Node 24.22.1, Firefox, load 7.2 -> 10.0/16cpu): the gate **6.27s**
- * (5 firefox spawns, one per viewport); the selftest **65.09s** (5 for the shipped control plus 3 per planting).
- * In the full 12-step browser set the same two steps read **6.36s** and **112.71s** at load 8.8 -> 5.3/16cpu
- * @measured 2026-11-28 - a Firefox step's wall time is the machine's moment, so both readings are quoted and only
- * a run that starts and ends at or below 6/16cpu may call a rise a defect (D269). Unscoped plantings ran all five
- * viewports and cost 129.35s - a selftest that costs seven gate runs is one the ritual skips (D282).
+ * check:card-size:selftest` (Linux native, Node 24.22.1, Firefox, load 4.3 -> 3.9/16cpu): the gate **30.81s**
+ * (6 firefox spawns: the four widths plus the two fold viewports); the selftest **169.70s** (6 spawns for the
+ * shipped control plus 4 per planting - the two plant widths plus both folds). The same pair read **6.27s** and
+ * **65.09s** earlier the same day at load 7.2 -> 10.0/16cpu, when the fold rule had one viewport and plantings
+ * ran three spawns: the second fold doubled the spawns, so the new number is the cost of the new rule, not a
+ * regression in the machine. A Firefox step's wall time is the machine's moment, so the load is quoted with it and
+ * only a run that starts and ends at or below 6/16cpu may call a rise a defect (D269). Unscoped plantings ran all
+ * five viewports and cost 129.35s @measured 2026-11-28 - a selftest that costs seven gate runs is one the ritual
+ * skips (D282).
  */
 import { existsSync, readFileSync, writeFileSync, readdirSync, cpSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -48,7 +55,12 @@ const MEASURE = 'design/grill/card-size-measure.js';
 // and the fold viewport at 390 for R3.
 const WIDTHS = [320, 390, 640, 1240];
 const HEIGHT = { 320: 1400, 390: 1400, 640: 1400, 1240: 1400 };
-const FOLD_W = 390, FOLD_H = 844;         // the phone the round-4 brief names (D340)
+// Two folds, not one: 320 is the floor the rig owns (D114) and 390 the phone the round-4 brief names (D340).
+// A block that clears 844 at 390 can still be past it at 320, because the copy wraps to an extra line at the
+// narrower width - @measured 2026-11-28 the meeting block ends at 840.9 at 320 and 807.1 at 390 with the
+// identical artifact, so a single-viewport fold rule was already blind to the width that fails.
+const FOLDS = [{ w: 320, h: 844 }, { w: 390, h: 844 }];
+const FOLD_HEADROOM = 40;                // R3's bar: px of clear space left under the block at each fold
 const MIN_CPL = 20;                       // R1
 const WIDE_CARD = 400;                   // R2 applies above this width
 
@@ -79,7 +91,7 @@ function measure(dist, route, w, h) {
 }
 
 /** Pure verdict over one report. Every finding names the fix, not just the crime. */
-function verdict(r, route, w, h) {
+function verdict(r, route, w) {
   const f = [];
   if (!r || r.error) { f.push({ rule: 'card-missing', detail: `${route} @${w}: ${r ? r.error : 'no report posted'}` }); return f; }
   const card = r.card?.box;
@@ -96,22 +108,24 @@ function verdict(r, route, w, h) {
   if (card.w >= WIDE_CARD && card.h > card.w) {
     f.push({ rule: 'card-taller-than-wide', detail: `${route} @${w}: card box ${card.w} x ${card.h} - a block wider than ${WIDE_CARD}px must not be taller than it is wide; check how many lines the copy zone is wrapping to (${(r.paras ?? []).map((p) => p.lines).join('/')} lines at ${r.copy.w}px)` });
   }
-  // R3 - the fold, measured at the phone viewport the brief names.
-  if (w === FOLD_W && r.vh === FOLD_H) {
-    if (r.blockBottom > FOLD_H) {
-      f.push({ rule: 'card-past-fold', detail: `${route} @${w}x${h}: the meeting block ends at y=${r.blockBottom}, past the ${FOLD_H}px fold (D340) - the card is ${card.h}px tall` });
+  // R3 - the fold headroom, at every fold viewport this rig owns.
+  const fold = FOLDS.find((fd) => fd.w === w);
+  if (fold && r.vh === fold.h) {
+    const bar = fold.h - FOLD_HEADROOM;
+    if (r.blockBottom > bar) {
+      f.push({ rule: 'card-past-fold', detail: `${route} @${w}x${fold.h}: the meeting block ends at y=${r.blockBottom}, inside the ${bar}px headroom bar (${FOLD_HEADROOM}px of clear space below the fold's ${fold.h}px line, D509) - the card is ${card.h}px tall and the stack line adds ${r.stack?.h ?? 0}px; the cheapest fix is the one MS48 took, printing the venue name instead of the street address` });
     }
   }
   return f;
 }
 
-function run(dist, routes, widths = WIDTHS, fold = true) {
+function run(dist, routes, widths = WIDTHS, folds = FOLDS) {
   const rows = [];
   for (const route of routes) {
     for (const w of widths) {
       rows.push({ route, w, h: HEIGHT[w], report: measure(dist, route, w, HEIGHT[w]) });
     }
-    if (fold) rows.push({ route, w: FOLD_W, h: FOLD_H, report: measure(dist, route, FOLD_W, FOLD_H) });
+    for (const fd of folds) rows.push({ route, w: fd.w, h: fd.h, report: measure(dist, route, fd.w, fd.h) });
   }
   const findings = rows.flatMap((r) => verdict(r.report, r.route, r.w, r.h));
   return { rows, findings };
@@ -133,7 +147,7 @@ if (!SELFTEST) {
     for (const f of findings) console.log(`  ${f.rule}: ${f.detail}`);
     process.exit(1);
   }
-  console.log(`ok - ${rows.length} measurements, 0 findings (R1 >= ${MIN_CPL} ch/line, R2 h <= w above ${WIDE_CARD}px, R3 block above the ${FOLD_H}px fold at ${FOLD_W})`);
+  console.log(`ok - ${rows.length} measurements, 0 findings (R1 >= ${MIN_CPL} ch/line, R2 h <= w above ${WIDE_CARD}px, R3 block ends at least ${FOLD_HEADROOM}px above the fold at ${FOLDS.map((f) => f.w + 'x' + f.h).join(' and ')})`);
   process.exit(0);
 }
 
@@ -151,13 +165,14 @@ const STACK_RE = /class="rounded-card inset-shadow-rule[^"]*"/;
 const CASES = [];
 
 // Every planting edits a COPY of dist/client, never the artifact (design/README.md: a measurement step must
-// not mutate what gets deployed). A planting runs at 640/1240 plus the fold viewport, not all five widths:
-// every rule a planting tests fires in that band (R2 needs a card >= 400px wide, R1 fires wherever the copy
-// zone is squeezed, R3 is the fold itself), and 3 firefox spawns per case instead of 5 is the difference
-// between a selftest that costs one more gate run and one that costs seven @measured 2026-11-28 by
-// `node scripts/gate-run.mjs check:card-size check:card-size:selftest` (Linux native, Node 24.22.1, Firefox).
+// not mutate what gets deployed). A planting runs at 640/1240 plus BOTH fold viewports, not all six: every rule
+// a planting tests fires in that band (R2 needs a card >= 400px wide, R1 fires wherever the copy zone is
+// squeezed, R3 is the fold itself), and 4 firefox spawns per case instead of 5 is the difference between a
+// selftest that costs one more gate run and one that costs seven @measured 2026-11-28 by
+// `node scripts/gate-run.mjs --browser check:render:dist check:card-size check:card-size:selftest` (Linux native,
+// Node 24.22.1, Firefox: 34 spawns, 169.70s).
 const PLANT_WIDTHS = [640, 1240];
-function plant(name, mutator, widths = PLANT_WIDTHS, fold = true) {
+function plant(name, mutator, widths = PLANT_WIDTHS, folds = FOLDS) {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
   cpSync(DIST, dir, { recursive: true });
@@ -167,7 +182,7 @@ function plant(name, mutator, widths = PLANT_WIDTHS, fold = true) {
   if (next === html) throw new Error(`selftest planting ${name} changed nothing - the anchor it edits is gone from the built page`);
   writeFileSync(page, next);
   const routes = routesWithCards(dir);
-  const { findings } = run(dir, routes, widths, fold);
+  const { findings } = run(dir, routes, widths, folds);
   return findings;
 }
 
@@ -196,10 +211,22 @@ CASES.push({ id: 'card-padded-tall', expect: ['card-taller-than-wide'], run: () 
   plant('card-tall', (h) => h.replace('</p></div></div><div data-event-stack',
     '</p><div style="height:420px"></div></div></div><div data-event-stack')) });
 
-// 4. the block pushed below the fold.
-CASES.push({ id: 'block-pushed-past-fold', expect: ['card-past-fold'], run: () =>
-  plant('past-fold', (h) => h.replace('<div data-surface="next-meeting"',
-    '<div style="height:520px"></div><div data-surface="next-meeting"')) });
+// 4. the block pushed below the fold - and it must fire at BOTH folds, because the two widths wrap the copy
+// differently and a rule that only checks one of them misses the width that breaks first.
+CASES.push({ id: 'block-pushed-past-fold', expect: ['card-past-fold'], run: () => {
+  const findings = plant('past-fold', (h) => h.replace('<div data-surface="next-meeting"',
+    '<div style="height:520px"></div><div data-surface="next-meeting"'));
+  const fired = new Set(findings.filter((f) => f.rule === 'card-past-fold').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
+  if (fired.size < FOLDS.length) throw new Error(`planting fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
+  return findings;
+} });
+
+// 4b. headroom specifically: a block that is *above* the fold but inside the 40px bar must still fail.
+// A 20px spacer at 320 leaves the block ending at ~860 of 844 (past the fold anyway); the pin pair below is
+// what pins the 40px line itself, so this case pins the mechanism, not the constant.
+CASES.push({ id: 'block-inside-headroom-bar', expect: ['card-past-fold'], run: () =>
+  plant('headroom', (h) => h.replace('<div data-surface="next-meeting"',
+    '<div style="height:260px"></div><div data-surface="next-meeting"')) });
 
 // 5. the two controls that must stay silent.
 CASES.push({ id: 'control-stacked-short-copy', expect: 'clean', run: () =>
@@ -218,8 +245,14 @@ PINS.push(['R1: a line at exactly the bar', rep({ card: { box: { w: 512, h: 208.
 PINS.push(['R1: one character under it', rep({ card: { box: { w: 512, h: 208.7 } }, paras: [{ lines: 2, maxChars: MIN_CPL - 1, minChars: 4, text: 'a line just under the bar' }] }), 640, true]);
 PINS.push(['R2: a square card at the bar', rep({ card: { box: { w: WIDE_CARD, h: WIDE_CARD } } }), 640, false]);
 PINS.push(['R2: one pixel taller than wide', rep({ card: { box: { w: WIDE_CARD, h: WIDE_CARD + 1 } } }), 640, true]);
-PINS.push(['R3: block ending exactly at the fold', rep({ card: { box: { w: 346, h: 305 } }, blockBottom: FOLD_H, vh: FOLD_H }), FOLD_W, false]);
-PINS.push(['R3: one pixel past the fold', rep({ card: { box: { w: 346, h: 305 } }, blockBottom: FOLD_H + 1, vh: FOLD_H }), FOLD_W, true]);
+for (const fold of FOLDS) {
+  const bar = fold.h - FOLD_HEADROOM;
+  PINS.push([`R3 @${fold.w}: block ending exactly on the headroom bar`, rep({ card: { box: { w: 300, h: 312.5 } }, blockBottom: bar, stack: { h: 56 }, vh: fold.h }), fold.w, false]);
+  PINS.push([`R3 @${fold.w}: one pixel inside it`, rep({ card: { box: { w: 300, h: 312.5 } }, blockBottom: bar + 1, stack: { h: 56 }, vh: fold.h }), fold.w, true]);
+}
+// A fold row measured at the wrong height is not a fold row: the 1400px-tall pass over the same width must
+// stay silent, or every page would fail R3 on its full-height measurement.
+PINS.push(['R3: the same width measured at 1400px height', rep({ card: { box: { w: 276, h: 312.5 } }, blockBottom: 1300, vh: 1400 }), 320, false]);
 
 /** Print each pin's verdict, return how many are wrong. `--pins-only` runs this alone, no firefox, so the
  * mutation test the pitfall register demands - change a constant, demand a named failure - costs milliseconds. */

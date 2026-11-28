@@ -334,9 +334,18 @@ const heroLabel = signUpFor
                 <h2 class="mt-1 text-lede font-bold text-ink font-body">Next meeting</h2>
               </div>
               {/* `data-copy-prose` + `max-w-measure`, the same pair a row's prose carries (EventRow.astro), so
-                  the two surfaces' copy zones are the same object with the same cap. */}
+                  the two surfaces' copy zones are the same object with the same cap.
+                  MS48 (S126, D509), the operator's fold ask: this line carries the venue's NAME, not the whole
+                  three-part address. The address is not lost — every `/dates` row still prints it, and since MS48
+                  each of those rows carries the one map exit. Priced on the artifact before the change:
+                  the full line wraps to 3 lines at 320 and 390, the name to 1, and the card+stack block ends at
+                  **y=840.9** at 320x844 against a **844** fold — 3.1px of slack, i.e. the meeting card is exactly
+                  at the fold on the smallest phone the rig owns @measured 2026-11-28 by
+                  `npm run check:card-size` (Firefox, Linux native). A card whose subject is *when* should not pay
+                  84.5px of wrapped street address to say *where*; the street belongs to the page that also gives
+                  the way there. */}
               <div data-copy-prose class="max-w-measure">
-                {nextMeeting.venue && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{nextMeeting.venue}</p>}
+                {nextMeeting.venueName && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{nextMeeting.venueName}</p>}
               </div>
           {/* MS38 (2026-11-19, D447, ruling S073): the freshness register, in the slot DESIGN.md rules it --
               `text-label text-ink-3 tabular-nums`, wording from `provenanceStamp()` via `copiedOn()` -- as the

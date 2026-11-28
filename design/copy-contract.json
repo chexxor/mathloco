@@ -54,7 +54,7 @@
         {
           "section": "How it works",
           "audience": "first-visitor",
-          "goal": "they can decide whether to come: what to carry, what it costs, how many people sit around the table, that nobody sets an agenda, and where the dates are posted",
+          "goal": "they can decide whether to come: what to carry, what it costs, how many people sit around the table, that nobody sets an agenda, where the dates are posted, and that a date on this page is the date as of the last read rather than a promise they can plan around",
           "style": "invitation",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         }
@@ -67,7 +67,7 @@
         {
           "section": "Dates",
           "audience": "first-visitor",
-          "goal": "they can tell which of the two formats is theirs, and they can trust the dates below as read from the club's own calendar rather than typed by the page",
+          "goal": "they can tell which of the two formats is theirs, and they can trust the dates below as read from the club's own calendar rather than typed by the page - and know that the calendar moves, so the page they are on is the place to check before planning around a date",
           "style": "data-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         }

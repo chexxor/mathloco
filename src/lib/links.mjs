@@ -172,6 +172,18 @@ export const CALL_TO_ACTION = {
     configKey: 'facebookGroup',
     says: 'The club\'s own public Facebook group.',
   },
+  // The venue's location, opened in the visitor's own map app. MS48 (S126, D509), the operator's tick on item 1
+  // of docs/nycresistor-comparison-2026-11-28.md §9: "one map link, not four". The form is the operator's — the
+  // vendor-neutral `geo:` anchor, not a provider's URL — so no third party's host is named, no API is called and
+  // no brand hue is borrowed. `scheme` is the shape rule: a control claiming this destination must print a
+  // `geo:` href, and `check:cta-context`'s href check reads it from here rather than from a comment.
+  'venue-map': {
+    where: 'the venue’s location, opened in the map app the visitor already has',
+    names: ['map', 'location'],
+    asks: ['view', 'open', 'find', 'see'],
+    scheme: 'geo:',
+    says: 'Every date here carries one link that opens that venue in a map.',
+  },
   // The club's own calendar file — same-origin, so no `noun` and no new-tab disclosure, but the sentence that
   // makes it worth adding is the band's existing one (D369): it is a feed, and it moves when the club moves a date.
   'calendar-feed': {

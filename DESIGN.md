@@ -706,15 +706,21 @@ S125, D508). It used to have no leaf: its rail was a 58-character date line need
 inside a card capped at `max-w-measure` (512px), which left the prose **87px** and wrapped the venue line to ten
 lines of 6-10 characters @measured 2026-11-28 by `node design/grill/dist-measure.mjs dist/client / design/grill/card-size-measure.js
 1240 1400` (Linux native, Firefox). MS47 put the **112px leaf** (D313) in the card, so the zones sit side by side at
-`lg` and stack below it: **276x312.5** at 320, **346x312.5** at 390 (both stacked, copy column **244 / 314px**),
-**512x284.3** at 640 (still stacked, copy **464px**), and **512x200.5** at 1240 — beside the leaf and the `lg:gap-6`,
-the copy column is **328px**. The **tightest** paragraph keeps **25 characters** on its longest wrapped line at every
-width (the column's longest line at all is **27 / 34 / 51 / 34**) — the tightest paragraph is the number R1 checks,
-not the longest one @measured 2026-11-28 by `npm run check:card-size` (Linux native, Firefox, `dist/client`). Three
-rules run on every built page carrying `data-event-card`: **R1** a wrapped paragraph in `[data-event-copy]` may not
-drop below **20 characters** on its longest line; **R2** a card **400px or wider** may not be taller than it is wide;
-**R3** at the **390x844** fold (D340) the card plus its stack line must end above the fold — today **807.1px**,
-**36.9px** of slack @measured 2026-11-28 by the same probe. The head line is the hour and the zone word only; the
+`lg` and stack below it: **276x256.2** at 320, **346x256.2** at 390 (both stacked, copy column **244 / 314px**),
+**512x256.2** at 640 (still stacked, copy **464px**), and **512x144.2** at 1240 — beside the leaf and the `lg:gap-6`,
+the copy column is **328px**. MS48 then took the street address out of the card and printed the **venue name** alone: the
+address is a line the fold cannot afford and it is already on `/dates`, where the map exit lives (**S126**, **D509**).
+Only one paragraph wraps, and it keeps **26 characters** on its longest line at every width; the other two are single
+lines of **17** and **25** — the tightest *wrapped* paragraph is the number R1 checks, not the longest line in the
+column @measured 2026-11-28 by `npm run check:card-size` (Linux native, Firefox, `dist/client`: 6 measurements, 0
+findings). Three rules run on every built page carrying `data-event-card`: **R1** a wrapped paragraph in
+`[data-event-copy]` may not drop below **20 characters** on its longest line; **R2** a card **400px or wider** may not
+be taller than it is wide; **R3 the fold keeps 40px of clear space**, measured at **both** folds this rig owns —
+**320x844** and **390x844** (D340) — where the card plus its stack line must end at or above `844 - 40 = 804px`. Today
+the block ends at **784.5px at 320** (**59.5px** of headroom) and **750.8px at 390** (**93.2px**) @measured 2026-11-28
+by the same probe. One viewport was not enough: with the address still in the card the identical artifact ended at
+**840.9px at 320** against **807.1px at 390** — **3.1px** of slack at the floor, so a fold rule measured only at 390
+called a block sitting on the fold a pass @measured 2026-11-28 by `node scripts/check-card-size.mjs`. The head line is the hour and the zone word only; the
 day is spoken once through an `sr-only` span inside the same `<time>`, because the leaf is `aria-hidden` — one
 visible date, one spoken date, never two of either.
 
@@ -1298,11 +1304,13 @@ npm run check:space             # where emptiness is: per-surface painted share,
                                 # would take (matched by computed display, so a lg:grid that only exists at 1024px
                                 # is not missed). position:fixed elements are excluded and the count is printed.
 npm run check:card-size         # the hero meeting card measured as a BOX in Firefox at 320/390/640/1240 and at the
-                                # 390x844 fold: the copy column's longest wrapped line at least 20 characters, a card
-                                # 400px or wider never taller than it is wide, the card+stack block above the fold
+                                # 320x844 and 390x844 folds: the copy column's longest wrapped line at least 20
+                                # characters, a card 400px or wider never taller than it is wide, the card+stack block
+                                # ending 40px above each fold
                                 # (MS46, D507). Reads dist, so it rides in verify:browser beside check:render:dist.
-npm run check:card-size:selftest # 7 cases in copies of dist — the row layout with a shrink-0 rail put back, an inline
+npm run check:card-size:selftest # 8 cases in copies of dist — the row layout with a shrink-0 rail put back, an inline
                                 # 88px copy zone, a card padded taller than it is wide, the block pushed past the fold,
+                                # a block sitting inside the 40px headroom bar,
                                 # and three controls that must stay silent (D118) - plus 6 threshold pins that straddle
                                 # each bar from both sides, runnable with no Firefox:
                                 # `node scripts/check-card-size.mjs --selftest --pins-only` (0.03s)

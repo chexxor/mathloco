@@ -232,6 +232,10 @@ const turnout = value(content.turnout);
 // keeps the empty-slot case honest: `value()` returns null for a hole, so the paragraph disappears rather than
 // painting a bracket.
 const noSyllabus = value(content.noSyllabus);
+// MS48 (S126, D509): the sentence that says a printed date is the date as of the last read, not a promise.
+// A slot for the same reason `noSyllabus` is one (D415): a claim about the club ships with a source, an
+// `asOf` and a correction path, and only a slot can carry those.
+const changeNote = value(content.schedule?.changeNote);
 // MS47 (S125, D508): the club's policy for an attendee - what it costs, whether you have to belong - is the
 // "How it works" card's material, not the hero's. One call, two surfaces (`/` and `/dates`), the same helper
 // `/join` reads, so the pair cannot be edited apart (D247 inverted).
@@ -572,6 +576,14 @@ const lede = compact
                       this same card, so one card states one thing on both pages rather than the homepage
                       carrying a claim the calendar page does not. */}
                   {noSyllabus && <p>{noSyllabus}</p>}
+                  {/* MS48 (S126, D509): the sentence that a printed date is the date as of the last read, not a
+                      promise. It goes here rather than inside the hero meeting card because the card's measured
+                      bottom sits at 784.6 of 844 at 320 wide after the venue change (D509) and a line costs
+                      24px - the headroom the operator asked for is what the venue change buys, and spending it
+                      on a second sentence inside the card would give it back. This card is painted on both
+                      surfaces (`/` and `/dates`), so the caveat travels with the dates rather than sitting
+                      beside one date. */}
+                  {changeNote && <p>{changeNote}</p>}
                   {turnout && <p>{turnout}</p>}
                 </div>
               </div>

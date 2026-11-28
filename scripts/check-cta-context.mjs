@@ -199,6 +199,24 @@ if (selftest) {
       html: shell(`<p data-cta-block="discord-server">Join the club on Discord and read what people said this week. ${ext('discord-server', DISCORD, 'Join the chat')}</p>`),
       want: ['block-hides-what-it-asks'],
     },
+    // MS48 (S126, D509): the venue-map anchor. These three cases are the reason `hrefMatches` in
+    // design/cta-rules.mjs now reads a row's `scheme` before its http test: without them the gate would
+    // call a `geo:` href "not an exit" and every row that ships one would be unchecked.
+    {
+      name: 'clean control: a geo: map anchor in a block that names the venue',
+      html: shell(`<li data-cta-block="venue-map"><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a></li>`),
+      want: [],
+    },
+    {
+      name: 'a venue-map anchor that opens a provider instead of geo:',
+      html: shell(`<li data-cta-block="venue-map"><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="https://www.google.com/maps/search/?api=1&query=44.9498412,-93.3824443" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a></li>`),
+      want: ['cta-href-mismatch'],
+    },
+    {
+      name: 'a geo: anchor with no block declaring it',
+      html: shell(`<li><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a></li>`),
+      want: ['block-missing'],
+    },
   ];
 
   let bad = 0;

@@ -271,6 +271,11 @@ export function contextVerdict(action) {
 /** Does the printed href name the destination the registry row claims? */
 function hrefMatches(href, row) {
   if (row.href) return href.split('#')[0] === row.href ? null : `the registry says the route is ${row.href}`;
+  // MS48 (S126, D509): a destination can be a scheme rather than a host. `geo:` is the venue anchor the
+  // operator named — it opens the visitor's own map app, so there is no host to name and no new tab to
+  // disclose. A row that claims `venue-map` must print a `geo:` href; a `geo:` href claiming nothing is
+  // simply not an action (see ACTION_LABEL), and the row's own venue line is its context.
+  if (row.scheme) return href.startsWith(row.scheme) ? null : `the registry says this destination is a ${row.scheme} anchor, but the href is ${href || '(empty)'}`;
   if (!/^https?:\/\//i.test(href)) return `the registry says this destination leaves the site, but the href is ${href || '(empty)'}`;
   if (row.host && !href.toLowerCase().includes(row.host.toLowerCase())) return `the registry says the host is ${row.host}`;
   if (row.pathContains && !href.includes(row.pathContains)) return `the registry says the path contains ${row.pathContains}`;
