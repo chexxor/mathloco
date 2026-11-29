@@ -64,6 +64,12 @@ export const visibleText = (html) =>
 const DATE_RE =
   /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/i;
 
+/** The footer rebuild key, removed from the page text before the date scan (MS49, S128, D511), through the
+ * one helper both the gate and its selftest use - a rule whose exemption is applied in one place and tested
+ * in another is a rule nobody can trust (D471). */
+const FRESHNESS_KEY = /<p[^>]*data-freshness-note[\s\S]*?<\/p>/g;
+const pageTextOf = (html) => visibleText(html.replace(FRESHNESS_KEY, ' '));
+
 /** A JSON file this gate cannot work without, read with its reason attached: a missing or malformed artifact
  *  says which file and why in one line instead of dying on a stack trace. This is the `readJson(path, why)`
  *  shape the 2026-11-13 report recommended for D288's parked `unchecked-throwing-call-js` class, so this gate
@@ -159,6 +165,10 @@ export const joinFindings = (painted, headings, urls = {}, { today = new Date(),
   // 1c. The page prints no date. `/dates` is the surface that does (D218 made it the page of record,
   // and it was `/schedule` until D373 moved the route on 2026-11-16), and a second copy of a date is a
   // copy that can be stale while the schedule beside it is right.
+  // MS49 (S128, D511) exempts exactly one element: the footer's rebuild key, `<p data-freshness-note>`,
+  // whose date is the day the artifact was built - a fact about the file, not a meeting, and a fact
+  // `check:freshness` already holds to a real, non-future `data-generated-on` value. A date painted
+  // anywhere else on the page is still a finding; the exemption is on the element, not on the word.
   if (pageText) {
     const m = DATE_RE.exec(pageText);
     if (m)       fail('join-date-painted', `/join paints the date "${m[0]}" — /dates is where dates live (D218's page of record, renamed by D373); a join page that repeats one goes stale on its own`);
@@ -269,6 +279,8 @@ if (selftest) {
     { name: 'a clause the resolver does not carry', painted: good.map((c) => (c.kind === 'rsvp' ? { ...c, gives: c.gives.replace('a Meetup page', 'always a Meetup page') } : c)), headings: goodHeadings, urls, want: ['join-gives-mismatch'] },
     { name: 'a date printed on the page', painted: good, headings: goodHeadings, urls, pageText: 'Your first one is Nov 21, at a bakery.', want: ['join-date-painted'] },
     { name: 'a date only in a comment', painted: good, headings: goodHeadings, urls, pageText: visibleText('<!-- measured 2026-11-14 --><p>Your first one is soon.</p>'), want: [] },
+    { name: 'the footer rebuild key is not a meeting date', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<p id="data-note" data-freshness-note>This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span>.</p>'), want: [] },
+    { name: 'a meeting date painted beside the rebuild key', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<p>Your first one is Dec 5.</p><p id="data-note" data-freshness-note>This page was rebuilt on Nov 29, 2026.</p>'), want: ['join-date-painted'] },
   ];
   let bad = 0;
   for (const c of cases) {
@@ -302,7 +314,7 @@ if (!existsSync(PAGE)) {
 }
 const html = readFileSync(PAGE, 'utf8');
 const config = readJson(CONFIG, 'the stamped URLs every painted channel must come from');
-const fails = joinFindings(paintedChannels(html), paintedKindHeadings(html), config.URLs, { pagePath: PAGE, today: new Date(), pageText: visibleText(html) });
+const fails = joinFindings(paintedChannels(html), paintedKindHeadings(html), config.URLs, { pagePath: PAGE, today: new Date(), pageText: pageTextOf(html) });
 
 const channels = joinChannels(config.URLs);
 console.log(`check:join — ${PAGE}`);

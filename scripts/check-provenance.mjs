@@ -58,13 +58,20 @@ const AGE = /\b(today|yesterday|\d+ days? ago|\d+ months? ago|\d+ years? ago)\b/
 const DATE = /\b(?:on\s)?((?:[A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2}))\b/;
 // The phrases a provenance line uses on this site. "counted" and "as of" are here because a tally that
 // used to print a date (D276) is exactly the kind of line that would come back.
-const PHRASES = [
+// Exported because `scripts/check-freshness.mjs` asks the same question - which sentences are provenance
+// sentences - from a different angle (where the stamp sits, not how it is worded). Two gates reading two
+// hand-written lists of the same phrases is two lists that drift (one home per rule, D238).
+export const PHRASES = [
   /last read/gi,
   /last checked/gi,   // MS47 ask 2: the stamp's own words, on / and /dates alike
   /was built/gi,
   /copied from[^<.]{0,60}/gi,
   /counted/gi,
   /as of/gi,
+  // MS49 (S128, D511): the footer key says "This page was rebuilt on <date>". A page's own build is a
+  // provenance line like any other, so the register's phrase list has to include it or the gate never sees
+  // the sentence the operator asked for.
+  /was (?:built|rebuilt|generated|regenerated)/gi,
 ];
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
@@ -98,6 +105,15 @@ export const provenanceFindings = (pages, now = new Date()) => {
         const tail = text.slice(m.index, m.index + 120);
         const age = tail.match(AGE);
         const date = tail.match(DATE);
+        // MS49 (S128, D511): a line about the page's own build is the one provenance line that can never be
+        // corrected, because nothing re-reads it. Every route is prerendered (D73), so "rebuilt today" baked
+        // into static HTML is true for one day and false for the life of the artifact - the exact decay D431
+        // refuses, in a form D431 never named because no such line existed then. A build date is therefore
+        // ruled to print as a calendar date, always.
+        if (/was (?:built|rebuilt|generated|regenerated)/i.test(m[0]) && age) {
+          fails.push({ rule: 'build-line-uses-age', detail: `${p.route}: "${tail.slice(0, 80)}" prints the page's own build day as an age. The artifact is static (D73), so an age written at build decays into a lie while the file still ships; buildStamp() in src/lib/provenance.mjs prints the calendar date for exactly this reason (D431, MS49 ask 3).` });
+          continue;
+        }
         if (age && date) {
           fails.push({ rule: 'mixed-register', detail: `${p.route}: "${tail.slice(0, 80)}" prints both an age and a calendar date for one stamp — one line, one register (D322)` });
           continue;
@@ -163,11 +179,15 @@ const runSelftest = () => {
   const cases = [
     { name: 'the round-7 defect: an age past the day it was read', text: '<p>the club\u2019s list, last read 11 days ago</p>', want: ['age-past-honest'] },
     { name: 'clean control: a stale stamp prints the date', text: '<p>Copied from the club\u2019s own calendar on Sep 3, 2026</p>', want: [] },
-    { name: 'clean control: built today', text: '<p>This page was built today, and the club\u2019s calendar was last read yesterday.</p>', want: [] },
-    { name: 'an age that outlived even the coarse forms', text: '<p>last read 45 days ago</p>', want: ['age-past-honest'] },
+    { name: 'MS49: a page printing its own build day as an age (the decay D431 refuses, in the form D431 never named)', text: '<p>This page was built today, and the club\u2019s calendar was last read yesterday.</p>', want: ['build-line-uses-age'] },
+    { name: 'MS49: the footer key with a calendar date is clean', text: '<p>This page was rebuilt on Nov 29, 2026. The * beside a date means the club\u2019s own schedule is where it came from.</p>', want: [] },
+    { name: 'MS49: the build line is not a feed stamp, so an age in it fails even when it is today', text: '<p>This page was rebuilt today.</p>', want: ['build-line-uses-age'] },
+    { name: 'MS49 mutation guard: the same age on a feed stamp is still judged by the age rule', text: '<p>Last checked today</p>', want: [] },
     { name: 'clean control: a date form at any age (D431 retires date-inside-window)', text: '<p>Copied from the club\u2019s own calendar on Nov 13, 2026</p>', want: [] },
+    { name: 'an age that outlived even the coarse forms', text: '<p>last read 45 days ago</p>', want: ['age-past-honest'] },
+
     { name: 'both registers on one line', text: '<p>last read 12 days ago, on Nov 2, 2026</p>', want: ['mixed-register'] },
-    { name: 'a phrase with no register is not a failure', text: '<p>Copied from the club\u2019s own calendar, which the club keeps itself.</p>', want: [] },
+
     { name: 'MS47: the stamp with no preposition is still read (a bare date, no "on")', text: '<p>Last checked Sep 3, 2026</p>', want: [] },
     { name: 'MS47: an age in the new stamp wording still goes red', text: '<p>Last checked 13 days ago</p>', want: ['age-past-honest'] },
     { name: 'MS47: the new wording with both registers on one line', text: '<p>Last checked 12 days ago, Nov 2, 2026</p>', want: ['mixed-register'] },

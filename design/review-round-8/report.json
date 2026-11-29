@@ -1,42 +1,41 @@
 {
-  "day": "2026-11-19",
+  "day": "2026-11-29",
   "metrics": {
     "distState": {
       "fresh": true,
       "built": "dist/client/dates/index.html",
-      "builtAt": "2026-11-19T03:34:45.962Z",
-      "input": "src/pages/join.astro",
-      "inputAt": "2026-11-19T03:14:16.890Z"
+      "builtAt": "2026-11-29T12:14:07.519Z",
+      "input": "src/lib/rhythm.mjs",
+      "inputAt": "2026-11-29T10:52:14.979Z"
     },
     "joinLabels": [
       "Join",
-      "Sign up for Sat, Nov 21 , opens in a new tab",
+      "Join the Meetup group , opens in a new tab",
+      "Join the Facebook group , opens in a new tab",
       "Join the club",
       "Join the chat on Discord, opens in a new tab",
-      "Join on Meetup , opens in a new tab",
-      "Sign up on Meetup , opens in a new tab",
-      "Join the Facebook group , opens in a new tab",
+      "Join the Discord server , opens in a new tab",
       "Join the chat on Discord , opens in a new tab",
-      "Join the Meetup group , opens in a new tab"
+      "Join the chat on Discord, opens in a new tab →"
     ],
     "outbound": {
-      "/": 3,
+      "/": 4,
       "/dates": 6,
       "/join": 4,
       "/chat": 1,
       "/past": 1
     },
     "bandRepeat": {
-      "/": 2,
-      "/dates": 0,
-      "/join": 3,
+      "/": 3,
+      "/dates": 3,
+      "/join": 4,
       "/chat": 1,
       "/past": 1
     },
     "controls": {
       "/": {
         "primary": 1,
-        "secondary": 3
+        "secondary": 4
       },
       "/dates": {
         "primary": 0,
@@ -56,36 +55,38 @@
       }
     },
     "maxSentenceWords": {
-      "/": 21,
-      "/dates": 21,
-      "/join": 22,
-      "/chat": 21,
-      "/past": 21
+      "/": 24,
+      "/dates": 24,
+      "/join": 24,
+      "/chat": 24,
+      "/past": 24
     },
     "bodyMaxSentenceWords": {
-      "/": 19,
-      "/dates": 14,
+      "/": 20,
+      "/dates": 22,
       "/join": 22,
       "/chat": 19,
       "/past": 14
     },
     "nextDateHandshake": {
-      "/": "none (Nov 21 expected)",
-      "/dates": "none (Nov 21 expected)",
-      "/join": "none (Nov 21 expected)",
-      "/chat": "none (Nov 21 expected)",
-      "/past": "none (Nov 21 expected)"
+      "/": "none (Dec 5 expected)",
+      "/dates": "none (Dec 5 expected)",
+      "/join": "none (Dec 5 expected)",
+      "/chat": "none (Dec 5 expected)",
+      "/past": "none (Dec 5 expected)"
     },
     "assets": {
       "README.md": 1,
       "hero.png": 1,
       "horizon-euclid1903.png": 1,
       "horizon-euler1910.png": 1,
-      "horizon-radio1922.png": 1
+      "horizon-radio1922.png": 1,
+      "join.jpg": 1,
+      "venue.jpg": 1
     },
     "figcaption": {
-      "/": 2,
-      "/dates": 0,
+      "/": 3,
+      "/dates": 1,
       "/join": 0,
       "/chat": 1,
       "/past": 0
@@ -114,12 +115,12 @@
       "id": "H1b",
       "route": "/",
       "kind": "plain",
-      "want": "present",
+      "want": "absent",
       "needle": "Most of the arguing happens in the chat between meetings\\.",
       "where": "/",
-      "hits": 1,
+      "hits": 0,
       "verdict": "CLOSED",
-      "why": "the other half of the same line: what the letter asks the sentence to read after the fix",
+      "why": "SUPERSEDED by the operator, 2026-11-19 (S082, D454): the round-8 fix wrote this sentence, and the operator refused it — \"we don't argue or debate, it's more of a collaborate environment of exploration\". It entered from a seat's letter with no slot behind it. The row now fires if the framing comes back",
       "evidence": []
     },
     {
@@ -216,8 +217,8 @@
       "want": "present",
       "needle": "/=(?:[1-9]|1[0-9])( |$)",
       "where": "metrics.bodyMaxSentenceWords",
-      "hits": 1,
-      "verdict": "CLOSED",
+      "hits": 0,
+      "verdict": "OPEN",
       "why": "Revise: split the lede at the dash, priced as a number. The bar is the page’s OWN prose: `bodyMaxSentenceWords` counts sentences in the body zone only, because the exit band’s sentences (21 words, identical on all five pages) are D115’s site-wide copy and no letter item asks to change them — a whole-page max would be the same number on every route and could not move by fixing the lede. `/` opens at 23 words in the thread-list lead and 21 in the lede; both must split.",
       "evidence": []
     },
@@ -250,11 +251,23 @@
       "route": "/",
       "kind": "plain",
       "want": "present",
-      "needle": "Free. No membership needed",
+      "needle": "nice to buy a drink",
       "where": "/",
       "hits": 1,
       "verdict": "CLOSED",
-      "why": "Keep: line 13, the cost and membership answer. D381/D421's operator-granted pair; deleting it re-opens q05",
+      "why": "Keep: line 13, the cost answer - the needle moved 2026-11-19 with the author's own re-wording of the `cost` slot (**D449**), which is what made this row read OPEN for a fact the page still states. The letter's needle was \"Free. No membership needed\", the two halves contiguous; the author's 2026-11-19 sentence now sits between them, so the pair is priced as two rows (H9b is the membership half). **The needle stops before the apostrophe on purpose:** the built page escapes it (`Free. It&#39;s nice to buy a drink...` @measured 2026-11-19 by reading `dist/client/index.html`), and a needle carrying a literal apostrophe can never match the artifact - while its own selftest still passes, because the selftest plants the needle string itself. That is round 7's trap in a new costume: a row that reads OPEN forever and calls itself a detector",
+      "evidence": []
+    },
+    {
+      "id": "H9b",
+      "route": "/",
+      "kind": "plain",
+      "want": "present",
+      "needle": "No membership needed",
+      "where": "/",
+      "hits": 1,
+      "verdict": "CLOSED",
+      "why": "the other half of the same Keep row: D381/D421's membership answer, unprompted by the re-wording. Deleting it re-opens q05 in `design/visitor-questions.mjs`",
       "evidence": []
     },
     {
@@ -300,8 +313,8 @@
       "want": "present",
       "needle": "/dates=(?:[1-9]|1[0-9])( |$)",
       "where": "metrics.bodyMaxSentenceWords",
-      "hits": 1,
-      "verdict": "CLOSED",
+      "hits": 0,
+      "verdict": "OPEN",
       "why": "Revise: split the lede into sentences and a second short paragraph. Same pricing as H6: body zone only, so D115’s standing band copy is not what has to move. `/dates` opens at 55 words in one paragraph; its body now sits at 14.",
       "evidence": []
     },
@@ -312,16 +325,11 @@
       "want": "present",
       "needle": "(Mon|Tue|Wed|Thu|Fri|Sat|Sun), [A-Z][a-z]{2} \\d{1,2} \\u2014 ",
       "where": "/dates",
-      "hits": 5,
-      "verdict": "CLOSED",
-      "why": "row headings: the date leads. \"Sat, Nov 21 — Social\" as the heading, and the format word inside it. Priced off the feed: five headings, each opening with the row's own weekday, month and day, never a typed date",
-      "evidence": [
-        "h2: Sat, Nov 21 — Social",
-        "h2: Wed, Nov 25 — Study session",
-        "h2: Sat, Dec 5 — Social",
-        "h2: Wed, Dec 9 — Study session",
-        "h2: Sat, Dec 19 — Social"
-      ]
+      "hits": 0,
+      "verdict": "DECLINED",
+      "why": "row headings: the date leads — superseded by the date-printed-once ruling (S128)",
+      "evidence": [],
+      "declined": "SUPERSEDED 2026-11-29 by the operator's own walk (**S128**, **D511**): \"We should only have it in one place, so remove it from the event title.\" The reader who asked for the date in the heading now asks for it once, and the card is one object on two surfaces, so the heading keeps the format word and the leaf keeps the date. Re-runnable evidence: `grep -o '<h2[^>]*>[^<]*</h2>' dist/client/dates/index.html` prints Social / Study session / Social @measured 2026-11-29, and `npm run check:card-parity` reads **4 date surfaces, 0 findings** on the same artifact. Nothing is lost for a screen reader: the leaf is aria-hidden and the wide date is spoken inside the same `<time>` as an `sr-only` span (DESIGN.md, \"A date is one object\"); `check:row-geometry` still fails a row whose `<time datetime>` disagrees with its `data-date` handle, so the machine-readable half of this ruling survives the wording change. Trigger that would re-open the row: a ruling wanting the date back in the heading — it would have to apply to the hero card too, or the two surfaces are one object drawn twice, which is the defect MS49 deleted."
     },
     {
       "id": "D3b",
@@ -330,10 +338,15 @@
       "want": "absent",
       "needle": "^(Social|Study session)$",
       "where": "/dates",
-      "hits": 0,
-      "verdict": "CLOSED",
-      "why": "the same ask's other half: the five headings that name a format instead of a date. Five headings reading two format names is the defect the letter grades, and it is a screen-reader defect as well — a heading has to say which date it is",
-      "evidence": []
+      "hits": 3,
+      "verdict": "DECLINED",
+      "why": "headings naming a format instead of a date — the current shape, ruled, and monitored",
+      "evidence": [
+        "h2: Social",
+        "h2: Study session",
+        "h2: Social"
+      ],
+      "declined": "the other half of D3, and it reads OPEN on purpose now: since **S128**/**D511** the headings ARE the bare format words, because the date lives in the leaf and in the `<time>`. The row is kept so the instrument prints what the artifact does (`3 headings matching` @measured 2026-11-29 by `node design/review-round-8-census.mjs`) rather than what this file remembers. The screen-reader half of the original ruling is still guarded: `check:outline` fails a skipped heading level, `check:row-geometry` fails a missing `<time>` or a `<time>` that disagrees with `data-date`, and the `sr-only` wide date is asserted by `npm run check:rsvp-page`'s date-handle rules. It stays in the census as a **watch, not a debt**: if the leaf ever disappears, this row goes red, which is the pair the superseding ruling needs."
     },
     {
       "id": "D4",
@@ -342,8 +355,8 @@
       "want": "present",
       "needle": "aria-hidden=\"true\"[^>]*data-leaf",
       "where": "dist/client/dates/index.html",
-      "hits": 5,
-      "verdict": "CLOSED",
+      "hits": 3,
+      "verdict": "OPEN",
       "why": "mark the Nov/21/Sat block aria-hidden. Its own remedy — hide the rail, let the full sentence carry it — is on the date rail of all five rows; the row reads the built bytes, so this is what ships, not what a comment claims",
       "evidence": []
     },
@@ -366,8 +379,8 @@
       "want": "present",
       "needle": "/dates=0",
       "where": "metrics.bandRepeat",
-      "hits": 1,
-      "verdict": "CLOSED",
+      "hits": 0,
+      "verdict": "OPEN",
       "why": "delete line 93, the duplicate platform row. Priced rather than remembered: D407's dedup against EXIT_BAND_PLATFORMS deleted the row the letter counted, so 0 URL the band paints is painted a second time above it, and the page sits at 6 of 6 (D8 is the ceiling's own row)",
       "evidence": []
     },
@@ -515,11 +528,11 @@
       "route": "/join",
       "kind": "plain",
       "want": "present",
-      "needle": "Two feeds, if you’d rather not use Meetup",
+      "needle": "Meetup is where the club announces dates and keeps its RSVP list",
       "where": "/join",
       "hits": 1,
       "verdict": "CLOSED",
-      "why": "copy line 44: the feed group's heading, in the letter's words — it names the choice the reader has, rather than assuming they read the feed",
+      "why": "copy line 44, re-written twice. Round 8 asked for the feed group's heading to name the choice rather than assume the reader (the letter's words): \"Two feeds, if you’d rather not use Meetup\". MS48 (S126, D509) replaced that wording on the reader's evidence: docs/nycresistor-comparison-2026-11-28.md §6 Q59 asked \"is 'Meetup' the real place for dates, with Facebook only as a backup?\" - a count plus a qualifier reads as a ranking. The shipped line names what each platform is FOR, from the two `gives` clauses this module already carries. The row stays present; only its needle moved.",
       "evidence": []
     },
     {
@@ -550,12 +563,12 @@
       "id": "J7",
       "route": "/join",
       "kind": "plain",
-      "want": "present",
+      "want": "absent",
       "needle": "Whether the room is your kind of room is not something a page can tell you",
       "where": "/join",
-      "hits": 1,
+      "hits": 0,
       "verdict": "CLOSED",
-      "why": "Keep row: keep it until a photograph exists. Its trigger for deletion is MS32, the same condition D389 wrote, and the letter's own apex line (\"if the apex photo is real\")",
+      "why": "SUPERSEDED 2026-11-19, so `want` is flipped from the letter's Keep row: the operator deleted the sentence (\"Just remove \"Whether the room is your kind of room is not something a page can tell you.\", then. I don't like that sentence.\", **D451**), which is the deletion D389 priced but with a different trigger - the author's ear, not MS32's photograph. The row still fires: it now sees OPEN if the sentence comes back, and its selftest plants exactly that. What the deletion costs is on the record, not here: `node design/visitor-questions.mjs` moves q07 (\"is the room one I can be in?\") from DECLINED to UNANSWERED, so the question survives and the page's way of naming it does not. D368 (name a gap in the open) is unchanged and `/`'s \"no current focus\" line is now the only such sentence the build carries",
       "evidence": []
     },
     {
@@ -611,12 +624,12 @@
       "id": "C1b",
       "route": "/chat",
       "kind": "plain",
-      "want": "present",
+      "want": "absent",
       "needle": "No summary this week\\. The channel is the live thing\\.",
       "where": "/chat",
-      "hits": 1,
+      "hits": 0,
       "verdict": "CLOSED",
-      "why": "the same item's other half: the one line, in the reviewer's own words, kept by round 6 and this round alike",
+      "why": "the same item's other half: the one line, in the reviewer's own words, kept by round 6 and this round alike — **SUPERSEDED 2026-11-19, so `want` is flipped from the letter's wording**: the operator deleted \"The channel is the live thing.\" out of the shipped line (**D453**), one of the four sentences `npm run check:copy-contract --print-hollow` held on the worklist, which the author cleared by deletion rather than by rewrite (\"(A) drop all four of those.\"). The row still fires: it now reads OPEN if that half-sentence comes back, and its selftest plants exactly that. What survives of the reviewer's line is \"No summary this week.\", and row C2 keeps the bot-voice sentence byte for byte",
       "evidence": []
     },
     {
@@ -660,11 +673,11 @@
       "route": "/chat",
       "kind": "plain",
       "want": "present",
-      "needle": "Nine threads the club is pulling on\\.",
+      "needle": "Thirty-one threads the club is pulling on\\.",
       "where": "/chat",
       "hits": 1,
       "verdict": "CLOSED",
-      "why": "line 23 → the count of what the page lists, and what none of it asks of a visitor. Priced off `threads()`'s own length, not typed",
+      "why": "line 23 → the count of what the page lists, and what none of it asks of a visitor. Priced off the list's own length, not typed. **SUPERSEDED in its number 2026-11-21 (S089, D465)**: the list under the sentence is now the ratified archive, so the count is 31 and `countWord` spells it; the `generated:` citation moved to the component that composes the sentence, because a citation naming a file that no longer writes it is a false citation — the defect D457's gate exists to catch, aimed at this session's own move",
       "evidence": []
     },
     {

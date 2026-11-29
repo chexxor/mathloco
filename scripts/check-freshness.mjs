@@ -1,0 +1,288 @@
+#!/usr/bin/env node
+// check:freshness — every date the build copied from the calendar is marked, and every page says when it was rebuilt.
+//
+//   npm run check:freshness            # over the built dist/client
+//   npm run check:freshness:selftest   # plant each defect, require each to FAIL, with clean controls
+//   node scripts/check-freshness.mjs --dist dist/client
+//
+// WHY THIS GATE EXISTS (MS49, S128, D511 — the operator's walk of 2026-11-28, ask 3). The hero card printed
+// "Last checked Nov 13, 2026" while no card on `/dates` did: "that text is not in every card on the /dates
+// page. This is inconsistent." The ruling is a convention rather than a per-card line, and a convention is
+// only real when something fails the artifact that breaks it:
+//   1. a dynamic value carries a `*`;
+//   2. the `*` points at the one key on the page that explains it;
+//   3. that key states, in calendar dates, when the page was built.
+// The register's WORDING belongs to `check:provenance` (D322, D431); this gate owns the PLACEMENT and the
+// pointer, and reads the phrase list from that gate rather than restating it (one home per rule).
+//
+// What it enforces:
+//   FAIL stamp-inside-card         a provenance phrase inside a `[data-event-card]`: the card states a date
+//                                  and points at the key; a stamp inside it is the per-card line the operator
+//                                  refused, and it is the line that cannot be made consistent across cards
+//   FAIL freshness-note-missing    an emitted page whose footer carries no `[data-freshness-note]`
+//   FAIL generated-date-unhandled  the key names a build date in prose but carries no `data-generated-on`
+//                                  handle, so no gate or probe can read it (D173)
+//   FAIL generated-date-invalid    the handle is not a real calendar date
+//   FAIL generated-date-future     the handle is a date after the day the gate is run — a build claiming a
+//                                  day it has not had yet
+//   FAIL marker-destination-dead   a painted marker's `#fragment` is not an id on the same page
+//   FAIL marker-points-elsewhere   the marker points at an id that exists but is not the freshness key's id
+//   FAIL legend-names-a-glyph      the key explains a marker character ("the * beside a date …") while no
+//                                  element on the page carries data-freshness-marker. MS49 ask 4 (the operator,
+//                                  2026-11-29) deleted both the glyph on the card and its definition in the key;
+//                                  a legend that names a glyph the artifact never paints is a sentence about a
+//                                  symbol the reader cannot find — the same vacuous-exemption class D118 learned
+//                                  to treat as a green light.
+//   INFO  the census               every page's build date and how many days old the artifact is at the time
+//                                  the gate runs — reported, never failed: a prerendered artifact ages by
+//                                  design (D73), and "rebuild it" is a deploy decision, not a defect here.
+//
+// Deliberately NOT enforced: that every date on the site is dynamic (`/dates`'s list stamp is a stamp on a
+// list, and `check:dated-surfaces` owns which pages may print a date at all, D218/D306); that the build is
+// recent (see INFO).
+// Cost @measured 2026-11-29 by `node scripts/gate-run.mjs build check:freshness check:freshness:selftest`
+// (Linux native, Node 24.22.1, no browser): gate 0.11s, selftest 0.14s.
+import { existsSync, readFileSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { emittedRoutes, pageFile } from '../design/emitted-routes.mjs';
+import { PHRASES } from './check-provenance.mjs';
+
+const args = process.argv.slice(2);
+const SELFTEST = args.includes('--selftest');
+const DIST = resolve(args.includes('--dist') ? args[args.indexOf('--dist') + 1] : 'dist/client');
+
+const MARKER = 'data-freshness-marker';
+const NOTE = /<(p|div|span)\b[^>]*data-freshness-note[^>]*>([\s\S]*?)<\/\1>/;
+const GENERATED = /\bdata-generated-on="([^"]*)"/;
+const BARE_DATE = /\b([A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2})\b/;
+
+/** The subtree of an element: everything up to its matching close tag, depth counted on that tag alone.
+ *  `check-cta-duplicates.mjs` walks regions the same way; a region is a region. */
+const subtree = (html, startIdx, tag) => {
+  let depth = 0;
+  for (const m of html.slice(startIdx).matchAll(new RegExp(`<(\\/?)${tag}\\b[^>]*>`, 'g'))) {
+    if (m[1]) depth--;
+    else if (!m[0].endsWith('/>')) depth++;
+    if (depth === 0) return html.slice(startIdx, startIdx + m.index);
+  }
+  return html.slice(startIdx);
+};
+
+/** Is `2026-11-29` a real calendar date? Month in range, day in range for that month, leap years included -
+ *  `2026-02-30` is not a date and a key that prints one is worse than a key that prints nothing. */
+const isRealDate = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? ''));
+  if (!m) return false;
+  // m.slice(1): group 0 is the whole match, so mapping the whole array gives NaN for the year and the
+  // month of a valid date ends up compared against the day table - a gate that calls every real date
+  // invalid is worse than no gate (the first run of this file produced exactly that, 5 findings).
+  const [y, mo, d] = m.slice(1).map(Number);
+  if (mo < 1 || mo > 12 || d < 1) return false;
+  const daysIn = [31, 28 + (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 1 : 0), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+  return d <= daysIn;
+};
+
+const plain = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+/** Pure verdict over `[{route, html}]`, so the selftest plants markup without a build (D118). */
+export const freshnessFindings = (pages, now = new Date()) => {
+  const fails = [];
+  const census = [];
+  for (const { route, html } of pages) {
+    // R1 - no provenance phrase inside a date card.
+    for (const m of html.matchAll(/<div\b[^>]*data-event-card[^>]*>/g)) {
+      const card = subtree(html, m.index, 'div');
+      const text = plain(card);
+      for (const phrase of PHRASES) {
+        const hit = phrase.exec(text);
+        if (hit) {
+          fails.push({ rule: 'stamp-inside-card', detail: `${route}: a card carrying data-event-card prints "${text.slice(hit.index, hit.index + 60)}" - a provenance line inside a card is the per-card stamp MS49 ask 3 refused, because it cannot be made consistent across cards (the operator's own words). The card states its date and carries the * that points at the page's key.` });
+          break;
+        }
+      }
+    }
+
+    // R2-R5 - the footer key every page must carry, and the date it carries.
+    const note = NOTE.exec(html);
+    if (!note) {
+      fails.push({ rule: 'freshness-note-missing', detail: `${route}: no element carries data-freshness-note, so nothing on the page explains the * beside a copied date. The footer key is the convention (MS49 ask 3); a page without it makes the marker a dead pointer.` });
+    } else {
+      const noteId = /\bid="([^"]*)"/.exec(note[0])?.[1];
+      const handle = GENERATED.exec(note[0]);
+      const text = plain(note[2]);
+      if (!handle) {
+        if (BARE_DATE.test(text)) {
+          fails.push({ rule: 'generated-date-unhandled', detail: `${route}: the freshness key says "${text.slice(0, 70)}" with no data-generated-on handle, so the date is prose a gate cannot read (D173). Add the handle with the ISO value.` });
+        }
+      } else if (!isRealDate(handle[1])) {
+        fails.push({ rule: 'generated-date-invalid', detail: `${route}: data-generated-on="${handle[1]}" is not a calendar date. A key that prints a date the calendar does not have teaches the reader not to trust the key.` });
+      } else {
+        const today = now.toISOString().slice(0, 10);
+        if (handle[1] > today) {
+          fails.push({ rule: 'generated-date-future', detail: `${route}: data-generated-on="${handle[1]}" is later than today (${today}). The artifact claims a build day it has not had.` });
+        } else {
+          // The age is arithmetic a reader trusts, so it is done on UTC calendar days: `Date.UTC` takes a
+          // 0-based month, and `Date.UTC('2026','11','29')` is December 29 (@measured 2026-11-29: this line
+          // printed "-30 day(s) old" for an artifact built the day the gate ran). The selftest plants a
+          // three-day-old key and requires the census to say three.
+          const ageDays = (Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(Number(handle[1].slice(0, 4)), Number(handle[1].slice(5, 7)) - 1, Number(handle[1].slice(8, 10)))) / 86_400_000;
+          census.push(`${route}: rebuilt ${handle[1]} - ${ageDays} day(s) old at the time this gate ran`);
+        }
+      }
+
+      // R6 - a legend has to describe something the page actually paints.
+      if (text.includes('*') && !html.includes(MARKER)) {
+        fails.push({ rule: 'legend-names-a-glyph', detail: `${route}: the freshness key says "${text.slice(0, 80)}" but no element on the page carries data-freshness-marker. A key that explains a glyph no card paints is a legend for a symbol the reader cannot find (MS49 ask 4: the operator removed the * from the card and its definition from the footer together). Either paint the marker or delete the sentence that names it.` });
+      }
+
+      // R7 - a marker that IS painted must point somewhere real. The legend rule above decides whether the
+      // glyph belongs on the page; this one decides whether the glyph, if present, is a working link rather
+      // than a pointer into a wall (D205, the same class a dead route belongs to).
+      for (const m of html.matchAll(/<a\b[^>]*data-freshness-marker[^>]*>/g)) {
+        const href = /\bhref="([^"]*)"/.exec(m[0])?.[1] ?? '';
+        if (!href.startsWith('#')) {
+          fails.push({ rule: 'marker-destination-dead', detail: `${route}: a data-freshness-marker points at "${href || '(no href)'}"; the convention is an in-page jump to the key on the same page.` });
+          continue;
+        }
+        const id = href.slice(1);
+        if (!new RegExp(`\\bid="${id}"`).test(html)) {
+          fails.push({ rule: 'marker-destination-dead', detail: `${route}: the marker href "#${id}" has no element with id "${id}" on this page - a pointer into a wall.` });
+        } else if (noteId && id !== noteId) {
+          fails.push({ rule: 'marker-points-elsewhere', detail: `${route}: the marker points at #${id} while the freshness key is id="${noteId}". One convention, one target.` });
+        }
+      }
+    }
+  }
+  return { fails, census };
+};
+
+// A route is a file: `/404` is emitted as `404.html`, not `404/index.html`. The resolver lives in
+// design/emitted-routes.mjs for exactly that reason - the first version of this gate built every path as
+// `<route>/index.html` and read five of the six pages the build emitted (@measured 2026-11-29).
+const pagesFrom = (dist) => emittedRoutes(dist)
+  .map((route) => { const f = pageFile(route, dist); return f ? { route, html: readFileSync(f, 'utf8') } : null; })
+  .filter(Boolean);
+
+if (!SELFTEST) {
+  if (!existsSync(DIST)) { console.error(`check:freshness: no ${DIST} - run npm run build first`); process.exit(2); }
+  const pages = pagesFrom(DIST);
+  const cards = pages.reduce((n, p) => n + (p.html.match(/data-event-card/g) ?? []).length, 0);
+  const markers = pages.reduce((n, p) => n + (p.html.match(/data-freshness-marker/g) ?? []).length, 0);
+  const dynamic = pages.reduce((n, p) => n + (p.html.match(/data-dynamic="calendar"/g) ?? []).length, 0);
+  console.log(`check:freshness - ${pages.length} page(s), ${cards} date card(s), ${dynamic} dynamic region(s), ${markers} marker(s) @measured ${new Date().toISOString().slice(0, 10)} by this gate`);
+  const { fails, census } = freshnessFindings(pages);
+  for (const l of census) console.log(`  INFO ${l}`);
+  if (fails.length) {
+    console.log(`FAIL ${fails.length} finding(s):`);
+    for (const f of fails) console.log(`  ${f.rule}: ${f.detail}`);
+    process.exit(1);
+  }
+  console.log('ok - every page carries the build key, every dynamic region carries its marker, and no card stamps itself');
+  process.exit(0);
+}
+
+// ---------------- selftest: plant each defect in a copy of dist, require the named FAIL
+const SCRATCH = resolve('.design/tmp-freshness-selftest');
+const NOTE_LIT = 'This page was rebuilt on <span data-generated-on="';
+// Both literals are read out of the shipped artifact by the guard above, so a wording change in
+// Footer.astro stops the selftest instead of silently planting nothing (D265).
+const FOOTER_KEY_SENTENCE = "Every date on it was copied from the club's schedule when the build ran.";
+const DELETED_LEGEND = "The * beside a date means the club's own schedule is where it came from.";
+const ADDRESS_LIT = '<p class="mt-1 text-body leading-prose text-ink-2 font-body" data-venue-address="8100 Minnetonka Boulevard, Saint Louis Park">8100 Minnetonka Boulevard, Saint Louis Park</p>';
+
+function plant(name, mutator, target = 'index.html') {
+  const dir = join(SCRATCH, name);
+  rmSync(dir, { recursive: true, force: true });
+  cpSync(DIST, dir, { recursive: true });
+  const file = join(dir, target);
+  if (!existsSync(file)) throw new Error(`${target} is not in the built artifact - the walker cannot plant on a page the build did not emit`);
+  const html = readFileSync(file, 'utf8');
+  const next = mutator ? mutator(html) : html;
+  if (mutator && next === html) throw new Error(`planting ${name} changed nothing - the markup it edits is not in the built page`);
+  writeFileSync(file, next);
+  // The verdict is read over every page in the copy: a planting that fires somewhere else on the site is
+  // still a finding the gate would catch, and a page the walker cannot open is a page the gate never audits.
+  return freshnessFindings(pagesFrom(dir)).fails.map((f) => f.rule);
+}
+
+// The route walker is itself a rule, so it is tested as one: a gate that audits five of six pages and calls
+// that "every page" is a gate that passes by not looking.
+const walked = pagesFrom(DIST);
+const emitted = emittedRoutes(DIST);
+if (walked.length !== emitted.length) {
+  const missed = emitted.filter((r) => !walked.some((p) => p.route === r)).join(', ');
+  console.error(`check:freshness:selftest: the walker read ${walked.length} of the ${emitted.length} routes the build emitted (unread: ${missed}) - a page-file resolver that assumes <route>/index.html skips every flat-emitted route; use pageFile() in design/emitted-routes.mjs`);
+  process.exit(1);
+}
+
+if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes(ADDRESS_LIT)) {
+  console.error('check:freshness:selftest: the shipped card line this selftest edits is not in dist/client/index.html - re-read EventCard.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
+  process.exit(1);
+}
+if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes(FOOTER_KEY_SENTENCE)) {
+  console.error(`check:freshness:selftest: the footer sentence the legend plantings edit is not in dist/client/index.html - re-read Footer.astro rather than trusting this literal (D265).`);
+  process.exit(1);
+}
+if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes(NOTE_LIT)) {
+  console.error('check:freshness:selftest: the shipped footer key this selftest edits is not in dist/client/index.html - re-read Footer.astro rather than trusting this line (D265).');
+  process.exit(1);
+}
+
+const CASES = [
+  ['control-shipped-artifact', null],
+  // The per-card stamp the operator refused, put back inside the hero card.
+  ['stamp-inside-card', (h) => h.replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3">Last checked Nov 13, 2026</p>`)],
+  ['freshness-note-missing', (h) => h.replace(/<p id="data-note"[^>]*>[\s\S]*?<\/p>/, '')],
+  ['generated-date-unhandled', (h) => h.replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, 'Nov 29, 2026')],
+  ['generated-date-invalid', (h) => h.replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2026-02-30"')],
+  ['generated-date-future', (h) => h.replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2099-01-01"')],
+  // The legend the operator deleted, put back while no card carries the glyph it names.
+  ['legend-names-a-glyph', (h) => h.replace(FOOTER_KEY_SENTENCE, DELETED_LEGEND)],
+  // The control that proves the rule is about the pair: a legend WITH a marker painted on the page is clean.
+  ['legend-with-marker-clean', (h) => h.replace(FOOTER_KEY_SENTENCE, DELETED_LEGEND).replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3"><a href="#data-note" data-freshness-marker aria-label="How current is this date?">*</a></p>`)],
+  // A marker pointing at an id that does not exist on the page is a pointer into a wall (D205).
+  ['marker-destination-dead', (h) => h.replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3"><a href="#not-here" data-freshness-marker aria-label="How current is this date?">*</a></p>`)],
+  // The key is on every page, including the one the build emits flat as `404.html`.
+  ['freshness-note-missing', (h) => h.replace(/<p id="data-note"[^>]*>[\s\S]*?<\/p>/, ''), '404.html'],
+];
+
+let wrong = 0;
+console.log(`check:freshness selftest - ${CASES.length} cases planted in copies of ${DIST}`);
+for (const [expected, mutator, target = 'index.html'] of CASES) {
+  let got;
+  try { got = plant(expected, mutator, target); } catch (e) { console.log(`  ERROR  ${expected}: ${e.message}`); wrong++; continue; }
+  if (expected === 'control-shipped-artifact' || expected.endsWith('-clean')) {
+    const ok = got.length === 0;
+    console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected}: expected clean, got ${got.join(', ') || 'none'}`);
+    if (!ok) wrong++;
+  } else {
+    const ok = got.includes(expected);
+    console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected}: expected ${expected}, got ${got.join(', ') || 'nothing'}`);
+    if (!ok) wrong++;
+  }
+}
+
+// The mutation D471 demands: the card rule must be about the card, not about provenance words anywhere. Take
+// the data-event-card handle away from the same planted sentence and the rule goes silent - proof the gate
+// reads the handle the artifact carries (D173) rather than any text on the page.
+const sentence = '<div class="card"><p>Last checked Nov 13, 2026</p></div>';
+const withHandle = freshnessFindings([{ route: '/fixture', html: `<div data-event-card>${sentence}</div><p data-freshness-note id="data-note">This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span></p>` }]).fails.map((f) => f.rule);
+const withoutHandle = freshnessFindings([{ route: '/fixture', html: `${sentence}<p data-freshness-note id="data-note">This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span></p>` }]).fails.map((f) => f.rule);
+const mutationOk = withHandle.includes('stamp-inside-card') && !withoutHandle.includes('stamp-inside-card');
+console.log(`  ${mutationOk ? 'ok   ' : 'WRONG'} mutation: the same stamp fires inside a data-event-card (${withHandle.join(',')}) and goes silent outside one (${withoutHandle.join(',') || 'nothing'})`);
+if (!mutationOk) wrong++;
+
+// The census age is arithmetic a reader trusts, so it is tested rather than asserted. `Date.UTC` takes a
+// 0-based month: the first version of this line turned a same-day build into "-30 day(s) old".
+const threeDays = new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10);
+const today = new Date().toISOString().slice(0, 10);
+const fixture = (iso) => freshnessFindings([{ route: '/fixture', html: `<p data-freshness-note id="data-note">This page was rebuilt on <span data-generated-on="${iso}">a date</span></p>` }]).census;
+const aged = fixture(threeDays);
+const fresh = fixture(today);
+const ageOk = aged.some((l) => l.includes(' 3 day(s) old')) && fresh.some((l) => l.includes(' 0 day(s) old'));
+console.log(`  ${ageOk ? 'ok   ' : 'WRONG'} age arithmetic: a ${threeDays} key reads "${aged[0] ?? 'nothing'}", a key dated ${today} reads "${fresh[0] ?? 'nothing'}"`);
+if (!ageOk) wrong++;
+
+rmSync(SCRATCH, { recursive: true, force: true });
+console.log(wrong ? `FAIL ${wrong} of ${CASES.length + 2} checks wrong` : `ok - ${CASES.length} cases + the card-handle mutation + the age arithmetic, ${wrong} wrong`);
+process.exit(wrong ? 1 : 0);

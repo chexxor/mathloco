@@ -458,6 +458,20 @@ if (selftest) {
       tracked: { cadence: { value: 'Monthly', source: 'operator ruling, 2026-10-31: Monthly is more generally correct; actual rhythm is ~every other week, occasionally skipped' }, photos: { placeholders: false } },
       html: clean.replace('</body>', '<p>Monthly meetups</p></body>'),
     },
+    // A gap is a cadence claim too (MS49 ask 9, D92/D301): "Every other Saturday" says how often the club
+    // meets, so it needs the source that names that gap. A source naming only "monthly" is not one, and the
+    // control is the same sentence against the source that does name it — otherwise the rule would read as
+    // "ban every gap phrase", which would refuse the shipped rhythm sentence.
+    {
+      name: 'gap-claim-not-named-by-source', rule: 'unsourced-cadence',
+      tracked: { cadence: { value: 'Twice monthly', source: 'operator ruling, 2026-10-31: the club meets monthly' }, photos: { placeholders: false } },
+      html: clean.replace('</body>', '<p>Every other Saturday at noon for a social.</p></body>'),
+    },
+    {
+      name: 'gap-claim-named-by-source', rule: 'unsourced-cadence', negative: true,
+      tracked: { cadence: { value: 'Twice monthly', source: 'operator ruling, 2026-10-31: Monthly is more generally correct; actual rhythm is ~every other week, occasionally skipped' }, photos: { placeholders: false } },
+      html: clean.replace('</body>', '<p>Every other Saturday at noon for a social.</p></body>'),
+    },
     { name: 'invented-number', html: clean, src: 'Join our active community of ' + '${Math.random()}+ members.' },
     // Two surfaces, one statement, different vocabulary — the shape the operator actually found on the page. It is
     // planted against an EMPTY baseline (below) because the baseline is what makes the shipped pairs non-failures,

@@ -79,6 +79,10 @@ export type UpcomingItem = {
   /** The venue's name on its own (MS48, S126): what the hero card prints, and what the map anchor's
      screen-reader text attaches to. */
   venueName?: string | null;
+  /** The street and city with the state dropped (MS49 ask 8): the line a visitor navigates to. `venue` keeps
+     the full three-part line; this is the two-part form `venueAddress()` in `src/lib/event-item.mjs` derives,
+     and it is what `EventCard.astro` paints under the name. */
+  venueAddress?: string | null;
   /** `{ lat, lon }` from the feed's `geo` field, or null. See `src/lib/venue-geo.mjs` for the source, the
      date it was read and the independent cross-check. */
   geo?: { lat: number; lon: number } | null;

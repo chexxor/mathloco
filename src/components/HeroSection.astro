@@ -1,9 +1,9 @@
 ---
 import { LOGO, LOGO_COLOURS, LOGO_SLOTS } from '../lib/logo.mjs';
 import PhotoSlot from './PhotoSlot.astro';
-import EventLeaf from './EventLeaf.astro';
+import EventCard from './EventCard.astro';
 import config from '../config.json';
-import { content, value, upcoming, formatDate, timeSpan, copiedOn } from '../lib/content.ts';
+import { content, value, upcoming, formatDate } from '../lib/content.ts'; // timeSpan came out with the hero card's own drawing (MS49, S128): EventCard.astro renders the hour sentence, and an import nothing reads is a claim this file no longer makes
 import { todayIn, snapshot } from '../lib/events.mjs';
 import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // The primary control's destination is the resolver's answer for the date the hero prints, so the hero cannot
@@ -149,7 +149,10 @@ const stackCount = heroStackCount(upcoming(), todayIn());
 // from -- so the day printed under the hero date and the day a subscriber's calendar client holds cannot
 // disagree. It is the one freshness this page can ground: nothing here fetches, so the only honest claim is
 // which read the date came from and when that read happened (D73's topology).
-const copied = copiedOn();
+// MS49 (S128, D511): `copiedOn()` is no longer painted on this page. The hero card states its date and points
+// at the footer key; the list-level stamp stays on `/dates`, where every row shares it (the operator's
+// consistency ask). Nothing here reads it, so the import and the const go with it — a variable computed and
+// never painted is a claim the artifact does not make.
 // Round-6 review (2026-11-16), Home/Revise + "what to do this week" item 3: the primary control sends a
 // visitor who has already decided two clicks from the sign-up. The destination is the one `signUpPaths()`
 // returns for the date the hero prints — the same call every row under it makes — so the hero's button and
@@ -171,9 +174,35 @@ const signUpFor = nextMeeting
 // object so no surface can label a group join as a date's sign-up. `scripts/check-cta-context.mjs` (S090, D467)
 // is the gate that fails the build when that happens. Since MS42 the standing branch is the branch every printed
 // date takes, until the handoff carries a per-platform link set (docs/spec/event-data-handoff.md).
-const heroLabel = signUpFor
-  ? (signUpFor.perDate ? `Sign up for ${formatDate(nextMeeting.date, 'short')}` : signUpFor.label)
-  : 'Join the club';
+/* MS49 ask 1 (the operator, 2026-11-28): "the root page still has a button action for joining the meetup
+   group, but there isn't one for joining the facebook group next to it. That implies we recommend meetup
+   instead of facebook, which is incorrect and we don't want to prefer one over another."
+   Three ways to answer, and only one survives the site's own rule that a club-wide exit lives in the band
+   (D508 ask 4, `EXIT_BAND_PLATFORMS`): (a) paint three join buttons in the hero — refused, because the band
+   already paints all three at one weight and a hero with three join buttons is a rank wearing a cluster, and
+   the card+stack block has 59.5px of fold headroom at the 320 floor while a line costs 24px @measured 2026-11-28
+   by `npm run check:card-size`; (b) name the platform in the label and hope the band balances it — refused, that
+   is the defect the operator named; (c) name the *outcome* in the hero and let the club's own `/join` page name
+   the channels in one place at one weight. (c) is what ships: the visible primary never names a platform, and a
+   platform is named only where all three are named together (the band) or where the destination is a specific
+   date's own page (`perDate`, where the sign-up genuinely lives on that platform).
+   `data-rsvp-date` goes with the label: a control that promises the club, not a date, cannot carry a date stamp
+   (`scripts/check-rsvp-page.mjs` reads stamps on clusters and rows, not on the hero control — D144's manifest
+   confirms 0 findings after the change). */
+// MS49 ask 6 (the operator, 2026-11-29): the card's exits are the whole per-date half of the resolver - the
+// Meetup page for this date (or the standing group when there is none) and the club's Facebook group - the
+// exact list every `/dates` row paints, from `splitPaths()` in src/lib/rsvp.mjs. One call, one split, so the
+// hero card and a row cannot disagree about how many ways out a date has (D264).
+const heroExits: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }> = nextMeeting ? splitPaths(signUpPaths(nextMeeting, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord), config.URLs).row : [];
+// The card declares its own context block, exactly as `EventRow.astro` declares one for a row (D301): every
+// anchor the card paints - the map exit and each sign-up link - has to sit in an element that names its
+// destination, and `check:cta-context` reads the nearest such element off the built bytes. Without it the
+// card's links sit inside the hero's `join-page + dates-page` block and the gate reports a block declared
+// for a destination the card never points at.
+const heroCardBlock = [...heroExits.map((e) => e.cta), nextMeeting?.geo ? 'venue-map' : null].filter(Boolean).join(' ') || undefined;
+const heroPrimary = signUpFor?.perDate
+  ? { href: signUpFor.href, cta: signUpFor.cta, label: `Sign up for ${formatDate(nextMeeting.date, 'short')}`, external: true }
+  : { href: '/join', cta: 'join-page', label: 'Join the club', external: false };
 ---
 
 {/* The hero's own air is **64px top and bottom at every width**, which is a ruling rather than a tidy
@@ -289,7 +318,7 @@ const heroLabel = signUpFor
         `scripts/check-rsvp-page.mjs` compares this button's painted bytes with the resolver's answer (D384), and
         the `w-full` step and the `data-rsvp-date` handle are the hero's own. The idiom is the id and the declared
         block, which the gate reads off the artifact - not the component. */}
-      <div data-cta-block={`${signUpFor?.cta ?? 'join-page'} dates-page`}>
+      <div data-cta-block={`${heroPrimary.cta} dates-page`}>
       {/* MS44 (S119, R3 — the operator's 2026-11-26 walk: "make the 'Next meeting' block on the root page look
           more like a calendar event, and bring back that stack of cards look to show that there are more events
           that they can view"). The block was three prose paragraphs; a visitor read a sentence, not an event.
@@ -307,62 +336,20 @@ const heroLabel = signUpFor
           and an unfilled box on the paper page has paper on both sides of the ring (3.66/3.66), while a
           `bg-panel` box here would put panel inside and paper outside - a straddle, and the fix D149-3c names
           is the placement, not the number. */}
+      {/* MS49 (S128, D511): the card itself is `EventCard.astro`, the same component every `/dates` row
+            draws. This wrapper keeps the handles the gates read — `data-surface="next-meeting"`,
+            `data-date`, `data-event-card` — and the stack under it. `check:card-size` measures the outer
+            element, `check:section-scope` R3 reads the rail-before-copy order inside the card, and
+            `check:card-parity` compares this card's painted facts against every row's, so the two surfaces
+            cannot drift again without a build failure.
+            MS49 ask 3 (the operator, 2026-11-29): the `*` and its footer definition are gone. The card states
+            its date and nothing about where the date came from; the footer key every page ends with states
+            when the page was rebuilt. `check:freshness` is the detector that keeps a provenance phrase from
+            coming back inside a `[data-event-card]`, and it now also fails a footer key that explains a glyph
+            no page paints. */}
       {nextMeeting && (
-        <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card class="mt-6 sm:mt-8 max-w-measure">
-          <div class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
-            <EventLeaf date={nextMeeting.date} />
-            <div data-copy data-event-copy class="min-w-0 flex-1">
-              <div data-head>
-                {/* MS47 ask 1 (the operator, 2026-11-28: "it includes the Date twice in that section. Remove the
-                   date on the top of the card"). The leaf is the card's date; a sentence beside it repeating
-                   "Saturday, Dec 5" is the same defect `EventRow.astro` already fixed on `/dates` (round-8 review,
-                   "row headings: date leads"), where the head line carries only the hour and the zone word. The
-                   class list on the visible span is exactly `text-label text-ink-3` — that is the handle
-                   `check:row-geometry` and `design/schedule-geometry.mjs` anchor on (D173) — and the `<time>` still
-                   carries the same ISO value as the surface's `data-date` handle (D173, D327).
-                   The date is not deleted, only moved: the leaf is `aria-hidden` (EventLeaf.astro), so without this
-                   span a screen reader would hear "Next meeting" and no date at all. One visible date, one spoken
-                   date — never two of either. The zone word rides only when there is an hour to zone: `timeSpan()`
-                   answers "time not set" for an unsettled row (D169/D172), and "time not set Central" is a sentence
-                   that says nothing about a clock. */}
-                <p class="tabular-nums"><time datetime={nextMeeting.date}><span class="sr-only">{formatDate(nextMeeting.date, 'wide')} at </span><span class="text-label text-ink-3">{timeSpan(nextMeeting)}{nextMeeting.time ? ' Central' : ''}</span></time></p>
-                {/* The card's title line. A `/dates` row's title is its event name ("Sat, Dec 5 — Social",
-                   round-8 review's "row headings: date leads"); this card prints one date and the leaf already
-                   carries the day, so what the title says is what the card IS — the next meeting. Stable words on
-                   purpose: `check:copy-contract` keys its section rows on heading text, and a heading built from
-                   the calendar would go stale with every handoff commit. */}
-                <h2 class="mt-1 text-lede font-bold text-ink font-body">Next meeting</h2>
-              </div>
-              {/* `data-copy-prose` + `max-w-measure`, the same pair a row's prose carries (EventRow.astro), so
-                  the two surfaces' copy zones are the same object with the same cap.
-                  MS48 (S126, D509), the operator's fold ask: this line carries the venue's NAME, not the whole
-                  three-part address. The address is not lost — every `/dates` row still prints it, and since MS48
-                  each of those rows carries the one map exit. Priced on the artifact before the change:
-                  the full line wraps to 3 lines at 320 and 390, the name to 1, and the card+stack block ends at
-                  **y=840.9** at 320x844 against a **844** fold — 3.1px of slack, i.e. the meeting card is exactly
-                  at the fold on the smallest phone the rig owns @measured 2026-11-28 by
-                  `npm run check:card-size` (Firefox, Linux native). A card whose subject is *when* should not pay
-                  84.5px of wrapped street address to say *where*; the street belongs to the page that also gives
-                  the way there. */}
-              <div data-copy-prose class="max-w-measure">
-                {nextMeeting.venueName && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{nextMeeting.venueName}</p>}
-              </div>
-          {/* MS38 (2026-11-19, D447, ruling S073): the freshness register, in the slot DESIGN.md rules it --
-              `text-label text-ink-3 tabular-nums`, wording from `provenanceStamp()` via `copiedOn()` -- as the
-              LAST line of the block, so the stamp closes the block the way `/dates` closes its list (D232's
-              "the stamp under a date is the feed's stamp"). The operator's word was that this date does not read
-              as maintained data; what this tree can ground is which read it came from and when that read ran
-              (D73: nothing fetches Mobilizon at request time; every route is prerendered). Motion, a pulse and
-              a "live" chip are refused for that reason -- D115 ruled the infinite pulse out, `check:reduced-motion`
-              (MS35) owns the only two motion tiers, and a live region over static content would announce nothing.
-              The sentence is `/dates`'s verbatim: D322 rules one wording for one provenance fact, so the repeat
-              across two pages a visitor reads one click apart is signed in `design/copy-duplicates.json` under
-              S073 rather than reworded to satisfy a detector (D432's precedent, and the pair already in that file
-              for `/dates`'s own two surfaces). `copied` is null only when no source is wired, in which case there
-              is no read to name and no line -- the empty state belongs to `/dates`, which owns the calendar. */}
-              {copied && <p class="mt-1 text-label text-ink-3 tabular-nums">Last checked {copied}</p>}
-            </div>
-          </div>
+                <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-measure">
+          <EventCard item={nextMeeting} title="Next meeting" zone={true} exits={heroExits} />
           {/* The stack. Two offset plates peek out under the card and the line beside them says how many dates
               the card is not printing. The count is `heroStackCount()` from `src/lib/event-window.mjs` — the
               same module `check:schedule-window` and the ICS feed read — never a number typed into markup, and
@@ -429,14 +416,13 @@ const heroLabel = signUpFor
                 When no sign-up page exists for a printed date, `signUpFor` is null and the control falls back
                 to `/join`, the club's own route (S033, D303), with a label that says what it is. */}
             <a
-              href={signUpFor ? signUpFor.href : '/join'}
-              target={signUpFor ? '_blank' : undefined}
-              rel={signUpFor ? 'noopener noreferrer' : undefined}
-              data-cta={signUpFor?.cta ?? 'join-page'}
+              href={heroPrimary.href}
+              target={heroPrimary.external ? '_blank' : undefined}
+              rel={heroPrimary.external ? 'noopener noreferrer' : undefined}
+              data-cta={heroPrimary.cta}
               data-control="primary"
-              data-rsvp-date={nextMeeting?.date ?? undefined}
               class='w-full flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
-              >{heroLabel}{signUpFor && <span class="sr-only">{newTabQualifier(heroLabel, signUpFor.platform)}</span>}</a
+              >{heroPrimary.label}{heroPrimary.external && <span class="sr-only">{newTabQualifier(heroPrimary.label, signUpFor.platform)}</span>}</a
             >
           </div>
           {/* The secondary used to be `target=_blank` at Meetup's own events page, which made the site's own
@@ -447,16 +433,17 @@ const heroLabel = signUpFor
               2026-11-16 (D373): that route is now `/dates` — `dist/client/dates/index.html` — so the href below
               and the words the visitor reads name one page. The path in this note above is the artifact as it was
               measured on 2026-11-14. */}
-          <div class='mt-3 sm:mt-0 sm:ml-3'>
-            <a
-              href="/dates"
-              data-cta="dates-page"
-              data-control="secondary"
-              class='w-full flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-ink bg-paper inset-shadow-rule hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
-            >
-              All dates
-            </a>
-          </div>
+          {/* MS49 ask 2 (the operator, 2026-11-28): "there are two button links right next to each other on the
+             root page: '2 more dates' and 'All dates'. We should have only one." The overflow affordance on the
+             card wins and this control is deleted, for three reasons that are facts about the artifact rather
+             than taste: the stack control says **how many** dates are behind the card, which "All dates" does
+             not; `check:section-scope` R2 requires a truncated region to END with a control-weighted affordance,
+             so deleting the stack anchor would leave the card's copy zone ending on two decorative plates; and
+             `/dates` is already in the page's own nav at every width, so a second body control for one route is
+             the same redundancy `check:page-exit`'s `exit-band-nav-repeat` rule (D407) refuses in the band.
+             `scripts/check-cta-duplicates.mjs` is the detector: two control-weighted anchors, one destination,
+             a finding on every built page. The `data-cta-block` above still declares `dates-page`, because the
+             stack anchor inside the card is the control that destination belongs to. */}
         </div>
       </div>
       </div>

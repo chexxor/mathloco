@@ -70,6 +70,19 @@ export const ageSince = (iso, now = new Date()) => {
  * date-free (`/`, D306) passes `allowDate: false` and gets the age form of the same rule, coarsened by
  * `ageSince` - it has no date to print, so an age is the only freshness it can carry.
  */
+/**
+ * The date a page was **built**, in the one form that cannot decay: the calendar date, never an age.
+ *
+ * MS49 (S128, D511, the operator's ask of 2026-11-28: "perhaps we should have a date the page was last
+ * regenerated in the footer"). Every route is prerendered (D73), so whatever this returns at build is baked
+ * into static HTML for the life of the artifact. `provenanceStamp()` would answer a stamp taken today with
+ * "today" — true for one day, false for the rest of the artifact's life, which is the decay **D431** refuses.
+ * A build date is a different kind of fact from a feed stamp: it is a fact *about the file*, so it stays true
+ * forever and needs no correction. It is therefore the one provenance line this site may print as an absolute
+ * date even on a surface ruled date-free.
+ */
+export const buildStamp = (iso = new Date().toISOString()) => formatSince(String(iso ?? '').slice(0, 10));
+
 export const provenanceStamp = (iso, { allowDate = true, now = new Date() } = {}) => {
   const days = daysSince(iso, now);
   if (days === null || days < 0) return 'recently';

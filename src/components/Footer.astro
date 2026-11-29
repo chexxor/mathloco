@@ -1,8 +1,16 @@
 ---
 import config from '../config.json';
 import { PLATFORMS } from '../lib/rsvp.mjs';
+import { buildStamp } from '../lib/provenance.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
 import { content, value } from '../lib/content.ts';
+
+// MS49 (S128, D511): the date this page was built, as a calendar date. `new Date()` here runs at render, and
+// every route is prerendered (D73), so the value baked into the HTML is the day the build ran — which is the
+// honest claim the operator asked for. It is printed with `buildStamp()` rather than `provenanceStamp()` on
+// purpose: the stamp's age form would write "today" into a static file that ships for weeks, the exact decay
+// D431 refuses.
+const buildDate = new Date().toISOString().slice(0, 10);
 
 // The band is the site's EXIT, so it answers the three things a visitor asks at the bottom of a page:
 // where do I go next, who is this, and when was this written. What used to sit here was a slogan
@@ -169,6 +177,34 @@ const pastLine = value(content.pastLine);
       Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.
     </p>
     </div>
+
+    {/* MS49 ask 3 (the operator, 2026-11-28): "perhaps we should have a date the page was last regenerated in
+       the footer, and use an asterisk or (1) or something on every piece of dynamic information that indirectly
+       communicates to a user, if the user wants to know, how recent the information is. I believe a normal
+       visitor will see the upcoming date, and no old dates, and guess that it is dynamically updated, and if
+       they care to verify, we can give them a tip on where to find evidence for that guess."
+       The key lives ONCE, on every page, at the bottom of the page that also carries the calendar exits — so the
+       explanation is one sentence rather than one per card (`check:freshness` R1 refuses a provenance line that
+       comes back inside a `[data-event-card]`). Two facts are stated, and both are true of the artifact rather
+       than of the moment the visitor is reading it:
+       (1) where the data came from — the club's own schedule, copied in at build time (D73: nothing here fetches
+           at request time, so "live" is a claim the artifact cannot make, the same ground D115 used to refuse a
+           pulse and D431 used to refuse an age); and
+       (2) when this page was built — a **calendar date, never an age**, because a build date is a fact about a
+           static file that cannot decay. `formatSince()` prints it; `provenanceStamp()` would print "today" at
+           build and bake that into HTML that ships for weeks, which is exactly the defect D431 named. The
+           handle `data-generated-on` carries the ISO value so `check:freshness` can compare it with the build
+           without parsing prose (D173).
+       `id="data-note"` is the anchor a reader can reach from anywhere on the page.
+       MS49 ask 4 (the operator, 2026-11-29): "The footer of the page states the freshness of the data on the
+       page, so we don't need to have that asterisk nor its definition in the footer on the page anymore." Both
+       the glyph and its definition are gone; the key now states two facts the artifact can ground, in one
+       sentence each. `scripts/check-freshness.mjs` is the detector, and it fails a key that explains a glyph no
+       page paints - the legend cannot come back without the marker that justified it. */}
+    <p id="data-note" data-freshness-note class="mt-2 text-micro max-w-measure">
+      This page was rebuilt on <span data-generated-on={buildDate} class="tabular-nums">{buildStamp(buildDate)}</span>.
+      Every date on it was copied from the club's schedule when the build ran.
+    </p>
 
     {/* Identity, not a locator: 16px serif at every width, the same face and size as the nav wordmark,
          because the club's name is carried by the face (D95/D100), and the identity is the WORD alone.

@@ -66,6 +66,15 @@
     const copy = card ? card.querySelector('[data-event-copy]') : null;
     const stack = outer ? outer.querySelector('[data-event-stack]') : null;
     if (!card) { send({ error: 'no hero event card on this page' }); return; }
+    // The zones the fold rule measures, addressed by handles the OTHER gates already read: `data-leaf` /
+    // `data-event-rail` (check:row-geometry, check:section-scope), `data-head` (check:section-scope R3),
+    // `data-venue-name` / `data-venue-address` (check:card-parity, MS49 ask 7). The probe does not invent a
+    // class, so the answer zone is the thing the page declares, not the thing this file guesses.
+    const leaf = card.querySelector('[data-leaf]');
+    const head = card.querySelector('[data-head]');
+    const venueName = card.querySelector('[data-venue-name]');
+    const venueAddress = card.querySelector('[data-venue-address]');
+    const exits = card.querySelector('[data-rsvp-platform]')?.parentElement ?? null;
 
     const paras = copy ? [...copy.querySelectorAll('p')].map((p) => ({
       text: (p.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90),
@@ -82,6 +91,19 @@
               cardFlexDir: getComputedStyle(card).flexDirection },
       paras,
       stack: box(stack),
+      head: box(head),
+      leaf: box(leaf),
+      venueName: box(venueName),
+      venueAddress: box(venueAddress),
+      exits: box(exits),
+      // The bottom of everything a visitor came to the page for: the visible date (the leaf), the hour and
+      // the title (the head), the venue name and the venue address. This is the round-4 brief's acceptance
+      // test (D-A: when / where / what is this club called) expressed as one number, so R3 can fail on the
+      // answers rather than on the box that contains them.
+      answerBottom: [leaf, head, venueName, venueAddress].filter(Boolean).length
+        ? +Math.max(...[leaf, head, venueName, venueAddress].filter(Boolean).map((el) => el.getBoundingClientRect().bottom + scrollY)).toFixed(1)
+        : null,
+      detailBottom: card ? +(exits ? exits.getBoundingClientRect().bottom + scrollY : card.getBoundingClientRect().bottom).toFixed(1) : null,
       gap: parseFloat(getComputedStyle(card).columnGap) || 0,
       pad: getComputedStyle(card).padding,
       // The block a visitor sees: the card plus the stack line under it.

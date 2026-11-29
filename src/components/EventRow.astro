@@ -106,13 +106,11 @@
  * re-parses prose breaks the day the prose is rewritten — and D173's rule is that a handle is part of the
  * interface, so it stays written.
  */
-import { filled, formatDate, timeSpan } from '../lib/content.ts';
+import { filled } from '../lib/content.ts';
 import type { UpcomingItem } from '../lib/content.ts';
 import config from '../config.json';
-import { EVENT_PAGES, signUpPaths, splitPaths, PLATFORMS } from '../lib/rsvp.mjs';
-import { newTabQualifier } from '../lib/links.mjs';
-import EventLeaf from './EventLeaf.astro';
-import { geoHref } from '../lib/venue-geo.mjs';
+import { EVENT_PAGES, signUpPaths, splitPaths } from '../lib/rsvp.mjs';
+import EventCard from './EventCard.astro';
 
 type Props = {
   item: UpcomingItem;
@@ -140,21 +138,17 @@ const { item, zone = false } = Astro.props;
 // same destinations, split in `src/lib/rsvp.mjs` (`splitPaths`) rather than re-derived here — a component
 // that picked its own way out would be a second link rule, and the gate that compares painted bytes against
 // `signUpPaths()` would then be comparing the wrong thing (D264).
-const zoneWord = zone ? ' Central' : '';
 const paths = signUpPaths(item, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord);
-// The label already names the platform, so the suffix is the mode of opening only — and it is glued to the
-// label with no whitespace between the two. The round-4 brief §4 quoted the built page as
-// "Sign up on Meetup , opens in a new tab": Astro keeps the newline and indent between two expressions,
-// so a label on its own line and its qualifier on the next paints a space before the comma. One line,
-// adjacent expressions, one sentence (S041's wording, D317's rule, round-4's grammar).
-const primary = splitPaths(paths, config.URLs).row[0] ?? null;
-const srOnly = primary.srOnly ?? newTabQualifier(primary?.label ?? '', PLATFORMS.meetup);
-// MS48 (S126, D509): the row's declared context block names BOTH destinations it prints — the date's own
-// sign-up page and the venue's location on a map. `check:cta-context` reads this list off the artifact, so a
-// map anchor painted without its block named is a build failure, not a missed detail (D301: a part that
-// reports is not a part that gates). Declared after `primary` because a `const` is not readable before its
-// own line runs — the first build of this line failed with `Cannot access 'primary' before initialization`.
-const ctaBlock = [primary?.cta, item.geo ? 'venue-map' : null].filter(Boolean).join(' ') || undefined;
+// MS49 (S128, D511): a row's exits are the whole per-date half of the resolver — the Meetup page the club
+// posted for this date (or its standing group when there is no such page) and the club's Facebook group —
+// in `RSVP_PLATFORMS`' order. `splitPaths` is the split this component and `scripts/check-rsvp-page.mjs`
+// both read, so a row cannot paint a destination the resolver did not return (D264).
+const exits: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }> = splitPaths(paths, config.URLs).row;
+// The declared context block names every destination the card prints: each exit, plus the venue's location
+// on a map. `check:cta-context` reads this list off the artifact, so an anchor painted without its block
+// named is a build failure, not a missed detail (D301). Declared after `exits` because a `const` is not
+// readable before its own line runs.
+const ctaBlock = [...exits.map((e) => e.cta), item.geo ? 'venue-map' : null].filter(Boolean).join(' ') || undefined;
 ---
 
 {/* `data-venue-key` is the handle `scripts/check-row-geometry.mjs` re-derives venue groups from, so the gate
@@ -166,103 +160,12 @@ const ctaBlock = [primary?.cta, item.geo ? 'venue-map' : null].filter(Boolean).j
       name, street and city with commas, so `split(',')[0]` and `venueName()` are the same string by
       construction @measured 2026-11-28 by `npm run check:row-geometry` (0 findings) and
       `node scripts/check-venue-map.mjs` (0 findings). */}
-<li class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6" data-surface="row" data-date={item.date} data-cta-block={ctaBlock} data-venue-key={item.venueName ?? undefined}>
-  {/* The date rail (2026-11-14, D313, from the MS04 read). Before this the row stacked seven separate things:
-     leaf, title, date sentence, series line, venue line, three links. Below `lg` the visitor met the date twice
-     with the title in between - leaf above, sentence under the title - so the two drawings of one fact were three
-     elements apart. The row is now three zones: this rail answers "when", the copy zone answers "what", the
-     plate answers "what it looks like". The rail is the leaf alone, and that is a measured decision, not a
-     shortcut: putting the sentence in the rail too (a 238px wide line beside a 112px leaf) leaves the copy lane
-     507px at 1240 and **291px at 1024** - narrower than the 323px plate beside it, which is exactly the
-     condition D273 exists to prevent @measured 2026-11-14 by `node design/schedule-geometry.mjs
-     --widths 1240 1024`. So the sentence lives at the top of the copy zone, directly beside the leaf, and the
-     lane keeps the width the probe measured. */}
-  <EventLeaf date={item.date} />
-  {/* `data-copy` is a probe handle for `design/schedule-geometry.mjs`, which measures the copy lane against
-      the plate and the leaf; `min-w-0` is the load-bearing part (see the header). Inside it the parts are
-      grouped as head (the date said as a sentence + the title), prose (series + venue, capped at the measure),
-      and the one way out (the row's primary sign-up link). */}
-  <div data-copy data-event-copy class="min-w-0 flex-1">
-    <div data-head>
-      {/* The class list on this span is exactly `text-label text-ink-3` and nothing more — the same handle the
-          old homepage card wrote, so the probe that anchors on it still finds it (D173). It is the date said as
-          a sentence, which is the version a screen reader hears (the leaf is aria-hidden) and the only place the
-          hour appears at all. */}
-      {/* One element per date (D327, read §5.1): the date used to be loose text in a span. `<time datetime="…">`
-          is the machine-readable form and carries the same value the row's `data-date` handle carries, so a
-          screen reader and a gate can both read it. `check:row-geometry` fails a row whose date sentence is not
-          inside a `<time>`, or whose `datetime` disagrees with `data-date` — semantics that cannot rot back
-          into prose. */}
-      <p class="tabular-nums"><time datetime={item.date}><span class="text-label text-ink-3">{timeSpan(item)}{zoneWord}</span></time></p>
-      {/* Round-8 review (2026-11-18), `/dates` copy line "row headings: date leads": the date moved INTO the
-          heading below, so this sentence stops printing it a second time and carries only the hour and the zone
-          word. The span's class list stays exactly `text-label text-ink-3` — that is the handle `check:row-geometry`
-          anchors on, and the `<time>` still carries the row's own `data-date` value, so the semantics D327 put
-          there survive; only the words the sentence repeats go. D397's zone word stays at the end of it. */}
-      {/* h2, not h3 (S040 §7 D8, 2026-11-14): `/schedule` is h1 then rows, so an h3 row title skipped a level,
-          which is what `npm run check:outline` now fails the build on. The row is a direct child of the page's
-          one heading; there is no section between them to level down to. */}
-      {/* Round-8 review (2026-11-18), `/dates` Revise: "row headings: date leads. 'Sat, Nov 21 — Social' as the
-          heading; 'Social' becomes a label inside the row. Five headings must be five dates, not two format names."
-          The date leads, generated from the row's own `item.date` through `formatDate(…, 'short')` — never typed,
-          so the heading cannot disagree with the `data-date` handle on the row or with the nav chip. The format
-          word stays inside the heading after the em dash, which is what the letter means by "a label inside the row";
-          the heading now answers "which date" and "what kind" in one breath, and a heading lifted out of the page
-          by a screen reader says which day rather than which format. */}
-      {filled(item.title) && <h2 class="mt-1 text-lede font-bold text-ink font-body">{formatDate(item.date, 'short')} — {item.title}</h2>}
-    </div>
-    {/* `max-w-measure` (32em) is the MS04 copy-lane fix: uncapped, a row's prose ran the whole lane -
-       633px at 1240, ~145 characters of PT Serif - past the 75-character reading band. `data-copy-prose` is
-       the handle the probe reads the real characters-per-line off: `node design/line-length.mjs
-       /schedule 1240 320 --no-build` (design/grill/line-length-measure.js counts a line's words with
-       Range rects, so the number is measured, not estimated). */}
-    <div data-copy-prose class="max-w-measure">
-      {filled(item.series) && (
-        <p class="mt-2 text-body leading-prose text-ink-2 font-body">{item.series}</p>
-      )}
-      {filled(item.venue) && (
-        <p class="mt-2 text-body leading-prose text-ink-2 font-body">{item.venue}</p>
-      )}
-      {/* MS48 (S126, D509), the operator's tick on item 1 of docs/nycresistor-comparison-2026-11-28.md §9: "one
-         map link, not four". ONE anchor per printed date, in the form the operator named — the vendor-neutral
-         `geo:<lat>,<long>?q=<lat>,<long>` — and nothing else: no Google, no Apple, no provider brand, no second
-         exit. The coordinates are the organizer's own field in the feed (see src/lib/venue-geo.mjs for the
-         source, the date and the independent cross-check), so nothing here is typed from memory. A row whose
-         feed carries no `geo` prints no map link rather than a guessed one.
-         Grammar: DESIGN.md's quiet label (D139/D140) — `text-label font-medium`, underline at `decoration-rule`,
-         `min-h-8`, focus ring, no fill, no keyline, no `data-control` — because a row is already one boundary
-         (D220) and a 48px block inside it is two boxes drawn twice (D149-3c). The sr-only tail names WHICH venue,
-         so five rows on one page are not five identical link names to a person navigating by them (SC 2.4.4).
-         `data-venue-geo` is the handle `scripts/check-venue-map.mjs` reads; it is not styling (D173). */}
-      {item.geo && (
-        <a href={geoHref(item.geo)} data-cta="venue-map" data-venue-geo={`${item.geo.lat},${item.geo.lon}`} class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">View location on a map{item.venueName && <span class="sr-only"> — {item.venueName}</span>}</a>
-      )}
-    </div>
-    {/* Round-4 brief §6 + §4, rulings D-B and D341 (2026-11-15): ONE way out per row, and it is the per-date
-        one — the sign-up page the club posted for THIS date, which is what `signUpPaths()` returns and what
-        `scripts/check-rsvp-page.mjs` re-computes from the same call. The standing resources moved out of the
-        row (D-B); the arrow moved off the qualifier (§4: "Fifteen arrows on one page is decoration pretending
-        to be affordance" — deleted, not styled away); the label and its sr-only qualifier sit on one line so
-        the accessible name reads one sentence, not "Sign up on Meetup , opens in a new tab" (§4's grammar,
-        whose clean form is the one /join and /chat already carried).
-        Still a quiet label, not a control: D139 reserves `data-control` for the band's one primary, and a
-        row of 48px buttons would out-shout every date in the band. */}
-    {primary && <a href={primary.href} target="_blank" rel="noopener noreferrer" data-cta={primary.cta} data-rsvp-platform={primary.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{primary.label}<span class="sr-only">{srOnly}</span></a>}
-  </div>
-  {/* Round-4 brief §7.1, ruling D-D (2026-11-15): the per-row plate is GONE, and the rows are typographic.
-      The brief's rationale survives the "declared decorative" defence: `event-2026-11-07-club-social.webp` was painted
-      on rows dated Nov 21, Dec 5 and Dec 19 — a decorative image whose *name* is a false claim is still a false claim,
-      one asset rename away from being a visible one. No replacement image (the brief forbids a stock substitute, and
-      D86/D94 already rule a stock crowd photo out). The row is now two zones — the rail answers "when", the copy zone
-      answers "what" and holds the way out — and `check:row-geometry` was rewritten in this commit to say so: a row that
-      paints `data-slot="PS-4"` again now fails, so the art cannot come back with every gate green (D301's "a part that
-      reports is not a part that gates").
-      `src/lib/event-art.ts` and `EventArt.astro` stay as wiring, and the asset files they read do not: the operator's
-      rulings letter of 2026-11-16 (R7) made the harvest side own the sweep, and this commit is that sweep — the seven
-      `src/assets/photos/event-*.png` are deleted, the map in `src/lib/event-art.ts` is empty, and no mirrored event
-      asset exists in this repo at all (D359). The build is the test for that claim, in the letter's words: "if the build
-      stays green after the deletion, nothing referenced them and the deletion was free", which is also why no check was
-      added to make the deletion feel guarded. What would put a plate back is an entry in that table naming an asset
-      under R7's rule (`<role>-<mediaUid>.<ext>`, no date in a filename), and R8's criterion in DESIGN.md is what decides
-      whether such an asset may be painted at all. */}
+<li data-surface="row" data-date={item.date} data-cta-block={ctaBlock} data-venue-key={item.venueName ?? undefined}>
+  {/* MS49 (S128, D511): the row's drawing is `EventCard.astro`, the same component the hero card on `/` uses.
+     The `<li>` carries the handles the gates read — `data-surface="row"`, `data-date`, `data-venue-key`,
+     `data-cta-block` — and the card carries the box, the leaf, the head, the prose and the exits. Splitting
+     it this way is what makes the two surfaces consistent: neither can add a line the other does not have,
+     because neither writes its own lines any more. The `<li>` is deliberately unstyled: the card is the only
+     keylined box (D220), and a keyline on the list item would be two boundaries for one object (D149-3c). */}
+  <EventCard item={item} title={filled(item.title) ? item.title : ''} zone={zone} exits={exits} />
 </li>

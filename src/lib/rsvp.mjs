@@ -302,6 +302,14 @@ export const openMeetupEvents = (events = []) =>
  */
 export const ROW_PRIMARY_PLATFORM = PLATFORMS.meetup;
 
+/** **MS49 ask 6 (the operator, 2026-11-29): "the RSVP link should include the Facebook group in addition to
+ *  the Meetup group."** A date's sign-up cluster is therefore the two platforms the club takes a meeting
+ *  registration on - Meetup (the calendar of record, D259) and the club's own public Facebook group (S021,
+ *  D280). Discord is the chat, not a sign-up surface for a date unless the guild posts a scheduled event page,
+ *  which `signUpPaths()` already handles. Written here, in the module that owns the split, so the hero card,
+ *  the row and `scripts/check-rsvp-page.mjs` all read one list (D264). */
+export const RSVP_PLATFORMS = [PLATFORMS.meetup, PLATFORMS.facebook];
+
 /** The club-wide exits the site's **exit band** (`src/components/Footer.astro`, which every page ends with)
  *  already paints: the group's own page, the Discord invite and — since MS47 (S125, D508), the operator's
  *  2026-11-28 walk — the club's public Facebook group. Round-4 brief §6 and §10 ("no page contains more than
@@ -344,8 +352,8 @@ export const exitBandUrls = (urls = {}) =>
 export const splitPaths = (paths, urls = {}) => {
   const band = exitBandUrls(urls);
   return {
-    row: paths.destinations.filter((d) => d.platform === ROW_PRIMARY_PLATFORM),
-    standing: paths.destinations.filter((d) => d.platform !== ROW_PRIMARY_PLATFORM && !band.has(d.href)),
+    row: paths.destinations.filter((d) => RSVP_PLATFORMS.includes(d.platform)),
+    standing: paths.destinations.filter((d) => !RSVP_PLATFORMS.includes(d.platform) && !band.has(d.href)),
   };
 };
 

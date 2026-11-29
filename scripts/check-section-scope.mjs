@@ -118,6 +118,19 @@ const norm = (s) => decode(String(s ?? ''))
   .toLowerCase();
 
 /** DESIGN.md's control treatment: a rounded control, an inset ring, or an element declaring itself a control. */
+/** A recorded row is stale when the region it belongs to no longer paints its needle anywhere. The check is on
+ * the region's text, not on the paragraph loop above: the card writes a venue NAME as a two-word label
+ * (`<p class="text-label">Kowalski's Market</p>`), and the paragraph floor ("a label is not a paragraph") hides
+ * such a line from paragraph matching @measured 2026-11-29 by `npm run check:section-scope`, which reported a
+ * registered row as stale while the build painted it in plain sight. A row that can never match is a row the
+ * next session deletes, and the fact it carried goes with it. */
+function staleRows(region, clean, page) {
+  const text = norm(clean.slice(region.el.open, region.el.close));
+  return (region.rows ?? [])
+    .filter((row) => !text.includes(norm(row.needle)))
+    .map((row) => ({ rule: 'R1-row-stale', page, region: region.region, msg: `the record registers "${row.needle}" in "${region.region}", and the build no longer paints it` }));
+}
+
 const controlWeight = (attrs) =>
   classList(attrs).some((c) => c === 'rounded-control' || c.startsWith('inset-shadow-')) || hasAttr(attrs, 'data-control');
 
@@ -163,7 +176,6 @@ export function scopeFindings(pages, scope) {
       return best;
     };
 
-    const matched = new Set();
     let paragraphs = 0;
     for (const e of els) {
       if (e.tag !== 'p') continue;
@@ -181,7 +193,6 @@ export function scopeFindings(pages, scope) {
         continue;
       }
       for (const row of rows) {
-        matched.add(row.needle);
         if (row.about !== region.subject) {
           fails.push({
             rule: 'R1-off-subject', page, region: region.region,
@@ -192,11 +203,7 @@ export function scopeFindings(pages, scope) {
     }
 
     for (const region of declared) {
-      for (const row of region.rows ?? []) {
-        if (!matched.has(row.needle)) {
-          fails.push({ rule: 'R1-row-stale', page, region: region.region, msg: `the record registers "${row.needle}" in "${region.region}", and the build no longer paints it` });
-        }
-      }
+      fails.push(...staleRows(region, clean, page));
       if (!region.truncates) continue;
       const kids = childrenOf(els, region.el).filter((k) => k.tag !== 'script' && k.tag !== 'style');
       if (kids.length === 0) {
@@ -292,6 +299,15 @@ const FIXTURE_SCOPE = {
   exemptions: [],
 };
 
+// The shape MS49 ships: a card whose venue NAME is a two-word label, not a paragraph. The gate must read that
+// label as a registered fact (R1) without calling it an unregistered paragraph - the two cases below are the
+// pair that proves both halves @measured 2026-11-29 by `npm run check:section-scope:selftest`.
+const LABEL_PAGE = FIXTURE_PAGE.replace('<div data-event-copy><p>Walk in, find a table.</p></div>', '<div data-event-copy><p class="text-label font-semibold">Angel Food Bakery</p><p>Walk in, find a table.</p></div>');
+const LABEL_SCOPE = {
+  regions: FIXTURE_SCOPE.regions.map((r) => r.region === 'How it works' ? { ...r, rows: [{ needle: 'angel food bakery', about: 'dates' }, ...r.rows] } : r),
+  exemptions: [],
+};
+
 function runSelftest() {
   const cases = [];
   cases.push({ name: 'clean control — the fixed artifact must pass', html: FIXTURE_PAGE, expect: [] });
@@ -305,6 +321,16 @@ function runSelftest() {
     name: 'R1 stale row', rule: 'R1-row-stale',
     html: FIXTURE_PAGE.replace("<p>Threads that are open in the club's chat.</p>", ''),
     expect: ['R1-row-stale'],
+  });
+  cases.push({
+    name: 'R1 stale row: a two-word venue label the build stopped painting', rule: 'R1-row-stale',
+    html: LABEL_PAGE.replace('<p class="text-label font-semibold">Angel Food Bakery</p>', ''),
+    expect: ['R1-row-stale'],
+    scope: LABEL_SCOPE,
+  });
+  cases.push({
+    name: 'a label row is still a row: the two-word label, painted and registered', rule: '',
+    html: LABEL_PAGE, expect: [], scope: LABEL_SCOPE,
   });
   cases.push({
     name: 'R1 off subject (club fact inside the topics band)', rule: 'R1-off-subject',

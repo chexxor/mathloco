@@ -77,7 +77,7 @@ const CHECKS = [
   { id: 'H6', route: '/', want: 'absent', needle: 'drops no pin', why: 'a disclaimer about the site\'s own capability where a directions link belongs' },
   { id: 'H18', route: '/', want: 'present', kind: 'metric', metric: 'controls', re: true, needle: '/:primary=1', why: 'the letter\'s "One of the two hero CTAs — Two equal-weight controls and neither is an RSVP": home now declares exactly ONE control in the primary role, and it is the sign-up CTA (`data-control`, D140 \u2014 the role a pressable block publishes, not a class string the gate has to trust)' },
   { id: 'H7', route: '/', want: 'absent', needle: 'Join Our Group', why: 'the Title Case CTA that points at a page that points at a page' },
-  { id: 'H8', route: '/', want: 'present', needle: 'Saturdays at noon', why: 'the rhythm stated near the hero date' },
+  { id: 'H8', route: '/', want: 'present', needle: 'every other Saturday', why: 'the rhythm stated near the hero date (MS49 ask 9: the gap is derived from the rows, so the needle is the gap phrase, not the bare weekday)' },
   { id: 'H9', route: '/', want: 'present', needle: 'buy a coffee', why: 'cost and membership in one line' },
   { id: 'H10', route: '/', want: 'present', needle: 'Three to seven', why: 'the one headcount a stranger wants, on the operator\'s word' },
   { id: 'H11', route: '/', want: 'absent', needle: 'six to twelve', why: 'the letter\'s invented turnout figure against the operator\'s 3-7' },

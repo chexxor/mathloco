@@ -60,6 +60,16 @@ const DATE_HANDLE = /data-date="\d{4}-\d{2}-\d{2}"/;
 /** The nav's subordinate date chip (D311). Its text is chrome, so it is stripped before the prose scan and
  *  audited separately against the page of record. */
 const NAV_CHIP = /<span[^>]*data-nav-date="(\d{4}-\d{2}-\d{2})"[^>]*>[\s\S]*?<\/span>/g;
+/** The footer's freshness key (MS49, S128, D511, the operator's ask of 2026-11-28: "perhaps we should have a
+ *  date the page was last regenerated in the footer"). Like the nav chip it is **chrome**: a date about the
+ *  artifact, not a date on the calendar, and the same reasoning that keeps a schedule date off an unruled page
+ *  (D218) does not apply to a stamp that names the build. It is stripped before the prose scan and audited on
+ *  its own two ways: the handle must be a real ISO calendar date, and it must not be in the future — a build
+ *  cannot have happened tomorrow.
+ *  `check:freshness` owns the *placement* rules (which page may carry a stamp, where the marker points); this
+ *  gate owns only the question "is that date-shaped thing a second calendar or the build's own date?". */
+const GENERATED_CHIP = /<span[^>]*data-generated-on="([^"]*)"[^>]*>[\s\S]*?<\/span>/g;
+const REBUILT_PHRASE = /\b(rebuilt|generated|built) on\b/i;
 /** The hero's computed next-meeting block (D340, round-4 §5). The rule reads the block's opening tag, because
  *  the tag is what carries the handle: a block that claims to be the next meeting without an ISO date on it is
  *  prose wearing a surface name, and no gate could key on it. */
@@ -161,7 +171,20 @@ export const datedSurfaceFindings = (pages, ruled = RULED) => {
         });
       }
     }
-    const text = visibleText(chromeStripped);
+    // The footer key, audited as chrome.
+    const generated = [...html.matchAll(GENERATED_CHIP)].map((m) => m[1]);
+    if (generated.length) {
+      for (const g of generated) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(g) || Number.isNaN(Date.parse(g))) {
+          fails.push({ rule: 'generated-date-invalid', detail: `${route}'s footer stamps the page as generated on ${JSON.stringify(g)} — data-generated-on must be an ISO calendar date (YYYY-MM-DD), the same form every date handle on this site uses (D173).` });
+        } else if (Date.parse(g) > Date.now()) {
+          fails.push({ rule: 'generated-date-future', detail: `${route}'s footer says this page was rebuilt on ${g}, which is later than the build that produced it. A regeneration date in the future is the artifact claiming a fact it has not earned.` });
+        }
+      }
+    } else if (REBUILT_PHRASE.test(visibleText(html))) {
+      fails.push({ rule: 'generated-date-unhandled', detail: `${route}'s footer says the page was rebuilt or generated on a date, and no element carries data-generated-on. The prose is the reader's answer and the handle is the gate's (D173): a date with no handle is one no detector can check.` });
+    }
+    const text = visibleText(chromeStripped.replace(GENERATED_CHIP, ' '));
     const m = DATE_TEXT.exec(text);
     if (!m) continue;
     dated.push({ route, sample: m[0] });
@@ -237,6 +260,12 @@ if (selftest) {
     { name: 'the hero states a date the page of record does not print first', ruled: heroRuled, pages: [{ route: '/', html: page('<div data-surface="next-meeting" data-date="2026-12-05"><p><time datetime="2026-12-05">Next meeting: Wednesday, Dec 5</time></p></div>') }, { route: '/dates', html: schedule }], want: ['next-meeting-mismatch'] },
     { name: 'the hero and the nav chip disagree on the next meeting', ruled: heroRuled, pages: [{ route: '/', html: page('<div data-surface="next-meeting" data-date="2026-11-21"><p><time datetime="2026-11-21">Next meeting: Saturday, Nov 21</time></p></div><a href="/dates" aria-label="Dates, next meeting Wednesday, Dec 5">Dates <span data-nav-date="2026-12-05">5 Dec</span></a>') }, { route: '/dates', html: page('<ul><li data-date="2026-12-05">Wednesday, Dec 5 — Study session</li></ul>') }], want: ['next-meeting-mismatch'] },
     { name: 'a hero block whose element carries no date handle', ruled: heroRuled, pages: [{ route: '/', html: page('<div data-surface="next-meeting"><p><time datetime="2026-11-21">Next meeting: Saturday, Nov 21</time></p></div>') }, { route: '/dates', html: schedule }], want: ['next-meeting-mismatch', 'dated-surface-unmarked'] },
+    // MS49 (S128, D511): the footer's regeneration date is chrome, so it must not read as a second calendar —
+    // and the handle is what makes it checkable rather than prose.
+    { name: 'clean control: the footer key on an unruled page is chrome, not a calendar', pages: [{ route: '/dates', html: schedule }, { route: '/chat', html: page('<p>What people said this week</p><p id="data-note">This page was rebuilt on <span data-generated-on="2026-11-28">Nov 28, 2026</span>. The * beside a date means the club\u2019s own schedule is where it came from.</p>') }], want: [] },
+    { name: 'a footer that says "rebuilt on" with no handle', pages: [{ route: '/dates', html: schedule }, { route: '/chat', html: page('<p>This page was rebuilt on Nov 28, 2026.</p>') }], want: ['generated-date-unhandled', 'dated-surface-unruled'] },
+    { name: 'a regeneration date that is not an ISO calendar date', pages: [{ route: '/dates', html: schedule }, { route: '/join', html: page('<p>Ways in</p><p id="data-note">This page was rebuilt on <span data-generated-on="28 Nov 2026">28 Nov 2026</span>.</p>') }], want: ['generated-date-invalid'] },
+    { name: 'a regeneration date in the future', pages: [{ route: '/dates', html: schedule }, { route: '/join', html: page('<p>Ways in</p><p id="data-note">This page was rebuilt on <span data-generated-on="2030-01-01">Jan 1, 2030</span>.</p>') }], want: ['generated-date-future'] },
   ];
   let bad = 0;
   for (const c of cases) {

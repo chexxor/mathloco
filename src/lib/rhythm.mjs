@@ -11,9 +11,12 @@
  * `src/content.json`'s `cadence` slot is the hand-written one that already carries a source for that reason.
  *
  * Two rules the sentence obeys:
- *   1. **No cadence word.** `src/lib/cadence.mjs`'s list is what `scripts/check-content.mjs` fails a build on
- *      when a source does not name it. "Saturdays at noon, Wednesdays at 6 pm" states the rhythm by naming the
- *      days, not by naming a frequency, so it needs no cadence source and cannot contradict one.
+ *   1. **A frequency word needs the source that names it.** `src/lib/cadence.mjs`'s list is what
+ *      `scripts/check-content.mjs` fails a build on. "Saturdays at noon, Wednesdays at 6 pm" names only the
+ *      days, so it needs no cadence source. "Every other Saturday" names a *gap*, which is a cadence claim: it
+ *      is printed only when the published rows themselves show the gap, and `cadence.source` names the phrase
+ *      (the operator's own ruling, "actual rhythm is ~every other week, occasionally skipped"), so D92 and
+ *      D301 are satisfied by the same mechanism that licenses every other frequency word on the site.
  *   2. **Only rows that actually happened or will.** A `STATUS:CANCELLED` row is an announced non-meeting
  *      (D72); deriving the rhythm from it would claim a Saturday noon social the club called off. The
  *      grouping is the same `publishableRows` the feed uses, so one decision decides both surfaces (D264).
@@ -64,16 +67,40 @@ export const rhythmParts = (rows) => {
     const day = weekdayLong(dateOf(row));
     const hour = String(row.start ?? '').slice(11, 13);
     if (!day || !hour) continue;
-    const entry = byDay.get(day) ?? { weekday: day, hour: Number(hour), kinds: [] };
+    const entry = byDay.get(day) ?? { weekday: day, hour: Number(hour), kinds: [], dates: [] };
     const kind = meetingKind(row);
     if (!entry.kinds.includes(kind)) entry.kinds.push(kind);
+    const iso = String(dateOf(row) ?? '').slice(0, 10);
+    if (iso && !entry.dates.includes(iso)) entry.dates.push(iso);
     byDay.set(day, entry);
   }
-  return [...byDay.values()];
+  return [...byDay.values()].map((entry) => ({ ...entry, gap: dayGap(entry.dates) }));
 };
 
 /**
- * The sentence itself: `Saturdays at noon for a social, Wednesdays at 6 pm for a study session.`
+ * How far apart that weekday's meetings actually are, measured in days between consecutive published dates.
+ * Returns `{ days, every: true }` only when **every** gap is identical — one date gives no gap, and a run of
+ * dates with different spacing (14 then 21, the pattern a skipped night leaves) gives `null`, because an
+ * average gap is a frequency the rows do not support. `@measured 2026-11-29` over `data/events.json`: the four
+ * Saturdays run 2026-11-07 / 11-21 / 12-05 / 12-19 (14, 14, 14) and the three Wednesdays run 2026-11-11 /
+ * 11-25 / 12-09 (14, 14), so both series come out `{ days: 14, every: true }` and the sentence reads "every
+ * other". Corroborated, not derived from this function alone: `series.config.mjs` holds two 14-day series
+ * (D175) and the organiser's own row titles say "Bimonthly Social".
+ */
+const dayGap = (dates) => {
+  const days = (dates ?? []).map((iso) => {
+    const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+    return y && m && d ? Date.UTC(y, m - 1, d) : null;
+  }).filter((t) => t !== null).sort((a, b) => a - b);
+  if (days.length < 2) return null;
+  const first = (days[1] - days[0]) / 86400000;
+  const every = days.slice(2).every((t, i) => (t - days[i + 1]) / 86400000 === first);
+  return every ? { days: first, every: true } : null;
+};
+
+/**
+ * The sentence itself: `Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study
+ * session.` (the two clauses come from `rhythmParts`; the gap clause only appears when the rows prove it).
  *
  * Returns `''` when the calendar holds no live, hour-confirmed row — an empty rhythm renders nothing rather
  * than a claim (record 0010: a hole is a designed state, never a blank and never a failure). With one day it
@@ -82,13 +109,25 @@ export const rhythmParts = (rows) => {
 export const rhythmSentence = (rows) => {
   const parts = rhythmParts(rows);
   if (!parts.length) return '';
+  // MS49 ask 9 (the operator, 2026-11-29): "the text ... is incorrect, because it's every other saturday,
+  // and every other wednesday." A bare plural weekday says the meeting is on that weekday; it does not say
+  // how often. When the published dates on a weekday are evenly fourteen days apart the gap is a fact the
+  // rows carry, so it is stated; any other spacing keeps the plural form, which claims a day and not a
+  // frequency.
+  const dayPhrase = (p) => {
+    if (p.gap && p.gap.every && p.gap.days === 14) return `every other ${p.weekday}`;
+    return p.weekday.endsWith('s') ? p.weekday : `${p.weekday}s`;
+  };
   const clause = (p) => {
     const when = HOUR_WORDS[p.hour] ?? `${p.hour} ${p.hour < 12 ? 'am' : 'pm'}`;
-    const day = p.weekday.endsWith('s') ? p.weekday : `${p.weekday}s`;
+    const day = dayPhrase(p);
     // The format words are the two names `event-groups.mjs` already owns (`Social`, `Study session`), so the
     // rhythm sentence cannot invent a third kind of meeting the page never defines.
     const what = p.kinds.map((k) => KIND_WORDS[k] ?? null).filter(Boolean);
     return what.length ? `${day} at ${when} for ${what.join(' or ')}` : `${day} at ${when}`;
   };
-  return parts.map(clause).join(', ') + '.';
+  // Capitalise the first letter rather than prepending one: the clauses are lowercase so the join reads as one
+  // sentence, and `charAt(0).toUpperCase() + sentence` would print "Eevery".
+  const sentence = parts.map(clause).join(', ');
+  return `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
 };

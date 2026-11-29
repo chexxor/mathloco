@@ -19,8 +19,12 @@
  * claim our artifact makes about a rhythm the source cannot confirm.
  */
 
+/* "every other" is in the list as a **gap**, not as a weekday: `rhythmSentence()` in src/lib/rhythm.mjs prints
+ * "Every other Saturday" only when the published dates on that weekday are evenly fourteen days apart, and a
+ * gap claim is a cadence claim under D92. Without this alternative the phrase would reach a page unchecked —
+ * the same hole D301 closed for "Bimonthly". */
 export const CADENCE =
-  /\b(weeklyn?|weekly|monthly|daily|nightly|biweekly|bimonthly|fortnightly|every other week|every week|every month|each week|twice a month|most months)\b/gi;
+  /\b(weeklyn?|weekly|monthly|daily|nightly|biweekly|bimonthly|fortnightly|every other week|every other|every week|every month|each week|twice a month|most months)\b/gi;
 
 /** Every cadence word in `text`, lowercased, with how many times it appears. Fresh regex per call: a shared
  *  /g regex carries `lastIndex` between callers, which is how a scanning gate comes to miss the page it saw

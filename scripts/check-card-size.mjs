@@ -22,12 +22,23 @@
  *                          below every column this site legitimately ships)
  *   R2 card-taller-than-wide  at any width where the card is >= 400px wide it may not be taller than it is
  *                          wide: a block 512 wide and 655 tall is a column, not a card
- *   R3 fold-headroom     at BOTH fold viewports the rig owns (320x844, the mandatory floor D114, and
- *                          390x844, the phone the round-4 brief names D340) the card and the stack line under
- *                          it must end at least FOLD_HEADROOM px above the fold. MS48 (S126, D509) added the
- *                          second viewport and the bar: the old rule passed at 320 with 3.1px of slack
- *                          @measured 2026-11-28, which is a rule that passes by accident and says nothing about
- *                          the next paragraph anybody adds.
+ *   R3 answer-zone-fold  at BOTH fold viewports the rig owns (320x844, the mandatory floor D114, and 390x844,
+ *                          the phone the round-4 brief names D340) the ANSWERS must end at least FOLD_HEADROOM
+ *                          px above the fold: the visible date (the leaf), the hour sentence and the title
+ *                          (data-head), the venue name and the venue address - the round-4 brief's acceptance
+ *                          test (D-A: when / where / what is this club called) reduced to one number.
+ *                          MS49 (S128, D511) re-derived R3 from "the whole block ends above the bar" to this.
+ *                          The operator's walk of 2026-11-29 put the street address, the map exit and the
+ *                          Meetup+Facebook exits on the hero card, and the identical artifact ends at 920.7px
+ *                          @320x844 @measured 2026-11-29 by this probe - 116.7px inside the old 804px bar - while
+ *                          every answer the fold is meant to carry sits above it. A rule the shipped artifact
+ *                          cannot satisfy without deleting content the operator asked for is a rule that gets
+ *                          bypassed (D479), so the TARGET moved and the BOUND stayed.
+ *   R4 fold-overrun      the same two viewports: the card plus its stack line may run past the fold, but by no
+ *                          more than a sixth of the fold viewport (141px at 844 - about four of the card's
+ *                          min-h-8 exit lines). Measured detail below the fold at the floor is 76.7px, 54% of
+ *                          that budget @measured 2026-11-29 by this probe. R3 protects what is visible; R4 is
+ *                          what stops a card growing off the first screen unnoticed.
  * It is a BROWSER gate and deliberately NOT in `npm run verify`: the runner has no Firefox (D123). It runs in
  * `npm run verify:browser` beside check:render:dist, check:space and check:ground.
  * Cost @measured 2026-11-28 by `node scripts/gate-run.mjs --browser check:render:dist check:card-size
@@ -60,7 +71,8 @@ const HEIGHT = { 320: 1400, 390: 1400, 640: 1400, 1240: 1400 };
 // narrower width - @measured 2026-11-28 the meeting block ends at 840.9 at 320 and 807.1 at 390 with the
 // identical artifact, so a single-viewport fold rule was already blind to the width that fails.
 const FOLDS = [{ w: 320, h: 844 }, { w: 390, h: 844 }];
-const FOLD_HEADROOM = 40;                // R3's bar: px of clear space left under the block at each fold
+const FOLD_HEADROOM = 40;                // R3's bar: px of clear space left under the ANSWERS at each fold
+const OVERRUN_DIVISOR = 6;               // R4: the block may cross the fold by at most 1/6 of the viewport
 const MIN_CPL = 20;                       // R1
 const WIDE_CARD = 400;                   // R2 applies above this width
 
@@ -108,12 +120,20 @@ function verdict(r, route, w) {
   if (card.w >= WIDE_CARD && card.h > card.w) {
     f.push({ rule: 'card-taller-than-wide', detail: `${route} @${w}: card box ${card.w} x ${card.h} - a block wider than ${WIDE_CARD}px must not be taller than it is wide; check how many lines the copy zone is wrapping to (${(r.paras ?? []).map((p) => p.lines).join('/')} lines at ${r.copy.w}px)` });
   }
-  // R3 - the fold headroom, at every fold viewport this rig owns.
+  // R3 and R4 - the fold, at every fold viewport this rig owns.
   const fold = FOLDS.find((fd) => fd.w === w);
   if (fold && r.vh === fold.h) {
-    const bar = fold.h - FOLD_HEADROOM;
-    if (r.blockBottom > bar) {
-      f.push({ rule: 'card-past-fold', detail: `${route} @${w}x${fold.h}: the meeting block ends at y=${r.blockBottom}, inside the ${bar}px headroom bar (${FOLD_HEADROOM}px of clear space below the fold's ${fold.h}px line, D509) - the card is ${card.h}px tall and the stack line adds ${r.stack?.h ?? 0}px; the cheapest fix is the one MS48 took, printing the venue name instead of the street address` });
+    const maxBelow = fold.h + Math.round(fold.h / OVERRUN_DIVISOR);   // R4's ceiling
+    if (r.answerBottom == null) {
+      f.push({ rule: 'answer-zone-missing', detail: `${route} @${w}x${fold.h}: the probe found no [data-leaf], [data-head], [data-venue-name] or [data-venue-address] inside the card, so R3 has nothing to measure - a card whose answers are not declared handles is a card no gate can check (D173)` });
+    } else {
+      const bar = fold.h - FOLD_HEADROOM;
+      if (r.answerBottom > bar) {
+        f.push({ rule: 'answer-zone-past-fold', detail: `${route} @${w}x${fold.h}: the answers end at y=${r.answerBottom}, inside the ${bar}px answer bar (${FOLD_HEADROOM}px of clear space under the fold's ${fold.h}px line) - the date leaf ends at ${r.leaf?.bottom ?? 'n/a'}, the head at ${r.head?.bottom ?? 'n/a'}, the address at ${r.venueAddress?.bottom ?? 'n/a'}; the card is ${card.h}px tall and the detail below the answers (map exit + exits band) is ${(r.exits?.bottom ?? card.bottom) - r.answerBottom}px, so the cheapest fix is the shortest detail line, not a deleted answer (S128, D511)` });
+      }
+      if (r.blockBottom > maxBelow) {
+        f.push({ rule: 'fold-overrun', detail: `${route} @${w}x${fold.h}: the meeting block ends at y=${r.blockBottom}, ${r.blockBottom - fold.h}px past the fold - R4 allows ${Math.round(fold.h / OVERRUN_DIVISOR)}px, a sixth of the ${fold.h}px viewport (D511); the card is ${card.h}px tall and the stack line adds ${r.stack?.h ?? 0}px` });
+      }
     }
   }
   return f;
@@ -140,14 +160,14 @@ if (!SELFTEST) {
   for (const r of rows) {
     const c = r.report.card?.box ?? {};
     const lines = (r.report.paras ?? []).map((p) => `${p.lines}L/${p.maxChars}ch`).join(' ');
-    console.log(`  ${r.route} @ ${r.w}x${r.h}: card ${c.w}x${c.h}  rail ${r.report.rail?.w} (${r.report.rail?.chars} chars)  copy ${r.report.copy?.w}  lines ${lines}  stack ${r.report.stack?.h}  block ends y=${r.report.blockBottom}`);
+    console.log(`  ${r.route} @ ${r.w}x${r.h}: card ${c.w}x${c.h}  rail ${r.report.rail?.w} (${r.report.rail?.chars} chars)  copy ${r.report.copy?.w}  lines ${lines}  stack ${r.report.stack?.h}  answers end y=${r.report.answerBottom}  block ends y=${r.report.blockBottom}`);
   }
   if (findings.length) {
     console.log(`FAIL ${findings.length} finding(s):`);
     for (const f of findings) console.log(`  ${f.rule}: ${f.detail}`);
     process.exit(1);
   }
-  console.log(`ok - ${rows.length} measurements, 0 findings (R1 >= ${MIN_CPL} ch/line, R2 h <= w above ${WIDE_CARD}px, R3 block ends at least ${FOLD_HEADROOM}px above the fold at ${FOLDS.map((f) => f.w + 'x' + f.h).join(' and ')})`);
+  console.log(`ok - ${rows.length} measurements, 0 findings (R1 >= ${MIN_CPL} ch/line, R2 h <= w above ${WIDE_CARD}px, R3 the answers end at least ${FOLD_HEADROOM}px above the fold at ${FOLDS.map((f) => f.w + 'x' + f.h).join(' and ')}, R4 the block crosses the fold by at most ${Math.round(FOLDS[0].h / OVERRUN_DIVISOR)}px)`);
   process.exit(0);
 }
 
@@ -160,6 +180,12 @@ const SCRATCH = resolve('.design/tmp-card-size-selftest');
 // `data-copy data-event-copy`), which are the things `check:row-geometry` and `check:section-scope` already
 // treat as the contract (D173), so a planting fails loudly by throwing rather than quietly by matching nothing.
 const LEAF_RE = /data-leaf data-event-rail class="[^"]*"/;
+// The card's exits band, matched on its own declaration rather than on the bytes that sit before it: MS49 put
+// the address, the map exit and the RSVP exits in the card, so any anchor written as "the closing tags that
+// used to sit here" is a literal that rots the day the markup moves (the same silent-planting defect the header
+// above describes). One occurrence on the page @measured 2026-11-29 by grepping dist/client/index.html.
+const EXITS_RE = /<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">/;
+const WRAPPER_RE = /<div data-surface="next-meeting"[^>]*max-w-measure/;
 const COPY_RE = /<div data-copy data-event-copy class="min-w-0 flex-1"/;
 const STACK_RE = /class="rounded-card inset-shadow-rule[^"]*"/;
 const CASES = [];
@@ -208,32 +234,47 @@ CASES.push({ id: 'copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
 
 // 3. a card inflated past its own width by adding lines (R2, independent of R1's text).
 CASES.push({ id: 'card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
-  plant('card-tall', (h) => h.replace('</p></div></div><div data-event-stack',
-    '</p><div style="height:420px"></div></div></div><div data-event-stack'), PLANT_WIDTHS, NO_FOLDS) });
+  plant('card-tall', (h) => h.replace(EXITS_RE, '<div style="height:420px"></div><div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">'), PLANT_WIDTHS, NO_FOLDS) });
 
-// 4. the block pushed below the fold - and it must fire at BOTH folds, because the two widths wrap the copy
-// differently and a rule that only checks one of them misses the width that breaks first.
-CASES.push({ id: 'block-pushed-past-fold', expect: ['card-past-fold'], run: () => {
+// 4. the whole block shoved down, so the ANSWERS themselves sit past the fold - and it must fire at BOTH
+// folds, because the two widths wrap the copy differently and a rule that only checks one of them misses the
+// width that breaks first.
+CASES.push({ id: 'answers-pushed-past-fold', expect: ['answer-zone-past-fold', 'fold-overrun'], run: () => {
   const findings = plant('past-fold', (h) => h.replace('<div data-surface="next-meeting"',
     '<div style="height:520px"></div><div data-surface="next-meeting"'));
-  const fired = new Set(findings.filter((f) => f.rule === 'card-past-fold').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
+  const fired = new Set(findings.filter((f) => f.rule === 'answer-zone-past-fold').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
   if (fired.size < FOLDS.length) throw new Error(`planting fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
   return findings;
 } });
 
-// 4b. headroom specifically: a block that is *above* the fold but inside the 40px bar must still fail.
-// A 20px spacer at 320 leaves the block ending at ~860 of 844 (past the fold anyway); the pin pair below is
-// what pins the 40px line itself, so this case pins the mechanism, not the constant.
-CASES.push({ id: 'block-inside-headroom-bar', expect: ['card-past-fold'], run: () =>
+// 4b. the answers above the fold but inside the 40px bar: the mechanism, not the constant (the pins below
+// straddle the 40px line itself). 260px at 320 puts the address bottom at 1000.7 and the block at 1180.7.
+CASES.push({ id: 'answers-inside-headroom-bar', expect: ['answer-zone-past-fold', 'fold-overrun'], run: () =>
   plant('headroom', (h) => h.replace('<div data-surface="next-meeting"',
     '<div style="height:260px"></div><div data-surface="next-meeting"')) });
+
+// 4c. R4 on its own: the DETAIL grows while the answers stay above the fold. A 160px block between the prose
+// and the exits band pushes the exits 160px further down without moving a single answer - the exact shape of
+// "somebody adds a paragraph and nobody notices the card left the screen". It must fire fold-overrun at both
+// folds and stay silent on R3.
+CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun'], run: () => {
+  const findings = plant('detail-grow', (h) => h.replace(EXITS_RE,
+    '<div style="height:160px"></div><div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">'), WIDTHS, FOLDS);
+  if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
+  const fired = new Set(findings.filter((f) => f.rule === 'fold-overrun').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
+  if (fired.size < FOLDS.length) throw new Error(`R4 fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
+  return findings;
+} });
 
 // 5. the two controls that must stay silent.
 CASES.push({ id: 'control-stacked-short-copy', expect: 'clean', run: () =>
   plant('short-copy', (h) => h.replace('Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota', 'Angel Food Bakery')
-    .replace('Saturdays at noon for a social, Wednesdays at 6 pm for a study session.', 'Noons on Saturdays.')) });
+    // The rhythm sentence is generated by src/lib/rhythm.mjs, so its exact wording moves with the rows.
+    // Matching the paragraph by shape (MS49 ask 9 changed "Saturdays at noon ..." to "Every other Saturday ...")
+    // keeps this control alive when the sentence rewords itself; a literal here rots the day the rows change.
+    .replace(/<p>[^<]*for a social[^<]*<\/p>/, '<p>Noons on Saturdays.</p>')) });
 CASES.push({ id: 'control-wide-short-card', expect: 'clean', run: () =>
-  plant('wide-short', (h) => h.replace(/(data-event-card class="mt-6 sm:mt-8) max-w-measure"/, '$1"')) });
+  plant('wide-short', (h) => h.replace(WRAPPER_RE, (m) => m.replace(' max-w-measure', ''))) });
 
 // The thresholds, pinned from BOTH sides (D471, the pitfall register's "a selftest that stays green when a
 // threshold constant is mutated"): the plantings above are all far below the bars, so nothing in them proves
@@ -247,12 +288,18 @@ PINS.push(['R2: a square card at the bar', rep({ card: { box: { w: WIDE_CARD, h:
 PINS.push(['R2: one pixel taller than wide', rep({ card: { box: { w: WIDE_CARD, h: WIDE_CARD + 1 } } }), 640, true]);
 for (const fold of FOLDS) {
   const bar = fold.h - FOLD_HEADROOM;
-  PINS.push([`R3 @${fold.w}: block ending exactly on the headroom bar`, rep({ card: { box: { w: 300, h: 312.5 } }, blockBottom: bar, stack: { h: 56 }, vh: fold.h }), fold.w, false]);
-  PINS.push([`R3 @${fold.w}: one pixel inside it`, rep({ card: { box: { w: 300, h: 312.5 } }, blockBottom: bar + 1, stack: { h: 56 }, vh: fold.h }), fold.w, true]);
+  const ceiling = fold.h + Math.round(fold.h / OVERRUN_DIVISOR);
+  PINS.push([`R3 @${fold.w}: answers ending exactly on the headroom bar`, rep({ card: { box: { w: 300, h: 312.5 } }, leaf: { bottom: 500 }, head: { bottom: bar }, venueAddress: { bottom: bar }, answerBottom: bar, blockBottom: ceiling, vh: fold.h }), fold.w, false]);
+  PINS.push([`R3 @${fold.w}: one pixel inside it`, rep({ card: { box: { w: 300, h: 312.5 } }, leaf: { bottom: 500 }, head: { bottom: bar }, venueAddress: { bottom: bar + 1 }, answerBottom: bar + 1, blockBottom: ceiling, vh: fold.h }), fold.w, true]);
+  PINS.push([`R4 @${fold.w}: block ending exactly on the overrun ceiling`, rep({ card: { box: { w: 300, h: 312.5 } }, answerBottom: bar, blockBottom: ceiling, vh: fold.h }), fold.w, false]);
+  PINS.push([`R4 @${fold.w}: one pixel past it`, rep({ card: { box: { w: 300, h: 312.5 } }, answerBottom: bar, blockBottom: ceiling + 1, vh: fold.h }), fold.w, true]);
+  // An undeclared answer zone is itself a finding: R3 measures handles, and a card that stops declaring them
+  // silently disables the fold rule (D173).
+  PINS.push([`R3 @${fold.w}: no answer zone declared`, rep({ card: { box: { w: 300, h: 312.5 } }, answerBottom: null, blockBottom: 700, vh: fold.h }), fold.w, true]);
 }
 // A fold row measured at the wrong height is not a fold row: the 1400px-tall pass over the same width must
-// stay silent, or every page would fail R3 on its full-height measurement.
-PINS.push(['R3: the same width measured at 1400px height', rep({ card: { box: { w: 276, h: 312.5 } }, blockBottom: 1300, vh: 1400 }), 320, false]);
+// stay silent, or every page would fail the fold rules on its full-height measurement.
+PINS.push(['R3/R4: the same width measured at 1400px height', rep({ card: { box: { w: 276, h: 312.5 } }, answerBottom: 700, blockBottom: 1300, vh: 1400 }), 320, false]);
 
 /** Print each pin's verdict, return how many are wrong. `--pins-only` runs this alone, no firefox, so the
  * mutation test the pitfall register demands - change a constant, demand a named failure - costs milliseconds. */

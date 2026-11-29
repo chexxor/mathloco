@@ -40,6 +40,20 @@ export const venueLine = (row) => {
  * 2026-11-28 by `npm run check:card-size`. */
 export const venueName = (row) => String(row?.venue?.name ?? '').trim() || null;
 
+/** Every venue the club has ever posted is in Minnesota, so the state carries no information a visitor can
+ *  use (@measured 2026-11-29: `node -e` over `data/events.json` - all rows' `venue.city` ends ", Minnesota",
+ *  and `venue.raw` ends "... Minnesota United States"). MS49 ask 8 (operator, 2026-11-29) drops it from the
+ *  painted address. The state is stripped **here**, in the one place that shapes the address, and only from
+ *  the city field: `data/events.json` keeps the organizer's own string, and `/events.ics` publishes it
+ *  verbatim (D189), so a subscriber's calendar still holds the full text. A venue outside Minnesota would
+ *  keep its state, because the rule removes a state the page already knows, not a state it guesses. */
+export const venueAddress = (row) => {
+  const v = row?.venue;
+  if (!v) return null;
+  const city = String(v.city ?? '').replace(/,\s*(Minnesota|Minneapolis\s+MN|MN|United States)\b\s*$/i, '').trim();
+  return [v.street, city].filter(Boolean).join(', ') || null;
+};
+
 /** A venue's coordinates, from the feed's own `geo` field (see `src/lib/venue-geo.mjs` for the source and
  *  the date it was read). A row with no `geo` gets no map link — the site never invents a coordinate. */
 export const venueGeo = (row) => parseGeo(row?.geo);
@@ -72,6 +86,7 @@ export const asUpcomingItems = (rows) =>
     status: String(row.status ?? '').toUpperCase() === 'CANCELLED' ? 'Cancelled' : null,
     venue: venueLine(row),
     venueName: venueName(row),
+    venueAddress: venueAddress(row),
     geo: venueGeo(row),
     url: row.url ?? null,
   }));
