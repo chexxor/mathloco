@@ -29,6 +29,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { changelogVersion } from "./changelog-version.mjs";
+import { flag } from "./flag.mjs";
 
 const HERE = "design/fresh-reader";
 const PILES = ["A", "B", "C", "X"];
@@ -96,7 +97,9 @@ export function union(delegate, blind) {
   return rows.sort((x, y) => x.id - y.id);
 }
 
-const arg = (name, dflt) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || `--${name}=${dflt}`).split("=").slice(1).join("=");
+// The one argument reader (design/fresh-reader/flag.mjs, D519): `--round 3` and `--round=3` mean the
+// same flag, and a flag with no value throws instead of quietly falling back to round 1.
+const arg = flag;
 
 // `import.meta.main` matters here: a selftest block at module scope that fires on `--selftest` in
 // process.argv will hijack any *importer* that happens to carry that flag — check-report-coverage.mjs
@@ -153,7 +156,17 @@ const ROUND = arg("round", "1");
 const RULE_FILE = path.resolve(`${HERE}/${arg("rule", "grading-rule.md")}`);
 const PASS_FILE = path.resolve(arg("pass", `${HERE}/round-${ROUND}/pass-answer.md`));
 const CAPTURE = path.resolve(arg("capture", `.design/fresh-reader/round-${ROUND}`));
-const MODEL = arg("model", "qwen3.8-flash-next-q2_0"); // the id the rig answers today; the round-1 records below name iq3_s because that is what answered then @measured 2026-11-28 by `pi -p --model strata/qwen3.8-flash-next-iq3_s "say ok"` (Linux native)
+// The same provider rule as pass.mjs (S135, D519). Round 3's first grading attempt used the bare id and
+// exited 1 in 0.3s with 0 of 47 questions graded @measured 2026-11-30 by `pi -p --no-session --no-tools
+// --model qwen3.8-flash-next-q2_0 "say ok"` (Linux native, pi 1.6.1): "Model ... is ambiguous across
+// providers: strata-server/qwen3.8-flash-next-q2_0, strata/qwen3.8-flash-next-q2_0". A grader that answers
+// nothing still writes a record file, so the id has to name the provider before the call is made.
+const GRADE_DEFAULT_MODEL = "strata/qwen3.8-flash-next-q2_0";
+const MODEL = arg("model", GRADE_DEFAULT_MODEL); // the id the rig answers today; the round-1 records below name iq3_s because that is what answered then @measured 2026-11-28 by `pi -p --model strata/qwen3.8-flash-next-iq3_s "say ok"` (Linux native)
+if (!MODEL.includes("/")) {
+  console.error(`model "${MODEL}" names no provider — refusing to grade with whichever model pi happens to pick, because the round record names the model that answered (S135, D519)`);
+  process.exit(1);
+}
 const INDEX = arg("index", "DECISIONS.index.md");
 const OUT_DIR = path.resolve(arg("out", `${HERE}/round-${ROUND}`));
 

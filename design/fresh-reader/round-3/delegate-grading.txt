@@ -1,0 +1,47 @@
+Q1: A: the chip is an anchor (`<a href="/dates" aria-label="Dates 5 Dec, next meeting Saturday, Dec 5">` @measured 2026-11-30 in `.design/rendered/index.html`); the visible words are the same four words a plain label would print, so the page knows it is a link and never says so.
+Q2: A: nav anchors go to /chat and /join (@measured 2026-11-30 from the built nav); nothing on the page tells a first-time visitor which of the top-bar words are clickable.
+Q3: A: the hero card is `data-surface="next-meeting"`/`data-event-card` — a div, not a link (HeroSection.astro); only the stack beneath it is an anchor. The page prints no sentence saying what tapping the box does.
+Q4: A: the built byte is `<a href="geo:44.9498412,-93.3824443?q=..." data-cta="venue-map">` (@measured 2026-11-30); it opens the phone's map app and the address stays on the page — both facts the page could state in the link's own words.
+Q5: A: both are anchors with `target="_blank"` and an sr-only "opens in a new tab" qualifier (@measured 2026-11-30); the reader asked because the qualifier is spoken, not seen.
+Q6: A: the page prints "Join and RSVP on Meetup or Facebook to hear when a date changes" and never glosses RSVP; the persona's rule is that an unexplained word at the place it appears is a fault in the page.
+Q7: A: the stack anchor's text is `2 more dates →` and its href is /dates; the count comes from `heroStackCount()` (MS52, D516) so the page knows exactly which dates it is pointing at and names none of them.
+Q8: A: "Join the club" is `<a href="/join" data-cta="join-page" data-control="primary">` (@measured 2026-11-30) - a page in this site, not a sign-up or an external service. The label says neither.
+Q9: A: the six "What we take up" lines are plain text with no anchor (@measured 2026-11-30); the page says "The whole list is on the chat page" in the same section, so it owns the answer the lines themselves do not give.
+Q10: A: "Threads that are open in the club's chat" appears with no gloss; the persona has met Discord but never this site's use of the word.
+Q11: A: the sentence is on the page and the page never says whether a line is cut short on screen or clickable to the full text.
+Q12: A: the section says "the list changes when the chat changes" and the footer stamps the build date ("This page was rebuilt on Nov 30, 2026"), but the thread list itself carries no "last looked at" line - `check:dated-surfaces` (D103) is the record that every other dated surface on this site stamps itself.
+Q13: A: "proof assistant" is unexplained at first use; D405's rule is that a format word is defined where it appears, and this one is not in the contract's vocabulary.
+Q14: A: "Lean" appears unexplained in the same list.
+Q15: A: "Qiskit" appears unexplained.
+Q16: A: "the linear algebra those gates are made of" is unexplained at use; /dates' lede shows the site can gloss a term in the same breath ("A social is an afternoon around a table").
+Q17: A: "drawn as wires and boxes" is the page's own image and the page never says what drawing it refers to.
+Q18: A: "foundations" is a topic label with no gloss.
+Q19: A: "language model" appears unexplained.
+Q20: A: the built byte is `<a href="/chat#threads" data-cta="chat-page">the rest of the list →</a>` (@measured 2026-11-30); the destination is a page of this site, and the control's words do not say so.
+Q21: A: the figure and its caption carry no anchor (@measured 2026-11-30); "leaf 122" is library vocabulary the persona has never met, and D477's skip-link round shows the repo can caption a picture honestly.
+Q22: A: the next line on the same card says "Free.", so the page has the answer; the fault is that "that is the rent" reads as a charge before it.
+Q23: A: "an RSVP with your name is all the club asks" is printed; whether it is required or merely helpful is not stated anywhere on the page.
+Q24: C: whether a walk-in without an RSVP is turned away is the club's own practice - the page has no fact to print until the club states it.
+Q25: A: "check here" has no link and no page name; /dates is the page of record (D218, D374) and the sentence sits in the "How it works" card where a link would fit.
+Q26: A: the footer's own two sentences - "This page was rebuilt on Nov 30, 2026. Every date on it was copied from the club's schedule when the build ran." - are exactly the distinction the reader is asking for, printed as two facts without saying they are different events.
+Q27: B: D171 records that the site publishes its own event snapshot and Mobilizon is the club's authoring surface; `data/events.json`'s `source.fetchedAt` is 2026-11-13T17:05:33Z @measured 2026-11-30. The page says only "the club's schedule".
+Q28: A: the /dates lede promises "Each one links to the page the club posts its sign-up on" and the three built rows carry only the standing Meetup and Facebook group anchors (@measured 2026-11-30 `.design/rendered/dates.html`); D259 and D361 rule that a row's primary is that date's own page, and none exists for these dates.
+Q29: A: the rows print group joins, not a per-date RSVP; `SignUpLinks.astro` already prints the reason ("No sign-up page for this date yet") under the list, so the page holds the answer and does not put it beside the date.
+Q30: A: "Social" and "Study session" are `<h2 data-series-heading=...>` with a sibling count span (MS53, D517), not controls; the page gives no cue that they are labels rather than filters.
+Q31: B: D517 (2026-11-30) is the ruling that `/dates` groups its rows by series and puts the count beside the h2; the index line carries it and the page states no reason.
+Q32: B: D397 supersedes D327 and rules that the zone word opens **each venue group**, not each page, and the grouping comes from the `data-venue-key` handle the row prints; the artifact agrees (@measured 2026-11-30: "Central" on Dec 5 and Dec 9, not on the second Angel Food row, Dec 19).
+Q33: A: "Last checked Nov 13, 2026" is the harvest stamp `source.fetchedAt` and it belongs to the whole list (Schedule.astro and `src/lib/provenance.mjs`), but the page never says "the whole list".
+Q34: A: `SignUpLinks.astro` documents that the standing row is stamped with the FIRST date the page prints, so "this date" is Dec 5; the component knows it and the sentence names nothing.
+Q35: A: "ask in the chat" carries no link while the band two lines below carries "Join the Discord server" (@measured 2026-11-30); the page owns the connection and does not draw it.
+Q36: A: "Add to a calendar" is `<a href="/events.ics" data-cta="calendar-feed">` (@measured 2026-11-30) - one file, every open date in the window, no per-date file. Nothing on the page says so.
+Q37: A: the band line "Google, Apple and Outlook can all follow it, and it changes when the club changes a date" is the answer; the reader's puzzle is that one control reads like a choice of apps.
+Q38: A: all four are anchors, three with `target="_blank"` (@measured 2026-11-30); the new-tab cue exists only in screen-reader text.
+Q39: A: "server" is platform vocabulary used unexplained; the home page says "The club keeps its own Discord server, and the invite adds you to it", which states the action and not the thing.
+Q40: C: who hosts an evening, and whether the club would ever print a name, is the club's own practice - the page cannot print a fact the club has not stated.
+Q41: A: the built row is `<li data-surface="past-row" data-date="2026-11-25"><time datetime="2026-11-25">Nov 25, 2026</time> — Study session</li>` with no anchor (@measured 2026-11-30 `.design/rendered/past.html`); the page never says what a finished date is for.
+Q42: A: the page computes `closedOff` - 3 rows dated before today carry `status: CANCELLED` @measured 2026-11-30 from `data/events.json` - and prints that count only in the empty branch, which today does not paint; a reader with two dates listed is told nothing about the three called off.
+Q43: A: `data/events.json` carries `venue{name,street,city}`, `start` and `end` for every row (@measured 2026-11-30), so the time and place exist and the row prints date and series only.
+Q44: A: the lede says "our own calendar" and the sentence below says the club keeps its sessions on its Meetup group page; both are printed and the page never reconciles them.
+Q45: A: "there" refers to the Meetup group page named in the same sentence - the answer is in the sentence, and MS41 (D467) rewrote this block precisely so the noun and the benefit appear together.
+Q46: A: the anchor is "The dates still to come" → /dates (@measured 2026-11-30), so the page answers it; "page of record" is this site's own term (D218, D374) and is not glossed.
+Q47: A: /past is a RULED surface in `check:dated-surfaces` (D374's entry) and the page already reads the snapshot that carries the harvest stamp, so a "Last checked" line is available and is not printed.

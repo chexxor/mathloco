@@ -33,8 +33,7 @@ import { emittedRoutes } from "../emitted-routes.mjs";
 import { builtPageFiles, decode, onePage, pageFileFor } from "../dist-pages.mjs";
 import { distState, staleLine } from "../dist-fresh.mjs";
 import { shotHeight } from "../grill/shot-height.mjs";
-
-const arg = (name, dflt) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || `--${name}=${dflt}`).split("=").slice(1).join("=");
+import { arg } from "./flag.mjs";
 const ROUND = arg("round", "1");
 const DIST = resolve(arg("dist", "dist/client"));
 const OUT = resolve(arg("out", `.design/fresh-reader/round-${ROUND}`));

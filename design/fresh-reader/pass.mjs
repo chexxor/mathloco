@@ -36,6 +36,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { changelogVersion } from "./changelog-version.mjs";
+import { flag } from "./flag.mjs";
 
 const HERE = "design/fresh-reader";
 const BEGIN = "<<<PERSONA-BEGIN>>>";
@@ -97,7 +98,13 @@ export function lintPersona(body) {
   return problems;
 }
 
-const arg = (name, dflt) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || `--${name}=${dflt}`).split("=").slice(1).join("=");
+// See flag.mjs: `--model x` and `--model=x` are the same flag, and a flag with no value is an error.
+const arg = flag;
+// The bare id is not resolvable on this rig: `pi -p --model qwen3.8-flash-next-q2_0 "say ok"` answers
+// "Model ... is ambiguous across providers: strata-server/qwen3.8-flash-next-q2_0, strata/qwen3.8-flash-next-q2_0"
+// @measured 2026-11-30 (Linux native, pi 1.6.1). Round 1 and round 2 named the bare id in their headers,
+// so a fresh clone with a second provider authenticated cannot reproduce those rounds.
+export const DEFAULT_MODEL = "strata/qwen3.8-flash-next-q2_0";
 
 if (import.meta.main && process.argv.includes("--selftest")) {
   const cases = [];
@@ -130,6 +137,16 @@ if (import.meta.main && process.argv.includes("--selftest")) {
   ok("plants the deletion of the paragraph naming what the reader lacks", lintPersona(body.replace(/You do not have a spreadsheet[\s\S]*?worth asking about\./, "")).some((p) => p.includes("has no spreadsheet")));
   ok("plants a meta-section inside the markers", lintPersona(`## Changelog\n${body}`).some((p) => p.includes("drifted inside")));
   ok("plants a calendar-less reader", lintPersona(body.replace(/calendar/gi, "planner")).some((p) => p.includes("calendar, contacts and Discord")));
+  // S135 / D519: the argument reader. `--model x` used to be ignored, so a round ran on the defaults and
+  // wrote a record nobody asked for. Each of these is the shape that silently mis-ran round 3.
+  ok("flag: `--name=value` is read", flag("model", "D", ["node", "x.mjs", "--model=strata/a"]) === "strata/a", flag("model", "D", ["node", "x.mjs", "--model=strata/a"]));
+  ok("flag: `--name value` is read (the form that used to be ignored)", flag("model", "D", ["node", "x.mjs", "--model", "strata/a"]) === "strata/a", flag("model", "D", ["node", "x.mjs", "--model", "strata/a"]));
+  ok("flag: a bare `--name` before another flag throws instead of taking the default", (() => { try { flag("model", "D", ["node", "x.mjs", "--model", "--selftest"]); return false; } catch { return true; } })());
+  ok("flag: a bare `--name` at the end throws instead of taking the default", (() => { try { flag("round", "1", ["node", "x.mjs", "--round"]); return false; } catch { return true; } })());
+  ok("flag: a value containing a space is kept whole", flag("out", "D", ["node", "x.mjs", "--out=a b/c"]) === "a b/c");
+  ok("control: the default model names a provider", DEFAULT_MODEL.includes("/"), DEFAULT_MODEL);
+  const bareModelRun = spawnSync(process.execPath, [path.resolve(`${HERE}/pass.mjs`), "--print-persona", "--model=qwen3.8-flash-next-q2_0"], { encoding: "utf8" });
+  ok("a bare model id refuses the run before the capture is read", bareModelRun.status === 1 && /names no provider/.test(bareModelRun.stderr) && !/no persona file/.test(bareModelRun.stderr), `exit ${bareModelRun.status}: ${(bareModelRun.stderr || "").trim().split("\n")[0]}`);
   ok("reads a changelog row and names its version", (() => { const v = personaVersion(real); return !!v && Number(v.version) >= 1; })(), personaVersion(real) ? `version ${personaVersion(real).version}, round ${personaVersion(real).round}` : "no rows");
   ok("plants a persona with no changelog row (the round could not say which reader answered)", personaVersion(real.replace(/^\|\s*1\s*\|.*$/m, "")) === null);
   fs.writeFileSync(path.resolve(`${HERE}/.tmp-no-changelog.md`), real.replace(/^\|\s*1\s*\|.*$/m, ""));
@@ -177,6 +194,11 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
+const MODEL = arg("model", DEFAULT_MODEL);
+if (!MODEL.includes("/")) {
+  console.error(`model "${MODEL}" names no provider. On this rig a bare id is ambiguous across providers — refusing to run rather than writing an answer file from whichever model pi happens to pick (S135, D519)`);
+  process.exit(1);
+}
 if (process.argv.includes("--print-persona")) {
   console.log(PERSONA);
   process.exit(0);
@@ -184,7 +206,6 @@ if (process.argv.includes("--print-persona")) {
 
 const ROUND = arg("round", "1");
 const CAPTURE = path.resolve(arg("capture", `.design/fresh-reader/round-${ROUND}`));
-const MODEL = arg("model", "qwen3.8-flash-next-q2_0");
 const OUT_DIR = path.resolve(arg("out", `${HERE}/round-${ROUND}`));
 if (!fs.existsSync(CAPTURE)) {
   console.error(`no capture directory at ${CAPTURE} — run \`node design/fresh-reader/capture.mjs --round=${ROUND}\` first (the persona check above already passed, so the reader is defined; it is the material that is missing)`);
@@ -235,6 +256,14 @@ const started = Date.now();
 const res = spawnSync("pi", args, { cwd: SCRATCH, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 const wall = ((Date.now() - started) / 1000).toFixed(1);
 const answer = `${res.stdout ?? ""}${res.stderr && res.status !== 0 ? `\nstderr: ${res.stderr}` : ""}`;
+// A reader that never answered is not a round. Writing the error into the answer file would leave a
+// record that looks like a measurement and counts 0 questions — the defect `check-report-coverage` exists
+// to catch, caught here at the source instead (S135, D519).
+if (res.status !== 0 && !answer.trim()) {
+  console.error(`round ${ROUND} wrote no answer: pi exited ${res.status}${res.stderr ? ` — ${res.stderr.trim().split("\n")[0]}` : ""}. No answer file is written, so no question count can be quoted from a run that produced nothing.`);
+  fs.rmSync(SCRATCH, { recursive: true, force: true });
+  process.exit(1);
+}
 
 // A measurement, not a gate: how many of our own words the reader picked up from the pages.
 const pickedUp = FAMILY1.filter((w) => new RegExp(`\\b${w}\\b`, "i").test(answer));

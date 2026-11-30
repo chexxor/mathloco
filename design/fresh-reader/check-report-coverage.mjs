@@ -18,8 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { extractQuestions } from "./grade.mjs";
-
-const arg = (name, dflt) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || `--${name}=${dflt}`).split("=").slice(1).join("=");
+import { arg } from "./flag.mjs";
 
 /** The reader's questions, from the answer file. */
 export function questionsOf(answerText) {
