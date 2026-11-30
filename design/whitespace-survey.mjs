@@ -24,12 +24,13 @@
 // for the painted side, and the page's own post-font geometry for the density side (D127 — a pre-font height
 // is a fallback metric, and heights are exactly what is under question here).
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { oklabBytes, distLab } from './grill/okcolor.mjs';
 import { shotHeight } from './grill/shot-height.mjs';
 import { readFileSync as readSite } from 'node:fs';
+import { pageFile, fixtureArtifact } from './emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const argList = (flag, dflt) => {
@@ -53,8 +54,9 @@ const INK_BAR = 0.05;        // same-colour bar: below this a pixel reads as the
 const GAP_MIN = 60;          // an empty run this tall is a gap a reader notices (roughly two body lines)
 const FAMILY_MIN = 40;       // a row counts as painted once >= this many px in it are ink
 
-if (!existsSync(resolve('dist/client/index.html'))) {
-  console.error('dist/client/index.html missing — run npm run build first');
+const HOME = pageFile('/', resolve('dist/client'));
+if (!HOME) {
+  console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build then npm run render:snapshot first');
   process.exit(1);
 }
 // The slot boxes this writes become reserved sizes on the page, so they must be sizes of THIS tree's layout
@@ -68,10 +70,11 @@ mkdirSync('.design/tmp-whitespace', { recursive: true });
 // A fingerprint of the SHIPPED page (not of a variant copy), stamped into every report this writes. It is
 // what lets design/rhythm.mjs know that a variant JSON sitting in the scratch dir was probed from this build
 // rather than from an older one - the variants are copies of dist with CSS injected, so their own bytes
-// cannot say which site they were copied out of.
+// cannot say which site they were copied out of. HOME is the resolver's answer, which since ADR-0012 is the
+// render snapshot for `/` rather than a file the build emitted.
 import { createHash } from 'node:crypto';
 const SITE_FP = (() => {
-  try { return createHash('sha1').update(readSite('dist/client/index.html')).digest('hex').slice(0, 10); }
+  try { return createHash('sha1').update(readSite(HOME)).digest('hex').slice(0, 10); }
   catch { return 'unknown'; }
 })();
 
@@ -84,7 +87,8 @@ if (cssFile) {
   rmSync(distDir, { recursive: true, force: true });
   mkdirSync(distDir, { recursive: true });
   cpSync('dist/client', distDir, { recursive: true });
-  const htmlPath = resolve(distDir, 'index.html');
+  fixtureArtifact('dist/client', distDir);
+  const htmlPath = pageFile('/', distDir);
   const html = readFileSync(htmlPath, 'utf8');
   if (!html.includes('</head>')) throw new Error(`${htmlPath} has no </head> to inject into`);
   writeFileSync(htmlPath, html.replace(

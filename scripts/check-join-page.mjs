@@ -23,6 +23,7 @@ import {
   CHANNEL_KINDS, LINK_KEYS, LINK_SHAPES, LINK_STAMP_DAYS, PLATFORMS, PROBE_BLIND_KEYS,
   joinChannels, paintedKinds,
 } from '../src/lib/rsvp.mjs';
+import { pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -31,9 +32,10 @@ const argOne = (flag, dflt) => {
   return i < 0 ? dflt : args[i + 1];
 };
 
-const PAGE = argOne('--page', 'dist/client/join/index.html');
+const DIST_ARG = argOne('--dist', 'dist/client');
+const PAGE = argOne('--page', pageFile('/join', resolve(DIST_ARG)) ?? 'dist/client/join/index.html');
 const CONFIG = argOne('--config', 'src/config.json');
-const DIST = argOne('--dist', 'dist/client');
+const DIST = DIST_ARG;
 
 /** A join row, with the five things a gate can compare to the resolver: its kind, its platform, its href, the
  *  text of its control, and the clause printed under it. The page emits one `<li>` per channel, an anchor and a
@@ -191,9 +193,9 @@ export const joinFindings = (painted, headings, urls = {}, { today = new Date(),
   const verified = urls?._verified ?? {};
   for (const c of expect) {
     if (!c.external) {
-      const route = c.href.replace(/^\//, '').replace(/\/$/, '');
-      const file = resolve(dist, route, 'index.html');
-      if (!existsSync(file)) fail('join-internal-route-missing', `the ${c.kind} row points at ${c.href} and the build emits no ${file} (D117: a path needs a page)`);
+      const route = c.href.replace(/^\//, '').replace(/\/$/, '') || '/';
+      const file = pageFile(route, dist);
+      if (!file || !existsSync(file)) fail('join-internal-route-missing', `the ${c.kind} row points at ${c.href} and nothing answers it: no emitted file and no render snapshot (D117: a path needs a page, ADR-0012: a rendered route needs a snapshot)`);
       continue;
     }
     const key = platformKey(c.platform);

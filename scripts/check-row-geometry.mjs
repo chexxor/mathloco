@@ -48,7 +48,7 @@
 // browser set's job — it refuses a cap that cannot land in the band.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { emittedRoutes } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -369,7 +369,7 @@ if (!existsSync(DIST)) {
   console.error(`check:row-geometry: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
   process.exit(1);
 }
-const pages = emittedRoutes(DIST).map((route) => ({ route, html: readFileSync(resolvePage(route), 'utf8') }));
+const pages = servedRoutes(DIST).map((route) => ({ route, html: readFileSync(pageFile(route, DIST), 'utf8') }));
 const pagesWithRows = pages.map((p) => ({ route: p.route, rows: [...p.html.matchAll(ROW)].map((m) => m[0]) }));
 const rows = pagesWithRows.flatMap((p) => p.rows);
 const cssFiles = readdirSync(DIST, { recursive: true }).map((f) => String(f)).filter((f) => f.endsWith('.css'));
@@ -398,9 +398,4 @@ for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
 console.log(fails.length ? `\n${fails.length} finding(s).` : '\nEvery row is a rail and a capped copy zone, in that order, with no art painted and its date a <time>, and its zone word opening each venue group.');
 process.exit(fails.length ? 1 : 0);
 
-function resolvePage(route) {
-  if (route === '/') return resolve(DIST, 'index.html');
-  const bare = route.replace(/^\//, '');
-  const asDir = resolve(DIST, `${bare}/index.html`);
-  return existsSync(asDir) ? asDir : resolve(DIST, `${bare}.html`);
-}
+// (the page-file resolver lives in design/emitted-routes.mjs - see servedRoutes/pageFile above)

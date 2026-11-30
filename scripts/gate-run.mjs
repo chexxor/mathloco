@@ -51,6 +51,7 @@ import { existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync, unlink
 import { loadavg, cpus } from 'node:os';
 import { resolve, join } from 'node:path';
 import { distState, staleLine } from '../design/dist-fresh.mjs';
+import { pageFile } from '../design/emitted-routes.mjs';
 // The cost guard lives in its own file so it can have a selftest: as arithmetic inside this scheduler it could
 // only be exercised by running the whole 40-step set, which is exactly why it had none (D290).
 import { compareCost } from './cost-guard.mjs';
@@ -263,6 +264,16 @@ const DEPLOY = [
   { name: 'check:census-rows', desc: 'every census row that makes a page say a sentence names where that sentence comes from (content slot / source file / generated file / ruling id), and the citation actually holds the string' },
   { name: 'check:census-rows:selftest', desc: 'the census-provenance gate can still fail (11 cases: an unattributed row, a slot that does not exist, a file that does not exist, a real file that does not hold the sentence, a malformed author, a slot holding the wrong sentence, plus a generated:/ruling/declined row accepted and the clean control)' },
   { name: 'build', desc: 'astro build -> dist/' },
+  // ADR-0012 (D512): `/` and `/dates` are server-rendered, so the artifact contains NO file for them and a
+  // probe that walks dist/client measures four pages while the Worker serves six. This instrument renders
+  // every route through the built entry and writes the HTML to `.design/rendered/` (outside the artifact,
+  // on purpose - see the header of scripts/render-snapshot.mjs). It is a step, not a human habit: the
+  // scheduler below makes every `needs: ['build']` step wait for it, so no gate can read a page set that is
+  // missing the rendered half. Cost @measured 2026-11-30 by this step (Linux native, Node 24.22.1, load
+  // 13.4->14.9/16cpu): 2.1s wall for 6 routes.
+  { name: 'render:snapshot', desc: 'render every route the Worker serves into an auditable snapshot (.design/rendered) - the pages the build does not emit', needs: ['build'] },
+  { name: 'check:render-snapshot', desc: 'the snapshot exists, covers every route the build did NOT emit, is stamped from the artifact on disk, is real HTML, and is not inside dist/client (ADR-0012, D512)', needs: ['render:snapshot'] },
+  { name: 'check:render-snapshot:selftest', desc: 'the snapshot gate can still fail (6 plantings: a route the build did not emit with no snapshot; a snapshot stamped before the build; a snapshot file that is empty or not HTML; a snapshot written INSIDE dist/client; a manifest whose route list stopped parsing; a manifest with a non-200 render - plus the shipped snapshot as the clean control)', needs: ['check:render-snapshot'] },
   // dist/ exists only after `build`, and both of these read the artifact rather than the source.
   // The built half of the topic-archive gate (S089, D465): the source half cannot see what the prerenderer
   // emitted, and the component is the thing that can put an evidence date, a channel name or a snowflake into
@@ -579,9 +590,13 @@ if (flag('--list')) {
   process.exit(0);
 }
 
-const dist = resolve('dist/client/index.html');
-if (set === BROWSER && !existsSync(dist)) {
-  console.error('gate-run --browser: dist/client/index.html missing — run npm run verify (or npm run build) first.');
+// The landing page is the artifact's proof that a build exists. ADR-0012 (D512) made `/` server-rendered,
+// so there is no `dist/client/index.html` to stat - the resolver is the only thing that knows where the
+// page actually is (emitted file or render snapshot), and a set that stats a file that a prerender flag
+// removed refuses to run for a reason that has nothing to do with the artifact.
+const homePage = pageFile('/', resolve('dist/client'));
+if (set === BROWSER && !existsSync(resolve('dist/client')) && !homePage) {
+  console.error('gate-run --browser: no artifact and no render snapshot for / — run npm run verify (or npm run build && npm run render:snapshot) first.');
   process.exit(1);
 }
 // The browser set does not build, so it stands or falls on `dist/` being the build of this tree. Checked here,
@@ -650,12 +665,21 @@ let skipped = 0;
 // SUCCEEDED, which is also what stops a failed `check` from being papered over by running everything
 // downstream of it anyway. (Array order still decides who goes first when more than JOBS are ready.)
 const remaining = [...picked];
+// A step that needs the artifact also needs its rendered half (ADR-0012): `render:snapshot` runs straight
+// after `build`, and every gate waiting on `build` reads pages that may only exist as snapshots. Adding it
+// here rather than to 30 rows keeps one rule instead of 30 memories (D282's "one home per rule").
+const SNAPSHOT_STEP = 'render:snapshot';
+const hasSnapshotStep = picked.some((s) => s.name === SNAPSHOT_STEP);
+const needsOf = (step) =>
+  hasSnapshotStep && step.name !== SNAPSHOT_STEP && (step.needs ?? []).includes('build') && !(step.needs ?? []).includes(SNAPSHOT_STEP)
+    ? [...step.needs, SNAPSHOT_STEP]
+    : step.needs ?? [];
 while (remaining.length) {
-  const readySteps = remaining.filter((step) => (step.needs ?? []).every((n) => results.get(n)?.code === 0));
+  const readySteps = remaining.filter((step) => needsOf(step).every((n) => results.get(n)?.code === 0));
   if (readySteps.length === 0) {
     // Everything left is waiting on something that failed or was itself skipped.
     for (const step of remaining) {
-      const missing = (step.needs ?? []).filter((n) => results.get(n)?.code !== 0);
+      const missing = needsOf(step).filter((n) => results.get(n)?.code !== 0);
       skipped++;
       const why = missing.map((m) => `${m} (${results.get(m) ? 'FAILED' : 'not run'})`).join(', ');
       writeLog(step.name, { code: 'skipped', secs: 0, out: `SKIPPED — needed: ${why}`, note: '\n# The step never ran: an earlier step it needs did not succeed.' });

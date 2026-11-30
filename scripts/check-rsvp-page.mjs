@@ -78,18 +78,19 @@ const EVENTS_SNAP = resolve(argOne('--events', 'data/events.json'));
 const CONFIG = resolve(argOne('--config', 'src/config.json'));
 const CONTENT = resolve(argOne('--content', 'src/content.json'));
 
+const { pageFile, servedRoutes } = await import('../design/emitted-routes.mjs');
 const PAGES = [
   // `dates: false` is a contract, not a description: since D306 the homepage prints no date (its one date moved
   // off the pitch when the operator's `/join` objective made `/dates` the only dated surface — the route moved
   // from `/schedule` under D373), and a homepage
   // that starts printing one again fails here as well as in `check:dated-surfaces`.
-  { name: 'homepage', file: resolve(DIST, 'index.html'), dates: false },
-  { name: '/dates', file: resolve(DIST, 'dates/index.html'), dates: true },
+  { name: 'homepage', file: pageFile('/', DIST), dates: false },
+  { name: '/dates', file: pageFile('/dates', DIST), dates: true },
   // D374 (round-5 read Batch D half 2): `/past` is ruled to print dates, and its rows carry `data-surface="past-row"`,
   // which the row rules above do not read. `dates: false` is that contract stated in the entry rather than a flag
   // the rules guess: an upcoming-style row on the past page is the failure of this gate's row rules, and rule 10 is
   // what checks the handle this page does use.
-  { name: '/past', file: resolve(DIST, 'past/index.html'), dates: false, past: true },
+  { name: '/past', file: pageFile('/past', DIST), dates: false, past: true },
 ];
 
 /** Every `.html` the build emitted. A gate that keeps its own list of pages is a gate that goes stale the day a

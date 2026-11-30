@@ -33,7 +33,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { emittedRoutes } from '../design/emitted-routes.mjs';
+import { emittedRoutes, servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -180,13 +180,13 @@ const runReal = () => {
     console.error(`check:primary-action: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
     process.exit(1);
   }
-  const routes = emittedRoutes(DIST);
+  const routes = servedRoutes(DIST);
+  // pageFile is the one resolver (ADR-0012): `/` and `/dates` are server-rendered and have no emitted file,
+  // so the hand-built `<route>/index.html` here threw ENOENT on the artifact it exists to audit.
   const pages = routes.map((route) => {
-    const asDir = resolve(DIST, `${route.replace(/^\//, '')}/index.html`);
-    const file = route === '/' ? resolve(DIST, 'index.html')
-      : existsSync(asDir) ? asDir : resolve(DIST, `${route.replace(/^\//, '')}.html`);
-    return { route, html: readFileSync(file, 'utf8') };
-  });
+    const file = pageFile(route, DIST);
+    return file ? { route, html: readFileSync(file, 'utf8') } : null;
+  }).filter(Boolean);
   const census = roleCensus(pages);
   console.log(`built pages(${census.length}): ${census.map((c) => `${c.route} primary ${c.primary} / secondary ${c.secondary}`).join('  |  ')}`);
   for (const p of pages) {

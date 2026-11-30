@@ -38,10 +38,12 @@ import { plateSource, cropFor, keepPct } from './grill/plate-crop.mjs';
 import { shotHeight } from './grill/shot-height.mjs';
 import { probeRetry, cropBox, cropStats, makeInstruments, scaleTo } from './grill/round-instruments.mjs';
 import { LOGO } from '../src/lib/logo.mjs';
+import { pageFile } from './emitted-routes.mjs';
+import { resolve } from 'node:path';
 
 const SCRATCH = '.design/tmp-round14';
 const ART = '.design/tmp-art';
-const PAGE = 'dist/client/index.html';
+const PAGE = pageFile('/', resolve('dist/client'));   // the render snapshot for `/` since ADR-0012
 const OUT = 'design/grill/round14';
 const RENDER = '.design/render';
 
@@ -62,7 +64,7 @@ const say = (s) => console.log(s);
 const sha = (s) => createHash('sha1').update(s).digest('hex').slice(0, 10);
 const pick = (b) => ({ x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) });
 
-if (!existsSync(PAGE)) { console.error('dist/client/index.html missing — run npm run build first'); process.exit(1); }
+if (!PAGE) { console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build then npm run render:snapshot first'); process.exit(1); }
 try {
   const { distState, staleLine } = await import('./dist-fresh.mjs');
   const st = distState();
@@ -119,7 +121,7 @@ try {
   say(`  bands: ${base.bands.map((s) => `${s.tag} ${s.h}@${s.y}`).join(' · ')}`);
 
   // [2] every plate this round needs, at its option's box, with the honest resolution number.
-  const shippedHtml = readFileSync(new URL('../dist/client/index.html', import.meta.url), 'utf8');
+  const shippedHtml = readFileSync(PAGE, 'utf8');
   const shippedBand = /data-slot="PS-5"/.test(shippedHtml);
   say('\n[2] crop the licensed plates at each option\u2019s box (grill/plate-crop.mjs, the shipped recipe)');
   for (const o of options) {

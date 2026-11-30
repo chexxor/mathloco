@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { pageFile } from '../emitted-routes.mjs';
 
 const rawArgs = process.argv.slice(2);
 const positional = [];
@@ -52,11 +53,14 @@ const prelude = (() => {
   return fs.readFileSync(p, 'utf8');
 })();
 
-// Astro writes route pages as <route>/index.html, and the 404 as a sibling file 404.html.
-const routeClean = route.replace(/^\/+/, '').replace(/\/+$/, '');
-const pagePath = [path.join(dist, routeClean, 'index.html'), path.join(dist, `${routeClean}.html`)]
-  .find((p) => fs.existsSync(p) && fs.statSync(p).isFile());
-if (!pagePath) { console.error(`no built page for route ${route} under ${dist}`); process.exit(2); }
+// Astro writes route pages as <route>/index.html, the 404 as a sibling file 404.html, and - since
+// ADR-0012 - a server-rendered route has NO file in the artifact at all. pageFile() is the one resolver,
+// and it falls back to the render snapshot in .design/rendered for exactly those routes.
+const pagePath = pageFile(route.startsWith('/') ? route : `/${route}`, dist);
+if (!pagePath) {
+  console.error(`no built page for route ${route} under ${dist}, and no fresh render snapshot in .design/rendered (run npm run render:snapshot)`);
+  process.exit(2);
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -117,8 +121,16 @@ const server = http.createServer((req, res) => {
   }
 
   const rel = p === '/' ? '' : p.replace(/^\/+/, '');
-  const file = [path.join(dist, rel), path.join(dist, rel, 'index.html')]
-    .find((cand) => fs.existsSync(cand) && fs.statSync(cand).isFile());
+  // The route this harness was asked to probe may have no file under dist at all: since ADR-0012 `/` and
+  // `/dates` are server-rendered, and pageFile() is the one resolver that knows where the render snapshot
+  // lives. Serving only what is under dist would answer the probe's own navigation with a 404 while the
+  // gate still reported the artifact side as fine - a harness that cannot serve the page it measures
+  // measures nothing (@measured 2026-11-30: check:rsvp-preference failed on `no dist/client/index.html`).
+  const wanted = (route.startsWith('/') ? route : `/${route}`).replace(/\/+$/, '') || '/';
+  const file = (p === wanted)
+    ? pagePath
+    : [path.join(dist, rel), path.join(dist, rel, 'index.html')]
+        .find((cand) => fs.existsSync(cand) && fs.statSync(cand).isFile());
   if (!file) { res.writeHead(404, { 'content-type': 'text/plain' }); res.end(`not served: ${p}`); return; }
 
   if (file.endsWith('.html')) {

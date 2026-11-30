@@ -42,9 +42,9 @@
 // recent (see INFO).
 // Cost @measured 2026-11-29 by `node scripts/gate-run.mjs build check:freshness check:freshness:selftest`
 // (Linux native, Node 24.22.1, no browser): gate 0.11s, selftest 0.14s.
-import { existsSync, readFileSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { emittedRoutes, pageFile } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 import { PHRASES } from './check-provenance.mjs';
 
 const args = process.argv.slice(2);
@@ -159,7 +159,7 @@ export const freshnessFindings = (pages, now = new Date()) => {
 // A route is a file: `/404` is emitted as `404.html`, not `404/index.html`. The resolver lives in
 // design/emitted-routes.mjs for exactly that reason - the first version of this gate built every path as
 // `<route>/index.html` and read five of the six pages the build emitted (@measured 2026-11-29).
-const pagesFrom = (dist) => emittedRoutes(dist)
+const pagesFrom = (dist) => servedRoutes(dist)
   .map((route) => { const f = pageFile(route, dist); return f ? { route, html: readFileSync(f, 'utf8') } : null; })
   .filter(Boolean);
 
@@ -193,7 +193,7 @@ const ADDRESS_LIT = '<p class="mt-1 text-body leading-prose text-ink-2 font-body
 function plant(name, mutator, target = 'index.html') {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
-  cpSync(DIST, dir, { recursive: true });
+  fixtureArtifact(DIST, dir);
   const file = join(dir, target);
   if (!existsSync(file)) throw new Error(`${target} is not in the built artifact - the walker cannot plant on a page the build did not emit`);
   const html = readFileSync(file, 'utf8');
@@ -208,22 +208,22 @@ function plant(name, mutator, target = 'index.html') {
 // The route walker is itself a rule, so it is tested as one: a gate that audits five of six pages and calls
 // that "every page" is a gate that passes by not looking.
 const walked = pagesFrom(DIST);
-const emitted = emittedRoutes(DIST);
+const emitted = servedRoutes(DIST);
 if (walked.length !== emitted.length) {
   const missed = emitted.filter((r) => !walked.some((p) => p.route === r)).join(', ');
   console.error(`check:freshness:selftest: the walker read ${walked.length} of the ${emitted.length} routes the build emitted (unread: ${missed}) - a page-file resolver that assumes <route>/index.html skips every flat-emitted route; use pageFile() in design/emitted-routes.mjs`);
   process.exit(1);
 }
 
-if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes(ADDRESS_LIT)) {
+if (!readFileSync(pageFile('/', DIST), 'utf8').includes(ADDRESS_LIT)) {
   console.error('check:freshness:selftest: the shipped card line this selftest edits is not in dist/client/index.html - re-read EventCard.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }
-if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes(FOOTER_KEY_SENTENCE)) {
+if (!readFileSync(pageFile('/', DIST), 'utf8').includes(FOOTER_KEY_SENTENCE)) {
   console.error(`check:freshness:selftest: the footer sentence the legend plantings edit is not in dist/client/index.html - re-read Footer.astro rather than trusting this literal (D265).`);
   process.exit(1);
 }
-if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes(NOTE_LIT)) {
+if (!readFileSync(pageFile('/', DIST), 'utf8').includes(NOTE_LIT)) {
   console.error('check:freshness:selftest: the shipped footer key this selftest edits is not in dist/client/index.html - re-read Footer.astro rather than trusting this line (D265).');
   process.exit(1);
 }

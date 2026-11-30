@@ -13,11 +13,15 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { pageFile } from '../emitted-routes.mjs';
+
 const root = resolve(import.meta.dirname, '../..');
-const htmlPath = resolve(root, 'dist/client/index.html');
+// pageFile(): `/` is server-rendered since ADR-0012, so the artifact has no index.html for it and the
+// baseline the copy round needs lives in the render snapshot.
+const htmlPath = pageFile('/', resolve(root, 'dist/client'));
 const target = resolve(root, 'design/grill/copy-options.mjs');
 if (!existsSync(htmlPath)) {
-  console.error('copy-shipped: no dist/client/index.html. Run `npm run build` first.');
+  console.error('copy-shipped: no page for / in dist/client and no fresh render snapshot in .design/rendered. Run `npm run build` then `npm run render:snapshot` first.');
   process.exit(1);
 }
 // A baseline extracted from a build older than the copy it describes is the same lie in a different costume.
@@ -25,7 +29,7 @@ const newest = ['package.json', 'src/components/HeroSection.astro', 'src/compone
   .map((f) => ({ f, m: statSync(resolve(root, f)).mtimeMs }))
   .sort((a, b) => b.m - a.m)[0];
 if (statSync(htmlPath).mtimeMs < newest.m) {
-  console.error(`copy-shipped: dist/client/index.html is older than ${newest.f} — rebuild before re-basing.`);
+  console.error(`copy-shipped: the page this baselines from is older than ${newest.f} — rebuild before re-basing.`);
   process.exit(1);
 }
 
@@ -33,7 +37,7 @@ const html = readFileSync(htmlPath, 'utf8');
 const grab = (label, re) => {
   const m = re.exec(html);
   if (!m) {
-    console.error(`copy-shipped: no ${label} in dist/client/index.html — the page changed shape; update the anchor.`);
+    console.error(`copy-shipped: no ${label} in the built homepage — the page changed shape; update the anchor.`);
     process.exit(1);
   }
   return m[1] ?? m[0];

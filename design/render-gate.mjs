@@ -56,7 +56,7 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 
 import { resolve } from 'node:path';
 import { LOGO, LOGO_SHAPE_COUNT } from '../src/lib/logo.mjs';
 import { BARS } from './grill/okcolor.mjs';
-import { emittedRoutes } from './emitted-routes.mjs';
+import { servedRoutes, pageFile } from './emitted-routes.mjs';
 
 // The site's FLOOR is 320px (D114, operator ruling 2026-11-02): the nav's narrow tier needs 273px and
 // a 320 viewport's container offers 276 (288 on a page short enough not to scroll). Below 320 the
@@ -87,8 +87,11 @@ const dist = resolve('dist/client');
 const pageHtmlCache = new Map();
 const pageHtml = (route) => {
   if (pageHtmlCache.has(route)) return pageHtmlCache.get(route);
-  const p = resolve(dist, route === '/' ? 'index.html' : `${route.replace(/^\/+/, '')}/index.html`);
-  const html = existsSync(p) ? readFileSync(p, 'utf8') : '';
+  // The resolver, not a guess: since ADR-0012 `/` and `/dates` are server-rendered and their page lives in
+  // the render snapshot, so a hand-built `<route>/index.html` reads an empty string and every markup-based
+  // rule on that page silently measures nothing.
+  const p = pageFile(route, dist);
+  const html = p && existsSync(p) ? readFileSync(p, 'utf8') : '';
   pageHtmlCache.set(route, html);
   return html;
 };
@@ -158,7 +161,7 @@ if (!NO_BUILD) {
 }
 mkdirSync('.design/render', { recursive: true });
 
-routes = pages.length ? pages : emittedRoutes(dist);
+routes = pages.length ? pages : servedRoutes(dist);
 if (!routes.length) { console.error(`no .html under ${dist} — the build emitted nothing to measure`); process.exit(1); }
 console.log(`routes ${routes.join(' ')}`);
 

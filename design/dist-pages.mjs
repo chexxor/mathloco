@@ -17,7 +17,7 @@
 // and `<head>` are blanked **at the same length**, so every offset a caller gets still points at the page, and
 // a `<a>` inside a comment cannot become an anchor.
 import { readFileSync, existsSync } from 'node:fs';
-import { emittedRoutes } from './emitted-routes.mjs';
+import { servedRoutes, pageFile } from './emitted-routes.mjs';
 
 /** @returns {string} today's date as YYYY-MM-DD in the LOCAL zone, not UTC.
     `new Date().toISOString().slice(0,10)` said 2026-11-16 at 20:04 on 2026-11-15; `check:figures` reads a
@@ -33,16 +33,19 @@ export function localDay(d = new Date()) {
     `.measured-rendered-index.390`. Those are one page measured at a viewport, not a page, so the rule
     "a route is a file" decides: if `pageFileFor` finds no file, there is no route here. */
 export function builtPageFiles(dist = 'dist/client') {
-  return emittedRoutes(dist)
+  return servedRoutes(dist)
     .map((route) => ({ route, file: pageFileFor(route, dist) }))
-    .filter((p) => existsSync(p.file));
+    .filter((p) => p.file && existsSync(p.file));
 }
 
-/** One built route -> the file that carries it (`/` is `index.html`, `/404` is `404.html`). */
+/** One route the site serves -> the file that carries it.
+ *  `/` is `index.html`, `/404` is `404.html`, everything emitted is `<route>/index.html`, and a route the
+ *  build left to the Worker (`/dates` since ADR-0012) is the render snapshot in `.design/rendered/`.
+ *  This used to be a three-line guess, which is how `check:freshness` reported 5 pages on an artifact
+ *  `check:provenance` counted as 6 (S128) - and how every probe would report 4 pages the day `/dates`
+ *  stopped being prerendered. It is now the shared resolver in `emitted-routes.mjs`. */
 export function pageFileFor(route, dist = 'dist/client') {
-  if (route === '/') return `${dist}/index.html`;
-  if (route === '/404') return `${dist}/404.html`;
-  return `${dist}${route}/index.html`;
+  return pageFile(route, dist);
 }
 
 function blank(s) { return ' '.repeat(s.length); }

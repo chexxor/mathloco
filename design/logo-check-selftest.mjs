@@ -24,6 +24,7 @@ import sharp from 'sharp';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LOGO } from '../src/lib/logo.mjs';
+import { pageFile } from './emitted-routes.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));            // design/
 const SCRATCH = '.design/logo-selftest';
@@ -37,8 +38,8 @@ const run = (args, env = {}) => {
   }
 };
 
-if (!existsSync(resolve('dist/client/index.html'))) {
-  console.error('dist/client/index.html missing — run npm run build first (this selftest measures the shipped artifact)');
+if (!pageFile('/', resolve('dist/client'))) {
+  console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build (then npm run render:snapshot) first; this selftest measures the shipped artifact');
   process.exit(1);
 }
 mkdirSync(SCRATCH, { recursive: true });

@@ -48,7 +48,11 @@ function newest(target, root, best = { mtimeMs: 0, path: null }) {
  *            input: {mtimeMs: number, path: string|null}, allowed: boolean}}
  */
 export function distState(root = process.cwd()) {
-  const present = existsSync(join(root, 'dist/client/index.html'));
+  // An ARTIFACT, not a homepage file. Since ADR-0012 `/` is server-rendered, `dist/client/index.html` does
+  // not exist even for a perfectly fresh build, so keying "present" on it made every probe read a fresh
+  // artifact as absent and skipped the staleness check entirely (@measured 2026-11-30: check:logo and
+  // check:space fell through to their own "index.html missing" message while dist/ was current).
+  const present = existsSync(join(root, 'dist/client')) || existsSync(join(root, 'dist/server'));
   let built = { mtimeMs: 0, path: null };
   for (const o of OUTPUTS) built = newest(o, root, built);
   let input = { mtimeMs: 0, path: null };

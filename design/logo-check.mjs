@@ -33,7 +33,7 @@
 // Writes .design/render/logo-<w>.png and .design/render/_-<w>.json (gitignored scratch), prints both probes,
 // and exits 1 if either fails — this is a diagnostic, deliberately not in `npm run verify`.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // The probes live beside THIS file. Naming them bare ('logo-geometry.mjs') resolves against the process cwd,
@@ -43,6 +43,7 @@ import { resolve } from 'node:path';
 // (D496): design/probe-path.mjs, which tries the spawner's home, then the repo root, and throws naming both
 // paths it tried.
 import { probePath } from './probe-path.mjs';
+import { pageFile } from './emitted-routes.mjs';
 // Resolving here rather than inside the loop so a broken wiring is reported as a broken wiring. If the
 // mapping were lazy, the ENOENT would surface as an uncaught stack at module load, and the selftest's
 // D489 case ("the gate cannot spawn ${probe}") would have nothing to read — a gate whose failure mode is
@@ -60,8 +61,11 @@ if (PROBES.length !== 2) {
   process.exit(1);
 }
 
-if (!existsSync(resolve('dist/client/index.html'))) {
-  console.error('dist/client/index.html missing — run npm run build first (this probe reads the artifact, not the source)');
+// pageFile(), not a stat of dist/client/index.html: since ADR-0012 `/` is server-rendered, the artifact
+// carries no homepage file at all, and a gate that stats one reports "the artifact is missing" on an
+// artifact that plainly serves the page (@measured 2026-11-30: check:logo exit 1 with exactly that line).
+if (!pageFile('/', resolve('dist/client'))) {
+  console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build (then npm run render:snapshot) first; this probe reads the artifact, not the source');
   process.exit(1);
 }
 // The artifact also has to belong to this tree: a branch switch leaves dist/ from the previous branch, and a

@@ -37,7 +37,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { emittedRoutes } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 import { daysSince, AGE_HONEST } from '../src/lib/provenance.mjs';
 
 const args = process.argv.slice(2);
@@ -228,13 +228,7 @@ const runReal = () => {
   const srcFails = registerFindings(files);
   const pages = [];
   if (existsSync(DIST)) {
-    const pageFile = (route) => {
-      if (route === '/') return resolve(DIST, 'index.html');
-      const bare = route.replace(/^\//, '');
-      const asDir = resolve(DIST, `${bare}/index.html`);
-      return existsSync(asDir) ? asDir : resolve(DIST, `${bare}.html`);
-    };
-    for (const route of emittedRoutes(DIST)) {
+    for (const route of servedRoutes(DIST)) {
       const f = pageFile(route);
       if (existsSync(f)) pages.push({ route, text: readFileSync(f, 'utf8') });
     }

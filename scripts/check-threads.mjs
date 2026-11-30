@@ -21,6 +21,7 @@
 // disagree with the page (D238's "one home per rule").
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -104,8 +105,10 @@ if (selftest) {
 
 const src = existsSync(SRC) ? readFileSync(SRC, 'utf8') : '';
 const content = existsSync(CONTENT) ? JSON.parse(readFileSync(CONTENT, 'utf8')) : {};
-const home = existsSync(`${DIST}/index.html`) ? readFileSync(`${DIST}/index.html`, 'utf8') : '';
-const chat = existsSync(`${DIST}/chat/index.html`) ? readFileSync(`${DIST}/chat/index.html`, 'utf8') : '';
+const homeFile = pageFile('/', DIST);
+const chatFile = pageFile('/chat', DIST);
+const home = homeFile ? readFileSync(homeFile, 'utf8') : '';
+const chat = chatFile ? readFileSync(chatFile, 'utf8') : '';
 
 const { fails, notes, shown, cap, items } = verdict({ cap: declaredCap(src), items: itemCount(content), home, chat });
 console.log(`check:threads — cap ${cap}, ${items} thread(s) in content.json, ${shown} painted on / @measured ${new Date().toISOString().slice(0, 10)} by this gate`);

@@ -27,7 +27,7 @@ import { execFile } from 'node:child_process';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { distState, staleLine } from './dist-fresh.mjs';
-import { emittedRoutes } from './emitted-routes.mjs';
+import { servedRoutes } from './emitted-routes.mjs';
 
 const argv = process.argv.slice(2);
 const NO_BUILD = argv.includes('--no-build');
@@ -63,7 +63,7 @@ if (NO_BUILD) {
 }
 mkdirSync('.design/render', { recursive: true });
 
-const routes = routesArg.length ? routesArg : emittedRoutes(dist);
+const routes = routesArg.length ? routesArg : servedRoutes(dist);
 if (!routes.length) { console.error(`no .html under ${dist} — the build emitted nothing to measure`); process.exit(2); }
 console.log(`routes ${routes.join(' ')}`);
 

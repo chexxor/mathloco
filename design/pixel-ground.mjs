@@ -52,11 +52,12 @@
 import { execFileSync } from 'node:child_process';
 import { shotHeight } from './grill/shot-height.mjs';
 import { createHash } from 'node:crypto';
-import { mkdirSync, existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 
 import { parseOklch, tripleToBytes, luminanceBytes, contrastBytes, BARS } from './grill/okcolor.mjs';
+import { pageFile, fixtureArtifact } from './emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const SELFTEST = args.includes('--selftest');
@@ -75,8 +76,9 @@ const JSONOUT = args.includes('--json');
 const OUT = process.env.GROUND_OUT || 'design/ground';
 const SCRATCH = process.env.GROUND_SCRATCH || '.design/tmp-ground';
 
-if (!existsSync(resolve('dist/client/index.html'))) {
-  console.error('dist/client/index.html missing — run npm run build first');
+const HOME = pageFile('/', resolve('dist/client'));
+if (!HOME) {
+  console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build then npm run render:snapshot first');
   process.exit(1);
 }
 // ...and that build has to be this tree's. A branch switch leaves `dist/` holding the page the previous
@@ -85,7 +87,7 @@ import { distState, staleLine } from './dist-fresh.mjs';
 const STALE = distState();
 if (!STALE.fresh && !STALE.allowed) { console.error(`check:ground: ${staleLine(STALE)}`); process.exit(1); }
 mkdirSync(SCRATCH, { recursive: true });
-const SITE_FP = createHash('sha1').update(readFileSync(resolve('dist/client/index.html'))).digest('hex').slice(0, 10);
+const SITE_FP = createHash('sha1').update(readFileSync(HOME)).digest('hex').slice(0, 10);
 
 // How far a pixel may sit from the ground and still be called ground. The scratch probe used 8 RGB levels and
 // record 0019's whole argument is in levels, so levels are the unit here. Note this is NOT the survey's
@@ -442,7 +444,10 @@ if (SELFTEST) {
   const copy = `${SCRATCH}/selftest-dist`;
   rmSync(copy, { recursive: true, force: true });
   execFileSync('cp', ['-r', 'dist/client', copy]);
-  const page = `${copy}/index.html`;
+  // fixtureArtifact puts the server-rendered `/` into the copy, so the planting has a page to edit
+  // (ADR-0012: the artifact carries no index.html for a server-rendered route).
+  fixtureArtifact('dist/client', copy);
+  const page = pageFile('/', copy);
   const clean = readFileSync(page, 'utf8');
   // a 64x64 tile of +-4-level noise, in the amplitude range record 0019 says the palette holds
   const W = 64, buf = Buffer.alloc(W * W * 3);

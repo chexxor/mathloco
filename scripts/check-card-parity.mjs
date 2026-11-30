@@ -43,9 +43,9 @@
 // them rather than failing them.
 // Cost @measured 2026-11-29 by `node scripts/check-card-parity.mjs` / `--selftest` (Linux native, Node 24.22.1,
 // no browser): gate 0.05s, selftest 0.10s.
-import { existsSync, readFileSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { emittedRoutes, pageFile } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const SELFTEST = args.includes('--selftest');
@@ -130,7 +130,7 @@ function subtree(html, start) {
   return html.slice(start);
 }
 
-const surfacesOf = (dist) => emittedRoutes(dist).flatMap((route) => {
+const surfacesOf = (dist) => servedRoutes(dist).flatMap((route) => {
   const f = pageFile(route, dist);
   if (!f) return [];
   const html = readFileSync(f, 'utf8');
@@ -226,7 +226,8 @@ const SCRATCH = resolve('.design/tmp-card-parity-selftest');
 // existing makes the selftest say so (D265) rather than silently planting nothing.
 const HERO_HOUR = '<span class="text-label text-ink-3">12:00 pm \u2013 1:00 pm Central</span>';
 const VENUE_NAME_LIT = '<p class="mt-2 text-label font-semibold text-ink" data-venue-name="Angel Food Bakery">Angel Food Bakery</p>';
-const shipped = existsSync(DIST) ? readFileSync(resolve(DIST, 'index.html'), 'utf8') : '';
+const shippedFile = pageFile('/', DIST);
+const shipped = shippedFile ? readFileSync(shippedFile, 'utf8') : '';
 for (const [name, lit] of [['the hour sentence', HERO_HOUR], ['the venue-name line', VENUE_NAME_LIT]]) {
   if (!shipped.includes(lit)) {
     console.error(`check:card-parity:selftest: ${name} this selftest edits is not in dist/client/index.html - re-read EventCard.astro rather than trusting this literal (D265: a silent planting is a rule that stopped being tested).`);
@@ -247,7 +248,7 @@ const inHero = (h, fn) => {
 function plant(name, mutator, target = 'index.html') {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
-  cpSync(DIST, dir, { recursive: true });
+  fixtureArtifact(DIST, dir);
   const file = join(dir, target);
   if (!existsSync(file)) throw Error(`${target} is not in the built artifact`);
   const html = readFileSync(file, 'utf8');

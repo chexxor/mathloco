@@ -23,13 +23,13 @@
 //             cost is priced whole rather than per sentence
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { emittedRoutes } from './emitted-routes.mjs';
+import { servedRoutes } from './emitted-routes.mjs';
 import { pageFileFor } from './dist-pages.mjs';
 import { localDay } from './dist-pages.mjs';
 
 const DIST = 'dist/client';
 const OUT = process.env.OUT || 'design/communication/price.json';
-const ROUTES = emittedRoutes(DIST);
+const ROUTES = servedRoutes(DIST);
 
 function gz(html) { return gzipSync(Buffer.from(html, 'utf8'), { level: 9 }).length; }
 function raw(html) { return Buffer.from(html, 'utf8').length; }   // octets, not characters — the census counts characters

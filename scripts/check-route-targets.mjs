@@ -35,7 +35,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { emittedRoutes } from '../design/emitted-routes.mjs';
+import { emittedRoutes, servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -63,7 +63,7 @@ const emittedPaths = (distDir) => {
     ? readdirSync(distDir, { recursive: true }).map(String).filter((f) => !f.endsWith('.html'))
     : [];
   const asFiles = files.map((f) => `/${f.replace(/\\/g, '/')}`);
-  const routes = emittedRoutes(distDir);
+  const routes = servedRoutes(distDir);
   return new Set([...routes, ...asFiles].map((p) => canonical(p)));
 };
 
@@ -195,13 +195,7 @@ const runReal = () => {
     console.error(`check:route-targets: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
     process.exit(1);
   }
-  const pageFile = (route) => {
-    if (route === '/') return resolve(DIST, 'index.html');
-    const bare = route.replace(/^\//, '');
-    const asDir = resolve(DIST, `${bare}/index.html`);
-    return existsSync(asDir) ? asDir : resolve(DIST, `${bare}.html`);
-  };
-  const routes = emittedRoutes(DIST);
+  const routes = servedRoutes(DIST);
   const pages = routes.map((route) => ({ route, html: readFileSync(pageFile(route), 'utf8') }));
   const emitted = emittedPaths(DIST);
   const counts = new Map();

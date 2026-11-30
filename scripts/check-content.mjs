@@ -43,6 +43,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { openSlots, unsourcedSlots, draftSlots } from '../src/lib/content-slots.mjs';
 import { cadenceWords, sourceNamesWord } from '../src/lib/cadence.mjs';
 import { join, resolve } from 'node:path';
+import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const argOne = (flag, dflt) => { const i = args.indexOf(flag); return i < 0 ? dflt : args[i + 1]; };
@@ -106,10 +107,12 @@ const RANDOM_COPY = /Math\.random\s*\(/g;
 // self-updating — add a page and the gate stops refusing to link to it, delete one and every link to it
 // goes red (D117 killed two nav links that pointed at nothing; remembering the route list by hand is how
 // that class survives).
-const emittedRoutes = (htmlFiles, distDir) => htmlFiles.map((f) => {
-  const rel = f.slice(distDir.length).replace(/\\/g, '/');
-  return rel.replace(/^\//, '').replace(/\/index\.html$/, '').replace(/\.html$/, '') || '/';
-}).map((p) => (p === 'index' || p === '' ? '/' : `/${p}`));
+// Routes are read off the artifact AND the render snapshot (ADR-0012, D512): `/` and `/dates` are
+// server-rendered, so walking dist/client finds neither, and a gate that walks the artifact audits four
+// pages while the Worker serves six. design/emitted-routes.mjs is the one resolver.
+const pagePairs = (distDir) => servedRoutes(distDir)
+  .map((route) => { const f = pageFile(route, distDir); return f ? [f, readFileSync(f, 'utf8')] : null; })
+  .filter(Boolean);
 
 /** Strip comments and tags: a comment is not something a visitor reads, and prod's HTML carried the
  *  fabricated "Next meetup: Saturday, 2:00 PM" inside one, which made whole-page content probes lie. */
@@ -386,9 +389,8 @@ function checkConfig(trackedJson, builtHtml) {
  *  themselves are shared with the site (src/lib/content-slots.mjs) — they used to be copied here, and the
  *  copy had no array branch, so every claim inside a list was invisible to this gate. */
 function run(distDir, srcDir, tracked) {
-  const htmlFiles = walk(distDir, ['.html']);
-  const built = htmlFiles.map((f) => [f, readFileSync(f, 'utf8')]);
-  const emitted = emittedRoutes(htmlFiles, distDir);
+  const built = pagePairs(distDir);
+  const emitted = servedRoutes(distDir);
   const srcFiles = walk(srcDir, ['.astro', '.svelte', '.ts', '.tsx', '.mjs', '.js']).filter((f) => !f.endsWith('content.ts'));
   const baseline = existsSync(BASELINE_PATH) ? JSON.parse(readFileSync(BASELINE_PATH, 'utf8')) : { pairs: [] };
   const dup = scanDuplicates(built, baseline);

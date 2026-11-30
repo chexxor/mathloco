@@ -22,6 +22,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { pageFile } from './emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const argList = (flag, dflt) => {
@@ -38,12 +39,15 @@ const widths = argList('--widths', ['1240', '390', '320']).map(Number);
 // here reads a file that does not exist and the pair is lost.
 const name = (r) => (r === '/' ? 'root' : r.replace(/^\//, '_').replace(/\//g, '-'));
 
-const PAGE = 'dist/client/index.html';
+// pageFile(), not a literal: since ADR-0012 `/` is server-rendered and the build emits no file for it, the
+// page this probe measures is the render snapshot. A hardcoded path here reads a file that does not exist
+// and the area pair is lost - the same failure class this file's `name()` comment warns about.
+const PAGE = pageFile('/', resolve('dist/client'));
 // Tracked by default. `AREA_OUT` moves it to a gitignored scratch path for a REVIEW build, so a report that
 // records cite can never end up describing a page with placeholders in it (`npm run review:render`).
 const OUT = process.env.AREA_OUT || 'design/area';
-if (!existsSync(PAGE)) {
-  console.error('design/area-survey.mjs: dist/client/index.html missing — run npm run build first');
+if (!PAGE) {
+  console.error('design/area-survey.mjs: no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build then npm run render:snapshot first');
   process.exit(1);
 }
 // siteFp says which bytes were shot; it cannot say whether those bytes came from this tree. The mtime pair can

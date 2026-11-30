@@ -42,6 +42,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pageFile } from '../design/emitted-routes.mjs';
 
 const NPM = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const NODE = process.execPath;
@@ -114,10 +115,20 @@ try {
 
   const build = phase('build (review)', () => run(NPM, ['run', '--silent', 'build']).status);
   if (build !== 0) { failedEarly = `build exited ${build}`; throw new Error('build failed'); }
+  // ADR-0012: `/` and `/dates` are server-rendered, so the review build emits no file for them. The snapshot
+  // is rendered from THIS build (its stamp is compared against dist/server/entry.mjs), which is what makes
+  // the assertion below and the browser gates describe the review page rather than the last shipped one.
+  const snap = phase('render snapshot (review)', () => run(NPM, ['run', '--silent', 'render:snapshot']).status);
+  if (snap !== 0) { failedEarly = `render:snapshot exited ${snap}`; throw new Error('review snapshot failed'); }
 
   // The assertion. Without it, "we measured the placeholder state" is a claim about an intent, not an artifact.
   phase('assert', () => {
-    const html = readFileSync(resolve('dist/client/index.html'), 'utf8');
+    // pageFile(), not dist/client/index.html: the review build has no emitted homepage (ADR-0012), and the
+    // snapshot is what the browser gates measure. An assertion keyed on the missing file would report
+    // "the overlay did not apply" for a review build that plainly did.
+    const reviewPage = pageFile('/', resolve('dist/client'));
+    if (!reviewPage) { failedEarly = 'the review build produced no page for / and no render snapshot'; throw new Error('review state absent'); }
+    const html = readFileSync(reviewPage, 'utf8');
     if (NO_EVENTS) {
       const marks = html.split('role="status"').length - 1;
       if (marks === 0) {

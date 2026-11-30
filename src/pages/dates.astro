@@ -14,10 +14,13 @@ import Footer from '../components/Footer.astro';
  *
  * Why it is a page and not a homepage anchor: D117 is the rule that killed `Schedule` and `Members` from the
  * nav, because they targeted paths the build did not emit and rendered the 404. A nav label is a promise
- * about a path, so the path has to be a file. `prerender` makes that true in the most boring way —
- * `dist/client/dates/index.html` — which is also what makes `scripts/check-content.mjs`'s dead-path rule
- * recognise `/dates` as an emitted route (it reads routes off the build artifact rather than remembering
- * them), what puts it in the sitemap (`@astrojs/sitemap`), and what keeps it off Worker CPU.
+ * about a path, so the path has to resolve to a page - and since ADR-0012 (D512) it resolves through the
+ * render snapshot rather than a build file: `prerender` is FALSE here so the window is computed from the
+ * request clock. The old sentence - "`prerender` makes that true in the most boring way,
+ * `dist/client/dates/index.html`" - is now false, and is corrected in the same commit that flips the flag
+ * (a doc line a measurement contradicts is fixed where it is contradicted). `scripts/check-content.mjs`'s
+ * dead-path rule still recognises `/dates`, because it reads routes off `design/emitted-routes.mjs`, which
+ * now unions the emitted routes with the rendered ones.
  *
  * It renders `<Schedule />` with no `variant` and no `limit`: the full width, and the windowed list — the next
  * `HORIZON_WEEKS` weeks, at most `MAX_ROWS` rows, both from `src/lib/event-window.mjs` (D238). The rows come from
@@ -26,7 +29,7 @@ import Footer from '../components/Footer.astro';
  * who follows `/events.ics` gets every date the organizer has made, however far out — which is why the page names
  * what it left out rather than letting the calendar look short.
  */
-export const prerender = true;
+export const prerender = false;   // ADR-0012, D512 — the window is computed at request time, see MS50
 ---
 
 <Layout title="Dates - Matheapolis, a Minneapolis math club" path="/dates">

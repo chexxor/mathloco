@@ -32,9 +32,9 @@
 // Cost @measured 2026-11-28 by `node scripts/gate-run.mjs build check:venue-map check:venue-map:selftest`
 // (Linux native, Node 24.22.1, no browser, load 3.5 -> 3.8/16cpu): gate 0.13s, selftest 0.16s - the two together
 // are less than a tenth of the build they sit after. Reads dist/, so it needs: [build].
-import { existsSync, readFileSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { emittedRoutes } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 import { parseGeo, geoHref } from '../src/lib/venue-geo.mjs';
 // Parsed rather than imported: `import data from '../data/events.json'` is a JSON module and Node 24.22.1
 // refuses it here with ERR_IMPORT_ATTRIBUTE_MISSING; `scripts/check-rsvp.mjs` reads the same file the same way.
@@ -151,8 +151,8 @@ export const rowFindings = (rows, feed, providerHosts = PROVIDER_HOSTS) => {
 const pages = (dist) => {
   const feed = feedGeoByDate();
   const out = [];
-  for (const route of emittedRoutes(dist)) {
-    const file = route === '/' ? join(dist, 'index.html') : join(dist, route.replace(/^\//, ''), 'index.html');
+  for (const route of servedRoutes(dist)) {
+    const file = pageFile(route, dist);
     if (!existsSync(file)) continue;
     const html = readFileSync(file, 'utf8');
     const rows = html.match(ROW) ?? [];   // a page with no date rows is a page this rule does not apply to
@@ -185,7 +185,7 @@ const SCRATCH = resolve('.design/tmp-venue-map-selftest');
 function plant(name, mutator) {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
-  cpSync(DIST, dir, { recursive: true });
+  fixtureArtifact(DIST, dir);
   const file = join(dir, 'dates', 'index.html');
   const html = readFileSync(file, 'utf8');
   // `null` means "plant nothing": the copy of the shipped artifact is the clean control, and a control that
@@ -198,8 +198,8 @@ function plant(name, mutator) {
 
 // The anchor, as the shipped artifact paints it, for the Dec 5 row at Angel Food Bakery.
 const SHIPPED = '<a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443" data-cta="venue-map" data-venue-geo="44.9498412,-93.3824443" class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a>';
-if (!readFileSync(join(DIST, 'dates', 'index.html'), 'utf8').includes(SHIPPED)) {
-  console.error('check:venue-map:selftest: the shipped anchor literal this selftest edits is not in dist/client/dates/index.html - re-read EventRow.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
+if (!readFileSync(pageFile('/dates', DIST), 'utf8').includes(SHIPPED)) {
+  console.error('check:venue-map:selftest: the shipped anchor literal this selftest edits is not in the rendered /dates page - re-read EventRow.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }
 
@@ -243,7 +243,7 @@ for (const [id, mutator] of CASES) {
 // planted Google URL must go silent. That proves the rule is the list of providers this rig refuses rather
 // than a generic "is the href external?" test, which would fire on every outbound link and get edited away
 // the first time it annoyed someone.
-const sample = readFileSync(join(DIST, 'dates', 'index.html'), 'utf8');
+const sample = readFileSync(pageFile('/dates', DIST), 'utf8');
 const oneRow = (sample.match(ROW) ?? [])[0];
 const googleRow = oneRow.replace(SHIPPED, SHIPPED.replace('href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443"', 'href="https://www.google.com/maps/search/?api=1&amp;query=44.9498412,-93.3824443"'));
 const feed = feedGeoByDate();

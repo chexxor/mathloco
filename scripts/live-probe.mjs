@@ -16,8 +16,9 @@
 //
 // No secrets, no deploy rights, no write verb: GET only.
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pageFile } from '../design/emitted-routes.mjs';
 
 const strict = process.argv.includes('--strict');
 
@@ -103,9 +104,11 @@ async function probe(url, { ics = false } = {}) {
   }
 }
 
-// The local side of the comparison: the home page this tree would ship, if a build exists.
-const distIndex = resolve('dist/client/index.html');
-const built = existsSync(distIndex) ? readFileSync(distIndex, 'utf8') : null;
+// The local side of the comparison: the home page this tree would ship, if a build exists. Since ADR-0012
+// the homepage is server-rendered, so "the page this tree would ship" is the render snapshot - and the whole
+// point of this probe is that a green `verify` says nothing about what is deployed (D245).
+const distIndex = pageFile('/', resolve('dist/client'));
+const built = distIndex ? readFileSync(distIndex, 'utf8') : null;
 const builtTitle = built?.match(/<title>([^<]*)<\/title>/)?.[1]?.trim() ?? null;
 
 const results = [];
@@ -171,7 +174,7 @@ if (feeds.length) {
 const liveHome = results.find((r) => r.group === 'production' && r.url.endsWith('matheapolis.com/'));
 console.log('\nwhat is deployed vs what this tree would ship');
 if (!built) {
-  console.log('  no dist/client/index.html - run `npm run build` first, or read the numbers above alone');
+  console.log('  no page for / in dist/client and no fresh render snapshot - run `npm run build` first, or read the numbers above alone');
 } else if (!liveHome || liveHome.status !== 200) {
   console.log('  the production home did not answer 200, so there is nothing to compare');
 } else {

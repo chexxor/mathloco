@@ -27,10 +27,11 @@
  * this is a measurement, not a gate, so it never fails a build (the same reasoning that keeps `check:area`
  * and `check:rhythm` out of `verify`, D269).
  */
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, relative } from 'node:path';
 
 import { asUpcomingItems, venueLine, displayTime, displayEndTime } from '../src/lib/event-item.mjs';
+import { servedRoutes, pageFile } from './emitted-routes.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const arg = (name, dflt) => {
@@ -65,22 +66,20 @@ const ROW_FIELDS = [
 ];
 
 // --- the artifact ----------------------------------------------------------------------------
-function htmlFiles(dir) {
-  const out = [];
-  for (const ent of readdirSync(dir, { withFileTypes: true })) {
-    const p = join(dir, ent.name);
-    if (ent.isDirectory()) { if (ent.name !== '_astro') out.push(...htmlFiles(p)); }
-    else if (ent.name.endsWith('.html')) out.push(p);
-  }
-  return out.sort();
-}
+// (The page list comes from servedRoutes()/pageFile() in design/emitted-routes.mjs, not from a walk of
+// dist/client - a walk cannot see a route the build does not emit.)
 
-if (!existsSync(DIST) || !existsSync(join(DIST, 'index.html'))) {
-  console.error(`event-field-parity: no built artifact at ${relative(ROOT, DIST)} — run \`npm run build\` first.`);
+if (!existsSync(DIST) || !pageFile('/', DIST)) {
+  console.error(`event-field-parity: no artifact at ${relative(ROOT, DIST)} (and no fresh render snapshot in .design/rendered) — run \`npm run build\` then \`npm run render:snapshot\` first.`);
   process.exit(1);
 }
 
-const pages = htmlFiles(DIST).map((f) => ({ file: relative(DIST, f), text: readFileSync(f, 'utf8') }));
+// servedRoutes + pageFile, not a directory walk: since ADR-0012 the homepage and /dates are server-rendered,
+// so a walk of dist/client finds no file for the two pages that carry the most date fields.
+const pages = servedRoutes(DIST).map((route) => {
+  const f = pageFile(route, DIST);
+  return f ? { file: relative(DIST, f) || route, text: readFileSync(f, 'utf8') } : null;
+}).filter(Boolean);
 const allHtml = pages.map((p) => p.text).join('\n');
 const icsPath = join(DIST, 'events.ics');
 // Unfold the feed before needle-matching it: a content line longer than 75 octets is split with a leading

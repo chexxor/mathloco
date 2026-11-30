@@ -34,6 +34,7 @@
 //                            page of record (D340, round-4 §5: "if they disagree, the build fails" — D311's
 //                            rule extended to a second surface, which is the brief's wording, not a new gate)
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 import { resolve } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -296,10 +297,12 @@ if (!existsSync(DIST)) {
   console.error(`check:dated-surfaces: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
   process.exit(1);
 }
+// ADR-0012 (D512): `/` and `/dates` are server-rendered, so walking dist/client finds neither; servedRoutes
+// unions the emitted routes with the render snapshot, and pageFile resolves either to a real file.
 const pages = [];
-for (const route of routesUnder(DIST).sort()) {
-  const file = resolve(DIST, route === '/' ? 'index.html' : `${route.replace(/^\//, '')}/index.html`);
-  if (statSync(file).isFile()) pages.push({ route, html: readFileSync(file, 'utf8') });
+for (const route of servedRoutes(DIST)) {
+  const file = pageFile(route, DIST);
+  if (file && statSync(file).isFile()) pages.push({ route, html: readFileSync(file, 'utf8') });
 }
 const { fails, dated } = datedSurfaceFindings(pages);
 console.log(`check:dated-surfaces — ${pages.length} built page(s), ${dated.length} printing a date`);

@@ -26,7 +26,8 @@
 // JavaScript-off visitor sees, and DESIGN.md requires that branch to exist regardless.
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, unlinkSync, renameSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join, resolve, basename, dirname } from 'node:path';
+import { join, resolve, basename, dirname, relative } from 'node:path';
+import { pageFile } from '../emitted-routes.mjs';
 
 // Flags are separated from the positionals so a probe can pass setup code without shifting the
 // width/height slots. `--prelude <file>` injects that file as a classic inline <script> BEFORE the
@@ -79,14 +80,18 @@ for (const f of readdirSync(assetDir)) {
 }
 
 // 2. the page copy, with href/src/srcset made relative and the CSS link pointed at the copy
-const dir = join(dist, route === '/' ? '' : route.replace(/^\//, ''));
-// Astro writes a 404 page as a sibling FILE (404.html), not a directory with index.html
-const srcPage = [dir, join(dir, 'index.html'), `${dir}.html`, join(dist, `${route.replace(/^\//, '')}.html`)]
-  .find((p) => existsSync(p) && statSync(p).isFile());
-if (!srcPage) { console.error(`no page for route ${route} under ${dist}`); process.exit(2); }
+// A route is a file, and since ADR-0012 some of those files are render snapshots in .design/rendered
+// rather than build output: `/` and `/dates` are server-rendered, so the artifact holds no page for them
+// and the probe would measure nothing at all. pageFile() is the one resolver; the asset prefix is then
+// computed from the real distance between the probe copy and dist/client, not from a assumed depth.
+const srcPage = pageFile(route, dist);
+if (!srcPage || !existsSync(srcPage)) {
+  console.error(`no page for route ${route}: not emitted under ${dist} and no fresh render snapshot in .design/rendered (run npm run render:snapshot)`);
+  process.exit(2);
+}
 const probeDir = dirname(srcPage);
-const depth = probeDir === dist ? 0 : probeDir.split('/').length - dist.split('/').length;
-const rel = depth === 0 ? './' : '../'.repeat(depth);
+const gap = relative(probeDir, dist);
+const rel = gap === '' ? './' : `${gap.replace(/\\/g, '/')}/`;
 // `component-url` and `renderer-url` are in the list on purpose (measured 2026-11-11, Linux, Firefox 159.0,
 // native): Astro's Svelte islands carry the island JS in those attributes, and a page copied to file://
 // resolves `/_astro/...` at the filesystem root. An island whose chunk 404s hydrates nothing and says
@@ -99,7 +104,7 @@ const html = readFileSync(srcPage, 'utf8')
   // filesystem root, so the stylesheet never loaded and every number the render gate reported was an
   // unstyled page (691 FAILs, controls 22px instead of 48, contrast 1). The capture group is the fix.
   .replace(/((?:href|src|srcset|content|component-url|renderer-url)=")\/(?!\/)/g, (_match, attr) => `${attr}${rel}`)
-  .replace(new RegExp(`(${rel})_astro/([A-Za-z0-9._-]+)\\.css`, 'g'), `$1_astro/$2.rel.css`);
+  .replace(new RegExp(`(${rel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})_astro/([A-Za-z0-9._-]+)\\.css`, 'g'), `$1_astro/$2.rel.css`);
 
 // One probe copy per route AND width: the gate runs its route x width matrix in parallel, and three
 // runs probing `/` would otherwise write over the same file while reading from it.

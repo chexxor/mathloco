@@ -53,7 +53,7 @@ const PAIRS = arg("widths", "1240:900,390:844").split(",").map((p) => {
 const state = distState();
 if (!state.fresh) throw new Error(`refusing to capture: ${staleLine(state)} — a round read against the previous branch's build measures a page that no longer exists`);
 
-const routes = arg("routes", "") ? arg("routes", "").split(",") : emittedRoutes(DIST);
+const routes = arg("routes", "") ? arg("routes", "").split(",") : servedRoutes(DIST);
 if (!routes.length) throw new Error(`no routes found under ${DIST} — run npm run build first`);
 
 // ImageMagick is installed natively on this rig (/usr/bin/magick, /usr/bin/convert); name which one

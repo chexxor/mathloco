@@ -20,7 +20,7 @@
 // remembered list, D117's lesson) and requires the band.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { emittedRoutes } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -143,18 +143,11 @@ if (selftest) {
 // `index.html`, `/404` is `404.html` (the same rule `scripts/check-content.mjs` states and
 // `design/emitted-routes.mjs` reads off). Guessing one of them makes the gate crash with ENOENT on the
 // one page that most needs the band.
-const pageFile = (route) => {
-  if (route === '/') return resolve(DIST, 'index.html');
-  const bare = route.replace(/^\//, '');
-  const asDir = resolve(DIST, `${bare}/index.html`);
-  return existsSync(asDir) ? asDir : resolve(DIST, `${bare}.html`);
-};
-
 if (!existsSync(DIST)) {
   console.error(`check:page-exit: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
   process.exit(1);
 }
-const pages = emittedRoutes(DIST).map((route) => ({
+const pages = servedRoutes(DIST).map((route) => ({
   route,
   html: readFileSync(pageFile(route), 'utf8'),
 }));

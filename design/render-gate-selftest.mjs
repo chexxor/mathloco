@@ -20,22 +20,28 @@
 //
 // Each case must come back FAIL from render-gate.mjs with the named reason. A case that comes back clean,
 // or fails for a different reason, is reported as a failure of THIS script.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { LOGO } from '../src/lib/logo.mjs';
 import { MARKS } from '../src/lib/platform-marks.mjs';
+import { pageFile } from './emitted-routes.mjs';
 
-const page = resolve('dist/client/index.html');
-if (!existsSync(page)) { console.error('dist/client/index.html missing — run npm run build first'); process.exit(1); }
+// pageFile(), not a hardcoded dist path. Since ADR-0012 `/` and `/dates` are server-rendered, the artifact
+// carries NO file for them; the render gate measures the render snapshot in .design/rendered, so this
+// selftest mutates that snapshot and restores it (@measured 2026-11-30: the gate reported
+// "dist/client/index.html missing" on an artifact that plainly serves the page). .design/ is gitignored
+// scratch, so the deployed artifact is never touched either way.
+const page = pageFile('/', resolve('dist/client'));
+if (!page) { console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build (then npm run render:snapshot) first'); process.exit(1); }
 const original = readFileSync(page, 'utf8');
 if (!/data-logo="hero"/.test(original)) { console.error('the built page has no data-logo="hero" — nothing for these cases to mutate'); process.exit(1); }
 // Two targets since 2026-11-14 (D306): the hero logo, the controls and the ring plantings live on `/`, and the
 // sign-up cluster and its platform marks live on the page of record, because the homepage prints no date and
 // therefore carries no cluster. A case names its target as a fourth element; the default is the homepage.
-const SCHEDULE = resolve('dist/client/dates/index.html');
-const scheduleHtml = existsSync(SCHEDULE) ? readFileSync(SCHEDULE, 'utf8') : null;
-if (!scheduleHtml) { console.error('dist/client/dates/index.html missing — the cluster cases need the page of record'); process.exit(1); }
+const SCHEDULE = pageFile('/dates', resolve('dist/client'));
+const scheduleHtml = SCHEDULE ? readFileSync(SCHEDULE, 'utf8') : null;
+if (!scheduleHtml) { console.error('no page for /dates - the cluster cases need the page of record (run npm run build, then npm run render:snapshot)'); process.exit(1); }
 const target = (name) => (name === 'schedule' ? { file: SCHEDULE, html: scheduleHtml, route: '/dates' } : { file: page, html: original, route: '/' });
 
 // MS47 (S125, D508): the standing row now paints NO platform anchor, because `splitPaths` dedups out of it

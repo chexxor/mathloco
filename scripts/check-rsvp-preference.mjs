@@ -49,10 +49,11 @@
  *
  * What it does NOT do: reach the network. The only network here is 127.0.0.1.
  */
-import { existsSync, readFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { EVENT_PAGES, PLATFORMS, PREF_KEY, EXIT_BAND_PLATFORMS, signUpPaths, splitPaths, preferredFirst } from '../src/lib/rsvp.mjs';
+import { pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -82,6 +83,12 @@ const SCRATCH = resolve('.design', 'tmp-rsvp-preference');
  * that made this gate report "no built page for /schedule" on an artifact that plainly had one
  * @measured 2026-11-11 by `node scripts/check-rsvp-preference.mjs --routes /schedule`. */
 const pageRel = (route) => (route === '/' ? 'index.html' : `${route.replace(/^\/+/, '').replace(/\/+$/, '')}/index.html`);
+/** Where this artifact actually keeps a route's bytes. Since ADR-0012 `/` and `/dates` are server-rendered,
+ *  `pageRel` alone finds nothing for them and the gate reported "no dist/client/index.html" on an artifact
+ *  that plainly serves the page (@measured 2026-11-30). pageFile() is the one resolver; pageRel stays only
+ *  for naming a file INSIDE a fixture copy, where fixtureArtifact() has written every served page at its
+ *  conventional path. */
+const pageOf = (route, distDir = DIST) => pageFile(route, distDir);
 const SERVE = resolve('design/grill/serve-measure.mjs');
 const PROBE = resolve('design/grill/rsvp-preference-measure.js');
 
@@ -363,8 +370,8 @@ const verdict = (probe, clusters, pageName, seed, band = []) => {
 /* ------------------------------------------------------------------ run one page */
 
 const runPage = (distDir, route, meetupEvents, urls, discordEvents) => {
-  const file = resolve(distDir, pageRel(route));
-  if (!existsSync(file)) return { name: route, clusters: [], fails: [`no built page for ${route} under ${distDir} (npm run build first)`], summaries: [] };
+  const file = pageOf(route, distDir);
+  if (!file) return { name: route, clusters: [], fails: [`no built page for ${route} under ${distDir} and no fresh render snapshot in .design/rendered (npm run build, then npm run render:snapshot)`], summaries: [] };
   const clusters = clustersIn(readFileSync(file, 'utf8'), meetupEvents, urls, discordEvents);
   const band = bandOrderIn(readFileSync(file, 'utf8'));
   const fails = [];
@@ -380,7 +387,7 @@ const runPage = (distDir, route, meetupEvents, urls, discordEvents) => {
 /* ------------------------------------------------------------------ the selftest */
 
 /** Every defect class this gate must be able to name, planted into a copy of the real dist. */
-const homeOfRoute = (route) => readFileSync(resolve(DIST, pageRel(route)), 'utf8');
+const homeOfRoute = (route) => readFileSync(pageOf(route), 'utf8');
 
 const plantings = (home, pageFile, chunkName, chunk) => {
   const islandMatch = home.match(/<astro-island[^>]*SignUpLinksCluster[^>]*>/);
@@ -484,8 +491,8 @@ const inputs = {
 for (const r of Object.values(inputs)) {
   if (!r.ok) { console.error(`check:rsvp-preference: ${r.why}`); process.exit(1); }
 }
-if (!existsSync(DIST) || !existsSync(resolve(DIST, 'index.html'))) {
-  console.error(`check:rsvp-preference: no ${DIST}/index.html - run npm run build (or npm run verify) first.`);
+if (!existsSync(DIST) || !pageOf('/')) {
+  console.error(`check:rsvp-preference: no page for / in ${DIST} and no fresh render snapshot in .design/rendered - run npm run build (or npm run verify) first.`);
   process.exit(1);
 }
 if (!existsSync(SERVE) || !existsSync(PROBE)) {
@@ -516,9 +523,11 @@ if (!selftest) {
   // because "declared but painted nowhere" is the defect, and the primary is now painted in a row, not a cluster.
   // Reads the routes this gate walks, not the homepage: a rule keyed on `index.html` would report every declared
   // platform absent on every run, since the homepage's ways in are joinChannels rows, not sign-up clusters.
-  const printed = ROUTES.flatMap((route) =>
-    [...readFileSync(resolve(DIST, pageRel(route)), 'utf8').matchAll(/data-rsvp-platform="([^"]*)"/g)].map((m) => m[1]),
-  );
+  const printed = ROUTES.flatMap((route) => {
+    const f = pageOf(route);
+    if (!f) return [];
+    return [...readFileSync(f, 'utf8').matchAll(/data-rsvp-platform="([^"]*)"/g)].map((m) => m[1]);
+  });
   const absent = Object.values(PLATFORMS).filter((p) => !printed.includes(p));
   if (absent.length) {
     fails.push(`no printed cluster offers ${absent.join(', ')} - src/config.json declares platforms the page never paints (D280)`);
@@ -551,7 +560,10 @@ const chunk = readFileSync(resolve(DIST, chunkName.replace(/^\//, '')), 'utf8');
 for (const planting of plantings(home, casePage, chunkName, chunk)) {
   cases++;
   const copy = mkdtempSync(join(SCRATCH, 'case-'));
-  cpSync(DIST, copy, { recursive: true });
+  // fixtureArtifact, not a bare cpSync: `/dates` is server-rendered (ADR-0012), so a plain copy of dist has
+  // no dates/index.html for the plantings to edit and every case would report "targets a file the built page
+  // does not contain" - a selftest that cannot plant is a selftest that is always green.
+  fixtureArtifact(DIST, copy);
   let planted = false;
   for (const [rel, text] of Object.entries(planting.files)) {
     const target = join(copy, rel);
@@ -580,7 +592,7 @@ for (const planting of plantings(home, casePage, chunkName, chunk)) {
 }
 
 // The clean control: the unmutated artifact must pass, or the gate is crying at everything.
-const controlHtml = readFileSync(resolve(DIST, pageRel(CASE_ROUTE)), 'utf8');
+const controlHtml = readFileSync(pageOf(CASE_ROUTE), 'utf8');
 const controlFails = verdict(runProbe(DIST, CASE_ROUTE, PREF_SEED), clustersIn(controlHtml, meetupEvents, urls, discordEvents), CASE_ROUTE, PREF_SEED, bandOrderIn(controlHtml));
 console.log(`${controlFails.length ? 'WRONG  ' : 'ok     '} control (unmutated dist) ${controlFails.length ? `failed: ${controlFails[0]}` : 'passed'}`);
 if (controlFails.length) wrong++;

@@ -35,10 +35,10 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PLATFORMS, LINK_KEYS } from '../src/lib/rsvp.mjs';
+import { pageFile } from '../design/emitted-routes.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const NAMES = Object.values(PLATFORMS); // ['Meetup', 'Discord', 'Facebook']
-const PAGES = ['client/index.html', 'client/dates/index.html'];
 
 const arg = (flag, dflt) => {
   const i = process.argv.indexOf(flag);
@@ -46,6 +46,10 @@ const arg = (flag, dflt) => {
 };
 
 const dist = arg('--dist', `${ROOT}dist`);
+// ADR-0012 (D512): `/` and `/dates` are server-rendered, so the artifact holds no file for them and this
+// gate reads them through the render snapshot resolver (design/emitted-routes.mjs) instead of a path it
+// remembers - the same mistake that made check:freshness audit five pages where check:provenance counted six.
+const PAGES = ['/', '/dates'];
 const planPath = arg('--plan', `${ROOT}.notes/PLAN.md`);
 const projectionPath = arg('--projection', `${ROOT}MILESTONES.md`);
 
@@ -73,8 +77,8 @@ function paintedPlatforms(distDir) {
   const missing = [];
   let read = 0;
   for (const p of PAGES) {
-    const file = `${distDir}/${p}`;
-    if (!existsSync(file)) { missing.push(p); continue; }
+    const file = pageFile(p, `${distDir}/client`) ?? `${distDir}/${p === '/' ? 'client/index.html' : p.replace(/^\//, '') + '/index.html'}`;
+    if (!file || !existsSync(file)) { missing.push(p); continue; }
     read++;
     for (const m of readFileSync(file, 'utf8').matchAll(/data-rsvp-platform="([^"]+)"/g)) set.add(m[1]);
   }

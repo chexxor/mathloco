@@ -38,7 +38,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { emittedRoutes } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -165,13 +165,7 @@ const runReal = () => {
     console.error(`check:outline: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
     process.exit(1);
   }
-  const pageFile = (route) => {
-    if (route === '/') return resolve(DIST, 'index.html');
-    const bare = route.replace(/^\//, '');
-    const asDir = resolve(DIST, `${bare}/index.html`);
-    return existsSync(asDir) ? asDir : resolve(DIST, `${bare}.html`);
-  };
-  const pages = emittedRoutes(DIST).map((route) => {
+  const pages = servedRoutes(DIST).map((route) => {
     const file = pageFile(route);
     return { route, html: existsSync(file) ? readFileSync(file, 'utf8') : '' };
   });

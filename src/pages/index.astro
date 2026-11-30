@@ -7,12 +7,16 @@ import WhyJoinUs from '../components/WhyJoinUs.astro';
 import Footer from '../components/Footer.astro';
 import { sections } from '../config.json';
 
-// Nothing on this page is per-request: the technical flags are in src/config.json and the club's own
-// facts - cadence, focus, dates, venue, member count - are in src/content.json (src/lib/content.ts says
-// what to say when one is missing). The live Discord data is fetched by /chat's island. Prerendering
-// makes the landing page a static asset (no worker CPU, no cold start) and lets the image service emit
-// the hero's resized variants at build time instead of on first request.
-export const prerender = true;
+// ADR-0012 (D512): this page is rendered at REQUEST time, not built. That is the whole point of MS50 - a
+// prerendered page freezes its date window at build time, so a visitor arriving two weeks after a build is
+// shown a date that has already passed, and no gate can see it, because every gate reads the artifact the
+// build made. The facts on the page are still build-derived (src/config.json, src/content.json); only the
+// window is per-request, and computing it needs no network call and no new binding.
+// The cost is priced in the ADR: `/` leaves the ASSETS static path and pays Worker CPU - 6.6 ms median
+// @measured 2026-11-30 by .design/ssr-cpu.mjs against 0.4-0.5 ms for a still-static route, inside the
+// 10 ms Free-plan ceiling. The probes keep auditing this page because `npm run render:snapshot` renders it
+// into .design/rendered (resolver: design/emitted-routes.mjs).
+export const prerender = false;
 ---
 
 <Layout title='Matheapolis - a Minneapolis math club'>

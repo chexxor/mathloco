@@ -60,8 +60,11 @@ const argOne = (flag, dflt) => {
 };
 
 const DIST_DIR = resolve(argOne('--dist', 'dist/client'));
-const PAGE = resolve(DIST_DIR, 'dates/index.html');
-const HERO_PAGE = resolve(DIST_DIR, 'index.html');
+import { pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
+// ADR-0012 (D512): `/dates` and `/` are server-rendered, so their page is the render snapshot, not a
+// file the build emitted. pageFile() is the one resolver that knows both.
+const PAGE = pageFile('/dates', DIST_DIR) ?? resolve(DIST_DIR, 'dates/index.html');
+const HERO_PAGE = pageFile('/', DIST_DIR) ?? resolve(DIST_DIR, 'index.html');
 const LOCAL_DIR = 'src/content.local';
 
 /** The snapshot as the build saw it: the tracked file, then the gitignored overlays in filename order. */

@@ -42,7 +42,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { emittedRoutes } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile as sharedPageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -390,7 +390,7 @@ function runSelftest() {
   // The shipped artifact is the second clean control: a green production run must be green here too.
   if (existsSync(DIST)) {
     const scope = JSON.parse(readFileSync(SCOPE_PATH, 'utf8'));
-    const pages = emittedRoutes(DIST).map((p) => ({ page: p, html: readFileSync(pageFile(DIST, p), 'utf8') }));
+    const pages = servedRoutes(DIST).map((p) => ({ page: p, html: readFileSync(pageFile(DIST, p), 'utf8') }));
     const { fails } = scopeFindings(pages, scope);
     if (fails.length) { bad++; console.log(`FAIL shipped artifact as clean control: ${fails.length} finding(s); first: ${fails[0].msg}`); }
     else console.log(`ok  shipped artifact (${pages.length} pages) is the clean control`);
@@ -402,7 +402,10 @@ function runSelftest() {
 // Astro emits `/` as index.html and every other route as <route>/index.html, except the 404 page, which
 // lands as 404.html. A gate that assumes the general rule for /404 reads an empty page and reports the
 // whole of it as missing regions (the same trap check:content and check:page-exit write down).
-const pageFile = (dist, route) => resolve(dist, route === '/' ? 'index.html' : route === '/404' ? '404.html' : route.replace(/^\//, '') + '/index.html');
+// A route is a file, and since ADR-0012 some files are render snapshots, not build output: the resolver
+// in design/emitted-routes.mjs is the one home for that, so this wrapper keeps the (dist, route) argument
+// order this gate's helpers already use.
+const pageFile = (dist, route) => sharedPageFile(route, dist);
 
 function main() {
   if (selftest) return runSelftest();
@@ -415,7 +418,7 @@ function main() {
     process.exit(1);
   }
   const scope = JSON.parse(readFileSync(SCOPE_PATH, 'utf8'));
-  const routes = emittedRoutes(DIST);
+  const routes = servedRoutes(DIST);
   const pages = routes.map((p) => {
     const path = pageFile(DIST, p);
     return { page: p, html: existsSync(path) ? readFileSync(path, 'utf8') : '' };

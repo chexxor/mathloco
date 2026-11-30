@@ -52,9 +52,10 @@
  * viewports and cost 129.35s @measured 2026-11-28 - a selftest that costs seven gate runs is one the ritual skips
  * (D282).
  */
-import { existsSync, readFileSync, writeFileSync, readdirSync, cpSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
+import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const SELFTEST = args.includes('--selftest');
@@ -77,22 +78,14 @@ const MIN_CPL = 20;                       // R1
 const WIDE_CARD = 400;                   // R2 applies above this width
 
 function routesWithCards(dist) {
-  const out = [];
-  const walk = (dir, route) => {
-    for (const f of readdirSafe(dir)) {
-      const p = join(dir, f);
-      if (f === 'index.html' || f.endsWith('.html')) {
-        if (readFileSync(p, 'utf8').includes('data-event-card')) out.push(route || '/');
-      } else if (existsSync(join(p, 'index.html')) && !f.startsWith('_')) {
-        walk(p, route + '/' + f);
-      }
-    }
-  };
-  walk(dist, '');
+  // Read every route the site serves, not every file the walk can find: since ADR-0012 `/` is
+  // server-rendered and has no file under dist/client, so a directory walk would call the homepage card-free
+  // and this gate would pass by never looking at the page it exists to measure.
+  const out = servedRoutes(dist).filter((r) => {
+    const f = pageFile(r, dist);
+    return f && readFileSync(f, 'utf8').includes('data-event-card');
+  });
   return out.length ? out : ['/'];
-}
-function readdirSafe(dir) {
-  try { return readdirSync(dir); } catch { return []; }
 }
 
 function measure(dist, route, w, h) {
@@ -201,8 +194,11 @@ const NO_FOLDS = [];
 function plant(name, mutator, widths = PLANT_WIDTHS, folds = FOLDS) {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
-  cpSync(DIST, dir, { recursive: true });
-  const page = join(dir, 'index.html');
+  // fixtureArtifact writes the server-rendered pages into the copy at their conventional paths, so a
+  // planting on `/` has a file to edit (ADR-0012: the artifact itself carries no index.html for a
+  // server-rendered route, and a bare cpSync would leave every one of these plantings with nothing to change).
+  fixtureArtifact(DIST, dir);
+  const page = pageFile('/', dir);
   const html = readFileSync(page, 'utf8');
   const next = mutator(html);
   if (next === html) throw new Error(`selftest planting ${name} changed nothing - the anchor it edits is gone from the built page`);

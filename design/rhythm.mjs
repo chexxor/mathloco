@@ -23,8 +23,9 @@
 // longer empty, so it came out a no-op (-47px empty). Those two are deleted, not tuned. Options here are the ones the
 // shipped page can actually answer.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
 
 const WIDTHS = [1440, 1240, 1024, 640, 390, 320];
 const ROUTES = ['/'];
@@ -32,10 +33,12 @@ const ROUTES = ['/'];
 // The options live in one module so the gate table and the photographed specimen cannot drift (D160):
 // `round15.mjs` measures and photographs the SAME css strings this table prices.
 import { VARIANTS as variants } from './grill/rhythm-variants.mjs';
+import { pageFile } from './emitted-routes.mjs';
+const HOME = pageFile('/', resolve('dist/client'));
 
 
-if (!existsSync('dist/client/index.html')) {
-  console.error('dist/client/index.html missing — run npm run build first');
+if (!HOME) {
+  console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build then npm run render:snapshot first');
   process.exit(1);
 }
 // A rhythm table measured off the previous branch's build is a table about line boxes that no longer exist
@@ -51,7 +54,7 @@ const dir = (l) => `.design/tmp-whitespace${l === 'shipped' ? '' : `/dist-${l}`}
 // EARLIER build is read back as if it described the current one: after the join card lost its image, the
 // shipped row moved to 4127px at 390 while the cached variant rows still said 4062, and the printed deltas
 // were comparing a fresh baseline to stale variants. A rebuild that changes the page now invalidates them.
-const FP = createHash('sha1').update(readFileSync('dist/client/index.html')).digest('hex').slice(0, 10);
+const FP = createHash('sha1').update(readFileSync(HOME)).digest('hex').slice(0, 10);
 const load = (label, route, w) => {
   const tag = label === 'shipped' ? '' : `-${label}`;
   const f = `.design/tmp-whitespace/space${tag}-${route === '/' ? 'root' : route.slice(1)}-${w}.json`;

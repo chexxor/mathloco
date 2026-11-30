@@ -33,9 +33,9 @@
 // underlined label a date row carries, which by rule has no `data-control` (D139, D220) — duplicate a control
 // in the same region: a row's own link and the band's button are different instruments, and the detector keys
 // on control weight on purpose. The selftest mutates that weight to prove the rule really reads it (D471).
-import { existsSync, readFileSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { emittedRoutes, pageFile } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const SELFTEST = args.includes('--selftest');
@@ -169,7 +169,7 @@ const regionsIn = (html) => [...html.matchAll(BLOCK)].map((m) => ({ region: regi
 // A route is a file: `/404` is emitted as `404.html`, not `404/index.html`. The resolver lives in
 // design/emitted-routes.mjs for exactly that reason - the first version of this gate built every path as
 // `<route>/index.html` and read five of the six pages the build emitted (@measured 2026-11-29).
-const pagesFrom = (dist) => emittedRoutes(dist)
+const pagesFrom = (dist) => servedRoutes(dist)
   .map((route) => { const f = pageFile(route, dist); return f ? { route, html: readFileSync(f, 'utf8') } : null; })
   .filter(Boolean);
 
@@ -199,7 +199,7 @@ const SCRATCH = resolve('.design/tmp-cta-duplicates-selftest');
 function plant(name, mutator, target = 'index.html', guard = 'dates-page') {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
-  cpSync(DIST, dir, { recursive: true });
+  fixtureArtifact(DIST, dir);
   const file = join(dir, target);
   if (!existsSync(file)) throw new Error(`${target} is not in the built artifact - the walker cannot plant on a page the build did not emit`);
   const html = readFileSync(file, 'utf8');
@@ -215,7 +215,7 @@ function plant(name, mutator, target = 'index.html', guard = 'dates-page') {
 // The route walker itself is a rule, so it is tested as one. A gate that reads five of the six pages the
 // build emits is a gate that passes by not looking.
 const walked = pagesFrom(DIST);
-const emitted = emittedRoutes(DIST);
+const emitted = servedRoutes(DIST);
 if (walked.length !== emitted.length) {
   const missed = emitted.filter((r) => !walked.some((p) => p.route === r)).join(', ');
   console.error(`check:cta-duplicates:selftest: the walker read ${walked.length} of the ${emitted.length} routes the build emitted (unread: ${missed}) - a page-file resolver that assumes <route>/index.html skips every flat-emitted route; use pageFile() in design/emitted-routes.mjs`);
@@ -225,7 +225,7 @@ if (walked.length !== emitted.length) {
 // The stack affordance exactly as the shipped artifact paints it; the operator's deleted "All dates"
 // button is this same anchor with different words.
 const STACK = '<a href="/dates" data-cta="dates-page" data-control="secondary" class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">2 more dates <span aria-hidden="true">→</span></a>';
-if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes(STACK)) {
+if (!readFileSync(pageFile('/', DIST), 'utf8').includes(STACK)) {
   console.error('check:cta-duplicates:selftest: the shipped stack anchor this selftest edits is not in dist/client/index.html - re-read HeroSection.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }
@@ -235,7 +235,7 @@ const SECOND = STACK.replace('>2 more dates', '>All dates');
 // quiet by rule), which makes it the second half of the region test: planting a control-weighted twin of it
 // in the band fires, while the quiet original never does.
 const BAND = '<a href="/events.ics" data-cta="calendar-feed" class="py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text">Add to a calendar</a>';
-if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes(BAND)) {
+if (!readFileSync(pageFile('/', DIST), 'utf8').includes(BAND)) {
   console.error('check:cta-duplicates:selftest: the shipped band anchor this selftest edits is not in dist/client/index.html - re-read Footer.astro and re-derive the planting rather than trusting this line (D265).');
   process.exit(1);
 }

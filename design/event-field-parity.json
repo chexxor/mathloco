@@ -1,12 +1,12 @@
 {
  "summary": {
-  "generatedAt": "2026-11-23",
+  "generatedAt": "2026-11-30",
   "dist": "dist/client",
   "rows": 8,
   "icsEvents": 7,
   "htmlPages": 6,
-  "fieldsCarried": 4,
-  "fieldsFeedOnly": 7,
+  "fieldsCarried": 3,
+  "fieldsFeedOnly": 8,
   "fieldsUnused": 4,
   "externalLinks": 9,
   "perDateEventLinks": 0,
@@ -45,7 +45,7 @@
    "onHtml": 2,
    "onIcs": 2,
    "htmlPages": [
-    "dates/index.html",
+    "../../.design/rendered/dates.html",
     "past/index.html"
    ],
    "inStandard": true,
@@ -75,10 +75,11 @@
    "field": "start",
    "rowsCarrying": 8,
    "rowsTotal": 8,
-   "onHtml": 7,
+   "onHtml": 6,
    "onIcs": 7,
    "htmlPages": [
-    "dates/index.html"
+    "../../.design/rendered/index.html",
+    "../../.design/rendered/dates.html"
    ],
    "inStandard": true,
    "verdict": "carried"
@@ -97,10 +98,11 @@
    "field": "timeConfirmed",
    "rowsCarrying": 8,
    "rowsTotal": 8,
-   "onHtml": 2,
+   "onHtml": 1,
    "onIcs": 0,
    "htmlPages": [
-    "dates/index.html"
+    "../../.design/rendered/index.html",
+    "../../.design/rendered/dates.html"
    ],
    "inStandard": true,
    "verdict": "carried"
@@ -109,13 +111,11 @@
    "field": "venue",
    "rowsCarrying": 8,
    "rowsTotal": 8,
-   "onHtml": 1,
+   "onHtml": 0,
    "onIcs": 2,
-   "htmlPages": [
-    "dates/index.html"
-   ],
+   "htmlPages": [],
    "inStandard": true,
-   "verdict": "carried"
+   "verdict": "feed-only"
   },
   {
    "field": "geo",
@@ -193,10 +193,10 @@
    "href": "https://discord.com/invite/wx5S7YJSkU",
    "count": 10,
    "pages": [
+    "../../.design/rendered/dates.html",
+    "../../.design/rendered/index.html",
     "404.html",
     "chat/index.html",
-    "dates/index.html",
-    "index.html",
     "join/index.html",
     "past/index.html"
    ],
@@ -213,8 +213,8 @@
    "href": "https://matheapolis.com",
    "count": 2,
    "pages": [
-    "404.html",
-    "index.html"
+    "../../.design/rendered/index.html",
+    "404.html"
    ],
    "platforms": [],
    "suppliedBy": [
@@ -240,7 +240,7 @@
    "href": "https://matheapolis.com/dates",
    "count": 1,
    "pages": [
-    "dates/index.html"
+    "../../.design/rendered/dates.html"
    ],
    "platforms": [],
    "suppliedBy": [
@@ -277,10 +277,14 @@
   },
   {
    "href": "https://www.facebook.com/groups/matheapolis",
-   "count": 2,
+   "count": 11,
    "pages": [
-    "dates/index.html",
-    "join/index.html"
+    "../../.design/rendered/dates.html",
+    "../../.design/rendered/index.html",
+    "404.html",
+    "chat/index.html",
+    "join/index.html",
+    "past/index.html"
    ],
    "platforms": [
     "Facebook"
@@ -295,10 +299,10 @@
    "href": "https://www.meetup.com/minneapolis-mathematics-book-club",
    "count": 10,
    "pages": [
+    "../../.design/rendered/dates.html",
+    "../../.design/rendered/index.html",
     "404.html",
     "chat/index.html",
-    "dates/index.html",
-    "index.html",
     "join/index.html",
     "past/index.html"
    ],
@@ -313,10 +317,10 @@
   },
   {
    "href": "https://www.meetup.com/minneapolis-mathematics-book-club/join",
-   "count": 5,
+   "count": 4,
    "pages": [
-    "dates/index.html",
-    "index.html"
+    "../../.design/rendered/dates.html",
+    "../../.design/rendered/index.html"
    ],
    "platforms": [
     "Meetup"

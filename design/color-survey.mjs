@@ -22,9 +22,10 @@
 // not what the CSS asked for.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
+import { pageFile } from './emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const argList = (flag, dflt) => {
@@ -37,8 +38,9 @@ const argList = (flag, dflt) => {
 const routes = argList('--routes', ['/']);
 const widths = argList('--widths', ['1240', '320']).map(Number);
 
-if (!existsSync(resolve('dist/client/index.html'))) {
-  console.error('dist/client/index.html missing — run npm run build first');
+const HOME = pageFile('/', resolve('dist/client'));
+if (!HOME) {
+  console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build then npm run render:snapshot first');
   process.exit(1);
 }
 // And the build has to be the one this tree would make — a chroma survey of the previous branch's page is a
@@ -49,7 +51,7 @@ if (!STALE.fresh && !STALE.allowed) { console.error(`check:color: ${staleLine(ST
 // Every record carries the fingerprint of the build it measured (design/records/0015, and the same field
 // `design/rhythm.mjs` keys its cache on). A survey number without a build identity is how a stale crop got
 // compared to a fresh page once already; `design/area-survey.mjs` refuses the pair when these disagree.
-const SITE_FP = createHash('sha1').update(readFileSync(resolve('dist/client/index.html'))).digest('hex').slice(0, 10);
+const SITE_FP = createHash('sha1').update(readFileSync(HOME)).digest('hex').slice(0, 10);
 mkdirSync('.design/render', { recursive: true });
 
 import { oklchFromRgb } from './grill/okcolor.mjs';
