@@ -1,0 +1,111 @@
+# delegate grading — round 4 (/chat only)
+# The delegate is the party that changes this site, so every line here is grounded in the shipped artifact,
+# not in intent. Inputs: `.design/rendered/chat.html` and `.design/rendered/manifest.json` from
+# `npm run render:snapshot` @measured 2026-11-30, plus `dist/client/events.ics` from the same build.
+# Rule: design/fresh-reader/grading-rule.md, version 1. A = the page had the answer and did not put it where
+# the reader was looking; B = a tracked record answers it and the page does not; C = the club answers it;
+# X = about the exercise.
+
+Q1: A: the built `<title>` is "Chat - Matheapolis, a Minneapolis math club" (@measured 2026-11-30 in `.design/rendered/chat.html`), so the page knows the word is the club's name and prints it in the header with no gloss.
+Q2: A: the header word is an anchor `href="/dates"` whose aria-label is "Dates 5 Dec, next meeting Saturday, Dec 5" (@measured 2026-11-30); the visible text is the four words a plain label would print.
+Q3: A: /dates carries the time and the venue and the page links to it; the header's own words could say "the next meeting - the time and place are on the dates page".
+Q4: A: "Chat" is `<a href="/chat">` (@measured 2026-11-30); a page never says which of its own nav words are the page you are on.
+Q5: A: "Join" is an anchor to /join (@measured 2026-11-30); the label does not say join what, and the page has no sentence that does.
+Q6: A: the h1 is "The club's chat" and the lede "The live channel, and the threads worth reading" — the page names a thing it is not, and never says the chat itself lives in Discord.
+Q7: A: the gloss under the button says "The club keeps its own Discord server, and the invite adds you to it" (@measured 2026-11-30); "Discord server" is the answer the reader is missing, and it is not glossed.
+Q8: A: "the live channel" is printed with no definition and no activity signal; the page cannot show activity it does not fetch, so the phrase should not be a claim without a clock.
+Q9: A: the section's own lede says "Thirty-one threads the club is pulling on" and never says a thread is a Discord conversation the page does not hold.
+Q10: A: the anchor carries `target="_blank"` and an sr-only "on Discord, opens in a new tab" (@measured 2026-11-30); the cue a sighted reader needs is in screen-reader text only.
+Q11: A: the button IS the invite (`href="https://discord.com/invite/wx5S7YJSkU"` @measured 2026-11-30); the sentence beside it says "the invite" as if it were somewhere else.
+Q12: A: undefined platform vocabulary at first use, the same class round 3 logged for "proof assistant" and "Lean".
+Q13: C: whether this invite needs approval is the club's Discord setting, not a fact the repository holds; nothing here can answer it until the club states it.
+Q14: A: the page prints the invite and the gloss and never says what happens on the tap - the answer is in the page's own href, not in its words.
+Q15: A: "What the club is pulling on" is the section heading; nothing on the page says what the list under it is (topics, messages, or pages).
+Q16: A: the reader's expectation ("current discussions", "unread threads") is reasonable; the heading is a voice choice with no gloss beside it.
+Q17: A: "Thirty-one threads" is generated from the archive length (census row C5, `generated:`), and the page never says what the 31 are or are not.
+Q18: A: the 31 rows are `<li class="py-2 ...">{t.topic}</li>` with no anchor (@measured 2026-11-30: 31 list items, 0 anchors in the list); the page prints them in link-shaped rows and never says they are not links.
+Q19: A: same fact as Q18 - tapping does nothing, and the page could say "these are names; the conversation is in Discord".
+Q20: B: `src/components/ThreadArchive.astro`'s own header states the rule - **UNDATED, ON PURPOSE (S088)** - and `publishedThreads()` hands out `{ id, topic }` only (D461), so the record answers it and the page does not.
+Q21: B: the archive carries evidence dates (52 entries, 2024-12-07 to 2026-11-12 @measured 2026-11-30 by `node -e` on `data/discord-threads.json`) and D461 keeps them off the page; the reader has no way to know either.
+Q22: A: the count is the length of the archive, not unread messages; the page says "threads the club is pulling on" and the reader fills in "unread".
+Q23: A: a bare title is the whole row; the page could carry one clause per topic or link to the thread.
+Q24: A: same class as Q23 - bare title, no gloss, no link.
+Q25: A: same class as Q23.
+Q26: A: same class as Q23.
+Q27: A: same class as Q23.
+Q28: A: same class as Q23.
+Q29: A: same class as Q23.
+Q30: A: same class as Q23.
+Q31: A: same class as Q23.
+Q32: A: same class as Q23.
+Q33: A: same class as Q23.
+Q34: A: same class as Q23.
+Q35: A: same class as Q23.
+Q36: A: same class as Q23.
+Q37: A: same class as Q23.
+Q38: A: same class as Q23.
+Q39: A: same class as Q23.
+Q40: A: same class as Q23.
+Q41: A: same class as Q23.
+Q42: A: same class as Q23.
+Q43: A: same class as Q23.
+Q44: A: same class as Q23.
+Q45: A: same class as Q23.
+Q46: A: same class as Q23.
+Q47: A: same class as Q23.
+Q48: A: same class as Q23.
+Q49: A: same class as Q23.
+Q50: A: same class as Q23.
+Q51: A: same class as Q23.
+Q52: A: same class as Q23.
+Q53: A: same class as Q23.
+Q54: A: the figure's aria-label is "A wire running through three boxes, and the same path traced back" (@measured 2026-11-30); the label describes the shape and never says what it is for.
+Q55: A: the figure and its caption carry no anchor (@measured 2026-11-30); the page could say the picture is a picture.
+Q56: A: the caption reads "Drawn for this site in the plates' line language: ink hairlines, no fills, not a scan of a book" - design vocabulary ("plates", "line language", "hairlines") printed where a reader meets it for the first time.
+Q57: A: "plates" is this site's internal name for the hero date cards (MS52, D516); the reader has no way to know, and the copy contract has no row for it.
+Q58: A: same class as Q57 - the caption explains the drawing in the designer's words, not the reader's.
+Q59: A: the caption answers a question the reader did not ask; the page never says why the drawing is there at all.
+Q60: A: the island prints "No summary this week. Our bot writes this section from recent channel activity, after the noise settles." (@measured 2026-11-30) - the state names the absence but not what to do about it.
+Q61: B: DECISIONS.md records the model and the pipeline (D12, D33, D433); the page says "our bot" and never says what it is.
+Q62: B: D433 and D49 hold the fetch and staleness rules; the page says "recent channel activity" with no scope.
+Q63: A: "after the noise settles" is an idiom the page prints and never glosses; D433 defines noise as operational chatter, which is exactly the definition the reader needs.
+Q64: A: the populated branch prints "last updated {label} Central" and the empty branch prints no clock at all (@measured 2026-11-30) - the same section stamps itself in one state and not the other.
+Q65: A: the box prints one sentence about what it would contain; the reader cannot tell absence from a placeholder.
+Q66: A: "Add to a calendar" is `<a href="/events.ics" data-cta="calendar-feed">` (@measured 2026-11-30), styled as band text; nothing on the page tells the reader it is pressable.
+Q67: A: `dist/client/events.ics` carries 7 VEVENTs on this build (@measured 2026-11-30 by `grep -c BEGIN:VEVENT`); the band line says "it changes when the club changes a date" and never says what is inside.
+Q68: A: the feed prints DTSTART/DTEND with `TZID=America/Chicago` and a LOCATION for every event (@measured 2026-11-30); the page could say the file carries time and place.
+Q69: A: the feed is the 8-week window (D238), not the club's whole future; the band line never bounds it.
+Q70: A: "it changes when the club changes a date" is a promise about a file the reader cannot inspect; the page offers no way to see the change.
+Q71: A: the band names three apps and the mechanism (a feed) in one clause; "follow it" is not a fact a calendar-keeper can act on.
+Q72: C: which app opens is the reader's device, not the club's; no page can decide it.
+Q73: A: the anchor's href is a Meetup group page and the visible words say "group" (@measured 2026-11-30); the reader's question is answered by the page and not by the label.
+Q74: A: "Join the chat" and "Join the Discord server" are the same href (@measured 2026-11-30), labelled as if they were two different doors.
+Q75: C: whether a Facebook account is needed is the platform's, not the site's - the page cannot state it and the club has not.
+Q76: C: the club's own practice; D264/D274 hold which platforms carry RSVP, but nothing states whether a visitor must join all three.
+Q77: A: the footer prints "This page was rebuilt on Nov 30, 2026" (@measured 2026-11-30) and never says that is the build date, not the content date.
+Q78: B: `check:figures` and D431 hold the freshness rules; the reader's "how do I tell if this is current" is answered in the records, not the page.
+Q79: A: /chat prints exactly one date - the nav chip "5 Dec" - while claiming "Every date on it was copied from the club's schedule" (@measured 2026-11-30). The page's own claim is wider than the page.
+Q80: A: "the club's schedule" is /dates, linked in the same header (@measured 2026-11-30); the sentence names a destination without pointing at it.
+Q81: A: "when the build ran" is machine vocabulary; the reader is asking for a fact the footer already has in the wrong words.
+Q82: A: the page is prerendered (chat.astro `export const prerender = true` @measured 2026-11-30), so a date change after the build is not on this page until the next build - the page never says so.
+Q83: A: both facts are printed on the page (the nav chip and the rebuild stamp); the page never puts them in one sentence.
+Q84: A: every `.ics` event is `TZID=America/Chicago` and /dates prints "Central" (@measured 2026-11-30); /chat's bare "5 Dec" carries no zone.
+Q85: A: the feed carries time and place (Q68's measurement); the band's one clause does not say so.
+Q86: A: "Ask for the host" has no method beside it, while the same page carries the Discord invite two lines above (@measured 2026-11-30).
+Q87: C: who hosts is the club's own arrangement; the page can only say what the club has said.
+Q88: A: the sentence is printed with no purpose attached; the reader cannot tell what to do with it.
+Q89: C: the club's practice.
+Q90: A: the site knows the venue - Kowalski's Market and Angel Food Bakery are in the schedule and in the feed (@measured 2026-11-30) - and /chat prints only "Minneapolis, Minnesota".
+Q91: A: /chat paints no venue and no map link (@measured 2026-11-30: no `geo:` anchor on the page), while / does.
+Q92: A: "The club's first year was 2019" is printed with no connection to what a visitor can do.
+Q93: A: a rebuilt page, a December date in the nav and 31 threads all say the club is active; none of them says it.
+Q94: A: the city is printed where a venue belongs; the reader is asking exactly the question the missing venue would answer.
+Q95: C: the club's history; **D344** moved "Formerly the Minneapolis Mathematics Book Club." into the band and D240 settled the name itself, but neither says what the old name means for a visitor today.
+Q96: C: the club's practice.
+Q97: A: "© 2026 Matheapolis" is the only place on the page besides the title where the name is explained by context, and it reads as a date stamp.
+Q98: A: the disclaimer is printed in the band next to the three links it is about; it never says which link is the club's.
+Q99: A: the three band anchors are the club's own (D274's resolver table, `src/lib/rsvp.mjs`'s `standingExits()`); the page does not tell the reader they are the club's.
+Q100: A: the non-endorsement sentence sits in the band under the join links; nothing connects it to the act of joining.
+Q101: B: D265 rules that no headcount is painted anywhere; the RSVP lives on the platform, not the site.
+Q102: A: the date is on the page (5 Dec), the time and the place are not, and /dates has both and is one tap away (@measured 2026-11-30).
+Q103: A: the nav chip says "Dates 5 Dec" with no "next" in the visible words; the aria-label has it, the reader cannot see it.
