@@ -70,6 +70,27 @@
           "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page - and they know how a change to one of those dates reaches them: the platforms the club posts a date on are the platforms a person joins and RSVPs on",
           "style": "data-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+        },
+        {
+          "section": "Social",
+          "audience": "first-visitor",
+          "goal": "they know these are the social evenings - the dates under this heading all belong to one series, so a reader who wants a social does not have to read the other series' rows to find one, and each row here still carries its own date, hour, place and the two ways in",
+          "style": "data-voice",
+          "settledBy": "MS53 (S133, D517): the heading is printed by seriesGroups() in src/lib/event-groups.mjs and gated by check:row-groups; the reader is the operator's 2026-11-19 ruling that every page is written for a first visitor. The row did not exist before MS53 because the page had no series headings - each row repeated its own series name instead."
+        },
+        {
+          "section": "Study session",
+          "audience": "first-visitor",
+          "goal": "they know these are the study sessions, and can tell a study date from a social date at the heading rather than by reading every row - which is the distinction the page's lede and /join both say a visitor has to make",
+          "style": "data-voice",
+          "settledBy": "MS53 (S133, D517), same resolver and same gate as the Social heading; reader per the operator's 2026-11-19 letter."
+        },
+        {
+          "section": "How it works",
+          "audience": "first-visitor",
+          "goal": "they can walk in without preparing anything: no membership, no fee beyond a coffee, an RSVP with a name is all the club asks, nobody sets an agenda, the typical table is three to seven people, dates can move so check before planning, and the calendar file is the way to keep it in their own calendar",
+          "style": "club-voice",
+          "settledBy": "the sentences themselves are ruled in src/content.json and PLAN.md (D92, D379); this row was owed since the section existed and was only exempted because check:copy-contract's row-span walk misread a heading after the first schedule row as row furniture - the same commit that added the series headings fixes that walk (S133, D517)"
         }
       ]
     },

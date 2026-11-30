@@ -431,9 +431,10 @@
           "source": "Schedule.astro lede"
         },
         {
-          "needle": "12:00 pm – 1:00 pm central",
+          "needle": "12:00 pm – 1:00 pm",
           "about": "the club's dates",
-          "source": "EventRow.astro rail"
+          "source": "EventRow.astro rail",
+          "note": "The zone word is deliberately NOT in the needle. 'Central' is painted only on the FIRST row of a venue run (D397), and MS53 (S133) groups rows by series, so a same-venue row that is second in its group carries no zone word. A needle that includes 'central' is a needle that goes stale whenever the window moves a row out of a run start - the hour is the fact, the zone word is layout."
         },
         {
           "needle": "angel food bakery",
@@ -448,9 +449,10 @@
           "note": "Row drawing moved into the shared component (MS49, S128); the register follows the bytes the build paints."
         },
         {
-          "needle": "6:00 pm – 8:00 pm central",
+          "needle": "6:00 pm – 8:00 pm",
           "about": "the club's dates",
-          "source": "EventRow.astro rail"
+          "source": "EventRow.astro rail",
+          "note": "Same reason as the noon row: the zone word is a venue-run property (D397), not part of the hour the page states."
         },
         {
           "needle": "kowalski's market",

@@ -215,3 +215,41 @@ export const publishableRows = (rows) => {
 
 /** The published rows only — the shortcut for a caller that does not need the log. */
 export const publishableOnly = (rows) => publishableRows(rows).rows;
+
+/**
+ * MS53 (S133, D517): the series a published row belongs to, in the vocabulary the page prints.
+ *
+ * Two callers, one rule (the "one home per rule" rule in AGENTS.md): `src/components/Schedule.astro` uses
+ * this to decide which heading a `/dates` row sits under, and `scripts/check-row-groups.mjs` uses it to
+ * re-derive the painted groups from the same rows. A gate that grouped by its own string comparison would
+ * pass a page whose groups disagree with the resolver's, which is the same defect class as
+ * `check:schedule-window` refusing a typed "2 more dates".
+ *
+ * `title` on an `UpcomingItem` is already the published label (`asUpcomingItems()` puts `publishedName()` in
+ * it), so a label that is already in the vocabulary is returned as-is; anything else goes through
+ * `publishedName()`, which throws on a name the site does not own (D339) rather than inventing a group.
+ */
+export const seriesLabel = (row) => {
+  const title = String(row?.title ?? '');
+  if (SERIES_VOCABULARY.has(title)) return title;
+  return publishedName(row);
+};
+
+/** Rows bucketed by that label, in first-appearance order, each group carrying the label, a slug for its
+ *  heading's `id`, and its rows with their original index (the index `zoneStarts` is keyed on). */
+export const seriesGroups = (rows) => {
+  const list = Array.isArray(rows) ? rows : [];
+  const out = [];
+  const byLabel = new Map();
+  list.forEach((row, i) => {
+    const label = seriesLabel(row);
+    if (!byLabel.has(label)) {
+      // `norm` collapses to single SPACES, which is fine for comparing strings and useless as an id:
+      // `id="series-study session"` is not one token, so `aria-labelledby` would point at nothing.
+      byLabel.set(label, { label, slug: norm(label).replace(/ /g, '-'), rows: [] });
+      out.push(byLabel.get(label));
+    }
+    byLabel.get(label).rows.push({ row, i });
+  });
+  return out;
+};

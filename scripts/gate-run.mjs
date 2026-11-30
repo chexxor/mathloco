@@ -282,6 +282,8 @@ const DEPLOY = [
   // Cost @measured 2026-11-30 by these steps (Linux native, Node 24.22.1): 0.1s gate, 2.3s selftest (one render).
   { name: 'check:empty-window', desc: 'when the window holds no date, / and /dates say so and paint both standing group exits at one weight; no upcoming surface prints a date behind today (MS50, S130, D514)', needs: ['render:snapshot'] },
   { name: 'check:empty-window:selftest', desc: 'the empty-window gate can still fail (11 cases: 2 clean controls off the real all-past render, and 9 plantings - exits deleted, one exit demoted to prose, one exit made primary, the block declaration stripped, the notice deleted, a date inside the notice, a row behind the clock, the notice painted while a date is ahead)', needs: ['check:empty-window'] },
+  { name: 'check:row-groups', desc: 'every /dates row sits under the heading of the series seriesGroups() puts it in; no row is painted outside a group, no group is unnamed, no heading names a series the site does not own (MS53, S133, D517)', needs: ['render:snapshot'] },
+  { name: 'check:row-groups:selftest', desc: 'the row-grouping gate can still fail (8 cases: the shipped artifact as clean control, plus plantings - grouping flattened to one list, a row moved outside its group, the heading deleted, a heading naming an unmapped series, a row moved into the wrong series, a count that lies, an empty group)', needs: ['check:row-groups'] },
   // dist/ exists only after `build`, and both of these read the artifact rather than the source.
   // The built half of the topic-archive gate (S089, D465): the source half cannot see what the prerenderer
   // emitted, and the component is the thing that can put an evidence date, a channel name or a snowflake into

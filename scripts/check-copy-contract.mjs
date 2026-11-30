@@ -68,7 +68,11 @@ function rowSpans(html) {
   while (m) {
     let depth = 1;
     const tag = /<(\/?)li\b[^>]*>/gi;
-    tag.lastIndex = m.lastIndex;
+    // A match object has no `lastIndex` - that property belongs to the REGEX. `m.lastIndex` is undefined,
+    // which sends the walk back to the top of the document and makes the first row's span swallow every
+    // heading after it: on /dates that made "Study session" and "How it works" read as row furniture and
+    // exempted eight real prose sentences from the contract. The end of the open tag is `m.index + m[0].length`.
+    tag.lastIndex = m.index + m[0].length;
     let t = tag.exec(html);
     while (t) {
       if (t[1] === '/') { depth--; if (depth === 0) break; }

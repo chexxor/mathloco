@@ -116,9 +116,13 @@ type Props = {
   item: UpcomingItem;
   /** Whether this row opens a venue group. Only those rows name the zone (D397, supersedes D327). */
   zone?: boolean;
+  /** MS53 (S133, D517): a grouped list passes `title=""`, because the series name is said once at the head of
+   *  the group and repeating it in every row is the duplication MS53 removes. Omit it and the row titles
+   *  itself by its event name, as it always has. */
+  title?: string;
 };
 
-const { item, zone = false } = Astro.props;
+const { item, zone = false, title = null } = Astro.props;
 // The zone word used to be one per page, on the first row (D327, second design read §5.1: "append 'Central'
 // to the first time shown on each page, once"). Round-6 communication review, `/dates`/Revise, asked for it
 // on **every** row, and the objection D327 was trading was the wrong trade: the read was objecting to one
@@ -167,5 +171,5 @@ const ctaBlock = [...exits.map((e) => e.cta), item.geo ? 'venue-map' : null].fil
      it this way is what makes the two surfaces consistent: neither can add a line the other does not have,
      because neither writes its own lines any more. The `<li>` is deliberately unstyled: the card is the only
      keylined box (D220), and a keyline on the list item would be two boundaries for one object (D149-3c). */}
-  <EventCard item={item} title={filled(item.title) ? item.title : ''} zone={zone} exits={exits} />
+  <EventCard item={item} title={title === null ? (filled(item.title) ? item.title : '') : title} zone={zone} exits={exits} />
 </li>

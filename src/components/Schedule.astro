@@ -22,6 +22,10 @@ import type { UpcomingItem } from '../lib/content.ts';
 // The rhythm is generated from the rows this build publishes (D383), by the same module the home hero calls,
 // so `/dates`'s opening line and the hero's clause cannot be edited apart.
 import { rhythmSentence } from '../lib/rhythm.mjs';
+// MS53 (S133, D517): the series a row belongs to, and the groups those series make. The rule lives in
+// `src/lib/event-groups.mjs` — the module that already decides when two snapshot rows are one meeting — so the
+// page and `scripts/check-row-groups.mjs` cannot invent two different groupings (AGENTS.md: one home per rule).
+import { seriesGroups } from '../lib/event-groups.mjs';
 import SignUpLinks from './SignUpLinks.astro';
 import { PLATFORMS } from '../lib/rsvp.mjs';
 import { newTabQualifier, ctaSays } from '../lib/links.mjs';
@@ -173,10 +177,19 @@ const omittedText = omitted.join(' ');
 // street, city" — and the same split is what `EventRow.astro` writes into its `data-venue-key` handle, so
 // the page and `scripts/check-row-geometry.mjs` agree on the grouping instead of each inventing one.
 const venueKey = (it: UpcomingItem) => String(it.venue ?? '').split(',')[0].trim();
+// MS53: the rows are grouped by series, which changes the ORDER they are painted (a series' dates sit together
+// instead of interleaving with the other series). The zone word (D397) opens each VENUE run, so it has to be
+// computed over the painted order rather than over the raw window order, or the first row of the second group
+// would carry a zone word the row above it already said.
+// `seriesGroups` lives in a plain .mjs module, so its return type is inferred from unannotated params and
+// arrives here as `any` - `astro check` (strict) then calls every destructure an implicit any. The shape is
+// stated once here so the page's own typing, not the module's looseness, decides what a row is (D173).
+const groups: { label: string; slug: string; rows: { row: UpcomingItem; i: number }[] }[] = seriesGroups(items);
+const painted: UpcomingItem[] = groups.flatMap((g) => g.rows.map((r) => r.row));
 const zoneStarts = (() => {
   const out: boolean[] = [];
   let prev: string | null = null;
-  for (const it of items) {
+  for (const it of painted) {
     const k = venueKey(it);
     out.push(k !== prev);
     prev = k;
@@ -482,10 +495,34 @@ const lede = compact
 
       {!compact && items.length > 0 && (
         <>
-          <ul class="space-y-4" data-art-cap="323">
-            {/* D397 (was `first={i === 0}`, D327): the zone word opens each venue group, not each page. */}
-            {items.map((item, i) => <EventRow item={item} zone={zoneStarts[i]} />)}
-          </ul>
+          {/* MS53 (S133, D517): one headed group per series. Before this the page printed one flat list and every
+              row repeated its own series name as its heading - "Social", "Study session", "Social" - so a reader
+              had to read three headings to work out that two of them were the same thing (the operator's MS52-era
+              note about the date surfaces). The series name is now said ONCE, at the head of the group, and each
+              row carries the date, the hour, the place and its exits. `check:row-groups` re-derives these groups
+              from `seriesGroups()` and fails a row painted outside one, a heading naming a series the site does
+              not own, or a group whose membership disagrees with the window. */}
+          <div data-series-groups>
+            {groups.map((g) => (
+              <div class="mt-4" data-series-group={g.slug} data-series-count={g.rows.length} aria-labelledby={`series-${g.slug}`}>
+                {/* h2, not h3: `check:outline` refuses a heading that skips a level, and this page's only
+                    heading above the rows is the h1 "Dates" (the section is labelled by it), so a series head
+                    sits at the same level as "How it works". The count is deliberately OUTSIDE the heading: a
+                    heading whose text carries a number is a section name that changes every time the window
+                    moves, and `design/copy-contract.json` keys its row on that text (check:copy-contract R4). */}
+                <div class="flex flex-wrap items-baseline gap-4">
+                  <h2 id={`series-${g.slug}`} class="text-label font-semibold uppercase tracking-wide text-ink-2" data-series-heading={g.label}>
+                    {g.label}
+                  </h2>
+                  <span class="text-label text-ink-3 tabular-nums" data-series-count-label>{g.rows.length} {g.rows.length === 1 ? 'date' : 'dates'}</span>
+                </div>
+                <ul class="space-y-4 mt-2" data-art-cap="323">
+                  {/* D397 (was `first={i === 0}`, D327): the zone word opens each venue group, not each page. */}
+                  {g.rows.map(({ row }) => <EventRow item={row} zone={zoneStarts[painted.indexOf(row)]} title="" />)}
+                </ul>
+              </div>
+            ))}
+          </div>
           {/* D218's dated line, once for the list rather than once per row: "is this current?" is asked of the
               calendar, not of a row. The stamp is the feed's own `source.fetchedAt` (`copiedOn()`), which is
               what every published `DTSTAMP` in `/events.ics` derives from \u2014 so the page and the file a

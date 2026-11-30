@@ -49,7 +49,7 @@ import { resolve } from 'node:path';
 import {
   HORIZON_WEEKS, MAX_ROWS, addDays, dateOf, scheduleWindow, startDate, todayInZone, feedWindow, heroStackCount,
 } from '../src/lib/event-window.mjs';
-import { publishableRows } from '../src/lib/event-groups.mjs';
+import { publishableRows, seriesGroups } from '../src/lib/event-groups.mjs';
 import { windowSentence } from '../src/lib/event-description.mjs';
 
 const args = process.argv.slice(2);
@@ -60,7 +60,7 @@ const argOne = (flag, dflt) => {
 };
 
 const DIST_DIR = resolve(argOne('--dist', 'dist/client'));
-import { pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
+import { pageFile } from '../design/emitted-routes.mjs';
 // ADR-0012 (D512): `/dates` and `/` are server-rendered, so their page is the render snapshot, not a
 // file the build emitted. pageFile() is the one resolver that knows both.
 const PAGE = pageFile('/dates', DIST_DIR) ?? resolve(DIST_DIR, 'dates/index.html');
@@ -107,6 +107,11 @@ const planFor = (rows, today) => {
   // D371: the reach of the **file**, not of the page (D238 keeps those apart). Derived from the rows the grouping
   // publishes, which is what the subscriber and the lede both have to agree with.
   plan.reach = feedWindow(publishableRows(Array.isArray(rows) ? rows : []).rows);
+  // MS53 (S133): `/dates` prints the shown rows **grouped by series**, so the document order of the rows is no
+  // longer the window's date order. The expected order is re-derived from `seriesGroups()` - the function the
+  // component calls - rather than hardcoded here, because a gate that asserts the old flat order would be a
+  // second source of truth about the grouping (D479: re-derive, never bypass).
+  plan.groupOrder = seriesGroups(plan.shown).flatMap((g) => g.rows.map((m) => dateOf(m.row)));
   return plan;
 };
 
@@ -141,8 +146,10 @@ const verdict = (html, plan, today) => {
   for (const d of printed) {
     if (!want.includes(d)) fails.push(`${d} is printed but the window rule does not list it`);
   }
-  if (printed.join(',') !== want.join(',')) {
-    fails.push(`the printed order (${printed.join(',')}) is not the window's order (${want.join(',')})`);
+  // The set is the window's set; the ORDER is the window grouped by series (MS53). A page that prints the right
+  // dates in an order no resolver produces is still a page whose rows were placed by hand.
+  if (printed.join(',') !== plan.groupOrder.join(',')) {
+    fails.push(`the printed order (${printed.join(',')}) is not the window's order grouped by series (${plan.groupOrder.join(',')}) - the groups come from seriesGroups() in src/lib/event-groups.mjs, the function the page calls (S133, D479)`);
   }
   for (const d of plan.cancelledOnly) {
     if (printed.includes(d)) fails.push(`${d} is cancelled and has no open row, but the page prints it (D223)`);
@@ -197,7 +204,13 @@ const heroVerdict = (heroHtml, plan) => {
 // requires a named failure for each. A clean page is included so the gate is shown to pass as well as to fail.
 if (selftest) {
   const TODAY = '2026-11-06';
-  const row = (day, extra = {}) => ({ uid: `mmbc-${day}-${extra.seq ?? 0}`, start: `${day}T18:00:00`, status: 'CONFIRMED', ...extra });
+  // Every fixture row carries a series name because `seriesGroups()` calls `publishedName()`, which **throws** on
+  // a name the site does not own (D339). A fixture without one is not testing a smaller page; it is testing a
+  // snapshot the build would refuse. `social` is the default so the pre-MS53 cases keep meaning the same thing.
+  const SOCIAL = 'MPLS Math Club - Bimonthly Social';
+  const STUDY = 'Common Denominator - Study Session';
+  const row = (day, extra = {}) => ({ uid: `mmbc-${day}-${extra.seq ?? 0}`, start: `${day}T18:00:00`, status: 'CONFIRMED', series: SOCIAL, ...extra });
+  const study = (day, extra = {}) => row(day, { series: STUDY, ...extra });
   const weekly = (first, n) => Array.from({ length: n }, (_, i) => addDays(first, i * 7));
 
   const ruleCases = [
@@ -256,6 +269,16 @@ if (selftest) {
       want: (p) => p.shown.length === 0 && p.total === 0 && p.firstOpen === null,
       note: (p) => `total=${p.total}`,
     },
+    {
+      // MS53 (S133): the page's order is the window **grouped by series**, so two rows of the same series sit
+      // together even when the other series' date falls between them. The gate gets this from the resolver, not
+      // from a list typed into this file (D479).
+      name: 'two series interleaved in the file print grouped, in first-appearance order',
+      rows: [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')],
+      want: (p) => p.shown.map(dateOf).join(',') === '2026-11-11,2026-11-18,2026-12-02'
+        && p.groupOrder.join(',') === '2026-11-11,2026-12-02,2026-11-18',
+      note: (p) => `shown=${p.shown.map(dateOf).join(',')} groupOrder=${p.groupOrder.join(',')}`,
+    },
   ];
 
   // The sentence Schedule.astro writes when it hides rows, kept byte-faithful so a planting tests the rule and
@@ -303,6 +326,21 @@ if (selftest) {
       snap: [row('2026-11-11'), row('2026-12-05')],
       html: () => pageOf(['2026-12-05', '2026-11-11'], [row('2026-11-11'), row('2026-12-05')]),
       expect: ['is not the window'],
+    },
+    {
+      // MS53 (S133): the grouping is a rule, so the flat date order is now the defect. Same dates, same set,
+      // hand-placed - exactly what a page returns if someone re-sorts the rows in the component.
+      name: 'the series groups are flattened back into date order',
+      snap: [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')],
+      html: () => pageOf(['2026-11-11', '2026-11-18', '2026-12-02'], [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')]),
+      expect: ['is not the window'],
+    },
+    {
+      // The clean control for the same fixture: the order the resolver actually produces.
+      name: 'clean page: rows grouped by series in the order the resolver gives',
+      snap: [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')],
+      html: () => pageOf(['2026-11-11', '2026-12-02', '2026-11-18'], [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')]),
+      expect: [],
     },
     {
       name: 'a cancelled date is painted on the page',

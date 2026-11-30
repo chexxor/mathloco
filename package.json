@@ -39,6 +39,8 @@
     "check:render-snapshot:selftest": "node scripts/check-render-snapshot.mjs --selftest",
     "check:empty-window": "node scripts/check-empty-window.mjs",
     "check:empty-window:selftest": "node scripts/check-empty-window.mjs --selftest",
+    "check:row-groups": "node scripts/check-row-groups.mjs",
+    "check:row-groups:selftest": "node scripts/check-row-groups.mjs --selftest",
     "check:ics": "node scripts/check-ics.mjs",
     "check:ics:selftest": "node scripts/check-ics.mjs --selftest",
     "check:handoff": "node scripts/check-handoff.mjs",
