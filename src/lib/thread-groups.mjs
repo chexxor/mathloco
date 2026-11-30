@@ -84,11 +84,6 @@ export function placedIds(rec) {
   return (rec?.buckets ?? []).flatMap((b) => b.topics ?? []);
 }
 
-/** The bucket a topic id is placed in, or null. The archive answers "is this topic signed?"; this answers "which
- *  heading does it sit under?" — one home per rule (D264). */
-export function bucketOf(rec, id) {
-  for (const b of rec?.buckets ?? []) {
-    if ((b.topics ?? []).includes(id)) return b;
-  }
-  return null;
-}
+/* No `bucketOf(rec, id)` helper: nothing on this tree asks "which bucket is this id in?", and a second way to
+ * answer a question the module already answers is a second source of truth (D264). If a future surface needs it,
+ * derive it from threadGroups()'s own groups rather than adding a parallel walk of the record. */
