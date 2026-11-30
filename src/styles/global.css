@@ -228,20 +228,32 @@ button:focus-visible {
   --font-body: "PT Serif", ui-serif, Georgia, serif;
 }
 
-/* ---- MS44 (S119, R3, the operator's 2026-11-26 walk): the hero event card's stack offset. The offset is a
-   TOKEN here rather than a bracket value in markup because the pile is one decision with two plates: if the
-   step changes, both plates move together and `check:scale` still sees nothing off the ladder (the plates
-   themselves take `border-rule`, `rounded-card` and `bg-tint` from utilities, all already ratified). One step
-   of the 4px grid (8px) is the smallest step that reads as an offset at 320 — round 25 measured the peeking
-   plate at 252x18px with this offset @measured 2026-11-27 by `npm run round25`
-   (design/grill/round25/report.json, row `stack-peek`). `check:section-scope` is the gate that proves the
-   plates are attached to the card and not floating free. ---- */
+/* ---- MS52 (S132, D516): the hero stack is ONE anchor, so the pile lives inside the pointer.
+   MS44 (S119, R3) drew the pile as two free-floating keylined plates under the card, beside a separate button;
+   MS49 ask 2 refused two controls beside each other, and DESIGN.md's "one boundary per component" (D220) refuses
+   three rings in one component. So the deck is now drawn INSIDE the control as two fills, not as three boxes:
+   the control carries the only keyline, and the two bars read as the cards behind it. Every number here is a step
+   of the 4px ladder (4 8 12 16 24 32 48 64) so `check:scale` sees nothing off it; `tint` is the same fill the
+   control's own hover takes, so the pile is the same warm ground the button already uses on press. The offset of
+   the second bar is one decision with two bars: change `--spacing` and both move together. ---- */
+.event-stack__deck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  flex: none;
+}
+/* The bars are deliberately ONE step tall (4px) with a one-step gap: two of them plus the gap is 12px, inside
+   the 16px line the label register sets, so the control stays 48px tall - the height `design/render-gate.mjs`
+   measures every secondary control at (D221). A 2-step bar (8px) makes the control 52px and the gate goes red
+   @measured 2026-11-30 by `npm run check:render:dist`. ---- */
 .event-stack__plate {
-  margin-top: calc(-1 * var(--spacing) * 2);
-  margin-left: var(--spacing);
+  width: calc(var(--spacing) * 6);
+  height: var(--spacing);
+  border-radius: var(--radius-control);
+  background: var(--color-ink-3);
 }
 .event-stack__plate-2 {
-  margin-left: calc(var(--spacing) * 3);
+  margin-left: calc(var(--spacing) * 2);
 }
 
 /* ---- MS35 (S068): the reduced-motion guard, and `npm run check:reduced-motion` is what keeps it true.

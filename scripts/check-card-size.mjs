@@ -262,6 +262,20 @@ CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun'], run: () 
   return findings;
 } });
 
+// 4d. MS52 (S132, D516): the pile lives INSIDE the pointer now, so its own geometry is a fold risk. Before
+// MS52 the deck was two free-floating plates and a button; the operator's ask 2 killed the button and the
+// card's R4 budget is the only thing that keeps the new deck from growing the block off the first screen. The
+// planting inflates the deck inside the stack anchor (height:160px) - a taller pile nobody typed a number for -
+// and R4 must fire at BOTH folds while R3 stays silent, because the answers never moved.
+CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun'], run: () => {
+  const findings = plant('deck-inflate', (h) => h.replace(
+    /<a\b[^>]*data-event-stack/, '<a data-event-stack style="height:160px"'), WIDTHS, FOLDS);
+  if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('the deck planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
+  const fired = new Set(findings.filter((f) => f.rule === 'fold-overrun').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
+  if (fired.size < FOLDS.length) throw new Error(`R4 fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
+  return findings;
+} });
+
 // 5. the two controls that must stay silent.
 CASES.push({ id: 'control-stacked-short-copy', expect: 'clean', run: () =>
   plant('short-copy', (h) => h.replace('Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota', 'Angel Food Bakery')

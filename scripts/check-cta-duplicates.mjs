@@ -222,15 +222,24 @@ if (walked.length !== emitted.length) {
   process.exit(1);
 }
 
-// The stack affordance exactly as the shipped artifact paints it; the operator's deleted "All dates"
-// button is this same anchor with different words.
-const STACK = '<a href="/dates" data-cta="dates-page" data-control="secondary" class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">2 more dates <span aria-hidden="true">→</span></a>';
-if (!readFileSync(pageFile('/', DIST), 'utf8').includes(STACK)) {
-  console.error('check:cta-duplicates:selftest: the shipped stack anchor this selftest edits is not in dist/client/index.html - re-read HeroSection.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
+// MS52 (S132, D516): the stack is ONE anchor that carries the plates and the count, so this selftest reads the
+// shipped anchor off its handle instead of quoting its bytes. A literal string of class names rots the day the
+// markup moves and the planting then matches nothing - the silent-planting defect D265 names, which is exactly
+// what the old literal did when MS52 moved the class list. `data-event-stack` is the handle check:card-size,
+// check:schedule-window and check:section-scope already treat as the contract (D173), so a missing handle
+// throws rather than passing quietly.
+const heroHtml = readFileSync(pageFile('/', DIST), 'utf8');
+const STACK = (/<a\b[^>]*data-event-stack[\s\S]*?<\/a>/.exec(heroHtml) ?? [])[0];
+if (!STACK) {
+  console.error('check:cta-duplicates:selftest: no anchor carrying data-event-stack is in the built `/` page - re-read HeroSection.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }
 
-const SECOND = STACK.replace('>2 more dates', '>All dates');
+const SECOND = STACK.replace(/>\d+ more (?:date|dates)/, '>All dates');
+if (SECOND === STACK) {
+  console.error('check:cta-duplicates:selftest: the stack anchor has no "N more date(s)" count to rename - the count is what makes it the overflow affordance (D265).');
+  process.exit(1);
+}
 // The footer band's own exit anchor, as the artifact paints it. It carries NO data-control (band links are
 // quiet by rule), which makes it the second half of the region test: planting a control-weighted twin of it
 // in the band fires, while the quiet original never does.
@@ -253,6 +262,11 @@ const CASES = [
   // Normalisation proof: `www.` and a trailing slash are the same page for the reader deciding what to press,
   // so a detector comparing raw strings would call this pair clean.
   ['duplicate-control-destination', (h) => h.replace(STACK, `${STACK}\n<a href="https://www.meetup.com/minneapolis-mathematics-book-club/" data-cta="meetup-a" data-control="secondary">Meetup</a>\n<a href="https://meetup.com/minneapolis-mathematics-book-club" data-cta="meetup-b" data-control="secondary">Meetup again</a>`)],
+  // MS52 (S132, D516): the pile IS the control now, so it may not contain a second one. HTML5 §4.5.1 makes an
+  // anchor with an interactive descendant invalid content, and the operator's ask 2 is the same rule in the
+  // reader's terms: one promise, one press. The planting nests a control inside the stack anchor, which is the
+  // shape a future edit reaches for when someone wants "All dates" next to the count.
+  ['duplicate-control-destination', (h) => h.replace(STACK, STACK.replace(/(\d+) more (?:date|dates)/, '<a href="/dates" data-cta="dates-page-nested" data-control="secondary">All dates</a> $1'))],
   // One page, two scroll targets: the smaller dose of the same confusion.
   ['same-page-fragment-split', (h) => h.replace(STACK, `${STACK}\n<a href="/dates#full-list" data-cta="dates-list" data-control="secondary" class="inline-flex">the full list</a>`)],
   // A quiet label duplicating the control must NOT fire: the rule keys on control weight, not on hrefs (D139).

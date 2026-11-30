@@ -423,6 +423,33 @@ function runSelftest() {
     html: FIXTURE_PAGE.replace('class="px-4 py-2 rounded-control inset-shadow-rule text-label font-semibold"', 'class="text-label font-medium underline"'),
     expect: ['R2-overflow-not-control'],
   });
+
+  /* MS52 (S132, D516): the hero's "there are more dates" affordance is now ONE anchor that carries the plates
+   * and the count. These three cases are the shipped shape and the two ways it rots back: the count moved out
+   * of the control into a bare line beside it, and the control demoted to a quiet link. The fixture mirrors the
+   * bytes HeroSection.astro paints, so a change to the anchor's structure is a change a case here can see. */
+  const STACK_PAGE = `
+<main id="main">
+  <div data-surface="next-meeting" data-event-card>
+    <div data-event-rail><time datetime="2026-12-05">Sat, Dec 5, 2026</time></div>
+    <div data-event-copy><p>The next meeting is Saturday at noon.</p></div>
+    <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink"><span class="event-stack__deck" aria-hidden="true"><span class="event-stack__plate"></span><span class="event-stack__plate event-stack__plate-2"></span></span>2 more dates <span aria-hidden="true">→</span></a>
+  </div>
+</main>`;
+  const STACK_SCOPE = {
+    regions: [{ page: '/', tag: 'div', attrs: [['data-event-card', null]], region: 'hero meeting card', subject: 'the next meeting',
+      truncates: true, overflow: { needle: 'more dates', control: 'the stack anchor is the last child of the card' },
+      rows: [{ needle: 'the next meeting is saturday at noon', about: 'the next meeting' }] }],
+    exemptions: [],
+  };
+  cases.push({ name: 'MS52 clean control: the stack anchor carries the plates and the count', rule: '',
+    html: STACK_PAGE, expect: [], scope: STACK_SCOPE });
+  cases.push({ name: 'MS52: the count moves out of the control into a bare line beside it', rule: 'R2-overflow-not-control',
+    html: STACK_PAGE.replace('</a>\n  </div>', '</a>\n    <div class="mt-2 text-label text-ink-3">2 more dates</div>\n  </div>'),
+    expect: ['R2-overflow-not-control'], scope: STACK_SCOPE });
+  cases.push({ name: 'MS52: the stack control is no longer the last thing in the card', rule: 'R2-overflow-not-last',
+    html: STACK_PAGE.replace('</a>\n  </div>', '</a>\n    <p class="text-label text-ink-3">Bring a notebook.</p>\n  </div>'),
+    expect: ['R2-overflow-not-last'], scope: STACK_SCOPE });
   cases.push({
     name: 'R3 rail after copy', rule: 'R3-rail-after-copy',
     html: FIXTURE_PAGE.replace(

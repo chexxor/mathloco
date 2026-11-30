@@ -385,30 +385,39 @@ const noDate = nextMeeting ? null : {
       {nextMeeting && (
                 <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-measure">
           <EventCard item={nextMeeting} title="Next meeting" zone={true} exits={heroExits} note={notifyLine} />
-          {/* The stack. Two offset plates peek out under the card and the line beside them says how many dates
-              the card is not printing. The count is `heroStackCount()` from `src/lib/event-window.mjs` — the
-              same module `check:schedule-window` and the ICS feed read — never a number typed into markup, and
-              `check:schedule-window` re-derives the painted digits from that function on the built hero, so a
-              stale "2" fails the build (its selftest plants exactly that). The plates are `aria-hidden`: they are the visual half of a fact the line
-              already states in words, and a screen reader hearing "2 more dates" does not need a pile announced
-              twice (the same reasoning that keeps the leaf in an event row aria-hidden, D327).
-              The pointer is control-weighted (rounded-control + inset-shadow-rule + the label register) and it
-              ENDS the card, which is R2's requirement for any affordance that says "there is more behind this".
-              Its href and id are the registry's `dates-page`, the same pair `check:cta-context` checks, and it
-              sits inside the block this div already declares for that destination. */}
+          {/* MS52 (S132, D516): the stack IS the pointer. Before this round the pile was three things: two
+              keylined plates plus a button beside them — a decoration under a control, and the operator's
+              MS49 ask 2 was exactly that ("there are two button links right next to each other on the root
+              page ... We should have only one"). HTML5 §4.5.1's content model for `<a>` is "Transparent, but
+              there must be no interactive content descendant" (@retrieved 2026-11-30), and this card already
+              paints three anchors — the `geo:` map exit and the Meetup and Facebook exits — so the plan's
+              literal wording, "one anchor wraps the card and the plates", is not buildable: the browser would
+              un-nest it and the card's own exits would fall out of the link. The honest shape is the one that
+              keeps the promise: ONE anchor carries the plates and the count, so the pile is the thing you
+              click. The card keeps its exits (MS49 ask 6), and DESIGN.md's two rules are what decides the
+              drawing: "There are more dates is said once, in the link" (D229, revised D306) and "One boundary
+              per component" (D220) — the deck used to draw three rings, now it draws one.
+              The count is still `heroStackCount()` from `src/lib/event-window.mjs`, never a typed digit, and
+              `check:schedule-window` re-derives the painted digits from that function on the built hero. The
+              plates are `aria-hidden` (D327): a reader hearing "2 more dates" does not need the pile announced
+              twice. `data-event-stack` stays the handle `check:card-size` measures the block through (D173),
+              and the anchor is the LAST child of the card region, which is R2's requirement for an affordance
+              that says "there is more behind this"; its href and id are the registry's `dates-page`, the pair
+              `check:cta-context` reads, inside the block this page already declares for that destination. */}
           {stackCount > 0 && (
-            <div data-event-stack class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-              {Math.min(stackCount, 2) >= 1 && <div class="event-stack__plate rounded-card inset-shadow-rule py-2" aria-hidden="true"></div>}
-              {Math.min(stackCount, 2) >= 2 && <div class="event-stack__plate event-stack__plate-2 rounded-card inset-shadow-rule py-2" aria-hidden="true"></div>}
-              <a
-                href="/dates"
-                data-cta="dates-page"
-                data-control="secondary"
-                class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
-              >
-                {stackCount} more {stackCount === 1 ? 'date' : 'dates'} <span aria-hidden="true">→</span>
-              </a>
-            </div>
+            <a
+              href="/dates"
+              data-cta="dates-page"
+              data-control="secondary"
+              data-event-stack
+              class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+            >
+              <span class="event-stack__deck" aria-hidden="true">
+                <span class="event-stack__plate"></span>
+                {Math.min(stackCount, 2) >= 2 && <span class="event-stack__plate event-stack__plate-2"></span>}
+              </span>
+              {stackCount} more {stackCount === 1 ? 'date' : 'dates'} <span aria-hidden="true">→</span>
+            </a>
           )}
         </div>
       )}
