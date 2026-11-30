@@ -59,8 +59,9 @@ chosen by **which artifact a session could undo**, measured over `DECISIONS.inde
 | 0009 | The `/chat` archive is harvested offline, signed by hand, and rendered through one narrow view | `data/discord-threads.json`, `scripts/harvest-threads.mjs`, `src/lib/threads-view.mjs`, the `check:thread-topics` steps | **D461** **D464** **D465** **D73** |
 | 0010 | Event data arrives as a handoff commit; this repo reads `data/events.json` and never fetches | the four deleted fetchers and their `package.json` entries, `scripts/gate-run.mjs`, `check-ics.mjs`'s rule array | **D471** **D70** **D73** **D72** **D236** |
 | 0011 | The Mobilizon cadence integration retires, and the **live** trigger is deactivated before the code that describes it is deleted | `integrations/mobilizon-cadence/` (**47** tracked files), `check:cadence` at `scripts/gate-run.mjs:243`, `package.json:182`, the two `docs/howto/` cadence runbooks, and instance workflow `rCSdarhTstt3jILw` on a host this repo does not own | **D194** **D205** **D206** **D213** **D472** **D473** **D474** **D503** |
+| 0012 | The date window is computed at request time on `/` and `/dates`, and the gates audit a rendered snapshot rather than the emitted file | the render flag in `src/pages/index.astro` and `src/pages/dates.astro`, the route→file resolver `design/emitted-routes.mjs`, the snapshot instrument, the `check:empty-window` step in `scripts/gate-run.mjs` | **D471** **D73** **D245** **D431** **D479** **D32** **D42** **D124** |
 
-Only **0001**, **0009**, **0010** and **0011** are written so far. The others are listed with their decision ids so the next session does
+Only **0001**, **0009**, **0010**, **0011** and **0012** are written so far. The others are listed with their decision ids so the next session does
 not have to re-derive the set; each lands as its own commit, with `DECISIONS.index.md` regenerated in the same commit
 if it mints a `D###`.
 
@@ -74,7 +75,7 @@ second writer to a path another repository commits to. Its id is the next free o
 untouched and never renumbered. **0011** was added 2026-11-27 as **MS43**'s first deliverable, and it is admitted by the
 second condition more sharply than any record above: the artifact it governs is a **workflow that is ACTIVE on a host
 this repository does not own**, so the subtree's own status table is the only place the liveness is written, and the
-deletion would remove it. That is why its gate puts the operator's deactivation between the ADR and the deletion.
+deletion would remove it. That is why its gate puts the operator's deactivation between the ADR and the deletion. **0012** was added 2026-11-29 as **MS50**'s first deliverable, admitted by the third condition: a route's render flag is two lines a session can flip back while "fixing" a slow page, and the artifact that then silently returns is a photograph of the calendar — the same failure **D245** measured once, a green gate set over a deployed page nobody re-ran.
 
 ## Rules for writing one
 
