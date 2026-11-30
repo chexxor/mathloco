@@ -83,6 +83,48 @@
           "source": "venueAddress() in src/lib/event-item.mjs, over the venue field of data/events.json (MS49 ask 7: the address sits under the venue name, on its own line)",
           "note": "Minnesota is dropped because every venue the club has posted is in the state (@measured 2026-11-29); the feed and /events.ics keep the organizer's verbatim string (D189)."
         }
+      ],
+      "state": "the window holds a date (scheduleWindow().shown is non-empty)",
+      "swapWith": {
+        "tag": "div",
+        "attrs": [
+          [
+            "data-surface",
+            "no-next-meeting"
+          ]
+        ],
+        "region": "hero empty-window notice"
+      }
+    },
+    {
+      "page": "/",
+      "tag": "div",
+      "attrs": [
+        [
+          "data-surface",
+          "no-next-meeting"
+        ]
+      ],
+      "region": "hero empty-window notice",
+      "subject": "the club and its next meeting",
+      "state": "the window holds no date (HeroSection.astro paints no card)",
+      "swapWith": {
+        "tag": "div",
+        "attrs": [
+          [
+            "data-event-card",
+            null
+          ]
+        ],
+        "region": "hero meeting card"
+      },
+      "rows": [
+        {
+          "needle": "the club announces every date in its meetup group and posts it in its facebook group",
+          "about": "the club and its next meeting",
+          "source": "src/content.json schedule.empty.platformLine via standingExits()/value() in HeroSection.astro",
+          "note": "MS50 (S130, D514): the sentence that explains the two controls painted under the ring. The status word and the title line are NOT rows: `scheduleWindow` can be empty for two different reasons (no dates at all, or every date past the horizon) and the two titles differ, so a row naming one of them would read stale in the other state. `check:empty-window` is the gate that proves this region is painted at all when the window is empty."
+        }
       ]
     },
     {
@@ -440,6 +482,61 @@
           "was": "the standing row under the /dates rows",
           "now": "the exit band every built page ends with, at the same weight as the Meetup and Discord paths",
           "why": "MS47 ask 4 (S125, D508): the operator asked why there is no 'Join the Facebook Group' button when there is a 'Join the Meetup Group' one, and asked that adding it not imply a preference. A club-wide exit has one home - the band - and a row that names two of the three platforms the club uses is itself a ranking. EXIT_BAND_PLATFORMS in src/lib/rsvp.mjs is the list; check:rsvp-page rule 6c is what proves each of the three is painted there and nowhere else."
+        }
+      ]
+    },
+    {
+      "page": "/dates",
+      "tag": "div",
+      "attrs": [
+        [
+          "data-surface",
+          "no-next-meeting"
+        ]
+      ],
+      "region": "empty-window notice",
+      "subject": "the club's dates",
+      "state": "the window holds no date (Schedule.astro's `!compact && items.length === 0` branch)",
+      "swapWith": {
+        "tag": "ul",
+        "attrs": [
+          [
+            "data-art-cap",
+            "323"
+          ]
+        ],
+        "region": "the date rows"
+      },
+      "rows": [
+        {
+          "needle": "dates are set in the club's discord and posted on meetup",
+          "about": "the club's dates",
+          "source": "src/content.json schedule.empty.body",
+          "note": "MS50 (S130, D514): registered with the state that paints it, so a copy edit that deletes the sentence is a stale row rather than an invisible change."
+        },
+        {
+          "needle": "the club announces every date in its meetup group and posts it in its facebook group",
+          "about": "the club's dates",
+          "source": "src/content.json schedule.empty.platformLine",
+          "note": "The same slot the hero notice reads, on the page of record. One slot, two surfaces, one voice (D247 inverted)."
+        },
+        {
+          "needle": "wherever the last one was, it was a coffee shop or a brewery",
+          "about": "the club's dates",
+          "source": "src/content.json schedule.empty.venueLine",
+          "note": "Painted only in the empty state; the venue strip (PS-2) and the rows are absent there, so this is the only place the club says where it meets when it has no date."
+        },
+        {
+          "needle": "want to ask before you come?",
+          "about": "the club's dates",
+          "source": "Schedule.astro, below the notice ring",
+          "note": "The chat path. It sits below the ring (operator ruling, 2026-11-03: one box, one edge) and is an inline link, not a control, so `check:render` reads one keylined box in this block."
+        },
+        {
+          "needle": "this page was built on",
+          "about": "the club's dates",
+          "source": "Schedule.astro provenanceStamp() inside the notice",
+          "note": "MS49 ask 4 replaced the glyph and its definition with this key. In the empty state it is the only freshness the page can ground, and `check:freshness` owns the stamp itself."
         }
       ]
     },

@@ -104,7 +104,7 @@ export type Content = {
   schedule: {
     source: string | null;
     upcoming: UpcomingItem[];
-    empty: { status: string; title: string; body: string; venueLine: Slot };
+    empty: { status: string; title: string; body: string; platformLine: Slot; venueLine: Slot };
     /**
      * MS48 (S126, D509): the sentence that a printed date is the date as of the last read, not a promise.
      * It sits under `schedule` because it is a claim about the calendar the schedule is built from, and it is

@@ -34,6 +34,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { distState, staleLine } from '../design/dist-fresh.mjs';
 import { manifestPageRoutes, emittedRoutes, artifactStamp } from '../design/emitted-routes.mjs';
+import { FROZEN_TODAY_FLAG } from '../src/lib/event-window.mjs';
 
 register('./cf-workers-shim.mjs', import.meta.url);
 
@@ -85,7 +86,11 @@ async function main() {
     // throwing a binding error that would look like a render failure.
     DB: null, SUMMARY_CACHE: null,
   };
-  if (TODAY) env.__FROZEN_TODAY = TODAY;   // read by src/lib/events.mjs (see `todayIn`)
+  // The frozen clock (MS50, S130, D514): `src/lib/event-window.mjs`'s `frozenToday()` reads this global, so
+  // every `todayIn()` call inside this process answers for --today. It is set on globalThis rather than on the
+  // `env` argument because the adapter hands `env` to `Astro.locals.cloudflare`, which `src/lib/` never reads;
+  // the manifest records the value so a reader of the snapshot knows which clock painted it.
+  if (TODAY) globalThis[FROZEN_TODAY_FLAG] = TODAY;
 
   const ctx = { waitUntil: (p) => Promise.resolve(p) };
   mkdirSync(OUT, { recursive: true });

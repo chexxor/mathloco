@@ -274,6 +274,14 @@ const DEPLOY = [
   { name: 'render:snapshot', desc: 'render every route the Worker serves into an auditable snapshot (.design/rendered) - the pages the build does not emit', needs: ['build'] },
   { name: 'check:render-snapshot', desc: 'the snapshot exists, covers every route the build did NOT emit, is stamped from the artifact on disk, is real HTML, and is not inside dist/client (ADR-0012, D512)', needs: ['render:snapshot'] },
   { name: 'check:render-snapshot:selftest', desc: 'the snapshot gate can still fail (6 plantings: a route the build did not emit with no snapshot; a snapshot stamped before the build; a snapshot file that is empty or not HTML; a snapshot written INSIDE dist/client; a manifest whose route list stopped parsing; a manifest with a non-200 render - plus the shipped snapshot as the clean control)', needs: ['check:render-snapshot'] },
+  // MS50 (S130, D514): the state a calendar running out produces. `check:schedule-window` proves the page prints
+  // exactly the rows the window rule lists; it cannot prove that a page with NOTHING to print still says
+  // something. Reads the rendered pages, so it needs the snapshot; the selftest renders the all-past artifact
+  // itself with the frozen clock (`render-snapshot.mjs --today 2027-01-01` -> `frozenToday()` in
+  // src/lib/event-window.mjs), so every planting is a mutation of a real page rather than a paraphrase.
+  // Cost @measured 2026-11-30 by these steps (Linux native, Node 24.22.1): 0.1s gate, 2.3s selftest (one render).
+  { name: 'check:empty-window', desc: 'when the window holds no date, / and /dates say so and paint both standing group exits at one weight; no upcoming surface prints a date behind today (MS50, S130, D514)', needs: ['render:snapshot'] },
+  { name: 'check:empty-window:selftest', desc: 'the empty-window gate can still fail (11 cases: 2 clean controls off the real all-past render, and 9 plantings - exits deleted, one exit demoted to prose, one exit made primary, the block declaration stripped, the notice deleted, a date inside the notice, a row behind the clock, the notice painted while a date is ahead)', needs: ['check:empty-window'] },
   // dist/ exists only after `build`, and both of these read the artifact rather than the source.
   // The built half of the topic-archive gate (S089, D465): the source half cannot see what the prerenderer
   // emitted, and the component is the thing that can put an evidence date, a channel name or a snowflake into

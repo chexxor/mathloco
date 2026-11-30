@@ -1,0 +1,265 @@
+#!/usr/bin/env node
+/**
+ * check:empty-window — when no date is ahead, the page says so and points at the two groups that announce one.
+ *
+ *   npm run check:empty-window                  # the artifact as it ships, on today's clock
+ *   npm run check:empty-window:selftest         # plant each defect, require each to FAIL (D282)
+ *   node scripts/check-empty-window.mjs --dist dist/client [--data data/events.json] [--today 2027-01-01]
+ *
+ * Why this gate exists (MS50, S130, D514, docs/adr/0012-request-time-window.md — see the ADR's own file for
+ * the record). `/` and `/dates` compute their window at request time, so the state MS50 was designed for —
+ * every held date behind today — is not a thing anyone can wait for. `check:schedule-window` already proves
+ * the page prints exactly the rows the window rule lists; it cannot prove the opposite half, that a page with
+ * NOTHING to print still says something. A calendar running out is a guaranteed condition of an
+ * upcoming-only feed (D238), and before MS50 the hero painted `{nextMeeting && …}`: nothing. Silence is not a
+ * state, and a visitor cannot tell "the club has no date" from "this page broke" (record 0010).
+ *
+ * What it fails on, each named with the fix:
+ *   FAIL  past-date-painted — an upcoming surface prints a `data-date` (or a `<time datetime>`) that is
+ *         already behind today. This is MS50's raw material: the defect the milestone was named for.
+ *   FAIL  empty-window-silent — the window is empty and the page paints no `data-surface="no-next-meeting"`.
+ *   FAIL  notice-contradicts-the-window — the notice is painted while the window DOES hold a date: the page
+ *         says "no date is on the calendar" over a calendar that has one.
+ *   FAIL  exit-missing — the notice paints fewer platform exits than `standingExits()` returns. The pair is
+ *         the state's only action; a notice that explains "join either group" and links one of them is a
+ *         ranking, which is the defect the operator named on 2026-11-28 (MS49 ask 1, S128).
+ *   FAIL  exit-not-control — an exit anchor carries no control treatment (`rounded-control`, `inset-shadow-*`
+ *         or `data-control`), so it is prose wearing a link, not the action the state asks for.
+ *   FAIL  exit-weights-differ — the two exits are not the same `data-control` value. One weight, two
+ *         platforms: the operator's ruling against preferring one over the other.
+ *   FAIL  exit-undeclared — an exit's `data-cta` is not in the `data-cta-block` its own notice declares
+ *         (`check:cta-context`'s rule, read here on the state this gate owns).
+ *   FAIL  notice-prints-a-date — a `data-date` inside the block whose whole meaning is "nothing ahead".
+ *
+ * The frozen clock (MS50, S130): `scripts/render-snapshot.mjs --today` sets `globalThis.__FROZEN_TODAY`, which
+ * `todayInZone()` in `src/lib/event-window.mjs` reads. That is how this gate can audit an all-past artifact
+ * without waiting for one, and how its selftest can plant the state rather than assert it. The flag is inert in
+ * production: nothing in the deployed Worker sets it, and `render:snapshot` is a dev instrument.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow, todayInZone } from '../src/lib/event-window.mjs';
+import { pageFile, servedRoutes } from '../design/emitted-routes.mjs';
+import { standingExits } from '../src/lib/rsvp.mjs';
+
+const args = process.argv.slice(2);
+const selftest = args.includes('--selftest');
+const argOne = (flag, dflt) => {
+  const i = args.indexOf(flag);
+  return i < 0 ? dflt : args[i + 1];
+};
+
+const DIST_DIR = resolve(argOne('--dist', 'dist/client'));
+const LOCAL_DIR = 'src/content.local';
+const HANDLE = 'data-surface="no-next-meeting"';
+
+/** The snapshot as the build saw it: the tracked file, then the gitignored overlays in filename order.
+ *  (The same read `check:schedule-window` performs; a gate that checked only the tracked file would disagree
+ *  with a review build made over an overlay.) */
+const readSnapshot = (trackedPath) => {
+  let snap = JSON.parse(readFileSync(resolve(trackedPath), 'utf8'));
+  const overlaid = [];
+  if (existsSync(resolve(LOCAL_DIR))) {
+    for (const f of readdirSync(resolve(LOCAL_DIR)).filter((n) => /^events-.*\.json$/.test(n)).sort()) {
+      snap = { ...snap, ...JSON.parse(readFileSync(resolve(LOCAL_DIR, f), 'utf8')) };
+      overlaid.push(f);
+    }
+  }
+  return { snap, overlaid };
+};
+
+/** Every date the artifact prints as a machine-readable handle, with the handle that carried it. */
+const printedDateHandles = (html) => [
+  ...[...html.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"/g)].map((m) => ({ date: m[1], via: 'data-date' })),
+  ...[...html.matchAll(/<time[^>]*datetime="(\d{4}-\d{2}-\d{2})"/g)].map((m) => ({ date: m[1], via: 'time datetime' })),
+];
+
+/** The span of the notice block, from its handle to the element that closes it. A depth walk rather than a
+ *  regex, because the block contains nested divs and a regex over `</div>` stops at the ring. */
+function noticeSpan(html) {
+  const at = html.indexOf(HANDLE);
+  if (at < 0) return null;
+  const start = html.lastIndexOf('<', at);   // the opening tag itself, so the walk's depth starts at 1
+  let depth = 0;
+  for (let i = start; i < html.length; i++) {
+    if (html.startsWith('<div', i)) depth++;
+    else if (html.startsWith('</div>', i)) {
+      depth--;
+      if (depth === 0) return { open: start, close: i + 6, text: html.slice(start, i + 6) };
+    }
+  }
+  return null;
+}
+
+const controlWeight = (attrs) =>
+  /rounded-control|inset-shadow-/.test(attrs) || /\bdata-control\s*=/.test(attrs);
+
+/**
+ * The rules, against one page. Pure, so the selftest can plant each defect in a string.
+ * @param {string} html  the page as rendered
+ * @param {object} plan  scheduleWindow's answer for this snapshot and clock
+ * @param {string} today the clock the page was rendered with
+ * @param {string} page  the route, for the finding's address
+ */
+export function verdict(html, plan, today, page) {
+  const fails = [];
+  const notice = noticeSpan(html);
+  const windowEmpty = plan.shown.length === 0;
+
+  // 1. The raw defect MS50 was named for: a date behind today, printed as though it were ahead.
+  for (const h of printedDateHandles(html)) {
+    if (h.date < today) {
+      fails.push(`past-date-painted: ${page} prints ${h.date} via ${h.via}, which is behind ${today}`);
+    }
+  }
+
+  // 2. The state itself.
+  if (windowEmpty && !notice) {
+    fails.push(`empty-window-silent: the window holds no date (${today} + ${HORIZON_WEEKS} weeks = ${plan.horizonEnd}, cap ${MAX_ROWS}, ${plan.total} open date(s) in the snapshot) and ${page} paints no ${HANDLE}`);
+  }
+  if (!windowEmpty && notice) {
+    fails.push(`notice-contradicts-the-window: ${page} paints ${HANDLE} while the window holds ${plan.shown.length} date(s), first ${plan.shown.map((r) => r.date ?? r.start).join(', ')}`);
+  }
+  if (!notice) return fails;
+
+  // 3. A "nothing ahead" block cannot print a date.
+  for (const h of printedDateHandles(notice.text)) {
+    fails.push(`notice-prints-a-date: the block declaring "no date ahead" on ${page} carries ${h.date} via ${h.via}`);
+  }
+
+  // 4-6. The exits: both platforms, both control-weighted, both at the same weight.
+  const want = standingExits(CONFIG_URLS);
+  // Only the platform exits are this gate's business. The notice also carries an inline chat path, which is
+  // deliberately prose-weight (DESIGN.md prices an in-sentence path at its 24px line; D139 retired the 40px
+  // step for buttons), and `check:cta-context` already audits every anchor's declared block.
+  const platformCtas = want.map((e) => e.cta).join('|');
+  const anchors = [...notice.text.matchAll(new RegExp(`<a\\b[^>]*\\bdata-cta="(?:${platformCtas})"[^>]*>`, 'g'))].map((m) => m[0]);
+  const ctaBlock = (notice.text.match(/data-cta-block="([^"]*)"/) ?? [])[1] ?? '';
+  const seen = new Set();
+  for (const a of anchors) {
+    const cta = (a.match(/data-cta="([^"]*)"/) ?? [])[1];
+    seen.add(cta);
+    if (!controlWeight(a)) {
+      fails.push(`exit-not-control: ${page}'s notice links ${cta} as prose, not as a control (no rounded-control, inset-shadow-* or data-control)`);
+    }
+    if (!ctaBlock.split(/\s+/).includes(cta)) {
+      fails.push(`exit-undeclared: ${page}'s notice declares data-cta-block="${ctaBlock}" and then paints ${cta} (check:cta-context's rule, on the state this gate owns)`);
+    }
+  }
+  for (const e of want) {
+    if (!seen.has(e.cta)) {
+      fails.push(`exit-missing: ${page}'s empty-window state paints ${seen.size} of ${want.length} standing exits; ${e.platform} (${e.cta}, ${e.href}) is absent — the notice says "join either one" and offers one`);
+    }
+  }
+  const weights = anchors
+    .filter((a) => /data-cta="(meetup-group|facebook-group)"/.test(a))
+    .map((a) => (a.match(/data-control="([^"]*)"/) ?? [null, 'none'])[1]);
+  if (new Set(weights).size > 1) {
+    fails.push(`exit-weights-differ: ${page}'s two group exits are ${weights.join(' / ')}; one weight for two platforms (MS49 ask 1, S128)`);
+  }
+  return fails;
+}
+
+const CONFIG_URLS = JSON.parse(readFileSync(resolve('src/config.json'), 'utf8')).URLs ?? {};
+
+/* ---------------------------------------------------------------- the live check -------------------------------- */
+if (!selftest) {
+  const trackedPath = argOne('--data', 'data/events.json');
+  if (!existsSync(resolve(trackedPath))) {
+    console.error(`check:empty-window: ${trackedPath} missing — the snapshot the window rule reads is not in the tree`);
+    process.exit(1);
+  }
+  const { snap, overlaid } = readSnapshot(trackedPath);
+  const today = argOne('--today', todayInZone(snap.calendar?.timezone ?? 'America/Chicago'));
+  const plan = scheduleWindow(snap.events ?? [], today);
+
+  const pages = [];
+  for (const route of servedRoutes(DIST_DIR)) {
+    if (route !== '/' && route !== '/dates') continue;
+    const f = pageFile(route, DIST_DIR);
+    if (!f) {
+      console.error(`check:empty-window: no page for ${route} (neither an emitted file nor a render snapshot) — run npm run render:snapshot`);
+      process.exit(1);
+    }
+    pages.push({ route, html: readFileSync(f, 'utf8') });
+  }
+  if (!pages.length) {
+    console.error('check:empty-window: neither / nor /dates is readable from the artifact');
+    process.exit(1);
+  }
+
+  const fails = pages.flatMap((p) => verdict(p.html, plan, today, p.route));
+  if (overlaid.length) {
+    console.log(`note  the built pages were built over an overlay: ${overlaid.join(', ')} (gitignored, src/content.local/)`);
+  }
+  if (fails.length) {
+    for (const f of fails) console.log(`FAIL  ${f}`);
+    console.log(`check:empty-window: ${fails.length} failure(s) — ${today}: window shows ${plan.shown.length} of ${plan.total} open dates (horizon ${plan.horizonEnd}, cap ${MAX_ROWS}, hidden ${plan.hiddenHorizon} past it / ${plan.hiddenCap} inside it); the notice handle is ${pages.some((p) => p.html.includes(HANDLE)) ? 'painted' : 'absent'}`);
+    process.exit(1);
+  }
+  console.log(
+    `ok    ${pages.map((p) => p.route).join(' and ')} on ${today}: ${plan.shown.length} date(s) ahead ` +
+    `(${plan.shown.map((r) => r.date ?? r.start).join(', ') || 'none'}), ${plan.total} open in the snapshot — ` +
+    `${plan.shown.length ? 'the dated surfaces carry them' : 'the empty-window notice paints with ' + standingExits(CONFIG_URLS).length + ' standing exits'}`,
+  );
+  process.exit(0);
+}
+
+/* ---------------------------------------------------------------- the selftest (D282, D118) ------------------- */
+// Every planting is a real mutation of the page the frozen render actually produced, so the gate is shown to
+// go red on the artifact the state exists for, not on a paraphrase of it.
+if (selftest) {
+  const TODAY = '2027-01-01';
+  const rows = JSON.parse(readFileSync(resolve('data/events.json'), 'utf8')).events ?? [];
+  const plan = scheduleWindow(rows, TODAY);
+  if (plan.shown.length) {
+    console.error(`check:empty-window:selftest: the fixture clock ${TODAY} still has ${plan.shown.length} date(s) ahead of it — the frozen render would not be in the state the gate is testing`);
+    process.exit(1);
+  }
+
+  // Render the all-past artifact for real. `render:snapshot` refuses a stale dist, so the build in the runner's
+  // own schedule is the one being frozen, and `.design/` is gitignored scratch (design/README.md).
+  const out = resolve('.design/rendered-past-selftest');
+  const render = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', TODAY, '--out', out, '--quiet'], { capture: true, text: true });
+  if (render.status !== 0) {
+    console.error(`check:empty-window:selftest: could not render the all-past snapshot (exit ${render.status}): ${render.stderr || render.stdout}`);
+    process.exit(1);
+  }
+  const realPage = (route) => readFileSync(join(out, route === '/' ? 'index.html' : `${route.replace(/^\//, '')}.html`), 'utf8');
+
+  const hero = realPage('/');
+  const dates = realPage('/dates');
+
+  const strip = (html, needle) => html.replace(needle, '');
+  const cases = [
+    { name: 'clean control — the real all-past render', html: hero, expect: 'clean' },
+    { name: 'clean control — /dates in the same state', html: dates, expect: 'clean' },
+    { name: 'all dates past, no platform exit at all', html: strip(hero, /<div class="mt-4 flex flex-wrap gap-2">[\s\S]*?<\/div>\s*(?=<\/div>)/), expect: 'exit-missing' },
+    { name: 'the Facebook exit deleted', html: hero.replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/, ''), expect: 'exit-missing' },
+    { name: 'the Meetup exit kept, its sibling demoted to prose', html: hero.replace(/data-cta="facebook-group"\s+data-control="secondary"\s+class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink[^"]*"/, 'data-cta="facebook-group" class="text-ink underline"'), expect: 'exit-not-control' },
+    { name: 'one exit made primary, the other left secondary — a ranking', html: hero.replace('data-cta="meetup-group" data-control="secondary"', 'data-cta="meetup-group" data-control="primary"'), expect: 'exit-weights-differ' },
+    { name: 'the notice loses its block declaration', html: strip(hero, ' data-cta-block="meetup-group facebook-group"'), expect: 'exit-undeclared' },
+    { name: 'the empty-window block is deleted outright', html: strip(hero, /<div data-surface="no-next-meeting"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/), expect: 'empty-window-silent' },
+    { name: 'a past date painted on the page in the same state', html: hero.replace('data-surface="no-next-meeting"', 'data-surface="no-next-meeting" data-date="2026-12-12"'), expect: 'notice-prints-a-date' },
+    { name: 'a row printed behind the clock', html: dates.replace('<section class="bg-paper py-8"', '<section class="bg-paper py-8" data-surface="row" data-date="2026-11-07"'), expect: 'past-date-painted' },
+    { name: 'the notice painted while a date is ahead (the contradiction)', html: hero, plan: scheduleWindow(rows, '2026-12-01'), expect: 'notice-contradicts-the-window' },
+  ];
+
+  let bad = 0;
+  for (const c of cases) {
+    const fails = verdict(c.html, c.plan ?? plan, TODAY, c.name.includes('/dates') ? '/dates' : '/');
+    if (c.expect === 'clean') {
+      if (fails.length) { bad++; console.log(`FAIL  ${c.name} is the clean control but the gate says: ${fails[0]}`); }
+      else console.log(`ok    ${c.name}`);
+    } else if (!fails.length) {
+      bad++; console.log(`FAIL  planting "${c.name}" produced NO failure — the gate cannot go red there`);
+    } else if (!fails.some((f) => f.startsWith(c.expect))) {
+      bad++; console.log(`FAIL  planting "${c.name}" failed, but not for the named reason: ${fails[0]} (wanted ${c.expect})`);
+    } else {
+      console.log(`ok    planting "${c.name}" -> ${fails.find((f) => f.startsWith(c.expect))}`);
+    }
+  }
+  console.log(`check:empty-window selftest — ${cases.length} cases, ${bad} wrong (clock ${TODAY}, ${plan.total} open date(s) in the snapshot, ${plan.shown.length} ahead)`);
+  process.exit(bad ? 1 : 0);
+}

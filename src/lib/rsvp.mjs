@@ -357,6 +357,29 @@ export const splitPaths = (paths, urls = {}) => {
   };
 };
 
+/**
+ * The club-wide group exits a page that has **no date to print** points at (MS50, S130, D514).
+ *
+ * Why this is a function and not two hand-written anchors: `RSVP_PLATFORMS` is the list of platforms the club
+ * takes a registration on, and `ctaIdFor()` is the registry's own name for each one's standing group. A surface
+ * that types its own `href` and its own label is a surface that can drift from the resolver while every gate
+ * watching the resolver stays green — D264's defect class, and the reason the hero card takes its exits from
+ * `splitPaths()` rather than writing them.
+ *
+ * Order is `RSVP_PLATFORMS`' order (Meetup, Facebook) because that is the order the rows use, not a ranking:
+ * the pair is painted at one weight by the surfaces that paint it, and the operator's ruling on platform
+ * preference (MS49 ask 1, S128) is that a page may not name one platform as the recommended one.
+ */
+export const standingExits = (urls = {}) =>
+  Object.entries(LINK_KEYS)
+    .filter(([platformKey, urlKey]) => RSVP_PLATFORMS.includes(PLATFORMS[platformKey]) && urls?.[urlKey])
+    .map(([platformKey, urlKey]) => ({
+      platform: PLATFORMS[platformKey],
+      href: urls[urlKey],
+      cta: ctaIdFor(PLATFORMS[platformKey], false),
+      label: `Join the ${PLATFORMS[platformKey]} group`,
+    }));
+
 /** The URL a **subscriber's** calendar should carry for this row (D398): the club's own page for the date when
  *  the snapshot holds exactly one open page at the row's hour, and null when it does not. Null means "we do
  *  not have a page of our own for this row", and the caller keeps the source's page rather than inventing one

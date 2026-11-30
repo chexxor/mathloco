@@ -97,6 +97,11 @@
       "status": "Nothing scheduled",
       "title": "No date is on the calendar yet.",
       "body": "Dates are set in the club's Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
+  "platformLine": {
+   "value": "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+   "source": "MS50 (S130, D514). The two platforms are the ones `RSVP_PLATFORMS` in src/lib/rsvp.mjs names (Meetup and Facebook, MS49 ask 1, S021/D280), and the two URLs are the ones src/config.json declares with dated stamps: `meetupGroup` answered 200 @verified 2026-11-10, `facebookGroup` is operator-confirmed @confirmed 2026-11-11 and is probe-blind (PROBE_BLIND_KEYS). Written as a slot so the author can re-word it without touching a component (the D381 mechanism).",
+   "asOf": "2026-11-30"
+  },
       "venueLine": {
         "value": "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities.",
         "source": "operator, 2026-11-03 - the venues are in `venues.names`",

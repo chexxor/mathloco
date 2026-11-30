@@ -10,6 +10,9 @@ import {
 // can compare it against the same rule rather than a copy of it (D238).
 import { todayIn, snapshot } from '../lib/events.mjs';
 import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow } from '../lib/event-window.mjs';
+// MS50 (S130, D514): the empty-window state's exits come from the resolver's own platform list, not from two
+// hand-typed anchors, so the notice cannot paint a platform `src/lib/rsvp.mjs` does not know (D264).
+import { standingExits } from '../lib/rsvp.mjs';
 import type { UpcomingItem } from '../lib/content.ts';
 // Round-7 review (2026-11-18), `/dates`/Remove: the reach sentence leaves the page (D431), so the page no longer
 // computes a file window. `feedWindow`, `publishableRows` and `windowSentence` keep exactly one consumer each -
@@ -201,6 +204,11 @@ const zoneStarts = (() => {
 // hosts a directions link could name).
 const empty = content.schedule?.empty;
 const venueLine = value(empty?.venueLine);
+// MS50 (S130, D514): the sentence that names the two groups the club posts dates to, and the pair of controls
+// under the notice. Both are derived from the resolver and the config, so the notice and the exit band cannot
+// disagree about which platforms exist (D264).
+const platformLine = value(empty?.platformLine);
+const emptyExits = standingExits(config.URLs);
 // The status word distinguishes "nothing scheduled" from "we have not wired the calendar yet" — the first
 // is a fact about the club, the second is a fact about this page, and only the first may be stated as the
 // club's. With no source configured the block says what the page knows: dates live on Meetup.
@@ -339,11 +347,15 @@ const lede = compact
   // answer is, instead of what the answer is, has not answered (the brief's own words). The answer now lives
   // above the fold, in `HeroSection.astro`, computed from the same window call the nav chip makes; the band
   // keeps its two quiet paths, because "there is more" and "here is the file" are still this band's job.
-  // Null with rows, so the <p> renders nothing rather than an empty paragraph; the empty-state branch keeps its
-  // own sentence, which is a claim about a calendar with no dates in it.
-  ? (items.length
-      ? null
-      : 'The club\u2019s dates come from its own calendar.')
+  // Null with rows, so the <p> renders nothing rather than an empty paragraph.
+  // MS50 (S130, D514): the band prints no lede in EITHER state. Its empty-state sentence — "The club's dates come
+  // from its own calendar" — painted only when the window held nothing, and by then the hero above it had already
+  // stated that no date is ahead, in the notice grammar `check:render` measures and `check:empty-window` proves.
+  // A sentence about a calendar this page shows no dates of, sitting beside a notice that says the same thing, is
+  // the duplication the operator refused on 2026-11-28 (MS49 ask 2, S128), and `design/section-scope.json` cannot
+  // register a paragraph that exists in one state and not the other without making the region's row stale in the
+  // state that ships (R1). One answer per page: the hero on `/`, the notice on `/dates`.
+  ? null
   : // Round-6 review, `/dates`/Add: the rhythm is the page's opening line, because this is the page a planner
     // lands on. It is generated from the rows below it (D383), so it is the same sentence the hero prints, on a
     // different page - `check:content`'s near-duplicate rule is per built file, so two pages saying one generated
@@ -380,23 +392,30 @@ const lede = compact
     </div>
 
     <div class="mt-6">
-      {items.length === 0 && (
+      {/* MS50 (S130, D514): the notice is painted on the page of record only. The homepage now carries the
+          same state in its own answer block (`HeroSection.astro`'s `data-surface="no-next-meeting"`), and a
+          page that states "no date is ahead" twice, in two boxes, with two Meetup buttons, is the duplication
+          the operator refused on 2026-11-28 (MS49 ask 2, S128) — the band's lede was deleted for the same
+          reason on 2026-11-15 (D340). The compact band keeps its lede, its "How it works" card and its join
+          machinery; the answer lives in the hero. */}
+      {!compact && items.length === 0 && (
         // The chosen empty state (round 7, option A) in the shipped notice grammar: status word, `--lede`
-        // title, two-line body, the dated line, then the paths out. One copy of this block for both widths:
-        // an empty calendar is empty on either surface, and the two paths out (Meetup, the chat) are the
-        // whole answer on both. `min-h-20` is not needed: this block is prerendered at its full height, so
-        // there is no arrival to shift the page.
+        // title, body, the dated line, then the paths out. `min-h-20` is not needed: this block is prerendered
+        // at its full height, so there is no arrival to shift the page.
         //
         // One boundary (operator ruling, 2026-11-03): the ring is the notice's edge and the only edge in it,
         // so the paths out sit BELOW the box rather than inside it. `role="status"` is what makes that block
         // measurable — `check:render` holds it to the notice grammar (no fill, 1px ring at the ratified
         // contrast, 48px+) and fails any filled or ringed action that ever moves back inside. Before this
         // change the primary button sat inside the ring: one box, two edges.
-        <div class="max-w-measure" data-cta-block="meetup-group chat-page">
+        <div class="max-w-measure" data-surface="no-next-meeting" data-cta-block="meetup-group facebook-group chat-page">
           <div role="status" class="inset-shadow-rule rounded-control px-4 py-6">
             <p class="text-label font-medium text-ink-3">{status}</p>
             <h3 class="mt-1 text-lede font-bold text-ink font-body">{emptyTitle}</h3>
             <p class="mt-2 text-body leading-prose text-ink-2 font-body">{emptyBody}</p>
+            {/* MS50 (S130, D514): the line that names both groups, so the two controls below are explained by
+                the block that declares them (`scripts/check-cta-context.mjs` reads this block, not the label). */}
+            {platformLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{platformLine}</p>}
             {venueLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{venueLine}</p>}
             {/* D306: an empty calendar still renders this block on both widths, so it must not print a date either -
                 that was the 2026-11-14 audit's third finding (with no open date, `/` would have painted "built Nov 14,
@@ -407,28 +426,28 @@ const lede = compact
                 `/` and lists `/schedule` as the one surface that may carry one. */}
             <p class="mt-2 text-label text-ink-3 tabular-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
           </div>
-          {/* The primary button belongs to the band, and the compact band has one below with the chat path
-              beside it. Printing it in the notice too would put two `data-control="primary"` controls in one
-              section — the gate measures each at 48px, but a band with two primaries has no primary. */}
-          {!compact && (
-            <div class="mt-4">
-              {/* MS41 (S090): an action the build can paint when the calendar is empty. It carries its registry id,
-                  and the notice it stands in declares itself the context (`data-cta-block` below). Its label now
-                  says what it is a join to - the club's standing **group** - which is the same words `signUpPaths()`
-                  and `check:join-page` already use, and the `/join` form of the group URL is the resolver's own
-                  "this date has no page yet" address (`joinUrl()`), so the id and the href agree (D361's two tiers). */}
+          {/* MS50 (S130, D514) replaced the single primary here with the two group exits at one weight.
+             The old block painted one `data-control="primary"` button to Meetup's `/join` form and nothing for
+             Facebook — a ranking wearing a button, which is the defect the operator named on 2026-11-28 (MS49
+             ask 1: "why is there no button for 'Join the Facebook Group'? ... we don't want to prefer one over
+             another"). Both exits are `secondary`, carry the identical class list, come from `standingExits()`
+             (so the href is the stamped `src/config.json` URL and the id is the registry's own name for that
+             destination), and address the group root rather than the `/join` form — the form D346 deleted from
+             every page and left only inside `joinUrl()` for a date that has no page. With no date printed, the
+             notice has no date's page to point at, so the root is the honest address.
+             The pair sits BELOW the ring, not inside it (operator ruling, 2026-11-03): one box, one edge. */}
+          <div class="mt-4 flex flex-wrap gap-2">
+            {emptyExits.map((e) => (
               <a
-                href={`${config.URLs.meetupGroup}/join`}
+                href={e.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cta="meetup-group"
-                data-control="primary"
-                class="inline-flex items-center justify-center px-8 py-4 rounded-control text-label font-semibold text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
-              >
-                Join the Meetup group<span class="sr-only">{newTabQualifier('Join the Meetup group', PLATFORMS.meetup)}</span>
-              </a>
-            </div>
-          )}
+                data-cta={e.cta}
+                data-control="secondary"
+                class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+              >{e.label}<span class="sr-only">{newTabQualifier(e.label, e.platform)}</span></a>
+            ))}
+          </div>
           <p class="mt-2 text-body leading-prose text-ink-2 font-body">
             Want to ask before you come? <a href="/chat" data-cta="chat-page" class="text-ink underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Ask in the chat</a> —
             someone from the club reads it.

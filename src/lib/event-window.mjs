@@ -38,11 +38,39 @@ export const HORIZON_WEEKS = 8;
 export const MAX_ROWS = 8;
 
 /**
+ * The clock a **render** is allowed to be told to use, and nothing else.
+ *
+ * Why it exists (MS50, S130, D514, docs/adr/0012-request-time-date-window.md): `/` and `/dates` now compute
+ * their window at request time, so the state MS50 exists to design — every held date behind today — cannot be
+ * produced by waiting for a calendar to run out. `scripts/render-snapshot.mjs --today 2027-01-01` sets
+ * `globalThis.__FROZEN_TODAY` in its own process before it renders, which is the only way a gate can audit an
+ * all-past artifact, and the only way the empty-window state can have a selftest that plants it (D282: a check
+ * nobody has seen fail is an assertion, not a detector).
+ *
+ * Two things keep it inert where it matters. It is read only by `todayInZone` below, so a frozen clock cannot
+ * reach the `.ics` file's own timestamps or any other date arithmetic; and nothing in the deployed Worker sets
+ * it — `render:snapshot` is a dev instrument and `.design/` is gitignored, so a production process starts with
+ * the flag undefined and `frozenToday()` returns null. A value that is not a bare calendar date is ignored
+ * rather than trusted, so a typo in a probe degrades to the real clock instead of rendering a page whose dates
+ * no rule can check.
+ */
+export const FROZEN_TODAY_FLAG = '__FROZEN_TODAY';
+export const frozenToday = () => {
+  const v = globalThis[FROZEN_TODAY_FLAG];
+  return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+};
+
+/**
  * Today in a named zone, as `YYYY-MM-DD`, from the runtime's tz database — never from the build host's clock
  * settings. The rule and the reason are `events.mjs`'s: the same commit built on a UTC CI runner and on a UTC-6
  * laptop must not disagree about whether tonight's event is still upcoming (D188).
+ *
+ * The frozen clock above is checked first, and the zone is then irrelevant by definition: a snapshot rendered
+ * with `--today` is answering "what does this page show on that date", not "what time is it in Chicago".
  */
 export const todayInZone = (tz) => {
+  const frozen = frozenToday();
+  if (frozen) return frozen;
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' })
     .formatToParts(new Date());
   const get = (k) => parts.find((p) => p.type === k)?.value;

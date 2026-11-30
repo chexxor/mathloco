@@ -147,9 +147,22 @@ export function scopeFindings(pages, scope) {
   for (const { page, html } of pages) {
     const { els, clean } = elements(html);
     const declared = [];
+    const foundRegion = (spec) =>
+      els.find((e) => e.tag === spec.tag && (spec.attrs ?? []).every(([k, v]) => hasAttr(e.attrs, k, v)));
     for (const r of (scope.regions ?? []).filter((x) => x.page === page)) {
-      const hit = els.find((e) => e.tag === r.tag && (r.attrs ?? []).every(([k, v]) => hasAttr(e.attrs, k, v)));
+      const hit = foundRegion(r);
       if (!hit) {
+        // R1-state (MS50, S130, D514): a region can be ABSENT because the page is in a different state, not
+        // because somebody deleted it. The record says so with `state` + `swapWith`: the hero meeting card is
+        // painted when the window has a date in it, and the hero empty-window notice is painted when it does
+        // not. A region the record declares a swap for is only excused when the element it swaps with is
+        // actually on the page — an absent region with no partner present is still R1-region-missing, so the
+        // state mechanism cannot be used to quietly retire a section.
+        const swap = r.swapWith && foundRegion(r.swapWith);
+        if (swap) {
+          info.push({ page, note: `state: "${r.region}" is not painted on ${page}; "${r.swapWith.region ?? 'the swapped region'}" is (${r.state ?? 'declared state'})` });
+          continue;
+        }
         fails.push({
           rule: 'R1-region-missing', page, region: r.region,
           msg: `the record names region "${r.region}" on ${page} as <${r.tag} ${(r.attrs ?? []).map(([k, v]) => `${k}="${v}"`).join(' ')}>, and the artifact has no such element`,
@@ -308,10 +321,66 @@ const LABEL_SCOPE = {
   exemptions: [],
 };
 
+/* MS50 (S130, D514): the state pair. One page paints the dated card or the "no date ahead" notice, never both,
+ * and the record declares BOTH with `swapWith` so neither state is a hole in the coverage. These three fixtures
+ * are what prove the mechanism works in both directions and cannot be used to retire a section quietly. */
+const DATED_PAGE = `
+<main id="main">
+  <div data-surface="next-meeting" data-event-card>
+    <div data-event-rail><time datetime="2026-12-05">Sat, Dec 5, 2026</time></div>
+    <div data-event-copy><p>The next meeting is Saturday at noon.</p></div>
+  </div>
+</main>`;
+const EMPTY_PAGE = `
+<main id="main">
+  <div data-surface="no-next-meeting" data-cta-block="meetup-group facebook-group">
+    <p role="status">No date is on the calendar yet.</p>
+    <p>The club announces every date in its Meetup group and posts it in its Facebook group.</p>
+  </div>
+</main>`;
+const NEITHER_PAGE = `
+<main id="main">
+  <p>Nothing here names a date or its absence.</p>
+</main>`;
+const STATE_SCOPE = {
+  regions: [
+    { page: '/', tag: 'div', attrs: [['data-event-card', null]], region: 'meeting card', subject: 'the next meeting',
+      state: 'the window holds a date', swapWith: { tag: 'div', attrs: [['data-surface', 'no-next-meeting']], region: 'empty-window notice' },
+      rows: [{ needle: 'the next meeting is saturday at noon', about: 'the next meeting' }] },
+    { page: '/', tag: 'div', attrs: [['data-surface', 'no-next-meeting']], region: 'empty-window notice', subject: 'the next meeting',
+      state: 'the window holds nothing', swapWith: { tag: 'div', attrs: [['data-event-card', null]], region: 'meeting card' },
+      rows: [{ needle: 'no date is on the calendar yet', about: 'the next meeting' },
+             { needle: 'announces every date in its meetup group', about: 'the next meeting' }] },
+  ],
+  exemptions: [],
+};
+
 function runSelftest() {
   const cases = [];
   cases.push({ name: 'clean control — the fixed artifact must pass', html: FIXTURE_PAGE, expect: [] });
 
+  cases.push({
+    name: 'R1 state swap: the dated card is painted, the notice is not', rule: '',
+    html: DATED_PAGE, expect: [], scope: STATE_SCOPE,
+  });
+  cases.push({
+    name: 'R1 state swap: the empty-window notice is painted, the card is not', rule: '',
+    html: EMPTY_PAGE, expect: [], scope: STATE_SCOPE,
+  });
+  cases.push({
+    name: 'R1 state swap abused: a declared swap region is missing AND its partner is missing', rule: 'R1-region-missing',
+    html: NEITHER_PAGE, expect: ['R1-region-missing'], scope: STATE_SCOPE,
+  });
+  cases.push({
+    name: 'R1 state swap: a row registered to the state the page IS painting goes stale', rule: 'R1-row-stale',
+    html: EMPTY_PAGE.replace('<p>The club announces every date in its Meetup group and posts it in its Facebook group.</p>', ''),
+    expect: ['R1-row-stale'], scope: STATE_SCOPE,
+  });
+  cases.push({
+    name: 'R1 paragraph unregistered inside the empty-window state', rule: 'R1-paragraph-unregistered',
+    html: EMPTY_PAGE.replace('</div>\n</main>', '<p>A sentence the record has no row for.</p></div>\n</main>'),
+    expect: ['R1-paragraph-unregistered'], scope: STATE_SCOPE,
+  });
   cases.push({
     name: 'R1 paragraph unregistered', rule: 'R1-paragraph-unregistered',
     html: FIXTURE_PAGE.replace('<h2 id="t">Topics</h2>', '<h2 id="t">Topics</h2><p>We also read books about numbers on Tuesdays.</p>'),
@@ -442,7 +511,7 @@ function main() {
   const regions = scope.regions.length;
   const rows = scope.regions.reduce((n, r) => n + (r.rows?.length ?? 0), 0);
   console.log(`section-scope: ${routes.length} built pages, ${regions} recorded regions, ${rows} registered paragraphs`);
-  for (const i of info) console.log(`  ${i.page}: ${i.regions} region(s), ${i.paragraphs} paragraph(s)`);
+  for (const i of info) console.log(i.note ? `  ${i.note}` : `  ${i.page}: ${i.regions} region(s), ${i.paragraphs} paragraph(s)`);
   if (fails.length) {
     for (const f of fails) console.log(`FAIL ${f.rule} [${f.page}${f.region ? ' ' + f.region : ''}] ${f.msg}`);
     console.log(`\n${fails.length} finding(s)`);
