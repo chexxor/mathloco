@@ -133,6 +133,39 @@ derives the groups from `data/discord-threads.json` in one module the gate reads
 into markup (**D173**) — and `check:thread-topics:dist`, `check:copy-contract`, `check:outline` and
 `check:section-scope` are re-derived to hold it (**D479**), each with its own planting (**D282**).
 
+## 6. The answer, and what it cost (added 2026-11-30, after the letter)
+
+**The operator ratified option 1 on 2026-11-30** — three buckets, the one-topic wider-field bucket merged into
+the tools bucket (**D465** answered, recorded as **D522**). That is the ratification MS54's gate required before
+any topic rendered, and it is held as data, not as prose: `data/thread-groups.json` carries
+`ratifiedBy`, `ratifiedOn` and `ratifiedAs`, and `npm run check:thread-groups` reports `ratification-unstated`
+if either field is deleted @measured 2026-11-30 by that gate's selftest (**15 cases, 0 wrong**).
+
+**What shipped.** `src/lib/thread-groups.mjs` derives the groups from that record; `ThreadArchive.astro` prints
+what the module returns; `scripts/check-thread-groups.mjs` re-derives the same groups from the record and the
+signed archive and compares them with the built page (**D238**, **D173**). Three readers, one definition.
+**3 buckets — 13 / 14 / 4 topics, 0 ungrouped, 31 published** @measured 2026-11-30 by `npm run check:thread-groups`.
+A published topic the record places in no bucket is **not dropped**: it renders last, ungrouped, and the gate
+fails the ship step (**D461** — a signed topic publishes).
+
+**The pixel price, measured before shipping rather than after.** Same probe on the grouped build and on the
+build with the grouping reverted @measured 2026-11-30 by
+`node design/grill/dist-measure.mjs dist/client /chat design/grill/bucket-heads-measure.js 390 844` (Linux native,
+Firefox headless):
+
+| viewport | page, flat | page, grouped | cost | topic rows unchanged |
+|---|---|---|---|---|
+| 390x844 | 3,302px | 3,574px | **+272px** (8.2%) | 1,848px |
+| 1240x1400 | 2,458px | 2,670px | **+212px** (8.6%) | 1,185.5px |
+
+Every extra pixel is a heading, a count label or the `mt-8` between groups — the rows themselves did not move.
+At 390 the third heading wraps to two lines (56px) where the other two take 28px each; shortening it to
+"Tools and communities" would save 28px, which is a copy decision the operator can make in one edit to
+`data/thread-groups.json` — the gate reads the name from the record, so no component change is needed.
+
+**What this section does not settle:** option 5 (a gloss or a destination per topic), which round 4 says is the
+half that answers 49 of the 103 questions, and which still needs a ruling before it can be built (**D461**).
+
 **What this document does not decide:** the bucket names themselves (yours, **D465**); the Facebook
 hue (**D101**); the age-form stamp, refused (**D431**); the calendar/publisher clock, parked
 (**D475**); `/past` items 2 and 3 (`docs/past-surface-plan-2026-11-30.md`); the merge and every push

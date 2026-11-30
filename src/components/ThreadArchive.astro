@@ -56,12 +56,17 @@
  * `dist/client/chat/index.html`; the only island on `/chat` is still `DiscordSummary.svelte`.
  */
 import archive from '../../data/discord-threads.json';
+import grouping from '../../data/thread-groups.json';
 import { publishedThreads } from '../lib/threads-view.mjs';
+import { threadGroups } from '../lib/thread-groups.mjs';
 import ThreadFigure from './ThreadFigure.astro';
 import { countWord } from '../lib/content.ts';
 
 /** The only view the pages are allowed to take: signed topics, `{ id, topic }`, sorted, frozen (**D461**). */
 const topics = publishedThreads(archive);
+/** The grouping, derived by one module from `data/thread-groups.json` (**MS54**, **D465**, **D522**). This component
+ *  does not decide the buckets; it prints what `threadGroups()` returns. */
+const { groups, ungrouped } = threadGroups(archive, grouping);
 ---
 
 {topics.length > 0 && (
@@ -75,16 +80,52 @@ const topics = publishedThreads(archive);
     <p class="text-lede leading-prose text-ink-2 mb-6 font-body">
       {countWord(topics.length)} threads the club is pulling on.
     </p>
-    {/* The rhythm is the ruled one (8px row padding, 32px between columns), unchanged from the section this
+    {/* MS54 (S139, D522): the 31 topics are read in three groups, under headings the operator ratified on
+        2026-11-30 (**D465**). Before this the section was one heading and one flat two-column wall, which is
+        why round 4's fresh readers asked how the list was organised (Q15, Q22) even though the larger complaint
+        was the bare titles themselves. The grouping is derived in `src/lib/thread-groups.mjs` from
+        `data/thread-groups.json` and never typed here (**D173**): a category written in markup is a category
+        nothing checks. `scripts/check-thread-groups.mjs` re-derives the same groups from the data and fails a
+        row painted outside one, a heading the record does not define, or a group whose membership disagrees with
+        the archive (D238). A published topic the record does not place renders last, ungrouped, rather than
+        disappearing: D461 says a signed topic publishes, and a bucket is bookkeeping, not content.
+        The rhythm is the ruled one (8px row padding, 32px between columns), unchanged from the section this
         replaces, and the two columns still start at `md` (768px) because no gate here measures 900 (D269's
         reasoning, applied to a media query). One tone now, not two: the authored list had a label and the
         author's gloss after it, and an archive entry has no gloss — a topic is the club's own title, and adding
         an agent-written gloss to it would put an unreviewed sentence next to a reviewed one. */}
-    <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
-      {topics.map((t) => (
-        <li class="py-2 text-body leading-prose font-body text-ink">{t.topic}</li>
+    <div data-thread-groups>
+      {groups.map((g) => (
+        <div class="mt-8" data-thread-group={g.slug} data-thread-count={g.topics.length} aria-labelledby={`thread-group-${g.slug}`}>
+          {/* h3, not h2: this section's heading is the h2 above, and `check:outline` refuses a ladder that skips a
+             level, so a group head sits one step under it. The count sits OUTSIDE the heading for the same reason
+             MS53's series counts do (S133): a heading whose text carries a number is a section name that changes
+             whenever the archive does, and `design/copy-contract.json` keys its row on heading text. */}
+          <div class="flex flex-wrap items-baseline gap-4 mb-2">
+            <h3 id={`thread-group-${g.slug}`} class="text-lede font-bold text-ink" data-thread-heading={g.name}>
+              {g.name}
+            </h3>
+            <span class="text-label text-ink-3 tabular-nums" data-thread-count-label>{g.topics.length} {g.topics.length === 1 ? 'thread' : 'threads'}</span>
+          </div>
+          <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
+            {g.topics.map((t) => (
+              <li class="py-2 text-body leading-prose font-body text-ink">{t.topic}</li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+      {/* The honest fallback, and it is a red flag rather than a fix: a signed topic the record has not placed is
+          still printed, and `check:thread-groups` reports `topic-without-bucket` on the ship step. */}
+      {ungrouped.length > 0 && (
+        <div class="mt-8" data-thread-group="ungrouped" data-thread-count={ungrouped.length}>
+          <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
+            {ungrouped.map((t) => (
+              <li class="py-2 text-body leading-prose font-body text-ink">{t.topic}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
     <ThreadFigure />
   </section>
 )}

@@ -1,0 +1,62 @@
+{
+  "_rule": "The buckets that head the /chat archive (MS54). One home (D264): the page renders them, src/lib/thread-groups.mjs derives them, and scripts/check-thread-groups.mjs re-derives them from THIS file plus the signed archive - never from the markup it audits (D238). Membership is keyed on the topic id, not the printed name, because the id is what ratification hangs on (check:thread-topics: \"the id churned - ratification would be lost on re-merge\"). A published topic with no bucket is not dropped: it renders last, ungrouped, and the gate goes red on the ship step. Every topic here is one the operator signed on 2026-11-20 in data/discord-threads.json; the buckets are the operator ratification of 2026-11-30 (D465, D522). Evidence dates stay in the archive file and never reach the page (S088).",
+  "schema": 1,
+  "ratifiedBy": "operator",
+  "ratifiedOn": "2026-11-30",
+  "ratifiedAs": "option 1 of docs/chat-buckets-plan-2026-11-30.md: three buckets, the one-topic wider-field bucket merged into the tools bucket",
+  "order": "the order the buckets are listed here is the order the page prints them; it is declared, not derived from the data, so the same archive reads the same way on every visit",
+  "buckets": [
+    {
+      "slug": "open-problems",
+      "name": "Problems the club is working on",
+      "kind": "a question with an answer to find",
+      "topics": [
+        "thr-83db61f52c55",
+        "thr-623da50ceb82",
+        "thr-3222b061031d",
+        "thr-24ee96c0982a",
+        "thr-e692f714215c",
+        "thr-3754e340b656",
+        "thr-a1bc58e0c4c6",
+        "thr-5c11f2d66069",
+        "thr-880627ed7cae",
+        "thr-8a53441cd842",
+        "thr-eca9ef6e08e8",
+        "thr-056a149859af",
+        "thr-6c0cb232483e"
+      ]
+    },
+    {
+      "slug": "ideas-reading",
+      "name": "Ideas the club is reading",
+      "kind": "a body of work the club is going through",
+      "topics": [
+        "thr-13551d2080f7",
+        "thr-1203d8a6564b",
+        "thr-059fc5883574",
+        "thr-e4bc1b37a097",
+        "thr-4aa103a01a1c",
+        "thr-a05b45e85a2e",
+        "thr-6468d5ab5708",
+        "thr-a6d6ab80e79b",
+        "thr-55ff6dfc466d",
+        "thr-b19cb3b3cf86",
+        "thr-e104546f378f",
+        "thr-c9cdbb3ee197",
+        "thr-9334f67162f2",
+        "thr-e6ba63d9bc53"
+      ]
+    },
+    {
+      "slug": "tools-and-communities",
+      "name": "Tools and communities the club is learning",
+      "kind": "something the club is picking up: a tool, or a community",
+      "topics": [
+        "thr-f1ffddadde96",
+        "thr-dffcfe822dae",
+        "thr-7d340610ac6c",
+        "thr-806c421f5275"
+      ]
+    }
+  ]
+}

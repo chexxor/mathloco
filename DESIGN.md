@@ -1591,6 +1591,26 @@ accepted, each with the gate that keeps it true.
   900 with each **410px**, and **592x434** in a single column below the flip @measured 2026-11-15 by
   `node design/whitespace-survey.mjs --routes / --widths 1024 900 768 640 390 320` — the two columns save 161px of
   page height exactly where the read wanted them switched off, and `--breakpoint-900` does not exist in this repo.
+- **A group is a record, not a div** (MS53, MS54, **S133**, **S139**, **D522**). Wherever a page prints a long list
+  under one heading, the list is split into named groups by a **record the gate re-derives**, never by markup a
+  human typed. Two surfaces, one skeleton: `/dates` uses `data-series-groups` → `data-series-group` →
+  `data-series-heading` → `data-series-count-label` (**S133**); `/chat` uses `data-thread-groups` →
+  `data-thread-group` → `data-thread-heading` → `data-thread-count-label` (**S139**). Four rules hold on both:
+  the heading's **text** is the vocabulary the record defines, so a heading nobody ratified cannot reach a page;
+  the **count sits outside the heading** in a sibling `text-label text-ink-3 tabular-nums` span, because a heading
+  whose text carries a number is a section name that changes whenever the data does, and `design/copy-contract.json`
+  keys its row on heading text; the group block declares `aria-labelledby` pointing at that heading; and the
+  detector derives the expected groups from the data, not from the page it audits (**D238**). The heading **tier**
+  is the one place the two differ, and it is a ruling rather than a drift: a `/dates` series label is chrome
+  (`text-label font-semibold uppercase`), because the rows under it are the content; a `/chat` bucket head is
+  `text-lede font-bold` (21.1px / 28px), because the archive's rows are bare topic names and the only thing telling
+  a reader what kind of thing a name is is the heading above it. **What the hierarchy costs**, @measured 2026-11-30
+  by `node design/grill/dist-measure.mjs dist/client /chat design/grill/bucket-heads-measure.js 390 844` (Linux
+  native, Firefox headless), comparing the same probe on the grouped build and on the build with the grouping
+  reverted: page **3,302 → 3,574px** at 390 (**+272px**, 8.2%) and **2,458 → 2,670** at 1240 (**+212px**, 8.6%),
+  with the topic rows themselves unchanged at **1,848px** and **1,185.5px** — every extra pixel is a heading, a
+  count label or the `mt-8` between groups. At 390 the third head, "Tools and communities the club is learning",
+  wraps to **two lines (56px)** where the other two take **28px** each.
 - **A thread's gloss is standing copy, not a duplicate to fold** (round-5 communication read A1, 2026-11-16). The six thread glosses each print twice — the home page's *What we take up* list is the **signpost** and `/chat`'s *What the club is pulling on* list is the **thread** — and both read the one `threads` field in `src/content.json`, so one edit moves both surfaces and neither can drift (same one-home rule as D361's two tiers of link). Cost of the duplication, @measured 2026-11-16 by `node design/communication-price.mjs` (record `design/communication/price.json`, clusters #4–#9 at this artifact): **363 characters, 158 gzip bytes on `/chat`**, per-gloss deltas 29 · 34 · 28 · 25 · 24 · 18 — the probe's figures move when the band's own copy moves (the round quoted 363 characters / 157 gzip, and D366's band clause moved it to 158), so the number comes from the probe, not from this line. `node design/communication-census.mjs` prints those six as clusters of 2 statements across `/` ↔ `/chat`. Folding was refused: option (a) — print the name alone on `/chat` — costs 0 bytes but leaves that page's thread list a bare list of names, and the operator has not accepted that. Kept as **deliberate standing copy**, like D218's provenance pair: 12 statements of 6 facts, and `npm run check:threads` (cap 6, 9 in `content.json`, 6 painted, 3 reachable) is what keeps the two surfaces in step. The measurement that would change the ranking is printed by the census either way: whether `/chat`'s own summaries already re-state a gloss.
 - **A drawing the club owns is drawn, not borrowed** (D323). One figure, `data-line-art`, hairlines only,
   `currentColor`, no fill, under 1200 bytes, `role="img"` with a ≤ 12-word label and a caption. `/chat

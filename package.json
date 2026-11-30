@@ -85,6 +85,8 @@
     "check:threads": "node scripts/check-threads.mjs",
     "check:threads:selftest": "node scripts/check-threads.mjs --selftest",
     "check:thread-topics": "node scripts/check-thread-topics.mjs",
+    "check:thread-groups": "node scripts/check-thread-groups.mjs",
+    "check:thread-groups:selftest": "node scripts/check-thread-groups.mjs --selftest",
     "check:thread-topics:selftest": "node scripts/check-thread-topics.mjs --selftest",
     "check:thread-topics:dist": "node scripts/check-thread-topics.mjs --dist dist/client",
     "check:row-geometry": "node scripts/check-row-geometry.mjs",
