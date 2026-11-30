@@ -50,6 +50,10 @@ const FILES = [
   // pipe invented a sixth cell in an MS40 row and two gates reported it as two different crimes.
   'docs/spec/source-contract.md',
   'docs/spec/event-data-handoff.md',
+  // MS55 (2026-11-30, D520): the /past plan's eight items are a price/gate/decider table, and Route B's
+  // arithmetic is a figure table. A row that loses a cell loses the price or the gate that was supposed to
+  // hold it, and the whole document's job is that no item ships without both.
+  'docs/past-surface-plan-2026-11-30.md',
 ];
 
 // A hardcoded list is honest exactly as long as someone remembers to edit it - and the day it is forgotten,
