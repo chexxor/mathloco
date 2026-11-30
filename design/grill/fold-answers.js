@@ -28,6 +28,7 @@
     { id: 'where', ask: 'where is it', sel: '[data-surface="next-meeting"] p:last-of-type' },
     { id: 'signup', ask: 'how do I sign up', sel: '[data-control="primary"]' },
     { id: 'dates', ask: 'how do I see the other dates', sel: 'a[data-control="secondary"]' },
+    { id: 'navjoin', ask: 'is the join destination in the nav', sel: 'nav a[aria-label="Join"]' },
   ];
 
   const answers = ASKS.map((q) => {
@@ -44,6 +45,30 @@
     };
   });
 
+  // The hero's block, piece by piece (Operator ToDo 44, 2026-11-30): "the Join control is below the fold"
+  // is only actionable if a fix can be priced, so the probe reports what sits BETWEEN the last answer and the
+  // primary control - the notify line, the map exit, each platform exit, the stack anchor - and the measured
+  // gap between the block and the control. Every handle here is one the page already declares (D173); none
+  // is a class this probe invents.
+  const PARTS = [
+    ['notify line', '[data-notify-line]'],
+    ['map exit', '[data-venue-geo]'],
+    ...[...document.querySelectorAll('[data-event-card] [data-rsvp-platform]')].map((el, i) => [`platform exit ${i + 1}`, el]),
+    ['stack anchor', '[data-event-stack]'],
+  ];
+  const parts = PARTS.filter((p) => p[1]).map(([name, selOrEl]) => {
+    const el = typeof selOrEl === 'string' ? document.querySelector(selOrEl) : selOrEl;
+    const b = box(el);
+    return { name, ...b, pastFold: b.top >= FOLD };
+  });
+  const card = document.querySelector('[data-event-card]');
+  const primary = document.querySelector('[data-control="primary"]');
+  const hero = {
+    cardBottom: card ? Math.round(card.getBoundingClientRect().bottom) : null,
+    primary: primary ? { ...box(primary), pastFold: box(primary).top >= FOLD } : null,
+    parts,
+  };
+
   // `done: true` is the harness's report marker: design/grill/page-measure.mjs counts a POST as the report
   // only when the parsed body carries it (line 97, `if (obj && obj.done)`), and otherwise reports
   // "TIMEOUT: the page never posted" about a probe that posted perfectly.
@@ -55,5 +80,6 @@
     answers,
     inFold: answers.filter((a) => a.fullyAboveFold).map((a) => a.id),
     pastFold: answers.filter((a) => !a.fullyAboveFold).map((a) => a.id),
+    hero,
   });
 })();

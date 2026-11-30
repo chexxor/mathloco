@@ -74,6 +74,14 @@ for (const r of out) {
     console.log(`  ${a.ask.padEnd(32)} top ${String(a.top).padStart(5)}  bottom ${String(a.bottom).padStart(5)}  ${a.fullyAboveFold ? 'above the fold' : a.topAboveFold ? 'cut by the fold' : 'PAST THE FOLD'}  "${a.words}"`);
   }
   console.log(`  above the fold: ${r.inFold.join(', ') || '(none)'} — past it: ${r.pastFold.join(', ') || '(none)'}`);
+  if (r.hero && r.hero.primary) {
+    console.log(`  card ends y=${r.hero.cardBottom}; primary control ${r.hero.primary.top}-${r.hero.primary.bottom} (${r.hero.primary.h}px tall) ${r.hero.primary.pastFold ? 'PAST the fold' : 'above it'}`);
+    for (const p of r.hero.parts) {
+      console.log(`    ${p.name.padEnd(16)} ${String(p.top).padStart(5)}-${String(p.bottom).padStart(5)}  ${p.h}px  ${p.pastFold ? 'past' : 'above'}`);
+    }
+    const need = Math.max(0, r.hero.primary.bottom - r.viewport.h);
+    console.log(`    to put the primary control fully above the fold, ${need}px of what sits above it has to go (its top alone is ${Math.max(0, r.hero.primary.top - r.viewport.h)}px past the line)`);
+  }
   if (!worst || r.pastFold.length > worst.pastFold.length) worst = r;
 }
 console.log(`\nworst viewport: ${worst.width}x${worst.height}, ${worst.pastFold.length} of ${worst.answers.length} answers past the fold`);
