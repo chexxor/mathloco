@@ -164,12 +164,19 @@ const ctaBlock = [...exits.map((e) => e.cta), item.geo ? 'venue-map' : null].fil
       name, street and city with commas, so `split(',')[0]` and `venueName()` are the same string by
       construction @measured 2026-11-28 by `npm run check:row-geometry` (0 findings) and
       `node scripts/check-venue-map.mjs` (0 findings). */}
-<li data-surface="row" data-date={item.date} data-cta-block={ctaBlock} data-venue-key={item.venueName ?? undefined}>
+<li data-surface="row" data-date={item.date} data-event-card data-cta-block={ctaBlock} data-venue-key={item.venueName ?? undefined}>
   {/* MS49 (S128, D511): the row's drawing is `EventCard.astro`, the same component the hero card on `/` uses.
      The `<li>` carries the handles the gates read — `data-surface="row"`, `data-date`, `data-venue-key`,
      `data-cta-block` — and the card carries the box, the leaf, the head, the prose and the exits. Splitting
      it this way is what makes the two surfaces consistent: neither can add a line the other does not have,
      because neither writes its own lines any more. The `<li>` is deliberately unstyled: the card is the only
-     keylined box (D220), and a keyline on the list item would be two boundaries for one object (D149-3c). */}
+     keylined box (D220), and a keyline on the list item would be two boundaries for one object (D149-3c).
+     MS56 (S134, D518) adds `data-event-card` to that same `<li>`, so a row answers the question
+     "is this a card?" with the same handle the hero does: `check:card-size` measures every
+     `[data-event-card]` on a page rather than only the homepage's, which is the half of **D507** the hero
+     gate left open — a row's box was priced by `check:row-geometry`'s parts and never by a rect, so a row
+     could grow into a column with twelve gates green. It goes on the `<li>` and not on the card div for the
+     same reason the other handles do: the surface owns the wrapper, and `check:card-parity` already reads
+     `data-event-card` or `data-surface="row"` as the two names of one object. */}
   <EventCard item={item} title={title === null ? (filled(item.title) ? item.title : '') : title} zone={zone} exits={exits} />
 </li>

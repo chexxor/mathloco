@@ -22,6 +22,14 @@
  *                          below every column this site legitimately ships)
  *   R2 card-taller-than-wide  at any width where the card is >= 400px wide it may not be taller than it is
  *                          wide: a block 512 wide and 655 tall is a column, not a card
+ *   R1b copy-zone-missing     every [data-event-card] must declare a [data-event-copy] zone. MS56
+ *                          (S134, D518) widened R1 and R2 from the homepage hero to EVERY card a page paints,
+ *                          which is the half of **D507** the hero gate left open: @measured 2026-11-30 the
+ *                          artifact carried one [data-event-card] (the hero) and three date boxes on /dates
+ *                          that no rect rule ever touched. A rule that measures one card on a site with six
+ *                          is a rule with a coverage hole wearing a number. R1b is the detector for the hole
+ *                          this widening creates: R1 can only count lines in a copy zone, so a card that
+ *                          drops its [data-event-copy] handle silently stops being checkable (D173).
  *   R3 answer-zone-fold  at BOTH fold viewports the rig owns (320x844, the mandatory floor D114, and 390x844,
  *                          the phone the round-4 brief names D340) the ANSWERS must end at least FOLD_HEADROOM
  *                          px above the fold: the visible date (the leaf), the hour sentence and the title
@@ -99,33 +107,44 @@ function measure(dist, route, w, h) {
 function verdict(r, route, w) {
   const f = [];
   if (!r || r.error) { f.push({ rule: 'card-missing', detail: `${route} @${w}: ${r ? r.error : 'no report posted'}` }); return f; }
-  const card = r.card?.box;
-  if (!card) { f.push({ rule: 'card-missing', detail: `${route} @${w}: no .rounded-card inside [data-event-card]` }); return f; }
-
-  // R1 - the prose column. A rail line that will not wrap (shrink-0) inside a max-w-measure card leaves
-  // the copy zone whatever is left; below MIN_CPL characters a "line" is one or two words.
-  for (const p of r.paras ?? []) {
-    if (p.lines > 1 && p.maxChars < MIN_CPL) {
-      f.push({ rule: 'copy-squeeze', detail: `${route} @${w}: copy zone ${r.copy.w}px wide, "${p.text}" wraps to ${p.lines} lines at ${p.maxChars} characters a line (${p.minChars} at the shortest); the rail line needs ${r.rail.neededIfNoWrap}px of a ${card.w - (parseFloat(r.pad) || 0) * 2}px content box. Either stack the zones (flex-col, no shrink-0) or shorten the rail to the leaf's width.` });
+  const cards = r.cards ?? [];
+  if (!cards.length) { f.push({ rule: 'card-missing', detail: `${route} @${w}: the probe found no [data-event-card] on the page - a page a gate cannot find a card on is a page the gate never measured (D507)` }); return f; }
+  for (const c of cards) {
+    const card = c.box;
+    if (!card) { f.push({ rule: 'card-missing', detail: `${route} @${w}: [data-event-card] #${c.i} (${c.surface}${c.date ? ' ' + c.date : ''}) carries the handle but paints no .rounded-card inside it - the handle is on an element with no card (D173)` }); continue; }
+    // R1 - the prose column. A rail line that will not wrap (shrink-0) inside a card leaves the copy zone
+    // whatever is left; below MIN_CPL characters a "line" is one or two words.
+    for (const p of c.paras ?? []) {
+      if (p.lines > 1 && p.maxChars < MIN_CPL) {
+        f.push({ rule: 'copy-squeeze', detail: `${route} @${w}: ${c.surface} card ${card.w}x${card.h}${c.date ? ' (' + c.date + ')' : ''}: copy zone ${c.copy ? c.copy.w + 'px' : 'not declared'} wide, "${p.text}" wraps to ${p.lines} lines at ${p.maxChars} characters a line (${p.minChars} at the shortest); the rail line needs ${c.rail?.neededIfNoWrap ?? 0}px of a ${card.w - (parseFloat(c.pad) || 0) * 2}px content box. Either stack the zones (flex-col, no shrink-0) or shorten the rail to the leaf's width.` });
+      }
+    }
+    // R1b - the copy zone has to exist for R1 to have anything to measure.
+    if (!c.copy) {
+      f.push({ rule: 'copy-zone-missing', detail: `${route} @${w}: the ${c.surface} card (${card.w}x${card.h}) paints no [data-event-copy], so R1 has no prose zone to count lines in - a card whose copy zone is not a declared handle is a card no width rule can check (D173, MS56).` });
+    }
+    // R2 - a wide card that is taller than it is wide is a column.
+    if (card.w >= WIDE_CARD && card.h > card.w) {
+      f.push({ rule: 'card-taller-than-wide', detail: `${route} @${w}: ${c.surface} card box ${card.w} x ${card.h}${c.date ? ' (' + c.date + ')' : ''} - a block wider than ${WIDE_CARD}px must not be taller than it is wide; check how many lines the copy zone is wrapping to (${(c.paras ?? []).map((p) => p.lines).join('/')} lines at ${c.copy?.w ?? 0}px)` });
     }
   }
-  // R2 - a wide card that is taller than it is wide is a column.
-  if (card.w >= WIDE_CARD && card.h > card.w) {
-    f.push({ rule: 'card-taller-than-wide', detail: `${route} @${w}: card box ${card.w} x ${card.h} - a block wider than ${WIDE_CARD}px must not be taller than it is wide; check how many lines the copy zone is wrapping to (${(r.paras ?? []).map((p) => p.lines).join('/')} lines at ${r.copy.w}px)` });
-  }
-  // R3 and R4 - the fold, at every fold viewport this rig owns.
+  // R3 and R4 - the fold, at every fold viewport this rig owns, for the page's answer block. MS56 keeps
+  // these on the hero: R3/R4 ask "what is visible before I scroll", and the third row of a date list is
+  // legitimately below the fold. A page with no declared block reports block: null and stays silent here.
   const fold = FOLDS.find((fd) => fd.w === w);
-  if (fold && r.vh === fold.h) {
+  const block = r.block;
+  if (fold && r.vh === fold.h && block) {
     const maxBelow = fold.h + Math.round(fold.h / OVERRUN_DIVISOR);   // R4's ceiling
-    if (r.answerBottom == null) {
+    const bcard = block.card ?? cards[0].box;
+    if (block.answerBottom == null) {
       f.push({ rule: 'answer-zone-missing', detail: `${route} @${w}x${fold.h}: the probe found no [data-leaf], [data-head], [data-venue-name] or [data-venue-address] inside the card, so R3 has nothing to measure - a card whose answers are not declared handles is a card no gate can check (D173)` });
     } else {
       const bar = fold.h - FOLD_HEADROOM;
-      if (r.answerBottom > bar) {
-        f.push({ rule: 'answer-zone-past-fold', detail: `${route} @${w}x${fold.h}: the answers end at y=${r.answerBottom}, inside the ${bar}px answer bar (${FOLD_HEADROOM}px of clear space under the fold's ${fold.h}px line) - the date leaf ends at ${r.leaf?.bottom ?? 'n/a'}, the head at ${r.head?.bottom ?? 'n/a'}, the address at ${r.venueAddress?.bottom ?? 'n/a'}; the card is ${card.h}px tall and the detail below the answers (map exit + exits band) is ${(r.exits?.bottom ?? card.bottom) - r.answerBottom}px, so the cheapest fix is the shortest detail line, not a deleted answer (S128, D511)` });
+      if (block.answerBottom > bar) {
+        f.push({ rule: 'answer-zone-past-fold', detail: `${route} @${w}x${fold.h}: the answers end at y=${block.answerBottom}, inside the ${bar}px answer bar (${FOLD_HEADROOM}px of clear space under the fold's ${fold.h}px line) - the date leaf ends at ${block.leaf?.bottom ?? 'n/a'}, the head at ${block.head?.bottom ?? 'n/a'}, the address at ${block.venueAddress?.bottom ?? 'n/a'}; the card is ${bcard.h}px tall and the detail below the answers (map exit + exits band) is ${(block.exits?.bottom ?? bcard.bottom) - block.answerBottom}px, so the cheapest fix is the shortest detail line, not a deleted answer (S128, D511)` });
       }
-      if (r.blockBottom > maxBelow) {
-        f.push({ rule: 'fold-overrun', detail: `${route} @${w}x${fold.h}: the meeting block ends at y=${r.blockBottom}, ${r.blockBottom - fold.h}px past the fold - R4 allows ${Math.round(fold.h / OVERRUN_DIVISOR)}px, a sixth of the ${fold.h}px viewport (D511); the card is ${card.h}px tall and the stack line adds ${r.stack?.h ?? 0}px` });
+      if (block.blockBottom > maxBelow) {
+        f.push({ rule: 'fold-overrun', detail: `${route} @${w}x${fold.h}: the meeting block ends at y=${block.blockBottom}, ${block.blockBottom - fold.h}px past the fold - R4 allows ${Math.round(fold.h / OVERRUN_DIVISOR)}px, a sixth of the ${fold.h}px viewport (D511); the card is ${bcard.h}px tall and the stack line adds ${block.stack?.h ?? 0}px` });
       }
     }
   }
@@ -138,7 +157,14 @@ function run(dist, routes, widths = WIDTHS, folds = FOLDS) {
     for (const w of widths) {
       rows.push({ route, w, h: HEIGHT[w], report: measure(dist, route, w, HEIGHT[w]) });
     }
-    for (const fd of folds) rows.push({ route, w: fd.w, h: fd.h, report: measure(dist, route, fd.w, fd.h) });
+    // A fold viewport is only worth a Firefox spawn for a page that declares an answer block. R3 and R4
+    // measure the hero card plus its stack; @measured 2026-11-30 `grep -c 'data-surface="next-meeting"'`
+    // prints 1 for index.html and 0 for dates.html, so measuring /dates at 320x844 and 390x844 would buy no
+    // verdict and cost two spawns per route (the same scoping D507 applied to the plantings).
+    const page = pageFile(route, dist);
+    if (page && readFileSync(page, 'utf8').includes('data-surface="next-meeting"')) {
+      for (const fd of folds) rows.push({ route, w: fd.w, h: fd.h, report: measure(dist, route, fd.w, fd.h) });
+    }
   }
   const findings = rows.flatMap((r) => verdict(r.report, r.route, r.w, r.h));
   return { rows, findings };
@@ -151,16 +177,19 @@ if (!SELFTEST) {
   const { rows, findings } = run(DIST, routes);
   console.log(`check:card-size @ ${routes.join(', ')} at ${WIDTHS.join('/')}, Firefox, Linux native`);
   for (const r of rows) {
-    const c = r.report.card?.box ?? {};
-    const lines = (r.report.paras ?? []).map((p) => `${p.lines}L/${p.maxChars}ch`).join(' ');
-    console.log(`  ${r.route} @ ${r.w}x${r.h}: card ${c.w}x${c.h}  rail ${r.report.rail?.w} (${r.report.rail?.chars} chars)  copy ${r.report.copy?.w}  lines ${lines}  stack ${r.report.stack?.h}  answers end y=${r.report.answerBottom}  block ends y=${r.report.blockBottom}`);
+    console.log(`  ${r.route} @ ${r.w}x${r.h}: ${r.report.cards?.length ?? 0} card(s) painted`);
+    for (const c of r.report.cards ?? []) {
+      const lines = (c.paras ?? []).map((p) => `${p.lines}L/${p.maxChars}ch`).join(' ');
+      console.log(`    ${c.surface}${c.date ? ' ' + c.date : ''}: ${c.box?.w ?? '?'}x${c.box?.h ?? '?'}  copy ${c.copy?.w ?? 'MISSING'}  lines ${lines}  rail ${c.rail?.w} (${c.rail?.chars} chars)`);
+    }
+    if (r.report.block) console.log(`    block: answers end y=${r.report.block.answerBottom}  block ends y=${r.report.block.blockBottom}  stack ${r.report.block.stack?.h}`);
   }
   if (findings.length) {
     console.log(`FAIL ${findings.length} finding(s):`);
     for (const f of findings) console.log(`  ${f.rule}: ${f.detail}`);
     process.exit(1);
   }
-  console.log(`ok - ${rows.length} measurements, 0 findings (R1 >= ${MIN_CPL} ch/line, R2 h <= w above ${WIDE_CARD}px, R3 the answers end at least ${FOLD_HEADROOM}px above the fold at ${FOLDS.map((f) => f.w + 'x' + f.h).join(' and ')}, R4 the block crosses the fold by at most ${Math.round(FOLDS[0].h / OVERRUN_DIVISOR)}px)`);
+  console.log(`ok - ${rows.length} measurements, ${rows.reduce((n, r) => n + (r.report.cards?.length ?? 0), 0)} cards, 0 findings (R1 >= ${MIN_CPL} ch/line on every card, R1b every card declares its copy zone, R2 h <= w above ${WIDE_CARD}px, R3 the answers end at least ${FOLD_HEADROOM}px above the fold at ${FOLDS.map((f) => f.w + 'x' + f.h).join(' and ')}, R4 the block crosses the fold by at most ${Math.round(FOLDS[0].h / OVERRUN_DIVISOR)}px)`);
   process.exit(0);
 }
 
@@ -191,20 +220,23 @@ const CASES = [];
 // selftest that costs seven gate runs is one the ritual skips (D282), so the spawn count is part of the rule.
 const PLANT_WIDTHS = [640, 1240];
 const NO_FOLDS = [];
-function plant(name, mutator, widths = PLANT_WIDTHS, folds = FOLDS) {
+function plant(name, mutator, widths = PLANT_WIDTHS, folds = FOLDS, route = '/') {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
   // fixtureArtifact writes the server-rendered pages into the copy at their conventional paths, so a
-  // planting on `/` has a file to edit (ADR-0012: the artifact itself carries no index.html for a
+  // planting on `/` or `/dates` has a file to edit (ADR-0012: the artifact itself carries no index.html for a
   // server-rendered route, and a bare cpSync would leave every one of these plantings with nothing to change).
   fixtureArtifact(DIST, dir);
-  const page = pageFile('/', dir);
+  const page = pageFile(route, dir);
+  if (!page) throw new Error(`selftest planting ${name}: no page for route ${route} in the fixture copy`);
   const html = readFileSync(page, 'utf8');
   const next = mutator(html);
   if (next === html) throw new Error(`selftest planting ${name} changed nothing - the anchor it edits is gone from the built page`);
   writeFileSync(page, next);
-  const routes = routesWithCards(dir);
-  const { findings } = run(dir, routes, widths, folds);
+  // Measure only the route the planting edited. MS56 put a second card-bearing route in play; running both
+  // for every planting would double the spawns for a verdict that lives on one page (D282: a selftest that
+  // costs seven gate runs is one the ritual skips).
+  const { findings } = run(dir, [route], widths, folds);
   return findings;
 }
 
@@ -277,6 +309,25 @@ CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun'], run: () 
 } });
 
 // 5. the two controls that must stay silent.
+// 6. MS56 (S134, D518): the rules now cover EVERY [data-event-card], so the detector needs plantings on a
+// `/dates` row, not only on the hero. A gate widened to six cards and tested on one of them is a gate that
+// passed the page it never measured (D507, D282).
+CASES.push({ id: 'row-copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
+  plant('row-copy-narrow', (h) => h.replace(COPY_RE, '<div data-copy data-event-copy class="min-w-0 flex-1" style="width:88px"'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
+CASES.push({ id: 'row-card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
+  plant('row-card-tall', (h) => h.replace(EXITS_RE, '<div style="height:420px"></div><div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
+// R1b: a row that drops its copy-zone handle. Nothing else on the page changes, the row still paints its
+// sentences, and the gate goes red - the only way to prove R1 is measuring the row and not merely finding
+// text on it.
+CASES.push({ id: 'row-copy-zone-deleted', expect: ['copy-zone-missing'], run: () =>
+  plant('row-copy-gone', (h) => h.replace(COPY_RE, '<div class="min-w-0 flex-1"'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
+// The handle itself: strip `data-event-card` off every row and the probe has nothing to measure, which is
+// the state MS56 exists to make impossible.
+CASES.push({ id: 'row-card-handle-stripped', expect: ['card-missing'], run: () =>
+  plant('row-handle-gone', (h) => h.replace(/<li\b[^>]*data-surface="row"[^>]*>/g, (tag) => tag.replace(' data-event-card', '')), PLANT_WIDTHS, NO_FOLDS, '/dates') });
+// The clean control for the widened gate: the shipped `/dates` artifact, three rows, 0 findings.
+CASES.push({ id: 'control-shipped-dates-rows', expect: 'clean', run: () => run(DIST, ['/dates'], PLANT_WIDTHS, FOLDS).findings });
+
 CASES.push({ id: 'control-stacked-short-copy', expect: 'clean', run: () =>
   plant('short-copy', (h) => h.replace('Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota', 'Angel Food Bakery')
     // The rhythm sentence is generated by src/lib/rhythm.mjs, so its exact wording moves with the rows.
@@ -288,37 +339,84 @@ CASES.push({ id: 'control-wide-short-card', expect: 'clean', run: () =>
 
 // The thresholds, pinned from BOTH sides (D471, the pitfall register's "a selftest that stays green when a
 // threshold constant is mutated"): the plantings above are all far below the bars, so nothing in them proves
-// where the line actually is. These six assertions run verdict() over a synthetic report - no firefox - and each
-// pair straddles one constant: MIN_CPL, WIDE_CARD, FOLD_H.
-const rep = (o) => ({ vw: 1240, vh: 1400, copy: { w: 480 }, rail: { neededIfNoWrap: 369 }, pad: '16px', paras: [], ...o });
+// where the line actually is. These assertions run verdict() over a synthetic report - no firefox - and each
+// pair straddles one constant: MIN_CPL, WIDE_CARD, FOLD_HEADROOM, OVERRUN_DIVISOR. MS56 (S134, D518) pins
+// every one of them twice, once for the hero surface and once for a `/dates` row, because a rule that is
+// pinned only against the homepage is pinned against one card out of six.
+/** One `[data-event-card]` as MS56's probe reports it. `box` is the `.rounded-card` rect. */
+const mkCard = (o = {}) => ({
+  i: o.i ?? 0, surface: o.surface ?? 'next-meeting', date: o.date ?? null, box: o.box ?? null,
+  copy: 'copy' in o ? o.copy : { w: 480, flex: '1 1 auto', shrink: '1', cardFlexDir: 'column' },
+  rail: o.rail ?? { w: 112, chars: 12, text: '', neededIfNoWrap: 369 },
+  paras: o.paras ?? [], pad: o.pad ?? '16px', gap: 0,
+  leaf: o.leaf ?? null, head: o.head ?? null, venueName: o.venueName ?? null,
+  venueAddress: o.venueAddress ?? null, exits: o.exits ?? null,
+});
+/** A whole probe report: the cards on the page, and the fold block (null when the page declares none). */
+const mkReport = (cards, block = null, vh = 1400, vw = 640) => ({ vw, vh, cards, block, docHeight: 2400 });
+/** The block R3/R4 measure: the hero card plus the stack under it. */
+const mkBlock = (c, o = {}) => ({
+  card: c.box, stack: o.stack ?? null,
+  answerBottom: o.answerBottom ?? null, blockBottom: o.blockBottom ?? null, detailBottom: o.blockBottom ?? null,
+  leaf: c.leaf, head: c.head, venueAddress: c.venueAddress, exits: c.exits,
+});
 const PINS = [];
-PINS.push(['R1: a line at exactly the bar', rep({ card: { box: { w: 512, h: 208.7 } }, paras: [{ lines: 2, maxChars: MIN_CPL, minChars: 4, text: 'a line exactly at the bar' }] }), 640, false]);
-PINS.push(['R1: one character under it', rep({ card: { box: { w: 512, h: 208.7 } }, paras: [{ lines: 2, maxChars: MIN_CPL - 1, minChars: 4, text: 'a line just under the bar' }] }), 640, true]);
-PINS.push(['R2: a square card at the bar', rep({ card: { box: { w: WIDE_CARD, h: WIDE_CARD } } }), 640, false]);
-PINS.push(['R2: one pixel taller than wide', rep({ card: { box: { w: WIDE_CARD, h: WIDE_CARD + 1 } } }), 640, true]);
+// Pin a card rule on BOTH surfaces: the hero wrapper and a `/dates` row.
+for (const surface of ['next-meeting', 'row']) {
+  const squeeze = (chars) => mkReport([mkCard({ surface, date: surface === 'row' ? '2026-12-05' : null, box: { w: 512, h: 208.7 }, paras: [{ lines: 2, maxChars: chars, minChars: 4, text: 'a line at the bar' }] })]);
+  PINS.push([`R1 ${surface}: a line at exactly the bar`, squeeze(MIN_CPL), '/', 640, []]);
+  PINS.push([`R1 ${surface}: one character under it`, squeeze(MIN_CPL - 1), '/', 640, ['copy-squeeze']]);
+  PINS.push([`R2 ${surface}: a square card at the bar`, mkReport([mkCard({ surface, box: { w: WIDE_CARD, h: WIDE_CARD } })]), '/', 640, []]);
+  PINS.push([`R2 ${surface}: one pixel taller than wide`, mkReport([mkCard({ surface, box: { w: WIDE_CARD, h: WIDE_CARD + 1 } })]), '/', 640, ['card-taller-than-wide']]);
+  PINS.push([`R1b ${surface}: a card that declares its copy zone`, mkReport([mkCard({ surface, box: { w: 512, h: 208.7 } })]), '/', 640, []]);
+  PINS.push([`R1b ${surface}: a card with no [data-event-copy]`, mkReport([mkCard({ surface, box: { w: 512, h: 208.7 }, copy: null })]), '/', 640, ['copy-zone-missing']]);
+}
+// Two cards on one page: the gate must name the one that broke and not silence the page as a whole.
+PINS.push(['multi-card: a squeezed row beside a clean hero fires once on the row', mkReport([
+  mkCard({ surface: 'next-meeting', box: { w: 512, h: 208.7 }, paras: [{ lines: 2, maxChars: 51, minChars: 20, text: 'the hero prose' }] }),
+  mkCard({ surface: 'row', date: '2026-12-19', box: { w: 580, h: 386 }, copy: { w: 90 }, paras: [{ lines: 4, maxChars: 12, minChars: 5, text: 'the venue address' }] }),
+]), '/dates', 640, ['copy-squeeze']]);
+PINS.push(['multi-card: two rows, neither broken', mkReport([
+  mkCard({ surface: 'row', date: '2026-12-05', box: { w: 580, h: 386 }, paras: [{ lines: 2, maxChars: 27, minChars: 12, text: 'the venue address' }] }),
+  mkCard({ surface: 'row', date: '2026-12-19', box: { w: 580, h: 386 }, paras: [{ lines: 2, maxChars: 27, minChars: 12, text: 'the venue address' }] }),
+]), '/dates', 640, []]);
+// A page with no card, and a handle with no box behind it, are both findings - MS56's whole point is that a
+// card the probe cannot find used to be indistinguishable from a card that measured fine.
+PINS.push(['no [data-event-card] on the page at all', mkReport([]), '/dates', 640, ['card-missing']]);
+PINS.push(['a [data-event-card] with no .rounded-card inside it', mkReport([mkCard({ surface: 'row', box: null })]), '/dates', 640, ['card-missing']]);
 for (const fold of FOLDS) {
   const bar = fold.h - FOLD_HEADROOM;
   const ceiling = fold.h + Math.round(fold.h / OVERRUN_DIVISOR);
-  PINS.push([`R3 @${fold.w}: answers ending exactly on the headroom bar`, rep({ card: { box: { w: 300, h: 312.5 } }, leaf: { bottom: 500 }, head: { bottom: bar }, venueAddress: { bottom: bar }, answerBottom: bar, blockBottom: ceiling, vh: fold.h }), fold.w, false]);
-  PINS.push([`R3 @${fold.w}: one pixel inside it`, rep({ card: { box: { w: 300, h: 312.5 } }, leaf: { bottom: 500 }, head: { bottom: bar }, venueAddress: { bottom: bar + 1 }, answerBottom: bar + 1, blockBottom: ceiling, vh: fold.h }), fold.w, true]);
-  PINS.push([`R4 @${fold.w}: block ending exactly on the overrun ceiling`, rep({ card: { box: { w: 300, h: 312.5 } }, answerBottom: bar, blockBottom: ceiling, vh: fold.h }), fold.w, false]);
-  PINS.push([`R4 @${fold.w}: one pixel past it`, rep({ card: { box: { w: 300, h: 312.5 } }, answerBottom: bar, blockBottom: ceiling + 1, vh: fold.h }), fold.w, true]);
+  const hero = mkCard({ box: { w: 300, h: 312.5 }, leaf: { bottom: 500 }, head: { bottom: bar }, venueAddress: { bottom: bar } });
+  const heroPlus1 = mkCard({ box: { w: 300, h: 312.5 }, leaf: { bottom: 500 }, head: { bottom: bar }, venueAddress: { bottom: bar + 1 } });
+  PINS.push([`R3 @${fold.w}: answers ending exactly on the headroom bar`, mkReport([hero], mkBlock(hero, { answerBottom: bar, blockBottom: ceiling }), fold.h, fold.w), '/', fold.w, []]);
+  PINS.push([`R3 @${fold.w}: one pixel inside it`, mkReport([heroPlus1], mkBlock(heroPlus1, { answerBottom: bar + 1, blockBottom: ceiling }), fold.h, fold.w), '/', fold.w, ['answer-zone-past-fold']]);
+  PINS.push([`R4 @${fold.w}: block ending exactly on the overrun ceiling`, mkReport([hero], mkBlock(hero, { answerBottom: bar, blockBottom: ceiling }), fold.h, fold.w), '/', fold.w, []]);
+  PINS.push([`R4 @${fold.w}: one pixel past it`, mkReport([hero], mkBlock(hero, { answerBottom: bar, blockBottom: ceiling + 1 }), fold.h, fold.w), '/', fold.w, ['fold-overrun']]);
   // An undeclared answer zone is itself a finding: R3 measures handles, and a card that stops declaring them
   // silently disables the fold rule (D173).
-  PINS.push([`R3 @${fold.w}: no answer zone declared`, rep({ card: { box: { w: 300, h: 312.5 } }, answerBottom: null, blockBottom: 700, vh: fold.h }), fold.w, true]);
+  PINS.push([`R3 @${fold.w}: no answer zone declared`, mkReport([hero], mkBlock(hero, { answerBottom: null, blockBottom: 700 }), fold.h, fold.w), '/', fold.w, ['answer-zone-missing']]);
+  // MS56: a page whose only cards are rows declares no fold block, so the fold rules must stay silent there.
+  // Without this pin, widening the gate to rows would make every `/dates` measurement a fold failure, because
+  // the third row of a list is legitimately below 844px.
+  PINS.push([`R3/R4 @${fold.w}: a page of rows has no fold block to measure`, mkReport([mkCard({ surface: 'row', date: '2026-12-19', box: { w: 276, h: 312.5 } })], null, fold.h, fold.w), '/dates', fold.w, []]);
+  PINS.push([`R3/R4 @${fold.w}: a row page still gets R2 - a 401px-tall row card fires`, mkReport([mkCard({ surface: 'row', date: '2026-12-19', box: { w: 400, h: 401 } })], null, fold.h, fold.w), '/dates', fold.w, ['card-taller-than-wide']]);
 }
 // A fold row measured at the wrong height is not a fold row: the 1400px-tall pass over the same width must
 // stay silent, or every page would fail the fold rules on its full-height measurement.
-PINS.push(['R3/R4: the same width measured at 1400px height', rep({ card: { box: { w: 276, h: 312.5 } }, answerBottom: 700, blockBottom: 1300, vh: 1400 }), 320, false]);
+PINS.push(['R3/R4: the same width measured at 1400px height', mkReport([mkCard({ box: { w: 276, h: 312.5 }, leaf: { bottom: 500 } })], mkBlock(mkCard({ box: { w: 276, h: 312.5 }, leaf: { bottom: 500 } }), { answerBottom: 700, blockBottom: 1300 }), 1400, 320), '/', 320, []]);
 
 /** Print each pin's verdict, return how many are wrong. `--pins-only` runs this alone, no firefox, so the
  * mutation test the pitfall register demands - change a constant, demand a named failure - costs milliseconds. */
 function checkPins() {
   let bad = 0;
-  for (const [name, report, w, shouldFire] of PINS) {
-    const fired = verdict(report, '/', w).some((f) => f.rule !== 'card-missing');
-    const ok = fired === shouldFire;
-    console.log(`  ${ok ? 'ok   ' : 'WRONG'} pin ${name}: verdict ${fired ? 'fires' : 'silent'}, expected ${shouldFire ? 'fires' : 'silent'}`);
+  for (const [name, report, route, w, expect] of PINS) {
+    const fired = verdict(report, route, w).map((f) => f.rule).sort();
+    const want = [...expect].sort();
+    // The pin names WHICH rule must fire, not merely whether anything did: a pin that only asserts
+    // "something fired" goes green when a rule is swapped for another one (D471).
+    const ok = fired.join(',') === want.join(',');
+    console.log(`  ${ok ? 'ok   ' : 'WRONG'} pin ${name}: ${fired.length ? fired.join(', ') : 'silent'}, expected ${want.length ? want.join(', ') : 'silent'}`);
     if (!ok) bad++;
   }
   return bad;

@@ -89,12 +89,20 @@ export const freshnessFindings = (pages, now = new Date()) => {
   const fails = [];
   const census = [];
   for (const { route, html } of pages) {
-    // R1 - no provenance phrase inside a date card.
-    for (const m of html.matchAll(/<div\b[^>]*data-event-card[^>]*>/g)) {
-      const card = subtree(html, m.index, 'div');
+    // R1 - no provenance phrase inside a date card. MS56 (S134, D518) put `data-event-card` on the `/dates`
+    // row's `<li>` as well as the hero's `<div>`, so the rule has to read both wrapper tags: a stamp inside a
+    // row is the same per-card stamp the operator refused (MS49 ask 3), and matching only `<div>` would make
+    // three of the four date cards invisible to the gate - the exact coverage hole D507 left open.
+    for (const m of html.matchAll(/<(div|li)\b[^>]*data-event-card[^>]*>/g)) {
+      const card = subtree(html, m.index, m[1]);
       const text = plain(card);
       for (const phrase of PHRASES) {
-        const hit = phrase.exec(text);
+        // `match`, not `exec`: PHRASES are shared with scripts/check-provenance.mjs and carry the `g` flag,
+        // and a global regex keeps `lastIndex` between calls. With `exec` the first fixture consumed the
+        // match and the second went silent - @measured 2026-11-30 the MS56 row mutation reported "nothing"
+        // for the identical sentence planted in a `<li data-event-card>`, which is a detector that fires once
+        // per process and then stops looking.
+        const hit = text.match(phrase);
         if (hit) {
           fails.push({ rule: 'stamp-inside-card', detail: `${route}: a card carrying data-event-card prints "${text.slice(hit.index, hit.index + 60)}" - a provenance line inside a card is the per-card stamp MS49 ask 3 refused, because it cannot be made consistent across cards (the operator's own words). The card states its date and carries the * that points at the page's key.` });
           break;
@@ -268,8 +276,13 @@ for (const [expected, mutator, target = 'index.html'] of CASES) {
 const sentence = '<div class="card"><p>Last checked Nov 13, 2026</p></div>';
 const withHandle = freshnessFindings([{ route: '/fixture', html: `<div data-event-card>${sentence}</div><p data-freshness-note id="data-note">This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span></p>` }]).fails.map((f) => f.rule);
 const withoutHandle = freshnessFindings([{ route: '/fixture', html: `${sentence}<p data-freshness-note id="data-note">This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span></p>` }]).fails.map((f) => f.rule);
-const mutationOk = withHandle.includes('stamp-inside-card') && !withoutHandle.includes('stamp-inside-card');
-console.log(`  ${mutationOk ? 'ok   ' : 'WRONG'} mutation: the same stamp fires inside a data-event-card (${withHandle.join(',')}) and goes silent outside one (${withoutHandle.join(',') || 'nothing'})`);
+// MS56 (S134, D518): the same sentence planted in a `<li data-event-card>` - a `/dates` row - must fire too.
+// A rule that reads only `<div>` would cover the hero and pass the three rows, which is the coverage hole
+// this milestone exists to close, so it is tested as a mutation rather than assumed.
+const inRow = freshnessFindings([{ route: '/fixture', html: `<li data-surface="row" data-event-card>${sentence}</li><p data-freshness-note id="data-note">This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span></p>` }]).fails.map((f) => f.rule);
+const rowOk = inRow.includes('stamp-inside-card');
+const mutationOk = withHandle.includes('stamp-inside-card') && !withoutHandle.includes('stamp-inside-card') && rowOk;
+console.log(`  ${mutationOk ? 'ok   ' : 'WRONG'} mutation: the same stamp fires inside a data-event-card (${withHandle.join(',')}) and goes silent outside one (${withoutHandle.join(',') || 'nothing'}), and fires inside a row wrapper too (${inRow.join(',') || 'nothing'})`);
 if (!mutationOk) wrong++;
 
 // The census age is arithmetic a reader trusts, so it is tested rather than asserted. `Date.UTC` takes a

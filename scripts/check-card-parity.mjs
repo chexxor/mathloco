@@ -53,7 +53,10 @@ const DIST = resolve(args.includes('--dist') ? args[args.indexOf('--dist') + 1] 
 
 // A "date surface" is an element that carries one of the two handles the surfaces put on their own wrapper:
 // `data-event-card` (the hero) or `data-surface="row"` (a /dates list item). The component inside is shared;
-// the wrapper is the surface's own.
+// the wrapper is the surface's own. MS56 (S134, D518) put `data-event-card` on the row's `<li>` too, so the
+// kind is read from `data-surface`, not from which handle the regex happened to match first - a greedy
+// `[^>]*` finds the last one in the tag, and labelling every row a "card" would quietly retire the row half
+// of this gate's comparison (D173: the handle is the contract, so the contract is read off the attribute).
 const SURFACE = /<(div|li)\b[^>]*(data-event-card|data-surface="row")[^>]*>/g;
 const TIME = /<time datetime="(\d{4}-\d{2}-\d{2})">([\s\S]*?)<\/time>/;
 const HOUR = /<span class="text-label text-ink-3">([^<]*)<\/span>/;
@@ -136,7 +139,7 @@ const surfacesOf = (dist) => servedRoutes(dist).flatMap((route) => {
   const html = readFileSync(f, 'utf8');
   return [...html.matchAll(SURFACE)].map((m) => ({
     route,
-    kind: m[2] === 'data-event-card' ? 'card' : 'row',
+    kind: m[0].includes('data-surface="row"') ? 'row' : 'card',
     ...readSurface(html, m[0]),
   }));
 });
