@@ -54,6 +54,10 @@ const FILES = [
   // arithmetic is a figure table. A row that loses a cell loses the price or the gate that was supposed to
   // hold it, and the whole document's job is that no item ships without both.
   'docs/past-surface-plan-2026-11-30.md',
+  // MS54 (2026-11-30): the written bucket list. Its tables are the ratification surface - a bucket row that
+  // loses a cell loses the count the operator is being asked to approve, and the census table is the only
+  // place the 103-question breakdown exists in a form a gate can read.
+  'docs/chat-buckets-plan-2026-11-30.md',
 ];
 
 // A hardcoded list is honest exactly as long as someone remembers to edit it - and the day it is forgotten,
