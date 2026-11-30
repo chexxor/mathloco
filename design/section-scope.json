@@ -82,6 +82,12 @@
           "about": "the next meeting",
           "source": "venueAddress() in src/lib/event-item.mjs, over the venue field of data/events.json (MS49 ask 7: the address sits under the venue name, on its own line)",
           "note": "Minnesota is dropped because every venue the club has posted is in the state (@measured 2026-11-29); the feed and /events.ics keep the organizer's verbatim string (D189)."
+        },
+        {
+          "needle": "join and rsvp on meetup or facebook",
+          "about": "the next meeting",
+          "source": "src/content.json schedule.notifyLine, passed to EventCard.astro as `note` by HeroSection.astro (MS51, S131, D515)",
+          "note": "The operator's ask of 2026-11-29 (Operator ToDo 43): a visitor should learn that joining and RSVPing on a platform is how a date change reaches them. It is registered to the card's subject because it is a fact about THIS date - the one the card prints - not about meetings in general; the 'how a meeting works' sentences stay in the 'How it works' card (R4). Both platforms are named together, never one alone (MS49 ask 1, S128). The wording is bounded by the fold, not by taste: check:card-size R4 allows the card+stack block to cross the 844px fold by 141px, and the shipped block crosses it by 76.7px at 320 @measured 2026-11-29 by that probe, so this row's sentence has to stay one wrapped paragraph."
         }
       ],
       "state": "the window holds a date (scheduleWindow().shown is non-empty)",
@@ -474,6 +480,12 @@
           "about": "the club's dates",
           "source": "data/events.json source.fetchedAt via copiedOn()",
           "note": "MS49 (S128, D511): the stamp stays at the LIST level on the page of record, where one line covers every row. It came off the hero card, where it sat beside a single date and read as that card’s own claim."
+        },
+        {
+          "needle": "join and rsvp on meetup or facebook",
+          "about": "the club's dates",
+          "source": "src/content.json schedule.notifyLine, painted in the section lede by Schedule.astro (MS51, S131, D515)",
+          "note": "The same slot the hero meeting card reads, so the two date surfaces state the fact in one voice and a copy edit reaches both (D247's defect class inverted). It is NOT painted per row: three rows printing it beside the lede is the duplication check:content's near-duplicate rule refuses, and row furniture is exempt only when the identical string stays inside rows."
         }
       ],
       "movedOut": [

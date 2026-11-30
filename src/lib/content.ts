@@ -112,6 +112,12 @@ export type Content = {
      * correction path, and only a slot can hold all three.
      */
     changeNote: Slot;
+    /**
+     * MS51 (S131, D515): the sentence that tells a reader where a date change is announced - join and RSVP on
+     * Meetup or Facebook. A Slot for the D415 reason (source, `asOf`, correction path), and a slot rather than
+     * markup because the operator's own wording is the source (Operator ToDo 43, 2026-11-29).
+     */
+    notifyLine: Slot;
   };
   venue: Slot;
   membership: Slot;

@@ -38,7 +38,7 @@
         {
           "section": "Next meeting",
           "audience": "first-visitor",
-          "goal": "they know which date, which hour and which place the next meeting is, how current that listing is, and they can act on it in one click — sign up for that date, or see the dates behind it",
+          "goal": "they know which date, which hour and which place the next meeting is, how current that listing is, that a change to that date is announced on the two platforms the club registers a meeting on, and they can act on it in one click — sign up for that date, or see the dates behind it",
           "style": "data-voice",
           "settledBy": "delegate draft 2026-11-19 for reader/goal/register; the card's shape is MS46 (S124, D507) and its head line is MS47 (S125, D508), both from the operator's walk of 2026-11-28",
           "ms44": "MS47 (S125, D508): this heading exists because the card is a row, not a paragraph. The leaf speaks the date (`EventLeaf.astro`, aria-hidden) and the head line speaks the hour; the date is said once out loud through the `<time>`'s sr-only span, so the card has one visible date and one spoken date. The cadence sentence and the attendee policy are not here — R4 rules explanation out of the answer block, and MS47 moved both to the 'How it works' card. `design/section-scope.json` is the record `check:section-scope` reads for what may be painted inside the card."
@@ -67,7 +67,7 @@
         {
           "section": "Dates",
           "audience": "first-visitor",
-          "goal": "they can tell which of the two formats is theirs, and they can trust the dates below as read from the club's own calendar rather than typed by the page - and know that the calendar moves, so the page they are on is the place to check before planning around a date",
+          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page - and they know how a change to one of those dates reaches them: the platforms the club posts a date on are the platforms a person joins and RSVPs on",
           "style": "data-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         }

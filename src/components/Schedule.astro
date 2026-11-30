@@ -244,6 +244,10 @@ const noSyllabus = value(content.noSyllabus);
 // A slot for the same reason `noSyllabus` is one (D415): a claim about the club ships with a source, an
 // `asOf` and a correction path, and only a slot can carry those.
 const changeNote = value(content.schedule?.changeNote);
+// MS51 (S131, D515): the notification line, read from the same slot the hero meeting card reads. On `/dates`
+// it sits in the section lede, beside the sentence that says each date links to its sign-up page - the two
+// halves of the same fact: the page lists the dates, and the platforms are where a change to one is announced.
+const notifyLine = value(content.schedule?.notifyLine);
 // MS47 (S125, D508): the club's policy for an attendee - what it costs, whether you have to belong - is the
 // "How it works" card's material, not the hero's. One call, two surfaces (`/` and `/dates`), the same helper
 // `/join` reads, so the pair cannot be edited apart (D247 inverted).
@@ -361,7 +365,7 @@ const lede = compact
     // different page - `check:content`'s near-duplicate rule is per built file, so two pages saying one generated
     // thing is not a defect the gate has to be talked into accepting.
     [rhythm, kindDefinitions, 'These dates are copied from the club\u2019s own calendar.',
-      'Each one links to the page the club posts its sign-up on.']
+      'Each one links to the page the club posts its sign-up on.', notifyLine]
       .filter((s) => s)
       .join(' ');
 ---

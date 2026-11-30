@@ -91,6 +91,12 @@
       "asOf": "2026-11-28",
       "note": "Painted on both surfaces from the same call - the 'How it works' card in `src/components/Schedule.astro`, which `check:section-scope` registers as its own region on both `/` and `/dates`. It does NOT sit in the hero meeting card: MS48's fold gate measures that card at 320x844 with a 40px headroom bar, and one more line in it is 24px @measured 2026-11-28 by `npm run check:card-size` (D509)."
     },
+    "notifyLine": {
+      "value": "Join and RSVP on Meetup or Facebook to hear when a date changes.",
+      "source": "the operator, 2026-11-29 (Operator ToDo 43, MS51, S131, D515): 'We should mention that if a person wants to be notified of event changes, they should join and RSVP on a event platform.' The two platforms named are the two `RSVP_PLATFORMS` in src/lib/rsvp.mjs carry (Meetup and Facebook, S021/D280) - Discord is the club's chat, not a place the club takes an RSVP, so naming it here would state a mechanism the resolver does not have. Both are named together, never one alone, which is the operator's ruling against preferring a platform (MS49 ask 1, S128). A slot rather than markup so the author can re-word it without touching a component (the D381 mechanism).",
+      "asOf": "2026-11-30",
+      "note": "Painted beside the date on the two surfaces that print one: inside the hero meeting card on `/` (EventCard.astro's `note` prop, passed by HeroSection.astro) and in the section lede on `/dates` (Schedule.astro). One string, two call sites, so a copy edit reaches both (D247's defect class inverted). It is NOT painted in every `/dates` row: three rows printing the same sentence beside a lede that says it is the duplication `check:content`'s near-duplicate rule refuses (row furniture is exempt only when the identical string stays inside rows). The fold gate is the binding constraint on the wording, not taste: `check:card-size` R4 lets the card+stack block cross the 844px fold by 141px, and the block crosses it by 76.7px at 320 @measured 2026-11-29 by that probe, so this line is one wrapped paragraph, not two."
+    },
     "upcoming": [],
     "_upcoming": "Retired: the rows moved to data/events.json so the page and /events.ics cannot disagree about a date. This stays an empty array on purpose — if anything ever reads it again, the gate would then be auditing a second source of truth.",
     "empty": {

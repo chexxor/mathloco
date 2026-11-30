@@ -108,6 +108,11 @@ const locator = 'Minneapolis math club';
 // sourced slot says, and an empty slot renders no line — the section below (What we take up) is what carries
 // a subject on the page now, undated by design (src/content.json `threads._rule`).
 const focus = value(content.focus);
+// MS51 (S131, D515): the sentence that says where a date change is announced, painted inside the meeting card,
+// beside the date it is about. One slot, two surfaces - `/dates`' lede reads the same value (`Schedule.astro`),
+// so the two surfaces cannot be edited apart (D247's defect class inverted). `value()` returns null for an
+// unfilled slot, and a null note paints no line: the card prints its date and its exits rather than a bracket.
+const notifyLine = value(content.schedule?.notifyLine);
 // MS47 (S125, D508, the operator's walk of 2026-11-28): the two sentences answering cost and belonging, and
 // the club's cadence sentence, are no longer painted here. Both are about **how a meeting works**, which is
 // the subject of the schedule band's "How it works" card (`Schedule.astro`), not of the answer block: `check:section-scope`
@@ -379,7 +384,7 @@ const noDate = nextMeeting ? null : {
             no page paints. */}
       {nextMeeting && (
                 <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-measure">
-          <EventCard item={nextMeeting} title="Next meeting" zone={true} exits={heroExits} />
+          <EventCard item={nextMeeting} title="Next meeting" zone={true} exits={heroExits} note={notifyLine} />
           {/* The stack. Two offset plates peek out under the card and the line beside them says how many dates
               the card is not printing. The count is `heroStackCount()` from `src/lib/event-window.mjs` — the
               same module `check:schedule-window` and the ICS feed read — never a number typed into markup, and
