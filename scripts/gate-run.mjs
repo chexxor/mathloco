@@ -320,7 +320,7 @@ const DEPLOY = [
   // and it prints the sentences that carry no club fact and no path out as a worklist (S074, D448). The selftest
   // mutates the record and in-memory pages, so the row can go red before anyone builds (D118).
   { name: 'check:copy-contract', desc: 'every section of every built page has a contract naming a reader, a goal and a register; one reader per page unless the shift is declared; the sentences carrying no reader-usable fact do not get more numerous', needs: ['build'] },
-  { name: 'check:copy-contract:selftest', desc: 'the copy-contract gate can still fail (9 plantings: a row deleted, a row renamed away, a row with no goal, a reader nobody declared, an undeclared audience shift, an unfilled letter shipped as sent, the letter missing, a hollow sentence unregistered, an exemption whose needle matches no sentence; plus the clean control)' },
+  { name: 'check:copy-contract:selftest', desc: 'the copy-contract gate can still fail (9 plantings: a row deleted, a row renamed away, a row with no goal, a reader nobody declared, an undeclared audience shift, an unfilled letter shipped as sent, the letter missing, a hollow sentence unregistered, an exemption whose needle matches no sentence; plus the clean control)', needs: ['build'] },
   // MS44 (S119, the operator's walk of 2026-11-26): "which sentence sits in which box" is a claim prose cannot
   // hold. copy-contract.json owns WHY a section exists (reader, goal, register); design/section-scope.json owns
   // WHAT MAY BE PAINTED IN IT. This reads the built artifact against that record: a declared region that no
@@ -328,7 +328,7 @@ const DEPLOY = [
   // a truncation whose overflow affordance is not the last child or carries no control weight, a date surface
   // with copy before its rail, and an exemption that matches nothing are all build failures.
   { name: 'check:section-scope', desc: 'every paragraph on every built page is registered to the section painting it; every region names one subject; a truncated region ends with a control-weighted affordance; every date surface puts its rail before its copy (MS44 R1-R4)', needs: ['build'] },
-  { name: 'check:section-scope:selftest', desc: 'the section-scope gate can still fail (9 plantings: an unregistered paragraph, a stale register row, an off-subject paragraph, an uncovered section, an overflow that is not last, an overflow without control weight, rail after copy, a missing zone, an exemption matching nothing; plus the fixture clean control and the shipped artifact as the second clean control)' },
+  { name: 'check:section-scope:selftest', desc: 'the section-scope gate can still fail (9 plantings: an unregistered paragraph, a stale register row, an off-subject paragraph, an uncovered section, an overflow that is not last, an overflow without control weight, rail after copy, a missing zone, an exemption matching nothing; plus the fixture clean control and the shipped artifact as the second clean control)', needs: ['build'] },
   // What shipped on /schedule: `club\u2019s` painted literally, at every width, through a green `verify`.
   // This reads the bytes a reader sees (page text, `<meta>`, and the attributes a screen reader speaks) plus
   // the rendered-text context of every `.astro`/`.svelte` source, because the same bytes are correct inside a
