@@ -24,6 +24,7 @@ green about it. Duplication of *intent* was invisible because every detector mea
 | Whether the gate can fail | `npm run check:copy-index:selftest` | **14 cases, 0 wrong** — 13 named plantings + the shipped artifact as clean control @measured 2026-12-01 |
 | What the data claims that no page says | `node design/copy-inventory.mjs` → `design/copy-index/inventory.json` | **52** `src/content.json` slots: **21** reach a page, **31** reach no page @measured 2026-11-30 |
 | The price of the two accepted batches | `node design/grill/copy-batch-price.mjs` (dist specimens, Firefox headless) | §6, each row stamped with its probe and date |
+| What a reader **asks** before and after the glosses | `node design/fresh-reader/pass.mjs --round=N` to run a blind pass, `node design/fresh-reader/compare-rounds.mjs --rounds=…` to read it against its control | §6.1: four passes, gloss specimen **39 / 47** questions, shipped control **61 / 53**, same-material spread **8** @measured 2026-12-01 (**S144**, **D535**) |
 
 Three provenance notes a reader cannot otherwise check:
 
@@ -269,10 +270,38 @@ arithmetic suggested, and the reason is measured: the estimate counted **three**
 leaves the 31 "what does this title
 mean" questions open, and it is the cheaper option on the fold as well as on the page: **2 → 2 rows at 390 and
 8 → 8 at 1240**, zero fold-visible rows lost @measured 2026-12-01 by the same probe. The specimen's own words are
-printed by the probe so a reader knows what was measured; they are pricing text, not signed copy. The measurement
-that would re-rank the two is the one nobody has taken: whether a gloss changes what a reader **does** — opens
-the Discord invite from a topic row — rather than merely how far they scroll. That is a fresh-reader round, not a
-ruler.
+printed by the probe so a reader knows what was measured; they are pricing text, not signed copy.
+
+**The reader round, taken.** The measurement §6.1 named as missing is now partially taken: four blind fresh-reader
+passes of `/chat` at 1240 and 390, two on the gloss **specimen** and two on the **shipped page** as control, same
+persona (changelog v1, body sha256/16 `22eefa7a808d963f`), same model (`strata/qwen3.8-flash-next-q2_0`), same day,
+exit 0 on every pass @measured 2026-12-01 by `node design/fresh-reader/pass.mjs` (Linux native, 702.9s / 596.3s /
+631.2s / 541.2s wall). Read family by family @measured 2026-12-01 by
+`node design/fresh-reader/compare-rounds.mjs --rounds=5,5-rep,6,6-rep` (**S144**, **D535**):
+
+| Family (the question the reader's own words ask) | gloss specimen | gloss repeat | shipped control | control repeat |
+|---|---|---|---|---|
+| what a topic title means | 2 | 0 | 2 | 0 |
+| is it a link | 10 | 18 | 20 | 16 |
+| is anything actually happening here | 9 | 7 | 9 | 1 |
+| schedule and place | 10 | 12 | 14 | 20 |
+| the band and the footer | 1 | 1 | 3 | 1 |
+| what the page is | 4 | 5 | 8 | 10 |
+| other | 3 | 4 | 5 | 5 |
+| **total** | **39** | **47** | **61** | **53** |
+
+**How to read it.** Two passes over *identical* material spread by **8** questions (39 vs 47; 61 vs 53), so the
+mean gap of **14** is a direction, not a decimal — and it is a direction the ruler could not give: the glossed
+page hands the reader **more** material (9 screens against the control's 7, because the gloss batch is what makes
+the page taller) and the reader still asks **fewer** questions: 4.3 and 5.2 per screen against 8.7 and 7.6. Two
+things the round refuses to say: it measures questions **asked**, not actions taken, so it cannot tell whether a
+gloss makes someone open the invite from a topic row (that number is still unmeasured, and it is the one that
+would settle MS63 outright); and the family the glosses exist to close is **not** where the difference shows —
+"what a topic title means" is 2 and 0 on both sides, because the buckets already gave the titles a context. The
+largest family in every pass is **schedule and place** (10 / 12 / 14 / 20), and the control's repeat pass asks for
+a time, a place and a venue on `/chat` rows — the same question `/past` items 2 and 3 are about (**D520**, §6.2).
+A gloss also earns a question of its own that the control never asks: round 5, Q14 — "Under each problem title
+there is a short grey explanation. Who wrote those explanations?"
 
 **Gates that hold the batch:** `check:copy-index` (I48's evidence must match the shipped glosses; an unsigned
 gloss reaching the artifact fires `drafted-copy-shipped-unsigned`), `check:copy-contract` (each bucket section
