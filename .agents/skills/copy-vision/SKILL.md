@@ -136,6 +136,33 @@ the D92-shaped lesson the whole item is built on. Falsifiable means: delete the 
 and nothing a reader can do or believe changes — which is the test a human applies, and the approximation the
 gate runs (no club fact, no path out).
 
+## The order a copy change runs in (**S141**): index first, then page, then sentence
+
+A sentence written first and indexed afterwards produces an index that records whatever a page happened to say,
+which is the defect the index exists to remove. The order is not a preference; the gate is what makes skipping a
+step red rather than forgotten:
+
+1. **Author the intent row** in `design/copy-index/intents.json`: the idea in one line, the **one** page that
+   owns it, the ruling that decided it (`D###`/`S###`), the status (`shipped` / `drafted` / `missing`) and the
+   phrases that identify the sentences carrying it. A duplicate kept on a second page is a `alsoOn` entry with
+   its own ruling; a carry with no ruling is a finding.
+2. **Generate the evidence** — `npm run build && node design/copy-index.mjs`. The evidence is read off the built
+   artifact (**D238**), never typed, so the index cannot hold a sentence the site stopped shipping.
+3. **Write the section row** in `design/copy-contract.json`: `audience`, `goal`, `style`.
+4. **Then** the markup.
+
+`npm run check:copy-index` (in `verify`, after `build`) enforces all of it. It fails a shipped body sentence on
+any built route that belongs to no intent, an idea with two owning pages, a page carrying an idea its row does
+not declare, an index row whose evidence is no longer in the artifact, an exemption with no named ruling, and
+`drafted-copy-shipped-unsigned` — copy that reached the page before the operator signed it (**D461**). Its
+selftest plants each of those and keeps the shipped artifact as the clean control @measured 2026-12-01 by
+`npm run check:copy-index:selftest` (14 cases, 0 wrong). `--report` prints the index as the artifact reads it;
+`--list-rules` prints the rule names.
+
+The index is a **pointer**: it cites the sentence and the section, and `design/copy-contract.json` plus the
+communication census still own them (**D264**). A second home for the same copy is the defect this file warns
+about in every other section.
+
 ## The exercises
 
 Run these in order. Each leaves an artifact a human can check.

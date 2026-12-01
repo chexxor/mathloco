@@ -58,6 +58,9 @@ const FILES = [
   // loses a cell loses the count the operator is being asked to approve, and the census table is the only
   // place the 103-question breakdown exists in a form a gate can read.
   'docs/chat-buckets-plan-2026-11-30.md',
+  // MS61 (2026-11-30, S140): the copy index plan. Its tables ARE the ownership contract - a row that loses a
+  // cell loses the page that owns the idea, which is the only thing the row was for.
+  'docs/copy-index-plan-2026-11-30.md',
 ];
 
 // A hardcoded list is honest exactly as long as someone remembers to edit it - and the day it is forgotten,

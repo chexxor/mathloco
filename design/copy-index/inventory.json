@@ -1,0 +1,3220 @@
+{
+ "measuredAt": "2026-11-30",
+ "instrument": "design/copy-inventory.mjs",
+ "artifact": "dist/client",
+ "distFresh": true,
+ "pages": [
+  {
+   "route": "/",
+   "bytes": 35523,
+   "sections": 4,
+   "prose": 17,
+   "words": 231,
+   "sentences": [
+    {
+     "section": "Matheapolis",
+     "text": "We meet around a table in a coffee shop or a brewery in the Twin Cities.",
+     "words": 16
+    },
+    {
+     "section": "Matheapolis",
+     "text": "We work through something together.",
+     "words": 5
+    },
+    {
+     "section": "Matheapolis",
+     "text": "A paper, a proof, a proof assistant, a puzzle with a strange answer.",
+     "words": 13
+    },
+    {
+     "section": "Next meeting",
+     "text": "Join and RSVP on Meetup or Facebook to hear when a date changes.",
+     "words": 13
+    },
+    {
+     "section": "What we take up",
+     "text": "Threads that are open in the club's chat.",
+     "words": 8
+    },
+    {
+     "section": "What we take up",
+     "text": "Any of them can be dropped mid-sentence, and the list changes when the chat changes.",
+     "words": 15
+    },
+    {
+     "section": "What we take up",
+     "text": "The whole list is on the chat page, and every name there is one the club has actually talked about.",
+     "words": 20
+    },
+    {
+     "section": "How it works",
+     "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session.",
+     "words": 18
+    },
+    {
+     "section": "How it works",
+     "text": "Walk in, find a table, buy a coffee if you want one — that is the rent.",
+     "words": 17
+    },
+    {
+     "section": "How it works",
+     "text": "It's nice to buy a drink or a snack for yourself at the venue.",
+     "words": 14
+    },
+    {
+     "section": "How it works",
+     "text": "No membership needed - you just come; an RSVP with your name is all the club asks.",
+     "words": 17
+    },
+    {
+     "section": "How it works",
+     "text": "Bring nothing, prepare nothing, and bring a question if you have one.",
+     "words": 12
+    },
+    {
+     "section": "How it works",
+     "text": "There is no syllabus, no reading list to keep up with, and no current focus.",
+     "words": 15
+    },
+    {
+     "section": "How it works",
+     "text": "People bring what they are curious about, and the conversation runs in the club's chat.",
+     "words": 15
+    },
+    {
+     "section": "How it works",
+     "text": "Dates can change - check here before you plan around one.",
+     "words": 11
+    },
+    {
+     "section": "How it works",
+     "text": "Usually three to seven people at a table.",
+     "words": 8
+    },
+    {
+     "section": "How it works",
+     "text": "The club keeps its own Discord server, and the invite adds you to it.",
+     "words": 14
+    }
+   ],
+   "notProse": [
+    {
+     "why": "label-or-caption",
+     "section": "(no heading above it)",
+     "text": "Skip to content"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Dates"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "5 Dec"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Chat"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Join"
+    },
+    {
+     "why": "heading",
+     "section": "Matheapolis",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Matheapolis",
+     "text": "Minneapolis math club"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Matheapolis",
+     "text": "Dec"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Matheapolis",
+     "text": "5"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Matheapolis",
+     "text": "Sat"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Matheapolis",
+     "text": "Saturday, Dec 5 at"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Matheapolis",
+     "text": "12:00 pm – 1:00 pm Central"
+    },
+    {
+     "why": "heading",
+     "section": "Next meeting",
+     "text": "Next meeting"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Next meeting",
+     "text": "Angel Food Bakery"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Next meeting",
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": "View location on a map"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": "— Angel Food Bakery"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": "2 more dates"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": "→"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": "Join the club"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Next meeting",
+     "text": "Detail of a coloured engraving after John Byrne’s 1847 Euclid, Book IV, proposition XV — cropped from that leaf"
+    },
+    {
+     "why": "heading",
+     "section": "What we take up",
+     "text": "What we take up"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "Arithmetic with the rules nudged"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "— what breaks, and what gets interesting, if you change how numbers combine"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "What we take up",
+     "text": "Proofs a machine checks"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "— Lean, and what it does to a proof when something verifies it line by line"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "The mathematics under a quantum computer"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "— Qiskit, and the linear algebra those gates are made of"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "What we take up",
+     "text": "Steps you can undo"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "— algorithms that lose nothing, drawn as wires and boxes"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "What we take up",
+     "text": "What mathematics sits on"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "— foundations, and why the question keeps coming back"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "What a language model changes"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "What we take up",
+     "text": "— about doing mathematics, and about who gets to"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "What we take up",
+     "text": "the rest of the list"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "What we take up",
+     "text": "→"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "What we take up",
+     "text": "Plane geometry, with problems and applications (Slaught & Lennes, 1910), leaf 122"
+    },
+    {
+     "why": "heading",
+     "section": "How it works",
+     "text": "How it works"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "the club’s own photograph, taken at Angel Food Bakery"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "How it works",
+     "text": "Dates and places go up on"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "the club’s Meetup group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "How it works",
+     "text": ", and every date we list links to the page the club posts its sign-up on."
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "All dates"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "→"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "Add to a calendar"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "→"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "Join the club"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "Join the chat"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "How it works",
+     "text": "on Discord, opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Add to a calendar"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Join the Discord server"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "This page was rebuilt on"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Nov 30, 2026"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Every date on it was copied from the club's schedule when the build ran."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Ask for the host; they're usually the one with the laptop open."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "The club's first year was 2019."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Minneapolis, Minnesota"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Formerly the Minneapolis Mathematics Book Club."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "© 2026 Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them."
+    }
+   ],
+   "chrome": [
+    {
+     "text": "Matheapolis",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Dates",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "5 Dec",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Chat",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Join",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Add to a calendar",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Join the Meetup group",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Join the Discord server",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Join the Facebook group",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "This page was rebuilt on",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Nov 30, 2026",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": ".",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Every date on it was copied from the club's schedule when the build ran.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Matheapolis",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Ask for the host; they're usually the one with the laptop open.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "The club's first year was 2019.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Minneapolis, Minnesota",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Formerly the Minneapolis Mathematics Book Club.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "© 2026 Matheapolis",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them.",
+     "zone": "exit-band",
+     "section": "How it works"
+    }
+   ],
+   "anchors": 21,
+   "bySection": {
+    "Matheapolis": 3,
+    "Next meeting": 1,
+    "What we take up": 3,
+    "How it works": 10
+   }
+  },
+  {
+   "route": "/404",
+   "bytes": 21031,
+   "sections": 1,
+   "prose": 3,
+   "words": 42,
+   "sentences": [
+    {
+     "section": "We could not find that page",
+     "text": "The link may be old, or the address may have a typo.",
+     "words": 12
+    },
+    {
+     "section": "We could not find that page",
+     "text": "Everything the club publishes sits behind two links: the home page, and the chat page, where you can see what the club has pulled on.",
+     "words": 25
+    },
+    {
+     "section": "We could not find that page",
+     "text": "Looking for a specific meetup?",
+     "words": 5
+    }
+   ],
+   "notProse": [
+    {
+     "why": "label-or-caption",
+     "section": "(no heading above it)",
+     "text": "Skip to content"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Dates"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "5 Dec"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Chat"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Join"
+    },
+    {
+     "why": "heading",
+     "section": "We could not find that page",
+     "text": "We could not find that page"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "We could not find that page",
+     "text": "404"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "We could not find that page",
+     "text": "Back to the home page"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "We could not find that page",
+     "text": "Recent Discord summaries"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "We could not find that page",
+     "text": "Our dates page"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "We could not find that page",
+     "text": "lists every date on the club’s own calendar, and"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "We could not find that page",
+     "text": "our Meetup group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "We could not find that page",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "We could not find that page",
+     "text": "lists every session."
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Add to a calendar"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Join the Discord server"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date."
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "This page was rebuilt on"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Nov 30, 2026"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "."
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Every date on it was copied from the club's schedule when the build ran."
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Ask for the host; they're usually the one with the laptop open."
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "The club's first year was 2019."
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Minneapolis, Minnesota"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Formerly the Minneapolis Mathematics Book Club."
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "© 2026 Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "We could not find that page",
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them."
+    }
+   ],
+   "chrome": [
+    {
+     "text": "Matheapolis",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Dates",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "5 Dec",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Chat",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Join",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Add to a calendar",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Join the Meetup group",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Join the Discord server",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Join the Facebook group",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "This page was rebuilt on",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Nov 30, 2026",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": ".",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Every date on it was copied from the club's schedule when the build ran.",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Matheapolis",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Ask for the host; they're usually the one with the laptop open.",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "The club's first year was 2019.",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Minneapolis, Minnesota",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Formerly the Minneapolis Mathematics Book Club.",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "© 2026 Matheapolis",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    },
+    {
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them.",
+     "zone": "exit-band",
+     "section": "We could not find that page"
+    }
+   ],
+   "anchors": 14,
+   "bySection": {
+    "We could not find that page": 3
+   }
+  },
+  {
+   "route": "/chat",
+   "bytes": 32346,
+   "sections": 5,
+   "prose": 3,
+   "words": 34,
+   "sentences": [
+    {
+     "section": "The club’s chat",
+     "text": "The club keeps its own Discord server, and the invite adds you to it.",
+     "words": 14
+    },
+    {
+     "section": "What the club is pulling on",
+     "text": "Thirty-one threads the club is pulling on.",
+     "words": 7
+    },
+    {
+     "section": "Tools and communities the club is learning",
+     "text": "Our bot writes this section from recent channel activity, after the noise settles.",
+     "words": 13
+    }
+   ],
+   "notProse": [
+    {
+     "why": "label-or-caption",
+     "section": "(no heading above it)",
+     "text": "Skip to content"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Dates"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "5 Dec"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Chat"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Join"
+    },
+    {
+     "why": "heading",
+     "section": "The club’s chat",
+     "text": "The club’s chat"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "The club’s chat",
+     "text": "The live channel, and the threads worth reading"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "The club’s chat",
+     "text": "Join the chat"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "The club’s chat",
+     "text": "on Discord, opens in a new tab"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "The club’s chat",
+     "text": "→"
+    },
+    {
+     "why": "heading",
+     "section": "What the club is pulling on",
+     "text": "What the club is pulling on"
+    },
+    {
+     "why": "heading",
+     "section": "Problems the club is working on",
+     "text": "Problems the club is working on"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Problems the club is working on",
+     "text": "13 threads"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Problems the club is working on",
+     "text": "Gambler's ruin with draws"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Unknown faces on a die using generating functions"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Stars and bars counting for ice cream cones"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Ramsey number R(3,3) and monochromatic triangles"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Exact covering of planar points by unit disks"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Covering points with circle packings"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Framing a circle without its center"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Numbers built from repeated digit blocks"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Repeated digit blocks and geometric series"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Position jitter in airline flight trackers"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Visualizing task graphs with few crossings"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Voronoi diagrams for graph layout"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Quantum Latin squares and Euler's officers"
+    },
+    {
+     "why": "heading",
+     "section": "Ideas the club is reading",
+     "text": "Ideas the club is reading"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Ideas the club is reading",
+     "text": "14 threads"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Arrow's theorem and voting methods"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Ideas the club is reading",
+     "text": "Commutative hyperoperations and hyperlogarithms"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Constructive foundations of hyperreal numbers"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Frobenius theorem on division algebras"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Generating function techniques in combinatorics"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Generating functions and binary representations"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Lambda calculus and interaction nets"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Lambda calculus booleans as power towers"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Linear logic and proof polarity"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Ideas the club is reading",
+     "text": "Pigeonhole principle in proofs"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Ideas the club is reading",
+     "text": "Polynomials versus power series"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Roots of unity and complex domains"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Substitution in probabilistic type theory"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "Transcendental numbers and branches of roots"
+    },
+    {
+     "why": "heading",
+     "section": "Tools and communities the club is learning",
+     "text": "Tools and communities the club is learning"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Tools and communities the club is learning",
+     "text": "4 threads"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Tools and communities the club is learning",
+     "text": "Learning OCaml and functional programming"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Tools and communities the club is learning",
+     "text": "Type systems for proof assistants"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Tools and communities the club is learning",
+     "text": "Verified compilers and the F* proof assistant"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Tools and communities the club is learning",
+     "text": "Professional societies for mathematics and computing"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Tools and communities the club is learning",
+     "text": "Drawn for this site in the plates’ line language: ink hairlines, no fills, not a scan of a book."
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Add to a calendar"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Join the Discord server"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date."
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "This page was rebuilt on"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Nov 30, 2026"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "."
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Every date on it was copied from the club's schedule when the build ran."
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Ask for the host; they're usually the one with the laptop open."
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "The club's first year was 2019."
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Minneapolis, Minnesota"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Formerly the Minneapolis Mathematics Book Club."
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "© 2026 Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "Tools and communities the club is learning",
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them."
+    }
+   ],
+   "chrome": [
+    {
+     "text": "Matheapolis",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Dates",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "5 Dec",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Chat",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Join",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Add to a calendar",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Join the Meetup group",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Join the Discord server",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Join the Facebook group",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "This page was rebuilt on",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Nov 30, 2026",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": ".",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Every date on it was copied from the club's schedule when the build ran.",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Matheapolis",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Ask for the host; they're usually the one with the laptop open.",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "The club's first year was 2019.",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Minneapolis, Minnesota",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Formerly the Minneapolis Mathematics Book Club.",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "© 2026 Matheapolis",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    },
+    {
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them.",
+     "zone": "exit-band",
+     "section": "Tools and communities the club is learning"
+    }
+   ],
+   "anchors": 11,
+   "bySection": {
+    "The club’s chat": 1,
+    "What the club is pulling on": 1,
+    "Tools and communities the club is learning": 1
+   }
+  },
+  {
+   "route": "/dates",
+   "bytes": 40686,
+   "sections": 4,
+   "prose": 15,
+   "words": 204,
+   "sentences": [
+    {
+     "section": "Dates",
+     "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session.",
+     "words": 18
+    },
+    {
+     "section": "Dates",
+     "text": "A social is an afternoon around a table, nothing to prepare.",
+     "words": 11
+    },
+    {
+     "section": "Dates",
+     "text": "A study session is an evening working side by side.",
+     "words": 10
+    },
+    {
+     "section": "Dates",
+     "text": "These dates are copied from the club’s own calendar.",
+     "words": 9
+    },
+    {
+     "section": "Dates",
+     "text": "Each one links to the page the club posts its sign-up on.",
+     "words": 12
+    },
+    {
+     "section": "Dates",
+     "text": "Join and RSVP on Meetup or Facebook to hear when a date changes.",
+     "words": 13
+    },
+    {
+     "section": "Study session",
+     "text": "No sign-up page for this date yet — ask in the chat and the club will tell you when it is posted.",
+     "words": 22
+    },
+    {
+     "section": "How it works",
+     "text": "Walk in, find a table, buy a coffee if you want one — that is the rent.",
+     "words": 17
+    },
+    {
+     "section": "How it works",
+     "text": "It's nice to buy a drink or a snack for yourself at the venue.",
+     "words": 14
+    },
+    {
+     "section": "How it works",
+     "text": "No membership needed - you just come; an RSVP with your name is all the club asks.",
+     "words": 17
+    },
+    {
+     "section": "How it works",
+     "text": "Bring nothing, prepare nothing, and bring a question if you have one.",
+     "words": 12
+    },
+    {
+     "section": "How it works",
+     "text": "There is no syllabus, no reading list to keep up with, and no current focus.",
+     "words": 15
+    },
+    {
+     "section": "How it works",
+     "text": "People bring what they are curious about, and the conversation runs in the club's chat.",
+     "words": 15
+    },
+    {
+     "section": "How it works",
+     "text": "Dates can change - check here before you plan around one.",
+     "words": 11
+    },
+    {
+     "section": "How it works",
+     "text": "Usually three to seven people at a table.",
+     "words": 8
+    }
+   ],
+   "notProse": [
+    {
+     "why": "label-or-caption",
+     "section": "(no heading above it)",
+     "text": "Skip to content"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Dates"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "5 Dec"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Chat"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Join"
+    },
+    {
+     "why": "heading",
+     "section": "Dates",
+     "text": "Dates"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Dates",
+     "text": "the club’s own photograph, taken at Angel Food Bakery"
+    },
+    {
+     "why": "heading",
+     "section": "Social",
+     "text": "Social"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "2 dates"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "Dec"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "5"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "Sat"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "Saturday, Dec 5 at"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Social",
+     "text": "12:00 pm – 1:00 pm Central"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "Angel Food Bakery"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Social",
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": "View location on a map"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": "— Angel Food Bakery"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "Dec"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "19"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "Sat"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "Saturday, Dec 19 at"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Social",
+     "text": "12:00 pm – 1:00 pm"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Social",
+     "text": "Angel Food Bakery"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Social",
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": "View location on a map"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": "— Angel Food Bakery"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Social",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "heading",
+     "section": "Study session",
+     "text": "Study session"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Study session",
+     "text": "1 date"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Study session",
+     "text": "Dec"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Study session",
+     "text": "9"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Study session",
+     "text": "Wed"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Study session",
+     "text": "Wednesday, Dec 9 at"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Study session",
+     "text": "6:00 pm – 8:00 pm Central"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Study session",
+     "text": "Kowalski's Market"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Study session",
+     "text": "5327 Lyndale Avenue South, Minneapolis"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Study session",
+     "text": "View location on a map"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Study session",
+     "text": "— Kowalski's Market"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Study session",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Study session",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Study session",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Study session",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Study session",
+     "text": "Last checked Nov 13, 2026"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Study session",
+     "text": "Between meetings:"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Study session",
+     "text": "Add to a calendar"
+    },
+    {
+     "why": "heading",
+     "section": "How it works",
+     "text": "How it works"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Add to a calendar"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Join the Discord server"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "This page was rebuilt on"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Nov 30, 2026"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Every date on it was copied from the club's schedule when the build ran."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Ask for the host; they're usually the one with the laptop open."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "The club's first year was 2019."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Minneapolis, Minnesota"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Formerly the Minneapolis Mathematics Book Club."
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "© 2026 Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "How it works",
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them."
+    }
+   ],
+   "chrome": [
+    {
+     "text": "Matheapolis",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Dates",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "5 Dec",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Chat",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Join",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Add to a calendar",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Join the Meetup group",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Join the Discord server",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Join the Facebook group",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "This page was rebuilt on",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Nov 30, 2026",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": ".",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Every date on it was copied from the club's schedule when the build ran.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Matheapolis",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Ask for the host; they're usually the one with the laptop open.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "The club's first year was 2019.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Minneapolis, Minnesota",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Formerly the Minneapolis Mathematics Book Club.",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "© 2026 Matheapolis",
+     "zone": "exit-band",
+     "section": "How it works"
+    },
+    {
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them.",
+     "zone": "exit-band",
+     "section": "How it works"
+    }
+   ],
+   "anchors": 20,
+   "bySection": {
+    "Dates": 6,
+    "Study session": 1,
+    "How it works": 8
+   }
+  },
+  {
+   "route": "/join",
+   "bytes": 25736,
+   "sections": 6,
+   "prose": 17,
+   "words": 237,
+   "sentences": [
+    {
+     "section": "Join the club",
+     "text": "Three ways in, and you only need one to start: come to a meeting, read the chat, or follow the club's feeds.",
+     "words": 22
+    },
+    {
+     "section": "Join the club",
+     "text": "It's nice to buy a drink or a snack for yourself at the venue.",
+     "words": 14
+    },
+    {
+     "section": "Join the club",
+     "text": "No membership needed - you just come; an RSVP with your name is all the club asks.",
+     "words": 17
+    },
+    {
+     "section": "Join the club",
+     "text": "Usually three to seven people at a table.",
+     "words": 8
+    },
+    {
+     "section": "What we do",
+     "text": "A social: an afternoon around a table at a bakery or a coffee shop, with no agenda to prepare for.",
+     "words": 20
+    },
+    {
+     "section": "What we do",
+     "text": "A study session: an evening working side by side on whatever each person is learning, with help when someone asks for it.",
+     "words": 22
+    },
+    {
+     "section": "What we do",
+     "text": "People bring textbooks, problem sets, and half-finished projects; nobody is teaching and nobody is being tested.",
+     "words": 16
+    },
+    {
+     "section": "Come to a meeting",
+     "text": "Pick a date that works and sign up for that one.",
+     "words": 11
+    },
+    {
+     "section": "Come to a meeting",
+     "text": "The dates page lists each date and whatever the club has posted for it: a Meetup page or the chat.",
+     "words": 20
+    },
+    {
+     "section": "Talk with us now",
+     "text": "The conversation, on an ordinary day, in the club’s own Discord server.",
+     "words": 12
+    },
+    {
+     "section": "Follow the club",
+     "text": "Meetup is where the club announces dates and keeps its RSVP list; Facebook is the club’s public group.",
+     "words": 18
+    },
+    {
+     "section": "Follow the club",
+     "text": "Where the club announces dates, and keeps the RSVP list.",
+     "words": 10
+    },
+    {
+     "section": "Follow the club",
+     "text": "The club's own public Facebook group.",
+     "words": 6
+    },
+    {
+     "section": "Your first one",
+     "text": "Walk in, find a table, buy a coffee if you want one — that is the rent.",
+     "words": 17
+    },
+    {
+     "section": "Your first one",
+     "text": "Nothing is expected of you.",
+     "words": 5
+    },
+    {
+     "section": "Your first one",
+     "text": "People work on what they brought, and nobody sets an agenda.",
+     "words": 11
+    },
+    {
+     "section": "Your first one",
+     "text": "Want to ask something before you turn up?",
+     "words": 8
+    }
+   ],
+   "notProse": [
+    {
+     "why": "label-or-caption",
+     "section": "(no heading above it)",
+     "text": "Skip to content"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Dates"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "5 Dec"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Chat"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Join"
+    },
+    {
+     "why": "heading",
+     "section": "Join the club",
+     "text": "Join the club"
+    },
+    {
+     "why": "heading",
+     "section": "What we do",
+     "text": "What we do"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "What we do",
+     "text": "The"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "What we do",
+     "text": "dates page"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "What we do",
+     "text": "names the next one."
+    },
+    {
+     "why": "heading",
+     "section": "Come to a meeting",
+     "text": "Come to a meeting"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Come to a meeting",
+     "text": "See the dates"
+    },
+    {
+     "why": "heading",
+     "section": "Talk with us now",
+     "text": "Talk with us now"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Talk with us now",
+     "text": "Join the chat on Discord"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Talk with us now",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "heading",
+     "section": "Follow the club",
+     "text": "Follow the club"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Follow the club",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Follow the club",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Follow the club",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Follow the club",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "heading",
+     "section": "Your first one",
+     "text": "Your first one"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Your first one",
+     "text": "Somebody from the club reads the channel, and the place to ask is"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Your first one",
+     "text": "the club’s Discord server"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Your first one",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Your first one",
+     "text": "— the invite joins you to it."
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Add to a calendar"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Join the Discord server"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date."
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "This page was rebuilt on"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Nov 30, 2026"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "."
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Every date on it was copied from the club's schedule when the build ran."
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Ask for the host; they're usually the one with the laptop open."
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "The club's first year was 2019."
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Minneapolis, Minnesota"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Formerly the Minneapolis Mathematics Book Club."
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "© 2026 Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "Your first one",
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them."
+    }
+   ],
+   "chrome": [
+    {
+     "text": "Matheapolis",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Dates",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "5 Dec",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Chat",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Join",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Add to a calendar",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Join the Meetup group",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Join the Discord server",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Join the Facebook group",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "This page was rebuilt on",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Nov 30, 2026",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": ".",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Every date on it was copied from the club's schedule when the build ran.",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Matheapolis",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Ask for the host; they're usually the one with the laptop open.",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "The club's first year was 2019.",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Minneapolis, Minnesota",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Formerly the Minneapolis Mathematics Book Club.",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "© 2026 Matheapolis",
+     "zone": "exit-band",
+     "section": "Your first one"
+    },
+    {
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them.",
+     "zone": "exit-band",
+     "section": "Your first one"
+    }
+   ],
+   "anchors": 16,
+   "bySection": {
+    "Join the club": 4,
+    "What we do": 3,
+    "Come to a meeting": 2,
+    "Talk with us now": 1,
+    "Follow the club": 3,
+    "Your first one": 4
+   }
+  },
+  {
+   "route": "/past",
+   "bytes": 20573,
+   "sections": 1,
+   "prose": 1,
+   "words": 14,
+   "sentences": [
+    {
+     "section": "Past meetings",
+     "text": "Every date on our own calendar that has finished and was not called off.",
+     "words": 14
+    }
+   ],
+   "notProse": [
+    {
+     "why": "label-or-caption",
+     "section": "(no heading above it)",
+     "text": "Skip to content"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Dates"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "5 Dec"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Chat"
+    },
+    {
+     "why": "nav-chrome",
+     "section": "(no heading above it)",
+     "text": "Join"
+    },
+    {
+     "why": "heading",
+     "section": "Past meetings",
+     "text": "Past meetings"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Past meetings",
+     "text": "Nov 25, 2026"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Past meetings",
+     "text": "— Study session"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Past meetings",
+     "text": "Nov 21, 2026"
+    },
+    {
+     "why": "fragment-under-5-words",
+     "section": "Past meetings",
+     "text": "— Social"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Past meetings",
+     "text": "The club keeps its sessions on"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Past meetings",
+     "text": "its own Meetup group page"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Past meetings",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Past meetings",
+     "text": ", and a meeting that has already happened stays listed there."
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Past meetings",
+     "text": "The dates still to come"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Past meetings",
+     "text": "are the page of record."
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Add to a calendar"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Join the Meetup group"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Join the Discord server"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Join the Facebook group"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": ", opens in a new tab"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date."
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "This page was rebuilt on"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Nov 30, 2026"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "."
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Every date on it was copied from the club's schedule when the build ran."
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Ask for the host; they're usually the one with the laptop open."
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "The club's first year was 2019."
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Minneapolis, Minnesota"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Formerly the Minneapolis Mathematics Book Club."
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "© 2026 Matheapolis"
+    },
+    {
+     "why": "exit-band",
+     "section": "Past meetings",
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them."
+    }
+   ],
+   "chrome": [
+    {
+     "text": "Matheapolis",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Dates",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "5 Dec",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Chat",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Join",
+     "zone": "nav-chrome",
+     "section": "(no heading above it)"
+    },
+    {
+     "text": "Add to a calendar",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Join the Meetup group",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Join the Discord server",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Join the Facebook group",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": ", opens in a new tab",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "This page was rebuilt on",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Nov 30, 2026",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": ".",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Every date on it was copied from the club's schedule when the build ran.",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Matheapolis",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Ask for the host; they're usually the one with the laptop open.",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "The club's first year was 2019.",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Minneapolis, Minnesota",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Formerly the Minneapolis Mathematics Book Club.",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "© 2026 Matheapolis",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    },
+    {
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them.",
+     "zone": "exit-band",
+     "section": "Past meetings"
+    }
+   ],
+   "anchors": 12,
+   "bySection": {
+    "Past meetings": 1
+   }
+  }
+ ],
+ "totals": {
+  "routes": 6,
+  "proseSentences": 56,
+  "proseWords": 762,
+  "nonProseBodyStrings": 332,
+  "chromeSentences": 144,
+  "anchors": null,
+  "contentSlots": 52,
+  "contentSlotsShipping": 21,
+  "contentSlotsOnNoPage": 31
+ },
+ "contentSlots": [
+  {
+   "path": "cadence.value",
+   "text": "Twice monthly",
+   "words": 2,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "focus.placeholder",
+   "text": "[what the club is taking up right now, if it wants to name one]",
+   "words": 14,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "threads.items[0].value",
+   "text": "Arithmetic with the rules nudged",
+   "words": 5,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[0].gloss",
+   "text": "what breaks, and what gets interesting, if you change how numbers combine",
+   "words": 12,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[1].value",
+   "text": "Proofs a machine checks",
+   "words": 4,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[1].gloss",
+   "text": "Lean, and what it does to a proof when something verifies it line by line",
+   "words": 15,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[2].value",
+   "text": "The mathematics under a quantum computer",
+   "words": 6,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[2].gloss",
+   "text": "Qiskit, and the linear algebra those gates are made of",
+   "words": 10,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[3].value",
+   "text": "Steps you can undo",
+   "words": 4,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[3].gloss",
+   "text": "algorithms that lose nothing, drawn as wires and boxes",
+   "words": 9,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[4].value",
+   "text": "What mathematics sits on",
+   "words": 4,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[4].gloss",
+   "text": "foundations, and why the question keeps coming back",
+   "words": 8,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[5].value",
+   "text": "What a language model changes",
+   "words": 5,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[5].gloss",
+   "text": "about doing mathematics, and about who gets to",
+   "words": 8,
+   "ships": true,
+   "on": [
+    "/"
+   ]
+  },
+  {
+   "path": "threads.items[6].value",
+   "text": "Puzzles that need no background",
+   "words": 5,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "threads.items[6].gloss",
+   "text": "and have strange answers",
+   "words": 4,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "threads.items[7].value",
+   "text": "Whatever the field is arguing about",
+   "words": 6,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "threads.items[7].gloss",
+   "text": "read carefully, rather than retweeted",
+   "words": 5,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "threads.items[8].value",
+   "text": "The mathematics videos we finish",
+   "words": 5,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "threads.items[8].gloss",
+   "text": "and the ones we abandon, with reasons",
+   "words": 7,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.value",
+   "text": "Coffee shops, bakeries and breweries in the Twin Cities - always a place where you are allowed to talk over a table.",
+   "words": 22,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[0]",
+   "text": "Minneapolis Cider Company",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[1]",
+   "text": "UMN Alumni Center",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[2]",
+   "text": "Snuffies Malt Shop",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[3]",
+   "text": "Bauhaus Brew Labs",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[4]",
+   "text": "Wabasha Brewing",
+   "words": 2,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[5]",
+   "text": "Angel Food Bakery & Coffee Bar",
+   "words": 6,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[6]",
+   "text": "Blad Map Brewing",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[7]",
+   "text": "Five Watt Coffee",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[8]",
+   "text": "Curioso Coffee Bar",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[9]",
+   "text": "The Tea Time",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[10]",
+   "text": "Nine Mile Brewery",
+   "words": 3,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[11]",
+   "text": "Blackwater Cafe",
+   "words": 2,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[12]",
+   "text": "Makes Coffee",
+   "words": 2,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[13]",
+   "text": "Cuzzies Grill and Bar",
+   "words": 4,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "venues.names[14]",
+   "text": "Torg Brewery",
+   "words": 2,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "schedule.changeNote.value",
+   "text": "Dates can change - check here before you plan around one.",
+   "words": 11,
+   "ships": true,
+   "on": [
+    "/",
+    "/dates"
+   ]
+  },
+  {
+   "path": "schedule.notifyLine.value",
+   "text": "Join and RSVP on Meetup or Facebook to hear when a date changes.",
+   "words": 13,
+   "ships": true,
+   "on": [
+    "/",
+    "/dates"
+   ]
+  },
+  {
+   "path": "schedule._upcoming",
+   "text": "Retired: the rows moved to data/events.json so the page and /events.ics cannot disagree about a date. This stays an empty array on purpose — if anything ever reads it again, the gate would then be auditing a second source of truth.",
+   "words": 41,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "schedule.empty.status",
+   "text": "Nothing scheduled",
+   "words": 2,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "schedule.empty.title",
+   "text": "No date is on the calendar yet.",
+   "words": 7,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "schedule.empty.body",
+   "text": "Dates are set in the club's Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
+   "words": 26,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "schedule.empty.platformLine.value",
+   "text": "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+   "words": 29,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "schedule.empty.venueLine.value",
+   "text": "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities.",
+   "words": 23,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "membership.value",
+   "text": "The club's list of members is its Meetup group page",
+   "words": 10,
+   "ships": false,
+   "on": []
+  },
+  {
+   "path": "cost.value",
+   "text": "Free. It's nice to buy a drink or a snack for yourself at the venue.",
+   "words": 15,
+   "ships": true,
+   "on": [
+    "/",
+    "/dates",
+    "/join"
+   ]
+  },
+  {
+   "path": "membershipRule.value",
+   "text": "No membership needed - you just come; an RSVP with your name is all the club asks.",
+   "words": 17,
+   "ships": true,
+   "on": [
+    "/",
+    "/dates",
+    "/join"
+   ]
+  },
+  {
+   "path": "turnout.value",
+   "text": "Usually three to seven people at a table.",
+   "words": 8,
+   "ships": true,
+   "on": [
+    "/",
+    "/dates",
+    "/join"
+   ]
+  },
+  {
+   "path": "studySessionShape.value",
+   "text": "People bring textbooks, problem sets, and half-finished projects; nobody is teaching and nobody is being tested.",
+   "words": 16,
+   "ships": true,
+   "on": [
+    "/join"
+   ]
+  },
+  {
+   "path": "hostLine.value",
+   "text": "Ask for the host; they're usually the one with the laptop open.",
+   "words": 12,
+   "ships": true,
+   "on": [
+    "/",
+    "/404",
+    "/chat",
+    "/dates",
+    "/join",
+    "/past"
+   ]
+  },
+  {
+   "path": "pastLine.value",
+   "text": "The club's first year was 2019.",
+   "words": 6,
+   "ships": true,
+   "on": [
+    "/",
+    "/404",
+    "/chat",
+    "/dates",
+    "/join",
+    "/past"
+   ]
+  },
+  {
+   "path": "noSyllabus.value",
+   "text": "There is no syllabus, no reading list to keep up with, and no current focus. Nobody sets an agenda. People bring what they are curious about, and the conversation runs in the club's chat.",
+   "words": 34,
+   "ships": true,
+   "on": [
+    "/",
+    "/dates"
+   ]
+  }
+ ]
+}

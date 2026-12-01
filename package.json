@@ -26,6 +26,8 @@
     "check:copy:selftest": "node scripts/check-copy.mjs --selftest",
     "check:copy-contract": "node scripts/check-copy-contract.mjs",
     "check:copy-contract:selftest": "node scripts/check-copy-contract.mjs --selftest",
+    "check:copy-index": "node scripts/check-copy-index.mjs",
+    "check:copy-index:selftest": "node scripts/check-copy-index.mjs --selftest",
     "check:census-rows": "node scripts/check-census-rows.mjs",
     "check:census-rows:selftest": "node scripts/check-census-rows.mjs --selftest",
     "check:content": "node scripts/check-content.mjs",

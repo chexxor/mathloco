@@ -1,0 +1,316 @@
+# The copy index: which page owns which idea
+
+**Date:** 2026-11-30, written at the close of **MS57–MS61** (**S140**, **D523**–**D531**). **Status:** the
+record of what the site says today, the ownership ruling for every idea it says, and the plan for the rewrite
+rounds. Nothing in §5, §6 or §7 has shipped: the copy here is **drafted for signature**, and **D461** says a
+sentence does not reach a page until the operator signs it. The index itself — `design/copy-index.json`, its
+authored half `design/copy-index/intents.json` and the gate `npm run check:copy-index` — **is** shipped, and it
+is what makes the rest of this file checkable rather than an opinion.
+
+Why the file exists in this order: the site has three copy gates (**D448**, **S074**: `check:copy-contract` for
+the reader of a section, `check:content` for a repeated four-word run, `check:census-rows` for the census's own
+rows) and none of them asks **which idea a sentence is carrying and which page owns that idea**. "Usually three
+to seven people at a table." appears on `/`, `/dates` and `/join` in the same words, and every existing gate is
+green about it. Duplication of *intent* was invisible because every detector measured the shape of a sentence.
+
+---
+
+## 1. How it was measured, so every number here can be re-taken
+
+| What | Command | Reading |
+|---|---|---|
+| Every body sentence the site ships | `npm run build && node design/copy-inventory.mjs` | 6 routes, **56** body sentences, **762** words, **332** non-sentence body strings, **144** exit-band sentences @measured 2026-11-30 (Linux native, Node 24.22.1) |
+| Which of those sentences belong to an idea | `node design/copy-index.mjs` then `npm run check:copy-index` | **56/56** claimed, **0** unclaimed, **0** double-claimed, **55** intents, **17** carried on more than one page, **0** sentences on a page the row does not declare @measured 2026-11-30 |
+| Whether the gate can fail | `npm run check:copy-index:selftest` | **14 cases, 0 wrong** — 13 named plantings + the shipped artifact as clean control @measured 2026-12-01 |
+| What the data claims that no page says | `node design/copy-inventory.mjs` → `design/copy-index/inventory.json` | **52** `src/content.json` slots: **21** reach a page, **31** reach no page @measured 2026-11-30 |
+| The price of the two accepted batches | `node design/grill/copy-batch-price.mjs` (dist specimens, Firefox headless) | §6, each row stamped with its probe and date |
+
+Three provenance notes a reader cannot otherwise check:
+
+- **The sentence filter is shared, not duplicated.** `design/copy-reading.mjs` is the one memory of what a
+  "body sentence" is; `check:copy-contract` and the index both read it (**D264** — one home per rule). Two
+  filters would drift, and a drift between the gate that audits copy and the index that maps it is exactly the
+  class of defect the index was built to catch.
+- **Evidence is generated, never typed.** `design/copy-index/intents.json` holds the authored rows — the idea,
+  the owner, the ruling, the needles. `design/copy-index.json` is derived from the built artifact (**D238**), so
+  the index cannot hold a sentence the site stopped shipping. `index-stale` is the rule that proves it.
+- **The index is a pointer, not a second home.** The section rows live in `design/copy-contract.json`, the
+  census rows in `design/communication/report.json`; the index cites the sentence and the section and owns
+  neither (**D264**, **S140**).
+
+---
+
+## 2. The six pages, each with one purpose
+
+The purpose is the test an idea has to pass to live on a page. It is written into
+`design/copy-index/intents.json` as `pagePurpose`, so the gate can use it and a reader can disagree with it in
+one edit rather than in a thread.
+
+| Page | Purpose, one line | Ideas it owns | Ideas it carries for someone else |
+|---|---|---|---|
+| `/` | the club's offer in one screen: decide whether this is the kind of thing you want | 10 | 7 |
+| `/dates` | pick a date and get to it | 10 | 8 |
+| `/chat` | see what the club is actually talking about, and get into the room | 9 | 4 |
+| `/join` | choose a way in, and know what the first one is like | 9 | 5 |
+| `/past` | see that the club has a history, not just a calendar | 5 | 0 |
+| `/404` | recover: get back to the two places that hold everything | 3 | 0 |
+| `site-band` | the standing exit on every page: every way out, stated once | 9 | 0 |
+
+Band copy is a page for index purposes (**D407**): one component painted on all six routes is chrome by
+definition, and treating it as a six-way duplicate would make the index report a defect that is not one. Its
+nine intents are owned by the band and priced in pixels under **D307**, not argued about.
+
+**The ruling that made the purposes usable:** **D524** — an idea's owner is the page whose purpose the idea
+serves, not the page where it was first written. A page may keep a copy of an idea only if the row declares the
+carry **and** names the ruling that keeps it; an undeclared carry is a finding, not a style choice.
+
+---
+
+## 3. Every idea, and the page that owns it
+
+Read this as the site's table of contents. `shipped` means the artifact carries the sentence today; `drafted`
+means the text exists in §5 or §6 and is waiting for a signature (**D461**); `missing` means the reader needs it
+and no page says it.
+
+| Id | The idea | Owner | Status | Ruling |
+|---|---|---|---|---|
+| I01 | the club meets in person, around a table, in a coffee shop, bakery or brewery in the Twin Cities | `/` | shipped | D523 |
+| I02 | the club works through something together | `/` | shipped | D523 |
+| I03 | what the club works through is a paper, a proof, a proof assistant or a puzzle | `/` | shipped | D523 |
+| I04 | the club's topics are the threads open in its chat | `/chat` | shipped | D524 |
+| I05 | the topic list is not a syllabus: it changes when the chat changes | `/chat` | shipped | D524 |
+| I06 | the whole topic list is on the chat page, and every name there is one the club has actually talked about | `/` | shipped | D524 |
+| I07 | the club meets twice monthly: a social every other Saturday at noon, a study session every other Wednesday at 6 pm | `/dates` | shipped | D524 |
+| I08 | you walk in: no reservation, no formalities, find a table | `/` | shipped | D524 |
+| I09 | the club is free; you buy your own drink or snack | `/` | shipped | D524 |
+| I10 | no membership is required; an RSVP with your name is all the club asks | `/` | shipped | D524 |
+| I11 | bring nothing and prepare nothing; bring a question if you have one | `/` | shipped | D524 |
+| I12 | there is no syllabus, no reading list and no current focus | `/` | shipped | D524 |
+| I13 | the conversation the club has runs in its chat | `/chat` | shipped | D524 |
+| I14 | dates change, so check before planning around one | `/dates` | shipped | D524 |
+| I15 | a table usually holds three to seven people | `/` | shipped | D524 |
+| I16 | the club has its own Discord server and the invite adds you to it | `/chat` | shipped | D525 |
+| I17 | join and RSVP on Meetup or Facebook to hear when a date changes | `/dates` | shipped | D515 |
+| I18 | a social is an afternoon around a table with nothing to prepare | `/dates` | shipped | D526 |
+| I19 | a study session is an evening working side by side, with help when someone asks | `/dates` | shipped | D526 |
+| I20 | the dates on this page came from the club's own calendar | `/dates` | shipped | D527 |
+| I21 | every date listed links to the page the club posts its sign-up on | `/dates` | shipped | D523 |
+| I22 | when a date has no sign-up page yet, ask in the chat | `/dates` | shipped | D523 |
+| I23 | the chat page holds thirty-one threads | `/chat` | shipped | D522 |
+| I24 | the tools section is written by the club's bot from recent channel activity | `/chat` | shipped | D523 |
+| I25 | a 404 means the link is old or mistyped | `/404` | shipped | D523 |
+| I26 | everything the club publishes is on the home page or the chat page | `/404` | shipped | D528 |
+| I27 | if you were looking for one specific meetup, the club's Meetup group has them all | `/404` | shipped | D523 |
+| I28 | there are three ways in and you only need one | `/join` | shipped | D523 |
+| I29 | nobody teaches and nobody tests: people work on what they brought | `/join` | shipped | D529 |
+| I30 | pick a date that works and sign up for that one | `/join` | shipped | D523 |
+| I31 | the dates page lists each date and whatever the club has posted for it | `/join` | shipped | D530 |
+| I32 | the chat is where the club talks on an ordinary day | `/chat` | shipped | D525 |
+| I33 | Meetup announces dates and holds the RSVP list; Facebook is the club's public group | `/join` | shipped | D531 |
+| I34 | nothing is expected of you at a first meeting | `/join` | shipped | D529 |
+| I35 | you can ask something before you turn up | `/join` | shipped | D523 |
+| I36 | `/past` lists every finished, uncalled-off date on the club's own calendar | `/past` | shipped | D520 |
+| I37 | the club's calendar can be added to Google, Apple and Outlook and updates when a date changes | band | shipped | D524 |
+| I38 | this page was rebuilt on a date, and the dates on it were copied at that build | band | shipped | D527 |
+| I39 | the person to ask at a meeting is the host, usually the one with the laptop open | band | shipped | D523 |
+| I40 | the club's first year was 2019 | band | shipped | D523 |
+| I41 | the club was formerly the Minneapolis Mathematics Book Club | band | shipped | D523 |
+| I42 | Meetup, Discord and Facebook are the platforms' own names and the site is not endorsed by them | band | shipped | D523 |
+| I43 | the club is in Minneapolis | band | shipped | D523 |
+| I44 | the standing exits are Meetup, Discord, Facebook and the calendar feed | band | shipped | D307 |
+| I45 | the site's four nav destinations are the club, its dates, its chat and joining | band | shipped | D407 |
+| I46 | the next meeting is at Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park | `/dates` | shipped | D515 |
+| I47 | the topic list is split into three buckets: 13 problems, 14 ideas, 4 tools and communities | `/chat` | shipped | D522 |
+| I48 | what each of the 31 chat topics means, in one line the operator signed | `/chat` | **drafted** | D521 |
+| I49 | each past row has a destination a reader can follow | `/past` | **drafted** | D520 |
+| I50 | when and where each past meeting happened | `/past` | **drafted** | D520 |
+| I51 | how many meetings the club has held | `/past` | **missing** | D520 |
+| I52 | where the club has met, and how often it changes venue | `/past` | **missing** | D520 |
+| I53 | what to do if you cannot make a date | `/dates` | **missing** | D523 |
+| I54 | who runs the club, and whether you can talk to a person | `/join` | **missing** | D523 |
+| I55 | the club's members are its Meetup group list | `/join` | **missing** | D381 |
+
+---
+
+## 4. The seventeen ideas stated on more than one page
+
+Each cluster is one idea with one owner. The question is never "is it said twice" but "which page is
+answering which question, and is the second copy answering a question that page has to answer anyway". Three
+clusters **cannot** be edited apart, because the sentence is one slot painted on several surfaces (**D515**):
+that is a build constraint, not a copy mistake, and naming it here is what stops a rewrite round from trying to
+split it and breaking `check:card-parity`.
+
+| Id | Idea | Owner | Also on | Ruling | What the rewrite round does |
+|---|---|---|---|---|---|
+| I07 | twice monthly: social Saturday noon, study Wednesday 6 pm | `/dates` | `/` | D524 | **Keep** on both until `/`'s hero card is rewritten; the slot is shared |
+| I08 | you walk in, no reservation | `/` | `/dates`, `/join` | D524 | **Keep** the copy; the same slot paints three surfaces (**D515**) |
+| I09 | free, buy your own drink | `/` | `/dates`, `/join` | D524 | **Keep** — one slot, three surfaces |
+| I10 | no membership, an RSVP with a name | `/` | `/dates`, `/join` | D524 | **Keep** — one slot, three surfaces |
+| I11 | bring nothing, prepare nothing | `/` | `/dates` | D524 | **Remove** from `/dates` when `/dates`' "How it works" is rewritten |
+| I12 | no syllabus, no reading list, no focus | `/` | `/dates` | D524 | **Remove** from `/dates`: the gap belongs to the offer, not to the calendar |
+| I13 | the conversation runs in the chat | `/chat` | `/`, `/dates` | D524 | **Keep** on `/` as a pointer; delete the `/dates` copy (same slot pair, **D515**) |
+| I14 | dates change, check before planning | `/dates` | `/` | D524 | **Keep** — one slot, two surfaces |
+| I15 | three to seven people at a table | `/` | `/dates`, `/join` | D524 | **Keep** — one slot, three surfaces |
+| I17 | RSVP on Meetup or Facebook to hear a change | `/dates` | `/` | D515 | **Keep** — `schedule.notifyLine` is one string painted twice |
+| I04 | the topics are the threads in the chat | `/chat` | `/` | D524 | **Keep** the home lede; it makes the offer concrete before the reader reaches the chat |
+| I05 | the list changes when the chat changes | `/chat` | `/` | D524 | **Keep** — printed from the same slot |
+| I16 | the club keeps its own Discord server | `/chat` | `/` | D525 | **Remove** the prose from `/`, keep the invite link |
+| I18 | what a social is | `/dates` | `/join` | D526 | **Remove** the definition from `/join`; `/join` names the kind and points at `/dates` |
+| I19 | what a study session is | `/dates` | `/join` | D526 | **Remove** the definition from `/join`, same round as I18 |
+| I32 | the chat is where the club talks on an ordinary day | `/chat` | `/join` | D525 | **Keep** one sentence on `/join` — it is the reader's decision point |
+| I46 | the next meeting is at Angel Food Bakery | `/dates` | `/` | D515 | **Keep** — the hero card and every `/dates` row are the same component (**`check:card-parity`**) |
+
+**The three rulings that decide these, stated as rules a future round can apply without reading this file:**
+
+- **D526** — a definition of a meeting type lives on the page where the reader has to *choose between the types*,
+  which is `/dates` (the rows are grouped by series since **MS53**). `/join` may name a kind, not define it.
+- **D525** — the Discord server and the chat are one idea, owned by `/chat`. `/join` keeps the door, not the
+  description.
+- **D529** — "nobody teaches / nothing is expected of you" is **one** idea stated four times across `/` and
+  `/join`; the rewrite round says it once.
+
+---
+
+## 5. The five ideas the site is missing, drafted for signature
+
+These are the gaps. Each row is a sentence the operator can sign, edit or refuse; nothing here is painted until
+it is signed (**D461**). The grounding is named so a signature is not being asked for a fact nobody checked.
+
+| Id | Page | Drafted sentence | Grounded in | Gate that proves it |
+|---|---|---|---|---|
+| I51 | `/past` | "Six finished dates are on the club's own calendar." | `pastWindow().total`, the count the page already computes — the line must be **generated from the count**, exactly as `/past`'s empty-state line is (**S079**) | `check:notice-announcement`, `check:content`'s `near-duplicate-surface` (the lede owns "finished and was not called off", so the new line carries only the number) |
+| I52 | `/past` | "The club has met in fifteen named places since 2019 — coffee shops, bakeries and breweries in the Twin Cities." | `src/content.json` `venues.names` — **15 names that reach no page** @measured 2026-11-30 by `design/copy-inventory.mjs` | `check:copy-index` (the row's needles must match the shipped sentence), `check:dated-surfaces` for the venue claim's `asOf` (**D415**) |
+| I53 | `/dates` | "If a date does not work, no cancel is needed: nothing is reserved, and the next one is on this page." | I08 (no reservation) and I14 (dates move) — both shipped facts; the sentence adds only what follows from them | `check:copy-contract` (the section's goal must name what the reader can **do**), `check:copy-index` |
+| I54 | `/join` | "The club is run by the people who set its dates: ask in the chat before you come." | The band's host line (I39) is the only human reference in the artifact; it describes a person **at** a meeting, not a way to reach one. A named organiser needs a source (**D92**) — this draft names none, deliberately | `check:content` (an ungrounded person claim fails), `check:copy-contract` |
+| I55 | `/join` | "There is no member list. The club's Meetup group page is where people are registered." | `src/content.json` `membership.value` already asserts it and **no built page carries it** @measured 2026-11-30 | `check:content` — either the slot paints or the slot is deleted; a fact in data that reaches nobody is a fact nobody can correct (**D381**) |
+
+**Recommendation, ranked:** ship **I51** and **I55** first (both are generated from, or already stored in, the
+site's own data — zero invention, zero new pixels beyond one line); ship **I53** next (it closes a reader
+question with facts the site already states); treat **I52** as a specimen round (a venue list is a design
+object, not a sentence); hold **I54** until the operator supplies a name, because a club that names nobody looks
+like a bot and D92 refuses an invented person.
+
+---
+
+## 6. The two accepted batches, priced
+
+### 6.1 The 31 `/chat` topic glosses (**D465** option 5, the operator's)
+
+Round 4's fresh-reader run on `/chat` produced **103 questions**: **31** ask what a bare title means, **18** ask
+whether a title is a link, **2** ask how the list is organised (**`docs/chat-buckets-plan-2026-11-30.md`**). The
+buckets closed the third number; the glosses close the first. One line per topic, in the club's own register,
+drafted from the topic's own title and the aliases the harvest record keeps.
+
+| Topic | Gloss |
+|---|---|
+| Gambler's ruin with draws | how long a random walk lasts when a draw is possible |
+| Unknown faces on a die using generating functions | what a die's faces must be, read off the sums it can roll |
+| Stars and bars counting for ice cream cones | counting choices where repeats are allowed, with scoops as the picture |
+| Ramsey number R(3,3) and monochromatic triangles | how many people at a party guarantee three who all know each other |
+| Exact covering of planar points by unit disks | the fewest unit disks that cover a given set of points exactly |
+| Covering points with circle packings | how densely circles can cover points, and what they leave uncovered |
+| Framing a circle without its center | how to draw a circle when you have points on it but not its centre |
+| Numbers built from repeated digit blocks | which numbers made by repeating the same digits are prime |
+| Repeated digit blocks and geometric series | the geometric series hiding inside a number like 12121212 |
+| Position jitter in airline flight trackers | why a flight's plotted track jumps, and how to smooth it |
+| Visualizing task graphs with few crossings | drawing a dependency graph so its edges cross as little as possible |
+| Voronoi diagrams for graph layout | placing a graph's nodes with Voronoi cells instead of springs |
+| Quantum Latin squares and Euler's officers | Euler's officers puzzle, and the quantum version that answers it |
+| Arrow's theorem and voting methods | why no ranked vote can satisfy a few fair conditions at once |
+| Commutative hyperoperations and hyperlogarithms | operations beyond multiplication, and which of them still swap order |
+| Constructive foundations of hyperreal numbers | infinitesimals built from filters rather than assumed |
+| Frobenius theorem on division algebras | which real algebras let you divide, and what you give up to do it |
+| Generating function techniques in combinatorics | the counting tricks a generating function carries |
+| Generating functions and binary representations | counting partitions with infinite products, one bit at a time |
+| Lambda calculus and interaction nets | computation as linked edges instead of bound variables |
+| Lambda calculus booleans as power towers | true and false written as towers of exponentiation |
+| Linear logic and proof polarity | a logic where a hypothesis may be used only once |
+| Pigeonhole principle in proofs | the one-line principle that forces a collision |
+| Polynomials versus power series | where a finite polynomial and its infinite series part company |
+| Roots of unity and complex domains | the regular polygons in the complex plane, and when to use them |
+| Substitution in probabilistic type theory | replacing a term when its type carries a probability |
+| Transcendental numbers and branches of roots | numbers no polynomial reaches, and the branch a root takes |
+| Learning OCaml and functional programming | the language the club is picking up, and the functional habits it brings |
+| Type systems for proof assistants | the type systems behind the tools that check a proof line by line |
+| Verified compilers and the F\* proof assistant | compilers whose correctness is proved, and F\* as the tool to do it |
+| Professional societies for mathematics and computing | AMS, MAA, SIAM, IEEE and ACM: what each one is for |
+
+**The price.** MS54 measured the buckets at **+272 px at 390** (3,302 → 3,574) and **+212 px at 1240**. The
+glosses are priced the same way, on a **specimen**: a copy of this commit's `dist/client` with the 31 lines above
+painted into the topic rows in the shape a shipped gloss would use — the row's own `<li>`, one `text-label` line
+under the title.
+
+@measured 2026-12-01 by `node design/grill/copy-batch-price.mjs` (Linux native, Firefox headless, 31 of 31 rows
+painted):
+
+| Width | Page without glosses | Page with glosses | Delta | Last topic row's bottom |
+|---|---|---|---|---|
+| 390 | 3,574 px | **4,546 px** | **+972 px** (27.2%) | 2,712 → 3,684 px |
+| 1240 | 2,670 px | **3,262 px** | **+592 px** (22.2%) | 1,871 → 2,463 px |
+
+**Read the number twice, because it is why MS63 is blocked rather than shipped.** The gloss batch costs about
+**3.5× the pixels the buckets cost**, and it answers 31 of round 4's 103 questions: a phone reader pays 972 more
+pixels of scroll on the narrowest grilled width to get them. Two facts make the number honest rather than
+alarming. **29 of the 31 topic rows already sit below the 844 px fold line on today's page** @measured 2026-12-01
+by the same probe, so the glosses do not bury content a phone reader currently sees — they lengthen a list that
+is already below the fold. And the delta is 972/31 ≈ **31 px per topic**: one line at `text-label` plus its
+margin, the cheapest shape that can carry a sentence.
+
+The cheaper alternative, priced: **one gloss per bucket heading** — three lines instead of 31 — answers the two
+"how is this list organised" questions and the "is this a link" family for **roughly +90 px** (three
+`text-label` lines and their margins, the same unit the probe measures), and leaves the 31 "what does this title
+mean" questions open. The measurement that would re-rank the two is the one nobody has taken: whether a gloss
+changes what a reader **does** — opens the Discord invite from a topic row — rather than merely how far they
+scroll. That is a fresh-reader round, not a ruler.
+
+**Gates that hold the batch:** `check:copy-index` (I48's evidence must match the shipped glosses; an unsigned
+gloss reaching the artifact fires `drafted-copy-shipped-unsigned`), `check:copy-contract` (each bucket section
+must carry a goal naming what the reader can do), `check:section-scope`, `check:census-rows`, and
+`check:thread-topics` for the topic titles themselves. **Batch order:** 13, then 14, then 4 — the buckets the
+operator ratified, so a batch is reviewable against one heading.
+
+### 6.2 `/past` items 2 and 3 (**D520** §5, the operator's call)
+
+| Item | Drafted row | Grounded in | Price |
+|---|---|---|---|
+| 2 — a destination per row | each past row links to the platform page the snapshot already carries in `row.url` | `data/events.json` rows carry `url` for every finished date @measured 2026-11-30 | one anchor per row; `/past` paints 1 link today, 3 with the rows linked, against the 6-destination ceiling `design/link-ceiling.mjs` holds |
+| 3 — time and place per row | `Nov 25, 2026 — Study session · 6 pm · Angel Food Bakery` | `start` and `venue{name,street,city}` are on every row @measured 2026-11-30 | measured below; the moment a row carries a venue it becomes an event card under **D518**'s R1/R1b/R2 and needs `data-event-rail` and `data-event-copy` |
+
+**The measured price, and the measurement that is still owed.** Item 3's fold cost is **unmeasured until a past
+row carries a `[data-event-card]` handle** @measured 2026-11-30 by `npm run check:card-size` (18 cards on the
+built site, none on `/past`). Anyone shipping item 3 owes that number first — it is MS64's exit criterion, and
+it is not a formality: `/past` is the shortest page on the site at **976 px at 1240** @measured 2026-11-30, so
+two lines per row is a large fraction of the page.
+
+---
+
+## 7. What the rewrite rounds do, per page
+
+The boundary **S140** drew: the index and the gate are this milestone; **the de-duplication itself is a later
+round per page batch**, priced in pixels before it ships. Each round's order is fixed by **S141**: the intent
+row is authored, the evidence is generated, the copy-contract row is written, then the markup.
+
+| Round | Page | Give up | Keep | Gate that proves it | Cost |
+|---|---|---|---|---|---|
+| R1 | `/dates` | I11, I12, I13 copies | I07, I14, I15, I17 (shared slots) | `check:copy-index` reports the sentence gone and the row still shipped on its owner | 3 sentences removed; pixels only |
+| R2 | `/join` | I18, I19 definitions | I32 (one sentence), I28–I35 | `check:copy-index`, `check:copy-contract` | shorter prose; the fold gains room |
+| R3 | `/` | I16's prose | I16's invite link, I04/I05 lede | `check:copy-index`, `check:cta-context` (the link is the affordance, the prose is not) | 1 sentence |
+| R4 | `/chat` | none | I48 glosses | see §6.1 | 31 lines, priced above |
+| R5 | `/past` | none | I49, I50, I51, I52 | `check:card-size`, `check:row-geometry`, `check:section-scope` | card geometry — unmeasured until the handle exists |
+
+**One measurement would change the ranking of R1–R3:** the fold position of each page's primary control before
+and after the removals, with the same probe (`design/fold-answers.mjs`). A removal that does not move the
+control is copy hygiene with no user-visible benefit; a removal that pulls `/dates`' RSVP control above the fold
+at 320 px is worth a round on its own.
+
+---
+
+## 8. What this file does not decide
+
+- **The merge, any push, any deploy** (**D42**, **D124**) — the operator's grant.
+- **Whether an unsigned sentence ships** — `check:copy-index` reports it and **D461** forbids it; the signature
+  is the operator's act, and MS63/MS64 stay blocked until it arrives.
+- **The hero fold rule for Operator ToDo 44** — a gate change, priced by `design/fold-answers.mjs`, in its
+  own letter.
+- **The Facebook hue** (**D101**) and the **age-form stamp** (**D431**) — unchanged without a letter.
+- **The gate-cost re-freeze** — awaits a run starting and ending at ≤ 6/16cpu (**D443**, **D503**).

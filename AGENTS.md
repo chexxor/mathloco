@@ -64,7 +64,16 @@ each of those and requires a named failure. Both are in `verify`.
     believe** after it, and its **register**; `npm run check:copy-contract` fails a section with no row, a row
     for a section the build no longer makes, a reader or register nobody declared, one page addressing two readers
     in one voice, and a copy round that makes the sentences carrying no reader-usable fact **more** numerous
-  - before merging anything → `code-review-and-quality/SKILL.md`
+   - the **order** copy work runs in (**S141**): **index first → page → sentence**. Author the intent row in
+     `design/copy-index/intents.json` (idea, owning page, ruling, the phrases that identify the carrying
+     sentences), regenerate the evidence with `npm run build && node design/copy-index.mjs`, then write the
+     section's row in `design/copy-contract.json`, then touch the markup. `npm run check:copy-index` is the
+     enforcement: it fails a shipped body sentence belonging to no intent, an idea with two owning pages, a
+     page carrying an idea its row does not declare, an evidence sentence the artifact no longer contains, and
+     an exemption with no named ruling; `:selftest` proves it can still fail (13 named plantings + the shipped
+     artifact as clean control @measured 2026-12-01). Writing the sentence first produces an index that records
+     whatever a page happened to say, which is the defect the index was built to remove
+   - before merging anything → `code-review-and-quality/SKILL.md`
    - at the start of a session → `resume-checkin/SKILL.md` - one command prints branch, HEAD, dirty paths,
      the active milestone row, the gate list and whether the last gate run predates the commit you are on
    - before adding a check to `verify` → `add-a-gate/SKILL.md` - a gate not in `scripts/gate-run.mjs` runs

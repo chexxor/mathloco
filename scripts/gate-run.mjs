@@ -323,6 +323,15 @@ const DEPLOY = [
   // mutates the record and in-memory pages, so the row can go red before anyone builds (D118).
   { name: 'check:copy-contract', desc: 'every section of every built page has a contract naming a reader, a goal and a register; one reader per page unless the shift is declared; the sentences carrying no reader-usable fact do not get more numerous', needs: ['build'] },
   { name: 'check:copy-contract:selftest', desc: 'the copy-contract gate can still fail (9 plantings: a row deleted, a row renamed away, a row with no goal, a reader nobody declared, an undeclared audience shift, an unfilled letter shipped as sent, the letter missing, a hollow sentence unregistered, an exemption whose needle matches no sentence; plus the clean control)', needs: ['build'] },
+  // MS57-MS59 (the operator's ask of 2026-11-30): the site says the same idea on several pages, and no gate
+  // could see it. design/copy-index/intents.json authors one row per IDEA with the page that owns it;
+  // design/copy-index.mjs re-derives the sentences carrying each idea from the built artifact (D238), and this
+  // gate fails when a shipped sentence belongs to no idea, when an idea has two owners, when a page carries an
+  // idea its row does not declare, when the generated record no longer matches the artifact, or when drafted
+  // copy ships without the operator's signature (D461). It reads the rendered half of / and /dates, so it
+  // declares needs: ['build'] and the runner's rule appends render:snapshot (S137).
+  { name: 'check:copy-index', desc: 'every shipped body sentence belongs to one intent with one owning page; the generated index matches the artifact; drafted copy has not shipped unsigned (MS57-MS59)', needs: ['build'] },
+  { name: 'check:copy-index:selftest', desc: 'the intent-index gate can still fail (13 plantings: an unindexed sentence, two rows for one idea, an owner list, a page carrying an undeclared intent, an evidence sentence deleted from the artifact, an exemption with no ruling, an exemption matching nothing, drafted copy shipped unsigned, a "missing" intent that ships, a band sentence nobody claims, the generated record absent, an unrulinged intent, a carried duplicate with no ruling; plus the clean control)', needs: ['build'] },
   // MS44 (S119, the operator's walk of 2026-11-26): "which sentence sits in which box" is a claim prose cannot
   // hold. copy-contract.json owns WHY a section exists (reader, goal, register); design/section-scope.json owns
   // WHAT MAY BE PAINTED IN IT. This reads the built artifact against that record: a declared region that no

@@ -1,0 +1,1500 @@
+{
+ "rule": "The intent index: one row per idea the site communicates. A row names the idea, the page that OWNS it, and the short phrases that identify the sentences carrying it. The sentences themselves are never typed here - design/copy-index.mjs reads them off the built artifact and writes them into design/copy-index.json. If a sentence is in the artifact and claimed by no row, the gate says so.",
+ "gate": "npm run check:copy-index",
+ "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
+ "generatedBy": "design/copy-index.mjs",
+ "authoredIn": "design/copy-index/intents.json",
+ "measuredAt": "2026-11-30",
+ "artifact": "dist/client",
+ "distFresh": true,
+ "pagePurpose": {
+  "/": "the club's offer in one screen: decide whether this is the kind of thing you want",
+  "/dates": "pick a date and get to it",
+  "/chat": "see what the club is actually talking about, and get into the room",
+  "/join": "choose a way in, and know what the first one is like",
+  "/past": "see that the club has a history, not just a calendar",
+  "/404": "recover: get back to the two places that hold everything",
+  "site-band": "the standing exit on every page: every way out, stated once"
+ },
+ "statusVocabulary": {
+  "shipped": "the artifact carries at least one sentence matching a needle",
+  "drafted": "the copy is written and waiting for the operator's signature (D461); if it ships before that signature the gate goes red",
+  "missing": "the site has no sentence for this idea and needs one; the drafted text sits in docs/copy-index-plan-2026-11-30.md"
+ },
+ "totals": {
+  "routes": 6,
+  "bodySentences": 56,
+  "claimed": 56,
+  "intents": 55,
+  "shipped": 47,
+  "drafted": 3,
+  "missing": 5,
+  "duplicateIntentIds": 17,
+  "sentencesOnWrongPage": 0
+ },
+ "unclaimed": [],
+ "doubleClaimed": [],
+ "bandUnclaimed": [],
+ "intents": [
+  {
+   "id": "I01",
+   "intent": "the club meets in person, around a table, in a coffee shop, bakery or brewery in the Twin Cities",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D523",
+   "note": "The venue TYPE, not a venue. A named venue is a different intent (I46).",
+   "needles": [
+    "coffee shop or a brewery in the twin cities"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "Matheapolis",
+     "text": "We meet around a table in a coffee shop or a brewery in the Twin Cities."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I02",
+   "intent": "the club works through something together",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "we work through something together"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "Matheapolis",
+     "text": "We work through something together."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I03",
+   "intent": "what the club works through is a paper, a proof, a proof assistant or a puzzle",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "a paper, a proof, a proof assistant, a puzzle with a strange answer"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "Matheapolis",
+     "text": "A paper, a proof, a proof assistant, a puzzle with a strange answer."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I04",
+   "intent": "the club's topics are the threads open in its chat",
+   "owner": "/chat",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "threads that are open in the club's chat"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "What we take up",
+     "text": "Threads that are open in the club's chat."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I05",
+   "intent": "the topic list is not a syllabus: it changes when the chat changes",
+   "owner": "/chat",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "dropped mid-sentence",
+    "list changes when the chat changes"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "What we take up",
+     "text": "Any of them can be dropped mid-sentence, and the list changes when the chat changes."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I06",
+   "intent": "the whole topic list is on the chat page, and every name there is one the club has actually talked about",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D524",
+   "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents.",
+   "needles": [
+    "the whole list is on the chat page"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "What we take up",
+     "text": "The whole list is on the chat page, and every name there is one the club has actually talked about."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I07",
+   "intent": "the club meets twice monthly: a social every other Saturday at noon, a study session every other Wednesday at 6 pm",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "every other saturday at noon for a social",
+    "every other wednesday at 6 pm for a study session"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
+    },
+    {
+     "page": "/dates",
+     "section": "Dates",
+     "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I08",
+   "intent": "you walk in: no reservation, no formalities, find a table",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "walk in, find a table, buy a coffee if you want one"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "Walk in, find a table, buy a coffee if you want one — that is the rent."
+    },
+    {
+     "page": "/dates",
+     "section": "How it works",
+     "text": "Walk in, find a table, buy a coffee if you want one — that is the rent."
+    },
+    {
+     "page": "/join",
+     "section": "Your first one",
+     "text": "Walk in, find a table, buy a coffee if you want one — that is the rent."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates",
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I09",
+   "intent": "the club is free; you buy your own drink or snack",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "nice to buy a drink or a snack for yourself at the venue"
+   ],
+   "fragments": [
+    "free."
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "It's nice to buy a drink or a snack for yourself at the venue."
+    },
+    {
+     "page": "/dates",
+     "section": "How it works",
+     "text": "It's nice to buy a drink or a snack for yourself at the venue."
+    },
+    {
+     "page": "/join",
+     "section": "Join the club",
+     "text": "It's nice to buy a drink or a snack for yourself at the venue."
+    }
+   ],
+   "fragmentsFound": [
+    {
+     "id": "I09",
+     "fragment": "free.",
+     "on": [
+      "/",
+      "/dates",
+      "/join"
+     ]
+    }
+   ],
+   "on": [
+    "/",
+    "/dates",
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I10",
+   "intent": "no membership is required; an RSVP with your name is all the club asks",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "no membership needed - you just come"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "No membership needed - you just come; an RSVP with your name is all the club asks."
+    },
+    {
+     "page": "/dates",
+     "section": "How it works",
+     "text": "No membership needed - you just come; an RSVP with your name is all the club asks."
+    },
+    {
+     "page": "/join",
+     "section": "Join the club",
+     "text": "No membership needed - you just come; an RSVP with your name is all the club asks."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates",
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I11",
+   "intent": "bring nothing and prepare nothing; bring a question if you have one",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "bring nothing, prepare nothing"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "Bring nothing, prepare nothing, and bring a question if you have one."
+    },
+    {
+     "page": "/dates",
+     "section": "How it works",
+     "text": "Bring nothing, prepare nothing, and bring a question if you have one."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I12",
+   "intent": "there is no syllabus, no reading list and no current focus",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "there is no syllabus, no reading list to keep up with"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "There is no syllabus, no reading list to keep up with, and no current focus."
+    },
+    {
+     "page": "/dates",
+     "section": "How it works",
+     "text": "There is no syllabus, no reading list to keep up with, and no current focus."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I13",
+   "intent": "the conversation the club has runs in its chat",
+   "owner": "/chat",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "conversation runs in the club's chat"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "People bring what they are curious about, and the conversation runs in the club's chat."
+    },
+    {
+     "page": "/dates",
+     "section": "How it works",
+     "text": "People bring what they are curious about, and the conversation runs in the club's chat."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I14",
+   "intent": "dates change, so check before planning around one",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "dates can change - check here before you plan around one"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "Dates can change - check here before you plan around one."
+    },
+    {
+     "page": "/dates",
+     "section": "How it works",
+     "text": "Dates can change - check here before you plan around one."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I15",
+   "intent": "a table usually holds three to seven people",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D524",
+   "needles": [
+    "usually three to seven people at a table"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "Usually three to seven people at a table."
+    },
+    {
+     "page": "/dates",
+     "section": "How it works",
+     "text": "Usually three to seven people at a table."
+    },
+    {
+     "page": "/join",
+     "section": "Join the club",
+     "text": "Usually three to seven people at a table."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates",
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I16",
+   "intent": "the club has its own Discord server and the invite adds you to it",
+   "owner": "/chat",
+   "status": "shipped",
+   "ruling": "D525",
+   "needles": [
+    "the club keeps its own discord server"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "How it works",
+     "text": "The club keeps its own Discord server, and the invite adds you to it."
+    },
+    {
+     "page": "/chat",
+     "section": "The club’s chat",
+     "text": "The club keeps its own Discord server, and the invite adds you to it."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/chat"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I17",
+   "intent": "join and RSVP on Meetup or Facebook to hear when a date changes",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D515",
+   "needles": [
+    "rsvp on meetup or facebook to hear when a date changes"
+   ],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "Next meeting",
+     "text": "Join and RSVP on Meetup or Facebook to hear when a date changes."
+    },
+    {
+     "page": "/dates",
+     "section": "Dates",
+     "text": "Join and RSVP on Meetup or Facebook to hear when a date changes."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/",
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I18",
+   "intent": "a social is an afternoon around a table with nothing to prepare",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D526",
+   "needles": [
+    "a social is an afternoon around a table",
+    "a social: an afternoon around a table at a bakery or a coffee shop"
+   ],
+   "evidence": [
+    {
+     "page": "/dates",
+     "section": "Dates",
+     "text": "A social is an afternoon around a table, nothing to prepare."
+    },
+    {
+     "page": "/join",
+     "section": "What we do",
+     "text": "A social: an afternoon around a table at a bakery or a coffee shop, with no agenda to prepare for."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/dates",
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I19",
+   "intent": "a study session is an evening working side by side, with help when someone asks",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D526",
+   "needles": [
+    "a study session is an evening working side by side",
+    "a study session: an evening working side by side on whatever each person is learning"
+   ],
+   "evidence": [
+    {
+     "page": "/dates",
+     "section": "Dates",
+     "text": "A study session is an evening working side by side."
+    },
+    {
+     "page": "/join",
+     "section": "What we do",
+     "text": "A study session: an evening working side by side on whatever each person is learning, with help when someone asks for it."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/dates",
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I20",
+   "intent": "the dates on this page came from the club's own calendar",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D527",
+   "note": "The band states the same fact (I39). D527 keeps the band's version as the site-wide provenance line and makes the page's own line a duplicate to remove in the rewrite round.",
+   "needles": [
+    "these dates are copied from the club's own calendar"
+   ],
+   "evidence": [
+    {
+     "page": "/dates",
+     "section": "Dates",
+     "text": "These dates are copied from the club’s own calendar."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I21",
+   "intent": "every date listed links to the page the club posts its sign-up on",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "each one links to the page the club posts its sign-up on"
+   ],
+   "evidence": [
+    {
+     "page": "/dates",
+     "section": "Dates",
+     "text": "Each one links to the page the club posts its sign-up on."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I22",
+   "intent": "when a date has no sign-up page yet, ask in the chat",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D523",
+   "note": "The empty state of a row: copy for a state, not a fact (record 0010).",
+   "needles": [
+    "no sign-up page for this date yet"
+   ],
+   "evidence": [
+    {
+     "page": "/dates",
+     "section": "Study session",
+     "text": "No sign-up page for this date yet — ask in the chat and the club will tell you when it is posted."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I23",
+   "intent": "the chat page holds thirty-one threads",
+   "owner": "/chat",
+   "status": "shipped",
+   "ruling": "D522",
+   "note": "Count comes from the ratified archive; check:thread-groups re-derives it (D238).",
+   "needles": [
+    "thirty-one threads the club is pulling on"
+   ],
+   "evidence": [
+    {
+     "page": "/chat",
+     "section": "What the club is pulling on",
+     "text": "Thirty-one threads the club is pulling on."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/chat"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I24",
+   "intent": "the tools section is written by the club's bot from recent channel activity",
+   "owner": "/chat",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "our bot writes this section from recent channel activity"
+   ],
+   "evidence": [
+    {
+     "page": "/chat",
+     "section": "Tools and communities the club is learning",
+     "text": "Our bot writes this section from recent channel activity, after the noise settles."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/chat"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I25",
+   "intent": "a 404 means the link is old or mistyped",
+   "owner": "/404",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "the link may be old, or the address may have a typo"
+   ],
+   "evidence": [
+    {
+     "page": "/404",
+     "section": "We could not find that page",
+     "text": "The link may be old, or the address may have a typo."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/404"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I26",
+   "intent": "everything the club publishes is on the home page or the chat page",
+   "owner": "/404",
+   "status": "shipped",
+   "ruling": "D528",
+   "note": "D528: the 404 is the only page allowed to restate the site's structure in prose, because on that page the nav may be the thing that failed.",
+   "needles": [
+    "everything the club publishes sits behind two links"
+   ],
+   "evidence": [
+    {
+     "page": "/404",
+     "section": "We could not find that page",
+     "text": "Everything the club publishes sits behind two links: the home page, and the chat page, where you can see what the club has pulled on."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/404"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I27",
+   "intent": "if you were looking for one specific meetup, the club's Meetup group has them all",
+   "owner": "/404",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "looking for a specific meetup"
+   ],
+   "evidence": [
+    {
+     "page": "/404",
+     "section": "We could not find that page",
+     "text": "Looking for a specific meetup?"
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/404"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I28",
+   "intent": "there are three ways in and you only need one",
+   "owner": "/join",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "three ways in, and you only need one to start"
+   ],
+   "evidence": [
+    {
+     "page": "/join",
+     "section": "Join the club",
+     "text": "Three ways in, and you only need one to start: come to a meeting, read the chat, or follow the club's feeds."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I29",
+   "intent": "nobody teaches and nobody tests: people work on what they brought",
+   "owner": "/join",
+   "status": "shipped",
+   "ruling": "D529",
+   "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest.",
+   "needles": [
+    "people bring textbooks, problem sets, and half-finished projects",
+    "people work on what they brought, and nobody sets an agenda"
+   ],
+   "evidence": [
+    {
+     "page": "/join",
+     "section": "What we do",
+     "text": "People bring textbooks, problem sets, and half-finished projects; nobody is teaching and nobody is being tested."
+    },
+    {
+     "page": "/join",
+     "section": "Your first one",
+     "text": "People work on what they brought, and nobody sets an agenda."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I30",
+   "intent": "pick a date that works and sign up for that one",
+   "owner": "/join",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "pick a date that works and sign up for that one"
+   ],
+   "evidence": [
+    {
+     "page": "/join",
+     "section": "Come to a meeting",
+     "text": "Pick a date that works and sign up for that one."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I31",
+   "intent": "the dates page lists each date and whatever the club has posted for it",
+   "owner": "/join",
+   "status": "shipped",
+   "ruling": "D530",
+   "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule).",
+   "needles": [
+    "the dates page lists each date and whatever the club has posted for it"
+   ],
+   "evidence": [
+    {
+     "page": "/join",
+     "section": "Come to a meeting",
+     "text": "The dates page lists each date and whatever the club has posted for it: a Meetup page or the chat."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I32",
+   "intent": "the chat is where the club talks on an ordinary day",
+   "owner": "/chat",
+   "status": "shipped",
+   "ruling": "D525",
+   "needles": [
+    "the conversation, on an ordinary day, in the club's own discord server"
+   ],
+   "evidence": [
+    {
+     "page": "/join",
+     "section": "Talk with us now",
+     "text": "The conversation, on an ordinary day, in the club’s own Discord server."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I33",
+   "intent": "Meetup announces dates and holds the RSVP list; Facebook is the club's public group",
+   "owner": "/join",
+   "status": "shipped",
+   "ruling": "D531",
+   "note": "D531: the platform roles are stated twice on the same page - once as prose, once as the gloss under each link. The glosses stay (they are the link's accessible context, which check:cta-context requires); the prose sentence goes.",
+   "needles": [
+    "meetup is where the club announces dates and keeps its rsvp list",
+    "where the club announces dates, and keeps the rsvp list",
+    "the club's own public facebook group"
+   ],
+   "evidence": [
+    {
+     "page": "/join",
+     "section": "Follow the club",
+     "text": "Meetup is where the club announces dates and keeps its RSVP list; Facebook is the club’s public group."
+    },
+    {
+     "page": "/join",
+     "section": "Follow the club",
+     "text": "Where the club announces dates, and keeps the RSVP list."
+    },
+    {
+     "page": "/join",
+     "section": "Follow the club",
+     "text": "The club's own public Facebook group."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I34",
+   "intent": "nothing is expected of you at a first meeting",
+   "owner": "/join",
+   "status": "shipped",
+   "ruling": "D529",
+   "needles": [
+    "nothing is expected of you"
+   ],
+   "evidence": [
+    {
+     "page": "/join",
+     "section": "Your first one",
+     "text": "Nothing is expected of you."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I35",
+   "intent": "you can ask something before you turn up",
+   "owner": "/join",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "want to ask something before you turn up"
+   ],
+   "evidence": [
+    {
+     "page": "/join",
+     "section": "Your first one",
+     "text": "Want to ask something before you turn up?"
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/join"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I36",
+   "intent": "/past lists every finished, uncalled-off date on the club's own calendar",
+   "owner": "/past",
+   "status": "shipped",
+   "ruling": "D520",
+   "needles": [
+    "every date on our own calendar that has finished and was not called off"
+   ],
+   "evidence": [
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "Every date on our own calendar that has finished and was not called off."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/past"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I37",
+   "intent": "the club's calendar can be added to Google, Apple and Outlook and updates when a date changes",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D524",
+   "note": "Band copy: one component, six pages (D307, D407). The index records it once.",
+   "needles": [
+    "add to a calendar: google, apple and outlook can all follow it"
+   ],
+   "evidence": [
+    {
+     "page": "site-band",
+     "section": "exit band",
+     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.",
+     "onPages": 6
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "site-band"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I38",
+   "intent": "this page was rebuilt on a date, and the dates on it were copied at that build",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D527",
+   "note": "D527: the provenance line is the band's, not each page's. I20 duplicates it on /dates.",
+   "needles": [
+    "this page was rebuilt on",
+    "every date on it was copied from the club's schedule when the build ran"
+   ],
+   "evidence": [
+    {
+     "page": "site-band",
+     "section": "exit band",
+     "text": "This page was rebuilt on",
+     "onPages": 6
+    },
+    {
+     "page": "site-band",
+     "section": "exit band",
+     "text": "Every date on it was copied from the club's schedule when the build ran.",
+     "onPages": 6
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "site-band"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I39",
+   "intent": "the person to ask at a meeting is the host, usually the one with the laptop open",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "ask for the host; they're usually the one with the laptop open"
+   ],
+   "evidence": [
+    {
+     "page": "site-band",
+     "section": "exit band",
+     "text": "Ask for the host; they're usually the one with the laptop open.",
+     "onPages": 6
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "site-band"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I40",
+   "intent": "the club's first year was 2019",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "the club's first year was"
+   ],
+   "evidence": [
+    {
+     "page": "site-band",
+     "section": "exit band",
+     "text": "The club's first year was 2019.",
+     "onPages": 6
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "site-band"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I41",
+   "intent": "the club was formerly the Minneapolis Mathematics Book Club",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "formerly the minneapolis mathematics book club"
+   ],
+   "evidence": [
+    {
+     "page": "site-band",
+     "section": "exit band",
+     "text": "Formerly the Minneapolis Mathematics Book Club.",
+     "onPages": 6
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "site-band"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I42",
+   "intent": "Meetup, Discord and Facebook are the platforms' own names and the site is not endorsed by them",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D523",
+   "needles": [
+    "meetup, discord and facebook are the platforms"
+   ],
+   "evidence": [
+    {
+     "page": "site-band",
+     "section": "exit band",
+     "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them.",
+     "onPages": 6
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "site-band"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I43",
+   "intent": "the club is in Minneapolis",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D523",
+   "fragments": [
+    "minneapolis, minnesota"
+   ],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I43",
+     "fragment": "minneapolis, minnesota",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    }
+   ],
+   "on": [
+    "/",
+    "/404",
+    "/chat",
+    "/dates",
+    "/join",
+    "/past"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I44",
+   "intent": "the standing exits are Meetup, Discord, Facebook and the calendar feed",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D307",
+   "note": "Label copy, not prose. Declared here so the band's exits are named in the index rather than invisible to it.",
+   "fragments": [
+    "join the meetup group",
+    "join the discord server",
+    "join the facebook group",
+    "add to a calendar"
+   ],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I44",
+     "fragment": "join the meetup group",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    },
+    {
+     "id": "I44",
+     "fragment": "join the discord server",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    },
+    {
+     "id": "I44",
+     "fragment": "join the facebook group",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    },
+    {
+     "id": "I44",
+     "fragment": "add to a calendar",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    }
+   ],
+   "on": [
+    "/",
+    "/404",
+    "/chat",
+    "/dates",
+    "/join",
+    "/past"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I45",
+   "intent": "the site's four nav destinations are the club, its dates, its chat and joining",
+   "owner": "site-band",
+   "status": "shipped",
+   "ruling": "D407",
+   "note": "Nav is standing chrome on every page (D407); the labels are the intent, and they are the only place the site names each destination on every route.",
+   "fragments": [
+    "matheapolis",
+    "dates",
+    "chat",
+    "join"
+   ],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I45",
+     "fragment": "matheapolis",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    },
+    {
+     "id": "I45",
+     "fragment": "dates",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    },
+    {
+     "id": "I45",
+     "fragment": "chat",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    },
+    {
+     "id": "I45",
+     "fragment": "join",
+     "on": [
+      "/",
+      "/404",
+      "/chat",
+      "/dates",
+      "/join",
+      "/past"
+     ]
+    }
+   ],
+   "on": [
+    "/",
+    "/404",
+    "/chat",
+    "/dates",
+    "/join",
+    "/past"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I46",
+   "intent": "the next meeting is at Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D515",
+   "note": "Carried as fragments: a venue line is not a sentence, and the fragment filter (design/copy-reading.mjs) would otherwise leave it invisible to the index.",
+   "fragments": [
+    "angel food bakery",
+    "8100 minnetonka boulevard, saint louis park"
+   ],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I46",
+     "fragment": "angel food bakery",
+     "on": [
+      "/",
+      "/dates"
+     ]
+    },
+    {
+     "id": "I46",
+     "fragment": "8100 minnetonka boulevard, saint louis park",
+     "on": [
+      "/",
+      "/dates"
+     ]
+    }
+   ],
+   "on": [
+    "/",
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I47",
+   "intent": "the topic list is split into three buckets: 13 problems, 14 ideas, 4 tools and communities",
+   "owner": "/chat",
+   "status": "shipped",
+   "ruling": "D522",
+   "note": "Count labels, derived by src/lib/thread-groups.mjs from the ratified record.",
+   "fragments": [
+    "13 threads",
+    "14 threads",
+    "4 threads"
+   ],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I47",
+     "fragment": "13 threads",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "id": "I47",
+     "fragment": "14 threads",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "id": "I47",
+     "fragment": "4 threads",
+     "on": [
+      "/chat"
+     ]
+    }
+   ],
+   "on": [
+    "/chat"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I48",
+   "intent": "what each of the 31 chat topics means, in one line the operator signed",
+   "owner": "/chat",
+   "status": "drafted",
+   "ruling": "D521",
+   "note": "Round 4's 103 questions: 31 ask what a bare title means, 18 ask whether it is a link. The gloss text is in docs/chat-buckets-plan-2026-11-30.md option 5; MS63 ships it in bucket batches. D461 forbids an unsigned sentence beside a signed topic.",
+   "signoff": {
+    "by": "operator",
+    "on": null
+   },
+   "needles": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I49",
+   "intent": "which place each past meeting was held at",
+   "owner": "/past",
+   "status": "drafted",
+   "ruling": "D520",
+   "note": "MS55 item 2, the operator's. Priced in docs/past-surface-plan-2026-11-30.md.",
+   "signoff": {
+    "by": "operator",
+    "on": null
+   },
+   "needles": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I50",
+   "intent": "when and where each past meeting happened",
+   "owner": "/past",
+   "status": "drafted",
+   "ruling": "D520",
+   "note": "MS55 item 3, the operator's. Fold price unmeasured until a past row carries a [data-event-card] handle (MS64).",
+   "signoff": {
+    "by": "operator",
+    "on": null
+   },
+   "needles": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I51",
+   "intent": "how many meetings the club has held",
+   "owner": "/past",
+   "status": "missing",
+   "ruling": "D520",
+   "note": "The data holds it (data/events.json + schedule.empty.count) and no page says it. Drafted text in docs/copy-index-plan-2026-11-30.md.",
+   "needles": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I52",
+   "intent": "where the club has met, and how often it changes venue",
+   "owner": "/past",
+   "status": "missing",
+   "ruling": "D520",
+   "note": "src/content.json holds fifteen venue names (venues.names) that reach no page @measured 2026-11-30 by design/copy-inventory.mjs - the data claims a history no page states.",
+   "needles": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I53",
+   "intent": "what to do if you cannot make a date",
+   "owner": "/dates",
+   "status": "missing",
+   "ruling": "D523",
+   "note": "The RSVP line says how to hear about a change; nothing says what a missed date costs you. Drafted text in the plan doc.",
+   "needles": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I54",
+   "intent": "who runs the club, and whether you can talk to a person",
+   "owner": "/join",
+   "status": "missing",
+   "ruling": "D523",
+   "note": "The band's host line (I39) is the only human contact anywhere in the artifact, and it describes a person at a meeting rather than a way to reach one.",
+   "needles": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I55",
+   "intent": "the club's members are its Meetup group list",
+   "owner": "/join",
+   "status": "missing",
+   "ruling": "D381",
+   "note": "src/content.json's membership.value claims it and no built page carries it @measured 2026-11-30 by design/copy-inventory.mjs. Either the sentence ships or the slot is deleted; a fact in data that reaches nobody is a fact nobody can correct.",
+   "needles": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  }
+ ]
+}

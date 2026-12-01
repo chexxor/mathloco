@@ -44,6 +44,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { onePage, builtPageFiles } from '../design/dist-pages.mjs';
+import { prose, norm, rowSpans, labelSpans } from '../design/copy-reading.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.argv.find((a) => a.startsWith('--root='))?.slice('--root='.length) ?? join(HERE, '..');
@@ -60,38 +61,9 @@ function vocabulary(record) {
 
 /** ---------- the page read: route -> sections -> prose ---------- */
 
-/** Spans of schedule-row furniture, matched by li nesting depth, not by a remembered count (D117's rule). */
-function rowSpans(html) {
-  const spans = [];
-  const open = /<li\b[^>]*data-surface="row"[^>]*>/gi;
-  let m = open.exec(html);
-  while (m) {
-    let depth = 1;
-    const tag = /<(\/?)li\b[^>]*>/gi;
-    // A match object has no `lastIndex` - that property belongs to the REGEX. `m.lastIndex` is undefined,
-    // which sends the walk back to the top of the document and makes the first row's span swallow every
-    // heading after it: on /dates that made "Study session" and "How it works" read as row furniture and
-    // exempted eight real prose sentences from the contract. The end of the open tag is `m.index + m[0].length`.
-    tag.lastIndex = m.index + m[0].length;
-    let t = tag.exec(html);
-    while (t) {
-      if (t[1] === '/') { depth--; if (depth === 0) break; }
-      else depth++;
-      t = tag.exec(html);
-    }
-    spans.push({ from: m.index, to: t ? t.index + t[0].length : html.length });
-    open.lastIndex = spans[spans.length - 1].to;
-    m = open.exec(html);
-  }
-  return spans;
-}
-
-/** Spans of anchor labels and of figure captions: both are furniture, not prose a reader reads as a sentence. */
-function labelSpans(text) {
-  const out = [...text.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map((m) => ({ from: m.index, to: m.index + m[0].length }));
-  for (const m of text.matchAll(/<figcaption\b[^>]*>[\s\S]*?<\/figcaption>/gi)) out.push({ from: m.index, to: m.index + m[0].length });
-  return out;
-}
+// rowSpans, labelSpans and the prose filter live in design/copy-reading.mjs, which is the ONE definition of
+// "a sentence this page ships" (D264). The intent index (design/copy-index.mjs, scripts/check-copy-index.mjs)
+// asks the same question of the same artifact; keeping it here too would be two memories of one page.
 
 /** One built route -> its headings, each with the body prose under it and the anchors beside that prose. */
 function readPage(file, route) {
@@ -153,29 +125,8 @@ const SURFACE_RE = /(^|\W)(this (page|site|section|list|band|card|figure)|the pa
 /** A sentence whose whole point is that something is missing. */
 const ABSENCE_RE = /\b(no |no,|none|nothing|never|not something|no longer|there is no|we have no|without)\b/i;
 
-/** Normalise a sentence so a ruled signature survives a harvest's date stamp (D250's rule, same shape). */
-function norm(s) {
-  return s.toLowerCase()
-    .replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/g, '<month>')
-    .replace(/\b\d+(st|nd|rd|th)?\b/g, '<n>')
-    .replace(/\b(yesterday|today|tomorrow)\b/g, '<age>')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-/** Prose worth judging: a section's body sentences, minus furniture spans, minus fragments. */
-function prose(sentences, spans) {
-  const inLabel = (at) => spans.some((s) => at >= s.from && at < s.to);
-  const sentence = (s) => /^["'“““0-9A-Z(]/.test(s.text) && /[.!?]$/.test(s.text.trim());
-  const ats = [...new Set(sentences.map((s) => s.at))].sort((a, b) => a - b);
-  const nextAt = (at) => {
-    for (const a of ats) if (a > at) return a;
-    return Number.MAX_SAFE_INTEGER;
-  };
-  return sentences
-    .filter((s) => s.text.split(/\s+/).length >= 5 && !inLabel(s.at) && sentence(s))
-    .map((s) => ({ text: s.text, at: s.at, until: nextAt(s.at) }));
-}
+// norm() and prose() are imported from design/copy-reading.mjs: the sentence filter and the signature
+// normaliser are the two things the intent index must apply identically (D264).
 
 /** Does a sentence change what a reader can do or believe? fact, path, or nothing. */
 function classify(sentence, anchors) {
@@ -431,7 +382,9 @@ function runSelftest(base) {
     const at = 1e9;
     const target = pgs.flatMap((p) => p.sections.filter((s) => !s.row)).find((s) => s.sentences.length);
     const before = hollow(pgs.flatMap((p) => p.sections.filter((s) => !s.row).map((s) => ({ ...s, route: p.route }))), base.record?.hollowRuled ?? []).hits.length;
-    target.sentences.push({ at, text: 'This page also explains what it is not for, and the list of what it holds changes.' });
+    // zone/heading are carried because design/copy-reading.mjs's prose filter reads them; a planting that
+    // omits them is not the shape of an artifact sentence and would be silently skipped rather than caught.
+    target.sentences.push({ at, zone: 'body', heading: false, section: target.heading, text: 'This page also explains what it is not for, and the list of what it holds changes.' });
     const after = hollow(pgs.flatMap((p) => p.sections.filter((s) => !s.row).map((s) => ({ ...s, route: p.route }))), base.record?.hollowRuled ?? []).hits.length;
     plant('a hollow sentence nobody registered (hollow-count-worse)', base.record, pgs, base.letter, ['hollow-count-worse']);
     cases[cases.length - 1].sample += ` (count ${before} -> ${after})`;
@@ -450,7 +403,7 @@ function runSelftest(base) {
     const all = () => pgs.flatMap((p) => p.sections.filter((s) => !s.row).map((s) => ({ ...s, route: p.route })));
     const before = hollow(all(), base.record?.hollowRuled ?? []).hits.length;
     const target = all().find((s) => s.sentences.length);
-    target.sentences.push({ at: 1e9 + 11, text: 'The club' + "'" + 's first year was 1999.' });
+    target.sentences.push({ at: 1e9 + 11, zone: 'body', heading: false, section: target.heading, text: 'The club' + "'" + 's first year was 1999.' });
     const after = hollow(all(), base.record?.hollowRuled ?? []).hits.length;
     cases.push({
       name: 'a year-bearing sentence is a fact, not worklist (control)',
