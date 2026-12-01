@@ -534,5 +534,6 @@ and a renumber silently re-points every one of them at a different decision.
 - **D529** (2026-11-30) — 2026-11-30: **"nobody teaches, nothing is expected" is one intent stated four times — one page owns it, the rest carry it under a ruling** (`design/copy-index/intents.json`, `src/components/HeroSection.astro`, `src/components/WhyJoinUs.astro`, `src/content.json`; `reversible` — an ownership ruling; no byte changed in this commit)
 - **D530** (2026-11-30) — 2026-11-30: **a page may describe another page only on the page where the reader is choosing a route** (`design/copy-index/intents.json`, `src/components/WhyJoinUs.astro`; `reversible` — an ownership ruling; no markup change)
 - **D531** (2026-11-30) — 2026-11-30: **the platform roles on `/join` are said twice on one page; the gloss under each link is the one that stays** (`design/copy-index/intents.json`, `src/components/WhyJoinUs.astro`, `src/components/SignUpLinks.astro`; `reversible` — an ownership ruling; no markup change in this commit)
+- **D532** (2026-12-01) — 2026-12-01: **the cost baseline re-freeze fires on its own trigger, and the browser set is left unfrozen because it does not qualify** (`design/gate-cost.json`, `.notes/PLAN.md`, `scripts/gate-cost.mjs`; `reversible` — one tracked data file; no gate rule, no threshold, no shipped byte, nothing pushed, no merge, no deploy)
 
-Defined: 526 (D1-D531). Unused ids: D315, D400, D401, D402, D466.
+Defined: 527 (D1-D532). Unused ids: D315, D400, D401, D402, D466.
