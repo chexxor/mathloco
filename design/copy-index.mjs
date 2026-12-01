@@ -31,8 +31,41 @@ const DIST = process.env.DIST || join(ROOT, 'dist/client');
 const AUTHORED = process.env.INTENTS || join(ROOT, 'design/copy-index/intents.json');
 const OUT = process.env.OUT || join(ROOT, 'design/copy-index.json');
 
+/** Drafted copy has ONE home: the doc named on the row. The index reads that doc's table and checks the
+ *  artifact against it, so an unsigned sentence can be caught reaching a page without the index holding a
+ *  second copy of the words (D264). The shape is a two-column markdown table under the named section - the
+ *  gloss table in docs/copy-index-plan-2026-11-30.md §6.1 is the standing case.
+ *
+ *  WHY THIS EXISTS (measured 2026-12-01 by design/grill/gloss-shape-check.mjs): design/copy-reading.mjs's
+ *  sentence filter keeps only strings that start with a capital, a quote or a digit, end in . ! or ?, and run
+ *  five words or more. All 31 drafted /chat glosses fail it - every one of them is lowercase and unpunctuated -
+ *  so before this function existed the gate MS63 is guarded by could not see the copy it was guarding: the real
+ *  artifact with the 31 glosses painted ran check:copy-index to PASS with 0 findings. A drafted row's needles
+ *  can only match a sentence the filter can read, so D461 was a promise the instrument could not keep. */
+function draftedLines(row, root) {
+  if (!row.draftedIn) return [];
+  const docPath = join(root, row.draftedIn);
+  if (!existsSync(docPath)) throw new Error(`${row.draftedIn} is named as the home of ${row.id}'s drafted copy but is not on disk`);
+  const doc = readFileSync(docPath, 'utf8');
+  const head = `### ${row.draftedSection}`;
+  const start = doc.indexOf(head);
+  if (start < 0) throw new Error(`${row.draftedIn} has no section "${head}" - ${row.id} points at a table that is not there`);
+  const next = doc.indexOf('\n###', start + head.length);
+  const section = doc.slice(start, next < 0 ? doc.length : next);
+  const out = [];
+  for (const line of section.split('\n')) {
+    const m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$/);
+    if (!m) continue;
+    const label = m[1].trim(), text = m[2].trim();
+    if (/^-+$/.test(label) || /^(Topic|Item|Drafted row|Page|Section|Width|Family)$/.test(label)) continue;
+    if (!text) continue;
+    out.push({ label, text });
+  }
+  return out;
+}
+
 /** Read the authored rows and the artifact, and derive which sentence carries which intent. */
-export function derive({ dist = DIST, authoredPath = AUTHORED } = {}) {
+export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {}) {
   if (!existsSync(authoredPath)) throw new Error(`${authoredPath} does not exist - the index has no authored rows to derive evidence for`);
   const intents = JSON.parse(readFileSync(authoredPath, 'utf8'));
   const pages = copyPages(dist);
@@ -81,6 +114,13 @@ export function derive({ dist = DIST, authoredPath = AUTHORED } = {}) {
   const rows = intents.intents.map((i) => {
     const evidence = body.filter((s) => claims.get(`${s.page}|${s.at}|${s.text}`).includes(i.id))
       .map((s) => ({ page: s.page, section: s.section, text: s.text }));
+    // Drafted copy that lives in a doc rather than in an index row: find each drafted line in the artifact.
+    // A line the filter cannot read as a sentence (a lowercase gloss under a topic title) is still copy the
+    // reader sees, so the index must be able to catch it reaching a page. D461, D537.
+    const drafted = draftedLines(i, root);
+    const painted = drafted
+      .map((d) => ({ label: d.label, text: d.text, on: pageNorm.map((t, idx) => (norm(d.text) && t.includes(norm(d.text)) ? pages[idx].route : null)).filter(Boolean) }))
+      .filter((d) => d.on.length);
     // A band row's evidence is the band itself, deduplicated: one component, six routes (D307, D407). Without
     // this a band row reads as an intent with no shipped sentence - the same defect class as copy deleted
     // from a component and nobody noticing.
@@ -88,7 +128,11 @@ export function derive({ dist = DIST, authoredPath = AUTHORED } = {}) {
       for (const [k, b] of band) if (needleOf(i).some((needle) => k.includes(needle))) evidence.push({ page: BAND, section: 'exit band', text: b.text, onPages: b.pages.length });
     }
     const frags = fragmentHits.filter((f) => f.id === i.id);
-    const on = [...new Set([...evidence.map((e) => e.page), ...frags.flatMap((f) => f.on)])];
+    const signed = String(i.signoff?.on ?? '').trim();
+    // A drafted row whose copy is signed and painted is no longer drafted: the artifact carries it. The status
+    // is derived, not typed, so the index cannot claim a sentence is waiting for a signature it already has.
+    const status = i.status === 'drafted' && signed && (evidence.length || painted.length) ? 'shipped' : i.status;
+    const on = [...new Set([...evidence.map((e) => e.page), ...frags.flatMap((f) => f.on), ...painted.flatMap((p) => p.on)])];
     // Band copy is standing chrome on every route, so "the band carries it on all six pages" is not a
     // duplicate needing a ruling - it is the definition of the band (D407). Only body prose can be in the
     // wrong place, which is what the gate's page-carrying rule is about.
@@ -98,12 +142,14 @@ export function derive({ dist = DIST, authoredPath = AUTHORED } = {}) {
       id: i.id,
       intent: i.intent,
       owner: i.owner,
-      status: i.status,
+      status,
       ruling: i.ruling,
       note: i.note,
       signoff: i.signoff,
       needles: i.needles,
       fragments: i.fragments,
+      draftedFrom: i.draftedIn ? { doc: i.draftedIn, section: i.draftedSection, lines: drafted.length } : null,
+      painted,
       evidence,
       fragmentsFound: frags,
       on,

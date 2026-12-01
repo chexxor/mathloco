@@ -303,7 +303,36 @@ a time, a place and a venue on `/chat` rows — the same question `/past` items 
 A gloss also earns a question of its own that the control never asks: round 5, Q14 — "Under each problem title
 there is a short grey explanation. Who wrote those explanations?"
 
-**Gates that hold the batch:** `check:copy-index` (I48's evidence must match the shipped glosses; an unsigned
+**The gate could not read these lines, and now can.** The MS63 exit gate in `.notes/PLAN.md` and `.notes/NEXT.md`
+claimed `npm run check:copy-index` reports `drafted-copy-shipped-unsigned` the moment unsigned gloss copy reaches
+the artifact. Tested against the artifact instead of the selftest's synthetic sentence, that was false @measured
+2026-12-01 by `node design/grill/gloss-shape-check.mjs` (Linux native, Node 24.22.1, no browser): painting all
+**31** lines above into `dist/client/chat/index.html` in exactly the shape this section names ran the gate to
+**PASS with 0 findings**. The cause is the sentence filter `design/copy-reading.mjs` shares with
+`check:copy-contract` (**D264**): five words or more, a terminal `.` `!` or `?`, a capital, quote or digit at the
+start. **0 of the 31** drafted glosses pass it @measured 2026-12-01 by the same probe — a gloss is a label, not a
+sentence — so the 31 lines a reader would see never reached `evidence`, and `/chat`'s index coverage floor counted
+only the **3** body sentences the page really has. The fix (**S145**, **D537**): row I48 declares `draftedIn` =
+this doc and `draftedSection` = `6.1`; `design/copy-index.mjs` reads this table and records which drafted lines are
+painted on a page (`painted`); the verdict fires on `painted`; and `status` is derived rather than typed, so a
+signed row whose copy is on the page reads `shipped`. The words stay here — the index points, it does not host
+(**D264**). Two proofs come with it: `check:copy-index:selftest` now plants the label shape (case 8b), **15 of 15
+cases ok** @measured 2026-12-01, so a green selftest no longer means "the gate catches copy that looks like a
+sentence"; and the probe paints, runs the unmodified gate, restores byte for byte and runs it again — painted
+artifact **exit 1, one finding** (`drafted-copy-shipped-unsigned`, I48, 31 lines on `/chat`), restored artifact
+**exit 0**, byte-identical to the shipped file.
+
+**The trap whoever writes the patch hits.** Matching this table's topic titles against the built page *without*
+decoding entities finds **27 of 31** @measured 2026-12-01 by the same probe: the artifact writes `&#39;` where this
+table writes `'`, and the table escapes `F\*` where the page prints `F*`. Four topics — Gambler's ruin, Quantum
+Latin squares, Arrow's theorem, verified compilers — would silently go unglossed. The probe decodes first and
+prints the count; MS63's markup patch must do the same.
+
+**What the index still cannot count.** The coverage floor is sentence-shaped prose, so `/chat`'s **31** bare topic
+titles are not copy the index sees at all, and neither is any label-shaped string on the other five routes. That
+is a gate-design question for its own letter, not a change to make in the middle of a copy batch.
+
+**Gates that hold the batch:** `check:copy-index` (I48's drafted lines must be the ones the artifact carries; an unsigned
 gloss reaching the artifact fires `drafted-copy-shipped-unsigned`), `check:copy-contract` (each bucket section
 must carry a goal naming what the reader can do), `check:section-scope`, `check:census-rows`, and
 `check:thread-topics` for the topic titles themselves. **Batch order:** 13, then 14, then 4 — the buckets the

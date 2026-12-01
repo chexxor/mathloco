@@ -95,7 +95,14 @@ function verdict({ authored, derived, checkedIn }) {
     if (row.status === 'missing' && (row.needles?.length || row.fragments?.length)) findings.push(`missing-intent-present - ${row.id} is status missing but its needles match shipped copy; the status contradicts the artifact (either it shipped or the row is wrong)`);
     if (row.status === 'drafted') {
       const signed = String(row.signoff?.on ?? '').trim();
-      if (row.needles?.length && derived.rows.some((d) => d.id === row.id && d.evidence.length)) {
+      const painted = row.painted ?? [];
+      // Two shapes of shipped copy have to fire the same rule. A sentence the filter can read lands in
+      // `evidence`; a label-shaped line - a lowercase gloss under a topic title, no period - never does,
+      // so `painted` is what makes D461 enforceable for the /chat glosses. Before it, the gate PASSed on an
+      // artifact with all 31 unsigned glosses painted on it @measured 2026-12-01 by design/grill/gloss-shape-check.mjs.
+      if (painted.length) {
+        findings.push(`drafted-copy-shipped-unsigned - ${row.id} ("${row.intent}") is status drafted and ${painted.length} of its drafted lines are already painted on ${[...new Set(painted.flatMap((p) => p.on))].join(', ')} (${painted.slice(0, 3).map((p) => `"${p.text}"`).join('; ')}${painted.length > 3 ? '; ...' : ''}) with signoff.on = ${JSON.stringify(row.signoff?.on ?? null)}, which D461 forbids: nothing ships as a line until the operator signs it`);
+      } else if (row.needles?.length && row.evidence.length) {
         findings.push(`drafted-copy-shipped-unsigned - ${row.id} ("${row.intent}") is status drafted and its copy is already painted on ${row.on.join(', ')} without a sign-off date, which D461 forbids: nothing ships as a sentence until the operator signs it`);
       }
       if (!signed && !row.note) findings.push(`drafted-intent-untracked - ${row.id} is drafted with no sign-off and no note naming where the draft text lives, so the next session has no artifact to sign`);
@@ -232,6 +239,16 @@ function runSelftest(base) {
     a.intents.push({ id: 'I98', intent: 'the club publishes a monthly newsletter', owner: '/join', status: 'drafted', needles: ['monthly newsletter'], ruling: 'D523', signoff: { by: 'operator', on: null } });
     d.rows.push({ id: 'I98', intent: 'the club publishes a monthly newsletter', owner: '/join', status: 'drafted', needles: ['monthly newsletter'], ruling: 'D523', signoff: { by: 'operator', on: null }, evidence: [{ page: '/join', section: 'Your first one', text: 'The club publishes a monthly newsletter.' }], on: ['/join'], undeclared: [] });
     plant('drafted copy shipped before the operator signed it (drafted-copy-shipped-unsigned)', a, d, base.checkedIn, ['drafted-copy-shipped-unsigned']);
+  }
+  // 8b - the same rule on the shape the sentence filter cannot read: a lowercase, unpunctuated gloss line under
+  // a topic title. That is the MS63 case; without this planting the selftest only proves the gate catches copy
+  // that looks like a sentence @measured 2026-12-01 by design/grill/gloss-shape-check.mjs.
+  {
+    const a = clone(base.authored);
+    const d = clone(base.derived);
+    a.intents.push({ id: 'I96', intent: 'what each chat topic means, in one signed line', owner: '/chat', status: 'drafted', needles: [], ruling: 'D521', draftedIn: 'docs/copy-index-plan-2026-11-30.md', draftedSection: '6.1', signoff: { by: 'operator', on: null } });
+    d.rows.push({ id: 'I96', intent: 'what each chat topic means, in one signed line', owner: '/chat', status: 'drafted', needles: [], ruling: 'D521', signoff: { by: 'operator', on: null }, evidence: [], painted: [{ label: 'Gambler\'s ruin with draws', text: 'how long a random walk lasts when a draw is possible', on: ['/chat'] }], on: [], undeclared: [] });
+    plant('unsigned gloss-shaped copy painted where the prose filter cannot read it (drafted-copy-shipped-unsigned, label shape)', a, d, base.checkedIn, ['drafted-copy-shipped-unsigned']);
   }
   // 9 - a row declared missing that in fact ships
   {

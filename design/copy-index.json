@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-11-30",
+ "measuredAt": "2026-12-01",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -46,6 +46,8 @@
    "needles": [
     "coffee shop or a brewery in the twin cities"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -68,6 +70,8 @@
    "needles": [
     "we work through something together"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -90,6 +94,8 @@
    "needles": [
     "a paper, a proof, a proof assistant, a puzzle with a strange answer"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -112,6 +118,8 @@
    "needles": [
     "threads that are open in the club's chat"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -135,6 +143,8 @@
     "dropped mid-sentence",
     "list changes when the chat changes"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -158,6 +168,8 @@
    "needles": [
     "the whole list is on the chat page"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -181,6 +193,8 @@
     "every other saturday at noon for a social",
     "every other wednesday at 6 pm for a study session"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -209,6 +223,8 @@
    "needles": [
     "walk in, find a table, buy a coffee if you want one"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -246,6 +262,8 @@
    "fragments": [
     "free."
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -290,6 +308,8 @@
    "needles": [
     "no membership needed - you just come"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -324,6 +344,8 @@
    "needles": [
     "bring nothing, prepare nothing"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -352,6 +374,8 @@
    "needles": [
     "there is no syllabus, no reading list to keep up with"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -380,6 +404,8 @@
    "needles": [
     "conversation runs in the club's chat"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -408,6 +434,8 @@
    "needles": [
     "dates can change - check here before you plan around one"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -436,6 +464,8 @@
    "needles": [
     "usually three to seven people at a table"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -470,6 +500,8 @@
    "needles": [
     "the club keeps its own discord server"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -498,6 +530,8 @@
    "needles": [
     "rsvp on meetup or facebook to hear when a date changes"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/",
@@ -527,6 +561,8 @@
     "a social is an afternoon around a table",
     "a social: an afternoon around a table at a bakery or a coffee shop"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/dates",
@@ -556,6 +592,8 @@
     "a study session is an evening working side by side",
     "a study session: an evening working side by side on whatever each person is learning"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/dates",
@@ -585,6 +623,8 @@
    "needles": [
     "these dates are copied from the club's own calendar"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/dates",
@@ -607,6 +647,8 @@
    "needles": [
     "each one links to the page the club posts its sign-up on"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/dates",
@@ -630,6 +672,8 @@
    "needles": [
     "no sign-up page for this date yet"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/dates",
@@ -653,6 +697,8 @@
    "needles": [
     "thirty-one threads the club is pulling on"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/chat",
@@ -675,6 +721,8 @@
    "needles": [
     "our bot writes this section from recent channel activity"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/chat",
@@ -697,6 +745,8 @@
    "needles": [
     "the link may be old, or the address may have a typo"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/404",
@@ -720,6 +770,8 @@
    "needles": [
     "everything the club publishes sits behind two links"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/404",
@@ -742,6 +794,8 @@
    "needles": [
     "looking for a specific meetup"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/404",
@@ -764,6 +818,8 @@
    "needles": [
     "three ways in, and you only need one to start"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/join",
@@ -788,6 +844,8 @@
     "people bring textbooks, problem sets, and half-finished projects",
     "people work on what they brought, and nobody sets an agenda"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/join",
@@ -815,6 +873,8 @@
    "needles": [
     "pick a date that works and sign up for that one"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/join",
@@ -838,6 +898,8 @@
    "needles": [
     "the dates page lists each date and whatever the club has posted for it"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/join",
@@ -860,6 +922,8 @@
    "needles": [
     "the conversation, on an ordinary day, in the club's own discord server"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/join",
@@ -885,6 +949,8 @@
     "where the club announces dates, and keeps the rsvp list",
     "the club's own public facebook group"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/join",
@@ -917,6 +983,8 @@
    "needles": [
     "nothing is expected of you"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/join",
@@ -939,6 +1007,8 @@
    "needles": [
     "want to ask something before you turn up"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/join",
@@ -961,6 +1031,8 @@
    "needles": [
     "every date on our own calendar that has finished and was not called off"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "/past",
@@ -984,6 +1056,8 @@
    "needles": [
     "add to a calendar: google, apple and outlook can all follow it"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "site-band",
@@ -1009,6 +1083,8 @@
     "this page was rebuilt on",
     "every date on it was copied from the club's schedule when the build ran"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "site-band",
@@ -1038,6 +1114,8 @@
    "needles": [
     "ask for the host; they're usually the one with the laptop open"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "site-band",
@@ -1061,6 +1139,8 @@
    "needles": [
     "the club's first year was"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "site-band",
@@ -1084,6 +1164,8 @@
    "needles": [
     "formerly the minneapolis mathematics book club"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "site-band",
@@ -1107,6 +1189,8 @@
    "needles": [
     "meetup, discord and facebook are the platforms"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [
     {
      "page": "site-band",
@@ -1130,6 +1214,8 @@
    "fragments": [
     "minneapolis, minnesota"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [
     {
@@ -1168,6 +1254,8 @@
     "join the facebook group",
     "add to a calendar"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [
     {
@@ -1242,6 +1330,8 @@
     "chat",
     "join"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [
     {
@@ -1314,6 +1404,8 @@
     "angel food bakery",
     "8100 minnetonka boulevard, saint louis park"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [
     {
@@ -1351,6 +1443,8 @@
     "14 threads",
     "4 threads"
    ],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [
     {
@@ -1386,12 +1480,18 @@
    "owner": "/chat",
    "status": "drafted",
    "ruling": "D521",
-   "note": "Round 4's 103 questions: 31 ask what a bare title means, 18 ask whether it is a link. The gloss text is in docs/chat-buckets-plan-2026-11-30.md option 5; MS63 ships it in bucket batches. D461 forbids an unsigned sentence beside a signed topic.",
+   "note": "Round 4's 103 questions: 31 ask what a bare title means, 18 ask whether it is a link. The gloss text is in docs/chat-buckets-plan-2026-11-30.md option 5 and the priced table is docs/copy-index-plan-2026-11-30.md §6.1; MS63 ships it in bucket batches. D461 forbids an unsigned sentence beside a signed topic. draftedIn is not decoration: a gloss line is lowercase and unpunctuated, so design/copy-reading.mjs's sentence filter drops it and the needles rule alone cannot catch it reaching a page (D537).",
    "signoff": {
     "by": "operator",
     "on": null
    },
    "needles": [],
+   "draftedFrom": {
+    "doc": "docs/copy-index-plan-2026-11-30.md",
+    "section": "6.1",
+    "lines": 31
+   },
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
@@ -1409,6 +1509,8 @@
     "on": null
    },
    "needles": [],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
@@ -1426,6 +1528,8 @@
     "on": null
    },
    "needles": [],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
@@ -1439,6 +1543,8 @@
    "ruling": "D520",
    "note": "The data holds it (data/events.json + schedule.empty.count) and no page says it. Drafted text in docs/copy-index-plan-2026-11-30.md.",
    "needles": [],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
@@ -1452,6 +1558,8 @@
    "ruling": "D520",
    "note": "src/content.json holds fifteen venue names (venues.names) that reach no page @measured 2026-11-30 by design/copy-inventory.mjs - the data claims a history no page states.",
    "needles": [],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
@@ -1465,6 +1573,8 @@
    "ruling": "D523",
    "note": "The RSVP line says how to hear about a change; nothing says what a missed date costs you. Drafted text in the plan doc.",
    "needles": [],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
@@ -1478,6 +1588,8 @@
    "ruling": "D523",
    "note": "The band's host line (I39) is the only human contact anywhere in the artifact, and it describes a person at a meeting rather than a way to reach one.",
    "needles": [],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
@@ -1491,6 +1603,8 @@
    "ruling": "D381",
    "note": "src/content.json's membership.value claims it and no built page carries it @measured 2026-11-30 by design/copy-inventory.mjs. Either the sentence ships or the slot is deleted; a fact in data that reaches nobody is a fact nobody can correct.",
    "needles": [],
+   "draftedFrom": null,
+   "painted": [],
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
