@@ -243,7 +243,8 @@
     "postcss-selector-parser": "^6.1.5",
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.25.12"
-    }
+    },
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.3.0",
