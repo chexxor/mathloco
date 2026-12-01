@@ -243,18 +243,20 @@ under the title.
 @measured 2026-12-01 by `node design/grill/copy-batch-price.mjs` (Linux native, Firefox headless, 31 of 31 rows
 painted):
 
-| Width | Page without glosses | Page with glosses | Delta | Last topic row's bottom |
-|---|---|---|---|---|
-| 390 | 3,574 px | **4,546 px** | **+972 px** (27.2%) | 2,712 → 3,684 px |
-| 1240 | 2,670 px | **3,262 px** | **+592 px** (22.2%) | 1,871 → 2,463 px |
+| Width | Page without glosses | Page with glosses | Delta | Topic rows above the 844 fold | Last topic row's bottom |
+|---|---|---|---|---|---|
+| 390 | 3,574 px | **4,546 px** | **+972 px** (27.2%) | **2 → 2** (0 lost) | 2,712 → 3,684 px |
+| 1240 | 2,670 px | **3,262 px** | **+592 px** (22.2%) | **8 → 4** (4 lost) | 1,871 → 2,463 px |
 
-**Read the number twice, because it is why MS63 is blocked rather than shipped.** The gloss batch costs about
-**3.5× the pixels the buckets cost**, and it answers 31 of round 4's 103 questions: a phone reader pays 972 more
-pixels of scroll on the narrowest grilled width to get them. Two facts make the number honest rather than
-alarming. **29 of the 31 topic rows already sit below the 844 px fold line on today's page** @measured 2026-12-01
-by the same probe, so the glosses do not bury content a phone reader currently sees — they lengthen a list that
-is already below the fold. And the delta is 972/31 ≈ **31 px per topic**: one line at `text-label` plus its
-margin, the cheapest shape that can carry a sentence.
+**Read the number as rows, not pixels, because that is why MS63 is blocked rather than shipped.** A page-height
+delta is only a cost when it pushes something the reader currently sees past the fold. On today's `/chat` the
+844 px fold cuts the topic list after the **second** row at 390 and after the **eighth** at 1240 @measured
+2026-12-01 by the same probe, so at the phone width the gloss batch loses **zero** fold-visible rows: all 972 px
+of it lands in a list the reader is already scrolling past. At 1240 it loses **four** — rows 5 to 8 drop below
+the fold, so a desktop reader sees four topics on the first screen instead of eight. That is the whole price, and
+it is asymmetric: the batch is free where the club's phone readers are, and costs four rows where the page is
+wide. And the delta is 972/31 ≈ **31 px per topic**: one line at `text-label` plus its margin, the cheapest shape
+that can carry a sentence.
 
 The cheaper alternative, priced: **one gloss per bucket heading** — three lines instead of 31 — answers the two
 "how is this list organised" questions and the "is this a link" family. It is now **measured, not estimated**:
@@ -265,10 +267,12 @@ arithmetic suggested, and the reason is measured: the estimate counted **three**
 **five** @measured 2026-12-01 by the same probe — two of the three glosses wrap at 390 (32 px each, the third
 16 px), and five lines at the `text-label` line height of 16 plus three 8 px margins is exactly the 104 px. It
 leaves the 31 "what does this title
-mean" questions open. The specimen's own words are printed by the probe so a reader knows what was measured;
-they are pricing text, not signed copy. The measurement that would re-rank the two is the one nobody has taken: whether a gloss
-changes what a reader **does** — opens the Discord invite from a topic row — rather than merely how far they
-scroll. That is a fresh-reader round, not a ruler.
+mean" questions open, and it is the cheaper option on the fold as well as on the page: **2 → 2 rows at 390 and
+8 → 8 at 1240**, zero fold-visible rows lost @measured 2026-12-01 by the same probe. The specimen's own words are
+printed by the probe so a reader knows what was measured; they are pricing text, not signed copy. The measurement
+that would re-rank the two is the one nobody has taken: whether a gloss changes what a reader **does** — opens
+the Discord invite from a topic row — rather than merely how far they scroll. That is a fresh-reader round, not a
+ruler.
 
 **Gates that hold the batch:** `check:copy-index` (I48's evidence must match the shipped glosses; an unsigned
 gloss reaching the artifact fires `drafted-copy-shipped-unsigned`), `check:copy-contract` (each bucket section
@@ -283,11 +287,18 @@ operator ratified, so a batch is reviewable against one heading.
 | 2 — a destination per row | each past row links to the platform page the snapshot already carries in `row.url` | `data/events.json` rows carry `url` for every finished date @measured 2026-11-30 | one anchor per row; `/past` paints 1 link today, 3 with the rows linked, against the 6-destination ceiling `design/link-ceiling.mjs` holds |
 | 3 — time and place per row | `Nov 25, 2026 — Study session · 6 pm · Angel Food Bakery` | `start` and `venue{name,street,city}` are on every row @measured 2026-11-30 | measured below; the moment a row carries a venue it becomes an event card under **D518**'s R1/R1b/R2 and needs `data-event-rail` and `data-event-copy` |
 
-**The measured price, and the measurement that is still owed.** Item 3's fold cost is **unmeasured until a past
-row carries a `[data-event-card]` handle** @measured 2026-11-30 by `npm run check:card-size` (18 cards on the
-built site, none on `/past`). Anyone shipping item 3 owes that number first — it is MS64's exit criterion, and
-it is not a formality: `/past` is the shortest page on the site at **976 px at 1240** @measured 2026-11-30, so
-two lines per row is a large fraction of the page.
+**The measured price.** Item 3's fold cost was unmeasured until a past row carried a `[data-event-card]` handle,
+so it was measured on **specimens** of the artifact instead of on the shipped page (**D533**): a bare second line
+under the date costs **+36 px per row** at 320 and 390, the two-zone card **+260 px per row**, the card plus a
+`geo:` exit **+292 px**, and the item-2 anchor itself **0 px** @measured 2026-12-01 by
+`node design/grill/past-row-price.mjs` (Linux native, Firefox headless, 320x844 / 390x844 / 1240x1400). Read as
+rows above the fold rather than pixels: `/past`'s two rows today sit entirely above it (0 rows past the fold at
+every grilled width), and at `MAX_ROWS = 8` (@ `src/lib/event-window.mjs`) the bare line leaves **6 of 8 rows**
+above 844 while the card leaves **2** — the card's 260 px is mostly the date leaf it drags in, not the time and
+place @measured 2026-12-01 by the same probe. `check:card-size` run against the card specimen reports **0
+findings** at all four widths, so D518's R1/R1b/R2 are not the obstacle; page length is. `check:section-scope`
+against the same specimen prints the **5 unregistered `/past` paragraphs** (two hour sentences, two addresses, one
+venue name) that item 6 must register in the same commit.
 
 ---
 

@@ -102,6 +102,10 @@ writeFileSync(MEASURE, `(() => {
     rows: rows.length,
     lastRowBottom: last ? Math.round(last.getBoundingClientRect().bottom) : 0,
     rowsBelowFold: rows.filter((r) => r.getBoundingClientRect().bottom > 844).length,
+    rowsAboveFold: rows.filter((r) => r.getBoundingClientRect().bottom <= 844).length,
+    // Which row the fold cuts. A page-height delta that lands entirely below the fold is scroll distance a
+    // reader was already scrolling; a delta that pushes rows past the fold is a real loss of first screen.
+    lastRowAboveFold: rows.filter((r) => r.getBoundingClientRect().bottom <= 844).length ? rows.filter((r) => r.getBoundingClientRect().bottom <= 844).pop().textContent.trim() : '',
   };
   fetch(window.__MEASURE_ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ ...payload, done: true }) }).catch(() => {});
 })();`);
@@ -124,7 +128,7 @@ for (const w of WIDTHS) {
     const spec = measure(dir, '/chat', w);
     if (!base || !spec) { console.log(`measurement failed at ${w} for ${label}`); continue; }
     const d = spec.pageHeight - base.pageHeight;
-    console.log(`${w}px  ${label}  page ${base.pageHeight} -> ${spec.pageHeight}  (+${d} px, ${Math.round((d / base.pageHeight) * 1000) / 10}%)  rows ${base.rows} -> ${spec.rows}  list ${base.listHeight} -> ${spec.listHeight}  last row bottom ${base.lastRowBottom} -> ${spec.lastRowBottom}  rows past the 844 fold ${base.rowsBelowFold} -> ${spec.rowsBelowFold}`);
+    console.log(`${w}px  ${label}  page ${base.pageHeight} -> ${spec.pageHeight}  (+${d} px, ${Math.round((d / base.pageHeight) * 1000) / 10}%)  rows ${base.rows} -> ${spec.rows}  list ${base.listHeight} -> ${spec.listHeight}  last row bottom ${base.lastRowBottom} -> ${spec.lastRowBottom}  rows above the 844 fold ${base.rowsAboveFold} -> ${spec.rowsAboveFold} (${base.rowsAboveFold - spec.rowsAboveFold} lost)  fold cuts after row ${base.rowsAboveFold} -> ${spec.rowsAboveFold}: ${spec.lastRowAboveFold || 'none — the fold is above the whole list'}`);
   }
   console.log('');
 }
