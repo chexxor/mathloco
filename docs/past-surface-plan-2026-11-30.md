@@ -25,6 +25,7 @@ Two questions the file has to answer, and answer with numbers rather than taste:
 | What the data holds for those rows | `node -e "const d=require('./data/events.json'); …"` over `data/events.json` | 8 rows, **3** with `status: CANCELLED`, every row carrying `venue{name,street,city}`, `start`, `end`, `url`, `image`, `blurb` @measured 2026-11-30 |
 | Whether the page is findable | `grep -c '/past' dist/client/sitemap-0.xml` and `grep -o 'name="robots"[^>]*' .design/rendered/past.html` | sitemap **0**, robots `noindex,nofollow` @measured 2026-11-30 |
 | Comparable clubs | Kagi extract of three club pages (URLs in §4), read as markdown | quoted below |
+| What the two operator-decided items would cost in pixels | `node design/grill/past-row-price.mjs` (specimens of `dist/client` under `.design/`, Firefox headless, 320/390/1240) | items 2 and 3 in §5, stamped @measured 2026-12-01 |
 | Platform limits quoted in §6 | `https://developers.cloudflare.com/workers-ai/platform/pricing/index.md` and `.../workers/platform/limits/index.md` — the **markdown twins**, per `AGENTS.md`'s non-negotiable | quoted with figures below @retrieved 2026-11-30 |
 
 Two provenance notes a reader cannot otherwise check:
@@ -140,19 +141,34 @@ and **the ruling it would need**. No item is built here.
 | # | Item | Price | Gate that would hold it | Decides |
 |---|---|---|---|---|
 | 1 | **Print the called-off count in the lede**, not only in the empty state. `closedOff` is already computed; today it paints only when the list is empty. | one generated clause, ~0 px when the list is non-empty; **no new facts invented** — the number comes from the same rows the page already reads | `check:notice-announcement`, `check:content`'s `near-duplicate-surface` (the lede owns "finished and was not called off", so the clause must carry only the count), `check:copy-contract` | delegate (**reversible**) |
-| 2 | **Give each past row a destination.** Three shapes: (a) the club's own page per meeting, (b) the platform URL the snapshot already carries in `row.url`, (c) no link and one sentence saying so. | (b) is **one anchor per row**, 2 anchors today; the link-ceiling at 6 destinations outside the band holds (/past paints 1 today @measured 2026-11-30 by `node design/link-ceiling.mjs`); (a) is a new route per meeting — a build-time content collection entry, no binding, but a page per date is a surface the site must keep true forever | `check:row-geometry` (see item 6), `check:ext-links`, `check:cta-context`, `check:cta-duplicates`, `check:route-targets`, `check:indexable` | **operator** — this is what the page *is*, not how it reads |
-| 3 | **Print time and place for past rows.** The data holds both for every row. | two tokens per row and the **two-zone card grammar**: the moment a row carries a venue it must carry `data-event-rail` and `data-event-copy`, so a past row becomes an event card under `check:card-size`'s R1/R1b/R2 (MS56, D518) | `check:row-geometry`, `check:card-size`, `check:venue-map`, `check:section-scope` | **operator** — costs the card geometry the plan has not priced for `/past` |
+| 2 | **Give each past row a destination.** Three shapes: (a) the club's own page per meeting, (b) the platform URL the snapshot already carries in `row.url`, (c) no link and one sentence saying so. | (b) is **one anchor per row**, 2 anchors today; the anchor itself costs **0 px** — a row with the name linked measures identical to the same row without the link @measured 2026-12-01 by `node design/grill/past-row-price.mjs` (specimen C vs specimen B, 288.5 px each at 320 and 390). The link-ceiling at 6 destinations outside the band holds (/past paints 1 today @measured 2026-11-30 by `node design/link-ceiling.mjs`, 2 with (b)); (a) is a new route per meeting — a build-time content collection entry, no binding, but a page per date is a surface the site must keep true forever | `check:row-geometry` (see item 6), `check:ext-links`, `check:cta-context`, `check:cta-duplicates`, `check:route-targets`, `check:indexable` | **operator** — this is what the page *is*, not how it reads |
+| 3 | **Print time and place for past rows.** The data holds both for every row. | two tokens per row, and the row shape decides the price. **As a bare second line** inside the existing `<li>`: **+36 px per row** at 320 and 390, +20 at 1240. **As the two-zone card grammar** (`data-event-card` + `data-event-rail` + `data-event-copy`, which the section-scope exemption trigger demands the moment a row carries a venue): **+260 px per row** at 320 and 390, +120 at 1240; the `geo:` map exit `check:venue-map` requires of a printed venue is **+32 px more per row**. All figures @measured 2026-12-01 by `node design/grill/past-row-price.mjs` on the two rows `/past` paints. The card **passes** the card rules: run against the specimen, `check:card-size` prints 0 findings at 320/390/640/1240 — copy column 244/314/548/680 px, longest wrapped address line 26 ch, card boxes 276x288.5 / 346x288.5 / 596x260.3 / 864x148.3 — so R1/R1b/R2 are not the obstacle; the page length is. | `check:row-geometry`, `check:card-size`, `check:venue-map`, `check:section-scope` | **operator** — priced now, and priced as a factor of eight |
 | 4 | **A one-line recap per finished meeting, written by a human.** The cheapest thing that turns a list into a record (§4, item 1). | **human minutes per meeting** — no bytes, no binding, no plan change; the text goes in a content slot or a collection, so the author can edit it without touching a component (D381's precedent) | `check:census-rows` (a row that makes the site *say* a sentence must name where it came from, D457), `check:copy-contract`, `check:content`, `check:provenance` | **operator** — the club must write it; ADR-0009 requires a named human for a harvested claim |
 | 5 | **Stamp the list with its own "last looked at" line** (Q47). `/past` is a RULED dated surface (D374) and the page already reads the snapshot carrying `source.fetchedAt`. | one line; the **age form** ("15 days ago") is refused by **D431**, so the shape is the date, not the age | `check:dated-surfaces`, `check:provenance` + its 17-case selftest, `check:freshness` | **operator** (**D431**'s boundary) |
-| 6 | **Delete the `past-row` exemption in `design/section-scope.json` when a row gains a venue, a link or a picture.** The trigger is already written out in the record (L1027). | zero if nothing changes; the **instant** item 2 or 3 ships, this is a required same-commit edit — otherwise R3's two-zone rule silently does not apply | `check:section-scope` (21 cases, 0 wrong @measured 2026-11-30), `check:row-geometry` | delegate, in the same commit as whatever adds the venue |
+| 6 | **Delete the `past-row` exemption in `design/section-scope.json` when a row gains a venue, a link or a picture.** The trigger is already written out in the record (L1027). | zero if nothing changes; the **instant** item 2 or 3 ships, this is a required same-commit edit — otherwise R3's two-zone rule silently does not apply. Measured size of that edit: `check:section-scope` run against the card specimen prints **5 paragraphs painted inside `/past`'s "past intro" region with no row in the record** (two hour sentences, two addresses, one venue name) @measured 2026-12-01 by `node design/grill/past-row-price.mjs`'s specimen | `check:section-scope` (21 cases, 0 wrong @measured 2026-11-30), `check:row-geometry` | delegate, in the same commit as whatever adds the venue |
 | 7 | **Open the door.** Add the `/past` link to `/dates` when the page holds three finished meetings (D404's own rule). | one anchor; the trigger fires on its own — 2 rows today, the next three dates finish by Dec 19 @measured 2026-11-30 | `check:indexable` (the noindex/sitemap pair must agree, D435), `check:route-targets`, `check:link-ceiling` | delegate once the count reaches three (**reversible**) |
 | 8 | **Say which source is the real one** (Q44) — the page prints "our own calendar" and "the club keeps its sessions on its Meetup group page" in two sentences with no ranking. | one clause; zero pixels if it lands in the existing sentence | `check:copy-contract`, `check:cta-context`, `check:source-contract`'s page-facing half (D458) | **operator** — which platform is authoritative is the club's answer (**D247**) |
 
-**The one measurement that re-ranks this list:** item 3 vs item 2. If a past row that prints a venue still fits
-the card rules at 320 px (the hero's own budget is 141 px past the fold under R4 @measured 2026-11-30 by
-`npm run check:card-size`), items 2 and 3 become one change and the page stops being a list. Today a past row
-carries no `[data-event-card]` handle at all @measured 2026-11-30 by `npm run check:card-size` (18 cards, none on
-`/past`), so the fold cost of item 3 is **unmeasured**, not zero. Anyone proposing item 3 owes that number first.
+**The measurement that re-ranks this list has now been taken**, and it is item 3 vs item 2 on page height at the
+fold. A past row carries no `[data-event-card]` handle today @measured 2026-11-30 by `npm run check:card-size`
+(18 cards, none on `/past`), so the price had to be taken from specimens rather than from the artifact:
+@measured 2026-12-01 by `node design/grill/past-row-price.mjs` (Linux native, Firefox headless, the two rows
+`/past` paints today, at 320x844, 390x844 and 1240x1400) —
+
+| shape | page height @390 | per row | where the 844 fold falls, at the `MAX_ROWS = 8` cap |
+|---|---|---|---|
+| shipped list (date — name) | 1,094 px | 28 px | the whole list; 2 rows |
+| item 3 as a bare second line | 1,166 px | +36 px | **6 of 8 rows** fully above it (projected page 1,310 px) |
+| item 3 as a card | 1,614 px | +260 px | **1½ cards** (projected page 2,656 px) |
+| items 2+3 as a card, name linked | 1,614 px | +260 px | same — the anchor costs 0 px |
+| items 2+3 as a card + `geo:` exit | 1,679 px | +292 px | **1¼ cards** (projected page 2,848 px) |
+
+The projections are arithmetic on the measured per-row delta, not a measurement of an eight-row page: the shelf
+can hold eight @measured 2026-12-01 by reading `MAX_ROWS` in `src/lib/event-window.mjs`. So the two questions are
+not "does a past card break the card rules" (it does not) but "is `/past` a list you can read in one screen, or a
+stack of cards you scroll". At 320 the card's copy column is **244 px** and the address wraps twice; the bare
+line's second line is one line at 320 and 390. Item 2 is free and item 3 is a choice of grammar: **36 px or 260 px
+per row**, and the difference is not the time and the place, it is the date leaf the card grammar drags in.
 
 ---
 
@@ -247,8 +263,9 @@ Ranked against the alternatives:
   is supposed to be *our* record, and "our own calendar" (the lede) then contradicts the link. Access needed:
   none; the URLs are already in `data/events.json`.
 - **Item 3 (time and place on the row):** pros — answers Q43 directly, matches how `/dates` rows already read;
-  cons — makes a past row an event card, which drags in the two-zone grammar, `check:card-size` and a fold
-  number nobody has measured; access needed: none, but a re-derived gate.
+  cons — makes a past row an event card, which drags in the two-zone grammar, `check:card-size` and **260 px per
+  row** at the phone widths @measured 2026-12-01 by `node design/grill/past-row-price.mjs`; access needed: none,
+  but a re-derived gate (item 6's exemption edit).
 - **Item 4 (written recaps):** pros — the only thing comparable clubs actually do, and the only route with no
   fence; cons — it dies if nobody writes it, and an unfilled slot is the empty state the site already has rules
   for. Access needed: the club's willingness.
@@ -256,10 +273,17 @@ Ranked against the alternatives:
   model, a consent ruling, $5/month the moment it exceeds one meeting a day, and a machine summary of people's
   speech with no signer. Access needed: three operator letters.
 
-**The measurement that changes the ranking:** run `check:card-size` against a `/past` whose rows carry the two-zone
-card grammar. If a past row measures within R1b's copy-zone floor and R2's caps at 320 the way a `/dates` row
-does (276×360.3 @320 @measured 2026-11-30), items 2 and 3 collapse into one change and item 3 stops being
-expensive.
+**The measurement that changes the ranking has been taken.** It was the one §5 said anyone proposing item 3 owed:
+run `check:card-size` against a `/past` whose rows carry the two-zone card grammar, in a specimen copy of the
+artifact. It came back **clean** — 0 findings, every copy zone declared, no copy column under 20 characters a
+line, no card taller than wide @measured 2026-12-01 — so the card rules are not the obstacle. What the measurement
+did find is the thing the rules do not cover: at the two fold viewports this rig owns, card grammar puts the fold
+inside the **second** row (first card 317→606, second 622→910 @390), while the bare second line keeps **six of
+eight** rows on the first screen @measured 2026-12-01 by the same probe. Items 2 and 3 do collapse into one
+change — the link is free — but only if the page is allowed to become a stack of cards. The recommendation is
+therefore **(b) plus the bare second line**: a destination and a time-and-place line, **36 px per row**, no new
+grammar, no exemption to delete, no card to keep geometrically true. If the operator wants `/past` to look like
+`/dates`, the card is affordable at 1240 (+120 px per row) and expensive at 320 (+260).
 
 ---
 
