@@ -257,9 +257,13 @@ is already below the fold. And the delta is 972/31 ≈ **31 px per topic**: one 
 margin, the cheapest shape that can carry a sentence.
 
 The cheaper alternative, priced: **one gloss per bucket heading** — three lines instead of 31 — answers the two
-"how is this list organised" questions and the "is this a link" family for **roughly +90 px** (three
-`text-label` lines and their margins, the same unit the probe measures), and leaves the 31 "what does this title
-mean" questions open. The measurement that would re-rank the two is the one nobody has taken: whether a gloss
+"how is this list organised" questions and the "is this a link" family. It is now **measured, not estimated**:
+@measured 2026-12-01 by the same probe (specimen B, three lines under the three bucket headings) —
+**3,574 → 3,678 px at 390 (+104 px, 2.9%)** and **2,670 → 2,742 px at 1240 (+72 px, 2.7%)**, against the
+per-topic batch's **+972** and **+592**. That is **9.3× cheaper at the phone width**, not the 10× the unit
+arithmetic suggested, because the three lines wrap at the heading's width. It leaves the 31 "what does this title
+mean" questions open. The specimen's own words are printed by the probe so a reader knows what was measured;
+they are pricing text, not signed copy. The measurement that would re-rank the two is the one nobody has taken: whether a gloss
 changes what a reader **does** — opens the Discord invite from a topic row — rather than merely how far they
 scroll. That is a fresh-reader round, not a ruler.
 

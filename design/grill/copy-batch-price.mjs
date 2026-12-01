@@ -38,6 +38,16 @@ function readGlosses() {
   return glosses;
 }
 
+// The alternative MS61 §6.1 names but never priced: ONE gloss per bucket heading instead of one per topic.
+// Specimen text, not signed copy (D461): the words exist to make the line wrap the way a real one would, and the
+// probe prints them so a reader can see what was measured. The headings are read off the artifact, so the lines
+// land on the three buckets the build actually paints, whatever they are called.
+const HEAD_GLOSS = {
+  'open-problems': 'Questions the club picks up in a session and comes back to.',
+  'ideas-reading': 'Topics members read together, from papers and books.',
+  'tools-and-communities': 'Languages, proof assistants and groups members work with.',
+};
+
 // Build the specimen: a copy of dist/client with each topic row gaining the gloss line, in the markup shape a
 // shipped gloss would use (the row's own <li>, a second line under it).
 function buildSpecimen(glosses) {
@@ -57,6 +67,25 @@ function buildSpecimen(glosses) {
   });
   writeFileSync(file, html);
   return { painted, missed, glosses: glosses.size };
+}
+
+// The bucket-head specimen: same base copy, three lines under the three bucket headings, no topic glosses.
+function buildHeadSpecimen() {
+  const dir = SPEC + '-heads';
+  if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+  execFileSync('cp', ['-r', 'dist/client', dir]);
+  const file = join(dir, 'chat', 'index.html');
+  let html = readFileSync(file, 'utf8');
+  let painted = 0;
+  html = html.replace(/<div class="flex flex-wrap items-baseline gap-4 mb-2">([\s\S]*?)<\/div>/g, (m, inner) => {
+    const key = (inner.match(/data-thread-group="([^"]+)"/) || inner.match(/thread-group-([a-z-]+)/) || [])[1];
+    const g = HEAD_GLOSS[key];
+    if (!g) return m;
+    painted++;
+    return `<div class="flex flex-wrap items-baseline gap-4 mb-2">${inner}</div><p class="text-label text-ink-3 mb-2">${g}</p>`;
+  });
+  writeFileSync(file, html);
+  return { dir, painted };
 }
 
 // The measure script run inside the browser: page height, the y of the last topic row, and the row count.
@@ -85,13 +114,18 @@ function measure(distDir, route, w) {
 
 const glosses = readGlosses();
 const built = buildSpecimen(glosses);
-console.log(`specimen: ${built.painted} rows painted with a gloss of ${built.glosses} drafted; rows with no match: ${built.missed.length ? built.missed.join(', ') : 'none'}`);
+const heads = buildHeadSpecimen();
+console.log(`specimen A (31 topic glosses): ${built.painted} rows painted of ${built.glosses} drafted; rows with no match: ${built.missed.length ? built.missed.join(', ') : 'none'}`);
+console.log(`specimen B (bucket-head glosses): ${heads.painted} headings glossed; text: ${Object.values(HEAD_GLOSS).join(' | ')}`);
 console.log('');
 for (const w of WIDTHS) {
   const base = measure('dist/client', '/chat', w);
-  const spec = measure(SPEC, '/chat', w);
-  if (!base || !spec) { console.log(`measurement failed at ${w}`); continue; }
-  const d = spec.pageHeight - base.pageHeight;
-  console.log(`${w}px  page ${base.pageHeight} -> ${spec.pageHeight}  (+${d} px, ${Math.round((d / base.pageHeight) * 1000) / 10}%)  rows ${base.rows} -> ${spec.rows}  list ${base.listHeight} -> ${spec.listHeight}  last row bottom ${base.lastRowBottom} -> ${spec.lastRowBottom}  rows past the 844 fold ${base.rowsBelowFold} -> ${spec.rowsBelowFold}`);
+  for (const [label, dir] of [['A  31 topic glosses', SPEC], ['B  3 bucket-head glosses', heads.dir]]) {
+    const spec = measure(dir, '/chat', w);
+    if (!base || !spec) { console.log(`measurement failed at ${w} for ${label}`); continue; }
+    const d = spec.pageHeight - base.pageHeight;
+    console.log(`${w}px  ${label}  page ${base.pageHeight} -> ${spec.pageHeight}  (+${d} px, ${Math.round((d / base.pageHeight) * 1000) / 10}%)  rows ${base.rows} -> ${spec.rows}  list ${base.listHeight} -> ${spec.listHeight}  last row bottom ${base.lastRowBottom} -> ${spec.lastRowBottom}  rows past the 844 fold ${base.rowsBelowFold} -> ${spec.rowsBelowFold}`);
+  }
+  console.log('');
 }
 console.log('\nGates that hold the batch: check:copy-index (I48 evidence must match the shipped glosses; an unsigned gloss shipping fires drafted-copy-shipped-unsigned), check:copy-contract, check:section-scope, check:census-rows, check:thread-topics.');
