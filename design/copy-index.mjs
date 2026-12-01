@@ -42,7 +42,7 @@ const OUT = process.env.OUT || join(ROOT, 'design/copy-index.json');
  *  so before this function existed the gate MS63 is guarded by could not see the copy it was guarding: the real
  *  artifact with the 31 glosses painted ran check:copy-index to PASS with 0 findings. A drafted row's needles
  *  can only match a sentence the filter can read, so D461 was a promise the instrument could not keep. */
-function draftedLines(row, root) {
+export function draftedLines(row, root) {
   if (!row.draftedIn) return [];
   const docPath = join(root, row.draftedIn);
   if (!existsSync(docPath)) throw new Error(`${row.draftedIn} is named as the home of ${row.id}'s drafted copy but is not on disk`);

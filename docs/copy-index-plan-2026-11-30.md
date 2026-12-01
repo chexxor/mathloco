@@ -360,7 +360,57 @@ venue name) that item 6 must register in the same commit.
 
 ---
 
-## 7. What the rewrite rounds do, per page
+## 7. What the floor can see, and what it cannot, measured
+
+`npm run check:copy-index` audits a shipped **sentence** against an intent row. "Sentence" is the filter
+`design/copy-reading.mjs` shares with `check:copy-contract` (**D264**): five words or more, ends in `.` `!` or
+`?`, starts with a capital, a quote or a digit, and not inside an `<a>` label or a caption. A topic title, a
+date line, a venue name and a link label are none of those things, so they never enter the coverage check —
+which is exactly why the 31 drafted `/chat` glosses ran the gate to PASS before **D537**. That hole is now
+closed for *drafted* copy, because a drafted row names the doc its text lives in. It is not closed for copy
+that is **already shipped** in label shape, and nobody has ever counted how much of that there is.
+
+`node design/copy-label-coverage.mjs` counts it, on the artifact, per route @measured 2026-12-01 by
+`node design/copy-label-coverage.mjs` (Linux native, Node 24.22.1, no browser):
+
+| Route | sentences the floor sees | words it sees | share of the page's body words | units outside the floor | words outside | of those, facts |
+|---|---|---|---|---|---|---|
+| `/` | 17 | 231 | 42% | 53 | 318 | 22 |
+| `/404` | 3 | 42 | 45% | 11 | 51 | 3 |
+| `/chat` | 3 | 34 | 12% | 44 | 254 | 4 |
+| `/dates` | 15 | 204 | 60% | 33 | 136 | 19 |
+| `/join` | 17 | 237 | 67% | 22 | 117 | 12 |
+| `/past` | 1 | 14 | 18% | 12 | 62 | 6 |
+| **all six** | **56** | **762** | **45%** | **175** | **938** | **66** |
+
+A "fact" is a unit naming a when, a where, a how-many or a who; link furniture ("Skip to content", "→",
+", opens in a new tab") is counted apart so the number is not inflated by markup. **30 of those 66 fact units
+are claimed by no row at all** — no needle, no declared fragment, no drafted gloss label — and grouped by the
+section they sit in they are **10 lines a reader sees as one line each**: the home page's date line and its
+"Minneapolis math club" tag, each `/dates` row's when and where (`Saturday, Dec 5 at`, `Angel Food Bakery`,
+`5327 Lyndale Avenue South, Minneapolis`, `Last checked Nov 13, 2026`), every Discord/Meetup/Facebook link
+label on every route, and the `/past` rows' dates.
+
+Two things follow. First, the site's own largest reader-question family is **schedule and place** — 10, 12,
+14, 20 questions across the four blind `/chat` passes (§6.1) — and the facts that answer it are the ones the
+coverage floor is blind to. Second, MS63's 31 glosses are **332 words, 0 of which read as a sentence**
+@measured 2026-12-01 by the same probe, so signing and painting them moves 332 words from "invisible to the
+index" to "visible only through I48's `draftedIn` link". The index can hold label-shaped copy — it already
+does, through a row's `fragments` field, which is checked against the artifact — it just is not *required* to.
+
+The gate question, for the operator (parked in `PLAN.md` §Parked with its trigger): should every fact-shaped
+unit a page paints be claimed by a row or exempted by a named ruling? Three answers, priced:
+**(a)** leave it — the floor stays prose-only, and the 30 facts stay outside the audit; zero cost, zero new
+findings, and the next label-shaped copy added to a page is still invisible; **(b)** require each fact group to
+be declared as a `fragments` entry on the owning row, and have `check:copy-index` fail on a fact-shaped unit
+claimed by nothing — the 30 existing ones would each need a declared fragment or an exemption, so the gate
+opens with 30 rows to write and no shipped byte changes; **(c)** the middle: gate only the two families a reader
+actually asks about — the date line and the venue line — which is the `/dates` and `/past` rows plus the hero's
+date, about 10 declarations. Recommendation: **(c)**, because it puts the detector where the questions are and
+costs a tenth of the exemptions; **(b)** is the right eventual shape only once a rewrite round has removed the
+duplicate rows that currently make a fact appear on three routes.
+
+## 8. What the rewrite rounds do, per page
 
 The boundary **S140** drew: the index and the gate are this milestone; **the de-duplication itself is a later
 round per page batch**, priced in pixels before it ships. Each round's order is fixed by **S141**: the intent
@@ -381,7 +431,7 @@ at 320 px is worth a round on its own.
 
 ---
 
-## 8. What this file does not decide
+## 9. What this file does not decide
 
 - **The merge, any push, any deploy** (**D42**, **D124**) — the operator's grant.
 - **Whether an unsigned sentence ships** — `check:copy-index` reports it and **D461** forbids it; the signature
@@ -390,3 +440,5 @@ at 320 px is worth a round on its own.
   own letter.
 - **The Facebook hue** (**D101**) and the **age-form stamp** (**D431**) — unchanged without a letter.
 - **The gate-cost re-freeze** — awaits a run starting and ending at ≤ 6/16cpu (**D443**, **D503**).
+- **Whether label-shaped facts enter the coverage floor** (§7) — the measurement is taken, the gate change is not.
+  Reasoning in **D538**; parked in `PLAN.md` §Parked with its trigger.
