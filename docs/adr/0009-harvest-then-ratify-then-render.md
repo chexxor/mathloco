@@ -72,10 +72,11 @@ reads authored content.
 - **The module split is a build failure, not a style choice.** The first build with `/chat` importing the file module
   died `TypeError: Invalid URL string` — Astro's prerender bundle keeps the root expression and evaluates it where
   `import.meta.url` is not a URL @measured 2026-11-21 by `npm run build`. Hence `threads-view.mjs`.
-- **The checks can still fail.** `check:thread-topics:selftest` → **32 cases, 0 wrong**
-  @measured 2026-11-21 by that selftest: it plants an entry with no evidence, an entry with no signature, a
-  near-duplicate that must collapse with its alias kept, a merge that must be a no-op, and a handle or snowflake
-  reaching a built byte.
+- **The checks can still fail.** `check:thread-topics:selftest` → **34 cases, 0 wrong**
+  @measured 2026-12-02 by that selftest (32 the day this ADR was written, D543): it plants an entry with no
+  evidence, an entry with no signature, a near-duplicate that must collapse with its alias kept, a merge that must
+  be a no-op, a handle or snowflake reaching a built byte, and — since MS63 signed the topic glosses — a snowflake
+  or a link pasted into a **gloss**, the copy shape the published view hands out alongside the topic (S147, D539).
 
 ## Consequences — each is a thing a session can trip on
 

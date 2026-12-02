@@ -688,7 +688,7 @@ wraps to a second line inside a 244px lane @measured 2026-11-14 by `node design/
 pays it.
 
 The homepage card this table used to carry a column for (1164x228 at 1240, 276x626 at 320) is history with the card
-(D306). The shape is gated, not remembered: `npm run check:row-geometry` (17-case selftest, 0 wrong, both steps in
+(D306). The shape is gated, not remembered: `npm run check:row-geometry` (23-case selftest, 0 wrong @measured 2026-12-02 by `node scripts/check-row-geometry.mjs --selftest`, both steps in
 `verify`) reads every emitted row's `data-head`, its `max-w-measure` prose wrapper, the plate after the copy zone,
 the row's `<time datetime>` against its `data-date` handle, and the emitted `--container-measure` against the 40-75 band, and it failed on the audit's question — before it
 existed, deleting the head or the cap changed nothing any gate could see (D314, S038). The desktop rows did not move when the row became three zones (D313); **900 and 768 are 28px taller** than
@@ -1319,12 +1319,13 @@ npm run check:card-size         # the hero meeting card measured as a BOX in Fir
                                 # block crossing the fold by no more than a sixth of the viewport
                                 # (MS46, D507; the fold rules re-derived MS49, S128, D511). Reads dist, so it rides
                                 # in verify:browser beside check:render:dist.
-npm run check:card-size:selftest # 9 cases in copies of dist — the row layout with a shrink-0 rail put back, an inline
+npm run check:card-size:selftest # 17 cases in copies of dist — the row layout with a shrink-0 rail put back, an inline
                                 # 88px copy zone, a card padded taller than it is wide, the answers pushed past the
                                 # fold, answers inside the 40px headroom bar, detail that grows while the answers stay
                                 # above the fold (R4 alone), and three controls that must stay
-                                # silent (D118) - plus 15 threshold pins that straddle each bar from both sides at
-                                # both folds, runnable with no Firefox:
+                                # silent (D118) - plus 37 threshold pins that straddle each bar from both sides at
+                                # both folds, runnable with no Firefox (17 cases, 37 pins, 0 wrong @measured 2026-12-02 by
+                                # `node scripts/check-card-size.mjs --selftest`):
                                 # `node scripts/check-card-size.mjs --selftest --pins-only` (0.03s)
 npm run check:rhythm            # the same page with each proposed spacing option applied to a COPY of dist, measured
                                 # at 1240, 390 and 320: edges / edges+rules / interior / slots / all. Writes
@@ -1361,14 +1362,15 @@ npm run check:scale             # every margin/padding/gap step written in src/ 
                                 # defect that must NOT fire). `check:classes` proves a class *resolves*; this is the
                                 # gate that proves it is on the scale.
 npm run check:outline           # one h1 per built page and no skipped level: 6 pages, every ladder starting at h1
-                                # @measured 2026-11-16 by `node scripts/check-outline.mjs` (12-case selftest)
+                                # @measured 2026-11-16 by `node scripts/check-outline.mjs`; its selftest is 19 cases
+                                # (13 plantings, 6 clean controls, 0 wrong) @measured 2026-12-02 by `node scripts/check-outline.mjs --selftest`
 npm run check:ext-links         # every anchor that leaves the site: rel carries noopener, it opens a new tab, the
                                 # "opens in a new tab" words are sr-only, no platform is named twice in one
                                 # accessible name, no word repeats side by side in one link's name, and no club
-                                # route is painted target=_blank — 28 outbound anchors, 28 qualified
-                                # @measured 2026-11-21 by `node scripts/check-ext-links.mjs` (its selftest is
-                                # **18 cases, 0 wrong**: 11 plantings, 6 clean controls and the derivation
-                                # assertion @measured 2026-11-21 by `node scripts/check-ext-links.mjs --selftest`)
+                                # route is painted target=_blank — 21 outbound anchors, 21 qualified, 21 held to the rules
+                                # @measured 2026-12-02 by `node scripts/check-ext-links.mjs` (its selftest is
+                                # **20 cases, 0 wrong**: 12 plantings, 7 clean controls and the derivation
+                                # assertion @measured 2026-12-02 by `node scripts/check-ext-links.mjs --selftest`)
 npm run check:cta-context     # every call to action on a built page sits in a declared block that names where it
                                 # leads, what the visitor does there, and what an exit enrols them in (S090, D467):
                                 # the id is `data-cta`, the block is `data-cta-block`, and the vocabulary is the row
@@ -1381,10 +1383,10 @@ npm run check:cta-context     # every call to action on a built page sits in a d
                                 # cta-platform-unmapped (a join row or platform with no registry id), and
                                 # exemption-stale - an exemption whose needle matches no anchor on the artifact,
                                 # which is round 7's F6 as a rule. Reads the built bytes through the same page
-                                # reading as design/cta-rules.mjs (D264). 6 built page(s), 45 marked link(s) = 43
-                                # action(s) + 2 declared link(s) the verb classifier does not call an action, 28
-                                # declared block(s), 0 finding(s) @measured 2026-11-21 by
-                                # `node scripts/check-cta-context.mjs`; the 14-case selftest plants whole fixture
+                                # reading as design/cta-rules.mjs (D264). 6 built page(s), 59 marked link(s) = 53
+                                # action(s) + 6 declared link(s) the verb classifier does not call an action, 29
+                                # declared block(s), 0 finding(s) @measured 2026-12-02 by
+                                # `node scripts/check-cta-context.mjs`; the 17-case selftest plants whole fixture
                                 # PAGES so the nav and band zones exist (0.07s gate, 0.06s selftest, no browser)
 npm run check:provenance        # every "how current is this" line goes through `provenanceStamp()` in
                                 # `src/lib/provenance.mjs`: an age only for a stamp taken today or yesterday, the
@@ -1438,13 +1440,15 @@ finding that reported a missing nav was an instrument's blindness rather than an
 saying "position: fixed elements are excluded and the count is printed" is the same trap from the other side.
 
 **These pixel gates are the ones CI does not run, and they are no longer cheap — the cost is now stated, not
-assumed.** @measured 2026-11-14 by `npm run verify:browser` (Linux native, 16 CPU, Firefox 159.0, load 2.9 →
-9.0/16cpu; re-run it to refresh these): `check:render:dist` over its **20 cells** (4 widths × 5 routes: `/`,
-`/schedule`, `/join`, `/chat`, `/404`) **8.94s**, `check:logo` **7.63s**, `check:space` **8.37s**, `check:ground`
-**8.82s** and `check:ground:selftest` **16.19s**, the render selftest **46.06s** (it grew as the logo, cluster and
-ring plantings landed — 24 cases, record 0022/0024), `check:social:live` **1.42s**, `check:rsvp-preference`
-**8.15s** with its selftest **15.01s** — `npm run verify:browser` end to end is **122.4s of work** (it was 87.8s at
-three routes and 44.7s before the width sets grew, D146; the browser `workSecs` baseline in
+assumed.** @measured 2026-12-02 by `npm run verify:browser` (Linux native, 16 CPU, Firefox 159.0, load 6.3 →
+3.2/16cpu; re-run it to refresh these): `check:render:dist` over its **20 cells** (4 widths × 5 routes: `/`,
+`/dates`, `/join`, `/chat`, `/404`) **13.86s**, `check:logo` **10.24s** with its selftest **12.70s**, `check:space`
+**7.16s**, `check:ground` **8.54s** and `check:ground:selftest` **15.58s**, `check:card-size` **59.29s** and its
+selftest **281.47s** — the single most expensive step in any set, 61% of the browser ritual (17 cases + 37 pins,
+0 wrong; the pins-only path costs 0.03s and is what CI runs, D518) — the render selftest **31.54s**, `check:social:live`
+**1.94s**, `check:rsvp-preference` **3.73s** with its selftest **14.39s** — `npm run verify:browser` end to end is
+**460.4s of work** (it was 122.4s on 2026-11-14 before MS56 and MS66 put their plantings and pins on the card gate;
+D146; the browser `workSecs` baseline in
 `design/gate-cost.json` is what the 2x cost guard compares against, D269). Every step's full output is written
 even when it passes, under `.design/tmp-gate-logs/` (**D144**), so a green run leaves the evidence rather than the
 word "ok". `verify` stays browser-free
