@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-12-01",
+ "measuredAt": "2026-12-02",
  "instrument": "design/copy-inventory.mjs",
  "artifact": "dist/client",
  "distFresh": true,
@@ -1577,7 +1577,7 @@
   },
   {
    "route": "/dates",
-   "bytes": 40685,
+   "bytes": 40684,
    "sections": 4,
    "prose": 15,
    "words": 204,
