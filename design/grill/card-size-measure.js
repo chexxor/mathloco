@@ -135,6 +135,19 @@
     // the page's first answer block: R3 and R4 are about what a visitor sees before scrolling, and the third
     // row of a list is legitimately below the fold, so the fold rules stay on the hero and every card still
     // gets R1 and R2.
+    // MS66 (S149, D542): R5 bounds the page's ONE primary control against the fold. The handle is the one
+    // `check:cta-context` and `check:cta-duplicates` already treat as the contract, so the probe invents
+    // nothing (D173); a page that stops declaring it reports null and the gate names it.
+    const primaryEl = document.querySelector('[data-control="primary"]');
+    const primary = box(primaryEl);
+    if (primary && primaryEl) {
+      primary.text = (primaryEl.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      // box() names the top coordinate `y`; R5 reads it as `top` because the fold-answers probe and every pin
+      // in check-card-size.mjs use that name, and a rule that reads a property the probe never sets is a rule
+      // that silently never fires (D265) @measured 2026-12-02 by `node scripts/check-card-size.mjs --selftest`
+      // - the first run of R5's planting reported `primary-control-missing` on a page that declares the control.
+      primary.top = primary.y;
+    }
     const heroOuter = document.querySelector('[data-surface="next-meeting"][data-event-card]')
       ?? (cards.length === 1 ? all[0] : null);
     const hero = heroOuter ? oneCard(heroOuter, 0) : null;
@@ -156,6 +169,7 @@
                         : (realCard ? +(realCard.getBoundingClientRect().bottom + scrollY).toFixed(1) : null),
       card: hero.box,
       leaf: hero.leaf, head: hero.head, venueAddress: hero.venueAddress, exits: hero.exits,
+      primary,
     } : null;
 
     send({
@@ -180,6 +194,7 @@
       answerBottom,
       detailBottom: hero ? (hero.exits ? hero.exits.bottom : hero.box.bottom) : null,
       blockBottom: block ? block.blockBottom : null,
+      primaryControl: primary,
       docHeight: document.documentElement.scrollHeight,
     });
   };

@@ -30,7 +30,11 @@
 //      or a copy change that never regenerated it);
 //   7. a drafted intent's copy has shipped before the operator signed it (D461);
 //   8. a 'missing' intent's needles turn out to match shipped copy (the status contradicts the artifact);
-//   9. an exit-band sentence carries no intent at all (the band is copy too - D307, D407).
+//   9. an exit-band sentence carries no intent at all (the band is copy too - D307, D407);
+//  10. (R6, MS65, S149, D541) a WHEN or WHERE line a meeting surface paints on /, /dates or /past is claimed
+//      by no intent row and exempted by no ruling - the operator's answer to the coverage-floor question was
+//      option (c): gate the two families a reader actually asks about, not every label-shaped string
+//      (docs/copy-index-plan-2026-11-30.md §7, S147).
 //
 // What it does NOT do: it does not rewrite copy, and it does not decide which page should own an idea. It
 // names the sentence, the intent and the page, and the ruling that decided the ownership is the thing a human
@@ -38,7 +42,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { derive } from '../design/copy-index.mjs';
+import { derive, lineClaimedBy, lineExempted } from '../design/copy-index.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.argv.find((a) => a.startsWith('--root='))?.slice('--root='.length) ?? join(HERE, '..');
@@ -91,7 +95,12 @@ function verdict({ authored, derived, checkedIn }) {
     if (seenIntent.has(key)) findings.push(`intent-duplicated - ${row.id} and ${seenIntent.get(key)} state the same intent ("${row.intent}") on ${row.owner} and ${derived.rows.find((r) => r.id === seenIntent.get(key))?.owner}: two rows, one idea, no ruling that separates them`);
     else seenIntent.set(key, row.id);
     if (!String(row.ruling ?? '').trim()) findings.push(`intent-unruled - ${row.id} ("${row.intent}") carries no ruling, so the ownership of this idea is a delegate's unrecorded guess (name the D### or S### that decided it)`);
-    if (row.status === 'shipped' && !(row.needles?.length) && !(row.fragments?.length)) findings.push(`intent-unsupported - ${row.id} is status shipped with no needles and no fragments, so "shipped" means nothing: there is no phrase the gate can look for`);
+    // A shipped row must have something the artifact can be checked against. `painted` counts too: the 31
+    // /chat glosses (MS63, S147) are label-shaped, so they reach `painted` through the row's `draftedIn` table
+    // and never reach `evidence` - a row whose only support is 31 painted lines is supported, and a row with
+    // neither needles, fragments nor painted copy is a claim with no handle @measured 2026-12-01 by
+    // `npm run check:copy-index` on the artifact that ships them.
+    if (row.status === 'shipped' && !(row.needles?.length) && !(row.fragments?.length) && !(row.painted?.length)) findings.push(`intent-unsupported - ${row.id} is status shipped with no needles, no fragments and no drafted lines painted on a page, so "shipped" means nothing: there is no phrase the gate can look for`);
     if (row.status === 'missing' && (row.needles?.length || row.fragments?.length)) findings.push(`missing-intent-present - ${row.id} is status missing but its needles match shipped copy; the status contradicts the artifact (either it shipped or the row is wrong)`);
     if (row.status === 'drafted') {
       const signed = String(row.signoff?.on ?? '').trim();
@@ -114,6 +123,28 @@ function verdict({ authored, derived, checkedIn }) {
     for (const p of row.undeclared) findings.push(`page-carries-unowned-intent - ${p} paints copy for ${row.id} ("${row.intent}") but the row declares only ${[row.owner, ...(authored.intents.find((i) => i.id === row.id)?.alsoOn ?? []).map((a) => a.page)].join(', ')}, so the idea is stated on a page whose purpose does not own it (add an alsoOn with a ruling, or remove the sentence)`);
   }
 
+  // R6 - the label floor (MS65, S149, D541): the WHEN line and the WHERE line a meeting surface paints are
+  // inside the index. Everything else label-shaped stays outside until a rewrite round removes the duplicate
+  // rows (S147 option (c)), so this rule is narrow on purpose and says so in design/copy-index/intents.json.
+  const floor = derived.labelFloor ?? { routes: [], claims: [], lines: [], exemptions: [] };
+  const claimFor = (line) => floor.claims.filter((c) => c.family === line.family && (c.routes ?? []).includes(line.route));
+  for (const c of floor.claims) {
+    if (!String(c.ruling ?? '').trim()) findings.push(`label-claim-unruled - the labelFloor claim for ${c.family} on ${c.routes.join(', ')} (row ${c.intent}) names no ruling, so a fact printed on a card is owned by an unrecorded guess (name the D### that ruled it)`);
+    if (!derived.rows.some((r) => r.id === c.intent)) findings.push(`label-claim-unknown-intent - the labelFloor claim for ${c.family} on ${c.routes.join(', ')} points at row ${c.intent}, which design/copy-index/intents.json does not declare, so the floor is claimed by a row that does not exist`);
+    const lines = floor.lines.filter((l) => c.family === l.family && (c.routes ?? []).includes(l.route));
+    if (!lines.length) findings.push(`label-declaration-stale - the labelFloor claim for ${c.family} on ${c.routes.join(', ')} (row ${c.intent}) covers ${lines.length} lines: those routes paint no ${c.family} line, so the declaration is a needle for a fact that is not there (the round-7 trap, D282)`);
+    else if (!lines.some((l) => lineClaimedBy(c, l))) findings.push(`label-declaration-stale - the labelFloor claim for ${c.family} on ${c.routes.join(', ')} (row ${c.intent}) matches none of the ${lines.length} ${c.family} lines those routes paint (${lines.map((l) => JSON.stringify(l.text)).join('; ')}): the needles are wrong or the copy moved, and a claim that matches nothing is a green light that was never a detector (D282)`);
+  }
+  for (const line of floor.lines) {
+    if (claimFor(line).some((c) => lineClaimedBy(c, line))) continue;
+    if (floor.exemptions.some((e) => lineExempted(e, line))) continue;
+    findings.push(`label-unclaimed - ${line.route} paints the ${line.family} line ${JSON.stringify(line.text)} on its ${line.surface} surface and no labelFloor claim or ruled exemption covers it, so the WHEN/WHERE a card states is owned by no intent (add a claim naming the owning row in ${AUTHORED}, or an exemption with a named ruling - MS65, D541)`);
+  }
+  for (const e of floor.exemptions ?? []) {
+    if (!String(e.ruling ?? '').trim()) findings.push(`label-exemption-unruled - the labelFloor exemption "${e.needle}" names no ruling, so an exemption is a loophole with no author (name the D### or delete it)`);
+    if (!floor.lines.some((l) => lineExempted(e, l))) findings.push(`label-exemption-stale - the labelFloor exemption "${e.needle}" matches none of the ${floor.lines.length} label lines the floored routes paint, so it exempts a defect that is not there (D282's round-7 trap)`);
+  }
+
   // R4 - band sentences are copy too.
   for (const b of derived.bandUnclaimed) findings.push(`band-sentence-unindexed - the exit band ships "${b.text}" on ${b.pages} page(s) and no band intent claims it, so the band is copy the index cannot see (D307, D407)`);
 
@@ -122,6 +153,11 @@ function verdict({ authored, derived, checkedIn }) {
     findings.push(`coverage-below-floor - ${derived.totals.claimed} of ${derived.totals.bodySentences} shipped body sentences are claimed by an intent; the index is a partial index`);
   }
   if (derived.totals.intents && derived.totals.shipped === 0) findings.push(`no-shipped-intents - the index has ${derived.totals.intents} rows and none is status shipped, which means the artifact matches nothing in it`);
+  // R1b - the generated record's label floor must also match the artifact, or the file a reader trusts is a
+  // file the generator never wrote.
+  if (checkedIn.labelFloor && (checkedIn.labelFloor.lines?.length ?? 0) !== (derived.labelFloor?.lines?.length ?? 0)) {
+    findings.push(`index-stale - ${INDEX}'s label floor records ${checkedIn.labelFloor.lines?.length ?? 0} WHEN/WHERE lines and the artifact paints ${derived.labelFloor.lines.length}; the copy moved and the generated record was not regenerated (run node design/copy-index.mjs in the same commit as the copy change)`);
+  }
 
   return findings;
 }
@@ -143,12 +179,13 @@ catch (err) { console.log(`cannot derive the index from the artifact: ${err.mess
 const checkedIn = existsSync(join(ROOT, INDEX)) ? (() => { try { return JSON.parse(readFileSync(join(ROOT, INDEX), 'utf8')); } catch (err) { console.log(`${INDEX} does not parse: ${err.message}`); process.exit(1); } })() : null;
 
 if (args.includes('--list-rules')) {
-  for (const n of ['index-not-generated', 'index-row-missing', 'index-stale', 'index-status-stale', 'index-row-orphan', 'sentence-unindexed', 'exemption-stale', 'exemption-unruled', 'intent-two-owners', 'owner-unknown', 'intent-duplicated', 'intent-unruled', 'intent-unsupported', 'missing-intent-present', 'drafted-copy-shipped-unsigned', 'drafted-intent-untracked', 'carry-unruled', 'carry-self', 'page-carries-unowned-intent', 'band-sentence-unindexed', 'coverage-below-floor', 'no-shipped-intents']) console.log(`  ${n}`);
+  for (const n of ['index-not-generated', 'index-row-missing', 'index-stale', 'index-status-stale', 'index-row-orphan', 'sentence-unindexed', 'exemption-stale', 'exemption-unruled', 'intent-two-owners', 'owner-unknown', 'intent-duplicated', 'intent-unruled', 'intent-unsupported', 'missing-intent-present', 'drafted-copy-shipped-unsigned', 'drafted-intent-untracked', 'carry-unruled', 'carry-self', 'page-carries-unowned-intent', 'band-sentence-unindexed', 'coverage-below-floor', 'no-shipped-intents', 'label-unclaimed', 'label-declaration-stale', 'label-claim-unruled', 'label-claim-unknown-intent', 'label-exemption-unruled', 'label-exemption-stale']) console.log(`  ${n}`);
   process.exit(0);
 }
 
 if (args.includes('--report')) {
   console.log(`intent index as the artifact reads it - ${derived.totals.routes} routes, ${derived.totals.bodySentences} body sentences, ${derived.totals.intents} intents`);
+  console.log(`label floor (MS65): ${derived.labelFloor.lines.length} WHEN/WHERE lines on ${derived.labelFloor.routes.join(', ')}, ${derived.labelFloor.unclaimed.length} claimed by nothing, ${derived.labelFloor.claims.length} claims`);
   for (const r of derived.rows) console.log(`${r.id} [${r.owner}] ${r.status} - ${r.intent} (${r.evidence.length} sentence(s) on ${r.on.join(', ') || 'no page'})`);
   if (derived.unclaimed.length) console.log(`unclaimed: ${derived.unclaimed.map((u) => `${u.page}: ${u.text}`).join(' | ')}`);
   process.exit(0);
@@ -163,6 +200,7 @@ if (findings.length) {
   process.exit(1);
 }
 console.log(`check:copy-index - ${derived.totals.routes} routes, ${derived.totals.bodySentences} shipped body sentences, ${derived.totals.claimed} claimed, ${derived.totals.intents} intents (${derived.totals.shipped} shipped / ${derived.totals.drafted} drafted / ${derived.totals.missing} missing), ${derived.totals.duplicateIntentIds} intents carried on more than one page, ${derived.totals.sentencesOnWrongPage} sentences on a page that does not own them`);
+console.log(`label floor - ${derived.totals.labelLines} WHEN/WHERE lines painted on ${derived.labelFloor.routes.join(', ')}, all claimed by a row or a ruled exemption (${derived.labelFloor.claims.length} claims, ${derived.labelFloor.exemptions.length} exemptions)`);
 console.log(`PASS - every shipped sentence belongs to an intent, every intent has one owner, and the generated record matches the artifact`);
 process.exit(0);
 
@@ -250,6 +288,24 @@ function runSelftest(base) {
     d.rows.push({ id: 'I96', intent: 'what each chat topic means, in one signed line', owner: '/chat', status: 'drafted', needles: [], ruling: 'D521', signoff: { by: 'operator', on: null }, evidence: [], painted: [{ label: 'Gambler\'s ruin with draws', text: 'how long a random walk lasts when a draw is possible', on: ['/chat'] }], on: [], undeclared: [] });
     plant('unsigned gloss-shaped copy painted where the prose filter cannot read it (drafted-copy-shipped-unsigned, label shape)', a, d, base.checkedIn, ['drafted-copy-shipped-unsigned']);
   }
+  // 8c - the other half of the same rule: a row cannot claim "shipped" with nothing to check it against.
+  // MS63 made `painted` a form of support (the 31 gloss lines are label-shaped, so they never reach `evidence`),
+  // so the support test now has three doors and the planting has to close all three.
+  {
+    const a = clone(base.authored);
+    const d = clone(base.derived);
+    a.intents.push({ id: 'I95', intent: 'the club keeps a photo archive', owner: '/chat', status: 'shipped', needles: [], fragments: [], ruling: 'D521' });
+    d.rows.push({ id: 'I95', intent: 'the club keeps a photo archive', owner: '/chat', status: 'shipped', needles: [], fragments: [], ruling: 'D521', evidence: [], painted: [], on: [], undeclared: [] });
+    plant('a shipped row with no needles, no fragments and no painted copy (intent-unsupported)', a, d, base.checkedIn, ['intent-unsupported']);
+  }
+  // 8d - a generated row whose status no longer matches the artifact: the file was hand-edited, or the copy
+  // shipped and nobody regenerated the index.
+  {
+    const c = clone(base.checkedIn);
+    const row = c.intents.find((r) => r.status === 'shipped');
+    row.status = 'drafted';
+    plant('a generated index whose status disagrees with the artifact (index-status-stale)', base.authored, base.derived, c, ['index-status-stale']);
+  }
   // 9 - a row declared missing that in fact ships
   {
     const a = clone(base.authored);
@@ -283,6 +339,59 @@ function runSelftest(base) {
     const d = clone(base.derived);
     d.rows[0].on.push('/past');
     plant('a duplicate kept on a second page with no ruling (carry-unruled)', a, d, base.checkedIn, ['carry-unruled']);
+  }
+
+  // 14-20 - R6, the label floor (MS65, S149, D541). Each of the six verdicts the rule can produce is planted
+  // against the shipped artifact, which stays the clean control.
+  // 14 - a surface prints a WHEN line no row owns: the round-7 trap of a fact on a card the index cannot see.
+  {
+    const d = clone(base.derived);
+    d.labelFloor.lines.push({ route: '/dates', surface: 'row', family: 'date', kind: 'leaf', text: 'Every Saturday', date: null, venueKey: null });
+    d.totals.labelLines += 1;
+    plant('a date line on a floored route that no claim or exemption covers (label-unclaimed)', base.authored, d, base.checkedIn, ['label-unclaimed']);
+  }
+  // 15 - the venue-line version, and the specific MS65 case: a place painted on a card by a surface that
+  // declares no data-venue-key, so nothing in the club's own record backs it (D509's provenance rule).
+  {
+    const d = clone(base.derived);
+    const line = d.labelFloor.lines.find((l) => l.family === 'venue');
+    line.venueKey = null;
+    line.text = 'Somewhere the delegate typed in';
+    plant('a venue line whose surface declares no data-venue-key (label-unclaimed)', base.authored, d, base.checkedIn, ['label-unclaimed']);
+  }
+  // 16 - a claim whose needles match nothing: a green light that is not a detector (D282).
+  {
+    const d = clone(base.derived);
+    d.labelFloor.claims[0].needles = ['a needle for a fact nobody printed'];
+    plant('a label claim whose needles match none of the lines its routes paint (label-declaration-stale)', base.authored, d, base.checkedIn, ['label-declaration-stale']);
+  }
+  // 17 - a claim pointing at a row the index does not declare.
+  {
+    const d = clone(base.derived);
+    d.labelFloor.claims[0].intent = 'I88';
+    plant('a label claim owned by a row that does not exist (label-claim-unknown-intent)', base.authored, d, base.checkedIn, ['label-claim-unknown-intent']);
+  }
+  // 18 - a claim with no ruling behind it.
+  {
+    const d = clone(base.derived);
+    d.labelFloor.claims[0].ruling = '';
+    plant('a label claim with no named ruling (label-claim-unruled)', base.authored, d, base.checkedIn, ['label-claim-unruled']);
+  }
+  // 19 - an exemption with no ruling: a loophole with no author.
+  {
+    const a = clone(base.authored);
+    a.labelFloor.exemptions = [{ needle: 'angel food bakery', why: 'the delegate called it chrome' }];
+    const d = clone(base.derived);
+    d.labelFloor.exemptions = a.labelFloor.exemptions;
+    plant('a label exemption with no named ruling (label-exemption-unruled)', a, d, base.checkedIn, ['label-exemption-unruled']);
+  }
+  // 20 - an exemption whose needle matches no label line: it exempts a defect that is not there.
+  {
+    const a = clone(base.authored);
+    a.labelFloor.exemptions = [{ needle: 'a needle for a label nobody painted', why: 'planted by the selftest', ruling: 'D541' }];
+    const d = clone(base.derived);
+    d.labelFloor.exemptions = a.labelFloor.exemptions;
+    plant('a label exemption whose needle matches no label line (label-exemption-stale)', a, d, base.checkedIn, ['label-exemption-stale']);
   }
 
   console.log('check:copy-index:selftest - each planting must produce its named finding; the control must be clean');

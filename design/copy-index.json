@@ -23,18 +23,378 @@
  },
  "totals": {
   "routes": 6,
-  "bodySentences": 56,
-  "claimed": 56,
-  "intents": 55,
-  "shipped": 47,
-  "drafted": 3,
+  "bodySentences": 58,
+  "claimed": 58,
+  "intents": 57,
+  "shipped": 52,
+  "drafted": 0,
   "missing": 5,
   "duplicateIntentIds": 17,
-  "sentencesOnWrongPage": 0
+  "sentencesOnWrongPage": 0,
+  "labelLines": 18,
+  "labelLinesUnclaimed": 0,
+  "labelClaims": 3
  },
  "unclaimed": [],
- "doubleClaimed": [],
+ "doubleClaimed": [
+  {
+   "page": "/past",
+   "section": "Past meetings",
+   "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm.",
+   "intents": [
+    "I49",
+    "I50"
+   ]
+  },
+  {
+   "page": "/past",
+   "section": "Past meetings",
+   "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm.",
+   "intents": [
+    "I49",
+    "I50"
+   ]
+  }
+ ],
  "bandUnclaimed": [],
+ "labelFloor": {
+  "routes": [
+   "/",
+   "/dates",
+   "/past"
+  ],
+  "claims": [
+   {
+    "family": "date",
+    "routes": [
+     "/",
+     "/dates"
+    ],
+    "intent": "I56",
+    "needles": [
+     "<weekday>, <month> <n> at",
+     "<n>:<n> pm - <n>:<n> pm",
+     "<month> <n> <weekday>"
+    ],
+    "ruling": "D541",
+    "why": "the hero card and every /dates row are the same EventCard (D515), so the when-line cannot be edited on one surface alone; the fact is stated once and owned by the page whose purpose is picking a date.",
+    "lineCount": 8,
+    "lines": [
+     {
+      "surface": "next-meeting",
+      "kind": "leaf",
+      "text": "Dec 5 Sat",
+      "claimed": true
+     },
+     {
+      "surface": "next-meeting",
+      "kind": "time",
+      "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "leaf",
+      "text": "Dec 5 Sat",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "time",
+      "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "leaf",
+      "text": "Dec 19 Sat",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "time",
+      "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "leaf",
+      "text": "Dec 9 Wed",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "time",
+      "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+      "claimed": true
+     }
+    ]
+   },
+   {
+    "family": "venue",
+    "routes": [
+     "/",
+     "/dates"
+    ],
+    "intent": "I57",
+    "needles": [
+     "<venue-key>"
+    ],
+    "ruling": "D541",
+    "why": "I46 is one venue, the next meeting's; the pattern 'every listed date prints where it is held' is a separate idea, and it is the one the row's handles actually paint.",
+    "lineCount": 8,
+    "lines": [
+     {
+      "surface": "next-meeting",
+      "kind": "name",
+      "text": "Angel Food Bakery",
+      "claimed": true
+     },
+     {
+      "surface": "next-meeting",
+      "kind": "address",
+      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "name",
+      "text": "Angel Food Bakery",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "address",
+      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "name",
+      "text": "Angel Food Bakery",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "address",
+      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "name",
+      "text": "Kowalski's Market",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "address",
+      "text": "5327 Lyndale Avenue South, Minneapolis",
+      "claimed": true
+     }
+    ]
+   },
+   {
+    "family": "date",
+    "routes": [
+     "/past"
+    ],
+    "intent": "I36",
+    "needles": [
+     "<month> <n>, <n>"
+    ],
+    "ruling": "D541",
+    "why": "a past row's only printed fact before MS64 was its date; the row that says /past lists every finished date owns that line.",
+    "lineCount": 2,
+    "lines": [
+     {
+      "surface": "past-row",
+      "kind": "time",
+      "text": "Nov 25, 2026",
+      "claimed": true
+     },
+     {
+      "surface": "past-row",
+      "kind": "time",
+      "text": "Nov 21, 2026",
+      "claimed": true
+     }
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "route": "/",
+    "surface": "next-meeting",
+    "family": "date",
+    "kind": "leaf",
+    "text": "Dec 5 Sat",
+    "date": "2026-12-05",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/",
+    "surface": "next-meeting",
+    "family": "date",
+    "kind": "time",
+    "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central",
+    "date": "2026-12-05",
+    "venueKey": "Angel Food Bakery",
+    "timeIso": "2026-12-05"
+   },
+   {
+    "route": "/",
+    "surface": "next-meeting",
+    "family": "venue",
+    "kind": "name",
+    "text": "Angel Food Bakery",
+    "date": "2026-12-05",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/",
+    "surface": "next-meeting",
+    "family": "venue",
+    "kind": "address",
+    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+    "date": "2026-12-05",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "date",
+    "kind": "leaf",
+    "text": "Dec 5 Sat",
+    "date": "2026-12-05",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "date",
+    "kind": "time",
+    "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central",
+    "date": "2026-12-05",
+    "venueKey": "Angel Food Bakery",
+    "timeIso": "2026-12-05"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "venue",
+    "kind": "name",
+    "text": "Angel Food Bakery",
+    "date": "2026-12-05",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "venue",
+    "kind": "address",
+    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+    "date": "2026-12-05",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "date",
+    "kind": "leaf",
+    "text": "Dec 19 Sat",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "date",
+    "kind": "time",
+    "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery",
+    "timeIso": "2026-12-19"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "venue",
+    "kind": "name",
+    "text": "Angel Food Bakery",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "venue",
+    "kind": "address",
+    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "date",
+    "kind": "leaf",
+    "text": "Dec 9 Wed",
+    "date": "2026-12-09",
+    "venueKey": "Kowalski's Market"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "date",
+    "kind": "time",
+    "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+    "date": "2026-12-09",
+    "venueKey": "Kowalski's Market",
+    "timeIso": "2026-12-09"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "venue",
+    "kind": "name",
+    "text": "Kowalski's Market",
+    "date": "2026-12-09",
+    "venueKey": "Kowalski's Market"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "venue",
+    "kind": "address",
+    "text": "5327 Lyndale Avenue South, Minneapolis",
+    "date": "2026-12-09",
+    "venueKey": "Kowalski's Market"
+   },
+   {
+    "route": "/past",
+    "surface": "past-row",
+    "family": "date",
+    "kind": "time",
+    "text": "Nov 25, 2026",
+    "date": "2026-11-25",
+    "venueKey": null,
+    "timeIso": "2026-11-25"
+   },
+   {
+    "route": "/past",
+    "surface": "past-row",
+    "family": "date",
+    "kind": "time",
+    "text": "Nov 21, 2026",
+    "date": "2026-11-21",
+    "venueKey": null,
+    "timeIso": "2026-11-21"
+   }
+  ],
+  "unclaimed": [],
+  "exemptions": []
+ },
  "intents": [
   {
    "id": "I01",
@@ -46,6 +406,7 @@
    "needles": [
     "coffee shop or a brewery in the twin cities"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -70,6 +431,7 @@
    "needles": [
     "we work through something together"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -94,6 +456,7 @@
    "needles": [
     "a paper, a proof, a proof assistant, a puzzle with a strange answer"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -118,6 +481,7 @@
    "needles": [
     "threads that are open in the club's chat"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -143,6 +507,7 @@
     "dropped mid-sentence",
     "list changes when the chat changes"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -168,6 +533,7 @@
    "needles": [
     "the whole list is on the chat page"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -193,6 +559,7 @@
     "every other saturday at noon for a social",
     "every other wednesday at 6 pm for a study session"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -223,6 +590,7 @@
    "needles": [
     "walk in, find a table, buy a coffee if you want one"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -262,6 +630,7 @@
    "fragments": [
     "free."
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -308,6 +677,7 @@
    "needles": [
     "no membership needed - you just come"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -344,6 +714,7 @@
    "needles": [
     "bring nothing, prepare nothing"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -374,6 +745,7 @@
    "needles": [
     "there is no syllabus, no reading list to keep up with"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -404,6 +776,7 @@
    "needles": [
     "conversation runs in the club's chat"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -434,6 +807,7 @@
    "needles": [
     "dates can change - check here before you plan around one"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -464,6 +838,7 @@
    "needles": [
     "usually three to seven people at a table"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -500,6 +875,7 @@
    "needles": [
     "the club keeps its own discord server"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -530,6 +906,7 @@
    "needles": [
     "rsvp on meetup or facebook to hear when a date changes"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -561,6 +938,7 @@
     "a social is an afternoon around a table",
     "a social: an afternoon around a table at a bakery or a coffee shop"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -592,6 +970,7 @@
     "a study session is an evening working side by side",
     "a study session: an evening working side by side on whatever each person is learning"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -623,6 +1002,7 @@
    "needles": [
     "these dates are copied from the club's own calendar"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -647,6 +1027,7 @@
    "needles": [
     "each one links to the page the club posts its sign-up on"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -672,6 +1053,7 @@
    "needles": [
     "no sign-up page for this date yet"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -697,6 +1079,7 @@
    "needles": [
     "thirty-one threads the club is pulling on"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -721,6 +1104,7 @@
    "needles": [
     "our bot writes this section from recent channel activity"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -745,6 +1129,7 @@
    "needles": [
     "the link may be old, or the address may have a typo"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -770,6 +1155,7 @@
    "needles": [
     "everything the club publishes sits behind two links"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -794,6 +1180,7 @@
    "needles": [
     "looking for a specific meetup"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -818,6 +1205,7 @@
    "needles": [
     "three ways in, and you only need one to start"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -844,6 +1232,7 @@
     "people bring textbooks, problem sets, and half-finished projects",
     "people work on what they brought, and nobody sets an agenda"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -873,6 +1262,7 @@
    "needles": [
     "pick a date that works and sign up for that one"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -898,6 +1288,7 @@
    "needles": [
     "the dates page lists each date and whatever the club has posted for it"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -922,6 +1313,7 @@
    "needles": [
     "the conversation, on an ordinary day, in the club's own discord server"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -949,6 +1341,7 @@
     "where the club announces dates, and keeps the rsvp list",
     "the club's own public facebook group"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -983,6 +1376,7 @@
    "needles": [
     "nothing is expected of you"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -1007,6 +1401,7 @@
    "needles": [
     "want to ask something before you turn up"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -1028,8 +1423,23 @@
    "owner": "/past",
    "status": "shipped",
    "ruling": "D520",
+   "note": "MS65 (S149, D541) makes this row the owner of every date line a past row prints, which is why the label floor's /past claim names it.",
    "needles": [
     "every date on our own calendar that has finished and was not called off"
+   ],
+   "labelLines": [
+    {
+     "family": "date",
+     "surface": "past-row",
+     "kind": "time",
+     "text": "Nov 25, 2026"
+    },
+    {
+     "family": "date",
+     "surface": "past-row",
+     "kind": "time",
+     "text": "Nov 21, 2026"
+    }
    ],
    "draftedFrom": null,
    "painted": [],
@@ -1047,6 +1457,142 @@
    "undeclared": []
   },
   {
+   "id": "I56",
+   "intent": "the club's next meeting is a named weekday, date and hour, and the card prints all three",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D541",
+   "note": "Before MS65 the index had no row for the WHEN line at all: the leaf's 'Dec 5 Sat' and the hour span '12:00 pm - 1:00 pm Central' are label-shaped, so design/copy-reading.mjs's sentence filter never saw them @measured 2026-12-02 by `node design/copy-label-coverage.mjs`. The needles are shapes, not values: norm() folds months, weekday names and numbers, so this row does not go stale when the feed moves the date (D541).",
+   "needles": [
+    "<weekday>, <month> <n> at",
+    "<n>:<n> pm - <n>:<n> pm",
+    "<month> <n> <weekday>"
+   ],
+   "labelLines": [
+    {
+     "family": "date",
+     "surface": "next-meeting",
+     "kind": "leaf",
+     "text": "Dec 5 Sat"
+    },
+    {
+     "family": "date",
+     "surface": "next-meeting",
+     "kind": "time",
+     "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central"
+    },
+    {
+     "family": "date",
+     "surface": "row",
+     "kind": "leaf",
+     "text": "Dec 5 Sat"
+    },
+    {
+     "family": "date",
+     "surface": "row",
+     "kind": "time",
+     "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central"
+    },
+    {
+     "family": "date",
+     "surface": "row",
+     "kind": "leaf",
+     "text": "Dec 19 Sat"
+    },
+    {
+     "family": "date",
+     "surface": "row",
+     "kind": "time",
+     "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm"
+    },
+    {
+     "family": "date",
+     "surface": "row",
+     "kind": "leaf",
+     "text": "Dec 9 Wed"
+    },
+    {
+     "family": "date",
+     "surface": "row",
+     "kind": "time",
+     "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
+    }
+   ],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I57",
+   "intent": "every date the club lists prints the venue it is held at, as a name line and an address line",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D541",
+   "note": "Held apart from I46 on purpose: I46 is one venue, the next meeting's, stated in one sentence; I57 is the pattern every row paints. A venue line is claimed by provenance - it must sit in a surface declaring data-venue-key (D509) - not by a typed name, because a name needle goes stale with the next harvest and MS64 measured exactly that failure (D540).",
+   "needles": [
+    "<venue-key>"
+   ],
+   "labelLines": [
+    {
+     "family": "venue",
+     "surface": "next-meeting",
+     "kind": "name",
+     "text": "Angel Food Bakery"
+    },
+    {
+     "family": "venue",
+     "surface": "next-meeting",
+     "kind": "address",
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
+    },
+    {
+     "family": "venue",
+     "surface": "row",
+     "kind": "name",
+     "text": "Angel Food Bakery"
+    },
+    {
+     "family": "venue",
+     "surface": "row",
+     "kind": "address",
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
+    },
+    {
+     "family": "venue",
+     "surface": "row",
+     "kind": "name",
+     "text": "Angel Food Bakery"
+    },
+    {
+     "family": "venue",
+     "surface": "row",
+     "kind": "address",
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
+    },
+    {
+     "family": "venue",
+     "surface": "row",
+     "kind": "name",
+     "text": "Kowalski's Market"
+    },
+    {
+     "family": "venue",
+     "surface": "row",
+     "kind": "address",
+     "text": "5327 Lyndale Avenue South, Minneapolis"
+    }
+   ],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
    "id": "I37",
    "intent": "the club's calendar can be added to Google, Apple and Outlook and updates when a date changes",
    "owner": "site-band",
@@ -1056,6 +1602,7 @@
    "needles": [
     "add to a calendar: google, apple and outlook can all follow it"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -1083,6 +1630,7 @@
     "this page was rebuilt on",
     "every date on it was copied from the club's schedule when the build ran"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -1114,6 +1662,7 @@
    "needles": [
     "ask for the host; they're usually the one with the laptop open"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -1139,6 +1688,7 @@
    "needles": [
     "the club's first year was"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -1164,6 +1714,7 @@
    "needles": [
     "formerly the minneapolis mathematics book club"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -1189,6 +1740,7 @@
    "needles": [
     "meetup, discord and facebook are the platforms"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
@@ -1214,6 +1766,7 @@
    "fragments": [
     "minneapolis, minnesota"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1254,6 +1807,7 @@
     "join the facebook group",
     "add to a calendar"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1330,6 +1884,7 @@
     "chat",
     "join"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1399,18 +1954,19 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D515",
-   "note": "Carried as fragments: a venue line is not a sentence, and the fragment filter (design/copy-reading.mjs) would otherwise leave it invisible to the index.",
+   "note": "Carried as fragments: a venue line is not a sentence, and the fragment filter (design/copy-reading.mjs) would otherwise leave it invisible to the index. The venue NAME alone is deliberately not a fragment: MS64 printed a finished date's venue on /past, and a bare-name fragment matched it, so the index claimed a past meeting's place as this row's intent @measured 2026-12-02 by `npm run check:copy-index` (1 finding: page-carries-unowned-intent, I46 on /past). The pair the card prints is the intent; a name on a different date is a different fact (I49).",
    "fragments": [
-    "angel food bakery",
+    "angel food bakery 8100 minnetonka boulevard",
     "8100 minnetonka boulevard, saint louis park"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
    "fragmentsFound": [
     {
      "id": "I46",
-     "fragment": "angel food bakery",
+     "fragment": "angel food bakery 8100 minnetonka boulevard",
      "on": [
       "/",
       "/dates"
@@ -1443,6 +1999,7 @@
     "14 threads",
     "4 threads"
    ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1478,61 +2035,314 @@
    "id": "I48",
    "intent": "what each of the 31 chat topics means, in one line the operator signed",
    "owner": "/chat",
-   "status": "drafted",
+   "status": "shipped",
    "ruling": "D521",
-   "note": "Round 4's 103 questions: 31 ask what a bare title means, 18 ask whether it is a link. The gloss text is in docs/chat-buckets-plan-2026-11-30.md option 5 and the priced table is docs/copy-index-plan-2026-11-30.md §6.1; MS63 ships it in bucket batches. D461 forbids an unsigned sentence beside a signed topic. draftedIn is not decoration: a gloss line is lowercase and unpunctuated, so design/copy-reading.mjs's sentence filter drops it and the needles rule alone cannot catch it reaching a page (D537).",
+   "note": "Round 4's 103 questions: 31 ask what a bare title means, 18 ask whether it is a link. The gloss text is in docs/chat-buckets-plan-2026-11-30.md option 5 and the priced table is docs/copy-index-plan-2026-11-30.md §6.1; MS63 ships it in bucket batches. D461 forbids an unsigned sentence beside a signed topic. draftedIn is not decoration: a gloss line is lowercase and unpunctuated, so design/copy-reading.mjs's sentence filter drops it and the needles rule alone cannot catch it reaching a page (D537). Signed 2026-12-01: the operator accepted recommendations 1-4 (**S147**, **D539**) - the 31 per-topic lines of §6.1 as written, in bucket batches 13 / 14 / 4. Shipped text lives on each archive entry's `gloss` field in data/discord-threads.json; this row points at the doc the wording came from rather than hosting it (D264), and check:thread-topics sweeps `gloss` with the same patterns it sweeps a topic.",
    "signoff": {
     "by": "operator",
-    "on": null
+    "on": "2026-12-01"
    },
    "needles": [],
+   "labelLines": [],
    "draftedFrom": {
     "doc": "docs/copy-index-plan-2026-11-30.md",
     "section": "6.1",
     "lines": 31
    },
-   "painted": [],
+   "painted": [
+    {
+     "label": "Gambler's ruin with draws",
+     "text": "how long a random walk lasts when a draw is possible",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Unknown faces on a die using generating functions",
+     "text": "what a die's faces must be, read off the sums it can roll",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Stars and bars counting for ice cream cones",
+     "text": "counting choices where repeats are allowed, with scoops as the picture",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Ramsey number R(3,3) and monochromatic triangles",
+     "text": "how many people at a party guarantee three who all know each other",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Exact covering of planar points by unit disks",
+     "text": "the fewest unit disks that cover a given set of points exactly",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Covering points with circle packings",
+     "text": "how densely circles can cover points, and what they leave uncovered",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Framing a circle without its center",
+     "text": "how to draw a circle when you have points on it but not its centre",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Numbers built from repeated digit blocks",
+     "text": "which numbers made by repeating the same digits are prime",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Repeated digit blocks and geometric series",
+     "text": "the geometric series hiding inside a number like 12121212",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Position jitter in airline flight trackers",
+     "text": "why a flight's plotted track jumps, and how to smooth it",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Visualizing task graphs with few crossings",
+     "text": "drawing a dependency graph so its edges cross as little as possible",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Voronoi diagrams for graph layout",
+     "text": "placing a graph's nodes with Voronoi cells instead of springs",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Quantum Latin squares and Euler's officers",
+     "text": "Euler's officers puzzle, and the quantum version that answers it",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Arrow's theorem and voting methods",
+     "text": "why no ranked vote can satisfy a few fair conditions at once",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Commutative hyperoperations and hyperlogarithms",
+     "text": "operations beyond multiplication, and which of them still swap order",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Constructive foundations of hyperreal numbers",
+     "text": "infinitesimals built from filters rather than assumed",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Frobenius theorem on division algebras",
+     "text": "which real algebras let you divide, and what you give up to do it",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Generating function techniques in combinatorics",
+     "text": "the counting tricks a generating function carries",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Generating functions and binary representations",
+     "text": "counting partitions with infinite products, one bit at a time",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Lambda calculus and interaction nets",
+     "text": "computation as linked edges instead of bound variables",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Lambda calculus booleans as power towers",
+     "text": "true and false written as towers of exponentiation",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Linear logic and proof polarity",
+     "text": "a logic where a hypothesis may be used only once",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Pigeonhole principle in proofs",
+     "text": "the one-line principle that forces a collision",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Polynomials versus power series",
+     "text": "where a finite polynomial and its infinite series part company",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Roots of unity and complex domains",
+     "text": "the regular polygons in the complex plane, and when to use them",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Substitution in probabilistic type theory",
+     "text": "replacing a term when its type carries a probability",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Transcendental numbers and branches of roots",
+     "text": "numbers no polynomial reaches, and the branch a root takes",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Learning OCaml and functional programming",
+     "text": "the language the club is picking up, and the functional habits it brings",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Type systems for proof assistants",
+     "text": "the type systems behind the tools that check a proof line by line",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Verified compilers and the F* proof assistant",
+     "text": "compilers whose correctness is proved, and F* as the tool to do it",
+     "on": [
+      "/chat"
+     ]
+    },
+    {
+     "label": "Professional societies for mathematics and computing",
+     "text": "AMS, MAA, SIAM, IEEE and ACM: what each one is for",
+     "on": [
+      "/chat"
+     ]
+    }
+   ],
    "evidence": [],
    "fragmentsFound": [],
-   "on": [],
+   "on": [
+    "/chat"
+   ],
    "undeclared": []
   },
   {
    "id": "I49",
    "intent": "which place each past meeting was held at",
    "owner": "/past",
-   "status": "drafted",
+   "status": "shipped",
    "ruling": "D520",
-   "note": "MS55 item 2, the operator's. Priced in docs/past-surface-plan-2026-11-30.md.",
+   "note": "MS55 item 2, the operator's, priced in docs/past-surface-plan-2026-11-30.md and shipped in MS64: the venue rides in the generated line under a finished date, `It met at <venue>, <hour span>.` The needle is the typed framing word rather than a venue name, because a venue-name needle goes stale with the next harvest (D540). Signed 2026-12-01: 'I accept your recommendations for 1, 2, 3, 4' - item 2 as a row link plus a bare second line, not the two-zone card (S147, D539).",
    "signoff": {
     "by": "operator",
-    "on": null
+    "on": "2026-12-01"
    },
-   "needles": [],
+   "needles": [
+    "it met at"
+   ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [],
+   "evidence": [
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm."
+    },
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm."
+    }
+   ],
    "fragmentsFound": [],
-   "on": [],
+   "on": [
+    "/past"
+   ],
    "undeclared": []
   },
   {
    "id": "I50",
    "intent": "when and where each past meeting happened",
    "owner": "/past",
-   "status": "drafted",
+   "status": "shipped",
    "ruling": "D520",
-   "note": "MS55 item 3, the operator's. Fold price unmeasured until a past row carries a [data-event-card] handle (MS64).",
+   "note": "MS55 item 3, the operator's. Shipped in MS64 as the same generated line (S147, D539, D540). The fold price is now measured on the shipped page, not a specimen: 2 rows, 1,130 px @390 with 2 rows above the 844 fold @measured 2026-12-02 by `node design/grill/past-row-price.mjs`. Held apart from I49 on purpose: I49 is the place, I50 is the hour and the place together - one sentence, two intents, both /past.",
    "signoff": {
     "by": "operator",
-    "on": null
+    "on": "2026-12-01"
    },
-   "needles": [],
+   "needles": [
+    "it met at"
+   ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [],
+   "evidence": [
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm."
+    },
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm."
+    }
+   ],
    "fragmentsFound": [],
-   "on": [],
+   "on": [
+    "/past"
+   ],
    "undeclared": []
   },
   {
@@ -1543,6 +2353,7 @@
    "ruling": "D520",
    "note": "The data holds it (data/events.json + schedule.empty.count) and no page says it. Drafted text in docs/copy-index-plan-2026-11-30.md.",
    "needles": [],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1558,6 +2369,7 @@
    "ruling": "D520",
    "note": "src/content.json holds fifteen venue names (venues.names) that reach no page @measured 2026-11-30 by design/copy-inventory.mjs - the data claims a history no page states.",
    "needles": [],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1573,6 +2385,7 @@
    "ruling": "D523",
    "note": "The RSVP line says how to hear about a change; nothing says what a missed date costs you. Drafted text in the plan doc.",
    "needles": [],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1588,6 +2401,7 @@
    "ruling": "D523",
    "note": "The band's host line (I39) is the only human contact anywhere in the artifact, and it describes a person at a meeting rather than a way to reach one.",
    "needles": [],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1603,6 +2417,7 @@
    "ruling": "D381",
    "note": "src/content.json's membership.value claims it and no built page carries it @measured 2026-11-30 by design/copy-inventory.mjs. Either the sentence ships or the slot is deleted; a fact in data that reaches nobody is a fact nobody can correct.",
    "needles": [],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],

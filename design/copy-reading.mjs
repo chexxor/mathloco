@@ -19,7 +19,7 @@
 //   - starts with a capital, a quote or a digit.
 // A fragment ("2 more dates") is a label, not a sentence, and is reported as such so a probe can name it
 // rather than silently drop it.
-import { onePage, builtPageFiles } from './dist-pages.mjs';
+import { onePage, builtPageFiles, decode } from './dist-pages.mjs';
 
 /** Spans of schedule-row furniture, matched by <li> nesting depth, not by a remembered count (D117's rule). */
 export function rowSpans(html) {
@@ -98,7 +98,18 @@ export function norm(s) {
     // Folding them here means a needle written either way matches, and every probe sees the same string.
     .replace(/[\u2019\u2018]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')
-    .replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/g, '<month>')
+    // The abbreviation is what the artifact prints (`formatDate` writes "Dec 5", the leaf writes "Dec"); the
+    // long form is what a prose sentence writes. Folding both to one sentinel is what lets a declaration
+    // survive a harvest that moves the date (MS65, D541). Same reasoning for the weekday: a card that prints
+    // "Saturday" today prints "Wednesday" after the next harvest, and a needle typed on the word would go
+    // stale the way the bare venue-name needle did (D540).
+    .replace(/\b(january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sep|october|oct|november|nov|december|dec)\b/g, '<month>')
+    // The card prints the abbreviation (EventCard.astro writes "Dec 5 Sat"), prose prints the long form, and
+    // a harvest that moves the meeting changes WHICH weekday appears. Folding both to one sentinel is the only
+    // way a date declaration survives a harvest (MS65, D541); the longer forms come first in the alternation so
+    // "thurs" is not read as "thur" @measured 2026-12-02 by `node scripts/check-copy-index.mjs` on the shipped
+    // artifact: 18 label lines, 0 unclaimed.
+    .replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|sun|mon|tues|tue|wed|thurs|thur|thu|fri|sat)\b/g, '<weekday>')
     .replace(/\b\d+(st|nd|rd|th)?\b/g, '<n>')
     .replace(/\b(yesterday|today|tomorrow)\b/g, '<age>')
     .replace(/\s+/g, ' ')
@@ -130,4 +141,69 @@ export function readCopyPage(file, route) {
 /** Every route the build emitted, read as copy. Never a remembered list (D266). */
 export function copyPages(distRoot = 'dist/client') {
   return builtPageFiles(distRoot).map((p) => readCopyPage(p.file, p.route));
+}
+
+/** The three surfaces that paint a meeting: the hero card, a dates row, a past row. These are the handles the
+ *  components write (D173), and MS65's label floor (S149, D541) is scoped to them so the detector never
+ *  mistakes a nav label or a bucket count for a date. */
+export const MEETING_SURFACES = ['next-meeting', 'row', 'past-row'];
+
+/** Spans of every element declaring one of those surfaces, walked by the element's own nesting depth rather
+ *  than a remembered count (D117's rule, the same walk `rowSpans` does for the one surface the prose filter
+ *  has always excluded, D273). */
+export function surfaceSpans(html, surfaces = MEETING_SURFACES) {
+  const spans = [];
+  for (const surface of surfaces) {
+    // `\\b` inside a template literal, not `\b`: a string's `\b` is the BACKSPACE character, so a RegExp built
+    // from the string matches a backspace, finds nothing, and every surface reads as absent - a silent
+    // detector, the defect class this repo has been burned by twice (D265, D537) @measured 2026-12-02 by
+    // `node design/copy-index.mjs --report` printing 0 label lines on an artifact that paints 11.
+    const open = new RegExp(`<([a-z]+)\\b[^>]*data-surface="${surface}"[^>]*>`, 'gi');
+    let m = open.exec(html);
+    while (m) {
+      const tag = m[1];
+      const closer = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+      closer.lastIndex = m.index + m[0].length;
+      let depth = 1, t = closer.exec(html);
+      while (t) {
+        if (t[1] === '/') { depth--; if (depth === 0) break; }
+        else depth++;
+        t = closer.exec(html);
+      }
+      spans.push({ surface, from: m.index, to: t ? t.index + t[0].length : html.length });
+      open.lastIndex = spans[spans.length - 1].to;
+      m = open.exec(html);
+    }
+  }
+  return spans;
+}
+
+/** The two label families the index's floor is required to cover (MS65, option (c), S147): the WHEN line and
+ *  the WHERE line a meeting surface paints. Found by the handles the card writes, not by a keyword guess - a
+ *  keyword read would call "the club's own photograph, taken at Angel Food Bakery" a venue line and call the
+ *  bucket label "2 more dates" a date line (design/copy-label-coverage.mjs counts those separately, and says
+ *  so).
+ *
+ *  Each line carries `proof`: how a reader could trace it back to the club's own record. A date line is
+ *  proved by the surface's `data-date` handle and the `<time datetime>` beside it; a venue line is proved by
+ *  the surface's `data-venue-key`. A line whose proof is missing is a fact somebody typed.
+ */
+export function labelLines(raw, route) {
+  const text = (s) => decode(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const out = [];
+  for (const s of surfaceSpans(raw)) {
+    const span = raw.slice(s.from, s.to);
+    const date = (span.match(/data-date="([^"]*)"/i) || [])[1] ?? null;
+    const venueKey = (span.match(/data-venue-key="([^"]*)"/i) || [])[1] ?? null;
+    const leaf = span.match(/<(div|figure|span)\b[^>]*data-leaf\b[^>]*>([\s\S]*?)<\/\1>/i);
+    const time = span.match(/<time\b[^>]*>([\s\S]*?)<\/time>/i);
+    const timeIso = time ? (raw.slice(s.from, s.to).match(/<time\b[^>]*datetime="([^"]*)"/i) || [])[1] ?? null : null;
+    const name = span.match(/<p\b[^>]*data-venue-name\b[^>]*>([\s\S]*?)<\/p>/i);
+    const address = span.match(/<p\b[^>]*data-venue-address\b[^>]*>([\s\S]*?)<\/p>/i);
+    if (leaf) out.push({ route, surface: s.surface, family: 'date', kind: 'leaf', text: text(leaf[2]), date, venueKey });
+    if (time) out.push({ route, surface: s.surface, family: 'date', kind: 'time', text: text(time[1]), date, venueKey, timeIso });
+    if (name) out.push({ route, surface: s.surface, family: 'venue', kind: 'name', text: text(name[1]), date, venueKey });
+    if (address) out.push({ route, surface: s.surface, family: 'venue', kind: 'address', text: text(address[1]), date, venueKey });
+  }
+  return out;
 }

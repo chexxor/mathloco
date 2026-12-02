@@ -236,20 +236,26 @@ drafted from the topic's own title and the aliases the harvest record keeps.
 | Verified compilers and the F\* proof assistant | compilers whose correctness is proved, and F\* as the tool to do it |
 | Professional societies for mathematics and computing | AMS, MAA, SIAM, IEEE and ACM: what each one is for |
 
-**The price.** MS54 measured the buckets at **+272 px at 390** (3,302 → 3,574) and **+212 px at 1240**. The
-glosses are priced the same way, on a **specimen**: a copy of this commit's `dist/client` with the 31 lines above
-painted into the topic rows in the shape a shipped gloss would use — the row's own `<li>`, one `text-label` line
-under the title.
+**Signed.** The operator accepted the 31 lines above **as written** on 2026-12-01 — "I accept your recommendations
+for 1, 2, 3, 4" (**S147**, **D539**) — in the bucket batches **13 / 14 / 4** the ratified grouping defines. **D461**
+refused an unsigned sentence beside a signed topic; the signature is what let this section become markup.
 
-@measured 2026-12-01 by `node design/grill/copy-batch-price.mjs` (Linux native, Firefox headless, 31 of 31 rows
-painted):
+**The price.** MS54 measured the buckets at **+272 px at 390** (3,302 → 3,574) and **+212 px at 1240**. The
+glosses were priced the same way, on a **specimen**: a copy of that commit's `dist/client` with the 31 lines above
+painted into the topic rows in the shape a shipped gloss would use — the row's own `<li>`, one `text-label` line
+under the title. **MS63 shipped that shape, so the number below is now taken on the artifact itself:** the probe
+copies the built `dist/client` and strips the 31 `data-topic-gloss` spans to produce the "without" page, so the
+delta is the batch and nothing else. The specimen's prediction and the shipped page agree **to the pixel**.
+
+@measured 2026-12-02 by `node design/grill/copy-batch-price.mjs` (Linux native, Firefox headless, 31 of 31 gloss
+spans present on the shipped page):
 
 | Width | Page without glosses | Page with glosses | Delta | Topic rows above the 844 fold | Last topic row's bottom |
 |---|---|---|---|---|---|
 | 390 | 3,574 px | **4,546 px** | **+972 px** (27.2%) | **2 → 2** (0 lost) | 2,712 → 3,684 px |
 | 1240 | 2,670 px | **3,262 px** | **+592 px** (22.2%) | **8 → 4** (4 lost) | 1,871 → 2,463 px |
 
-**Read the number as rows, not pixels, because that is why MS63 is blocked rather than shipped.** A page-height
+**Read the number as rows, not pixels.** A page-height
 delta is only a cost when it pushes something the reader currently sees past the fold. On today's `/chat` the
 844 px fold cuts the topic list after the **second** row at 390 and after the **eighth** at 1240 @measured
 2026-12-01 by the same probe, so at the phone width the gloss batch loses **zero** fold-visible rows: all 972 px
@@ -318,9 +324,12 @@ painted on a page (`painted`); the verdict fires on `painted`; and `status` is d
 signed row whose copy is on the page reads `shipped`. The words stay here — the index points, it does not host
 (**D264**). Two proofs come with it: `check:copy-index:selftest` now plants the label shape (case 8b), **15 of 15
 cases ok** @measured 2026-12-01, so a green selftest no longer means "the gate catches copy that looks like a
-sentence"; and the probe paints, runs the unmodified gate, restores byte for byte and runs it again — painted
-artifact **exit 1, one finding** (`drafted-copy-shipped-unsigned`, I48, 31 lines on `/chat`), restored artifact
-**exit 0**, byte-identical to the shipped file.
+sentence"; and the probe runs the unmodified gate on the artifact as it ships. MS63 moved that proof: there is
+nothing left to paint, so the probe copies `design/ scripts/ docs/ dist/` into `.design/detector-root`, clears
+I48's `signoff.on` there, and the gate — unmodified, run with `--root=` — exits **1** with
+`drafted-copy-shipped-unsigned` and `index-status-stale`, while the signed artifact in the real tree exits **0** as
+the clean control @measured 2026-12-02 by the same probe. A detector proven by editing a scratch copy of the
+shipped page is a detector; one proven only on a synthetic sentence is not.
 
 **The trap whoever writes the patch hits.** Matching this table's topic titles against the built page *without*
 decoding entities finds **27 of 31** @measured 2026-12-01 by the same probe: the artifact writes `&#39;` where this
@@ -328,9 +337,11 @@ table writes `'`, and the table escapes `F\*` where the page prints `F*`. Four t
 Latin squares, Arrow's theorem, verified compilers — would silently go unglossed. The probe decodes first and
 prints the count; MS63's markup patch must do the same.
 
-**What the index still cannot count.** The coverage floor is sentence-shaped prose, so `/chat`'s **31** bare topic
-titles are not copy the index sees at all, and neither is any label-shaped string on the other five routes. That
-is a gate-design question for its own letter, not a change to make in the middle of a copy batch.
+**What the index still cannot count.** The coverage floor is sentence-shaped prose, so `/chat`'s **31** gloss lines
+and the **31** bare topic titles above them are not copy the floor sees at all, and neither is any label-shaped
+string on the other five routes (§7 measures the size of that hole). The operator answered the gate question on
+2026-12-01 with **(c)** — gate the date line and the venue line on `/`, `/dates` and `/past` only — so the hole is
+narrowed by a detector rather than widened by a rule; that is **MS65** (**S147**, **D539**).
 
 **Gates that hold the batch:** `check:copy-index` (I48's drafted lines must be the ones the artifact carries; an unsigned
 gloss reaching the artifact fires `drafted-copy-shipped-unsigned`), `check:copy-contract` (each bucket section
@@ -370,18 +381,19 @@ which is exactly why the 31 drafted `/chat` glosses ran the gate to PASS before 
 closed for *drafted* copy, because a drafted row names the doc its text lives in. It is not closed for copy
 that is **already shipped** in label shape, and nobody has ever counted how much of that there is.
 
-`node design/copy-label-coverage.mjs` counts it, on the artifact, per route @measured 2026-12-01 by
-`node design/copy-label-coverage.mjs` (Linux native, Node 24.22.1, no browser):
+`node design/copy-label-coverage.mjs` counts it, on the artifact, per route @measured 2026-12-02 by
+`node design/copy-label-coverage.mjs` (Linux native, Node 24.22.1, no browser) — the same probe, re-run after
+MS63 shipped, so `/chat`'s 31 gloss lines are in the "outside" column:
 
 | Route | sentences the floor sees | words it sees | share of the page's body words | units outside the floor | words outside | of those, facts |
 |---|---|---|---|---|---|---|
 | `/` | 17 | 231 | 42% | 53 | 318 | 22 |
 | `/404` | 3 | 42 | 45% | 11 | 51 | 3 |
-| `/chat` | 3 | 34 | 12% | 44 | 254 | 4 |
+| `/chat` | 3 | 34 | 5% | 75 | 586 | 4 |
 | `/dates` | 15 | 204 | 60% | 33 | 136 | 19 |
 | `/join` | 17 | 237 | 67% | 22 | 117 | 12 |
 | `/past` | 1 | 14 | 18% | 12 | 62 | 6 |
-| **all six** | **56** | **762** | **45%** | **175** | **938** | **66** |
+| **all six** | **56** | **762** | **38%** | **206** | **1270** | **66** |
 
 A "fact" is a unit naming a when, a where, a how-many or a who; link furniture ("Skip to content", "→",
 ", opens in a new tab") is counted apart so the number is not inflated by markup. **30 of those 66 fact units
@@ -394,12 +406,13 @@ label on every route, and the `/past` rows' dates.
 Two things follow. First, the site's own largest reader-question family is **schedule and place** — 10, 12,
 14, 20 questions across the four blind `/chat` passes (§6.1) — and the facts that answer it are the ones the
 coverage floor is blind to. Second, MS63's 31 glosses are **332 words, 0 of which read as a sentence**
-@measured 2026-12-01 by the same probe, so signing and painting them moves 332 words from "invisible to the
-index" to "visible only through I48's `draftedIn` link". The index can hold label-shaped copy — it already
+@measured 2026-12-02 by the same probe, so signing and painting them moved 332 words from "invisible to the
+index" to "visible only through I48's `draftedIn` link" — `/chat`'s outside-column grew from 44 units / 254 words
+to 75 / 586 while its floor stayed at 3 sentences. The index can hold label-shaped copy — it already
 does, through a row's `fragments` field, which is checked against the artifact — it just is not *required* to.
 
-The gate question, for the operator (parked in `PLAN.md` §Parked with its trigger): should every fact-shaped
-unit a page paints be claimed by a row or exempted by a named ruling? Three answers, priced:
+The gate question, asked of the operator and **answered on 2026-12-01** (**S147**, **D539**): should every
+fact-shaped unit a page paints be claimed by a row or exempted by a named ruling? Three answers, priced:
 **(a)** leave it — the floor stays prose-only, and the 30 facts stay outside the audit; zero cost, zero new
 findings, and the next label-shaped copy added to a page is still invisible; **(b)** require each fact group to
 be declared as a `fragments` entry on the owning row, and have `check:copy-index` fail on a fact-shaped unit
@@ -408,7 +421,40 @@ opens with 30 rows to write and no shipped byte changes; **(c)** the middle: gat
 actually asks about — the date line and the venue line — which is the `/dates` and `/past` rows plus the hero's
 date, about 10 declarations. Recommendation: **(c)**, because it puts the detector where the questions are and
 costs a tenth of the exemptions; **(b)** is the right eventual shape only once a rewrite round has removed the
-duplicate rows that currently make a fact appear on three routes.
+duplicate rows that currently make a fact appear on three routes. **The operator chose (c)**; the work is
+**MS65**. The measurement that would change the ranking — a fresh-reader round on `/dates` recording whether a
+stranger can state the next meeting's when and where from the row alone — is still unmeasured.
+
+### 7.1 What (c) shipped
+
+**MS65 closed 2026-12-02** (**S149**, **D541**): `design/copy-index/intents.json` gained a `labelFloor` block —
+three routes (`/`, `/dates`, `/past`), three surfaces (`next-meeting`, `row`, `past-row`), two families (date:
+the leaf and the `<time>` beside it; venue: `[data-venue-name]` and `[data-venue-address]`), **3 claims and 0
+exemptions**. The lines are found by the handles the components write, not by a keyword
+(`design/copy-reading.mjs`'s `labelLines`, **D173**); a date line is claimed by a **shape** needle (`norm()`
+folds month names, month abbreviations and weekday names to `<month>` / `<weekday>` / `<n>`, so the declaration
+survives the next harvest) and a venue line is claimed by **provenance**: the surface must declare its own
+`data-venue-key` (**D509**). A venue *name* is deliberately never a needle — MS64 measured a bare-name fragment
+matching a finished meeting's venue and the index claiming a past meeting's place as the next meeting's intent
+(**D540**).
+
+On the artifact as it ships @measured 2026-12-02 by `node design/copy-index.mjs --report` (Linux native, Node
+24.22.1, no browser): **18** WHEN/WHERE lines painted — `/` 4 (hero date leaf, hero hour, venue name, address),
+`/dates` 12 (3 rows x date leaf, hour, name, address), `/past` 2 (two row dates) — **0 unclaimed**, claimed by
+3 declarations pointing at rows **I56** (the next meeting's weekday, date and hour), **I57** (every listed date
+prints its venue) and **I36** (every finished date the club lists). `npm run check:copy-index` PASSes on that
+artifact and `npm run check:copy-index:selftest` runs **24 cases, 0 wrong** with the shipped artifact as the
+clean control @measured 2026-12-02 by `node scripts/check-copy-index.mjs --selftest`, including the seven R6
+plantings: an unclaimed date line, a venue line whose surface declares no key, a claim whose needles match
+nothing, a claim owned by a row that does not exist, a claim with no ruling, an exemption with no ruling, an
+exemption whose needle matches nothing.
+
+The floor is still narrow on purpose. The other label-shaped units §7 counts — link labels, bucket counts,
+the "Minneapolis math club" tag, the `Last checked` stamp — stay outside it until a rewrite round removes the
+duplicate rows that make one fact appear on three routes; widening the gate before that would need 30
+declarations for facts the rounds are scheduled to delete (**D541**). The `/past` venue line ("It met at Angel
+Food Bakery, 5-7 pm.") is prose, ends in a period and is claimed by I49/I50's `it met at` needle, so declaring it
+again here would be a second memory of the same fact (**D264**).
 
 ## 8. What the rewrite rounds do, per page
 
@@ -422,7 +468,7 @@ row is authored, the evidence is generated, the copy-contract row is written, th
 | R2 | `/join` | I18, I19 definitions | I32 (one sentence), I28–I35 | `check:copy-index`, `check:copy-contract` | shorter prose; the fold gains room |
 | R3 | `/` | I16's prose | I16's invite link, I04/I05 lede | `check:copy-index`, `check:cta-context` (the link is the affordance, the prose is not) | 1 sentence |
 | R4 | `/chat` | none | I48 glosses | see §6.1 | 31 lines, priced above |
-| R5 | `/past` | none | I49, I50, I51, I52 | `check:card-size`, `check:row-geometry`, `check:section-scope` | card geometry — unmeasured until the handle exists |
+| R5 | `/past` | none | I49, I50, I51, I52 | `check:card-size`, `check:row-geometry`, `check:section-scope` | a `/past` row carries **no** `[data-event-card]` (the operator refused the card, **S147**/**D540**), so its fold price is taken by `design/grill/past-row-price.mjs`: 2 rows, 1,134 px @390, 0 of 2 rows below the 844 fold @measured 2026-12-02 |
 
 **One measurement would change the ranking of R1–R3:** the fold position of each page's primary control before
 and after the removals, with the same probe (`design/fold-answers.mjs`). A removal that does not move the

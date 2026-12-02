@@ -47,6 +47,17 @@
  *                          min-h-8 exit lines). Measured detail below the fold at the floor is 76.7px, 54% of
  *                          that budget @measured 2026-11-29 by this probe. R3 protects what is visible; R4 is
  *                          what stops a card growing off the first screen unnoticed.
+ *   R5 control-past-fold  MS66 (S149, D542), the operator's option (e): the same two viewports, and the page's
+ *                          ONE primary control - the element carrying [data-control="primary"] - may start no
+ *                          further below the fold line than a sixth of the viewport, 141px at 844. R3 and R4
+ *                          measure the answers and the block and never the call to action, so before this rule a
+ *                          hero change that pushed the Join button further down cost a note, not a red gate.
+ *                          @measured 2026-12-02 by `FOLD_WIDTHS=320,390 node design/fold-answers.mjs
+ *                          --no-build` (Linux native, Node 24.22.1, Firefox headless) the shipped control starts
+ *                          at y=981 at 320x844 (137px past the line, 4px of headroom under the bound) and at
+ *                          y=911 at 390x844 (67px past, 74px of headroom). A page with an answer block that
+ *                          declares no primary control is itself a finding: the rule cannot be off because the
+ *                          handle went away (D173).
  * It is a BROWSER gate and deliberately NOT in `npm run verify`: the runner has no Firefox (D123). It runs in
  * `npm run verify:browser` beside check:render:dist, check:space and check:ground.
  * Cost @measured 2026-11-28 by `node scripts/gate-run.mjs --browser check:render:dist check:card-size
@@ -147,6 +158,15 @@ function verdict(r, route, w) {
         f.push({ rule: 'fold-overrun', detail: `${route} @${w}x${fold.h}: the meeting block ends at y=${block.blockBottom}, ${block.blockBottom - fold.h}px past the fold - R4 allows ${Math.round(fold.h / OVERRUN_DIVISOR)}px, a sixth of the ${fold.h}px viewport (D511); the card is ${bcard.h}px tall and the stack line adds ${block.stack?.h ?? 0}px` });
       }
     }
+    // R5 - the page's one primary control (MS66, S149, D542). The bound is R4's budget applied to the control's
+    // TOP rather than the block's bottom, so the two fold rules share one grammar instead of one magic number.
+    const controlBudget = Math.round(fold.h / OVERRUN_DIVISOR);
+    if (!block.primary) {
+      f.push({ rule: 'primary-control-missing', detail: `${route} @${w}x${fold.h}: the page paints an answer block but declares no [data-control="primary"], so R5 has nothing to measure - the rule that bounds the page's call to action is switched off by a missing handle (D173)` });
+    } else if (block.primary.top > fold.h + controlBudget) {
+      const past = Math.round(block.primary.top - fold.h);
+      f.push({ rule: 'primary-control-past-bound', detail: `${route} @${w}x${fold.h}: the primary control ${JSON.stringify(block.primary.text || '')} starts at y=${block.primary.top}, ${past}px below the fold - R5 allows ${controlBudget}px, a sixth of the ${fold.h}px viewport (S149, D542). The answers end at y=${block.answerBottom} and the block at y=${block.blockBottom}, so ${Math.round(block.primary.top - (block.blockBottom ?? bcard.bottom))}px of space sits between the block and the control: the cheapest lever is detail inside the card, not the control (S128, D511)` });
+    }
   }
   return f;
 }
@@ -189,7 +209,7 @@ if (!SELFTEST) {
     for (const f of findings) console.log(`  ${f.rule}: ${f.detail}`);
     process.exit(1);
   }
-  console.log(`ok - ${rows.length} measurements, ${rows.reduce((n, r) => n + (r.report.cards?.length ?? 0), 0)} cards, 0 findings (R1 >= ${MIN_CPL} ch/line on every card, R1b every card declares its copy zone, R2 h <= w above ${WIDE_CARD}px, R3 the answers end at least ${FOLD_HEADROOM}px above the fold at ${FOLDS.map((f) => f.w + 'x' + f.h).join(' and ')}, R4 the block crosses the fold by at most ${Math.round(FOLDS[0].h / OVERRUN_DIVISOR)}px)`);
+  console.log(`ok - ${rows.length} measurements, ${rows.reduce((n, r) => n + (r.report.cards?.length ?? 0), 0)} cards, 0 findings (R1 >= ${MIN_CPL} ch/line on every card, R1b every card declares its copy zone, R2 h <= w above ${WIDE_CARD}px, R3 the answers end at least ${FOLD_HEADROOM}px above the fold at ${FOLDS.map((f) => f.w + 'x' + f.h).join(' and ')}, R4 the block crosses the fold by at most ${Math.round(FOLDS[0].h / OVERRUN_DIVISOR)}px, R5 the primary control starts no more than ${Math.round(FOLDS[0].h / OVERRUN_DIVISOR)}px below the fold)`);
   process.exit(0);
 }
 
@@ -285,7 +305,7 @@ CASES.push({ id: 'answers-inside-headroom-bar', expect: ['answer-zone-past-fold'
 // and the exits band pushes the exits 160px further down without moving a single answer - the exact shape of
 // "somebody adds a paragraph and nobody notices the card left the screen". It must fire fold-overrun at both
 // folds and stay silent on R3.
-CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun'], run: () => {
+CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun', 'primary-control-past-bound'], run: () => {
   const findings = plant('detail-grow', (h) => h.replace(EXITS_RE,
     '<div style="height:160px"></div><div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">'), WIDTHS, FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
@@ -299,7 +319,7 @@ CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun'], run: () 
 // card's R4 budget is the only thing that keeps the new deck from growing the block off the first screen. The
 // planting inflates the deck inside the stack anchor (height:160px) - a taller pile nobody typed a number for -
 // and R4 must fire at BOTH folds while R3 stays silent, because the answers never moved.
-CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun'], run: () => {
+CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun', 'primary-control-past-bound'], run: () => {
   const findings = plant('deck-inflate', (h) => h.replace(
     /<a\b[^>]*data-event-stack/, '<a data-event-stack style="height:160px"'), WIDTHS, FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('the deck planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
@@ -308,6 +328,23 @@ CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun'], run: () 
   return findings;
 } });
 
+// 4e. R5 on its own (MS66, S149, D542). A spacer between the block and the control moves the control and
+// nothing else: the answers and the card never move, so R3 and R4 stay silent and only the control's distance
+// from the fold changes. That is the planting that proves R5 measures the control and not the card - a rule
+// that fires whenever R4 fires would be R4 wearing a second name.
+const PRIMARY_RE = /<a\b[^>]*data-control="primary"[^>]*>/;
+CASES.push({ id: 'primary-control-pushed-past-bound', expect: ['primary-control-past-bound'], run: () => {
+  const findings = plant('control-push', (h) => h.replace(PRIMARY_RE, '<div style="height:64px"></div>$&'), [], FOLDS);
+  if (findings.some((f) => f.rule === 'fold-overrun' || f.rule === 'answer-zone-past-fold')) throw new Error('the control planting moved the block or the answers - R5 is not separable in this fixture');
+  return findings;
+} });
+// 4f. the bound's other side, measured in the real browser: 2px of extra space puts the control 139px past the
+// fold at 320, inside the 141px budget, and the page must stay clean. Without this the planted failure could
+// be "any movement at all goes red".
+CASES.push({ id: 'primary-control-inside-bound', expect: 'clean', run: () => {
+  const findings = plant('control-under-bound', (h) => h.replace(PRIMARY_RE, '<div style="height:2px"></div>$&'), [], FOLDS);
+  return findings;
+} });
 // 5. the two controls that must stay silent.
 // 6. MS56 (S134, D518): the rules now cover EVERY [data-event-card], so the detector needs plantings on a
 // `/dates` row, not only on the hero. A gate widened to six cards and tested on one of them is a gate that
@@ -359,7 +396,12 @@ const mkBlock = (c, o = {}) => ({
   card: c.box, stack: o.stack ?? null,
   answerBottom: o.answerBottom ?? null, blockBottom: o.blockBottom ?? null, detailBottom: o.blockBottom ?? null,
   leaf: c.leaf, head: c.head, venueAddress: c.venueAddress, exits: c.exits,
+  // Every pin that is not about R5 gets a control comfortably above the fold, so a pin written for R3 or R4
+  // does not accidentally become a pin for R5 (D264: one memory of a fact, and one rule per assertion).
+  primary: 'primary' in o ? o.primary : { top: 100, bottom: 148, w: 300, h: 48, text: 'Join the club' },
 });
+/** A primary control whose top sits `past` px below the fold line. */
+const mkControl = (top) => ({ top, bottom: top + 48, w: 300, h: 48, text: 'Join the club' });
 const PINS = [];
 // Pin a card rule on BOTH surfaces: the hero wrapper and a `/dates` row.
 for (const surface of ['next-meeting', 'row']) {
@@ -401,6 +443,12 @@ for (const fold of FOLDS) {
   // the third row of a list is legitimately below 844px.
   PINS.push([`R3/R4 @${fold.w}: a page of rows has no fold block to measure`, mkReport([mkCard({ surface: 'row', date: '2026-12-19', box: { w: 276, h: 312.5 } })], null, fold.h, fold.w), '/dates', fold.w, []]);
   PINS.push([`R3/R4 @${fold.w}: a row page still gets R2 - a 401px-tall row card fires`, mkReport([mkCard({ surface: 'row', date: '2026-12-19', box: { w: 400, h: 401 } })], null, fold.h, fold.w), '/dates', fold.w, ['card-taller-than-wide']]);
+  // R5 pinned from both sides of the bound (D471). The shipped artifact sits 137px past at 320 and 67px at 390,
+  // so the pin pair below is the only place the 141px line itself is tested.
+  const controlBudget = Math.round(fold.h / OVERRUN_DIVISOR);
+  PINS.push([`R5 @${fold.w}: control starting exactly on the bound`, mkReport([hero], mkBlock(hero, { answerBottom: bar, blockBottom: ceiling, primary: mkControl(fold.h + controlBudget) }), fold.h, fold.w), '/', fold.w, []]);
+  PINS.push([`R5 @${fold.w}: one pixel past it`, mkReport([hero], mkBlock(hero, { answerBottom: bar, blockBottom: ceiling, primary: mkControl(fold.h + controlBudget + 1) }), fold.h, fold.w), '/', fold.w, ['primary-control-past-bound']]);
+  PINS.push([`R5 @${fold.w}: an answer block that declares no primary control`, mkReport([hero], mkBlock(hero, { answerBottom: bar, blockBottom: ceiling, primary: null }), fold.h, fold.w), '/', fold.w, ['primary-control-missing']]);
 }
 // A fold row measured at the wrong height is not a fold row: the 1400px-tall pass over the same width must
 // stay silent, or every page would fail the fold rules on its full-height measurement.

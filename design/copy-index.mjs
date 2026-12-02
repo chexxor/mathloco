@@ -22,7 +22,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { distState } from './dist-fresh.mjs';
-import { copyPages, norm } from './copy-reading.mjs';
+import { copyPages, norm, labelLines } from './copy-reading.mjs';
 import { localDay, pageText, decode } from './dist-pages.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -59,9 +59,31 @@ export function draftedLines(row, root) {
     const label = m[1].trim(), text = m[2].trim();
     if (/^-+$/.test(label) || /^(Topic|Item|Drafted row|Page|Section|Width|Family)$/.test(label)) continue;
     if (!text) continue;
-    out.push({ label, text });
+    // A markdown escape is not part of the copy. The §6.1 table writes `F\*` so the asterisk cannot open an
+    // italic run; the page prints `F*`. Without this, one of the 31 drafted lines reads as unshipped and the
+    // painted count is 30 @measured 2026-12-01 by this module's own output.
+    out.push({ label: label.replace(/\\([*_|])/g, '$1'), text: text.replace(/\\([*_|])/g, '$1') });
   }
   return out;
+}
+
+/** Does a label-floor claim cover this line? Exported so the gate and the generator share ONE matcher (D264).
+ *  `<venue-key>` is a sentinel, not a string in the page: a venue line is claimed by provenance - the surface
+ *  it sits in declares its own data-venue-key - because a venue NAME typed into a needle goes stale with the
+ *  next harvest, and MS64 measured that exact failure (D540, D509).
+ */
+export function lineClaimedBy(claim, line) {
+  return (claim.needles ?? []).some((needle) => {
+    const n = norm(needle);
+    if (n === '<venue-key>') return Boolean(line.venueKey);
+    return n && norm(line.text).includes(n);
+  });
+}
+
+/** Is this line exempted by a ruled exemption? The same matcher in the gate and the generator. */
+export function lineExempted(exemption, line) {
+  const n = norm(exemption.needle);
+  return Boolean(n) && norm(line.text).includes(n);
 }
 
 /** Read the authored rows and the artifact, and derive which sentence carries which intent. */
@@ -98,6 +120,36 @@ export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {
     const hit = intents.intents.filter((i) => needleOf(i).some((needle) => k.includes(needle)));
     bandClaims.set(k, hit.map((i) => i.id));
   }
+
+  // R6's material: the WHEN and WHERE lines a meeting surface paints. Scoped by the handles the components
+  // write (D173), never by a keyword read - see the labelFloor block in design/copy-index/intents.json and
+  // design/copy-reading.mjs's labelLines (MS65, S149, D541).
+  const floor = intents.labelFloor ?? null;
+  const floorLines = floor
+    ? pages.flatMap((p) => labelLines(readFileSync(p.file, 'utf8'), p.route))
+      .filter((l) => floor.routes.includes(l.route))
+    : [];
+  const claimMatch = (claim, line) => (claim.needles ?? []).some((needle) => {
+    const n = norm(needle);
+    // `<venue-key>` is a sentinel, not a string in the page: a venue line is claimed by provenance - the
+    // surface it sits in declares its own data-venue-key - because a venue NAME typed into a needle goes
+    // stale with the next harvest, and MS64 measured that exact failure (D540, D509).
+    if (n === '<venue-key>') return Boolean(line.venueKey);
+    return n && norm(line.text).includes(n);
+  });
+  const labelClaims = (floor?.claims ?? []).map((c) => {
+    const lines = floorLines.filter((l) => l.family === c.family && c.routes.includes(l.route));
+    return {
+      ...c,
+      lineCount: lines.length,
+      lines: lines.map((l) => ({ surface: l.surface, kind: l.kind, text: l.text, claimed: claimMatch(c, l) })),
+    };
+  });
+  const exemptionMatch = (e, line) => {
+    const n = norm(e.needle);
+    return n && norm(line.text).includes(n);
+  };
+  const unclaimedLines = floorLines.filter((l) => !labelClaims.some((c) => c.family === l.family && c.routes.includes(l.route) && claimMatch(c, l)) && !(floor?.exemptions ?? []).some((e) => exemptionMatch(e, l)));
 
   // Fragments: declared short-form copy (a venue name, a count label, a nav label) checked against the page.
   const pageNorm = pages.map((p) => norm(decode(pageText(readFileSync(p.file, 'utf8'))).replace(/<[^>]+>/g, ' ')));
@@ -138,6 +190,7 @@ export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {
     // wrong place, which is what the gate's page-carrying rule is about.
     const declared = new Set(i.owner === BAND ? pages.map((p) => p.route) : [i.owner, ...(i.alsoOn ?? []).map((a) => a.page)]);
     const undeclared = on.filter((p) => p !== BAND && !declared.has(p));
+    const labelLinesOf = labelClaims.filter((c) => c.intent === i.id).flatMap((c) => c.lines.filter((l) => l.claimed).map((l) => ({ family: c.family, surface: l.surface, kind: l.kind, text: l.text })));
     return {
       id: i.id,
       intent: i.intent,
@@ -148,6 +201,7 @@ export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {
       signoff: i.signoff,
       needles: i.needles,
       fragments: i.fragments,
+      labelLines: labelLinesOf,
       draftedFrom: i.draftedIn ? { doc: i.draftedIn, section: i.draftedSection, lines: drafted.length } : null,
       painted,
       evidence,
@@ -171,6 +225,7 @@ export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {
     unclaimed,
     doubleClaimed,
     bandUnclaimed,
+    labelFloor: { routes: floor?.routes ?? [], claims: labelClaims, lines: floorLines, unclaimed: unclaimedLines, exemptions: floor?.exemptions ?? [] },
     totals: {
       routes: pages.length,
       bodySentences: body.length,
@@ -181,6 +236,9 @@ export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {
       missing: rows.filter((r) => r.status === 'missing').length,
       duplicateIntentIds: rows.filter((r) => r.on.length > 1).length,
       sentencesOnWrongPage: rows.reduce((n, r) => n + r.undeclared.length, 0),
+      labelLines: floorLines.length,
+      labelLinesUnclaimed: unclaimedLines.length,
+      labelClaims: (floor?.claims ?? []).length,
     },
   };
 }
@@ -208,6 +266,7 @@ function main() {
     unclaimed: d.unclaimed,
     doubleClaimed: d.doubleClaimed,
     bandUnclaimed: d.bandUnclaimed,
+    labelFloor: d.labelFloor,
     intents: d.rows,
   };
   writeFileSync(OUT, `${JSON.stringify(record, null, 1)}\n`);
@@ -233,6 +292,14 @@ function main() {
     if (d.bandUnclaimed.length) {
       console.log('\nexit-band sentences claimed by no intent:');
       for (const b of d.bandUnclaimed) console.log(`  (${b.pages} pages) ${b.text}`);
+    }
+    if (d.labelFloor.lines.length) {
+      console.log(`\nlabel floor (MS65): ${d.labelFloor.lines.length} WHEN/WHERE lines painted on ${d.labelFloor.routes.join(', ')}, ${d.labelFloor.unclaimed.length} claimed by nothing.`);
+      for (const c of d.labelFloor.claims) {
+        console.log(`  claim ${c.family} on ${c.routes.join(', ')} -> ${c.intent} (${c.lineCount} line(s), ${c.lines.filter((l) => l.claimed).length} claimed) [${c.ruling}]`);
+        for (const l of c.lines) console.log(`    ${l.claimed ? '  ' : '  !'} ${l.surface}/${l.kind}: ${JSON.stringify(l.text)}`);
+      }
+      for (const l of d.labelFloor.unclaimed) console.log(`  UNCLAIMED ${l.route} ${l.surface}/${l.kind}: ${JSON.stringify(l.text)}`);
     }
   }
   console.log(`index written to ${OUT.startsWith(ROOT + '/') ? OUT.slice(ROOT.length + 1) : OUT} - ${d.totals.intents} intents, ${d.totals.claimed} of ${d.totals.bodySentences} sentences claimed`);
