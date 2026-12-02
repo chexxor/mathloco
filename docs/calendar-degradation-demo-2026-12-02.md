@@ -1,0 +1,336 @@
+# Calendar degradation: every state the calendar can be in, painted — 2026-12-02
+
+**Answering:** the operator's merge condition of 2026-12-02 — calendar content must degrade gracefully, and the
+delegate has to demonstrate it before a merge. This is the demonstration, the defect it found, the guard that
+closes the defect, the gate that keeps it closed, and the three decisions the operator still has to make.
+
+**Read it in order:** §0 is the ask, §1 the definition, §2 the demo, §3 the defect, §4–§5 what was built,
+§7 the decisions. If you only want to see the pages, open `design/calendar-degradation/states.html`.
+
+---
+
+## 0. The ask, verbatim
+
+> "I don't want to merge to main until we have the calendar-related content on the website gracefully degrade.
+> You need to demo that to me before we can merge."
+
+**Ruling recorded:** **S152** (the milestone is **MS67**, the reasoning **D545**). Nothing here is merged, pushed
+or deployed (**D42**, **D124**).
+
+## 1. What "gracefully" means here, stated as a testable rule
+
+A calendar page has three surfaces that can carry a date: the hero card on `/`, the row list on `/dates`, the
+finished list on `/past` — and one surface a subscriber reads that no page renders: `/events.ics`.
+
+**A state is graceful when the surface answers.** It either prints a date, or it prints a notice that says why
+there is no date. "Nothing scheduled" and "this page broke" look identical when the answer is a blank, and DESIGN.md
+"States" (record 0010) already says missing content is a state, never a blank. So the gate's question is exactly
+two questions:
+
+1. **Did the surface answer at this clock** — a date, or a complete notice (status word + title + body)?
+2. **Is every date it printed a date the rules allow at this clock, and a date a calendar can place?**
+
+Question 2 is the one nobody asked before this session. Four gates already audit calendar states, each on one
+surface at one clock: `check:empty-window` (the empty window on `/` and `/dates`, today), `check:schedule-window`
+(the rows `/dates` prints), `check:dated-surfaces` (which pages may print a date at all), `check:ics` (the feed).
+None of them renders the artifact at a clock where a state actually holds, so a state can be designed in the
+component and still paint nothing in the built page — which is precisely the gap the merge condition names.
+
+## 2. The demo
+
+```
+npm run demo:calendar-states                    # all 17 states, screenshots included
+node scripts/calendar-state-demo.mjs --no-shots # the facts only, no Firefox
+node scripts/calendar-state-demo.mjs --only=bad-date,no-rows,cancelled-only
+```
+
+@measured 2026-12-02 (Linux native, Node 24.22.1, Firefox 160.0): **17 states** — **6 clock** and **11 data** —
+over **13 builds** and **102 Firefox loads**, **215.9s** of state time and **230.7s** wall, printed by the run
+itself (`demo:calendar-states` prints its own build/load/wall totals, so the figure a doc quotes is the figure
+the instrument reports). It writes three things, all of them kept: `design/calendar-degradation/report.json`
+(the machine record, 59,975 bytes, `generatedAt 2026-12-02T21:34:11Z` at HEAD `f519538`),
+`design/calendar-degradation/states.html` (the demo itself, 403,714 bytes: each state's actual painted markup,
+styled by the shipped stylesheet inlined into the file), and screenshots at 1240 and 390 px into gitignored
+`.design/calendar-degradation-shots/` (102 of them).
+
+**Two kinds of state, and the difference is load-bearing.** `/` and `/dates` declare `prerender = false`
+(ADR-0012, **D512**), so a frozen clock (`render-snapshot.mjs --today`) changes what they paint. `/past`, `/chat`,
+`/join` and `/404` are prerendered: their window is fixed at the build stamp, and a visitor's clock cannot move it.
+Auditing an emitted page against a clock it was never rendered at invents failures, so every state records the
+clock that actually reached it — and the gate prints `(prerendered: its window is fixed at the build stamp …)` on
+every `/past` line. Data states need a rebuild, because the snapshot is imported at build time
+(`src/lib/events.mjs`).
+
+### The 17 states, as they painted
+
+The six clock states are the gate's six clocks, named the same way in both instruments, so a row of this table
+and a line of the gate's output describe the same state. (`@measured 2026-12-02: the first demo run used its own
+five names, which is why the demo and the gate each described a clock the other did not have — a rule with two
+names for one thing is two rules, **D264**.)
+
+Cell reads `N rows` when the surface printed dates, `notice: …` when it printed the empty state. Feed counts are
+VEVENTs in `/events.ics`, and how many of them carry `STATUS:CANCELLED`.
+
+| state | kind | clock | `/` | `/dates` | `/past` | `/events.ics` |
+|---|---|---|---|---|---|---|
+| `real` | clock | 2026-12-02 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `meeting-day` | clock | 2026-12-05 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `last-open` | clock | 2026-12-19 | hero card dated 2026-12-19 | 1 row | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `day-after` | clock | 2026-12-20 | notice: Nothing scheduled | notice: Nothing scheduled — "No date is on the calendar yet." | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `beyond-window` | clock | 2026-09-11 | notice: Past this page's window | notice: Past this page's window — "The next date is past the window this page shows." | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `young` | clock | 2026-11-07 | hero card dated 2026-11-21 | 5 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `no-rows` | data | 2026-12-02 | notice: Nothing scheduled | notice: Nothing scheduled — "No date is on the calendar yet." | notice: Nothing listed yet — "No finished date on our calendar" | 0 VEVENT |
+| `cancelled-only` | data | 2026-12-02 | notice: Nothing scheduled | notice: Nothing scheduled | notice: Nothing listed yet — "Four dates were called off, so nothing is listed." | 7 VEVENT, 7 CANCELLED |
+| `one-row` | data | 2026-12-02 | hero card dated 2026-12-05 | 1 row | notice: Nothing listed yet | 1 VEVENT |
+| `over-cap` | data | 2026-12-02 | hero card dated 2026-12-04 | 8 rows, plus the line "It lists at most 8 dates, and 2 more are inside that window." | notice: Nothing listed yet | 10 VEVENT |
+| `far-out` | data | 2026-12-02 | notice: Past this page's window | notice: Past this page's window, body names the 8-week horizon | notice: Nothing listed yet | 3 VEVENT |
+| `no-venue` | data | 2026-12-02 | hero prints date and time, no venue, the two group exits in its place | 1 row, venue line absent | notice: Nothing listed yet | 1 VEVENT |
+| `no-time` | data | 2026-12-02 | hero prints "Sunday, Dec 6 at time not set", venue still named | 1 row, same wording | notice: Nothing listed yet | 1 VEVENT |
+| `no-date` | data | 2026-12-02 | notice: Nothing scheduled | notice: Nothing scheduled | notice: Nothing listed yet | 0 VEVENT |
+| `bad-date` | data | 2026-12-02 | notice: Nothing scheduled | notice: Nothing scheduled | notice: Nothing listed yet | 0 VEVENT |
+| `no-url` | data | 2026-12-02 | hero card dated 2026-12-07 | 1 row, no destination-page link, venue and `geo:` exit still painted | notice: Nothing listed yet | 1 VEVENT |
+| `stale-read` | data | 2026-12-02 | hero card dated 2026-12-05 | 3 rows, provenance line reads "Last checked Oct 3, 2026" | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+
+What each of these proves, in one line each:
+
+- **The empty states are designed, not improvised.** Every empty surface carries the three-part notice
+  (status word, title, body) and `role="status"`, so assistive tech announces the state the visitor is in.
+- **A window that is empty is not the same as a calendar that is empty.** At `beyond-window` and `far-out` the
+  snapshot holds 5 and 3 dates respectively, and `/dates` says "the next date is past the window this page shows"
+  rather than "no date is on the calendar yet" — the sentence the plan's own `hiddenHorizon` count generates
+  (`src/components/Schedule.astro:168`).
+- **The feed keeps rows the page hides, on purpose.** `over-cap` prints 8 rows and publishes 10 VEVENTs; the page
+  says so in words. `far-out` prints nothing and publishes 3. A subscriber's calendar is not the page's window
+  (**D72**, **D264**).
+- **A cancelled date is retired visibly.** `cancelled-only` paints notices everywhere while the feed carries 7
+  VEVENTs all marked `STATUS:CANCELLED`, and `/past` says "Four dates were called off, so nothing is listed."
+- **A missing venue, a missing hour and a missing link degrade to a row that still reads.** Each prints the date
+  it can print and the exits it can offer.
+- **A date that is not a date is dropped before it reaches a page** — the finding this session found (§3).
+
+### Where the empty notice sits on a phone
+
+`report.json` records the notice box's rect at 390x844 and 1240x1400 for every state that has one
+@measured 2026-12-02 by `node design/grill/dist-measure.mjs dist/client <route> design/calendar-degradation/measure.mjs <w> <h>`:
+
+| surface | notice box at 390x844 | above the 844 fold? | at 1240x1400 |
+|---|---|---|---|
+| `/` hero | top 439, bottom 683 (empty state) / 711 (past-window) | **yes** | top 373, bottom 562–590 — yes |
+| `/dates` | top 381–466, bottom 907–1048 | **no, in every empty state** | top 325–353, bottom 710–766 — yes |
+| `/past` | top 317, bottom 477–506 | yes | top 284, bottom 416 — yes |
+
+`/dates`'s notice **starts** at 381–466, so a phone reader sees its status word and part of its title; the body
+line is below the fold. That is a design observation, not a defect the gates hold: `check:card-size` bounds cards
+and the primary control (**D542**), and a list-shaped page has no fold rule of its own (**D533**'s parked row).
+It is the second item in §7.
+
+## 3. The defect the sweep found: a date that is not a date
+
+`2026-13-45` has the shape of a date and no meaning. Every parser this repo used before this session
+**normalised** it instead of rejecting it: `Date.UTC(2026, 12, 45)` is 2027-02-14. So a snapshot row carrying
+`start: "2026-13-45T18:00"` printed a meeting on a day that meeting never happened, and published it into the
+feed.
+
+### Before the guard, and after it, in one command
+
+```
+node design/calendar-before-after.mjs
+```
+
+The probe writes `HEAD`'s version of the three calendar modules back over the working tree, plants one snapshot
+row, builds, renders, reads the bytes, then restores the guard, rebuilds the *same* overlay and reads again. It
+always restores: the three modules are saved before the swap and the run exits 1 if the restore does not hash
+back to the saved bytes. @measured 2026-12-02 (Linux native, Node 24.22.1): both cases in **38.9s**, **five builds**,
+no browser — the probe prints that line itself (`2 case(s), 5 builds, no browser, 38.9s wall`); the record is
+`design/calendar-degradation/before-after.json`.
+
+**Case 1 — one extra row with `start: "2026-13-45T18:00` added to the tracked snapshot.**
+
+| what the surface does | guard absent (HEAD `f519538`) | guard present (this tree) |
+|---|---|---|
+| `/dates` | **4 rows**, one carrying `data-date="2026-13-45"` | **3 rows**, no impossible date painted |
+| what that row reads | `Feb 14 Sun  Sunday, Feb 14 at 6:00 pm – 7:00 pm Angel Food Bakery 8100 Minnetonka Boulevard, Saint Louis Park` | the row is not there at all |
+| `2026-13-45` in the page bytes | **4 times** (the row, its CTA, the row's own date field) | **0 times** |
+| `/` hero | dated `2026-12-05` only — the hero takes the first date in the window, so it never saw the bad row | unchanged |
+| `/events.ics` | **8 VEVENTs**, one with `DTSTART;TZID=America/Chicago:20261345T180000` (2 month-13 instants counting `DTEND`) | **7 VEVENTs**, 0 impossible instants |
+| the feed's own sentence | "The club's dates run from Nov 7, 2026 **through Feb 14, 2027**" | "…through Dec 19, 2026" |
+| nav chip | `2026-12-05` — correct, and that is the point: the page's header was honest while its list invented a date | unchanged |
+
+**What the four calendar gates that existed at HEAD said about that artifact** @measured 2026-12-02 by the same
+probe: `check:schedule-window` **exited 0** and printed "4 of 4 open dates", naming `2026-13-45T18:00` as one of
+them; `check:empty-window` **exited 0** and listed the same string among "4 date(s) ahead"; `check:dated-surfaces`
+**exited 0** ("Dates are printed only where a ruling put them"); `check:ics` **exited 1**, but on the artifact
+versus reference comparison — the shipped feed's range sentence disagreed with the gate's own re-render. Not one
+of them asked whether a date is a date. With the guard, all four exit 0 on the same overlay.
+
+**Case 2 — a row with `start: null`.** At HEAD the **build exits 1**:
+
+```
+[ERROR] [build] Caught error rendering /events.ics: Error: Failed to prerender
+https://matheapolis.com/events.ics: localStamp: expected YYYY-MM-DD or YYYY-MM-DDTHH:MM, got null
+```
+
+One bad row in a harvested snapshot takes the whole site build down, which means a calendar edit upstream can
+stop a deploy. With the guard the same overlay builds, paints 3 rows, publishes 7 VEVENTs, and the new gate exits
+1 naming the row:
+
+```
+FAIL  snapshot-row-date-unreadable: row before-after-no-start carries start null, which is not a calendar
+      date - publishableRows drops it, so the meeting is simply gone from the page and the feed; fix the row in the source
+```
+
+The row is dropped **on the record**: `publishableRows()` returns `{rows, dropped}`, and the `dropped` list is
+what `check:ics` already reads. A gate can go red on it; a reader never has to notice a missing meeting.
+
+## 4. The guard (one validator, three surfaces)
+
+`calendarDate(value)` in `src/lib/event-window.mjs` is the only place that decides whether a string is a usable
+date. The test is a **round trip**: parse it, print it back, compare. `2026-13-45` does not print back as
+itself; `2024-02-29` does; `2026-02-29` does not.
+
+- `startDate(row)` and `dateOf(row)` return **null** for an unusable date, so `isOpen` and `isPast` both answer
+  false — a date the calendar cannot place is neither upcoming nor finished, and reaches no page.
+- `unreadableRows(rows)` returns the rows that fail that test; `publishableRows()` filters them and logs each
+  drop with its uid, its start and the reason (**D264**: one function decides "usable", so the page and the feed
+  cannot disagree).
+- `localStamp()` in `src/lib/ics.mjs` now throws on a shape that matches the RFC pattern but is not a day. It
+  should never be reached — `publishableRows` drops such a row first — and that is the point: reaching it means
+  the guard was bypassed, and failing loudly is better than publishing a VEVENT no client can place.
+
+The guard is upstream of every rendering path, which is why the artifact rule in §5 reads as a fence rather than
+as something that fires. It is still a real rule: the selftest plants the string into the built page and requires
+the gate to name it.
+
+## 5. The gate
+
+```
+npm run check:calendar-degradation              # the sweep: 6 clocks derived from the snapshot, 3 surfaces
+npm run check:calendar-degradation:selftest     # plant each defect, require each to FAIL (D282)
+node scripts/check-calendar-degradation.mjs --only=all-past,beyond-window
+```
+
+Eight rules, each naming the fix in its own finding text:
+
+| finding | what it catches |
+|---|---|
+| `surface-silent` | a dated surface paints neither a date nor a `role="status"` notice |
+| `notice-thin` | a notice missing its status word, its title or its body line |
+| `notice-unannounced` | an empty state in a block with no `role="status"` |
+| `notice-claims-no-dates` | a headline saying "no date" while the snapshot holds dates past the window — a lie, not an empty state |
+| `past-surface-prints-a-future` | a `/past` row dated on or after the clock |
+| `date-not-in-window` | a printed `data-date` that `scheduleWindow`/`pastWindow` does not allow at that clock (the **D72** case: cancelled rows stay in the snapshot for the feed, and only `pastWindow` keeps them off `/past`) |
+| `painted-date-not-a-real-date` | a printed `data-date` that is not a calendar date |
+| `snapshot-row-date-unreadable` | a snapshot row whose `start` is not a calendar date — the one calendar defect that never reaches a rendered page, because the guard drops it before any surface sees it |
+
+**Verdict at this tip:** @measured 2026-12-02 (Linux native, Node 24.22.1, no browser) the sweep runs
+**6 clock states over 3 surfaces with 0 findings, exit 0**, and the selftest runs **15 cases + 8 guard
+assertions, 0 wrong, exit 0** — 14 plantings plus the shipped snapshot as the clean control, so a green run
+means the detector is not merely always green.
+
+**Cost @measured 2026-12-02** by `/usr/bin/time -f "%e s wall, %U s user" node scripts/check-calendar-degradation.mjs`
+(Linux native, Node 24.22.1, rig load 5.98/16cpu, against the artifact `verify` already built): gate **1.17s wall
+/ 0.99s user**, selftest **1.15s wall**, six `render-snapshot` runs at **0.15s** each. It is browser-free and
+non-mutating, so it belongs in `verify`; `demo:calendar-states` does not, for the same reason `review:render` is
+outside it (**D269**, **D157**): it plants an overlay in gitignored `src/content.local/`, rebuilds the site 13
+times and opens 102 Firefox loads.
+`node .agents/skills/add-a-gate/scripts/gate-skeleton.mjs --audit` @measured 2026-12-02 lists it under
+"scripts that exist but are not in the verify set" as `demo:calendar-states   <- named in prose somewhere`
+(the reason is the header comment in `scripts/gate-run.mjs` and the paragraph in `AGENTS.md`), which is what
+the audit requires of a deliberate exclusion. It did not print it until this round: the audit's orphan filter
+matched only `check:`, `probe:` and `review:` prefixes, so a `demo:` script was invisible to the very tool that
+exists to report scripts nobody runs - the filter now includes `demo:`.
+
+## 6. One defect found in the gate itself, and the class it belongs to
+
+The first version of this gate crashed the moment it had something to report:
+
+```
+ReferenceError: Cannot access 'fails' before initialization
+```
+
+`fails += rowFails.length` sat above `let fails = 0;`. On clean data the branch never runs, so no run and no
+selftest could have caught it — **the detector's error path never executes on clean data**. It was found only by
+planting a bad row, which is the same reason every gate here carries a selftest (**D282**). The class is written
+into `PLAN.md` §Pitfall register.
+
+Two more were fixed in the same commit: `--only=all-past` was silently ignored (the flag parser only read the
+space-separated form, so a reader who audited one state believed they had audited all six); and the gate's header
+documented a rule, `past-surface-prints-a-cancelled`, that `verdict()` never implemented. The rule that exists
+now is `date-not-in-window`, and two plantings prove it (a CANCELLED date `2026-11-11` painted on `/past`, which
+the future-date rule alone cannot catch, and a `/dates` row dated `2027-06-01` past the horizon).
+
+The per-surface count was also wrong: it counted the nav chip as a row, so a clean `/dates` printed "4 row(s)"
+for three rows plus a chip. The count now reads off the same set rule 6 uses.
+
+## 7. What is still not guarded, stated plainly
+
+1. **`formatDate` and `dateParts` in `src/lib/content.ts` still roll an impossible date** if handed one
+   directly — `Date.UTC(2026, 12, 45)` is 2027-02-14. They are downstream of the guard, so today they never see
+   one. If a future surface builds a date from a raw string, the fence is one call away, not in the function.
+2. **A dropped row leaves no trace on the page.** Nothing on `/dates` says "one date could not be read". The
+   record exists (the `dropped` log, the gate's FAIL) but a visitor and the club's organiser see only a calendar
+   with one fewer date. That is the first decision in §8.
+3. **`/past`'s window is frozen at the build stamp.** It is prerendered, so a visitor's clock cannot move it, and
+   the gate audits it at the stamp and says so on every line it prints. A `/past` row that has since been
+   cancelled upstream stays on the page until the next deploy (**D72** is the reason the row is in the feed at
+   all).
+4. **The demo's data states are synthetic.** The overlay patches `data/events.json` the way a harvest would,
+   but no live harvest has yet produced an unreadable row — the tracked snapshot has 0 @measured 2026-12-02 by
+   `node scripts/check-calendar-degradation.mjs`.
+
+## 8. The decisions the operator has to make
+
+**A. Should the site say a row could not be read?** Ranked:
+
+- **(a) Print a notice naming the dropped row** ("One date from the club's calendar could not be read — the
+  organiser has been told.") Pros: the failure becomes visible to a visitor and to the club, not just to a gate;
+  it matches the notice grammar already on the page. Cons: it is a new shipped sentence, and **D461** says no
+  sentence ships unsigned; it also risks surfacing publisher errors on a public page. Access: none, but it needs
+  copy sign-off and a copy-contract row first.
+- **(b) Ask the publisher to fix the source**, following `docs/ask-to-social-event-publisher-2026-11-23.md`.
+  Pros: the defect is fixed where it originates; the site stays clean. Cons: no harvester is wired yet, so a
+  letter has no mechanism behind it today. Access: the publisher contact, which the operator holds.
+- **(c) Leave it as it is.** Pros: the guard already prevents the damage, the gate already goes red, and the
+  cost is zero. Cons: a silently dropped meeting is invisible to the club.
+
+**Recommendation: (c) now, (a) if you want the sentence.** The guard plus the gate already prevents the harm
+(§3), and the drop is on the record. A public sentence about a publisher's error is a voice decision, and it
+cannot ship without your signature (**D461**). **What would change the ranking:** how often the harvester
+actually produces an unreadable row — currently 0 in the tracked snapshot; if a real harvest produces one a
+month, (b) becomes the cheap fix and (a) becomes unnecessary.
+
+**B. Does `/dates`'s empty notice need a fold rule?** It is the only empty-state notice that starts below the
+844 fold at 390 (§2). **(a)** leave it — the status word and title are visible; **(b)** give list-shaped pages a
+fold rule as `check:card-size` R5 gives the hero a bound (**D542**); **(c)** shorten the notice body so the box
+ends above the fold. **Recommendation: (a)** — record it as a measurement, and let it become a milestone when
+`/past` or `/dates` gains a row near the fold, which is exactly **D533**'s trigger. Access: none. What would
+change the ranking: a fresh-reader round showing whether a phone reader can state *why* there is no date from
+the part of the notice above the fold.
+
+**C. Should the demo ever become a gate?** No — see §5. If you want its numbers refreshed automatically, the
+right instrument is the sweep (`check:calendar-degradation`), which is in `verify` and cheap.
+
+## 9. Reproduce it in four commands
+
+```
+# 1. the sweep (no browser, ~1.3s, no tree mutation)
+npm run check:calendar-degradation
+
+# 2. the detector's own proof (15 cases + 8 guard assertions)
+npm run check:calendar-degradation:selftest
+
+# 3. see every state painted
+npm run demo:calendar-states          # then open design/calendar-degradation/states.html
+
+# 4. prove the guard by removing it (38.9s, five builds, restores the tree and rebuilds clean)
+node design/calendar-before-after.mjs
+```
+
+The probe in step 4 clears `src/content.local/` and rebuilds at the end. That matters: `src/content.local/` is
+gitignored scratch, and a leftover overlay makes the next session measure a page that is not the one that ships.
+
+## 10. What this document does not decide
+
+The merge and every push (**D42**, **D124**); whether the notice in §8A is ever written (**D461**); whether a
+list-shaped page gets its own fold rule (**D533**); the calendar/publisher clock, still parked (**D475**); and
+the harvest cadence that would make a bad row a live event rather than a planted one (**MS43**).

@@ -151,13 +151,17 @@ each of those and requires a named failure. Both are in `verify`.
    `.design/tmp-gate-logs/<set>/<step>.txt`: every step's full output is kept from the last run, pass or
    fail (D144). `npm run check:discord` and
    `npm run check:ai` need real credentials (`check:ai` also spends one model call) and are deliberately
-   not in `verify`. Ten scripts sit outside `verify` on purpose, and each now has its reason written
+   not in `verify`. Eleven scripts sit outside `verify` on purpose, and each now has its reason written
    down rather than left to inference (D269): `check:rsvp:links` is the network probe that *writes* the dated
    `_verified` stamps `check:rsvp` reads - a deploy gate cannot depend on a live third-party page answering
    (D73's topology, same class as `check:discord`), so it is run by hand before a milestone review and the
    stamp is what the gate sees; `review:render` plants placeholder states, builds, measures them
    with the browser gates and restores - it mutates the tree, so it is an instrument for the missing-content
-   state (record 0024 found its defects there), not a gate; `check:area`, `check:rhythm` and `check:color` are
+   state (record 0024 found its defects there), not a gate; `demo:calendar-states` is that same class in a
+different dress - it plants a dated overlay in gitignored `src/content.local/`, rebuilds 13 times and opens
+102 Firefox loads to show the calendar's 17 states (@measured 2026-12-02 by the run's own printout), so it is
+a demonstration a human looks at, not a verdict, and the non-mutating half of it - `check:calendar-degradation`
+plus its selftest - *is* in `verify`; `check:area`, `check:rhythm` and `check:color` are
    design-round probes that report numbers and never exit non-zero, so in `verify` they would cost a build and
    a browser for no verdict; `check:render` is the build-then-measure form of the render gate, and the runner
    already builds, so the browser set runs `check:render:dist` (`--no-build`) against the artifact `verify`

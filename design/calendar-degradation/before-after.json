@@ -1,0 +1,375 @@
+{
+ "instrument": "design/calendar-before-after.mjs",
+ "generatedAt": "2026-12-02T21:29:17.785Z",
+ "branch": "staging",
+ "head": "f519538",
+ "guardFiles": [
+  "src/lib/event-window.mjs",
+  "src/lib/event-groups.mjs",
+  "src/lib/ics.mjs"
+ ],
+ "clock": "2026-12-02",
+ "builds": 5,
+ "elapsedSeconds": 38.9,
+ "restored": [
+  {
+   "path": "src/lib/event-window.mjs",
+   "restored": true
+  },
+  {
+   "path": "src/lib/event-groups.mjs",
+   "restored": true
+  },
+  {
+   "path": "src/lib/ics.mjs",
+   "restored": true
+  }
+ ],
+ "finalBuild": {
+  "exit": 0,
+  "tail": "Default inspector port 9229 not available, using 9230 instead"
+ },
+ "cases": [
+  {
+   "case": "bad-date",
+   "why": "a row whose start has the shape of a date and no meaning (2026-13-45)",
+   "row": {
+    "uid": "before-after-bad-date",
+    "start": "2026-13-45T18:00"
+   },
+   "before": {
+    "guard": "absent (HEAD)",
+    "build": {
+     "exit": 0,
+     "tail": "Default inspector port 9229 not available, using 9230 instead"
+    },
+    "render": {
+     "exit": 0,
+     "err": null
+    },
+    "pages": {
+     "/": {
+      "rows": 0,
+      "pastRows": 0,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-12-05"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": false,
+      "badCount": 0,
+      "badRowText": "",
+      "bytes": 35552
+     },
+     "/dates": {
+      "rows": 4,
+      "pastRows": 0,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-12-05",
+       "2026-12-19",
+       "2026-13-45",
+       "2026-12-09"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": true,
+      "badCount": 4,
+      "badRowText": "Feb 14 Sun Sunday, Feb 14 at 6:00 pm – 7:00 pm Angel Food Bakery 8100 Minnetonka Boulevard, Saint Louis Park View location on a map — Angel Food Bakery Join the Meetup group , opens in a new tab Join the Facebook group , opens in a new tab",
+      "bytes": 43424
+     },
+     "/past": {
+      "rows": 0,
+      "pastRows": 2,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-11-25",
+       "2026-11-21"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": false,
+      "badCount": 0,
+      "badRowText": "",
+      "bytes": 21373
+     }
+    },
+    "feed": {
+     "exists": true,
+     "vevents": 8,
+     "badInstant": 1,
+     "anyMonth13": 2,
+     "bytes": 9021
+    },
+    "gates": [
+     {
+      "name": "check:ics",
+      "exit": 1,
+      "line": "check:ics — 8 row(s), 191 content lines, 7986 octets, 1 finding(s) from 24 rules",
+      "findings": [
+       "note  1 row(s) superseded by the grouping (D318): 99df9996-f213-498e-a661-8bffddfdf115 (a live row in the same group (649bf59a-1989-43c2-b336-46f79ce403b1) supersedes this CANCELLED row) — they stay in data/events.json and are never published",
+       "note  harvest stamp: source.fetchedAt 2026-11-13T17:05:33Z is 19 day(s) old — stale-snapshot fails above 21 days (D471)",
+       "note  3 upcoming row(s); next is 2026-12-05 (3 day(s) away) — runway rule fails below 21 days",
+       "FAIL  artifact: /home/chexxor/Git/mathloco/dist/client/events.ics differs from the render at line 40: shipped \" ous about. The club’s dates run from Nov 7\\\\, 2026 through Feb 14\\\\, 2027.\" vs rendered \" ous about. The club’s dates run from Nov 7\\\\, 2026 through Dec 19\\\\, 2026.\"",
+       "check:ics — 8 row(s), 191 content lines, 7986 octets, 1 finding(s) from 24 rules"
+      ]
+     },
+     {
+      "name": "check:schedule-window",
+      "exit": 0,
+      "line": "ok    /dates prints 4 of 4 open dates (2026-12-02 + 8 weeks = 2027-01-27, cap 8, hidden 0 past the horizon / 0 inside it) — hero card prints 1 and stacks 3",
+      "findings": [
+       "note  the built page was built over an overlay: events-bad-date.json (gitignored, src/content.local/)"
+      ]
+     },
+     {
+      "name": "check:dated-surfaces",
+      "exit": 0,
+      "line": "Dates are printed only where a ruling put them: /dates, /past, /.",
+      "findings": []
+     },
+     {
+      "name": "check:empty-window",
+      "exit": 0,
+      "line": "ok    / and /dates on 2026-12-02: 4 date(s) ahead (2026-12-05T12:00, 2026-12-09T18:00, 2026-12-19T12:00, 2026-13-45T18:00), 4 open in the snapshot — the dated surfaces carry them",
+      "findings": [
+       "note  the built pages were built over an overlay: events-bad-date.json (gitignored, src/content.local/)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "guard": "present (working tree)",
+    "build": {
+     "exit": 0,
+     "tail": "Default inspector port 9229 not available, using 9230 instead"
+    },
+    "render": {
+     "exit": 0,
+     "err": null
+    },
+    "pages": {
+     "/": {
+      "rows": 0,
+      "pastRows": 0,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-12-05"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": false,
+      "badCount": 0,
+      "badRowText": "",
+      "bytes": 35522
+     },
+     "/dates": {
+      "rows": 3,
+      "pastRows": 0,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-12-05",
+       "2026-12-19",
+       "2026-12-09"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": false,
+      "badCount": 0,
+      "badRowText": "",
+      "bytes": 40685
+     },
+     "/past": {
+      "rows": 0,
+      "pastRows": 2,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-11-25",
+       "2026-11-21"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": false,
+      "badCount": 0,
+      "badRowText": "",
+      "bytes": 21373
+     }
+    },
+    "feed": {
+     "exists": true,
+     "vevents": 7,
+     "badInstant": 0,
+     "anyMonth13": 0,
+     "bytes": 7944
+    },
+    "newGate": {
+     "exit": 1,
+     "lines": [
+      "FAIL  snapshot-row-date-unreadable: row before-after-bad-date carries start \"2026-13-45T18:00\", which is not a calendar date - publishableRows drops it, so the meeting is simply gone from the page and the feed; fix the row in the source",
+      "note  the artifact was built over an overlay: events-bad-date.json",
+      "check:calendar-degradation: 6 clock state(s) over 3 surface(s), 1 finding(s) - FAIL"
+     ]
+    },
+    "gates": [
+     {
+      "name": "check:ics",
+      "exit": 0,
+      "line": "check:ics — 8 row(s), 191 content lines, 7986 octets, 0 finding(s) from 24 rules",
+      "findings": [
+       "note  1 row(s) superseded by the grouping (D318): 99df9996-f213-498e-a661-8bffddfdf115 (a live row in the same group (649bf59a-1989-43c2-b336-46f79ce403b1) supersedes this CANCELLED row) — they stay in data/events.json and are never published",
+       "note  harvest stamp: source.fetchedAt 2026-11-13T17:05:33Z is 19 day(s) old — stale-snapshot fails above 21 days (D471)",
+       "note  3 upcoming row(s); next is 2026-12-05 (3 day(s) away) — runway rule fails below 21 days",
+       "check:ics — 8 row(s), 191 content lines, 7986 octets, 0 finding(s) from 24 rules"
+      ]
+     },
+     {
+      "name": "check:schedule-window",
+      "exit": 0,
+      "line": "ok    /dates prints 3 of 3 open dates (2026-12-02 + 8 weeks = 2027-01-27, cap 8, hidden 0 past the horizon / 0 inside it) — hero card prints 1 and stacks 2",
+      "findings": [
+       "note  the built page was built over an overlay: events-bad-date.json (gitignored, src/content.local/)"
+      ]
+     },
+     {
+      "name": "check:dated-surfaces",
+      "exit": 0,
+      "line": "Dates are printed only where a ruling put them: /dates, /past, /.",
+      "findings": []
+     },
+     {
+      "name": "check:empty-window",
+      "exit": 0,
+      "line": "ok    / and /dates on 2026-12-02: 3 date(s) ahead (2026-12-05T12:00, 2026-12-09T18:00, 2026-12-19T12:00), 3 open in the snapshot — the dated surfaces carry them",
+      "findings": [
+       "note  the built pages were built over an overlay: events-bad-date.json (gitignored, src/content.local/)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "case": "no-start",
+   "why": "a live row with no start at all",
+   "row": {
+    "uid": "before-after-no-start",
+    "start": null
+   },
+   "before": {
+    "guard": "absent (HEAD)",
+    "build": {
+     "exit": 1,
+     "tail": "    at async renderPath (file:///home/chexxor/Git/mathloco/node_modules/astro/dist/core/build/generate.js:389:45) |     at async generatePagesInBuildScope (file:///home/chexxor/Git/mathloco/node_modules/astro/dist/core/build/generate.js:165:6) |     at async Object.buildApp (file:///home/chexxor/Git/mathloco/node_modules/vite/dist/node/chunks/node.js:35202:5) |     at async viteBuild (file:///home/chexxor/Git/mathloco/node_modules/astro/dist/core/build/static-build.js:72:28)"
+    }
+   },
+   "after": {
+    "guard": "present (working tree)",
+    "build": {
+     "exit": 0,
+     "tail": "Default inspector port 9229 not available, using 9230 instead"
+    },
+    "render": {
+     "exit": 0,
+     "err": null
+    },
+    "pages": {
+     "/": {
+      "rows": 0,
+      "pastRows": 0,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-12-05"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": false,
+      "badCount": 0,
+      "badRowText": "",
+      "bytes": 35522
+     },
+     "/dates": {
+      "rows": 3,
+      "pastRows": 0,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-12-05",
+       "2026-12-19",
+       "2026-12-09"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": false,
+      "badCount": 0,
+      "badRowText": "",
+      "bytes": 40685
+     },
+     "/past": {
+      "rows": 0,
+      "pastRows": 2,
+      "notices": 0,
+      "dates": [
+       "2026-12-05",
+       "2026-11-25",
+       "2026-11-21"
+      ],
+      "navChip": "2026-12-05",
+      "badLiteral": false,
+      "badCount": 0,
+      "badRowText": "",
+      "bytes": 21373
+     }
+    },
+    "feed": {
+     "exists": true,
+     "vevents": 7,
+     "badInstant": 0,
+     "anyMonth13": 0,
+     "bytes": 7944
+    },
+    "newGate": {
+     "exit": 1,
+     "lines": [
+      "FAIL  snapshot-row-date-unreadable: row before-after-no-start carries start null, which is not a calendar date - publishableRows drops it, so the meeting is simply gone from the page and the feed; fix the row in the source",
+      "note  the artifact was built over an overlay: events-no-start.json",
+      "check:calendar-degradation: 6 clock state(s) over 3 surface(s), 1 finding(s) - FAIL"
+     ]
+    },
+    "gates": [
+     {
+      "name": "check:ics",
+      "exit": 0,
+      "line": "check:ics — 8 row(s), 191 content lines, 7986 octets, 0 finding(s) from 24 rules",
+      "findings": [
+       "note  1 row(s) superseded by the grouping (D318): 99df9996-f213-498e-a661-8bffddfdf115 (a live row in the same group (649bf59a-1989-43c2-b336-46f79ce403b1) supersedes this CANCELLED row) — they stay in data/events.json and are never published",
+       "note  harvest stamp: source.fetchedAt 2026-11-13T17:05:33Z is 19 day(s) old — stale-snapshot fails above 21 days (D471)",
+       "note  3 upcoming row(s); next is 2026-12-05 (3 day(s) away) — runway rule fails below 21 days",
+       "check:ics — 8 row(s), 191 content lines, 7986 octets, 0 finding(s) from 24 rules"
+      ]
+     },
+     {
+      "name": "check:schedule-window",
+      "exit": 0,
+      "line": "ok    /dates prints 3 of 3 open dates (2026-12-02 + 8 weeks = 2027-01-27, cap 8, hidden 0 past the horizon / 0 inside it) — hero card prints 1 and stacks 2",
+      "findings": [
+       "note  the built page was built over an overlay: events-no-start.json (gitignored, src/content.local/)"
+      ]
+     },
+     {
+      "name": "check:dated-surfaces",
+      "exit": 0,
+      "line": "Dates are printed only where a ruling put them: /dates, /past, /.",
+      "findings": []
+     },
+     {
+      "name": "check:empty-window",
+      "exit": 0,
+      "line": "ok    / and /dates on 2026-12-02: 3 date(s) ahead (2026-12-05T12:00, 2026-12-09T18:00, 2026-12-19T12:00), 3 open in the snapshot — the dated surfaces carry them",
+      "findings": [
+       "note  the built pages were built over an overlay: events-no-start.json (gitignored, src/content.local/)"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

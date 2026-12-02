@@ -73,8 +73,11 @@ Then, in the same commit:
 ## The audit catches the two ways gates rot
 
 - **a runner step with no script behind it** → exit 1. This is the only hard failure the audit reports.
-- **a `check:` script nobody runs** → listed, and flagged when neither `gate-run.mjs` nor `AGENTS.md`
-  gives a reason for the exclusion. `check:discord` and `check:ai` are deliberately outside `verify`
-  (they need credentials, and `check:ai` spends a model call); a gate with no stated reason is drift.
+- **a `check:` / `probe:` / `review:` / `demo:` script nobody runs** → listed, and flagged when neither
+  `gate-run.mjs` nor `AGENTS.md` gives a reason for the exclusion. `check:discord` and `check:ai` are
+  deliberately outside `verify` (they need credentials, and `check:ai` spends a model call); a gate with no
+  stated reason is drift. The prefix list is what makes an *instrument* that is not a gate show up there:
+  `demo:calendar-states` mutates the tree and is outside `verify` on purpose, so it must carry a reason in
+  `AGENTS.md` like any other exclusion (**D269**).
 - **a gate with no selftest** → listed as a candidate. Not every gate needs one, but a gate that guards a
   config nobody can see is the class that does.

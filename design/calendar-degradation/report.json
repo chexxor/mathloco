@@ -1,0 +1,2976 @@
+{
+ "instrument": "scripts/calendar-state-demo.mjs",
+ "generatedAt": "2026-12-02T21:34:11.146Z",
+ "branch": "staging",
+ "head": "f519538",
+ "widths": [
+  1240,
+  390
+ ],
+ "shots": "1240, 390 px",
+ "states": [
+  {
+   "name": "real",
+   "kind": "clock",
+   "why": "the clock the Worker actually has: dates inside the window",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 7512,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 2
+   },
+   "window": {
+    "total": 3,
+    "shown": 3,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 2,
+    "shown": 2
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4618
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 887
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3191
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 710
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 3,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05",
+      "2026-12-19",
+      "2026-12-09"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2976
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1653
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 2377
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 1340
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 2,
+     "dates": [
+      "2026-11-25",
+      "2026-11-21"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1118
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 430
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1016
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 396
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "meeting-day",
+   "kind": "clock",
+   "why": "the day a meeting is happening - \"tonight\" is the answer",
+   "clock": "2026-12-05",
+   "error": null,
+   "ms": 7374,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 2
+   },
+   "window": {
+    "total": 3,
+    "shown": 3,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 2,
+    "shown": 2
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4558
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 887
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3191
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 710
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 3,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05",
+      "2026-12-19",
+      "2026-12-09"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2976
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1653
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 2377
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 1340
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 2,
+     "dates": [
+      "2026-11-25",
+      "2026-11-21"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1118
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 430
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1016
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 396
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "last-open",
+   "kind": "clock",
+   "why": "the last held date still inside the window - the list has shrunk to one row",
+   "clock": "2026-12-19",
+   "error": null,
+   "ms": 7447,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 2
+   },
+   "window": {
+    "total": 1,
+    "shown": 1,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 4,
+    "shown": 4
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-19"
+     ],
+     "notices": [],
+     "navChip": "2026-12-19",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4502
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 831
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3135
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 654
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 1,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-19"
+     ],
+     "notices": [],
+     "navChip": "2026-12-19",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2271
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 949
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1953
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 915
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 2,
+     "dates": [
+      "2026-11-25",
+      "2026-11-21"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1118
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 430
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1016
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 396
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "day-after",
+   "kind": "clock",
+   "why": "every date the snapshot holds is behind the visitor's clock",
+   "clock": "2026-12-20",
+   "error": null,
+   "ms": 7566,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 2
+   },
+   "window": {
+    "total": 0,
+    "shown": 0,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 5,
+    "shown": 5
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "",
+       "body": [
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4451
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 803
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 439,
+         "w": 346,
+         "h": 245,
+         "bottom": 683
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3083
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 626
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 76,
+         "y": 373,
+         "w": 512,
+         "h": 189,
+         "bottom": 562
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "No date is on the calendar yet.",
+       "body": [
+        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2383
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1204
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 466,
+         "w": 346,
+         "h": 554,
+         "bottom": 1020
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1824
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 867
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 32,
+         "y": 353,
+         "w": 512,
+         "h": 385,
+         "bottom": 738
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 2,
+     "dates": [
+      "2026-11-25",
+      "2026-11-21"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1118
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 430
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1016
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 396
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "beyond-window",
+   "kind": "clock",
+   "why": "every held date is more than 8 weeks ahead of the clock",
+   "clock": "2026-09-11",
+   "error": null,
+   "ms": 7105,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 2
+   },
+   "window": {
+    "total": 5,
+    "shown": 0,
+    "hiddenHorizon": 5,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Past this page’s window",
+       "title": "",
+       "body": [
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4503
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 831
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 439,
+         "w": 346,
+         "h": 273,
+         "bottom": 711
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3135
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 654
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 76,
+         "y": 373,
+         "w": 512,
+         "h": 217,
+         "bottom": 590
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Past this page’s window",
+       "title": "The next date is past the window this page shows.",
+       "body": [
+        "That is more than 8 weeks out, and this page lists the 8 weeks it can show at once. The calendar file carries every date the organizer has made, however far out.",
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2411
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1232
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 466,
+         "w": 346,
+         "h": 582,
+         "bottom": 1048
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1852
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 895
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 32,
+         "y": 353,
+         "w": 512,
+         "h": 413,
+         "bottom": 766
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 2,
+     "dates": [
+      "2026-11-25",
+      "2026-11-21"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1118
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 430
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1016
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 396
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "young",
+   "kind": "clock",
+   "why": "no held date has finished yet, so /past has nothing to list",
+   "clock": "2026-11-07",
+   "error": null,
+   "ms": 7633,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 2
+   },
+   "window": {
+    "total": 5,
+    "shown": 5,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-11-21"
+     ],
+     "notices": [],
+     "navChip": "2026-11-21",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4618
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 887
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3191
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 710
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 5,
+     "pastRows": 0,
+     "dates": [
+      "2026-11-21",
+      "2026-12-05",
+      "2026-12-19",
+      "2026-11-25",
+      "2026-12-09"
+     ],
+     "notices": [],
+     "navChip": "2026-11-21",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 3657
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 2334
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 2777
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 1740
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 2,
+     "dates": [
+      "2026-11-25",
+      "2026-11-21"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1118
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 430
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1016
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 396
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "no-rows",
+   "kind": "data",
+   "why": "the publisher wrote a snapshot with zero events",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 14111,
+   "feed": {
+    "vevents": 0,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 0,
+    "shown": 0,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "",
+       "body": [
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4354
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 803
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 439,
+         "w": 346,
+         "h": 245,
+         "bottom": 683
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3015
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 626
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 76,
+         "y": 373,
+         "w": 512,
+         "h": 189,
+         "bottom": 562
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "No date is on the calendar yet.",
+       "body": [
+        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2270
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1092
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 381,
+         "w": 346,
+         "h": 526,
+         "bottom": 907
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1796
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 839
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 32,
+         "y": 325,
+         "w": 512,
+         "h": 385,
+         "bottom": 710
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "cancelled-only",
+   "kind": "data",
+   "why": "every row in the snapshot was announced cancelled",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 15350,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 7
+   },
+   "window": {
+    "total": 0,
+    "shown": 0,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "",
+       "body": [
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4451
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 803
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 439,
+         "w": 346,
+         "h": 245,
+         "bottom": 683
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3083
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 626
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 76,
+         "y": 373,
+         "w": 512,
+         "h": 189,
+         "bottom": 562
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "No date is on the calendar yet.",
+       "body": [
+        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2383
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1204
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 466,
+         "w": 346,
+         "h": 554,
+         "bottom": 1020
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1824
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 867
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 32,
+         "y": 353,
+         "w": 512,
+         "h": 385,
+         "bottom": 738
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "Four dates were called off, so nothing is listed."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1194
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 188,
+         "bottom": 506
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "one-row",
+   "kind": "data",
+   "why": "exactly one date, no stack to show",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 17989,
+   "feed": {
+    "vevents": 1,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 1,
+    "shown": 1,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4446
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 831
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3107
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 654
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 1,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2215
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 892
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1925
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 887
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "over-cap",
+   "kind": "data",
+   "why": "more open dates than MAX_ROWS (8) can print, all inside the horizon",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 17856,
+   "feed": {
+    "vevents": 10,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 10,
+    "shown": 8,
+    "hiddenHorizon": 0,
+    "hiddenCap": 2
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-04"
+     ],
+     "notices": [],
+     "navChip": "2026-12-04",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4643
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 887
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3248
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 710
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 8,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-10",
+      "2026-12-13",
+      "2026-12-16",
+      "2026-12-19",
+      "2026-12-22",
+      "2026-12-25"
+     ],
+     "notices": [],
+     "navChip": "2026-12-04",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4802
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 3415
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3446
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 2373
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": "2026-12-04",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "far-out",
+   "kind": "data",
+   "why": "every date is beyond the 8-week horizon - the window is empty while the calendar is not",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 15392,
+   "feed": {
+    "vevents": 3,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 3,
+    "shown": 0,
+    "hiddenHorizon": 3,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Past this page’s window",
+       "title": "",
+       "body": [
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4474
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 831
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 439,
+         "w": 346,
+         "h": 273,
+         "bottom": 711
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3109
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 654
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 76,
+         "y": 373,
+         "w": 512,
+         "h": 217,
+         "bottom": 590
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Past this page’s window",
+       "title": "The next date is past the window this page shows.",
+       "body": [
+        "That is more than 8 weeks out, and this page lists the 8 weeks it can show at once. The calendar file carries every date the organizer has made, however far out.",
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2355
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1176
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 409,
+         "w": 346,
+         "h": 582,
+         "bottom": 992
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1824
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 867
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 32,
+         "y": 325,
+         "w": 512,
+         "h": 413,
+         "bottom": 738
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "no-venue",
+   "kind": "data",
+   "why": "a live row the organizer posted without a place",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 16413,
+   "feed": {
+    "vevents": 1,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 1,
+    "shown": 1,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-06"
+     ],
+     "notices": [],
+     "navChip": "2026-12-06",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4329
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 715
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3065
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 537
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 1,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-06"
+     ],
+     "notices": [],
+     "navChip": "2026-12-06",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2099
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 776
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1868
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 831
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": "2026-12-06",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "no-time",
+   "kind": "data",
+   "why": "a live row whose hour the organizer has not settled",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 15609,
+   "feed": {
+    "vevents": 1,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 1,
+    "shown": 1,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-06"
+     ],
+     "notices": [],
+     "navChip": "2026-12-06",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4406
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 831
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3068
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 654
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 1,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-06"
+     ],
+     "notices": [],
+     "navChip": "2026-12-06",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2187
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 864
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1925
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 887
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": "2026-12-06",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "no-date",
+   "kind": "data",
+   "why": "a live row with no start at all",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 15084,
+   "feed": {
+    "vevents": 0,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 0,
+    "shown": 0,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "",
+       "body": [
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4354
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 803
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 439,
+         "w": 346,
+         "h": 245,
+         "bottom": 683
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3017
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 626
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 76,
+         "y": 373,
+         "w": 512,
+         "h": 189,
+         "bottom": 562
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "No date is on the calendar yet.",
+       "body": [
+        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2270
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1092
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 381,
+         "w": 346,
+         "h": 526,
+         "bottom": 907
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1796
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 839
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 32,
+         "y": 325,
+         "w": 512,
+         "h": 385,
+         "bottom": 710
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "bad-date",
+   "kind": "data",
+   "why": "a row whose date is shaped like a date but is not one (2026-13-45)",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 14155,
+   "feed": {
+    "vevents": 0,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 0,
+    "shown": 0,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "",
+       "body": [
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4442
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 831
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 439,
+         "w": 346,
+         "h": 273,
+         "bottom": 711
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3015
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 626
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 76,
+         "y": 373,
+         "w": 512,
+         "h": 189,
+         "bottom": 562
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing scheduled",
+       "title": "No date is on the calendar yet.",
+       "body": [
+        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2270
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1092
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 381,
+         "w": 346,
+         "h": 526,
+         "bottom": 907
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1796
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 839
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 32,
+         "y": 325,
+         "w": 512,
+         "h": 385,
+         "bottom": 710
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": null,
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "no-url",
+   "kind": "data",
+   "why": "a live row with no destination page on the club calendar",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 14734,
+   "feed": {
+    "vevents": 1,
+    "cancelled": 0
+   },
+   "window": {
+    "total": 1,
+    "shown": 1,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 0,
+    "shown": 0
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-07"
+     ],
+     "notices": [],
+     "navChip": "2026-12-07",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4506
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 831
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3107
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 654
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 1,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-07"
+     ],
+     "notices": [],
+     "navChip": "2026-12-07",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2215
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 892
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1925
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 887
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [],
+     "notices": [
+      {
+       "status": "Nothing listed yet",
+       "title": "No finished date on our calendar",
+       "body": [
+        "No date has finished yet."
+       ]
+      }
+     ],
+     "navChip": "2026-12-07",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1166
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 16,
+         "y": 317,
+         "w": 346,
+         "h": 160,
+         "bottom": 477
+        }
+       ],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1036
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": null
+       },
+       "noticesAboveFold": 1,
+       "noticeBoxes": [
+        {
+         "x": 188,
+         "y": 284,
+         "w": 512,
+         "h": 132,
+         "bottom": 416
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "stale-read",
+   "kind": "data",
+   "why": "the snapshot was last read 60 days ago",
+   "clock": "2026-12-02",
+   "error": null,
+   "ms": 14590,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 2
+   },
+   "window": {
+    "total": 3,
+    "shown": 3,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 2,
+    "shown": 2
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4618
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 887
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3191
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 710
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 3,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05",
+      "2026-12-19",
+      "2026-12-09"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 2976
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1653
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 2377
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 1340
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 2,
+     "dates": [
+      "2026-11-25",
+      "2026-11-21"
+     ],
+     "notices": [],
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1118
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 430
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1016
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 396
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  }
+ ]
+}

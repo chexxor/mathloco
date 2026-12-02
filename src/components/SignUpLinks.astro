@@ -179,7 +179,7 @@ const standingSay = standing.map((d: any) => ctaSays(d.cta)).filter(Boolean);
     client:visible
     destinations={standing}
     note={paths.note}
-    date={paths.date}
+    date={paths.date ?? ''}
     signupState={paths.state}
     hour={paths.hour ?? 'unsettled'}
     meetupSnapshot={snapshot.source?.fetchedAt ?? 'none'}

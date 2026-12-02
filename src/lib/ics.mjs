@@ -35,7 +35,7 @@
 
 import { publishableRows, publishedName } from './event-groups.mjs';
 import { feedDescription } from './event-description.mjs';
-import { feedWindow } from './event-window.mjs';
+import { feedWindow, calendarDate } from './event-window.mjs';
 // D398: the `URL` a subscriber clicks through to is the page for this date. The resolver in `src/lib/rsvp.mjs`
 // decides it per date (`feedUrl()`), and the gate that reads the shipped bytes (`scripts/check-ics.mjs`) re-runs
 // the same lookup, so a feed whose URL field and the lookup disagree go red rather than shipping two surfaces
@@ -102,6 +102,12 @@ export const dtstamp = (iso) => {
 export const localStamp = (iso) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(String(iso ?? ''));
   if (!m) throw new Error(`localStamp: expected YYYY-MM-DD or YYYY-MM-DDTHH:MM, got ${JSON.stringify(iso)}`);
+  // The shape is not the test. `2026-13-45` matches the pattern and is not a day, and a subscriber's calendar
+  // would hold a VEVENT that no client can place (**D545**). `publishableRows` already drops such a row, so
+  // reaching here means the guard was bypassed - failing loudly is the point.
+  if (!calendarDate(m[0])) {
+    throw new Error(`localStamp: ${JSON.stringify(iso)} is not a calendar date (month 1-12, day inside that month); the row cannot be published in the feed`);
+  }
   if (!m[4]) return `${m[1]}${m[2]}${m[3]}`;
   return `${m[1]}${m[2]}${m[3]}T${m[4]}${m[5]}${m[6] ?? '00'}`;
 };

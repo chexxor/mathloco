@@ -43,6 +43,7 @@
  * made.
  */
 import { cadenceWords } from './cadence.mjs';
+import { calendarDate } from './event-window.mjs';
 
 /** Lowercase, punctuation-free, single-spaced: the shape two strings must be in to be compared. */
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -166,11 +167,45 @@ export const groupRows = (rows) => {
  * Returns `{ rows, dropped }`. `rows` keeps the snapshot's order; `dropped` is a log, one entry per row the
  * publisher will not emit, each naming the UID, the group key that decided it, and the UID that won.
  */
+/**
+ * The rows the calendar cannot place **at all**: a `start` that is not a real calendar date (**D545**).
+ *
+ * `2026-13-45` has the shape of a date and no meaning, and every parser here normalises rather than rejects it:
+ * `Date.UTC(2026, 12, 45)` is 2027-02-14, so a row like that printed `Feb 14 · Sun` on `/dates` and
+ * `DTSTART;TZID=America/Chicago:20261345T180000` in `/events.ics` @measured 2026-12-02 by
+ * `npm run demo:calendar-states` (state `bad-date`). One function decides it - `calendarDate` in
+ * `event-window.mjs` - and both the page and the feed go through it, so "usable" cannot mean two things.
+ */
+export const unreadableRows = (rows) =>
+  (Array.isArray(rows) ? rows : []).filter((row) => !calendarDate(row?.start));
+
+/**
+ * The rows a calendar may publish, plus the rows it is superseding and why.
+ *
+ * Returns `{ rows, dropped }`. `rows` keeps the snapshot's order; `dropped` is a log, one entry per row the
+ * publisher will not emit, each naming the UID, the group key that decided it, and the UID that won.
+ */
 export const publishableRows = (rows) => {
-  const list = Array.isArray(rows) ? rows : [];
+  const list = (Array.isArray(rows) ? rows : []).filter((row) => calendarDate(row?.start));
   const keep = new Set();
   const dropped = [];
   const nameOf = (m) => m.row.uid ?? `row #${m.i + 1}`;
+
+  // A row whose date is not a date is dropped **on the record**, not silently: `groupRows` keys on `dayOf`, a raw
+  // slice, so an unreadable `start` would group under `''` and reach the feed as `DTSTART` with month 13.
+  // `isOpen`/`isPast` refuse it on the page side; this is the feed side, and the log names the row so a gate can
+  // fail on it rather than a reader having to notice a missing meeting (**D545**).
+  for (const row of unreadableRows(rows)) {
+    dropped.push({
+      uid: row?.uid ?? 'row without a uid',
+      group: null,
+      kept: [],
+      reason: `start ${JSON.stringify(row?.start ?? null)} is not a calendar date (month 1-12, day inside that month) - the row is published nowhere, on the page or in the feed`,
+      sequence: Number(row?.sequence ?? 0),
+      start: row?.start ?? null,
+      summary: row?.summary ?? null,
+    });
+  }
 
   for (const [key, members] of groupRows(list)) {
     const live = members.filter((m) => statusOf(m.row) !== 'CANCELLED');

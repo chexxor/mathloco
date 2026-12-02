@@ -65,7 +65,12 @@ function audit() {
   const agents = existsSync(`${root}AGENTS.md`) ? readText(`${root}AGENTS.md`, 'the prose reasons for scripts outside the set') : '';
 
   const hard = steps.filter((s) => !scripts[s]);
-  const orphans = Object.keys(scripts).filter((s) => !steps.includes(s) && /^(check|probe|review):/.test(s));
+  // `demo:` belongs in this list for the same reason `review:` does: an instrument that mutates the tree
+  // (plants an overlay, rebuilds, opens browsers) is deliberately outside `verify`, and the audit's whole
+  // point is that such an exclusion carries a written reason. A prefix left out here is invisible to the
+  // audit, which is how a script nobody runs escapes the drift report (found 2026-12-02: `demo:calendar-states`
+  // is outside `verify` by design but the audit never printed it, so the doc that claimed it did was false).
+  const orphans = Object.keys(scripts).filter((s) => !steps.includes(s) && /^(check|probe|review|demo):/.test(s));
   const undocumented = orphans.filter((s) => !runnerSrc.includes(s) && !agents.includes(s));
   const withoutSelftest = steps.filter((s) => !scripts[`${s}:selftest`] && !s.endsWith(':selftest') && /^(check|audit):/.test(s));
 

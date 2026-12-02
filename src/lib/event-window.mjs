@@ -77,8 +77,32 @@ export const todayInZone = (tz) => {
   return `${get('year')}-${get('month')}-${get('day')}`;
 };
 
-/** The date part of a row's start, as a calendar date string. */
-export const startDate = (row) => String(row.start ?? '').slice(0, 10);
+/**
+ * Is this string a date a calendar can **place**? (`D545`, the operator's merge condition of 2026-12-02.)
+ *
+ * The shape is not enough. `2026-13-45` has the right characters and no meaning, and every parser this repo
+ * used before this function quietly *normalises* it rather than rejecting it: `Date.UTC(2026, 12, 45)` is
+ * 2027-02-14, so a row whose `start` reads `2026-13-45T18:00` printed `Feb 14 · Sun · Sunday, Feb 14 at 6:00 pm
+ * – 7:00 pm Central` on `/dates` and `DTSTART;TZID=America/Chicago:20261345T180000` in `/events.ics`
+ * @measured 2026-12-02 by `npm run demo:calendar-states` (state `bad-date`). A date that is missing is a hole the
+ * page already has a designed state for (record 0010); a date that is *invented* is a plausible lie the visitor
+ * cannot see, and a subscriber's calendar keeps it permanently.
+ *
+ * So the test is a round trip: parse, print, compare. A real date prints back as itself; month 13 and day 45 do
+ * not. This is the one validator - `startDate`, `dateOf`, `publishableRows` and `localStamp` all go through it,
+ * so "is this date usable" cannot have two answers in two modules (**D264**).
+ */
+export const calendarDate = (value) => {
+  const text = String(value ?? '').slice(0, 10);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!m) return null;
+  const dt = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  const back = `${String(dt.getUTCFullYear()).padStart(4, '0')}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+  return back === text ? text : null;
+};
+
+/** The date part of a row's start, as a calendar date string - **null** when the row's `start` is not one. */
+export const startDate = (row) => calendarDate(row?.start);
 
 /**
  * The calendar date a surface should compare, for either shape this repo carries:
@@ -86,8 +110,11 @@ export const startDate = (row) => String(row.start ?? '').slice(0, 10);
  * `asUpcomingItems` (`date: "2026-11-07"`, what `Schedule.astro` is handed). One accessor means one window rule:
  * a limit implemented twice against two shapes is a limit that drifts, and the drift shows up as the page and the
  * gate disagreeing about what is on the page.
+ *
+ * A row whose date will not round-trip returns null, and `isOpen`/`isPast` both answer false for null: a date the
+ * calendar cannot place is neither upcoming nor finished, so it reaches no page and no feed.
  */
-export const dateOf = (row) => (row && row.date ? String(row.date) : startDate(row));
+export const dateOf = (row) => (row && row.date ? calendarDate(row.date) : startDate(row));
 
 /** A row or item a calendar may show as happening: not cancelled, and its day has not finished. */
 export const isOpen = (row, today) => {
