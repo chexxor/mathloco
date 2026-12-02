@@ -162,12 +162,6 @@ export const groupRows = (rows) => {
 };
 
 /**
- * The rows a calendar may publish, plus the rows it is superseding and why.
- *
- * Returns `{ rows, dropped }`. `rows` keeps the snapshot's order; `dropped` is a log, one entry per row the
- * publisher will not emit, each naming the UID, the group key that decided it, and the UID that won.
- */
-/**
  * The rows the calendar cannot place **at all**: a `start` that is not a real calendar date (**D545**).
  *
  * `2026-13-45` has the shape of a date and no meaning, and every parser here normalises rather than rejects it:
@@ -186,7 +180,11 @@ export const unreadableRows = (rows) =>
  * publisher will not emit, each naming the UID, the group key that decided it, and the UID that won.
  */
 export const publishableRows = (rows) => {
-  const list = (Array.isArray(rows) ? rows : []).filter((row) => calendarDate(row?.start));
+  const source = Array.isArray(rows) ? rows : [];
+  // One definition of "droppable", used for both the list and the log: a filter written twice is a filter that
+  // drifts, and the drift shows up as a row published to the page and missing from the feed (**D264**).
+  const unreadable = new Set(unreadableRows(source));
+  const list = source.filter((row) => !unreadable.has(row));
   const keep = new Set();
   const dropped = [];
   const nameOf = (m) => m.row.uid ?? `row #${m.i + 1}`;
@@ -195,7 +193,7 @@ export const publishableRows = (rows) => {
   // slice, so an unreadable `start` would group under `''` and reach the feed as `DTSTART` with month 13.
   // `isOpen`/`isPast` refuse it on the page side; this is the feed side, and the log names the row so a gate can
   // fail on it rather than a reader having to notice a missing meeting (**D545**).
-  for (const row of unreadableRows(rows)) {
+  for (const row of unreadable) {
     dropped.push({
       uid: row?.uid ?? 'row without a uid',
       group: null,
