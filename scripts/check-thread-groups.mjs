@@ -108,7 +108,12 @@ const verdict = (html, route, expected, vocab, ratification) => {
 
   const painted = spans.map((s) => {
     const heading = /<h\d\b[^>]*data-thread-heading="([^"]*)"/.exec(s.text);
-    const topics = [...s.text.matchAll(/<li\b[^>]*>([^<]+)<\/li>/g)].map((m) => decode(m[1]));
+    // A topic row is the <li> and the text that opens it. Since MS63 a row can carry a nested gloss line
+    // (`<li ...>title<span data-topic-gloss>gloss</span></li>`), so the old `([^<]+)</li>` read 0 rows on the
+    // shipped page and every bucket looked empty @measured 2026-12-02 by this gate. Taking the text between the
+    // opening tag and the first nested tag is the shape the component writes and keeps the count honest: the
+    // title is the row, the gloss is a line under it (S147).
+    const topics = [...s.text.matchAll(/<li\b[^>]*>([^<]+)/g)].map((m) => decode(m[1].trim()));
     return { slug: s.slug, count: s.count, label: heading ? decode(heading[1]) : null, topics };
   });
 

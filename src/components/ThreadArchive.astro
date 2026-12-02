@@ -12,7 +12,7 @@
  * WHY A COMPONENT AND NOT THE PAGE. The list is now a data-backed artifact with its own reader (a visitor
  * deciding whether this club has real substance), its own source, and its own gate — the page is the place it is
  * placed. Keeping the source read inside the component is also what keeps the privacy rule unfakeable: the only
- * view the component can take is `publishedThreads()`, which hands out `{ id, topic }` and nothing else, so a
+ * view the component can take is `publishedThreads()`, which hands out `{ id, topic, gloss }` and nothing else, so a
  * date, a channel id, a message id, a handle or an alias cannot be printed by accident — there is nothing in
  * scope to print (the rule **D461** states, made structural the way `check:thread-topics`'s evidence whitelist
  * makes the file side structural).
@@ -62,7 +62,11 @@ import { threadGroups } from '../lib/thread-groups.mjs';
 import ThreadFigure from './ThreadFigure.astro';
 import { countWord } from '../lib/content.ts';
 
-/** The only view the pages are allowed to take: signed topics, `{ id, topic }`, sorted, frozen (**D461**). */
+/** The only view the pages are allowed to take: signed topics, `{ id, topic, gloss }`, sorted, frozen (**D461**).
+ *  `gloss` joined the view with MS63 (**S147**, **D539**): it is authored copy the operator signed, swept by
+ *  `check:thread-topics` with the same patterns as a topic, and matched line for line against the table the
+ *  operator signed through copy-index row I48. The privacy rule is unchanged - nothing else in the archive
+ *  reaches this page. */
 const topics = publishedThreads(archive);
 /** The grouping, derived by one module from `data/thread-groups.json` (**MS54**, **D465**, **D522**). This component
  *  does not decide the buckets; it prints what `threadGroups()` returns. */
@@ -92,8 +96,9 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
         The rhythm is the ruled one (8px row padding, 32px between columns), unchanged from the section this
         replaces, and the two columns still start at `md` (768px) because no gate here measures 900 (D269's
         reasoning, applied to a media query). One tone now, not two: the authored list had a label and the
-        author's gloss after it, and an archive entry has no gloss — a topic is the club's own title, and adding
-        an agent-written gloss to it would put an unreviewed sentence next to a reviewed one. */}
+        author's gloss after it, and an archive entry had none. MS63 changed that (**S147**, **D539**): the gloss is
+        the line the operator signed in `data/discord-threads.json`, not an agent's aside beside a reviewed title,
+        and copy-index row I48 fails the build if a painted gloss drifts from the table that signature lives in. */}
     <div data-thread-groups>
       {groups.map((g) => (
         <div class="mt-8" data-thread-group={g.slug} data-thread-count={g.topics.length} aria-labelledby={`thread-group-${g.slug}`}>
@@ -107,9 +112,22 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
             </h3>
             <span class="text-label text-ink-3 tabular-nums" data-thread-count-label>{g.topics.length} {g.topics.length === 1 ? 'thread' : 'threads'}</span>
           </div>
+          {/* MS63 (**S147**, **D539**): every signed topic carries the one-line gloss the operator accepted on
+              2026-12-01, printed under the title in the label register. Round 4's reader run asked 31 "what does
+              this title mean" questions against a list of bare titles (docs/chat-buckets-plan-2026-11-30.md), and
+              §6.1 of docs/copy-index-plan-2026-11-30.md prices the batch: +31 px per topic, **0 fold-visible rows
+              lost at 390** and 4 at 1240. The text is not typed here — it comes from `gloss` on the archive entry
+              (`data/discord-threads.json`), which `check:thread-topics` sweeps like a topic, and the artifact is
+              checked line for line against the doc the copy was drafted in through index row I48, so a gloss that
+              drifts from the signed table is a red gate rather than a quiet edit.
+              `data-topic-gloss` is the handle the probes measure, not decoration: a rule about gloss copy needs a
+              node the gate can find (D173), and the price is measured on rows that carry it. */}
           <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
             {g.topics.map((t) => (
-              <li class="py-2 text-body leading-prose font-body text-ink">{t.topic}</li>
+              <li class="py-2 text-body leading-prose font-body text-ink">
+                {t.topic}
+                {t.gloss && <span class="block text-label text-ink-3 mt-1" data-topic-gloss>{t.gloss}</span>}
+              </li>
             ))}
           </ul>
         </div>
@@ -120,7 +138,10 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
         <div class="mt-8" data-thread-group="ungrouped" data-thread-count={ungrouped.length}>
           <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
             {ungrouped.map((t) => (
-              <li class="py-2 text-body leading-prose font-body text-ink">{t.topic}</li>
+              <li class="py-2 text-body leading-prose font-body text-ink">
+                {t.topic}
+                {t.gloss && <span class="block text-label text-ink-3 mt-1" data-topic-gloss>{t.gloss}</span>}
+              </li>
             ))}
           </ul>
         </div>

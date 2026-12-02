@@ -1,24 +1,30 @@
 #!/usr/bin/env node
-// copy-batch-price.mjs — the pixel price of the two drafted copy batches, measured on specimens.
+// copy-batch-price.mjs — the pixel price of the /chat gloss batch, measured before and after on the artifact.
 //
 //   node design/grill/copy-batch-price.mjs
 //
-// WHY THIS EXISTS. `docs/copy-index-plan-2026-11-30.md` §6 quotes a height delta for the 31 /chat glosses, and
-// AGENTS.md's rule is that a measured number carries its date and its probe. The glosses are NOT shipped —
-// D461 says nothing reaches a page as a sentence until the operator signs it — so the price cannot be taken from
-// the artifact. It is taken from a **specimen**: a copy of this commit's `dist/client` with the drafted lines
-// painted into the topic rows, measured with the same probe MS54 used for the buckets. Scratch copies live in
-// .design/ (gitignored); nothing in dist/ is touched (D238's lesson: a measurement step must not mutate what
-// gets deployed).
+// WHY THIS EXISTS. `docs/copy-index-plan-2026-11-30.md` §6.1 quotes a height delta for the 31 /chat glosses, and
+// AGENTS.md's rule is that a measured number carries its date and its probe. Before **S147** the glosses were
+// not shipped, so the price had to come from a painted specimen. They are shipped now (the operator accepted the
+// batch on 2026-12-01, **D539**), so "before" is no longer a guess: the probe takes the shipped `dist/client`,
+// strips the `[data-topic-gloss]` spans out of a scratch copy, and measures the two pages side by side in the
+// same browser run at the same widths. That is the before/after the MS63 exit criterion asks for, and it is
+// measured on the bytes the deploy actually ships rather than on an approximation of them.
 //
-// The drafted text is read from the plan doc itself, so the number and the copy the operator signs come from
-// one file. If the doc's gloss table changes, re-run this and the doc's delta row changes with it.
+// The rejected alternative (one gloss per bucket heading instead of one per topic) is still priced, from the
+// same stripped base, so the two options are compared against the identical starting page.
+//
+// The gloss text is read from the plan doc itself, so the number and the copy the index audits come from one
+// file; the probe also reports how many of those lines the shipped artifact actually carries. Scratch copies
+// live in .design/ (gitignored); nothing in dist/ is touched (D238's lesson: a measurement step must not mutate
+// what gets deployed).
 import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 
 const DOC = 'docs/copy-index-plan-2026-11-30.md';
 const SPEC = '.design/copy-batch-specimen';
+const BASE = '.design/copy-batch-base';
 const WIDTHS = [390, 1240];
 
 function readGlosses() {
@@ -33,7 +39,9 @@ function readGlosses() {
     if (topic === 'Topic' || gloss === 'Gloss' || /^-+$/.test(topic) || /^-+$/.test(gloss)) continue;
     // The artifact paints `Gambler&#39;s ruin` and the doc writes the character; markdown escapes a literal
     // `*` as `\*`. Both name the same topic, so the key is normalised before the join.
-    glosses.set(topic.replace(/\\/g, ''), gloss);
+    // The gloss text carries the same markdown escapes as the topic: the doc writes `F\*`, the artifact paints
+    // `F*`. Normalising only the key made the shipped page read as "30 of 31" @measured 2026-12-02.
+    glosses.set(topic.replace(/\\/g, ''), gloss.replace(/\\/g, ''));
   }
   return glosses;
 }
@@ -48,32 +56,36 @@ const HEAD_GLOSS = {
   'tools-and-communities': 'Languages, proof assistants and groups members work with.',
 };
 
-// Build the specimen: a copy of dist/client with each topic row gaining the gloss line, in the markup shape a
-// shipped gloss would use (the row's own <li>, a second line under it).
-function buildSpecimen(glosses) {
-  // Rebuilt from scratch every run: a specimen that is painted twice measures the gloss twice, and a probe
-  // whose number depends on whether it has been run before is not a probe.
-  if (existsSync(SPEC)) rmSync(SPEC, { recursive: true, force: true });
-  execFileSync('cp', ['-r', 'dist/client', SPEC]);
-  const file = join(SPEC, 'chat', 'index.html');
-  let html = readFileSync(file, 'utf8');
-  let painted = 0;
-  const missed = [];
-  html = html.replace(/<li class="py-2 text-body leading-prose font-body text-ink">([^<]+)<\/li>/g, (m, topic) => {
-    const g = glosses.get(topic.replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
-    if (!g) { missed.push(topic); return m; }
-    painted++;
-    return `<li class="py-2 text-body leading-prose font-body text-ink">${topic}<span class="block text-label text-ink-3 mt-1">${g}</span></li>`;
-  });
-  writeFileSync(file, html);
-  return { painted, missed, glosses: glosses.size };
+// The "before" page: the shipped artifact with every [data-topic-gloss] span removed, in a scratch copy, so the
+// delta is the gloss batch itself and nothing else. Rebuilt from scratch every run: a base measured twice from
+// a copy that has already been stripped is still the same page, but a probe whose number depends on whether it
+// has been run before is not a probe.
+function buildStrippedBase() {
+  if (existsSync(BASE)) rmSync(BASE, { recursive: true, force: true });
+  execFileSync('cp', ['-r', 'dist/client', BASE]);
+  const file = join(BASE, 'chat', 'index.html');
+  const html = readFileSync(file, 'utf8');
+  const stripped = html.replace(/\s*<span class="block text-label text-ink-3 mt-1" data-topic-gloss>[^<]*<\/span>/g, '');
+  const removed = (html.match(/data-topic-gloss/g) || []).length;
+  writeFileSync(file, stripped);
+  return { removed, remaining: (stripped.match(/data-topic-gloss/g) || []).length };
 }
 
-// The bucket-head specimen: same base copy, three lines under the three bucket headings, no topic glosses.
+// How many of the doc's drafted lines the shipped artifact actually carries, entity-decoded the way the index
+// decodes them (the page writes `Gambler&#39;s`, the doc writes `Gambler's`) @measured 2026-12-01.
+function shippedGlosses(glosses) {
+  const html = readFileSync('dist/client/chat/index.html', 'utf8');
+  const onPage = [...html.matchAll(/<span class="block text-label text-ink-3 mt-1" data-topic-gloss>([^<]*)<\/span>/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\\/g, ''));
+  const missing = [...glosses.values()].filter((g) => !onPage.includes(g));
+  return { painted: onPage.length, missing };
+}
+
+// The rejected alternative: three lines under the three bucket headings, built on the SAME stripped base so the
+// two options are measured from the identical starting page.
 function buildHeadSpecimen() {
   const dir = SPEC + '-heads';
   if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
-  execFileSync('cp', ['-r', 'dist/client', dir]);
+  execFileSync('cp', ['-r', BASE, dir]);
   const file = join(dir, 'chat', 'index.html');
   let html = readFileSync(file, 'utf8');
   let painted = 0;
@@ -117,19 +129,24 @@ function measure(distDir, route, w) {
 }
 
 const glosses = readGlosses();
-const built = buildSpecimen(glosses);
+const on = shippedGlosses(glosses);
+const stripped = buildStrippedBase();
 const heads = buildHeadSpecimen();
-console.log(`specimen A (31 topic glosses): ${built.painted} rows painted of ${built.glosses} drafted; rows with no match: ${built.missed.length ? built.missed.join(', ') : 'none'}`);
-console.log(`specimen B (bucket-head glosses): ${heads.painted} headings glossed; text: ${Object.values(HEAD_GLOSS).join(' | ')}`);
+console.log(`shipped /chat carries ${on.painted} of ${glosses.size} gloss lines from ${DOC} §6.1${on.missing.length ? `; missing: ${on.missing.join(' | ')}` : ''}`);
+console.log(`"before" page: ${BASE} with ${stripped.removed} gloss spans stripped (${stripped.remaining} left - a base that still carries a gloss would price the batch twice); the doc's table is read with its markdown escapes removed, so F\* matches the page's F*`);
+console.log(`specimen B (bucket-head glosses, the option the operator did not take): ${heads.painted} headings glossed; text: ${Object.values(HEAD_GLOSS).join(' | ')}`);
 console.log('');
 for (const w of WIDTHS) {
-  const base = measure('dist/client', '/chat', w);
-  for (const [label, dir] of [['A  31 topic glosses', SPEC], ['B  3 bucket-head glosses', heads.dir]]) {
-    const spec = measure(dir, '/chat', w);
-    if (!base || !spec) { console.log(`measurement failed at ${w} for ${label}`); continue; }
-    const d = spec.pageHeight - base.pageHeight;
-    console.log(`${w}px  ${label}  page ${base.pageHeight} -> ${spec.pageHeight}  (+${d} px, ${Math.round((d / base.pageHeight) * 1000) / 10}%)  rows ${base.rows} -> ${spec.rows}  list ${base.listHeight} -> ${spec.listHeight}  last row bottom ${base.lastRowBottom} -> ${spec.lastRowBottom}  rows above the 844 fold ${base.rowsAboveFold} -> ${spec.rowsAboveFold} (${base.rowsAboveFold - spec.rowsAboveFold} lost)  fold cuts after row ${base.rowsAboveFold} -> ${spec.rowsAboveFold}: ${spec.lastRowAboveFold || 'none — the fold is above the whole list'}`);
-  }
+  const before = measure(BASE, '/chat', w);
+  const after = measure('dist/client', '/chat', w);
+  const alt = measure(heads.dir, '/chat', w);
+  if (!before || !after) { console.log(`${w}px  measurement failed`); continue; }
+  const line = (label, m) => `${w}px  ${label}  page ${m.pageHeight}  rows ${m.rows}  list ${m.listHeight}  last row bottom ${m.lastRowBottom}  rows above the 844 fold ${m.rowsAboveFold}  fold cuts after row ${m.rowsAboveFold}: ${m.lastRowAboveFold || 'none — the fold is above the whole list'}`;
+  const d = (m) => m.pageHeight - before.pageHeight;
+  const rows = (m) => (m.rowsAboveFold >= before.rowsAboveFold ? 'no fold-visible rows lost' : `${before.rowsAboveFold - m.rowsAboveFold} lost`);
+  console.log(line('A  shipped: 31 topic glosses', after) + `  vs base +${d(after)} px (${Math.round((d(after) / before.pageHeight) * 1000) / 10}%, ${rows(after)})`);
+  if (alt) console.log(line('B  3 bucket-head glosses', alt) + `  vs base +${d(alt)} px (${Math.round((d(alt) / before.pageHeight) * 1000) / 10}%, ${rows(alt)})`);
+  console.log(line('   base: no glosses at all', before));
   console.log('');
 }
 console.log('\nGates that hold the batch: check:copy-index (I48 evidence must match the shipped glosses; an unsigned gloss shipping fires drafted-copy-shipped-unsigned), check:copy-contract, check:section-scope, check:census-rows, check:thread-topics.');

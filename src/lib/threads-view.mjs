@@ -35,9 +35,15 @@ export function isRatified(t) {
 }
 
 /**
- * The only view the pages are allowed to take: approved topics, as `{ id, topic }`, frozen. No aliases, no
- * dates, no channel or message ids - a component cannot print what it was not handed, and an alias is model
+ * The only view the pages are allowed to take: approved topics, as `{ id, topic, gloss }`, frozen. No aliases,
+ * no dates, no channel or message ids - a component cannot print what it was not handed, and an alias is model
  * output that may contain a handle, so it stays out of built bytes (D461).
+ *
+ * `gloss` is in the view because MS63 ships a gloss under every topic title (**S147**): it is authored copy the
+ * operator accepted, not harvest output, and `check:thread-topics` sweeps it with the same patterns it sweeps a
+ * topic through (an entry key is only in the contract if the gate says it is, and a printed field is only safe
+ * if it is swept). An entry with no gloss returns `null` rather than an empty string, so the component's
+ * `{t.gloss && …}` renders the bare row instead of an empty label line.
  *
  * Sorted by topic, and undated by decision: the page shows what the club pulls on *now*, not a timeline of
  * what it did (S088).
@@ -47,11 +53,11 @@ export function isRatified(t) {
  * @measured 2026-11-21 by `npm run check` (ts7006, the only error in an otherwise warning-clean tree).
  *
  * @param {any} doc the archive document, or null
- * @returns {{ id: string, topic: string }[]} the signed topics, frozen
+ * @returns {{ id: string, topic: string, gloss: string | null }[]} the signed topics, frozen
  */
 export function publishedThreads(doc) {
   return (doc?.threads ?? [])
     .filter(isRatified)
-    .map((t) => Object.freeze({ id: t.id, topic: t.topic }))
+    .map((t) => Object.freeze({ id: t.id, topic: t.topic, gloss: t.gloss ?? null }))
     .sort((a, b) => String(a.topic).localeCompare(String(b.topic)));
 }

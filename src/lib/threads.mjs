@@ -62,8 +62,14 @@ export const THREADS_SCHEMA = 1;
  *  members' own label for the subject (strong evidence the subject is real), while a main-channel cluster's
  *  boundary is the harvester's silence cut (weaker). A reviewer should see which one they are approving. */
 export const EVIDENCE_KEYS = ['channelId', 'channelName', 'channelKind', 'date', 'messageIds'];
-/** Keys a thread entry may carry. */
-export const THREAD_KEYS = ['id', 'topic', 'aliases', 'status', 'approvedBy', 'approvedAt', 'evidence', '_note'];
+/** Keys a thread entry may carry.
+ *
+ *  `gloss` is the one-line plain-language explanation printed under a topic title (**MS63**, **S147**). It is
+ *  authored copy, not harvest output: the operator accepted the batch on 2026-12-01 (**D539**) and the text is
+ *  the table `docs/copy-index-plan-2026-11-30.md` §6.1 holds, which `npm run check:copy-index` reads against the
+ *  artifact through row I48. A key is not a free pass: `gloss` is a PRINTED field, so it goes through the same
+ *  snowflake/handle/link sweep as `topic` below. */
+export const THREAD_KEYS = ['id', 'topic', 'aliases', 'status', 'approvedBy', 'approvedAt', 'evidence', 'gloss', '_note'];
 /** Keys the source block may carry. */
 export const SOURCE_KEYS = ['kind', 'guildId', 'guildName', 'window', 'harvestedAt', 'channelsRead', 'messagesRead', 'model', 'reads', '_how'];
 
@@ -278,12 +284,18 @@ export function threadFindings(doc) {
 
     // Publish-safe public fields: a thread id or name that carries a snowflake, a handle, a URL or a bare
     // long number has evidence or a person leaking into the part that gets printed.
-    const publicFields = [['id', t?.id], ['topic', t?.topic], ...(t?.aliases ?? []).map((a, i) => [`aliases[${i}]`, a])];
-    for (const [where, raw] of publicFields) {
+    // `gloss` is printed under the title on /chat, so it is swept like a title is: a gloss that carried a
+    // snowflake, a handle or a link would reach a public page through a field nobody intended to print.
+    // A `gloss` is authored copy the operator signed (MS63, S147), not harvest output, so an ordinary number
+    // written in it - "the geometric series hiding inside a number like 12121212" - is a number the club chose
+    // to print, not an id that followed a name into a field. The snowflake, handle and link sweeps still apply
+    // to a gloss; only the bare-long-number rule is relaxed for it.
+    const publicFields = [['id', t?.id, false], ['topic', t?.topic, false], ...(t?.aliases ?? []).map((a, i) => [`aliases[${i}]`, a, false]), ...(t?.gloss ? [['gloss', t.gloss, true]] : [])];
+    for (const [where, raw, authored] of publicFields) {
       const val = String(raw ?? '');
       if (!val) continue;
       if (SNOWFLAKE.test(val)) findings.push({ rule: 'public-field-carries-a-snowflake', detail: `${label}.${where} contains a Discord id - public fields are names, not pointers` });
-      else if (LONG_DIGITS.test(val)) findings.push({ rule: 'public-field-carries-a-number', detail: `${label}.${where} contains "${val}" - a bare number in a printed field is usually an id that followed a name in` });
+      else if (!authored && LONG_DIGITS.test(val)) findings.push({ rule: 'public-field-carries-a-number', detail: `${label}.${where} contains "${val}" - a bare number in a printed field is usually an id that followed a name in` });
       if (HANDLE.test(val) || DISCRIM.test(val)) findings.push({ rule: 'public-field-carries-a-handle', detail: `${label}.${where} looks like a member's name - topics are about math, not about people (S088, D461)` });
       if (URLISH.test(val)) findings.push({ rule: 'public-field-carries-a-link', detail: `${label}.${where} contains a link - the archive names topics; links come from src/config.json` });
     }

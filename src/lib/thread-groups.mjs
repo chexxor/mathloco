@@ -56,7 +56,13 @@ export function bucketVocabulary(rec) {
  *
  * @param {any} doc the archive document (data/discord-threads.json)
  * @param {any} rec the grouping record (data/thread-groups.json)
- * @returns {{ groups: Array<{slug: string, name: string, kind: string, topics: Array<{id: string, topic: string}>}>, ungrouped: Array<{id: string, topic: string}>, ratification: ReturnType<typeof ratification> }}
+ * The topics carry `gloss` because MS63 prints a gloss under every signed topic (**S147**), and this module's
+ * members are the very objects `publishedThreads()` returns - it does not rebuild them. Stating that type is
+ * load-bearing: `astro check` types the component's `g.topics.map((t) => t.gloss)` from this line, and leaving
+ * it as `{id, topic}` makes the shipped gloss an error in the build
+ * @measured 2026-12-02 by `npm run check` (ts2339, ThreadArchive.astro:124 and :138).
+ *
+ * @returns {{ groups: Array<{slug: string, name: string, kind: string, topics: Array<{id: string, topic: string, gloss: string | null}>}>, ungrouped: Array<{id: string, topic: string, gloss: string | null}>, ratification: ReturnType<typeof ratification> }}
  */
 export function threadGroups(doc, rec) {
   const topics = publishedThreads(doc);

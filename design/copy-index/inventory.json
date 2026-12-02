@@ -1,12 +1,12 @@
 {
- "measuredAt": "2026-11-30",
+ "measuredAt": "2026-12-01",
  "instrument": "design/copy-inventory.mjs",
  "artifact": "dist/client",
  "distFresh": true,
  "pages": [
   {
    "route": "/",
-   "bytes": 35523,
+   "bytes": 35522,
    "sections": 4,
    "prose": 17,
    "words": 231,
@@ -421,7 +421,7 @@
     {
      "why": "exit-band",
      "section": "How it works",
-     "text": "Nov 30, 2026"
+     "text": "Dec 2, 2026"
     },
     {
      "why": "exit-band",
@@ -541,7 +541,7 @@
      "section": "How it works"
     },
     {
-     "text": "Nov 30, 2026",
+     "text": "Dec 2, 2026",
      "zone": "exit-band",
      "section": "How it works"
     },
@@ -601,7 +601,7 @@
   },
   {
    "route": "/404",
-   "bytes": 21031,
+   "bytes": 21030,
    "sections": 1,
    "prose": 3,
    "words": 42,
@@ -746,7 +746,7 @@
     {
      "why": "exit-band",
      "section": "We could not find that page",
-     "text": "Nov 30, 2026"
+     "text": "Dec 2, 2026"
     },
     {
      "why": "exit-band",
@@ -866,7 +866,7 @@
      "section": "We could not find that page"
     },
     {
-     "text": "Nov 30, 2026",
+     "text": "Dec 2, 2026",
      "zone": "exit-band",
      "section": "We could not find that page"
     },
@@ -923,7 +923,7 @@
   },
   {
    "route": "/chat",
-   "bytes": 32346,
+   "bytes": 36406,
    "sections": 5,
    "prose": 3,
    "words": 34,
@@ -1023,7 +1023,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Problems the club is working on",
+     "text": "how long a random walk lasts when a draw is possible"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
      "text": "Unknown faces on a die using generating functions"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "what a die's faces must be, read off the sums it can roll"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1033,7 +1043,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Problems the club is working on",
+     "text": "counting choices where repeats are allowed, with scoops as the picture"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
      "text": "Ramsey number R(3,3) and monochromatic triangles"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "how many people at a party guarantee three who all know each other"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1043,7 +1063,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Problems the club is working on",
+     "text": "the fewest unit disks that cover a given set of points exactly"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
      "text": "Covering points with circle packings"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "how densely circles can cover points, and what they leave uncovered"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1053,7 +1083,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Problems the club is working on",
+     "text": "how to draw a circle when you have points on it but not its centre"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
      "text": "Numbers built from repeated digit blocks"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "which numbers made by repeating the same digits are prime"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1063,7 +1103,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Problems the club is working on",
+     "text": "the geometric series hiding inside a number like 12121212"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
      "text": "Position jitter in airline flight trackers"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "why a flight's plotted track jumps, and how to smooth it"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1073,12 +1123,27 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Problems the club is working on",
+     "text": "drawing a dependency graph so its edges cross as little as possible"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
      "text": "Voronoi diagrams for graph layout"
     },
     {
      "why": "not-a-sentence-shape",
      "section": "Problems the club is working on",
+     "text": "placing a graph's nodes with Voronoi cells instead of springs"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
      "text": "Quantum Latin squares and Euler's officers"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Problems the club is working on",
+     "text": "Euler's officers puzzle, and the quantum version that answers it"
     },
     {
      "why": "heading",
@@ -1096,9 +1161,19 @@
      "text": "Arrow's theorem and voting methods"
     },
     {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "why no ranked vote can satisfy a few fair conditions at once"
+    },
+    {
      "why": "fragment-under-5-words",
      "section": "Ideas the club is reading",
      "text": "Commutative hyperoperations and hyperlogarithms"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "operations beyond multiplication, and which of them still swap order"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1108,7 +1183,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Ideas the club is reading",
+     "text": "infinitesimals built from filters rather than assumed"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
      "text": "Frobenius theorem on division algebras"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "which real algebras let you divide, and what you give up to do it"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1118,7 +1203,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Ideas the club is reading",
+     "text": "the counting tricks a generating function carries"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
      "text": "Generating functions and binary representations"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "counting partitions with infinite products, one bit at a time"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1128,7 +1223,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Ideas the club is reading",
+     "text": "computation as linked edges instead of bound variables"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
      "text": "Lambda calculus booleans as power towers"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "true and false written as towers of exponentiation"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1136,9 +1241,19 @@
      "text": "Linear logic and proof polarity"
     },
     {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "a logic where a hypothesis may be used only once"
+    },
+    {
      "why": "fragment-under-5-words",
      "section": "Ideas the club is reading",
      "text": "Pigeonhole principle in proofs"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "the one-line principle that forces a collision"
     },
     {
      "why": "fragment-under-5-words",
@@ -1148,7 +1263,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Ideas the club is reading",
+     "text": "where a finite polynomial and its infinite series part company"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
      "text": "Roots of unity and complex domains"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "the regular polygons in the complex plane, and when to use them"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1158,7 +1283,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Ideas the club is reading",
+     "text": "replacing a term when its type carries a probability"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
      "text": "Transcendental numbers and branches of roots"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Ideas the club is reading",
+     "text": "numbers no polynomial reaches, and the branch a root takes"
     },
     {
      "why": "heading",
@@ -1178,7 +1313,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Tools and communities the club is learning",
+     "text": "the language the club is picking up, and the functional habits it brings"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Tools and communities the club is learning",
      "text": "Type systems for proof assistants"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Tools and communities the club is learning",
+     "text": "the type systems behind the tools that check a proof line by line"
     },
     {
      "why": "not-a-sentence-shape",
@@ -1188,7 +1333,17 @@
     {
      "why": "not-a-sentence-shape",
      "section": "Tools and communities the club is learning",
+     "text": "compilers whose correctness is proved, and F* as the tool to do it"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Tools and communities the club is learning",
      "text": "Professional societies for mathematics and computing"
+    },
+    {
+     "why": "not-a-sentence-shape",
+     "section": "Tools and communities the club is learning",
+     "text": "AMS, MAA, SIAM, IEEE and ACM: what each one is for"
     },
     {
      "why": "label-or-caption",
@@ -1243,7 +1398,7 @@
     {
      "why": "exit-band",
      "section": "Tools and communities the club is learning",
-     "text": "Nov 30, 2026"
+     "text": "Dec 2, 2026"
     },
     {
      "why": "exit-band",
@@ -1363,7 +1518,7 @@
      "section": "Tools and communities the club is learning"
     },
     {
-     "text": "Nov 30, 2026",
+     "text": "Dec 2, 2026",
      "zone": "exit-band",
      "section": "Tools and communities the club is learning"
     },
@@ -1422,7 +1577,7 @@
   },
   {
    "route": "/dates",
-   "bytes": 40686,
+   "bytes": 40685,
    "sections": 4,
    "prose": 15,
    "words": 204,
@@ -1827,7 +1982,7 @@
     {
      "why": "exit-band",
      "section": "How it works",
-     "text": "Nov 30, 2026"
+     "text": "Dec 2, 2026"
     },
     {
      "why": "exit-band",
@@ -1947,7 +2102,7 @@
      "section": "How it works"
     },
     {
-     "text": "Nov 30, 2026",
+     "text": "Dec 2, 2026",
      "zone": "exit-band",
      "section": "How it works"
     },
@@ -2006,7 +2161,7 @@
   },
   {
    "route": "/join",
-   "bytes": 25736,
+   "bytes": 25735,
    "sections": 6,
    "prose": 17,
    "words": 237,
@@ -2276,7 +2431,7 @@
     {
      "why": "exit-band",
      "section": "Your first one",
-     "text": "Nov 30, 2026"
+     "text": "Dec 2, 2026"
     },
     {
      "why": "exit-band",
@@ -2396,7 +2551,7 @@
      "section": "Your first one"
     },
     {
-     "text": "Nov 30, 2026",
+     "text": "Dec 2, 2026",
      "zone": "exit-band",
      "section": "Your first one"
     },
@@ -2458,15 +2613,25 @@
   },
   {
    "route": "/past",
-   "bytes": 20573,
+   "bytes": 21373,
    "sections": 1,
-   "prose": 1,
-   "words": 14,
+   "prose": 3,
+   "words": 35,
    "sentences": [
     {
      "section": "Past meetings",
      "text": "Every date on our own calendar that has finished and was not called off.",
      "words": 14
+    },
+    {
+     "section": "Past meetings",
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm.",
+     "words": 10
+    },
+    {
+     "section": "Past meetings",
+     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm.",
+     "words": 11
     }
    ],
    "notProse": [
@@ -2513,7 +2678,17 @@
     {
      "why": "fragment-under-5-words",
      "section": "Past meetings",
-     "text": "— Study session"
+     "text": "—"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Past meetings",
+     "text": "Study session"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Past meetings",
+     "text": "on the club calendar, opens in a new tab"
     },
     {
      "why": "fragment-under-5-words",
@@ -2523,7 +2698,17 @@
     {
      "why": "fragment-under-5-words",
      "section": "Past meetings",
-     "text": "— Social"
+     "text": "—"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Past meetings",
+     "text": "Social"
+    },
+    {
+     "why": "label-or-caption",
+     "section": "Past meetings",
+     "text": "on the club calendar, opens in a new tab"
     },
     {
      "why": "not-a-sentence-shape",
@@ -2603,7 +2788,7 @@
     {
      "why": "exit-band",
      "section": "Past meetings",
-     "text": "Nov 30, 2026"
+     "text": "Dec 2, 2026"
     },
     {
      "why": "exit-band",
@@ -2723,7 +2908,7 @@
      "section": "Past meetings"
     },
     {
-     "text": "Nov 30, 2026",
+     "text": "Dec 2, 2026",
      "zone": "exit-band",
      "section": "Past meetings"
     },
@@ -2773,17 +2958,17 @@
      "section": "Past meetings"
     }
    ],
-   "anchors": 12,
+   "anchors": 14,
    "bySection": {
-    "Past meetings": 1
+    "Past meetings": 3
    }
   }
  ],
  "totals": {
   "routes": 6,
-  "proseSentences": 56,
-  "proseWords": 762,
-  "nonProseBodyStrings": 332,
+  "proseSentences": 58,
+  "proseWords": 783,
+  "nonProseBodyStrings": 367,
   "chromeSentences": 144,
   "anchors": null,
   "contentSlots": 52,

@@ -187,7 +187,15 @@ export function builtFindings({ doc, pages }) {
 
   // 2. on the archive's own surface: nothing the file knows except the ratified topics.
   for (const { file, text } of surfaces) {
-    const residual = topics.reduce((s, t) => s.split(t).join(' '), text);
+    // Subtract what the surface is allowed to print: the ratified topic titles AND the gloss lines MS63 ships
+    // under them (S147). A gloss is authored copy the operator accepted, not harvest output, so a phrase in it
+    // that happens to equal an alias is a coincidence, not a leak - the archive's own "Professional societies"
+    // topic has the gloss "AMS, MAA, SIAM, IEEE and ACM: what each one is for" and the harvest record keeps
+    // "AMS, MAA, SIAM, IEEE and ACM" as an alias @measured 2026-12-02 by this gate. Subtracting the gloss too
+    // is what keeps the rule strict where it is strict (an evidence date, a channel name, a message id beside a
+    // topic) instead of noisy where it is not.
+    const printable = [...topics, ...pub.map((t) => t.gloss).filter(Boolean)];
+    const residual = printable.reduce((s, t) => s.split(t).join(' '), text);
     for (const p of priv) {
       if (residual.includes(p.needle))
         push('built-carries-a-private-string', file, `${p.what} "${p.needle}" is on the page the archive renders. A topic is what publishes; the date it came from, the channel it came from and the names it was also called are not (S088).`);
@@ -267,7 +275,10 @@ if (args.includes('--selftest')) {
     const problems = [];
     if (pub.length !== 2) problems.push(`expected 2 signed topics, got ${pub.length}`);
     for (const t of pub) {
-      if (Object.keys(t).sort().join(',') !== 'id,topic') problems.push(`a published entry carries ${Object.keys(t).sort().join(',')} - only id and topic may reach a page`);
+      // MS63 (S147) added `gloss` to the published view: it is the one line of authored copy the operator
+      // accepted for each topic, so the view is id + topic + gloss and nothing else. Evidence, aliases, notes
+      // and dates still have no route to a page.
+      if (Object.keys(t).sort().join(',') !== 'gloss,id,topic') problems.push(`a published entry carries ${Object.keys(t).sort().join(',')} - only id, topic and the signed gloss may reach a page`);
     }
     const blob = JSON.stringify(pub);
     for (const leak of ['1170391234567890123', '1356789012345678901', '2025-04-11', 'math-chat', 'infinitesimals']) {
@@ -303,6 +314,8 @@ if (args.includes('--selftest')) {
   plant('approved with no signature', (d) => { delete d.threads[0].approvedBy; }, ['approved-without-signature']);
   plant('two entries for one thread', (d) => { d.threads.push({ id: 'thr-zz0000000000', topic: 'the Nonstandard Analysis', status: 'approved', approvedBy: 'operator', approvedAt: '2026-11-20', evidence: [{ channelId: '1170391234567890123', date: '2025-01-01', messageIds: ['1356789012345678999'] }] }); }, ['duplicate-topic']);
   plant('a handle in a printed name', (d) => { d.threads[0].topic = 'What @algebra_fan said about limits'; }, ['public-field-carries-a-handle', 'username-in-file']);
+  plant('a snowflake pasted into a signed gloss', (d) => { d.threads[0].gloss = 'the walk a message id 1356789012345678901 points at'; }, ['public-field-carries-a-snowflake']);
+  plant('a link pasted into a signed gloss', (d) => { d.threads[0].gloss = 'see discord.com/channels/1170385683379126346'; }, ['public-field-carries-a-link']);
   plant('a link in a topic', (d) => { d.threads[0].topic = 'see https://discord.gg/xyz'; }, ['public-field-carries-a-link']);
   plant('a thread key nobody reviewed', (d) => { d.threads[0].snippet = 'what the model said'; }, ['unknown-thread-key']);
   plant('a topic named after a number', (d) => { d.threads[0].topic = 'the 1356789012345678901 question'; }, ['public-field-carries-a-snowflake']);

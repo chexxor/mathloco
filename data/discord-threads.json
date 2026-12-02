@@ -215,7 +215,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "why no ranked vote can satisfy a few fair conditions at once"
     },
     {
       "id": "thr-1203d8a6564b",
@@ -246,7 +247,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "operations beyond multiplication, and which of them still swap order"
     },
     {
       "id": "thr-059fc5883574",
@@ -281,7 +283,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "infinitesimals built from filters rather than assumed"
     },
     {
       "id": "thr-3754e340b656",
@@ -306,7 +309,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "how densely circles can cover points, and what they leave uncovered"
     },
     {
       "id": "thr-e692f714215c",
@@ -332,7 +336,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "the fewest unit disks that cover a given set of points exactly"
     },
     {
       "id": "thr-a1bc58e0c4c6",
@@ -367,7 +372,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "how to draw a circle when you have points on it but not its centre"
     },
     {
       "id": "thr-e4bc1b37a097",
@@ -400,7 +406,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "which real algebras let you divide, and what you give up to do it"
     },
     {
       "id": "thr-83db61f52c55",
@@ -437,7 +444,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "how long a random walk lasts when a draw is possible"
     },
     {
       "id": "thr-4aa103a01a1c",
@@ -465,7 +473,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "the counting tricks a generating function carries"
     },
     {
       "id": "thr-a05b45e85a2e",
@@ -594,7 +603,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "counting partitions with infinite products, one bit at a time"
     },
     {
       "id": "thr-6468d5ab5708",
@@ -632,7 +642,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "computation as linked edges instead of bound variables"
     },
     {
       "id": "thr-a6d6ab80e79b",
@@ -678,7 +689,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "true and false written as towers of exponentiation"
     },
     {
       "id": "thr-f1ffddadde96",
@@ -703,7 +715,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "the language the club is picking up, and the functional habits it brings"
     },
     {
       "id": "thr-55ff6dfc466d",
@@ -764,7 +777,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "a logic where a hypothesis may be used only once"
     },
     {
       "id": "thr-5c11f2d66069",
@@ -789,7 +803,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "which numbers made by repeating the same digits are prime"
     },
     {
       "id": "thr-b19cb3b3cf86",
@@ -814,7 +829,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "the one-line principle that forces a collision"
     },
     {
       "id": "thr-e104546f378f",
@@ -837,7 +853,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "where a finite polynomial and its infinite series part company"
     },
     {
       "id": "thr-8a53441cd842",
@@ -877,7 +894,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "why a flight's plotted track jumps, and how to smooth it"
     },
     {
       "id": "thr-806c421f5275",
@@ -908,7 +926,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "AMS, MAA, SIAM, IEEE and ACM: what each one is for"
     },
     {
       "id": "thr-6c0cb232483e",
@@ -934,7 +953,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "Euler's officers puzzle, and the quantum version that answers it"
     },
     {
       "id": "thr-24ee96c0982a",
@@ -959,7 +979,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "how many people at a party guarantee three who all know each other"
     },
     {
       "id": "thr-880627ed7cae",
@@ -994,7 +1015,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "the geometric series hiding inside a number like 12121212"
     },
     {
       "id": "thr-c9cdbb3ee197",
@@ -1074,7 +1096,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "the regular polygons in the complex plane, and when to use them"
     },
     {
       "id": "thr-3222b061031d",
@@ -1113,7 +1136,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "counting choices where repeats are allowed, with scoops as the picture"
     },
     {
       "id": "thr-9334f67162f2",
@@ -1145,7 +1169,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "replacing a term when its type carries a probability"
     },
     {
       "id": "thr-e6ba63d9bc53",
@@ -1210,7 +1235,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "numbers no polynomial reaches, and the branch a root takes"
     },
     {
       "id": "thr-dffcfe822dae",
@@ -1233,7 +1259,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "the type systems behind the tools that check a proof line by line"
     },
     {
       "id": "thr-623da50ceb82",
@@ -1288,7 +1315,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "what a die's faces must be, read off the sums it can roll"
     },
     {
       "id": "thr-7d340610ac6c",
@@ -1316,7 +1344,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "compilers whose correctness is proved, and F* as the tool to do it"
     },
     {
       "id": "thr-eca9ef6e08e8",
@@ -1343,7 +1372,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "drawing a dependency graph so its edges cross as little as possible"
     },
     {
       "id": "thr-056a149859af",
@@ -1378,7 +1408,8 @@
         }
       ],
       "approvedBy": "operator",
-      "approvedAt": "2026-11-20"
+      "approvedAt": "2026-11-20",
+      "gloss": "placing a graph's nodes with Voronoi cells instead of springs"
     }
   ]
 }

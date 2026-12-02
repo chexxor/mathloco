@@ -888,6 +888,12 @@
           "needle": "the dates still to come are the page of record",
           "about": "meetings that have finished",
           "source": "pages/past.astro"
+        },
+        {
+          "needle": "it met at",
+          "about": "meetings that have finished",
+          "source": "pages/past.astro, generated from venueName() and timeSpan() over each published row of data/events.json",
+          "note": "MS64 items 2 and 3 (S148, D540): the line under a finished date. The needle is the one typed word of the generated line - venue and hour come from the harvest, so a needle naming a venue would go stale with the next calendar read. The venue NAME is not a row of its own because R1's paragraph floor (a label is not a paragraph) already makes a bare venue label uncountable; it rides in this line (MS49, S128, D511)."
         }
       ]
     },
@@ -1023,8 +1029,8 @@
       "page": "/past",
       "attr": "data-surface",
       "value": "past-row",
-      "why": "A past row is a bare date and a name on one line: there is nothing to attend, nothing to sign up for, and no copy zone. R3 rules the two-zone grammar on surfaces that present an event; a finished date is not one.",
-      "trigger": "The day a past row carries a venue, a link or a photograph, it takes data-event-rail and data-event-copy and this exemption is deleted."
+      "why": "R3's two-zone rule is for a date a visitor can still act on: the rail is where the reader checks the day, the copy is where they decide. A finished date has nothing to decide, so its row is a date, a name and one generated line @measured 2026-12-02 by `npm run check:section-scope:selftest` (21 cases, 0 wrong). MS64's operator ruling (S147, S148, D540) chose the bare second line over the card, and a [data-event-card] handle cannot exist on its own: check:card-size R1b requires a [data-event-copy] zone inside every [data-event-card], and R1 requires a .rounded-card inside the handle, so the handle is the card.",
+      "trigger": "The day a past row carries a photograph or a written recap - a content zone rather than one generated line - it takes data-event-rail and data-event-copy and this exemption is deleted. The 2026-12-01 `/past` items 2 and 3 (a link and a time/place line) did NOT fire it, and the reason is written in D540: the handle the trigger names is only legal on a card the operator refused."
     }
   ]
 }

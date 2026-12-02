@@ -161,6 +161,20 @@ export const CALL_TO_ACTION = {
     pathContains: '/events/',
     says: '',
   },
+  // One **finished** date's own page on the club's own calendar instance, reached from the `/past` row that prints
+  // that date (MS64, **S148**, **D540**). The href is not a config value: it is the `url` field every published
+  // row of `data/events.json` carries, read out of the snapshot by the page itself @measured 2026-12-02 by
+  // `node -e "const d=require('./data/events.json'); …"` (both rows the page paints carry one). Like
+  // `meetup-date` and `discord-date` it is a per-date page, not a standing thing to join, so it has no `noun`
+  // (**D361**'s two tiers) and no `configKey`.
+  'calendar-event': {
+    where: 'that date’s own page on the club’s own calendar',
+    names: ['calendar', 'page'],
+    asks: ['met', 'held', 'happened', 'see', 'list', 'read', 'record'],
+    host: 'mobilizon.labradorius.com',
+    pathContains: '/events/',
+    says: '',
+  },
   // The club's public Facebook group, named by the operator and public at the URL S021/D280 records; the sentence
   // is the clause `/join` already paints for it, with that ruling behind it.
   'facebook-group': {

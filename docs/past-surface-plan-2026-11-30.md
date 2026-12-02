@@ -170,6 +170,24 @@ stack of cards you scroll". At 320 the card's copy column is **244 px** and the 
 line's second line is one line at 320 and 390. Item 2 is free and item 3 is a choice of grammar: **36 px or 260 px
 per row**, and the difference is not the time and the place, it is the date leaf the card grammar drags in.
 
+### 5.1 What actually shipped (MS64, 2026-12-02), measured on the page rather than a specimen
+
+The operator's letter of 2026-12-01 answered items 2 and 3 (**S147**, **D539**): **a row link plus a bare second
+line**, not the card. Items 2 and 3 are therefore no longer unmeasured — the shipped page *is* the measured shape:
+
+| what `/past` paints now | page height | where the 844 fold falls |
+|---|---|---|
+| date — name, the name an anchor to the date's own calendar page, then `It met at <venue>, <hour span>.` | **1,134 px @390**, 1,340 @320, 1,016 @1240 | **0 of the 2 rows** below the fold; the last row ends at **429.6 px** @measured 2026-12-02 by `node design/grill/past-row-price.mjs` (Linux native, Firefox headless) |
+| the same rows drawn as the two-zone card (the refused shape) | +224.3 px per row at 320, +240.3 at 390 | **1 of 2 rows** below the fold; projected 8-row page **2,575.8 px** @390 |
+
+Two sentences in this file said the price could not be taken because a past row carries no `[data-event-card]`
+handle. They are still true in form and now carry their limit: the handle is not an optional piece of furniture —
+`check:card-size` R1 refuses a `[data-event-card]` with no `.rounded-card` inside it and R1b refuses one with no
+`[data-event-copy]` zone, so a handle cannot be added to keep a fold rule happy without adding the card the
+operator refused. `/past` rows are measured by `past-row-price.mjs` (page height and rows above the fold) instead
+of by the card gate, and the ruling is in **D540**. Item 6's trigger in `design/section-scope.json` was rewritten
+in the same commit for the same reason: a link and a generated line do not make a row a card.
+
 ---
 
 ## 6. The two recency routes, priced

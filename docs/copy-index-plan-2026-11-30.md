@@ -2,8 +2,9 @@
 
 **Date:** 2026-11-30, written at the close of **MS57–MS61** (**S140**, **D523**–**D531**). **Status:** the
 record of what the site says today, the ownership ruling for every idea it says, and the plan for the rewrite
-rounds. Nothing in §5, §6 or §7 has shipped: the copy here is **drafted for signature**, and **D461** says a
-sentence does not reach a page until the operator signs it. The index itself — `design/copy-index.json`, its
+rounds. §6 and §7.1 have shipped (**MS63**, **MS64**, **MS65**, all closed 2026-12-02); §5 has not: its five rows
+are still **drafted for signature**, and **D461** says a sentence does not reach a page until the operator signs
+it. The index itself — `design/copy-index.json`, its
 authored half `design/copy-index/intents.json` and the gate `npm run check:copy-index` — **is** shipped, and it
 is what makes the rest of this file checkable rather than an opinion.
 
@@ -19,9 +20,9 @@ green about it. Duplication of *intent* was invisible because every detector mea
 
 | What | Command | Reading |
 |---|---|---|
-| Every body sentence the site ships | `npm run build && node design/copy-inventory.mjs` | 6 routes, **56** body sentences, **762** words, **332** non-sentence body strings, **144** exit-band sentences @measured 2026-11-30 (Linux native, Node 24.22.1) |
-| Which of those sentences belong to an idea | `node design/copy-index.mjs` then `npm run check:copy-index` | **56/56** claimed, **0** unclaimed, **0** double-claimed, **55** intents, **17** carried on more than one page, **0** sentences on a page the row does not declare @measured 2026-11-30 |
-| Whether the gate can fail | `npm run check:copy-index:selftest` | **14 cases, 0 wrong** — 13 named plantings + the shipped artifact as clean control @measured 2026-12-01 |
+| Every body sentence the site ships | `npm run build && node design/copy-inventory.mjs` | 6 routes, **58** body sentences, **783** words, **367** non-sentence body strings, **144** exit-band sentences @measured 2026-12-02 (Linux native, Node 24.22.1) |
+| Which of those sentences belong to an idea | `node design/copy-index.mjs` then `npm run check:copy-index` | **58/58** claimed, **0** unclaimed, **0** double-claimed, **57** intents, **17** carried on more than one page, **0** sentences on a page the row does not declare, label floor **18** lines / **0** unclaimed @measured 2026-12-02 |
+| Whether the gate can fail | `npm run check:copy-index:selftest` | **24 cases, 0 wrong** — 23 named plantings + the shipped artifact as clean control @measured 2026-12-02 |
 | What the data claims that no page says | `node design/copy-inventory.mjs` → `design/copy-index/inventory.json` | **52** `src/content.json` slots: **21** reach a page, **31** reach no page @measured 2026-11-30 |
 | The price of the two accepted batches | `node design/grill/copy-batch-price.mjs` (dist specimens, Firefox headless) | §6, each row stamped with its probe and date |
 | What a reader **asks** before and after the glosses | `node design/fresh-reader/pass.mjs --round=N` to run a blind pass, `node design/fresh-reader/compare-rounds.mjs --rounds=…` to read it against its control | §6.1: four passes, gloss specimen **39 / 47** questions, shipped control **61 / 53**, same-material spread **8** @measured 2026-12-01 (**S144**, **D535**) |
@@ -49,13 +50,19 @@ one edit rather than in a thread.
 
 | Page | Purpose, one line | Ideas it owns | Ideas it carries for someone else |
 |---|---|---|---|
-| `/` | the club's offer in one screen: decide whether this is the kind of thing you want | 10 | 7 |
-| `/dates` | pick a date and get to it | 10 | 8 |
-| `/chat` | see what the club is actually talking about, and get into the room | 9 | 4 |
-| `/join` | choose a way in, and know what the first one is like | 9 | 5 |
+| `/` | the club's offer in one screen: decide whether this is the kind of thing you want | 10 | 8 |
+| `/dates` | pick a date and get to it | 12 | 7 |
+| `/chat` | see what the club is actually talking about, and get into the room | 9 | 0 |
+| `/join` | choose a way in, and know what the first one is like | 9 | 7 |
 | `/past` | see that the club has a history, not just a calendar | 5 | 0 |
 | `/404` | recover: get back to the two places that hold everything | 3 | 0 |
 | `site-band` | the standing exit on every page: every way out, stated once | 9 | 0 |
+
+Both columns come from the generated index, not from typing: *owns* counts the rows whose `owner` is the page,
+*carries* counts the rows whose evidence the artifact paints on this page while the row belongs to another page,
+band rows excluded because the band is chrome on all six routes by definition @measured 2026-12-02 by
+`node design/copy-index.mjs` (Linux native, Node 24.22.1, no browser). The two `/dates` rows that moved since
+2026-11-30 are **I56** and **I57**, the label-floor declarations **MS65** added.
 
 Band copy is a page for index purposes (**D407**): one component painted on all six routes is chrome by
 definition, and treating it as a six-way duplicate would make the index report a defect that is not one. Its
@@ -122,14 +129,16 @@ and no page says it.
 | I45 | the site's four nav destinations are the club, its dates, its chat and joining | band | shipped | D407 |
 | I46 | the next meeting is at Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park | `/dates` | shipped | D515 |
 | I47 | the topic list is split into three buckets: 13 problems, 14 ideas, 4 tools and communities | `/chat` | shipped | D522 |
-| I48 | what each of the 31 chat topics means, in one line the operator signed | `/chat` | **drafted** | D521 |
-| I49 | each past row has a destination a reader can follow | `/past` | **drafted** | D520 |
-| I50 | when and where each past meeting happened | `/past` | **drafted** | D520 |
+| I48 | what each of the 31 chat topics means, in one line the operator signed | `/chat` | shipped | D521 |
+| I49 | which place each past meeting was held at | `/past` | shipped | D520 |
+| I50 | when and where each past meeting happened | `/past` | shipped | D520 |
 | I51 | how many meetings the club has held | `/past` | **missing** | D520 |
 | I52 | where the club has met, and how often it changes venue | `/past` | **missing** | D520 |
 | I53 | what to do if you cannot make a date | `/dates` | **missing** | D523 |
 | I54 | who runs the club, and whether you can talk to a person | `/join` | **missing** | D523 |
 | I55 | the club's members are its Meetup group list | `/join` | **missing** | D381 |
+| I56 | the next meeting's weekday, date and hour are printed, and the index must claim them | `/dates` | shipped | D541 |
+| I57 | every date the club lists prints its venue name and address | `/dates` | shipped | D541 |
 
 ---
 
@@ -356,18 +365,21 @@ operator ratified, so a batch is reviewable against one heading.
 | 2 — a destination per row | each past row links to the platform page the snapshot already carries in `row.url` | `data/events.json` rows carry `url` for every finished date @measured 2026-11-30 | one anchor per row; `/past` paints 1 link today, 3 with the rows linked, against the 6-destination ceiling `design/link-ceiling.mjs` holds |
 | 3 — time and place per row | `Nov 25, 2026 — Study session · 6 pm · Angel Food Bakery` | `start` and `venue{name,street,city}` are on every row @measured 2026-11-30 | measured below; the moment a row carries a venue it becomes an event card under **D518**'s R1/R1b/R2 and needs `data-event-rail` and `data-event-copy` |
 
-**The measured price.** Item 3's fold cost was unmeasured until a past row carried a `[data-event-card]` handle,
-so it was measured on **specimens** of the artifact instead of on the shipped page (**D533**): a bare second line
+**The price, taken twice: on specimens, then on the shipped page.** Before the ruling the cost could only be
+measured on specimens, because a past row carried no `[data-event-card]` handle (**D533**): a bare second line
 under the date costs **+36 px per row** at 320 and 390, the two-zone card **+260 px per row**, the card plus a
 `geo:` exit **+292 px**, and the item-2 anchor itself **0 px** @measured 2026-12-01 by
-`node design/grill/past-row-price.mjs` (Linux native, Firefox headless, 320x844 / 390x844 / 1240x1400). Read as
-rows above the fold rather than pixels: `/past`'s two rows today sit entirely above it (0 rows past the fold at
-every grilled width), and at `MAX_ROWS = 8` (@ `src/lib/event-window.mjs`) the bare line leaves **6 of 8 rows**
-above 844 while the card leaves **2** — the card's 260 px is mostly the date leaf it drags in, not the time and
-place @measured 2026-12-01 by the same probe. `check:card-size` run against the card specimen reports **0
-findings** at all four widths, so D518's R1/R1b/R2 are not the obstacle; page length is. `check:section-scope`
-against the same specimen prints the **5 unregistered `/past` paragraphs** (two hour sentences, two addresses, one
-venue name) that item 6 must register in the same commit.
+`node design/grill/past-row-price.mjs` (Linux native, Firefox headless, 320x844 / 390x844 / 1240x1400). The
+operator took the bare line (**S147**), so the same probe was re-run on the artifact as it ships
+@measured 2026-12-02: `/past` is **1,340 px at 320 / 1,134 at 390 / 1,016 at 1240**, both rows sit entirely above
+the 844 fold (the second row ends at **461.6 px** at 320 and **429.6 px** at 390), and the bare line the page now
+paints costs **0 px per row at 320 and 16 px at 390** because the venue and hour share the row's own line box.
+The refused shapes, measured against that same shipped page, are **+224.3 px per row** at 320 and **+240.3** at
+390 for the two-zone card, **+256.4** and **+272.4** with the `geo:` exit. At `MAX_ROWS = 8`
+(@ `src/lib/event-window.mjs`) the shipped line leaves all **8 of 8** rows above 844 at 320 and 390; the card
+would put the last row at **1,871.4 px**, more than a fold away. `check:card-size` run against the card specimen
+reports **0 findings** at all four widths, so D518's R1/R1b/R2 were not the obstacle; page length is, and the
+`check:section-scope` registration for those paragraphs landed in the same commit (**S148**).
 
 ---
 
@@ -387,21 +399,25 @@ MS63 shipped, so `/chat`'s 31 gloss lines are in the "outside" column:
 
 | Route | sentences the floor sees | words it sees | share of the page's body words | units outside the floor | words outside | of those, facts |
 |---|---|---|---|---|---|---|
-| `/` | 17 | 231 | 42% | 53 | 318 | 22 |
+| Route | sentences the floor sees | words it sees | share of the page's body words | units outside the floor | words outside | of those, facts |
+|---|---|---|---|---|---|---|
+| `/` | 17 | 231 | 42% | 53 | 318 | 19 |
 | `/404` | 3 | 42 | 45% | 11 | 51 | 3 |
 | `/chat` | 3 | 34 | 5% | 75 | 586 | 4 |
-| `/dates` | 15 | 204 | 60% | 33 | 136 | 19 |
+| `/dates` | 15 | 204 | 61% | 31 | 131 | 13 |
 | `/join` | 17 | 237 | 67% | 22 | 117 | 12 |
-| `/past` | 1 | 14 | 18% | 12 | 62 | 6 |
-| **all six** | **56** | **762** | **38%** | **206** | **1270** | **66** |
+| `/past` | 3 | 35 | 28% | 16 | 91 | 5 |
+| **all six** | **58** | **783** | **38%** | **208** | **1294** | **56** |
 
 A "fact" is a unit naming a when, a where, a how-many or a who; link furniture ("Skip to content", "→",
-", opens in a new tab") is counted apart so the number is not inflated by markup. **30 of those 66 fact units
+", opens in a new tab") is counted apart so the number is not inflated by markup. **26 of those 56 fact units
 are claimed by no row at all** — no needle, no declared fragment, no drafted gloss label — and grouped by the
-section they sit in they are **10 lines a reader sees as one line each**: the home page's date line and its
-"Minneapolis math club" tag, each `/dates` row's when and where (`Saturday, Dec 5 at`, `Angel Food Bakery`,
-`5327 Lyndale Avenue South, Minneapolis`, `Last checked Nov 13, 2026`), every Discord/Meetup/Facebook link
-label on every route, and the `/past` rows' dates.
+section they sit in they are **12 lines a reader sees as one line each**: the `/` hero's "— Angel Food Bakery"
+caption and its "Minneapolis math club" tag, the `View location on a map` and Meetup/Discord link labels on `/`,
+`/dates` and `/404`, each `/dates` row's venue caption (`— Angel Food Bakery`, `— Kowalski's Market`) and the
+Study-session address `5327 Lyndale Avenue South, Minneapolis`, the `/join` headings "Come to a meeting" and
+"Follow the club", and the `/past` heading and its Meetup link label. **MS65 removed the date lines and the
+venue names from that list** (§7.1): the 18 WHEN/WHERE lines the three surfaces paint are all claimed.
 
 Two things follow. First, the site's own largest reader-question family is **schedule and place** — 10, 12,
 14, 20 questions across the four blind `/chat` passes (§6.1) — and the facts that answer it are the ones the
