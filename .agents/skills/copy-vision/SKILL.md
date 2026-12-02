@@ -154,9 +154,10 @@ step red rather than forgotten:
 `npm run check:copy-index` (in `verify`, after `build`) enforces all of it. It fails a shipped body sentence on
 any built route that belongs to no intent, an idea with two owning pages, a page carrying an idea its row does
 not declare, an index row whose evidence is no longer in the artifact, an exemption with no named ruling, and
-`drafted-copy-shipped-unsigned` — copy that reached the page before the operator signed it (**D461**). Its
-selftest plants each of those and keeps the shipped artifact as the clean control @measured 2026-12-01 by
-`npm run check:copy-index:selftest` (14 cases, 0 wrong). `--report` prints the index as the artifact reads it;
+`drafted-copy-shipped-unsigned` — copy that reached the page before the operator signed it (**D461**). It also
+bounds the **label floor**: the WHEN/WHERE lines on `/`, `/dates` and `/past` must be claimed by an intent row or
+exempted by a named ruling (**D541**, **S149**). Its selftest plants each of those and keeps the shipped artifact
+as the clean control @measured 2026-12-02 by `npm run check:copy-index:selftest` (24 cases, 0 wrong). `--report` prints the index as the artifact reads it;
 `--list-rules` prints the rule names.
 
 The index is a **pointer**: it cites the sentence and the section, and `design/copy-contract.json` plus the
