@@ -240,11 +240,18 @@ if (!builtNormal) {
 }
 
 mkdirSync(OUT_DIR, { recursive: true });
+// Provenance, honestly. `head` is the commit that existed when the run STARTED, which is not the tree the run
+// built if the changes were still uncommitted (D155's class: a generated record describing a tree its own
+// `head` field does not name). `dirtyPaths` is the count of uncommitted paths at that moment, so a reader can
+// tell "measured at this commit" from "measured on this tree, committed later".
+const gitOut = (args) => spawnSync('git', args, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).stdout.trim();
 writeFileSync(join(OUT_DIR, 'report.json'), JSON.stringify({
   instrument: 'scripts/calendar-state-demo.mjs',
   generatedAt: new Date().toISOString(),
-  branch: spawnSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).stdout.trim(),
-  head: spawnSync('git', ['rev-parse', '--short', 'HEAD'], { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).stdout.trim(),
+  branch: gitOut(['rev-parse', '--abbrev-ref', 'HEAD']),
+  head: gitOut(['rev-parse', '--short', 'HEAD']),
+  headFull: gitOut(['rev-parse', 'HEAD']),
+  dirtyPaths: gitOut(['status', '--short', '--', '.']).split('\n').filter(Boolean).length,
   widths: WIDTHS, shots: NO_SHOTS ? 'none (--no-shots)' : `${WIDTHS.join(', ')} px`,
   states: results.map(stateRecord),
 }, null, 1) + '\n');
@@ -321,7 +328,7 @@ table.figs .n { text-align: right; font-variant-numeric: tabular-nums; }
 <body>
 <div class="spec">
   <h1 class="spec-h">How the calendar degrades - every state, painted</h1>
-  <p class="meta">Generated ${new Date().toISOString()} at HEAD <code>${spawnSync('git', ['rev-parse', '--short', 'HEAD'], { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).stdout.trim()}</code> by <code>npm run demo:calendar-states</code>. Each block below is the <b>actual painted markup</b> of the shipped page in that state, styled by the shipped stylesheet inlined into this file (if the fonts do not load, the boxes are the same, the faces are fallbacks). Screenshots of the same states at ${WIDTHS.join(' and ')} px are in <code>.design/calendar-degradation-shots/</code>; the machine record is <code>design/calendar-degradation/report.json</code>.</p>
+  <p class="meta">Generated ${new Date().toISOString()} at HEAD <code>${spawnSync('git', ['rev-parse', '--short', 'HEAD'], { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).stdout.trim()}</code>${gitOut(['status', '--short', '--', '.']).split('\n').filter(Boolean).length ? ` with <b>${gitOut(['status', '--short', '--', '.']).split('\n').filter(Boolean).length}</b> paths still uncommitted when the run started` : ''} by <code>npm run demo:calendar-states</code>. Each block below is the <b>actual painted markup</b> of the shipped page in that state, styled by the shipped stylesheet inlined into this file (if the fonts do not load, the boxes are the same, the faces are fallbacks). Screenshots of the same states at ${WIDTHS.join(' and ')} px are in <code>.design/calendar-degradation-shots/</code>; the machine record is <code>design/calendar-degradation/report.json</code>.</p>
   <p class="meta">Clock states need no rebuild: <code>/</code> and <code>/dates</code> compute their window at request time (ADR-0012). Data states are produced by a snapshot overlay in gitignored <code>src/content.local/</code>, exactly the mechanism <code>review:render</code> uses, and the overlay is removed and the site rebuilt before this file is written.</p>
   ${results.map((r) => `
   <section class="state">

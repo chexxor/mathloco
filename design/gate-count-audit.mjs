@@ -51,4 +51,4 @@ for (const line of src.split('\n')) {
   }
 }
 console.log(`${steps} selftest steps in the runner; ${withCount} carry a count; ${withCount - drift} match their own run; ${drift} drift; ${noLog} with no log on disk`);
-console.log('Probe, not a gate: exits 0. @measured 2026-12-02 (Linux native, Node 24.22.1): 61 steps, 40 counts, 0 drift against the 2026-12-02 deploy + browser + rig logs.');
+console.log(`Probe, not a gate: exits 0. @measured ${new Date().toISOString().slice(0, 10)} (Linux native, Node ${process.version}): ${steps} steps, ${withCount} counts, ${drift} drift, against the deploy + browser + rig logs on disk right now - the figures are read from this run, not typed, because a count written in prose here rots the moment a gate is added (pitfall: 'A selftest count in a description hard-codes a number that decays').`);

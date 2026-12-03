@@ -57,16 +57,23 @@ node scripts/calendar-state-demo.mjs --only=bad-date,no-rows,cancelled-only
 ```
 
 @measured 2026-12-03 (Linux native, Node 24.22.1, Firefox): **17 states** — **6 clock** and **11 data** —
-over **13 builds** and **102 Firefox loads**, **230.4s** of state time and **245.8s** wall, printed by the run
+over **13 builds** and **102 Firefox loads**, **190.8s** of state time and **203.7s** wall, printed by the run
 itself (`demo:calendar-states` prints its own build/load/wall totals, so the figure a doc quotes is the figure
 the instrument reports). It writes three things, all of them kept: `design/calendar-degradation/report.json`
-(the machine record, 96,834 bytes, `generatedAt 2026-12-03T11:14:27Z` at HEAD `a41c85c`),
-`design/calendar-degradation/states.html` (the demo itself, 420,691 bytes: each state's actual painted markup,
+(the machine record, 96,912 bytes, `generatedAt 2026-12-03T14:19:38.032Z`, `head 82bf221`, `headFull 82bf221f2c6a71a28e801a842e330cf47ba35ea9`, `dirtyPaths 4`),
+`design/calendar-degradation/states.html` (the demo itself, 420,750 bytes: each state's actual painted markup,
 styled by the shipped stylesheet inlined into the file), and screenshots at 1240 and 390 px into gitignored
 `.design/calendar-degradation-shots/` (102 of them). Every surface record carries its `answerBlocks` and its
 `emptiness` reading — the two fields **MS69** made auditable (**S156**, **D550**) — and this run is the one that
 regenerated them against the `/dates` markup **MS71** moved (**S160**): the lede and the venue band now sit below
 the rows, so every `/dates` fold figure below is the figure after the move.
+
+**The record now says which tree it measured.** `head` is the commit that existed when the run *started*, so a
+demo launched before its own commit stamps an older HEAD: the 2026-12-03T11:14:27Z record said `a41c85c` while
+the working tree it built already carried MS71's `/dates` order. `headFull` and `dirtyPaths` are now written with
+it @measured 2026-12-03 by `npm run demo:calendar-states`, so a reader can tell "measured at this commit" from
+"measured on this tree, committed later" — the same class as **D155**'s generated-file-lags-source rule, caught
+while writing §8's before/after pair below.
 
 **Two kinds of state, and the difference is load-bearing.** `/` and `/dates` declare `prerender = false`
 (ADR-0012, **D512**), so a frozen clock (`render-snapshot.mjs --today`) changes what they paint. `/past`, `/chat`,
@@ -154,10 +161,14 @@ What each of these proves, in one line each:
 | `/past` (cancelled-only) | nothing finished + cancelled count | answer, topics, venue, how, note, exits | 42 + 95 + 25 + 35 + 8 + 17 = 222 | 1534 | **1 of 6** | 590 | 1223 | 6 of 6 |
 
 **MS71 moved the `/dates` answer up by 100px on the phone and 68px on the desktop** @measured 2026-12-03 by
-`npm run demo:calendar-states`: the lede and the 338px venue band used to sit *above* the state, so the ring ended
-at 541–598 px @390 and the answer's last block at 1260–1317 px; with the copy below the rows the ring ends at
-441 px and the last block at 1160 px. That is the same move the operator asked for on the dated page, and it
-helps the empty page too, for the same reason: the thing the page is for comes first.
+`npm run demo:calendar-states`, read as a before/after pair out of two runs of the same instrument: the run
+whose record is `generatedAt 2026-12-03T04:53:52Z` at HEAD `6a994df` (the markup before the move) put the empty
+state's last answer block at **1260 px** @390 and its ring at **541 px**, and at this tip the same state ends at
+**1160 px** and **441 px**. On the desktop the last block moves **1007 → 939 px** @1240. The lede and the 338px
+venue band used to sit *above* the state (the dated-state figures were 1317 px and 1035 px, the ring 598 px), so
+the whole answer came after a block of copy the page had to read first; with the copy below the rows the thing the
+page is for comes first. That is the same move the operator asked for on the dated page, and it helps the empty
+page too, for the same reason.
 
 On the phone the ring is above the fold in **22 of the 24** empty readings (its box ends between 441 and 860 px,
 inside 844 except in the two `/` horizon states, where the body runs 32 words longer and the ring ends at 860 px).
