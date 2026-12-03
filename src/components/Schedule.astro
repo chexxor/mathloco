@@ -396,8 +396,13 @@ const lede = compact
         <Heading id={headingId} class="font-extrabold text-ink text-display-1">{headingText}</Heading>
       )}
       {/* D340 (2026-11-15): the compact band has no lede while it has rows, so the paragraph is conditional —
-          an empty <p> under a heading is a hole the reader pays for and `check:render` would measure. */}
-      {lede && <p class={`mt-4 leading-prose text-ink-2 font-body max-w-measure mx-auto ${compact ? 'text-lede' : 'text-body'}`}>{lede}</p>}
+          an empty <p> under a heading is a hole the reader pays for and `check:render` would measure.
+          MS71 (the operator, 2026-12-03): on `/dates` the lede moved BELOW the rows. This page is the page of
+          record for dates, and at 1240x900 the rows began at y=735 with 146 words and a 338px photo band above
+          them @measured 2026-12-03 by `node design/communication-survey.mjs` (design/communication/fold.json):
+          the answer was under the fold. The heading stays first (a page names itself, D117); the copy that
+          explains the rows now follows them, so the first screen carries the dates themselves. The compact band
+          has no lede in either state (D340, D514), so this is a `/dates` change only. */}
     </div>
 
     <div class="mt-6">
@@ -434,18 +439,9 @@ const lede = compact
           the archive could supply was books: record 0027 parked it with the trigger "a real venue shot
           exists", and the club's own frames from the 2026-11-24 meetup fire it. `npm run photos` cuts
           `src/assets/photos/venue.jpg` from the operator's frame at exactly this ratio, so `object-cover`
-          crops nothing and the box `check:space` measures is the file's own aspect. It sits between the
-          lede and the rows because the strip is about the room, and the rows are about the dates in it. */}
-      {!compact && items.length > 0 && (
-        <div data-slot="PS-2">
-          <PhotoSlot
-            slot="venue"
-            ratio="1192 / 320"
-            alt="Angel Food's cup and a handwritten sheet on the table"
-            provenance="the club’s own photograph, taken at Angel Food Bakery"
-          />
-        </div>
-      )}
+          crops nothing and the box `check:space` measures is the file's own aspect. It used to sit between the
+          lede and the rows; MS71 (2026-12-03) moved it below the rows, because the strip is about the room and
+          the rows are about the dates in it — and the dates are what this page is for. */}
 
       {!compact && items.length > 0 && (
         <>
@@ -458,14 +454,20 @@ const lede = compact
               not own, or a group whose membership disagrees with the window. */}
           <div data-series-groups>
             {groups.map((g) => (
-              <div class="mt-4" data-series-group={g.slug} data-series-count={g.rows.length} aria-labelledby={`series-${g.slug}`}>
+              <div class="mt-8" data-series-group={g.slug} data-series-count={g.rows.length} aria-labelledby={`series-${g.slug}`}>
                 {/* h2, not h3: `check:outline` refuses a heading that skips a level, and this page's only
                     heading above the rows is the h1 "Dates" (the section is labelled by it), so a series head
                     sits at the same level as "How it works". The count is deliberately OUTSIDE the heading: a
                     heading whose text carries a number is a section name that changes every time the window
                     moves, and `design/copy-contract.json` keys its row on that text (check:copy-contract R4). */}
+                {/* MS71 (the operator, 2026-12-03): the two groups' labels were `text-label` (13.3px) — smaller
+                    than the row text under them, so the head of a group read as a caption of its own content.
+                    A group head now takes the same tier as a `/chat` bucket head: `text-lede font-bold` (21.1/28),
+                    and the groups get the `mt-8` air `/chat` already uses. One rule for both grouped surfaces
+                    instead of two tiers that had to be explained. The count label stays `text-label text-ink-3`,
+                    outside the heading, for the reason check:copy-contract R4 gives. */}
                 <div class="flex flex-wrap items-baseline gap-4">
-                  <h2 id={`series-${g.slug}`} class="text-label font-semibold uppercase tracking-wide text-ink-2" data-series-heading={g.label}>
+                  <h2 id={`series-${g.slug}`} class="text-lede font-bold text-ink" data-series-heading={g.label}>
                     {g.label}
                   </h2>
                   <span class="text-label text-ink-3 tabular-nums" data-series-count-label>{g.rows.length} {g.rows.length === 1 ? 'date' : 'dates'}</span>
@@ -477,6 +479,24 @@ const lede = compact
               </div>
             ))}
           </div>
+          {/* MS71 (2026-12-03): the copy that explains the rows now comes after them. See the note on the heading
+              above: at 1240x900 the first row sat at y=735 with the lede and the venue band above it, so the
+              page's own answer was under the fold. The sentences are unchanged — only their place moved — so
+              `design/copy-index/intents.json` and `design/copy-contract.json` still own them (S141: index, then
+              page, then sentence).
+              The venue band moves with it: a 338px photograph was the largest thing between the title and the
+              dates, and the strip is about the room the dates happen in, not about the dates themselves. */}
+          {lede && <p class="mt-6 max-w-measure text-body leading-prose text-ink-2 font-body">{lede}</p>}
+          {!compact && (
+            <div data-slot="PS-2">
+              <PhotoSlot
+                slot="venue"
+                ratio="1192 / 320"
+                alt="Angel Food's cup and a handwritten sheet on the table"
+                provenance="the club’s own photograph, taken at Angel Food Bakery"
+              />
+            </div>
+          )}
           {/* D218's dated line, once for the list rather than once per row: "is this current?" is asked of the
               calendar, not of a row. The stamp is the feed's own `source.fetchedAt` (`copiedOn()`), which is
               what every published `DTSTAMP` in `/events.ics` derives from \u2014 so the page and the file a

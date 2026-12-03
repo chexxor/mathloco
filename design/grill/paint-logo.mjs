@@ -1,4 +1,7 @@
 // paint-logo.mjs — the ONE machinery for painting a colouring onto a COPY of a built page (grill rounds 21+).
+// Since S159 (2026-12-03) the built page carries no full logo drawing, so `recolourPage` builds the specimen
+// itself (see `logoSpecimen` below) rather than throwing: a round that measures the drawing measures the same
+// table and the same stylesheet, and no round has to remember which page used to paint it.
 //
 // WHY THIS FILE EXISTS. A colour round cannot price a colouring by token arithmetic alone: a 1.4-unit stroke is
 // 1.68 device px at 320, so most of its pixels are half-covered blends and a token that clears 3.0 on paper can
@@ -21,7 +24,7 @@
 //      Paint order is why `labelsFor` puts 'face' at the head of a 9-shape report: labelling it with the 8-slot
 //      table instead would print the fill's contrast under the name `ring` and shift every role onto its
 //      neighbour's numbers.
-import { LOGO_SLOTS } from '../../src/lib/logo.mjs';
+import { LOGO, LOGO_SLOTS, LOGO_COLOURS } from '../../src/lib/logo.mjs';
 
 // A token name from src/styles/global.css, or a named failure. A round that invented a colour would be pricing a
 // colouring the site cannot ship.
@@ -51,8 +54,34 @@ function shapeTags(block) {
 // has no var() that resolves, so a var() for it would paint the page ground and measure nothing. Both forms go
 // through this one function so a candidate's bytes come from the same oklch->bytes path a token's do (D485).
 const paintValue = (TOKENS) => (v) => (String(v).startsWith('oklch(') ? v : `var(--color-${tokFor(TOKENS)(v).name})`);
-export function recolourPage(html, map, fills, TOKENS) {
+// THE SURFACE SINCE 2026-12-03 (S159): the landing page no longer draws the full figure — the mark in the nav
+// is the only logo a page paints, and it is the abbreviated 24px figure. A colour round cannot price eight
+// lines on a 24px mark (the geometry probe's own arithmetic needs a box big enough to resolve viewBox units),
+// so when the page handed to `recolourPage` has no hero drawing, this function builds the SPECIMEN the round
+// measures: the whole table from src/lib/logo.mjs, at the box the hero column gave it (376 CSS px), on the
+// paper ground, inside the copy of `dist/client` the round is already writing into, so the stylesheet the
+// specimen links is the stylesheet the site ships. Same shapes, same classes, same sheet — one fewer thing a
+// round can measure wrongly.
+export function logoSpecimen(pageHtml, box = 376) {
+  const link = (pageHtml.match(/<link[^>]*href="([^"]+\.css)"/i) ?? [])[1];
+  if (!link) throw new Error('paint-logo: the built page carries no stylesheet link, so a specimen written beside it would paint unstyled');
+  const href = link.replace(/^\/+/, '');                       // relative: the specimen lives in the DIST copy
+  const shapes = LOGO.shapes.map((s) => (s.tag === 'circle'
+    ? `<circle cx="${s.cx}" cy="${s.cy}" r="${s.r}" stroke-width="${s.sw}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''} class="fill-none stroke-${LOGO_COLOURS.paper[s.slot]}" />`
+    : `<path d="${s.d}" stroke-width="${s.sw}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''} class="fill-none stroke-${LOGO_COLOURS.paper[s.slot]}" />`)).join('\n    ');
+  const dot = `<circle cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}" class="stroke-none fill-${LOGO_COLOURS.paper[LOGO.dot.slot]}" />`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>logo colour specimen</title>
+<link rel="stylesheet" href="${href}"></head>
+<body class="bg-paper"><div class="max-w-screen-xl mx-auto px-4">
+<svg data-logo="hero" width="${box}" height="${Math.round(box * LOGO.vbH / LOGO.vbW)}" viewBox="0 0 ${LOGO.vbW} ${LOGO.vbH}" role="img" aria-label="The club's logo, drawn for measurement">
+    ${shapes}
+    ${dot}
+</svg></div></body></html>`;
+}
+
+export function recolourPage(html, map, fills, TOKENS, { box = 376 } = {}) {
   const keep = isColourClass(new Set(Object.keys(TOKENS)));
+  if (!/<svg data-logo="hero"/.test(html)) html = logoSpecimen(html, box);   // S159: the page has no hero drawing
   const open = html.indexOf('<svg data-logo="hero"');
   if (open < 0) throw new Error('paint-logo: the built page carries no svg[data-logo="hero"] — the specimen cannot be planted');
   const close = html.indexOf('</svg>', open);

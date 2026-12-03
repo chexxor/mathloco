@@ -103,7 +103,11 @@ const census = shippedPages.map(({ file, route }) => {
 // The name is not one string in one file; it is eight slots in the repo plus four the repo does not own. Both
 // halves are read here rather than written into the specimen, because "what would this rename touch" is the
 // question an option ruling actually has, and a list typed from memory goes stale the day a slot moves.
-const SURFACE_FILES = ['src', 'data/events.json', 'scripts/make-social-share.mjs', 'integrations/mobilizon-cadence/series.config.mjs'];
+// The scheduler left this repo on 2026-12-03 (S158, D552) and lives in the host-local sibling workspace
+// ~/Git/mathloco-event-creation. A fresh clone cannot have that directory, so both reads below are optional:
+// textFiles() skips a missing target, and externalSlots() reports the absence instead of throwing.
+const SCHEDULER_CONFIG = '../mathloco-event-creation/series.config.mjs';
+const SURFACE_FILES = ['src', 'data/events.json', 'scripts/make-social-share.mjs', SCHEDULER_CONFIG];
 const BINARY = /\.(png|jpe?g|webp|avif|woff2?|ico|mp4|pdf)$/i;
 function textFiles(target, root, acc = []) {
   const abs = join(root, target);
@@ -135,10 +139,13 @@ function nameSurface() {
 /** The slots that carry the name but are not this site's to rename. Values read from the tree, not remembered. */
 function externalSlots() {
   const cfg = JSON.parse(readFileSync('src/config.json', 'utf8'));
-  const content = JSON.parse(readFileSync('src/content.json', 'utf8'));
   const cal = JSON.parse(readFileSync('data/events.json', 'utf8')).calendar ?? {};
-  const series = readFileSync('integrations/mobilizon-cadence/series.config.mjs', 'utf8');
-  const handle = (/groupActor:\s*"([^"]+)"/.exec(series) || [])[1] ?? null;
+  let handle = null, handleWhere = 'the scheduler workspace (~/Git/mathloco-event-creation), not on this machine @measured 2026-12-03';
+  try {
+    const series = readFileSync(SCHEDULER_CONFIG, 'utf8');
+    handle = (/groupActor:\s*"([^"]+)"/.exec(series) || [])[1] ?? null;
+    handleWhere = SCHEDULER_CONFIG;
+  } catch { /* no scheduler in this tree: the row prints the absence, not a crash */ }
   const row = (what, value, owns) => ({ what, value, owns, holdsName: String(value).toLowerCase().includes('book') });
   return [
     row('the club\u2019s Meetup group (where the sign-up is)', cfg.URLs?.meetupGroup ?? null, 'Meetup \u2014 the organizer renames it there, and the site only links'),
@@ -146,7 +153,7 @@ function externalSlots() {
     row('the share card\u2019s painted file', cfg.seo?.image ?? null, 'this repo paints it (scripts/make-social-share.mjs); the name is in the JPEG\u2019s bytes'),
     row('the calendar a subscriber sees', cal.name ?? null, 'this repo (data/events.json) feeds /events.ics; Mobilizon names its own feed'),
     row('the calendar\u2019s PRODID', cal.prodid ?? null, 'this repo, and check:ics requires it to be present'),
-    row('the Mobilizon group handle (the calendar of record)', handle, 'Mobilizon \u2014 a handle rename breaks the cadence and every existing follow'),
+    row('the Mobilizon group handle (the calendar of record)', handle, `Mobilizon \u2014 a handle rename breaks the scheduler and every existing follow; read from ${handleWhere}`),
   ];
 }
 

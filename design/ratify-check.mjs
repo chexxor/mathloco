@@ -21,7 +21,7 @@ import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 import { __unstable__loadDesignSystem } from '@tailwindcss/node';
-import { LOGO, LOGO_SLOTS, LOGO_COLOURS, LOGO_SHAPE_COUNT } from '../src/lib/logo.mjs';
+import { LOGO, LOGO_SLOTS, LOGO_COLOURS, LOGO_SHAPE_COUNT, NAV_MARK, MARK_SLOTS } from '../src/lib/logo.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..'); // this file lives in design/
 const CSS_PATH = resolve(ROOT, 'src/styles/global.css');
@@ -166,9 +166,10 @@ else if (bandRings < 4) fail(`Footer.astro has ${bandRings} band focus rings; ev
 else ok(`${bandRings} band focus rings, no accent ring on the band`);
 
 // ---------------- 1e. the drawn logo (D120): the coupling that can rot silently ----------------
-// The logo is geometry in src/lib/logo.mjs, drawn by HeroSection.astro and by the share-card
-// composer, measured by check:render and check:social. The one joint no renderer can fail loudly is the
-// slot -> class map written in HeroSection.astro: Tailwind's scanner reads RAW source text, so a computed
+// The logo is geometry in src/lib/logo.mjs, painted in a page by src/components/LogoMark.astro (the nav
+// mark, MS45) and by the share-card composer scripts/make-social-share.mjs, measured by check:render and
+// check:social. The one joint no renderer can fail loudly is the slot -> class map written in the file that
+// paints it: Tailwind's scanner reads RAW source text, so a computed
 // class name (`stroke-${token}`) generates no CSS, and check:classes / gen-token-map scan .astro but not
 // .mjs — so a class cannot live next to the colour map it comes from. Assert the two agree, here, where a
 // token retune shows up as a red line instead of an invisible hero.
@@ -177,28 +178,39 @@ else ok(`${bandRings} band focus rings, no accent ring on the band`);
 // colouring spends a different colour on each of the eight drawn shapes. Enumerating the map's own keys was
 // never the rule — the SHAPES are — and it would now under-check: two `accent-strong` slots collapse to one
 // demanded class, so a hero that painted only one of the two right-angle marks in gold would pass.
-const heroFile = readFileSync(join(ROOT, 'src/components/HeroSection.astro'), 'utf8');
-const heroStripped = stripComments(heroFile);
+// WHO PAINTS IT (S159, 2026-12-03). The full figure used to be drawn in HeroSection.astro; the operator's
+// 2026-12-03 letter took it off the landing page, and the drawing that ships in a page is the nav mark
+// (src/components/LogoMark.astro, MS45/S155/D549). The coupling this section checks is unchanged — a slot's
+// Tailwind class must be written literally in the file that paints it — only the file moved. Asserting it on
+// HeroSection.astro after the hero stopped drawing anything would be a check with no surface: it would nod
+// forever, which is the defect class D118 exists to refuse.
+const markFile = readFileSync(join(ROOT, 'src/components/LogoMark.astro'), 'utf8');
+const markStripped = stripComments(markFile);
 const cardComposer = stripComments(readFileSync(join(ROOT, 'scripts/make-social-share.mjs'), 'utf8'));
 const drawnSlots = [...LOGO.shapes.map((s) => s.slot), LOGO.dot.slot];
 if (drawnSlots.length !== LOGO_SLOTS.length || drawnSlots.some((s, i) => s !== LOGO_SLOTS[i]))
   fail(`src/lib/logo.mjs declares ${drawnSlots.length} drawn shapes (${drawnSlots.join(', ')}) but LOGO_SLOTS names ${LOGO_SLOTS.length} (${LOGO_SLOTS.join(', ')}) in that order — every painted-shape-to-declaration check in logo-geometry.mjs and scripts/check-social-card.mjs zips the two, so a mismatch pairs each painted shape with the wrong colour declaration`);
-const markClasses = [...LOGO.shapes.map((s) => [`stroke-${LOGO_COLOURS.paper[s.slot]}`, s.slot]),
+const markClasses = [...NAV_MARK.slots.filter((s) => s !== LOGO.dot.slot).map((s) => [`stroke-${LOGO_COLOURS.paper[s]}`, s]),
   [`fill-${LOGO_COLOURS.paper[LOGO.dot.slot]}`, `${LOGO.dot.slot} fill on the meeting point`]];
-const missingMarkClasses = markClasses.filter(([cls]) => !new RegExp(`['"\`]${cls}['"\`]`).test(heroStripped));
-if (missingMarkClasses.length) fail(`HeroSection.astro does not write the class for ${missingMarkClasses.map(([cls, slot]) => `${slot} -> ${cls}`).join(', ')} — the slot map in that file and LOGO_COLOURS.paper in src/lib/logo.mjs have drifted (Tailwind cannot see a computed class name, so a computed name here means the shape paints nothing)`);
-else ok(`${markClasses.length} logo classes in HeroSection.astro match LOGO_COLOURS.paper for the ${drawnSlots.length} drawn slots (${markClasses.map(([c]) => c).join(', ')})`);
+const missingMarkClasses = markClasses.filter(([cls]) => !new RegExp(`['"\`]${cls}['"\`]`).test(markStripped));
+if (missingMarkClasses.length) fail(`LogoMark.astro does not write the class for ${missingMarkClasses.map(([cls, slot]) => `${slot} -> ${cls}`).join(', ')} — the slot map in that file and LOGO_COLOURS.paper in src/lib/logo.mjs have drifted (Tailwind cannot see a computed class name, so a computed name here means the shape paints nothing)`);
+else ok(`${markClasses.length} logo classes in LogoMark.astro match LOGO_COLOURS.paper for the ${NAV_MARK.slots.length} shapes the mark draws (${markClasses.map(([c]) => c).join(', ')})`);
+// A slot that no source paints is a colour nobody can see. The far half of the equator is deliberately absent
+// from both page surfaces (the mark and the tab are the abbreviated figure), so the check is that its ABSENCE
+// is declared, not that a class exists for it.
+if (NAV_MARK.slots.includes('rear')) fail('src/lib/logo.mjs puts "rear" in NAV_MARK.slots while LogoMark.astro refuses to draw the far arc (S155, D549) — the declaration and the renderer disagree about what the mark is');
+else ok(`the mark's figure is the abbreviation the operator ruled (S155, D549): ${NAV_MARK.slots.join(', ')} — no far arc, so no dash at 24px`);
 // The card half of the same joint: it has no Tailwind, so its coupling is that the composer asks for the
 // colour BY SLOT. A leftover `logoStroke(s.role)` would silently paint both meridians the same colour —
 // exactly the claim row C gives up (D481) — and no pixel gate would call it wrong.
 if (!/logoStroke\(s\.slot\)/.test(cardComposer) || !/logoStroke\(LOGO\.dot\.slot\)/.test(cardComposer))
   fail('scripts/make-social-share.mjs asks for the logo colour by something other than SLOT (logoStroke(s.slot) / logoStroke(LOGO.dot.slot)) — on a slot-keyed table a role-keyed call hands every shape of one role the same colour and no gate sees it');
 else ok('the card composer reads LOGO_COLOURS.ink by slot, the same keying the hero uses');
-if (!/data-logo=["']hero["']/.test(heroStripped)) fail('HeroSection.astro draws no data-logo="hero" — check:render\'s logo probe would then measure nothing and the hero could go blank silently');
+if (!/data-logo=["']navMark["']/.test(markStripped)) fail('LogoMark.astro draws no data-logo="navMark" — check:render\'s logo probe would then measure nothing and the mark could go blank silently');
 else if (!/data-logo=["']card["']/.test(cardComposer)) fail('the share-card composer draws no data-logo="card" — check:social\'s shape-count check would have nothing to read');
-else ok('both surfaces opt in to the logo probe (data-logo="hero" / "card"), so both pixel gates read the same shape');
-if (/LOGO_SHAPE_COUNT/.test(heroFile) === false && !/LOGO\.shapes\.map/.test(heroStripped)) fail('HeroSection.astro does not draw LOGO.shapes — the logo has been re-typed by hand instead of read from the geometry table');
-else ok(`the hero draws the shared table (${LOGO_SHAPE_COUNT} shapes expected)`);
+else ok('both page surfaces opt in to the logo probe (data-logo="navMark" / "card"), so the pixel gates read the same shape');
+if (!/LOGO\.shapes\.filter/.test(markStripped)) fail('LogoMark.astro does not draw LOGO.shapes filtered by MARK_SLOTS — the mark has been re-typed by hand instead of read from the geometry table (D118 applied to geometry)');
+else ok(`the mark draws the shared table filtered to ${MARK_SLOTS.length} of the ${LOGO_SHAPE_COUNT} shapes (${MARK_SLOTS.join(', ')})`);
 // Photo-free by construction (D94) means no PHOTOGRAPH of the club: none exists, so a photo of strangers is
 // a false statement about who attends. It was never "no rasters" — round 10 (2026-11-02) ruled in historical
 // plates, and this check has been reporting a FAILURE against HorizonBand.astro since they shipped

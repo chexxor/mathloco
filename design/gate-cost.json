@@ -57,7 +57,6 @@
       "check:rsvp-promise:selftest": 0.16,
       "check:escapes:selftest": 0.16,
       "check:cache": 1.09,
-      "check:cadence": 1.41,
       "check:schedule-window:selftest": 0.15,
       "audit:gate": 0.73,
       "check:census-rows": 0.13,

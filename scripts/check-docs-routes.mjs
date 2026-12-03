@@ -11,9 +11,10 @@
 //
 // The rule the tree forced (measured while writing this): "exactly one row" holds for the **router**, whose
 // rows are documents. It cannot hold for `docs/howto/README.md`, which is a symptom -> runbook map, where one
-// runbook is legitimately named by up to **4** different symptoms @measured 2026-11-20 by this gate's own
+// runbook is legitimately named by up to **4** different symptoms @measured 2026-12-03 by this gate's own
 // parse (`design-round-specimen-measurement.md` 4 rows, `rendered-numbers-from-a-built-page.md` 3,
-// `pages-to-workers-migration.md` and `n8n-runtime-loop.md` 2). Demanding one row there would have been
+// `pages-to-workers-migration.md` 2 - the two rows `n8n-runtime-loop.md` held left with the scheduler on
+// 2026-12-03, **S158**). Demanding one row there would have been
 // answered by deleting the second symptom, which is the gate destroying the thing it checks. So:
 //   - the router:  **exactly one** subject row per owned document (two rows = two claims that can disagree);
 //   - the sub-indexes: **at least one** row per owned document;
@@ -111,7 +112,7 @@ function targets(cellText, dir) {
     if (HOSTLOCAL.test(raw)) { out.push({ raw, kind: 'host-local' }); continue; }
     if (/[<>*]/.test(raw)) { out.push({ raw, kind: 'pattern' }); continue; }
     // Resolve against the index's own directory first (a runbook index says `db-target-and-migrations.md`),
-    // then against the repo root (it also says `integrations/mobilizon-cadence/check.mjs`).
+    // then against the repo root (a runbook index also names files outside docs/, e.g. `design/README.md`).
     const cand = dir === '' ? [raw] : [`${dir}/${raw}`, raw];
     out.push({ raw, kind: 'path', candidates: cand });
   }

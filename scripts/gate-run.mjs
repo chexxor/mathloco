@@ -238,10 +238,10 @@ const DEPLOY = [
   // nobody has built yet, and the artifact half of it is the reason it still belongs in this set.
   { name: 'check:escapes:selftest', desc: 'the escape gate can still fail (37 fixtures: 19 plantings, 17 clean forms, 1 severity case @measured 2026-11-14 by `node scripts/check-escapes.mjs --selftest`)' },
   { name: 'check:cache', desc: 'summary-cache rules against a fake KV namespace' },
-  // The n8n integration builds an importable artifact from sources in this repo, and its rules are the same
-  // date rules `data/events.json` is checked against. It runs `--offline`: no route to the LAN instance is
-  // assumed (that is what the live form of the same command is for), and it costs 1.4s @measured 2026-11-05.
-  { name: 'check:cadence', desc: 'the Mobilizon cadence workflow: four generators, invariants, 114 tests @measured 2026-11-23 by `npm run check:cadence`, the import checker' },
+  // `check:cadence` left the set on 2026-12-03 (**MS43** step (3), **S158**, **D552**): the whole scheduler
+  // subtree moved to its own workspace, `~/Git/mathloco-event-creation`, so this repo has no scheduler source
+  // left to gate. Its own gate is `node check.mjs --offline` there - **114 tests, 114 pass, 0 fail** @measured
+  // 2026-12-03 - and a step in the deploy set cannot run a script that is not in the tree.
   // `harvest:selftest` is deleted with the harvester (MS42, S092, D471, 2026-11-23): `data/events.json` is no
   // longer written by a tool in this repo, so the four rules that step planted (never un-cancel a published
   // CANCELLED UID, venue reuse only on a byte-identical raw string, a TZID on both ends declares the hour, never

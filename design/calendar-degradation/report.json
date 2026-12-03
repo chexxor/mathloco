@@ -1,8 +1,8 @@
 {
  "instrument": "scripts/calendar-state-demo.mjs",
- "generatedAt": "2026-12-03T04:53:52.571Z",
+ "generatedAt": "2026-12-03T11:14:27.563Z",
  "branch": "staging",
- "head": "6a994df",
+ "head": "a41c85c",
  "widths": [
   1240,
   390
@@ -13,9 +13,9 @@
    "name": "real",
    "kind": "clock",
    "why": "the clock the Worker actually has: dates inside the window",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 7474,
+   "ms": 10134,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -44,7 +44,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4618
+        "height": 4541
        },
        "fold": {
         "vh": 844,
@@ -55,17 +55,17 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3191
+        "height": 3195
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710,
+        "lastCalendarBottom": 714,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -93,28 +93,28 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2976
+        "height": 3016
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1653,
+        "lastCalendarBottom": 1269,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 2377
+        "height": 2421
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1340,
+        "lastCalendarBottom": 852,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -158,11 +158,11 @@
       },
       "1240": {
        "doc": {
-        "height": 1016
+        "height": 1020
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -183,7 +183,7 @@
    "why": "the day a meeting is happening - \"tonight\" is the answer",
    "clock": "2026-12-05",
    "error": null,
-   "ms": 7257,
+   "ms": 7751,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -212,7 +212,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4558
+        "height": 4600
        },
        "fold": {
         "vh": 844,
@@ -223,17 +223,17 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3191
+        "height": 3195
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710,
+        "lastCalendarBottom": 714,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -261,11 +261,11 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2976
+        "height": 3016
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1653,
+        "lastCalendarBottom": 1269,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -278,11 +278,11 @@
       },
       "1240": {
        "doc": {
-        "height": 2377
+        "height": 2421
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1340,
+        "lastCalendarBottom": 852,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -326,11 +326,11 @@
       },
       "1240": {
        "doc": {
-        "height": 1016
+        "height": 1020
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -351,7 +351,7 @@
    "why": "the last held date still inside the window - the list has shrunk to one row",
    "clock": "2026-12-19",
    "error": null,
-   "ms": 7624,
+   "ms": 9161,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -380,7 +380,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4502
+        "height": 4544
        },
        "fold": {
         "vh": 844,
@@ -391,24 +391,24 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3137
+        "height": 3139
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
+        "lastCalendarBottom": 658,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -427,11 +427,11 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2271
+        "height": 2283
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 949,
+        "lastCalendarBottom": 536,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -444,18 +444,18 @@
       },
       "1240": {
        "doc": {
-        "height": 1953
+        "height": 1969
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 915,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -492,18 +492,18 @@
       },
       "1240": {
        "doc": {
-        "height": 1016
+        "height": 1020
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -517,7 +517,7 @@
    "why": "every date the snapshot holds is behind the visitor's clock",
    "clock": "2026-12-20",
    "error": null,
-   "ms": 7543,
+   "ms": 8915,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -555,7 +555,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4538
+        "height": 4461
        },
        "fold": {
         "vh": 844,
@@ -587,40 +587,40 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3111
+        "height": 3115
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
-        "lastStateBottom": 654,
+        "lastCalendarBottom": 658,
+        "lastStateBottom": 658,
         "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 76,
-         "y": 373,
+         "y": 377,
          "w": 512,
          "h": 217,
-         "bottom": 590
+         "bottom": 594
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 590,
+         "bottom": 594,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "exits",
-         "bottom": 654,
+         "bottom": 658,
          "aboveFold": true,
          "words": 17
         }
@@ -655,46 +655,46 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2599
+        "height": 2443
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1421,
-        "lastStateBottom": 1317,
+        "lastCalendarBottom": 1264,
+        "lastStateBottom": 1160,
         "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 325,
+         "y": 168,
          "w": 346,
          "h": 273,
-         "bottom": 598
+         "bottom": 441
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 598,
+         "bottom": 441,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 1072,
+         "bottom": 915,
          "aboveFold": false,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1197,
+         "bottom": 1040,
          "aboveFold": false,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1317,
+         "bottom": 1160,
          "aboveFold": false,
          "words": 17
         }
@@ -705,46 +705,46 @@
       },
       "1240": {
        "doc": {
-        "height": 2097
+        "height": 2000
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1140,
-        "lastStateBottom": 1035,
+        "lastCalendarBottom": 1043,
+        "lastStateBottom": 939,
         "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 269,
+         "y": 172,
          "w": 512,
          "h": 217,
-         "bottom": 485
+         "bottom": 389
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 485,
+         "bottom": 389,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 875,
+         "bottom": 778,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 971,
+         "bottom": 875,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1035,
+         "bottom": 939,
          "aboveFold": true,
          "words": 17
         }
@@ -786,11 +786,11 @@
       },
       "1240": {
        "doc": {
-        "height": 1016
+        "height": 1020
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -811,7 +811,7 @@
    "why": "every held date is more than 8 weeks ahead of the clock",
    "clock": "2026-09-11",
    "error": null,
-   "ms": 7406,
+   "ms": 8689,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -850,7 +850,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4711
+        "height": 4634
        },
        "fold": {
         "vh": 844,
@@ -882,40 +882,40 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3228
+        "height": 3232
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 746,
-        "lastStateBottom": 746,
+        "lastCalendarBottom": 750,
+        "lastStateBottom": 750,
         "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 76,
-         "y": 373,
+         "y": 377,
          "w": 512,
          "h": 309,
-         "bottom": 682
+         "bottom": 686
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 682,
+         "bottom": 686,
          "aboveFold": true,
          "words": 74
         },
         {
          "block": "exits",
-         "bottom": 746,
+         "bottom": 750,
          "aboveFold": true,
          "words": 17
         }
@@ -951,46 +951,46 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2748
+        "height": 2591
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1570,
-        "lastStateBottom": 1465,
+        "lastCalendarBottom": 1413,
+        "lastStateBottom": 1309,
         "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 325,
+         "y": 168,
          "w": 346,
          "h": 422,
-         "bottom": 747
+         "bottom": 590
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 747,
+         "bottom": 590,
          "aboveFold": true,
          "words": 74
         },
         {
          "block": "topics",
-         "bottom": 1221,
+         "bottom": 1064,
          "aboveFold": false,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1345,
+         "bottom": 1189,
          "aboveFold": false,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1465,
+         "bottom": 1309,
          "aboveFold": false,
          "words": 17
         }
@@ -1001,51 +1001,51 @@
       },
       "1240": {
        "doc": {
-        "height": 2189
+        "height": 2093
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1232,
-        "lastStateBottom": 1128,
+        "lastCalendarBottom": 1136,
+        "lastStateBottom": 1031,
         "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 269,
+         "y": 172,
          "w": 512,
          "h": 309,
-         "bottom": 578
+         "bottom": 481
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 578,
+         "bottom": 481,
          "aboveFold": true,
          "words": 74
         },
         {
          "block": "topics",
-         "bottom": 967,
+         "bottom": 871,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1064,
+         "bottom": 967,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1128,
+         "bottom": 1031,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1082,11 +1082,11 @@
       },
       "1240": {
        "doc": {
-        "height": 1016
+        "height": 1020
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -1107,7 +1107,7 @@
    "why": "no held date has finished yet, so /past has nothing to list",
    "clock": "2026-11-07",
    "error": null,
-   "ms": 7938,
+   "ms": 8911,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -1136,7 +1136,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4618
+        "height": 4541
        },
        "fold": {
         "vh": 844,
@@ -1147,24 +1147,24 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3193
+        "height": 3195
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710,
+        "lastCalendarBottom": 714,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1187,11 +1187,11 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 3657
+        "height": 3697
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 2334,
+        "lastCalendarBottom": 1950,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -1204,18 +1204,18 @@
       },
       "1240": {
        "doc": {
-        "height": 2777
+        "height": 2821
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1740,
+        "lastCalendarBottom": 1253,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1252,11 +1252,11 @@
       },
       "1240": {
        "doc": {
-        "height": 1016
+        "height": 1020
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -1275,9 +1275,9 @@
    "name": "no-rows",
    "kind": "data",
    "why": "the publisher wrote a snapshot with zero events",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 13361,
+   "ms": 15894,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -1315,7 +1315,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4382
+        "height": 4365
        },
        "fold": {
         "vh": 844,
@@ -1353,34 +1353,34 @@
       },
       "1240": {
        "doc": {
-        "height": 3043
+        "height": 3047
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
-        "lastStateBottom": 654,
+        "lastCalendarBottom": 658,
+        "lastStateBottom": 658,
         "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 76,
-         "y": 373,
+         "y": 377,
          "w": 512,
          "h": 217,
-         "bottom": 590
+         "bottom": 594
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 590,
+         "bottom": 594,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "exits",
-         "bottom": 654,
+         "bottom": 658,
          "aboveFold": true,
          "words": 17
         }
@@ -1415,101 +1415,101 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2543
+        "height": 2443
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1365,
-        "lastStateBottom": 1260,
+        "lastCalendarBottom": 1264,
+        "lastStateBottom": 1160,
         "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 269,
+         "y": 168,
          "w": 346,
          "h": 273,
-         "bottom": 541
+         "bottom": 441
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 541,
+         "bottom": 441,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 1016,
+         "bottom": 915,
          "aboveFold": false,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1140,
+         "bottom": 1040,
          "aboveFold": false,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1260,
+         "bottom": 1160,
          "aboveFold": false,
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 2069
+        "height": 2000
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1111,
-        "lastStateBottom": 1007,
+        "lastCalendarBottom": 1043,
+        "lastStateBottom": 939,
         "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 240,
+         "y": 172,
          "w": 512,
          "h": 217,
-         "bottom": 457
+         "bottom": 389
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 457,
+         "bottom": 389,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 847,
+         "bottom": 778,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 943,
+         "bottom": 875,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1007,
+         "bottom": 939,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1590,58 +1590,58 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
@@ -1658,9 +1658,9 @@
    "name": "cancelled-only",
    "kind": "data",
    "why": "every row in the snapshot was announced cancelled",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 14568,
+   "ms": 16599,
    "feed": {
     "vevents": 7,
     "cancelled": 7
@@ -1698,7 +1698,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4479
+        "height": 4461
        },
        "fold": {
         "vh": 844,
@@ -1736,34 +1736,34 @@
       },
       "1240": {
        "doc": {
-        "height": 3111
+        "height": 3115
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
-        "lastStateBottom": 654,
+        "lastCalendarBottom": 658,
+        "lastStateBottom": 658,
         "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 76,
-         "y": 373,
+         "y": 377,
          "w": 512,
          "h": 217,
-         "bottom": 590
+         "bottom": 594
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 590,
+         "bottom": 594,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "exits",
-         "bottom": 654,
+         "bottom": 658,
          "aboveFold": true,
          "words": 17
         }
@@ -1798,96 +1798,96 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2599
+        "height": 2443
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1421,
-        "lastStateBottom": 1317,
+        "lastCalendarBottom": 1264,
+        "lastStateBottom": 1160,
         "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 325,
+         "y": 168,
          "w": 346,
          "h": 273,
-         "bottom": 598
+         "bottom": 441
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 598,
+         "bottom": 441,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 1072,
+         "bottom": 915,
          "aboveFold": false,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1197,
+         "bottom": 1040,
          "aboveFold": false,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1317,
+         "bottom": 1160,
          "aboveFold": false,
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 2097
+        "height": 2000
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1140,
-        "lastStateBottom": 1035,
+        "lastCalendarBottom": 1043,
+        "lastStateBottom": 939,
         "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 269,
+         "y": 172,
          "w": 512,
          "h": 217,
-         "bottom": 485
+         "bottom": 389
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 485,
+         "bottom": 389,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 875,
+         "bottom": 778,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 971,
+         "bottom": 875,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1035,
+         "bottom": 939,
          "aboveFold": true,
          "words": 17
         }
@@ -1980,64 +1980,64 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1903
+        "height": 1907
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1283,
-        "lastStateBottom": 1219,
+        "lastCalendarBottom": 1287,
+        "lastStateBottom": 1223,
         "blocksAboveFold": 6
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "note",
-         "bottom": 1155,
+         "bottom": 1159,
          "aboveFold": true,
          "words": 8
         },
         {
          "block": "exits",
-         "bottom": 1219,
+         "bottom": 1223,
          "aboveFold": true,
          "words": 17
         }
@@ -2054,9 +2054,9 @@
    "name": "one-row",
    "kind": "data",
    "why": "exactly one date, no stack to show",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 12750,
+   "ms": 14812,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -2076,16 +2076,16 @@
      "rows": 0,
      "pastRows": 0,
      "dates": [
-      "2026-12-05"
+      "2026-12-06"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-05",
+     "navChip": "2026-12-06",
      "browser": {
       "390": {
        "doc": {
-        "height": 4446
+        "height": 4488
        },
        "fold": {
         "vh": 844,
@@ -2096,17 +2096,17 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3107
+        "height": 3111
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
+        "lastCalendarBottom": 658,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -2123,20 +2123,20 @@
      "rows": 1,
      "pastRows": 0,
      "dates": [
-      "2026-12-05"
+      "2026-12-06"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-05",
+     "navChip": "2026-12-06",
      "browser": {
       "390": {
        "doc": {
-        "height": 2215
+        "height": 2227
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 892,
+        "lastCalendarBottom": 536,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -2149,18 +2149,18 @@
       },
       "1240": {
        "doc": {
-        "height": 1925
+        "height": 1941
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 887,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2187,7 +2187,7 @@
       "exits"
      ],
      "emptiness": null,
-     "navChip": "2026-12-05",
+     "navChip": "2026-12-06",
      "browser": {
       "390": {
        "doc": {
@@ -2241,58 +2241,58 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
@@ -2309,9 +2309,9 @@
    "name": "over-cap",
    "kind": "data",
    "why": "more open dates than MAX_ROWS (8) can print, all inside the horizon",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 13527,
+   "ms": 15989,
    "feed": {
     "vevents": 10,
     "cancelled": 0
@@ -2331,16 +2331,16 @@
      "rows": 0,
      "pastRows": 0,
      "dates": [
-      "2026-12-04"
+      "2026-12-05"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-04",
+     "navChip": "2026-12-05",
      "browser": {
       "390": {
        "doc": {
-        "height": 4702
+        "height": 4685
        },
        "fold": {
         "vh": 844,
@@ -2357,11 +2357,11 @@
       },
       "1240": {
        "doc": {
-        "height": 3248
+        "height": 3252
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710,
+        "lastCalendarBottom": 714,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -2378,44 +2378,27 @@
      "rows": 8,
      "pastRows": 0,
      "dates": [
-      "2026-12-04",
-      "2026-12-07",
-      "2026-12-10",
-      "2026-12-13",
-      "2026-12-16",
-      "2026-12-19",
-      "2026-12-22",
-      "2026-12-25"
+      "2026-12-05",
+      "2026-12-08",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-17",
+      "2026-12-20",
+      "2026-12-23",
+      "2026-12-26"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-04",
+     "navChip": "2026-12-05",
      "browser": {
       "390": {
        "doc": {
-        "height": 4802
+        "height": 4786
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 3415,
-        "lastStateBottom": null,
-        "blocksAboveFold": 0
-       },
-       "noticesAboveFold": 0,
-       "noticeBoxes": [],
-       "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
-       "probeErrors": [],
-       "error": null
-      },
-      "1240": {
-       "doc": {
-        "height": 3446
-       },
-       "fold": {
-        "vh": 1400,
-        "lastCalendarBottom": 2373,
+        "lastCalendarBottom": 2919,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -2423,6 +2406,23 @@
        "noticeBoxes": [],
        "answerBlocks": [],
        "faces": "loaded,loading,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3462
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 1801,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2449,7 +2449,7 @@
       "exits"
      ],
      "emptiness": null,
-     "navChip": "2026-12-04",
+     "navChip": "2026-12-05",
      "browser": {
       "390": {
        "doc": {
@@ -2509,52 +2509,52 @@
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
@@ -2571,9 +2571,9 @@
    "name": "far-out",
    "kind": "data",
    "why": "every date is beyond the 8-week horizon - the window is empty while the calendar is not",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 13229,
+   "ms": 16145,
    "feed": {
     "vevents": 3,
     "cancelled": 0
@@ -2612,7 +2612,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4623
+        "height": 4606
        },
        "fold": {
         "vh": 844,
@@ -2650,34 +2650,34 @@
       },
       "1240": {
        "doc": {
-        "height": 3200
+        "height": 3204
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 746,
-        "lastStateBottom": 746,
+        "lastCalendarBottom": 750,
+        "lastStateBottom": 750,
         "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 76,
-         "y": 373,
+         "y": 377,
          "w": 512,
          "h": 309,
-         "bottom": 682
+         "bottom": 686
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 682,
+         "bottom": 686,
          "aboveFold": true,
          "words": 74
         },
         {
          "block": "exits",
-         "bottom": 746,
+         "bottom": 750,
          "aboveFold": true,
          "words": 17
         }
@@ -2713,46 +2713,46 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2720
+        "height": 2591
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1542,
-        "lastStateBottom": 1437,
+        "lastCalendarBottom": 1413,
+        "lastStateBottom": 1309,
         "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 297,
+         "y": 168,
          "w": 346,
          "h": 422,
-         "bottom": 718
+         "bottom": 590
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 718,
+         "bottom": 590,
          "aboveFold": true,
          "words": 74
         },
         {
          "block": "topics",
-         "bottom": 1193,
+         "bottom": 1064,
          "aboveFold": false,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1317,
+         "bottom": 1189,
          "aboveFold": false,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1437,
+         "bottom": 1309,
          "aboveFold": false,
          "words": 17
         }
@@ -2763,51 +2763,51 @@
       },
       "1240": {
        "doc": {
-        "height": 2189
+        "height": 2093
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1232,
-        "lastStateBottom": 1128,
+        "lastCalendarBottom": 1136,
+        "lastStateBottom": 1031,
         "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 269,
+         "y": 172,
          "w": 512,
          "h": 309,
-         "bottom": 578
+         "bottom": 481
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 578,
+         "bottom": 481,
          "aboveFold": true,
          "words": 74
         },
         {
          "block": "topics",
-         "bottom": 967,
+         "bottom": 871,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1064,
+         "bottom": 967,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1128,
+         "bottom": 1031,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2888,63 +2888,63 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2956,9 +2956,9 @@
    "name": "no-venue",
    "kind": "data",
    "why": "a live row the organizer posted without a place",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 12499,
+   "ms": 16019,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -2978,16 +2978,16 @@
      "rows": 0,
      "pastRows": 0,
      "dates": [
-      "2026-12-06"
+      "2026-12-07"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-06",
+     "navChip": "2026-12-07",
      "browser": {
       "390": {
        "doc": {
-        "height": 4389
+        "height": 4312
        },
        "fold": {
         "vh": 844,
@@ -2998,24 +2998,24 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3067
+        "height": 3052
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 537,
+        "lastCalendarBottom": 541,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3025,44 +3025,44 @@
      "rows": 1,
      "pastRows": 0,
      "dates": [
-      "2026-12-06"
+      "2026-12-07"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-06",
+     "navChip": "2026-12-07",
      "browser": {
       "390": {
        "doc": {
-        "height": 2099
+        "height": 2111
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 776,
+        "lastCalendarBottom": 420,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1868
+        "height": 1884
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 831,
+        "lastCalendarBottom": 344,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3089,7 +3089,7 @@
       "exits"
      ],
      "emptiness": null,
-     "navChip": "2026-12-06",
+     "navChip": "2026-12-07",
      "browser": {
       "390": {
        "doc": {
@@ -3149,52 +3149,52 @@
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
@@ -3211,9 +3211,9 @@
    "name": "no-time",
    "kind": "data",
    "why": "a live row whose hour the organizer has not settled",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 14310,
+   "ms": 16124,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -3233,16 +3233,16 @@
      "rows": 0,
      "pastRows": 0,
      "dates": [
-      "2026-12-06"
+      "2026-12-07"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-06",
+     "navChip": "2026-12-07",
      "browser": {
       "390": {
        "doc": {
-        "height": 4465
+        "height": 4388
        },
        "fold": {
         "vh": 844,
@@ -3253,24 +3253,24 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3068
+        "height": 3071
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
+        "lastCalendarBottom": 658,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3280,20 +3280,20 @@
      "rows": 1,
      "pastRows": 0,
      "dates": [
-      "2026-12-06"
+      "2026-12-07"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-06",
+     "navChip": "2026-12-07",
      "browser": {
       "390": {
        "doc": {
-        "height": 2187
+        "height": 2199
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 864,
+        "lastCalendarBottom": 536,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -3306,11 +3306,11 @@
       },
       "1240": {
        "doc": {
-        "height": 1925
+        "height": 1941
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 887,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -3344,7 +3344,7 @@
       "exits"
      ],
      "emptiness": null,
-     "navChip": "2026-12-06",
+     "navChip": "2026-12-07",
      "browser": {
       "390": {
        "doc": {
@@ -3398,58 +3398,58 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
@@ -3466,9 +3466,9 @@
    "name": "no-date",
    "kind": "data",
    "why": "a live row with no start at all",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 16187,
+   "ms": 16346,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -3506,7 +3506,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4442
+        "height": 4365
        },
        "fold": {
         "vh": 844,
@@ -3538,45 +3538,45 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3045
+        "height": 3047
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
-        "lastStateBottom": 654,
+        "lastCalendarBottom": 658,
+        "lastStateBottom": 658,
         "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 76,
-         "y": 373,
+         "y": 377,
          "w": 512,
          "h": 217,
-         "bottom": 590
+         "bottom": 594
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 590,
+         "bottom": 594,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "exits",
-         "bottom": 654,
+         "bottom": 658,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3606,101 +3606,101 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2543
+        "height": 2443
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1365,
-        "lastStateBottom": 1260,
+        "lastCalendarBottom": 1264,
+        "lastStateBottom": 1160,
         "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 269,
+         "y": 168,
          "w": 346,
          "h": 273,
-         "bottom": 541
+         "bottom": 441
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 541,
+         "bottom": 441,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 1016,
+         "bottom": 915,
          "aboveFold": false,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1140,
+         "bottom": 1040,
          "aboveFold": false,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1260,
+         "bottom": 1160,
          "aboveFold": false,
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 2069
+        "height": 2000
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1111,
-        "lastStateBottom": 1007,
+        "lastCalendarBottom": 1043,
+        "lastStateBottom": 939,
         "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 240,
+         "y": 172,
          "w": 512,
          "h": 217,
-         "bottom": 457
+         "bottom": 389
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 457,
+         "bottom": 389,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 847,
+         "bottom": 778,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 943,
+         "bottom": 875,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1007,
+         "bottom": 939,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3781,63 +3781,63 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3849,9 +3849,9 @@
    "name": "bad-date",
    "kind": "data",
    "why": "a row whose date is shaped like a date but is not one (2026-13-45)",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 16725,
+   "ms": 16957,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -3889,7 +3889,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4442
+        "height": 4365
        },
        "fold": {
         "vh": 844,
@@ -3921,45 +3921,45 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3043
+        "height": 3049
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
-        "lastStateBottom": 654,
+        "lastCalendarBottom": 658,
+        "lastStateBottom": 658,
         "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 76,
-         "y": 373,
+         "y": 377,
          "w": 512,
          "h": 217,
-         "bottom": 590
+         "bottom": 594
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 590,
+         "bottom": 594,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "exits",
-         "bottom": 654,
+         "bottom": 658,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3989,101 +3989,101 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2543
+        "height": 2443
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1365,
-        "lastStateBottom": 1260,
+        "lastCalendarBottom": 1264,
+        "lastStateBottom": 1160,
         "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 269,
+         "y": 168,
          "w": 346,
          "h": 273,
-         "bottom": 541
+         "bottom": 441
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 541,
+         "bottom": 441,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 1016,
+         "bottom": 915,
          "aboveFold": false,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 1140,
+         "bottom": 1040,
          "aboveFold": false,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1260,
+         "bottom": 1160,
          "aboveFold": false,
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 2069
+        "height": 2000
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1111,
-        "lastStateBottom": 1007,
+        "lastCalendarBottom": 1043,
+        "lastStateBottom": 939,
         "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 240,
+         "y": 172,
          "w": 512,
          "h": 217,
-         "bottom": 457
+         "bottom": 389
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 457,
+         "bottom": 389,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 847,
+         "bottom": 778,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 943,
+         "bottom": 875,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "exits",
-         "bottom": 1007,
+         "bottom": 939,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -4164,63 +4164,63 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -4232,9 +4232,9 @@
    "name": "no-url",
    "kind": "data",
    "why": "a live row with no destination page on the club calendar",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 14947,
+   "ms": 15121,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -4254,16 +4254,16 @@
      "rows": 0,
      "pastRows": 0,
      "dates": [
-      "2026-12-07"
+      "2026-12-08"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-07",
+     "navChip": "2026-12-08",
      "browser": {
       "390": {
        "doc": {
-        "height": 4446
+        "height": 4488
        },
        "fold": {
         "vh": 844,
@@ -4274,17 +4274,17 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3107
+        "height": 3111
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654,
+        "lastCalendarBottom": 658,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -4301,20 +4301,20 @@
      "rows": 1,
      "pastRows": 0,
      "dates": [
-      "2026-12-07"
+      "2026-12-08"
      ],
      "notices": [],
      "answerBlocks": [],
      "emptiness": null,
-     "navChip": "2026-12-07",
+     "navChip": "2026-12-08",
      "browser": {
       "390": {
        "doc": {
-        "height": 2215
+        "height": 2227
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 892,
+        "lastCalendarBottom": 536,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -4327,18 +4327,18 @@
       },
       "1240": {
        "doc": {
-        "height": 1925
+        "height": 1941
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 887,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -4365,7 +4365,7 @@
       "exits"
      ],
      "emptiness": null,
-     "navChip": "2026-12-07",
+     "navChip": "2026-12-08",
      "browser": {
       "390": {
        "doc": {
@@ -4425,52 +4425,52 @@
       },
       "1240": {
        "doc": {
-        "height": 1859
+        "height": 1863
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1239,
-        "lastStateBottom": 1175,
+        "lastCalendarBottom": 1243,
+        "lastStateBottom": 1179,
         "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 182,
-         "y": 284,
+         "y": 288,
          "w": 512,
          "h": 217,
-         "bottom": 500
+         "bottom": 504
         }
        ],
        "answerBlocks": [
         {
          "block": "answer",
-         "bottom": 500,
+         "bottom": 504,
          "aboveFold": true,
          "words": 42
         },
         {
          "block": "topics",
-         "bottom": 890,
+         "bottom": 894,
          "aboveFold": true,
          "words": 95
         },
         {
          "block": "venue",
-         "bottom": 986,
+         "bottom": 990,
          "aboveFold": true,
          "words": 25
         },
         {
          "block": "how",
-         "bottom": 1111,
+         "bottom": 1115,
          "aboveFold": true,
          "words": 35
         },
         {
          "block": "exits",
-         "bottom": 1175,
+         "bottom": 1179,
          "aboveFold": true,
          "words": 17
         }
@@ -4487,9 +4487,9 @@
    "name": "stale-read",
    "kind": "data",
    "why": "the snapshot was last read 60 days ago",
-   "clock": "2026-12-02",
+   "clock": "2026-12-03",
    "error": null,
-   "ms": 14552,
+   "ms": 16850,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -4518,7 +4518,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4558
+        "height": 4541
        },
        "fold": {
         "vh": 844,
@@ -4535,11 +4535,11 @@
       },
       "1240": {
        "doc": {
-        "height": 3191
+        "height": 3195
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710,
+        "lastCalendarBottom": 714,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -4567,11 +4567,11 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 2976
+        "height": 3016
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1653,
+        "lastCalendarBottom": 1269,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -4584,11 +4584,11 @@
       },
       "1240": {
        "doc": {
-        "height": 2377
+        "height": 2421
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1340,
+        "lastCalendarBottom": 852,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },
@@ -4626,17 +4626,17 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1016
+        "height": 1020
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396,
+        "lastCalendarBottom": 400,
         "lastStateBottom": null,
         "blocksAboveFold": 0
        },

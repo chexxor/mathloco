@@ -57,14 +57,16 @@ node scripts/calendar-state-demo.mjs --only=bad-date,no-rows,cancelled-only
 ```
 
 @measured 2026-12-03 (Linux native, Node 24.22.1, Firefox): **17 states** — **6 clock** and **11 data** —
-over **13 builds** and **102 Firefox loads**, **201.9s** of state time and **216.9s** wall, printed by the run
+over **13 builds** and **102 Firefox loads**, **230.4s** of state time and **245.8s** wall, printed by the run
 itself (`demo:calendar-states` prints its own build/load/wall totals, so the figure a doc quotes is the figure
 the instrument reports). It writes three things, all of them kept: `design/calendar-degradation/report.json`
-(the machine record, 96,865 bytes, `generatedAt 2026-12-03T04:53:52Z` at HEAD `6a994df`),
-`design/calendar-degradation/states.html` (the demo itself, 451,486 bytes: each state's actual painted markup,
+(the machine record, 96,834 bytes, `generatedAt 2026-12-03T11:14:27Z` at HEAD `a41c85c`),
+`design/calendar-degradation/states.html` (the demo itself, 420,691 bytes: each state's actual painted markup,
 styled by the shipped stylesheet inlined into the file), and screenshots at 1240 and 390 px into gitignored
-`.design/calendar-degradation-shots/` (102 of them). The record grew by 36,890 bytes because every surface now
-also carries its `answerBlocks` and its `emptiness` reading — the two fields MS69 made auditable.
+`.design/calendar-degradation-shots/` (102 of them). Every surface record carries its `answerBlocks` and its
+`emptiness` reading — the two fields **MS69** made auditable (**S156**, **D550**) — and this run is the one that
+regenerated them against the `/dates` markup **MS71** moved (**S160**): the lede and the venue band now sit below
+the rows, so every `/dates` fold figure below is the figure after the move.
 
 **Two kinds of state, and the difference is load-bearing.** `/` and `/dates` declare `prerender = false`
 (ADR-0012, **D512**), so a frozen clock (`render-snapshot.mjs --today`) changes what they paint. `/past`, `/chat`,
@@ -87,23 +89,23 @@ Feed counts are VEVENTs in `/events.ics`, and how many of them carry `STATUS:CAN
 
 | state | kind | clock | `/` | `/dates` | `/past` | `/events.ics` |
 |---|---|---|---|---|---|---|
-| `real` | clock | 2026-12-02 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `real` | clock | 2026-12-03 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `meeting-day` | clock | 2026-12-05 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `last-open` | clock | 2026-12-19 | hero card dated 2026-12-19 | 1 row | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `day-after` | clock | 2026-12-20 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `beyond-window` | clock | 2026-09-11 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `young` | clock | 2026-11-07 | hero card dated 2026-11-21 | 5 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
-| `no-rows` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
-| `cancelled-only` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 6 blocks (answer, topics, venue, how, note, exits) | 7 VEVENT, 7 CANCELLED |
-| `one-row` | data | 2026-12-02 | hero card dated 2026-12-05 | 1 row | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
-| `over-cap` | data | 2026-12-02 | hero card dated 2026-12-04 | 8 rows, plus the line "It lists at most 8 dates, and 2 more are inside that window." | answer: 5 blocks (answer, topics, venue, how, exits) | 10 VEVENT |
-| `far-out` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 3 VEVENT |
-| `no-venue` | data | 2026-12-02 | hero prints date and time, no venue, the two group exits in its place | 1 row, venue line absent | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
-| `no-time` | data | 2026-12-02 | hero prints "Sunday, Dec 6 at time not set", venue still named | 1 row, same wording | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
-| `no-date` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
-| `bad-date` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
-| `no-url` | data | 2026-12-02 | hero card dated 2026-12-07 | 1 row, no destination-page link, venue and `geo:` exit still painted | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
-| `stale-read` | data | 2026-12-02 | hero card dated 2026-12-05 | 3 rows, provenance line reads "Last checked Oct 3, 2026" | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `no-rows` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
+| `cancelled-only` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 6 blocks (answer, topics, venue, how, note, exits) | 7 VEVENT, 7 CANCELLED |
+| `one-row` | data | 2026-12-03 | hero card dated 2026-12-06 | 1 row | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
+| `over-cap` | data | 2026-12-03 | hero card dated 2026-12-05 | 8 rows, plus the line "It lists at most 8 dates, and 2 more are inside that window." | answer: 5 blocks (answer, topics, venue, how, exits) | 10 VEVENT |
+| `far-out` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 3 VEVENT |
+| `no-venue` | data | 2026-12-03 | hero prints date and time, no venue, the two group exits in its place | 1 row, venue line absent | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
+| `no-time` | data | 2026-12-03 | hero prints "Monday, Dec 7 at time not set", venue still named | 1 row, same wording | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
+| `no-date` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
+| `bad-date` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
+| `no-url` | data | 2026-12-03 | hero card dated 2026-12-08 | 1 row, no destination-page link, venue and `geo:` exit still painted | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
+| `stale-read` | data | 2026-12-03 | hero card dated 2026-12-05 | 3 rows, provenance line reads "Last checked Oct 3, 2026" | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 
 What each of these proves, in one line each:
 
@@ -144,14 +146,20 @@ What each of these proves, in one line each:
 
 | surface | state | blocks, in paint order | words | last block bottom @390 | blocks above the 844 fold @390 | ring box bottom @390 | last block bottom @1240 | blocks above the 1400 fold @1240 |
 |---|---|---|---|---|---|---|---|---|
-| `/` | no date at all | answer, exits | 42 + 17 = 59 | 831 | 2 of 2 | 711 | 654 | 2 of 2 |
-| `/` | date past the horizon | answer, exits | 42 + 32 + 17 = 91 | 980 | **0 of 2** | 860 | 746 | 2 of 2 |
-| `/dates` | no date at all | answer, topics, venue, exits | 42 + 95 + 25 + 17 = 179 | 1260–1317 | **1 of 4** | 541–598 | 1007–1035 | 4 of 4 |
-| `/dates` | date past the horizon | answer, topics, venue, exits | 42 + 32 + 95 + 25 + 17 = 211 | 1437–1465 | **1 of 4** | 718–747 | 1128 | 4 of 4 |
-| `/past` | nothing finished | answer, topics, venue, how, exits | 42 + 95 + 25 + 35 + 17 = 214 | 1462 | **1 of 5** | 590 | 1175 | 5 of 5 |
-| `/past` (cancelled-only) | nothing finished + cancelled count | answer, topics, venue, how, note, exits | 42 + 95 + 25 + 35 + 8 + 17 = 222 | 1534 | **1 of 6** | 590 | 1219 | 6 of 6 |
+| `/` | no date at all | answer, exits | 42 + 17 = 59 | 831 | 2 of 2 | 711 | 658 | 2 of 2 |
+| `/` | date past the horizon | answer, exits | 42 + 32 + 17 = 91 | 980 | **0 of 2** | 860 | 750 | 2 of 2 |
+| `/dates` | no date at all | answer, topics, venue, exits | 42 + 95 + 25 + 17 = 179 | 1160 | **1 of 4** | 441 | 939 | 4 of 4 |
+| `/dates` | date past the horizon | answer, topics, venue, exits | 42 + 32 + 95 + 25 + 17 = 211 | 1309 | **1 of 4** | 590 | 1031 | 4 of 4 |
+| `/past` | nothing finished | answer, topics, venue, how, exits | 42 + 95 + 25 + 35 + 17 = 214 | 1462 | **1 of 5** | 590 | 1179 | 5 of 5 |
+| `/past` (cancelled-only) | nothing finished + cancelled count | answer, topics, venue, how, note, exits | 42 + 95 + 25 + 35 + 8 + 17 = 222 | 1534 | **1 of 6** | 590 | 1223 | 6 of 6 |
 
-On the phone the ring is above the fold in **22 of the 24** empty readings (its box ends between 541 and 860 px,
+**MS71 moved the `/dates` answer up by 100px on the phone and 68px on the desktop** @measured 2026-12-03 by
+`npm run demo:calendar-states`: the lede and the 338px venue band used to sit *above* the state, so the ring ended
+at 541–598 px @390 and the answer's last block at 1260–1317 px; with the copy below the rows the ring ends at
+441 px and the last block at 1160 px. That is the same move the operator asked for on the dated page, and it
+helps the empty page too, for the same reason: the thing the page is for comes first.
+
+On the phone the ring is above the fold in **22 of the 24** empty readings (its box ends between 441 and 860 px,
 inside 844 except in the two `/` horizon states, where the body runs 32 words longer and the ring ends at 860 px).
 On those two, neither block of the answer is above the fold at 390. On `/dates` and `/past` the reader sees the ring
 and nothing else of the answer until they scroll; at 1240 every block is above the fold. The demo prints this as its own column — states.html now carries a "state

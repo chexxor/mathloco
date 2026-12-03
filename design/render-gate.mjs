@@ -548,8 +548,13 @@ for (const route of routes) {
     if (declared !== reported) {
       fails.push(`${at}: the page's markup declares ${declared} drawing(s) with data-logo and the probe reported ${reported} — the probe and this gate disagree about the record shape (D487 deliberately kept the probe-side key "marks" for logo-geometry, logo-pixels and rounds 17/21/22), so every mark check below measured nothing`);
     }
-    if (route === '/' && !(j.marks || []).some((x) => x.name === 'hero')) {
-      fails.push(`${at}: the landing page draws no logo at all — the hero column's graphic IS the club's logo (D120); an empty column is a defect, not a blank`);
+    // The landing page used to carry the FULL figure (D120), and this line failed a hero that went blank.
+    // S159 (2026-12-03) took the drawing off `/`: the identity anchor's mark (4e above) is now the logo every
+    // emitted page paints, and 4e fails a page whose nav carries no mark, so the "landing page draws no logo"
+    // clause is not relaxed, it is retired — the rule it enforced is still enforced, by the surface that ships.
+    // Deleting the clause without naming where the rule moved is how a gate quietly stops gating (D173).
+    if (!(j.marks || []).length && (pageHtml(route).match(/data-logo="[^"]*"/g) || []).length === 0 && /<nav/.test(pageHtml(route))) {
+      fails.push(`${at}: the page paints no logo drawing at all — the identity anchor's mark is the club's logo on every emitted route (MS45, S155, D549; the hero drawing left `/` on 2026-12-03, S159)`);
     }
     for (const m of j.marks || []) {
       const at2 = `${at} logo "${m.name}"`;

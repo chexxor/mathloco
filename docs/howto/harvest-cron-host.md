@@ -163,7 +163,8 @@ Then, once a run has landed, A11's last exit criterion: write `design/records/NN
 
 ### 2. n8n (already on the box) — recommended **for the watcher**, not for the harvest itself
 
-The instance is **n8n 2.45.7~ynh1** (`2.45.7~ynh1` read off the SPA's sentry config, `docs/howto/n8n-runtime-loop.md`),
+The instance is **n8n 2.45.7~ynh1** (`2.45.7~ynh1` read off the SPA's sentry config — the runbook that measured it,
+`n8n-runtime-loop.md`, moved with the scheduler to ~/Git/mathloco-event-creation on 2026-12-03, **S158**),
 so n8n 2.x defaults apply. Two ways to make n8n write a repo file, and each costs an instance-wide relaxation:
 
 | route | what has to change on the instance | source |
@@ -236,8 +237,8 @@ fire on the **default branch only**.
 ## What to measure if the ranking is contested (cheapest first)
 
 1. Whether n8n's Code node sees `fs` today, and whether `readWriteFile`/`executeCommand` are loaded on that
-   instance — `integrations/mobilizon-cadence/n8n/env-probe.json` is the repo's own probe for this class of
-   question (`docs/howto/n8n-cadence-preconditions.md`); the answer is 4 minutes and it settles option 2's
+   instance — the scheduler workspace's own `n8n/env-probe.json` (~/Git/mathloco-event-creation, host-local since
+   2026-12-03, **S158**) is the probe for this class of question; the answer is 4 minutes and it settles option 2's
    cost without arguing from docs.
 2. The fetch command (dry, no write) **on the host that would run it** — settles the reachability question the
    roadmap note left open, for whichever host is in question. Before MS42 that command was this repo's own

@@ -97,5 +97,7 @@ before the pipeline runs, which is what gate **G2** is for.
   scraper.
 - **A second sink appears** (a second calendar, a second site). `MH-FR-003` names one path for this sink; a second
   consumer is a new contract, not a second entry in this one.
-- **Cadence work resumes.** `integrations/mobilizon-cadence/` is parked with its trigger in `PLAN.md`; it is a
-  *schedule* question, not a fetcher, and this record does not delete it.
+- **Scheduler work resumes.** The scheduler that used to live at `integrations/mobilizon-cadence/` left this
+  repository on 2026-12-03 (**MS43** step (3), **S158**, **D552**) and now lives in its own workspace,
+  ~/Git/mathloco-event-creation. It is a *schedule* question, not a fetcher, and this record does not delete it:
+  nothing here writes a date, and nothing here can run that code either.

@@ -73,10 +73,11 @@ Site-side (edited in the same branch, `content/matheapolis-rebrand`): `src/confi
 image), `astro.config.mjs` (`site:`), `data/events.json` (`calendar.name` → the subscriber-visible
 `X-WR-CALNAME`, and `calendar.prodid` — a new PRODID, so a subscriber that matches old rows by UID keeps its old
 rows: watch for duplicates in the first sync), the share card (`scripts/make-social-share.mjs` →
-`public/matheapolis-social-share.jpg`), the components, and `integrations/mobilizon-cadence/series.config.mjs`
-(the click-through URL). Editing a `series.config.mjs` comment also marks all three generated n8n artifacts stale,
-because each embeds its generator's source — run the generators (`build-workflow.mjs`, `build-alerter.mjs`,
-`build-heartbeat.mjs`), then `npm run check:cadence`.
+`public/matheapolis-social-share.jpg`), the components, and the scheduler's `series.config.mjs` — which since
+2026-12-03 lives in ~/Git/mathloco-event-creation, not in this tree (**S158**, **D552**) (the click-through URL).
+Editing a `series.config.mjs` comment also marks all three generated n8n artifacts stale, because each embeds its
+generator's source — run the generators (`build-workflow.mjs`, `build-alerter.mjs`, `build-heartbeat.mjs`) in that
+workspace, then `node check.mjs --offline` there. `npm run check:cadence` is no longer a script in this repo.
 
 Not site-side, and unchanged on 2026-11-07: the Meetup group URL slug (`minneapolis-mathematics-book-club` — the
 org's record, changing it breaks the join link) and the Mobilizon group handle. Both are listed as

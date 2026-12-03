@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-02",
+ "measuredAt": "2026-12-03",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -572,7 +572,7 @@
     },
     {
      "page": "/dates",
-     "section": "Dates",
+     "section": "Study session",
      "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
     }
    ],
@@ -975,7 +975,7 @@
     },
     {
      "page": "/dates",
-     "section": "Dates",
+     "section": "Study session",
      "text": "Join and RSVP on Meetup or Facebook to hear when a date changes."
     }
    ],
@@ -1002,7 +1002,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Dates",
+     "section": "Study session",
      "text": "A social is an afternoon around a table, nothing to prepare."
     },
     {
@@ -1034,7 +1034,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Dates",
+     "section": "Study session",
      "text": "A study session is an evening working side by side."
     },
     {
@@ -1066,7 +1066,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Dates",
+     "section": "Study session",
      "text": "These dates are copied from the club’s own calendar."
     }
    ],
@@ -1091,7 +1091,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Dates",
+     "section": "Study session",
      "text": "Each one links to the page the club posts its sign-up on."
     }
    ],

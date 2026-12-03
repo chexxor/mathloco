@@ -1,4 +1,4 @@
-// render-gate-selftest.mjs — can the hero logo's checks in `check:render` fail, or do they only ever nod?
+// render-gate-selftest.mjs — can the LOGO and control checks in `check:render` fail, or do they only ever nod?
 //
 //   node design/render-gate-selftest.mjs        # needs a built dist/ and firefox; ~1 s per case
 //   node design/render-gate-selftest.mjs "paint" # a substring picks which cases to run
@@ -35,7 +35,10 @@ import { pageFile } from './emitted-routes.mjs';
 const page = pageFile('/', resolve('dist/client'));
 if (!page) { console.error('no page for / in dist/client and no fresh render snapshot in .design/rendered — run npm run build (then npm run render:snapshot) first'); process.exit(1); }
 const original = readFileSync(page, 'utf8');
-if (!/data-logo="hero"/.test(original)) { console.error('the built page has no data-logo="hero" — nothing for these cases to mutate'); process.exit(1); }
+// S159 (2026-12-03): the full figure left the landing page, so every logo planting below anchors on the one
+// drawing every emitted route paints — the nav mark. A page with no mark gives these cases nothing to break,
+// and that is worth saying out loud rather than letting the run die on a stale `data-logo="hero"` test.
+if (!/data-logo="navMark"/.test(original)) { console.error('the built page has no data-logo="navMark" — nothing for the logo cases to mutate (the mark rule in render-gate 4e has no surface either)'); process.exit(1); }
 // Two targets since 2026-11-14 (D306): the hero logo, the controls and the ring plantings live on `/`, and the
 // sign-up cluster and its platform marks live on the page of record, because the homepage prints no date and
 // therefore carries no cluster. A case names its target as a fourth element; the default is the homepage.
@@ -98,17 +101,23 @@ const dEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // follows the source, so `data-control` precedes `class`; `extra` appends inert classes for the length case.
 const shrinkRole = (h, role, from, to, extra = '') =>
   h.replace(new RegExp(`(<a[^>]*data-control="${role}"[^>]*class=")([^"]*)(")`), (m, head, cls, tail) => head + cls.replace(from, to) + extra + tail);
-const pathEl = (s) => new RegExp(`<path d="${dEsc(s.d)}"[^>]*></path>`);
-const arcs = LOGO.shapes.filter((s) => s.role === 'sphere' && s.tag === 'path');
-const dashed = LOGO.shapes.find((s) => s.dash);
-const solidArc = LOGO.shapes.find((s) => s.role === 'sphere' && s.tag === 'path' && !s.dash);
-const swStroke = LOGO.shapes.find((s) => s.sw);
+// Every logo case below breaks the NAV MARK, the only drawing an emitted page paints since S159. The anchors
+// are the mark's own handles (`data-slot`), which the component owns, not a snapshot of a class list.
+const pathEl = (s) => new RegExp(`<path data-slot="${s.slot}" d="${dEsc(s.d)}"[^>]*></path>`);
+const FRONT = LOGO.shapes.find((s) => s.slot === 'front');   // the near half of the equator: solid, in the mark
+const REAR = LOGO.shapes.find((s) => s.slot === 'rear');     // the far half: dashed in the table, NOT in the mark
+// Plant a shape the mark does not draw, in paint order, immediately before the pole dot.
+const insertSlot = (h, slot, attrs = '') => {
+  const s = LOGO.shapes.find((x) => x.slot === slot);
+  const tag = `<${s.tag} data-slot="${slot}" ${s.tag === 'circle' ? `cx="${s.cx}" cy="${s.cy}" r="${s.r}"` : `d="${s.d}"`} stroke-width="${MK.sw[slot]}"${attrs} class="fill-none stroke-${LOGO_COLOURS.paper[slot]}"></${s.tag}>`;
+  return h.replace(new RegExp(`(<circle data-slot="dot" cx="${LOGO.dot.cx}")`), `${tag}$1`);
+};
+if (!FRONT || !REAR) { console.error('the geometry table no longer has the equator halves these cases need — re-read src/lib/logo.mjs'); process.exit(1); }
 // The nav mark (MS45, S155, D549): the figure, its declared size and its solved strokes, taken from the same
 // table the component draws from, so a retuned `sw` or a resized NAV_MARK moves these plantings with it.
-import { NAV_MARK, MARK_SLOTS, markStrokes } from '../src/lib/logo.mjs';
+import { NAV_MARK, MARK_SLOTS, LOGO_COLOURS, markStrokes } from '../src/lib/logo.mjs';
 const MK = markStrokes(NAV_MARK.size, NAV_MARK.floorPx, MARK_SLOTS);
 if (!MK.sw.ring) { console.error('the mark solver returned no stroke for the ring — the nav-mark plantings have nothing to mutate'); process.exit(1); }
-if (!arcs.length || !dashed || !solidArc || !swStroke) { console.error('the geometry table no longer has the shapes these cases expect — re-read src/lib/logo.mjs'); process.exit(1); }
 // Re-anchored 2026-11-15 (D316): the "painted into the ground" case used to match the literal string
 // `class="fill-none stroke-gold"`, and the palette round renamed the logo's paint roles (the sphere now paints
 // `stroke-rule`, the route `stroke-ink`), so the literal rotted exactly the way D190's cid stamp rotted the
@@ -117,7 +126,7 @@ if (!arcs.length || !dashed || !solidArc || !swStroke) { console.error('the geom
 // stroke in the colour of the surface it sits on makes the shape invisible while every box, count and dash
 // still measures fine — only the per-shape contrast can see it.
 const paintIntoGround = (h, shape) => h.replace(
-  new RegExp(`<path d="${dEsc(shape.d)}"[^>]*>`),
+  new RegExp(`<path data-slot="${shape.slot}" d="${dEsc(shape.d)}"[^>]*>`),
   // Strip the paint class from the CLASS attribute only. A whole-tag ` stroke-...` sweep eats the
   // `stroke-width` attribute too (first draft did exactly that: the shape kept its `stroke-rule` class and the
   // case passed for the wrong reason), and the paint class has to go, or Tailwind's rule outranks the
@@ -133,18 +142,19 @@ const cases = [
   // its `<ul>` and spans all gained a cid attribute). Both now splice: `/(<ul class="space-y-6)(")/`. The preflight
   // below is what turns the next occurrence of this class from a confusing red gate into a two-line diagnosis.
 
-  // 1. SVG foreign content: a shape that never made it into the DOM. The card hit this for real (D118
-  //    lesson 1) and the box still looked fine, so only the count can see it.
-  ['logo missing both equator arcs', (h) => arcs.reduce((acc, s) => acc.replace(pathEl(s), ''), h), /shape\(s\) in the document, the geometry table has/],
-  // 1b. the far half stops being dashed: same shape count, same strokes, same box, same colours — the logo
-  //     still measures as a curved equator and only the dash check can see that the sphere turned inside out.
-  ['logo dash missing from the document', (h) => h.replace(` stroke-dasharray="${dashed.dash}"`, ''), /no longer denoted differently from the near half/],
-  // 1c. a dash that survives in the table but fuses back into a line at the drawn size: the pattern is smaller
-  //     than one device pixel, so the pixels carry no gap (D119's floor, applied to the gap as well as the stroke).
-  ['logo dash fused into a solid line', (h) => h.replace(`stroke-dasharray="${dashed.dash}"`, 'stroke-dasharray="0.6 0.5"'), /fuses into a solid line/],
-  // 1d. a dash the table never declared — the shape of this failure is the near half being drawn broken, which
-  //     hides the side of the sphere the reader is standing on.
-  ['logo dash the table does not declare', (h) => h.replace(pathEl(solidArc), (m) => m.replace(/^<path d="[^"]*"/, (head) => `${head} stroke-dasharray="6 5"`)), /paints dash .* but the geometry table declares none/],
+    // 1. SVG foreign content: a shape that never made it into the DOM. The card hit this for real (D118
+  //    lesson 1) and the box still looked fine, so only the count can see it. On the mark the count IS the
+  //    rule: the far arc is left out on purpose, so a shape count is the only way to tell an abbreviation from
+  //    a dropped line (render-gate 4e and rule 7).
+  ['nav mark missing its near equator arc', (h) => h.replace(pathEl(FRONT), ''), /nav mark draws 6 shapes, the nav figure declares 7/],
+  // 1b-1d. the three dash failures. Nothing shipped draws the far half today (the mark and the tab are the
+  //    abbreviated figure, S155/D549), so the plantings PUT the far arc in and then break it one way at a
+  //    time. A branch that can never fire is a branch nobody can prove, and deleting it would have been the
+  //    quieter option — it is also the one that lets the far arc come back broken. The count rule fires in
+  //    1b/1c as well; a case only requires its own named finding to be present.
+  ['far equator arc painted with no dash', (h) => insertSlot(h, 'rear'), /no longer denoted differently from the near half/],
+  ['far equator dash fused into a solid line at mark size', (h) => insertSlot(h, 'rear', ' stroke-dasharray="0.6 0.5"'), /fuses into a solid line/],
+  ['a mark line given a dash the table does not declare', (h) => h.replace(new RegExp(`(<path data-slot="front"[^>]*?stroke-width="[^"]*")`), '$1 stroke-dasharray="6 5"'), /paints dash .* but the geometry table declares none/],
   // 2. a stroke painted the same colour as the ground: every box is right, one shape is invisible. Two
   //    things this case got wrong the first time, both worth keeping in mind:
   //      - an injected CLASS does nothing, because Tailwind's CSS was generated by scanning source at
@@ -152,24 +162,25 @@ const cases = [
   //        attribute with no colour class is what the browser actually paints.
   //      - the ground here is PAPER (the hero sits on sand), not the card's ink. A dark green stroke is
   //        the strongest thing on this surface, not the faintest.
-  ['logo stroke painted into the ground', (h) => paintIntoGround(h, solidArc), /under the 3\.0 graphic bar/],
-  // 3. the hero column stopped drawing a logo at all — the gate must notice an empty hero, not just a
-  //    badly drawn one (this is the D108 rule: missing content is a defect, never a blank).
-  ['no logo in the page', (h) => h.replace('data-logo="hero"', 'data-nothing="hero"'), /draws no logo at all/],
-  // 4. a box that lost the viewBox ratio: the logo squashes and every class still resolves, because "the
-  //    class exists" was never "the box is the shape". Inline style, for the same reason as case 2 —
-  //    `h-24` is not in the built CSS unless some source asked Tailwind for it.
-  ['logo box off the viewBox ratio', (h) => h.replace('data-logo="hero" viewBox="0 0 240 150"', 'data-logo="hero" style="height: 96px" viewBox="0 0 240 150"'), /box is .* but the viewBox says/],
-  // 5. a stroke under one device pixel: it paints *something*, and the colour pair still clears 3.0, but
-  //    no pixel is fully covered so it has no measurable colour identity (D119, for line art).
-  ['logo stroke under 1px on screen', (h) => h.replace(`stroke-width="${swStroke.sw}"`, 'stroke-width="0.05"'), /stroke lands at [\d.]+px on screen/],
-  // 5b. the same floor on the shape the floor is NOT supposed to look at: the meeting point is a filled disc
-  //     (`stroke-none`), so the cascade's `stroke-width` is the SVG initial 1 and nothing strokes. The gate now
-  //     skips it — and this case is what stops that skip from being a hole: give the disc a REAL stroke under 1px
-  //     and it must fail exactly like a line does. A presentation attribute, not a class (case 2's lesson).
-  ['meeting point given a real stroke under 1px', (h) => h.replace(
-    new RegExp(`(<circle cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}") class="stroke-none `),
+  ['mark line painted into the ground it stands on', (h) => paintIntoGround(h, FRONT), /under the 3\.0 graphic bar/],
+  // 3. the page stopped drawing a logo at all. This is the D108 rule (missing content is a defect, never a
+  //    blank), and after S159 the surface it applies to is the identity anchor, not the hero column.
+  ['the identity anchor draws no mark at all', (h) => h.replace('data-logo="navMark"', 'data-nothing="navMark"'), /paints no logo drawing at all|identity anchor carries no logo mark/],
+  // 4. a box that lost its viewBox ratio: the mark squashes and every class still resolves, because "the
+  //    class exists" was never "the box is the shape".
+  ['mark box off its own viewBox ratio', (h) => h.replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, `data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size * 2}"`), /box is .* but the viewBox says/],
+  // 5b. the same line floor on the shape the floor is NOT supposed to look at: the meeting point is a filled
+  //     disc (`stroke-none`), so the cascade's `stroke-width` is the SVG initial 1 and nothing strokes. The gate
+  //     skips it — and this case is what stops that skip from being a hole: give the disc a REAL stroke under
+  //     1px and it must fail exactly like a line does. A presentation attribute, not a class (case 2's lesson).
+  ['pole dot given a real stroke under 1px', (h) => h.replace(
+    new RegExp(`(<circle data-slot="dot" cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}") class="stroke-none `),
     (m, el) => `${el} stroke="#101014" stroke-width="0.3" class="`), /stroke lands at [\d.]+px on screen/],
+  // 5b2. the D487 guard itself: the gate compares the drawings the MARKUP declares with the drawings the probe
+  //       REPORTS. A `data-logo` on a non-svg element declares a drawing the probe cannot report — exactly the
+  //       shape of the rename that made six routes read an empty `marks` array while the hero SVG sat in the
+  //       document. Without this planting the guard is a comment about a failure class, not a detector.
+  ['page declares a drawing the probe reports none', (h) => h.replace('</body>', '<div data-logo="ghost"></div></body>'), /markup declares 2 drawing\(s\) with data-logo and the probe reported 1/],
   // 5c-5f. the NAV mark (MS45, S155, D549). The 20px sphere in the identity anchor is a separate machine from
   //   the hero: its own shape count, its own declared box and its own line floor, all held by render-gate 4e
   //   and the per-surface branch of rule 7. Each of the four failures a nav mark can have is planted here.

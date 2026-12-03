@@ -56,10 +56,14 @@ const expect = (name, kind, res, want) => {
 };
 
 // ---------- A. the gate's own wiring (D489) ----------
-// The control is the gate itself, unmutated, at the three widths it brackets the hero box.
+// The control is the gate itself, unmutated, on the specimen it builds (S159: there is no shipped hero box to
+// measure any more — the nav mark is 24px and the tab is 16px, and neither can resolve a viewBox-unit stroke).
 const CONTROL = run([resolve(HERE, 'logo-check.mjs')]);
 expect('check:logo on the shipped tree', 'pass', CONTROL, /LOGO CHECK: PASS/);
-const shot = `.design/render/logo-320.png`, rep = `.design/render/_-320.json`;
+// S159: the specimen box is 376, and the shot/report names carry it, so a retuned BOXES list cannot leave
+// this script pointing at a file the gate no longer writes.
+const box = (readFileSync(resolve(HERE, 'logo-check.mjs'), 'utf8').match(/const BOXES = \[([^\]]*)\]/) ?? [ '', '376' ])[1].split(',')[0].trim();
+const shot = `.design/render/logo-${box}.png`, rep = `.design/render/_-${box}.json`;
 if (!existsSync(shot) || !existsSync(rep)) {
   console.error(`the control run wrote no ${shot} / ${rep} — the plantings below measure pixels, so they need it`);
   process.exit(1);
@@ -141,7 +145,7 @@ if (!only.length || only.some((o) => 'control'.includes(o))) {
 // The crop is now derived from the report the probe is about to read: cut the shot at the logo's own top edge,
 // so the logo's vertical centre is outside it by construction, whatever the page height or the logo position is.
 if (!only.length || only.some((o) => 'window'.includes(o) || 'shot'.includes(o))) {
-  const shortFile = resolve(SCRATCH, 'logo-320-window-cut.png');
+  const shortFile = resolve(SCRATCH, `logo-${box}-window-cut.png`);
   const meta = await sharp(shot).metadata();
   const logoTop = Math.floor(JSON.parse(readFileSync(rep, 'utf8')).marks[0].y);
   if (!(logoTop > 0)) { console.error(`the report puts the logo at y=${logoTop}: there is no window that excludes it, so this case cannot be planted`); process.exit(1); }

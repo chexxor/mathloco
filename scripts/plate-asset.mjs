@@ -5,27 +5,37 @@
 // This keeps that decision reproducible (the crop recipe is `design/grill/plate-crop.mjs`, the same one
 // the measuring round used) and puts the provenance where a reader of the folder will find it.
 //
-// The bytes here are the bytes round 13 measured: it prints a sha1, and the round's scratch crop
-// (.design/tmp-round13/plate-PS1-fill-376x307.png) prints the same one, so the colour census in
-// design/grill/round13/report.json describes the shipped asset and not a look-alike.
+// The bytes here are the bytes a measuring round used: until 2026-12-03 the hero crop was the one round 13
+// measured, and it printed a sha1 matching the round's scratch crop
+// (.design/tmp-round13/plate-PS1-fill-376x307.png), so the colour census in design/grill/round13/report.json
+// described the shipped asset and not a look-alike. The hero box moved on 2026-12-03 (S159), so the census
+// beside that number is stale and `DESIGN.md` carries the figures this build prints.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { plateSource, cropFor, keepPct } from '../design/grill/plate-crop.mjs';
 
 // One row per slot that ships art today. `w`/`h` are CSS px of the box the ruling gave the slot, and they
-// are NOT free numbers: PS-1's 376x307 is the hero column (376x574, `check:space`) minus the logo
-// (376x235) minus the gap (`mb-8`, 32px) — the composition the operator ruled as option C of grill round
-// 13 (D160's specimen: design/grill/round-13-hero.html). Change a box here and the layout numbers in
-// HeroSection.astro's comment and in DESIGN.md go stale with it.
+// are NOT free numbers: PS-1, the hero media column, measures 376x702 at 1240 @measured 2026-12-03 by
+// `node design/whitespace-survey.mjs --routes / --widths 1240`, and grill round 13 option C split it between
+// the plate (307) and the drawn logo (235 + a 32px gap). The operator's 2026-12-03 letter took the logo off the
+// landing page (the nav carries it, MS45 + MS70), so the plate takes the column it used to share, at 376x549 —
+// the whole leaf — leaving 153px of column. Change a box here and the layout numbers in HeroSection.astro's
+// comment and in DESIGN.md go stale with it.
 const SLOTS = [
   {
     slot: 'hero',            // -> src/assets/photos/hero.png, fills PS-1
     id: 'ia-firstsixbooksofe00byrn-176-281',
     book: 'The first six books of the elements of Euclid… with diagrams in colours (John Byrne, 1847)',
     page: 'https://insideoutlibrary.com/p/ia-firstsixbooksofe00byrn-176-281',
-    w: 376, h: 307,
-    ruled: 'D149-1b/2b (identity art in PS-1) + round 13 option C (stacked column, plate takes the leftover)',
+    // 376x549 is the widest whole-leaf box the column can hold: the column measures 376 wide @measured 2026-12-03
+    // by `node design/whitespace-survey.mjs --routes / --widths 1240`, the archive's widest rung for this page is
+    // 688x1004, and 549 = 376 x 1004/688 is the height that keeps the leaf WHOLE (100%, `keepPct`) at the largest
+    // scale the scan can fill (1.829x) without writing interpolated pixels (record 0023). Round 13 option C split
+    // the column between the plate (307) and the drawn logo (235 + a 32px `mb-8`); the logo left the landing page
+    // on 2026-12-03 (S159), so the plate takes the column it used to share.
+    w: 376, h: 549,
+    ruled: 'D149-1b/2b (identity art in PS-1) + round 13 option C, re-cut 2026-12-03 when the logo left the landing page (S159): the plate takes the column it used to share, and the leaf stays whole — the box is the column’s width at the scan’s own aspect, the largest scale the scan can fill without interpolation',
   },
   // PS-5, the horizon (round 14 option C -> F, 2026-11-03): three colourless leaves on one baseline between the
   // club's reasons and the schedule. Each box's aspect is the leaf's own aspect, so `cover` crops nothing — the
@@ -62,13 +72,16 @@ mkdirSync(OUT, { recursive: true });
 for (const s of SLOTS) {
   const src = await plateSource(s.id, { log: (m) => console.log(m) });
   const meta = await sharp(src).metadata();
-  const cap = Math.min(s.w * 2, meta.width);
-  const buf = await cropFor(src, s.w, s.h, { capWidth: cap });
+  // The honest scale: at most 2x, and never taller or wider than the scan itself. A slot box whose aspect is
+  // steeper than the leaf's (PS-1 is 372x702 against a 688x1004 scan) would otherwise be written by
+  // interpolation, which record 0023 forbids — the file then contains pixels the source never had.
+  const scale = Math.min(2, meta.width / s.w, meta.height / s.h);
+  const buf = await cropFor(src, s.w, s.h, { scale });
   const file = `${OUT}/${s.slot}.png`;
   writeFileSync(file, buf);
   const sha = createHash('sha1').update(buf).digest('hex').slice(0, 10);
   const out = await sharp(buf).metadata();
-  console.log(`${file}  ${out.width}x${out.height} @2x of ${s.w}x${s.h} CSS px  ${(buf.length / 1024).toFixed(0)}kB  sha1 ${sha}`);
+  console.log(`${file}  ${out.width}x${out.height} @${scale.toFixed(2)}x of ${s.w}x${s.h} CSS px  ${(buf.length / 1024).toFixed(0)}kB  sha1 ${sha}`);
   console.log(`  source ${s.id} — ${meta.width}x${meta.height}, keeps ${keepPct(meta.width / meta.height, s.w, s.h)}% of the leaf`);
   console.log(`  ${s.ruled}`);
   console.log(`  ${s.book}\n  ${s.page} — public domain (insideoutlibrary.com: rights statement checked per leaf, record 0023)`);

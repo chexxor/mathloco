@@ -194,5 +194,6 @@ Run these in order. Each leaves an artifact a human can check.
 - **Which treatment of a shipped paragraph the page wears** — a look question goes to a specimen round and the
   operator (D160), not here.
 - **Whether a fact is true** — that is `check:content`, `check:provenance`, `check:rsvp-page` (D92, D265, D415).
-- **The cadence harvest** (MS05, MS10 — blocked, operator-only triggers) or the photograph (MS32).
+- **The scheduler** (MS05, MS10 — MS10's gate is superseded by ADR-0011; the code left this repo on 2026-12-03 for
+  ~/Git/mathloco-event-creation, **S158**, **D552**) or the photograph (MS32).
 - **Any merge, push, or deploy** — the operator holds those grants (D42, D124).

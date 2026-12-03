@@ -518,9 +518,10 @@ it freshness.
   its `aria-label` carries the name. D100 rejected a 13px target, so do
   not shave the padding.
 - **The nav carries the sphere beside the name, never instead of it** (Operator ToDo 37, **S155**, **D549**). The mark is
-  `src/components/LogoMark.astro`, drawn from the same geometry table the hero draws from (`src/lib/logo.mjs`) — one table,
-  two renderers — filtered to `MARK_SLOTS` so the far half of the equator is **not drawn**, the same abbreviation the tab
-  ships (**D547**). At 24px the ink box is still 117.4 viewBox units wide, so the scale is 0.2043 and the hero's 1.3-unit
+  `src/components/LogoMark.astro`, drawn from the same geometry table the share card draws from (`src/lib/logo.mjs`) —
+  one table, three renderers (nav mark, tab, share card) since the hero stopped drawing it on 2026-12-03 (**S159**,
+  **D553**) — filtered to `MARK_SLOTS` so the far half of the equator is **not drawn**, the same abbreviation the tab
+  ships (**D547**). At 24px the ink box is still 117.4 viewBox units wide, so the scale is 0.2043 and the table's 1.3-unit
   stroke would land at 0.27 device px and paint nothing a visitor can see (**D119**); `markStrokes()` solves the weight for
   the 1.0 device-px floor the way the tab rows solve theirs (**D498**): ring and near equator 4.9 units → **1.002 device px**,
   meridians and right-angle marks 5.28 → **1.079** @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`
@@ -1032,7 +1033,8 @@ one pixel actually reaches a declared ink byte; and — rule **10**, added by **
 names an operator pick contains **no `stroke-dasharray` at all**, because the far half of the equator is the half
 the sphere hides and a shipped 16px mark draws the equator once, unbroken. Specimen pages a pricing round emits
 may still carry the dash: the rule is scoped to documents whose provenance names an operator pick, so the
-rounds can keep measuring the hero's whole figure. The old rule "at most two colours" is gone - round 23 priced it head-on and the ratified row C is six paints @measured 2026-11-25 by `npm run round23` (`design/grill/round23/report.json`, row T9: exit 1, "a logo is one ground and one glyph"). A count cap also left a 3+ paint mark with **no contrast check at all**; rule 4 measures every line now. Rules **1, 6, 7, 8, 9 and 10** are calls into `design/logo-tab.mjs`, the one home for the drawing at tab size
+rounds can keep measuring the whole figure: since **S159** they measure the 376px SPECIMEN `design/grill/paint-logo.mjs`
+builds inside a copy of the shipped stylesheet, because no shipped page draws the whole sphere any more. The old rule "at most two colours" is gone - round 23 priced it head-on and the ratified row C is six paints @measured 2026-11-25 by `npm run round23` (`design/grill/round23/report.json`, row T9: exit 1, "a logo is one ground and one glyph"). A count cap also left a 3+ paint mark with **no contrast check at all**; rule 4 measures every line now. Rules **1, 6, 7, 8, 9 and 10** are calls into `design/logo-tab.mjs`, the one home for the drawing at tab size
 (D491), not restated numbers: only the instrument can know provenance, regeneration, shape roles and the pixel
 floor, and a gate that restates them is a second copy of them (S015). Rules **2, 3, 4, 5** stay in
 `scripts/check-favicon.mjs` because they read the committed palette and the plate, not the generator.
@@ -1069,14 +1071,17 @@ shipped — a check asserting something the tree contradicts is an assertion, no
 Note also: `ratify-check.mjs` is a **design-round tool, not a step in `verify`**, so nothing runs it on a
 ship commit; `check:classes`, `check:design` and `check:favicon` are the tracked enforcement today.
 
-**Four words, four things (S106, D487):** **the logo** is the drawn sphere in `src/lib/logo.mjs` — hero, share card, tab. **The wordmark** is the club's name set in serif in the nav and the exit band (97px at the 320 floor, D100); it is not the drawing and the gate measures it as text. **Right-angle marks** are the two tick shapes inside the geometry that say the lines are parallel — the word stays, it names construction, not identity. **Platform marks** are other companies' glyphs (`src/lib/platform-marks.mjs`) — the word stays because the rules for them (D82, D88, D294) are about someone else's trademark, not our own.
+**Four words, four things (S106, D487):** **the logo** is the drawn sphere in `src/lib/logo.mjs` — nav mark, share card, tab. **The wordmark** is the club's name set in serif in the nav and the exit band (97px at the 320 floor, D100); it is not the drawing and the gate measures it as text. **Right-angle marks** are the two tick shapes inside the geometry that say the lines are parallel — the word stays, it names construction, not identity. **Platform marks** are other companies' glyphs (`src/lib/platform-marks.mjs`) — the word stays because the rules for them (D82, D88, D294) are about someone else's trademark, not our own.
 
 The logo lives in **one file**: `src/lib/logo.mjs` exports `LOGO` (viewBox 240x150 — the surface ring,
 the two halves of the equator, the two routes, the two right-angle marks, the meeting point — with
 per-shape stroke widths in **viewBox units**, a `role` per shape, a `face` on the equator halves and a
-`dash` on the far one), `LOGO_SHAPE_COUNT` and `LOGO_COLOURS`. The hero and the share-card composer both
-draw from that table; there is no second copy of the geometry, and a copy cannot be smuggled in because both
-surfaces are measured against the table's shape count.
+`dash` on the far one), `LOGO_SHAPE_COUNT` and `LOGO_COLOURS`. The nav mark (`src/components/LogoMark.astro`, the only
+logo a page paints since **S159**) and the share-card composer (`scripts/make-social-share.mjs`) both draw from that
+table; there is no second copy of the geometry, and a copy cannot be smuggled in because every surface is measured
+against the table's shape count. `npm run check:logo` measures the whole table on a **376px specimen** it builds from
+the same file, because the two surfaces that ship (24px nav, 16px tab) are too small for the geometry probe's own
+arithmetic and are held by `check:render` 4e and `check:favicon` instead @measured 2026-12-03 by `npm run check:logo`.
 
 **What the drawing means** (three operator rulings, 2026-11-02, correcting an earlier reading of the source
 figure): two lines leave a sphere's equator **parallel** — the right-angle marks are the construction that
@@ -1160,14 +1165,15 @@ and the screen can disagree.
   imply), a real crossing **at the pole this sphere projects** (|d − sqrt(r²−b²)| ≤ 1, not |d − r| ≤ 1), the
   pole dot there, and the right angles marked. The dot's position is measured against the rim it is **not**
   on — the bottom one, since the fifth ruling moved the dot to the top — so it cannot certify itself.
-- `logo-pixels.mjs` counts how much of the box's ink clears the bar: with the gold body shipped (D546),
-  **735 px** at/over 3.0 in the phone box (288px wide at 320, 34.2% of the ink in it) and **1,505** in the
-  desktop box (376px at 1240, 44.4%) @measured 2026-12-03 by `npm run check:logo`. The figures these bullets
-  carried (**1,036 / 1,850** @2026-11-24, **718 / 1,538** against the south-pole drawing, the M-B figures in D125
-  at **1,070 / 2,038**) belong to drawings this page no longer ships — none are comparable, which is why every
-  number carries its date and its probe. The drop is the gold, not a defect: `ink` on paper was a 17.15 pair, so
-  nearly every sphere pixel cleared 3.0; gold is a 3.07 pair and a thin line paints *below* its pair (D119), so
-  the sphere's own paint lands at **2.92** @320 and **2.99** @1242 while the pair the gate holds, 3.07, is met.
+- `logo-pixels.mjs` counts how much of the box's ink clears the bar. Since **S159** there is one box: the **376px**
+  specimen `check:logo` builds from the table, where **1,505 px** sit at/over the 3.0 graphic bar — **44.4%** of the
+  ink in the box, **1.69%** of the box, and the sphere's own gold paints **2.99** against paper, just under its 3.07
+  token pair, exactly the thin-line gap D119 describes @measured 2026-12-03 by `npm run check:logo` (its selftest runs
+  **11 cases, 0 wrong** @measured 2026-12-03 by `npm run check:logo:selftest`). The figures these bullets carried
+  (**735 px @320 / 1,036 / 1,850**, **718 / 1,538** against the south-pole drawing, the M-B figures in D125 at
+  **1,070 / 2,038**) belong to hero renderings this page no longer ships — none are comparable, which is why every
+  number carries its date and its probe. The drop from the old 1,850 is the gold, not a defect: `ink` on paper was a
+  17.15 pair, so nearly every sphere pixel cleared 3.0; gold is a 3.07 pair.
 - The probe decides **which shape a painted pixel belongs to by geometry**, not by colour: the table says where
   each shape is drawn and a pixel belongs to the nearest declared shape inside its own stroke band. Colour
   decides only whether the pixel is ink. The old colour rule ("under the geometric mean of the line and route
@@ -1216,7 +1222,10 @@ and the screen can disagree.
 
 - **A reserved place is a component: `src/components/PhotoSlot.astro`.** Drop
   `src/assets/photos/<slot>.<ext>` and the call site uses it; until then the call site renders its own
-  **usable** empty state — the hero column keeps the drawn logo, the join column keeps the join path. A grey box
+  **usable** empty state — the join column keeps the join path. The hero column's art is a public-domain plate cut by
+  `npm run plates` from a quarantined archive scan, not a photograph the club has to take, so it is not waiting on an
+  errand; and since **S159** the drawn sphere is not its fallback either, because the sphere is the nav mark now. A
+  hero column with no plate paints nothing — a state this build never reaches, and an open item rather than a design.
   labelled "photo coming" is a production note wearing a visitor's clothes (`design/records/0010-missing-content-is-a-state.md`).
   A photo that exists **requires an `alt` describing what it shows**, or the build throws: an invented alt is the
   same defect as an invented photograph, and nothing renders it visually.
@@ -1266,27 +1275,34 @@ and the screen can disagree.
   remembering them** (`npm run round10` fails if a matcher finds no such slot on the built page, and measures the
   drawing back to within 1px; the numbers come from `npm run check:space`, which walks grid/flex children by
   computed `display`, and the page labels its own places with `data-slot` so a specimen is not matching a slot to
-  a Tailwind class). At 1240 the hero media column (`data-slot="PS-1"`) is **376x574** and it is **full**: the column stacks —
-  plate above, logo below, one property, `lg:flex-col` — and the plate's box is subtraction rather than a chosen
-  ratio, so the column is exactly used: **307 = 574 − 235 (logo at full column width) − 32 (`mb-8`)**. The logo
-  therefore keeps its full width (**372x232.5** as `check:render` sees it, 376x235 as `check:space` does) and its
-  thinnest stroke lands at **2.02–2.17px** against D119's 1px floor. @measured 2026-11-03 by check:space / check:render Filling the column the other way — plate and
-  logo as siblings competing for one column — put the logo at **188x118** and its stroke at **1.02px**, legal by
-  two hundredths and invisible as a plate (188x125 keeps 46% of a portrait leaf); that is why the round ruled the
-  stack. Cost, measured: the page does not grow at desktop (**4284 → 4284**) but grows **+314px at 390**, where the
-  hero is not a grid and the plate adds its own height; the page's chroma >= 0.08 share goes **0.014% → 0.274%**
-  at 1240, against **+2.63%** for the loud Byrne leaf record 0023 priced. The plate shipped is **56% of the Byrne
-  1847 Euclid IV.15 leaf** at **688x562** for a **376x307** CSS box — 2x where the scan allows it and capped at the
-  scan's own width where it does not (the Byrne scan is 688 wide, so a 752px file would have been interpolated
-  pixels: D167). Built by `npm run plates` from the same crop the rounds measured (sha1 `47518a39c1`), because the
-  recipe is one module, `design/grill/plate-crop.mjs`, so a review crop and a shipped asset cannot drift.
+  a Tailwind class). At 1240 the hero media column (`data-slot="PS-1"`) is **376x702** — the grid row the copy column
+  beside it sets (48px `mt-12` + 654px of copy), not a box the plate chooses — and the plate now fills it alone:
+  **376x549** of leaf plus the **44px** provenance line = **376x593** painted, **109px** not, split **55px above and
+  54px below** by `lg:justify-center`, each half under `check:space`'s 60px empty-run floor @measured 2026-12-03 by
+  `node design/whitespace-survey.mjs --routes / --widths 1240`. The column used to be shared, and the arithmetic was
+  subtraction rather than a chosen ratio: round 13's **option C** gave the plate **307 = 574 − 235 (logo at full column
+  width) − 32 (`mb-8`)** and left the logo its full width (**372x232.5** as `check:render` saw it, **376x235** as
+  `check:space` did), its thinnest stroke landing at **2.02–2.17px** against D119's 1px floor @measured 2026-11-03 by
+  check:space / check:render. Filling it the other way — plate and logo as siblings competing for one column — put the
+  logo at **188x118** and its stroke at **1.02px**, legal by two hundredths and invisible as a plate (188x125 keeps 46%
+  of a portrait leaf); that is why the round ruled the stack. **S159** (2026-12-03) took the drawing out of the page
+  entirely, so the plate keeps the leaf **whole**: the shipped crop is **688x1005** for a **376x549** CSS box, the scan's
+  own 688x1004 rather than the 752x1098 the box asks for, because 2x past the scan would be invented pixels (D167,
+  record 0023). That keeps **100%** of the leaf where the round-13 **376x307** box kept **56%**, and forcing the column's
+  own 702px height would crop it to **78%** (`keepPct`, @measured 2026-12-03 by `node scripts/plate-asset.mjs`). Cost,
+  measured then: the page did not grow at desktop (**4284 → 4284**) but grew **+314px at 390**, where the hero is not a
+  grid and the plate adds its own height; the page's chroma >= 0.08 share went **0.014% → 0.274%** at 1240, against
+  **+2.63%** for the loud Byrne leaf record 0023 priced. Built by `npm run plates` from the same recipe the rounds
+  measure (`design/grill/plate-crop.mjs`), so a review crop and a shipped asset cannot drift; the shipped bytes are
+  sha1 `ba4bab0511`, **626,533 B** @measured 2026-12-03 by `npm run plates` (the 376x307-era file was `47518a39c1`,
+  **386,027 B**).
   @measured 2026-11-03 by check:space / check:render / check:color / round13 (record 0025); asset bytes and sha
-  @measured 2026-11-04 by npm run plates (record 0027)
+  @measured 2026-12-03 by npm run plates
   A side-effect worth knowing before anything else moves down the page: `check:logo` photographed a **fixed**
   1400px window, and the plate pushed the logo to **y=1421 at 320** and to a box bottom of **1449.9 at 640**, so
   the gate reported "no ink in the measured box" for a correctly painted logo. It now asks the page its settled
-  height (`grill/shot-height.mjs`) and shoots at that; `check:logo` costs 3.8s → **7.92s** for the pair of widths.
-  @measured 2026-11-03 by check:logo
+  height (`grill/shot-height.mjs`) and shoots at that; since **S159** the page it shoots is the **376px specimen** it
+  builds, one box instead of the pair of hero widths it used to measure.
   Join media column **532×56** at 1240 (one paragraph) inside a grid row that is **326** tall; **310×85** at 390,
   **240×113** at 320. It used to be **532×128** / **310×245** of call-to-action, which is what made round 10 call
   a photo there "a ~152px *growth*, not a reclamation"; the two join actions now stand outside the tinted card
@@ -1651,11 +1667,16 @@ accepted, each with the gate that keeps it true.
   the **count sits outside the heading** in a sibling `text-label text-ink-3 tabular-nums` span, because a heading
   whose text carries a number is a section name that changes whenever the data does, and `design/copy-contract.json`
   keys its row on heading text; the group block declares `aria-labelledby` pointing at that heading; and the
-  detector derives the expected groups from the data, not from the page it audits (**D238**). The heading **tier**
-  is the one place the two differ, and it is a ruling rather than a drift: a `/dates` series label is chrome
-  (`text-label font-semibold uppercase`), because the rows under it are the content; a `/chat` bucket head is
-  `text-lede font-bold` (21.1px / 28px), because the archive's rows are bare topic names and the only thing telling
-  a reader what kind of thing a name is is the heading above it. **What the hierarchy costs**, @measured 2026-11-30
+  detector derives the expected groups from the data, not from the page it audits (**D238**). The heading **tier** is
+  the same on both surfaces since 2026-12-03 (**S160**, **D554**): a `/dates` series label and a `/chat` bucket head are
+  both `text-lede font-bold` (21.1px / 28px). They used to differ by ruling rather than by drift — `/dates` wore chrome
+  (`text-label font-semibold uppercase`) "because the rows under it are the content" — and 13.3px is *smaller than the
+  row text under it*, so a group head read as a caption of its own content. The operator's 2026-12-03 letter asked for
+  the group labels to be larger, and the tier the other grouped surface already pays for is the answer; `/dates`' rows
+  also moved above the page's lede and its venue band, putting the first row at **y216** @1240 where it was **y735**,
+  **257** words above the fold against **146**, the page **+40px** @measured 2026-12-03 by
+  `node design/communication-survey.mjs --no-build /dates 1240 768 390` (`design/communication/fold.json`). One rule
+  covering two surfaces is one rule less to keep in sync (S015). **What the hierarchy costs**, @measured 2026-11-30
   by `node design/grill/dist-measure.mjs dist/client /chat design/grill/bucket-heads-measure.js 390 844` (Linux
   native, Firefox headless), comparing the same probe on the grouped build and on the build with the grouping
   reverted: page **3,302 → 3,574px** at 390 (**+272px**, 8.2%) and **2,458 → 2,670** at 1240 (**+212px**, 8.6%),
@@ -1798,7 +1819,10 @@ accepted, each with the gate that keeps it true.
   under the comfort band rather than over it — so this is **not** a line-length problem and no type ruling fixes it.
   The emptiness decomposes into **structure** (declared padding **256px** plus a **128px** header→main gap and a
   **96px** main→section gap; `section.bg-paper` wastes **74px** above its first line and **96px** below its last,
-  and the copy gaps run to **288px**), **media** (the photo slots: hero column ~2.9% painted by the logo, the join
+  and the copy gaps run to **288px**), **media** (the photo slots: hero column ~2.9% painted by the logo — the
+  figure that has since left the page; the Byrne plate now paints **206,424px² = 5.21%** of the page's pixels at 1240
+  @measured 2026-12-03 by `node design/whitespace-survey.mjs --routes / --widths 1240`, and the nav mark 576px²,
+  **0.01%**; the join
   column 165px tall holding nothing but a button now), **content** (the two disabled event sections — and the
   operator has ruled the schedule's source must be **phone-editable**, Mobilizon or an ICS feed, not a repo file:
   see `.notes/roadmap-events.md`) and **copy** (the panel section's **866** characters are six generic cards, and
