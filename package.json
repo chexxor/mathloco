@@ -170,6 +170,8 @@
     "round25:specimen": "node design/grill/round25-build.mjs",
     "round26": "node design/round26.mjs",
     "round26:specimen": "node design/grill/round26-build.mjs",
+    "round27": "node design/round27.mjs",
+    "round27:specimen": "node design/grill/round27-build.mjs",
     "round17:specimen": "node design/grill/round17-build.mjs",
     "plates": "node scripts/plate-asset.mjs",
     "photos": "node scripts/prepare-photos.mjs",

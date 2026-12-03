@@ -32,21 +32,22 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { LOGO, LOGO_SLOTS, LOGO_COLOURS } from '../src/lib/logo.mjs';
-import { colourEntry, declareCandidate } from './palette-tokens.mjs';
+import { colourEntry, declareCandidate, paletteTokens } from './palette-tokens.mjs';
 import { faceBy, facePolygon, linesOnFace, FACE_LAYER_BAR, FACE_LINE_BAR } from './logo-faces.mjs';
 import { dist as okDist, SAME_COLOUR_BAR } from './grill/okcolor.mjs';
 import { ROWS as TAB_ROWS_23 } from './grill/round23-options.mjs';       // imports only src/lib/logo.mjs, so this adds no cycle
 import { TAB_ROWS as TAB_ROWS_24 } from './grill/round24-options.mjs';   // round 24's ring rows (the gold ask, D503)
 import { TAB_ROWS as TAB_ROWS_26 } from './grill/round26-options.mjs';   // round 26: the equator's colour and the ABBREVIATED mark (the 2026-11-27 letter, S118)
+import { TAB_ROWS as TAB_ROWS_27 } from './grill/round27-options.mjs';   // round 27: gold on the sphere's BODY, and the tab with the hidden arc not drawn (the 2026-12-02 letter)
 
 // ONE row registry, three homes. `check:favicon` delegates its document half here, and the regeneration rule looks a
 // row id up in this list, so a priced tab row that is not registered produces a finding about the HARNESS
 // ("no tab row X") where the operator needs a finding about the COLOUR. Registering round 24's rows is what makes
 // its gold tab's refusal say "this colour is not a token and not a line the logo names" — the two rules that
 // actually gate shipping — and those refusals are still printed, not edited away (D479).
-const TAB_ROWS = [...TAB_ROWS_23, ...TAB_ROWS_24, ...TAB_ROWS_26];
+const TAB_ROWS = [...TAB_ROWS_23, ...TAB_ROWS_24, ...TAB_ROWS_26, ...TAB_ROWS_27];
 const ROW_HOME = new Map();
-for (const [home, rows] of [['round23-options.mjs', TAB_ROWS_23], ['round24-options.mjs', TAB_ROWS_24], ['round26-options.mjs', TAB_ROWS_26]])
+for (const [home, rows] of [['round23-options.mjs', TAB_ROWS_23], ['round24-options.mjs', TAB_ROWS_24], ['round26-options.mjs', TAB_ROWS_26], ['round27-options.mjs', TAB_ROWS_27]])
   for (const r of rows) {
     if (ROW_HOME.has(r.id))
       throw new Error(`logo-tab: tab row id "${r.id}" is claimed by two row homes (${ROW_HOME.get(r.id)} and ${home}). Ids are append-only and never reused: give the newer row a fresh id.`);
@@ -706,18 +707,34 @@ const RING_GOLD_RECORD = 'design/grill/round24/report.json';
 // as some process declared it. So the instrument re-declares them from the record that solved them — the same
 // rule that makes round 23's gold tab regenerable, and the reason a gold artifact cannot be produced before its
 // round has run: an artifact whose colour no file carries is a claim without an artifact (D501).
+// The record is chosen by the ROW'S HOME, not by a single global path. Round 27 registered its rows in the same
+// registry with different candidate names (`gold`, `gold-on-ink`); declaring round 24's candidates for a round 27
+// row left the gate subprocess unable to resolve the name the artifact carries, and `check:favicon` CRASHED
+// instead of reporting its refusal (@measured 2026-12-03: exit 1, "THE GATE CRASHED: palette-tokens: "gold" is
+// neither a declared --color-gold nor a declared candidate"). A gate that crashes prints no verdict, and a round
+// that prints no verdict cannot price a refusal (D502).
+const RING_GOLD_RECORDS = {
+  'round24-options.mjs': RING_GOLD_RECORD,
+  'round27-options.mjs': 'design/grill/round27/report.json',
+};
+const ringGoldRecord = (row) => RING_GOLD_RECORDS[ROW_HOME.get(row.id) ?? 'round24-options.mjs'] ?? RING_GOLD_RECORD;
 function withRingGold(row) {
   if (row.goldResolved) return row;
+  const record = ringGoldRecord(row);
   let rec;
-  try { rec = JSON.parse(readFileSync(RING_GOLD_RECORD, 'utf8')); }
+  try { rec = JSON.parse(readFileSync(record, 'utf8')); }
   catch (e) {
-    throw new Error(`logo-tab: row ${row.id} paints round 24's gold ring, and ${RING_GOLD_RECORD} is not readable (${e.message}). Run npm run round24 before generating or checking a gold tab — the colour lives in its record.`);
+    throw new Error(`logo-tab: row ${row.id} paints a gold ring, and ${record} is not readable (${e.message}). Run the round that priced it before generating or checking a gold tab — the colour lives in its record.`);
   }
-  const cands = rec?.candidates;
+  const cands = rec?.candidates ?? rec?.gold?.candidates;
   if (!cands || !Object.keys(cands).length)
-    throw new Error(`logo-tab: ${RING_GOLD_RECORD} carries no candidates, so row ${row.id} has no colour to paint. Run npm run round24 to re-solve it.`);
-  for (const c of Object.values(cands))
-    if (c?.name && c?.spec) declareCandidate(c.name, c.spec, `design/logo-tab.mjs (the ring solve carried from ${RING_GOLD_RECORD})`);
+    throw new Error(`logo-tab: ${record} carries no candidates, so row ${row.id} has no colour to paint. Re-run the round that priced it.`);
+  const decl = paletteTokens();
+  for (const c of Object.values(cands)) {
+    if (!c?.name || !c?.spec) continue;
+    if (decl[c.name]) continue;   // the ship has landed: a token needs no candidate, and declaring one would shadow it
+    declareCandidate(c.name, c.spec, `design/logo-tab.mjs (the ring solve carried from ${record})`);
+  }
   return { ...row, goldResolved: true };
 }
 
@@ -759,7 +776,10 @@ export function tabRow(id) {
 function provenanceColourNote(row) {
   const plan = row.colours ?? 'rowC';
   if (plan === 'goldLine' || plan === 'goldPlate') return ', gold from design/grill/round23/report.json';
-  if (plan === 'goldRing') return ', gold from design/grill/round24/report.json';
+  if (plan === 'goldRing') {
+    const record = ringGoldRecord(row);
+    return paletteTokens()[row.goldRing?.paper] ? ', gold from src/styles/global.css' : `, gold from ${record}`;
+  }
   if (plan === 'warmRing') return ', warm family from src/styles/global.css';
   return '';
 }
