@@ -24,10 +24,12 @@
 //      must still be UNDER their bar. A ban whose number rises above the bar is a stale ban, not a rule.
 //   5. HUE — the reserved hues (ink, accent, every join path) are >= 40 degrees apart (round 3b). Two
 //      reserved hues 24 degrees apart are one channel, and a visitor cannot tell them apart.
-//   6. BRAND — an accent-family token sits >= 0.135 delta-OKLab from every commerce brand colour (D88).
+//   6. BRAND — an accent-family or GOLD token sits >= 0.135 delta-OKLab from every commerce brand colour (D88).
 //      The 2026-11-14 accent measures 0.091 from Target red: a RECORDED deviation, escalated to the
-//      operator (ask N4), not a waiver. The gate fails if an accent token drifts CLOSER to a brand than
-//      the number written in BRAND_ALLOW below — a deviation is allowed once, at a stated size.
+//      operator (ask N4), not a waiver. The gold the logo body paints (D546) is 0.067 from Amazon deep
+//      orange — the same class of deviation, carried in the same table. The gate fails if any of them drifts
+//      CLOSER to a brand than the number written in BRAND_ALLOW below — a deviation is allowed once, at a
+//      stated size.
 //   7. NO AD-HOC COLOUR — no hex or rgb()/rgba() literal anywhere in src/ outside src/styles/global.css.
 //      A paint literal outside the token file is a colour the palette round never measured.
 //
@@ -48,7 +50,12 @@ const BRAND_ALLOW = {
   accent: { d: 0.091, brand: 'Target red #CC0000', why: "D316 adopted the read's accent; the bar is D88's 0.135 — escalated as ask N4" },
   'accent-strong': { d: 0.071, brand: 'UMN maroon #98021E', why: 'the hover fill inherits the accent hue (S038); same escalation' },
   'accent-on-ink': { d: 0.082, brand: 'Amazon deep orange #E47911', why: 'the accent as the band paints it (D116); same escalation' },
+  gold: { d: 0.067, brand: 'Amazon deep orange #E47911', why: "the logo's sphere body (D546): hue 75 chroma 0.14 is the family the operator approved (round 26's ToDo 6). No hue-75 gold clears 0.135 while staying chromatic — the closest is L 60 C 0.06 at 0.138, which reads as beige, and the palest hue-75 with both grounds >= 3.0 is L 55.5 C 0.03 at 0.186. Recorded deviation, escalated to the operator (@measured 2026-12-03 by npm run round27, gold.brands)" },
+  'gold-on-ink': { d: 0.102, brand: 'Amazon deep orange #E47911', why: 'the same gold solved for the ink ground (D546); its brand distance is larger than the paper token\u2019s, so it sits inside the recorded band' },
 };
+// Rule 6's family: the warm accent trio and the gold pair. Everything else is a ground or a channel hue,
+// reported rather than gated.
+const BRAND_ROLES = new Set(['accent', 'accent-strong', 'accent-on-ink', 'gold', 'gold-on-ink']);
 
 const themeBlock = (css) => {
   const m = /@theme\s*\{([\s\S]*?)\n\}/.exec(css);
@@ -153,9 +160,9 @@ function findings(themePath, srcDir) {
       } catch { /* form already reported */ }
     }
 
-  // 6. brand distance, accent family only (the grounds are reported, not gated)
+  // 6. brand distance, the warm family only (the grounds are reported, not gated)
   for (const [role, raw] of Object.entries(tokens)) {
-    if (!role.startsWith('accent')) continue;
+    if (!BRAND_ROLES.has(role)) continue;
     let t;
     try { t = parseOklch(raw); } catch { continue; }
     const near = nearestBrand(t, 1)[0];
@@ -215,6 +222,8 @@ if (process.argv.includes('--selftest')) {
     ['a path hue parked next to the accent', plant('hue', swap('path-discord', 'oklch(52% 0.15 30)')), path.join(ROOT, 'src'), 'degrees apart'],
     ['an accent that is Target red', plant('target', swap('accent', 'oklch(54.6% 0.195 22.9)')), path.join(ROOT, 'src'), 'Target red'],
     ['a brand collision deeper than the recorded one', plant('drift', swap('accent', 'oklch(53% 0.19 23)')), path.join(ROOT, 'src'), 'closer than the 0.091'],
+    ['the logo gold pushed toward Amazon orange past its recorded deviation', plant('gold-brand', swap('gold', 'oklch(65% 0.14 72)')), path.join(ROOT, 'src'), 'closer than the 0.067'],
+    ['a gold token with no solving record', plant('gold-unproven', real.replace('--color-band-text:', '--color-gold-extra: oklch(65% 0.14 75);\n  --color-band-text:')), path.join(ROOT, 'src'), 'no solving record'],
     ['a colour invented with no solving record', plant('invented', real.replace('--color-rule:', '--color-alert: oklch(60% 0.15 25);\n  --color-rule:')), path.join(ROOT, 'src'), 'no solving record'],
     ['a token written as a hex', plant('hex', swap('ink', '#17130c')), path.join(ROOT, 'src'), 'oklch() triple'],
     ['a banned pair made legible', plant('ban', swap('accent', 'oklch(75% 0.10 35.7)')), path.join(ROOT, 'src'), 'ban is stale'],

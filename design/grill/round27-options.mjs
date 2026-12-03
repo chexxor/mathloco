@@ -67,9 +67,9 @@ export const GROUNDS = ['paper', 'ink'];
 
 export const ROWS = [
   {
-    id: 'Q0', group: 'control', label: 'the shipped colouring — the CONTROL: a gold-free sphere',
+    id: 'Q0', group: 'control', label: 'the BEFORE colouring — the CONTROL: a gold-free sphere',
     slots: [], gold: null, control: true,
-    reading: 'the ring, both equator arcs and both meridians are the ground\'s own colour on the tab (row T1, D498) and Byrne row C on the hero (D483). Nothing here is gold. Every row below is a delta from this one, measured on the same framing and the same weight, so the only thing that changes is the paint.',
+    reading: 'the ring, both equator arcs and both meridians are the ground\'s own colour: row T1 on the tab (Operator ToDo 36, D498) and Byrne row C on the hero (D483). Nothing here is gold. This is the drawing the tree carried BEFORE this round, not the one it ships now — the shipped tab is Q5 and the shipped hero paints the gold body (D546). Every row below is a delta from this one, measured on the same framing and the same weight, so the only thing that changes is the paint.',
   },
   {
     id: 'Q1', group: 'gold', label: 'the EQUATOR only in gold — the ring stays the ground',

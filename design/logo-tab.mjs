@@ -967,6 +967,17 @@ export async function tabFindings(svgPath) {
   } else if (!prov.row || !prov.ground || prov.k == null) {
     findings.push(`${svgPath}'s provenance line is unparseable: it must name row, ground and weight. Found: ${prov.raw.replace(/\s+/g, ' ').trim()}`);
   } else {
+    // 10. A SHIPPED MARK HAS NO DASHED LINE (D547). The operator asked twice — 2026-11-27 and again 2026-12-02
+    // ("remember that I asked you to remove the dotted line from the favicon renderings") — for the far half of
+    // the equator to stop being drawn in the tab. The discriminator is the provenance itself: a document that
+    // names an operator pick is the artifact the site serves, and only that document is held to the rule. A
+    // specimen a pricing round emits may still carry the dash, because the round is measuring the figure the hero
+    // draws; a mark that ships cannot. `dashed line(s)` is the phrase the selftest plants against.
+    if (prov.pick) {
+      const dashed = [...svg.matchAll(/stroke-dasharray="([^"]+)"/g)].map((m) => m[1]);
+      if (dashed.length)
+        findings.push(`${svgPath} is a shipped operator pick and paints ${dashed.length} dashed line(s) (${dashed.map((d) => `"${d}"`).join(', ')}) — the far half of the equator is the half the sphere hides from the viewer, and a shipped 16px glyph carries one unbroken equator (rule 10, D547)`);
+    }
     let row;
     try { row = tabRow(prov.row); } catch (e) { findings.push(e.message); }
     if (row) {

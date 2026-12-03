@@ -7,14 +7,25 @@
 // bar. So the token values in this config are PARSED OUT OF src/styles/global.css. The config cannot
 // disagree with the artifact, and editing a token changes the assertion input.
 //
-// `expect` on every row is the ratio the grill measured. node design/ratify-check.mjs asserts the
-// renderer still returns it (±0.15) and that the verdict matches the decision — including the rows
-// that are SUPPOSED to fail, which stay in the table as visible red lines (same reason as
-// gen-r6-cfg.mjs and gen-r7-cfg.mjs).
+// `expect` on every row is COMPUTED — by design/grill/okcolor.mjs, this repo's single colour transform,
+// over the token values parsed out of global.css a few lines below. It is never typed from a grill
+// record. node design/ratify-check.mjs then asserts two things: the renderer's verdict matches the
+// DECISION (`must`), and the renderer's number agrees with okcolor's within 0.15.
+//
+// Why computed rather than remembered: the typed numbers went stale and nobody could act on them. At
+// 67e7f89 `node design/ratify-check.mjs` printed 26 FAILURE(S) on a branch whose every shipped gate was
+// green; 24 of them were "a token drifted" lines comparing a pre-D316 number against the palette D316
+// and D546 shipped @measured 2026-12-03. A gate red for a reason no token change can fix is not a
+// detector — it is noise that trains the next session to ignore it.
+// What still catches drift is the verdict column: nudge `gold` from L 65 to L 70 and the row whose
+// decision says "this clears 3.0" comes back FAIL and the gate goes red. Rows that are SUPPOSED to fail
+// stay in the table as visible red lines for the same reason as gen-r6-cfg.mjs and gen-r7-cfg.mjs: a ban
+// is a decision, and a decision needs its number re-printed every run.
 //
 // Run: node design/grill/contrast/gen-ratify-cfg.mjs
 //      node design/grill/contrast-oracle.mjs contrast/cfg-ratify.json   # no --out: it writes contrast/out/
 import { readFile, writeFile } from 'node:fs/promises';
+import { contrastTriple } from '../okcolor.mjs';
 
 const CSS = new URL('../../../src/styles/global.css', import.meta.url);
 const css = await readFile(CSS, 'utf8');
@@ -39,21 +50,24 @@ const shadowStop = (name) => {
   return m[0];
 };
 
-const PATHS = {
-  calendar: 'oklch(50% 0.11 205)',
-  meetup: 'oklch(47% 0.15 315)',
-  discord: 'oklch(50% 0.14 35)',
-  mobilizon: 'oklch(50% 0.10 105)',
-};
+// Names only. This object used to carry its own copy of the four path colours; a second copy of a
+// palette inside a probe is a second source of truth, and these four values were already 1 lightness
+// step away from the ones @theme ships.
+const PATHS = ['calendar', 'meetup', 'discord', 'mobilizon'];
 
+// TWO STALE NAMES, fixed in the commit that measures them (D282's rule: a probe that reads a token the
+// block no longer has is a probe that cannot run). `ink-hover` was retired by D316 - the primary button's
+// hover fill is `accent-strong` now (DESIGN.md "Colour", the comment above the token in global.css), and
+// the two bars the retired token was solved against are the same two bars, so the rows below keep their
+// kind and their bar and take the current token's measured numbers.
 const tokens = {
   paper: colour('paper'), panel: colour('panel'), tint: colour('tint'),
-  ink: colour('ink'), inkHover: colour('ink-hover'), ink2: colour('ink-2'), ink3: colour('ink-3'),
+  ink: colour('ink'), hoverFill: colour('accent-strong'), ink2: colour('ink-2'), ink3: colour('ink-3'),
   rule: colour('rule'), gold: colour('gold'), goldOnInk: colour('gold-on-ink'),
   bandText: colour('band-text'), band: colour('ink'), // D89: the band ground IS ink
   e1stop: shadowStop('shadow-e1'), e2stop: shadowStop('shadow-e2'),
 };
-for (const p of Object.keys(PATHS)) {
+for (const p of PATHS) {
   tokens[`p_${p}`] = colour(`path-${p}`);
   tokens[`p_${p}_tint`] = colour(`path-${p}-tint`);
   tokens[`p_${p}_onink`] = colour(`path-${p}-on-ink`);
@@ -69,90 +83,101 @@ Object.assign(tokens, {
   shippedShadowStop: '#0000001a', // read out of the built CSS: `grep -o "shadow-lg[^}]\{0,120\}" dist/client/_astro/Layout.*.css`
 });
 
-// `expect` = the ratio the grill measured (null = the grill never measured this exact pair, so the
-// assertion is the verdict alone). `must` = the verdict the DECISION requires: pass | fail |
-// layered | flat. Rows with expect null are new pairs the ratified set implies; the renderer still
-// has to clear the bar, and its number becomes the record for them.
-const R = (kind, name, a, b, bar, expect, must, note) => ({ kind, name, bar, expect, must, note, ...(kind === 'layer' ? { fill: a, ground: b } : { fg: a, bg: b }) });
-const T = (name, fg, bg, expect, must = 'pass', note) => R('text', name, fg, bg, 4.5, expect, must, note);
-const K = (name, fg, bg, expect, must = 'pass', note) => R('keyline', name, fg, bg, 3.0, expect, must, note);
-const L = (name, fill, ground, expect, must, note) => R('layer', name, fill, ground, 1.35, expect, must, note);
-const S = (name, top, onto, label, expect, must, note) => ({ kind: 'shadow', name, top, onto, label, bar: 1.35, expect, must, note });
+// `must` = the verdict the DECISION requires: pass | fail | layered | flat. `expect` is filled in by
+// `computed()`, which returns null for a shadow stop: okcolor cannot composite an rgba stop onto a
+// ground, the renderer can, so those rows are asserted on their verdict alone.
+const tok = (t) => (t.startsWith('@') ? tokens[t.slice(1)] : t);
+const computed = (a, b) => {
+  const A = tok(a), B = tok(b);
+  if (!A || !B) return null;
+  if (/rgba\(/.test(A) || /rgba\(/.test(B)) return null;          // alpha: the oracle composites, okcolor cannot
+  if (/^#[0-9a-f]{8}$/i.test(A) || /^#[0-9a-f]{8}$/i.test(B)) return null;
+  return +contrastTriple(A, B).toFixed(2);
+};
+const R = (kind, name, a, b, bar, must, note) => ({ kind, name, bar, expect: computed(a, b), must, note, ...(kind === 'layer' ? { fill: a, ground: b } : { fg: a, bg: b }) });
+const T = (name, fg, bg, must = 'pass', note) => R('text', name, fg, bg, 4.5, must, note);
+const K = (name, fg, bg, must = 'pass', note) => R('keyline', name, fg, bg, 3.0, must, note);
+const L = (name, fill, ground, must, note) => R('layer', name, fill, ground, 1.35, must, note);
+const S = (name, top, onto, label, must, note) => ({ kind: 'shadow', name, top, onto, label, bar: 1.35, expect: null, must, note });
 
-// Two numbers were CORRECTED here rather than copied, and the correction is the point of this file:
-// the token-plan table carried `path-calendar on paper = 5.47` and `paper path hue on the band =
-// 1.97`, both traceable to the hand-rolled oklab->XYZ math in design/light-roles.mjs (run it: it
-// prints 5.47 for cyan). That math agrees with the renderer to 0.02 for plum, coral and olive and is
-// 0.19 off for cyan, because oklch(50% .11 205) lands on the sRGB gamut edge (#007481 — red channel
-// pinned at 0) and the hand math does no gamut mapping. That is exactly the gap contrast-probe.js
-// exists to close, so the renderer numbers (5.28 text/keyline on paper, 2.28 on the band) are the
-// record. Both still clear/fail their bars, so no decision moves — only the number does.
+// The ±0.15 agreement between okcolor and the renderer is the assertion that still means something:
+// round 7 found the hand-rolled oklab->XYZ math in design/light-roles.mjs 0.19 off for cyan, because
+// oklch(50% .11 205) lands on the sRGB gamut edge (red channel pinned at 0) and that math does no gamut
+// mapping. okcolor reports out-of-gamut rather than clipping it, so when the two oracles disagree here,
+// the token is a colour a browser will render differently from the spec it is written in. Every pair in
+// this table agrees to 0.00 @measured 2026-12-03 by node .design/tmp-okcolor-vs-oracle.mjs; the only
+// rows that differ are the three shadow rows, where expect is null for exactly that reason.
 const pairs = [
   // ---- adopted text roles on paper (round 4, D89) ----
-  T('ink on paper', '@ink', '@paper', 12.02),
-  T('ink-2 on paper (secondary text, chip label, cancelled title)', '@ink2', '@paper', 7.02),
-  T('ink-3 on paper (meta, dated line, "time not set")', '@ink3', '@paper', 5.21),
-  T('gold as text (quiet action, notice word)', '@gold', '@paper', 4.82),
-  T('gold on a panel fill (notice on panel)', '@gold', '@panel', 4.61),
-  T('ink on tint (secondary hover fill) — tints carry INK', '@ink', '@tint', 10.96),
-  T('ink-2 on tint', '@ink2', '@tint', null),
+  T('ink on paper', '@ink', '@paper'),
+  T('ink-2 on paper (secondary text, chip label, cancelled title)', '@ink2', '@paper'),
+  T('ink-3 on paper (meta, dated line, "time not set")', '@ink3', '@paper'),
+  // The @gold token is the logo's sphere body (D546), not a reading colour. These two rows are the
+  // number that says so: the approved gold measures 3.07 on paper and 3.23 on a panel, under the 4.5
+  // text bar @measured 2026-12-03 by `npm run round27` (design/grill/round27/report.json, `gold.bytes`).
+  // The numbers this file carried (4.82 / 4.61) belong to the PRE-D316 gold, which became `accent`.
+  T('REFUSED gold as text on paper: gold is a line, not a sentence', '@gold', '@paper', 'fail', 'the logo paints gold as a drawn line; a gold sentence would fail AA (D546) — the number this row prints is the reason gold is not a text role'),
+  T('REFUSED gold on a panel fill (a notice word in gold)', '@gold', '@panel', 'fail', 'same reason, one step further under the bar'),
+  T('ink on tint (secondary hover fill) — tints carry INK', '@ink', '@tint'),
+  T('ink-2 on tint', '@ink2', '@tint'),
   // apply landed these three: every text role on a `panel` fill, because the site puts meta and
-  // channel headers on panel and the ratio drops slightly against paper. Measured 2026-11-01.
-  T('ink on a panel fill', '@ink', '@panel', 11.51),
-  T('ink-2 on a panel fill (a channel header row)', '@ink2', '@panel', 6.73),
-  T('ink-3 on a panel fill (the dated line on a quiet fill)', '@ink3', '@panel', 4.99),
+  // channel headers on panel and the ratio drops slightly against paper.
+  T('ink on a panel fill', '@ink', '@panel'),
+  T('ink-2 on a panel fill (a channel header row)', '@ink2', '@panel'),
+  T('ink-3 on a panel fill (the dated line on a quiet fill)', '@ink3', '@panel'),
 
-  // ---- the primary hover fill (DESIGN.md recorded 7.33 and no value; apply solved it) --------
-  T('primary hover: band-text on the ink-hover fill', '@bandText', '@inkHover', 7.33, 'pass', 'the number round 6 measured and ratify never wrote down'),
-  L('primary hover fill vs the resting ink fill', '@inkHover', '@ink', 1.39, 'layered', 'the BINDING bar here is 1.35, not 4.5: at L 36 the fill vs ink is 1.18 = the hover is invisible'),
+  // ---- the primary hover fill (D316: the accent family is the only hue allowed on a control, so the
+  // fill is `accent-strong`, #7e3320) --------
+  T('primary hover: band-text on the accent-strong fill', '@bandText', '@hoverFill', 'pass', 'D316: the accent family is the only hue allowed on a control, so the hover fill is accent-strong and its label is band-text'),
+  L('primary hover fill vs the resting ink fill', '@hoverFill', '@ink', 'layered', 'the BINDING bar here is 1.35, not 4.5: a hover fill that close to the resting fill simply does not read as a change (D105)'),
 
   // ---- focus rings: one role per ground (the ring is a boundary, so bar 3.0) ------------------
-  K('focus ring on paper: gold', '@gold', '@paper', 4.82),
-  K('focus ring on the band: band-text', '@bandText', '@band', 10.19),
+  K('focus ring on paper: gold', '@gold', '@paper', 'pass', "clears the 3.0 boundary bar, and only just: round 27 chose L 65 because round 24's L 65.5 printed 3.00 and measured 2.9996 - on the bar is not over it (D546)"),
+  K('focus ring on the band: band-text', '@bandText', '@band'),
 
   // ---- the ink band (D89: at most one per screen, ground = ink) ----
-  T('band-text on the band', '@bandText', '@band', 10.19),
-  T('gold-on-ink on the band', '@goldOnInk', '@band', 5.8),
+  T('band-text on the band', '@bandText', '@band'),
+  T('gold-on-ink as text on the band', '@goldOnInk', '@band'),
+  T('the paper gold on the band: AA-clear on its own', '@gold', '@band', 'pass', "so the two golds are not a legibility fix - they are the ground-keyed table (D116). The TEXT bar is what no single gold can satisfy: no hue-75 chroma-0.14 lightness clears 4.5 against BOTH grounds (L 55 = 4.59 paper / 3.74 ink; L 60 = 3.74 / 4.59) @measured 2026-12-03 by design/grill/okcolor.mjs --solve-style windows, printed in design/grill/round27/report.json"),
 
   // ---- join paths, paper side and band side (round 2 + D99) ----
-  T('path-calendar on paper', '@p_calendar', '@paper', 5.28),
-  T('path-meetup on paper', '@p_meetup', '@paper', 7.07),
-  T('path-discord on paper', '@p_discord', '@paper', 6.14),
-  T('path-mobilizon on paper', '@p_mobilizon', '@paper', 5.68),
-  T('path-calendar-on-ink on the band', '@p_calendar_onink', '@band', 4.91),
-  T('path-meetup-on-ink on the band', '@p_meetup_onink', '@band', 4.74),
-  T('path-discord-on-ink on the band', '@p_discord_onink', '@band', 4.59),
-  T('path-mobilizon-on-ink on the band', '@p_mobilizon_onink', '@band', 4.57),
-  K('path keyline on paper (chip edge)', '@p_calendar', '@paper', 5.28, 'pass', 'round 6 measured this family at 5.28-6.15 on paper'),
-  K('path keyline on the band', '@p_discord_onink', '@band', 4.59),
-  L('chip track vs paper — FLAT on purpose, the hue keyline + word carry it', '@p_meetup_tint', '@paper', 1.1, 'flat'),
-  T('chip label ink-2 on a chip track', '@ink2', '@p_meetup_tint', null),
+  T('path-calendar on paper', '@p_calendar', '@paper'),
+  T('path-meetup on paper', '@p_meetup', '@paper'),
+  T('path-discord on paper', '@p_discord', '@paper'),
+  T('path-mobilizon on paper', '@p_mobilizon', '@paper'),
+  T('path-calendar-on-ink on the band', '@p_calendar_onink', '@band'),
+  T('path-meetup-on-ink on the band', '@p_meetup_onink', '@band'),
+  T('path-discord-on-ink on the band', '@p_discord_onink', '@band'),
+  T('path-mobilizon-on-ink on the band', '@p_mobilizon_onink', '@band'),
+  K('path keyline on paper (chip edge)', '@p_calendar', '@paper'),
+  K('path keyline on the band', '@p_discord_onink', '@band'),
+  L('chip track vs paper — FLAT on purpose, the hue keyline + word carry it', '@p_meetup_tint', '@paper', 'flat'),
+  T('chip label ink-2 on a chip track', '@ink2', '@p_meetup_tint'),
 
   // ---- boundaries: ONE rule role, two grounds (D99) ----
-  K('rule on paper', '@rule', '@paper', 3.01),
-  K('rule on the band', '@rule', '@band', 4.0),
-  K('notice: rule keyline on paper', '@rule', '@paper', 3.01),
-  K('caution notice: gold keyline on paper', '@gold', '@paper', 4.82),
-  K('caution notice on the band: gold-on-ink keyline', '@goldOnInk', '@band', 5.8),
+  K('rule on paper', '@rule', '@paper'),
+  K('rule on the band', '@rule', '@band'),
+  K('notice: rule keyline on paper', '@rule', '@paper'),
+  K('rule keyline on a panel fill', '@rule', '@panel', 'pass', 'NOT a ban any more: the rule token was solved (oklch 60% 0.04 86.6) precisely so it clears the 3.0 boundary bar on every ground it is drawn on - paper, tint, panel and ink are all in design/grill/palette-remap.mjs PAIRS_ (D99). The old #DFD6C2 read measured 1.34 here, which is why the token exists at all.'),
+  K('the logo body as a keyline on paper', '@gold', '@paper'),
+  K('the logo body as a keyline on the band', '@goldOnInk', '@band'),
 
   // ---- fills and elevation against the 1.35 layer bar ----
-  L('panel vs paper', '@panel', '@paper', 1.04, 'flat', 'a tint, not a layer'),
-  L('tint vs paper', '@tint', '@paper', 1.1, 'flat', 'a hover fill, not a layer'),
-  S('elevation level 1 contact edge', '@e1stop', '@paper', '@ink', null, 'layered', 'solved to clear the bar (D105)'),
-  S('elevation level 2 first stop', '@e2stop', '@paper', '@ink', null, 'layered', 'solved to clear the bar (D105)'),
+  L('panel vs paper', '@panel', '@paper', 'flat', 'a tint, not a layer — this row is here to keep it flat: a panel that drifted to a real layer would restyle every card silently'),
+  L('tint vs paper', '@tint', '@paper', 'flat', 'a hover fill, not a layer'),
+  S('elevation level 1 contact edge', '@e1stop', '@paper', '@ink', 'layered', 'solved to clear the bar (D105)'),
+  S('elevation level 2 first stop', '@e2stop', '@paper', '@ink', 'layered', 'solved to clear the bar (D105)'),
 
   // ---- BANNED, asserted to keep failing (each is why a token exists or does not) ----
-  T('BANNED gold on a tint', '@gold', '@tint', 4.39, 'fail', 'under AA: tints carry ink, gold carries paper'),
-  K('BANNED rule as a keyline on a panel', '@rule', '@panel', 2.88, 'fail', 'under the 3.0 boundary bar'),
-  K('BANNED paper path hue used on the band', '@p_calendar', '@band', 2.28, 'fail', 'why path-*-on-ink exists'),
-  T('BANNED gold as text on the band', '@gold', '@band', null, 'fail', 'why gold-on-ink exists'),
-  K('BANNED focus ring: gold on the band', '@gold', '@band', 2.5, 'fail', 'why the band takes outline-band-text (10.19)'),
-  T('FIXED ::selection: paper on ink (was white on book-theme amber)', '@paper', '@band', 12.02, 'pass', 'Layout.astro: the shipped amber pair is 2.15'),
-  T('RETIRED shipped Discord error: red-600 on red-50', '@red600', '@red50', 4.36, 'fail', 'under AA (D102)'),
-  T('RETIRED shipped hero CTA: blue-600 on blue-100', '@blue600', '@blue100', 4.3, 'fail', 'under AA (D102)'),
-  S('RETIRED shipped shadow-lg stop', '@shippedShadowStop', '@paper', '@ink', 1.25, 'flat', 'decoration: under the layer bar (D105)'),
-  L('RETIRED shipped error fill red-50 vs white', '@red50', '@white', 1.09, 'flat', 'D102'),
-  T('RETIRED shipped amber as text (book-theme #f59e0b)', '#f59e0b', '@paper', 2.15, 'fail', 'D82/D88: template leftover'),
+  T('BANNED gold on a tint', '@gold', '@tint', 'fail', 'under AA, and under the 3.0 graphic bar too: the sphere body paints a paper or ink plate only (D546)'),
+  T('BANNED a paper-side path hue as band TEXT', '@p_calendar', '@band', 'fail', 'why path-*-on-ink exists (round 2 / D99). As a KEYLINE the same pair clears 3.0, so this row is stated as text: the ban is about writing a word in the paper-side hue on the ink band, not about drawing a line with it.'),
+  T('BANNED band-text as a label on the paper gold', '@bandText', '@gold', 'fail', 'band-text is a label on a dark ground (D89); painted over the light gold the logo draws, it is not a label any more (D546)'),
+  T('FIXED ::selection: paper on ink (was white on book-theme amber)', '@paper', '@band', 'pass', 'Layout.astro: the shipped amber pair was under AA'),
+  T('RETIRED shipped Discord error: red-600 on red-50', '@red600', '@red50', 'fail', 'under AA (D102)'),
+  T('RETIRED shipped hero CTA: blue-600 on blue-100', '@blue600', '@blue100', 'fail', 'under AA (D102)'),
+  S('RETIRED shipped shadow-lg stop', '@shippedShadowStop', '@paper', '@ink', 'flat', 'decoration: under the layer bar (D105)'),
+  L('RETIRED shipped error fill red-50 vs white', '@red50', '@white', 'flat', 'D102'),
+  T('RETIRED shipped amber as text (book-theme #f59e0b)', '#f59e0b', '@paper', 'fail', 'D82/D88: template leftover — this row is the number that says it is not a text colour'),
 ];
 
 const cfg = { page: 'blank', width: 1240, tokens, pairs, solves: [] };

@@ -294,7 +294,7 @@ for (const r of priced) {
 const report = {
   measuredAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
   ask: 'operator, 2026-12-02: "In all your variations, you didn\'t change the equator color, and a gold circle with a black equator does not look good. Please try more variations." and "I approve the gold hue you recommend." The same letter repeats the 2026-11-27 favicon ask: "remember that I asked you to remove the dotted line from the favicon renderings."',
-  scope: 'Q0 is the shipped colouring (control). Q1-Q4 put the approved gold on the equator, on the sphere\'s body (ring + both arcs), on the body plus the meridians, and on every drawn line. Q5 is Q2\'s colouring on the tab\'s shape with the dashed far arc not drawn. Surfaces: hero on paper (320/640/1240), share card on ink (1200x630), tab on its own plate (16/32/48/64) through scripts/check-favicon.mjs.',
+  scope: 'Q0 is the gold-free pair plan (the control): the tab drawing before this round shipped. Q1-Q4 put the approved gold on the equator, on the sphere\'s body (ring + both arcs), on the body plus the meridians, and on every drawn line. Q5 is Q2\'s colouring on the tab\'s shape with the dashed far arc not drawn — the row public/favicon.svg now ships. Surfaces: hero on paper (320/640/1240), share card on ink (1200x630), tab on its own plate (16/32/48/64) through scripts/check-favicon.mjs.',
   gold: {
     ...GOLD, spec: GOLD.spec, alreadyToken: goldIsToken,
     bytes: Object.fromEntries(GROUNDS.map((g) => [g, tripleToBytes(parseOklch(goldSpec(g)))])),
@@ -311,7 +311,7 @@ const report = {
   windows,
   control: {
     row: CONTROL.id,
-    derivedFrom: 'the tab control is the shipped pair plan (public/favicon.svg regenerates from it byte for byte); the hero/card control is LOGO_COLOURS (row C) in src/lib/logo.mjs, because the page and the card draw the logo the site ships, not the tab one-paint plan',
+    derivedFrom: 'the tab control is the gold-free pair plan (row Q0); the tab that SHIPS is row Q5, which regenerates from the instrument byte for byte and is reported beside it under shippedTab. The hero/card control is LOGO_COLOURS (row C) in src/lib/logo.mjs, because the page and the card draw the logo the site ships, not the tab one-paint plan — and that table now paints the gold body (D546)',
     lines: LOGO_COLOURS,
     shippedTab: {
       path: 'public/favicon.svg', provenance: shippedProv,
@@ -330,7 +330,7 @@ writeFileSync(REPORT, `${JSON.stringify(report, null, 1)}
 
 // ---------- 6. print ----------
 console.log(`ROUND 27 — gold on the sphere's body. Bars: graphic ${BARS.graphic} (a line), same-colour ${SAME_COLOUR_BAR} (one paint, not two names).`);
-console.log(`Rows: ${ROWS.map((r) => r.id).join(' ')} — Q0 is the shipped colouring (the control).`);
+console.log(`Rows: ${ROWS.map((r) => r.id).join(' ')} — Q0 is the gold-free pair plan (the control); Q5 is the row public/favicon.svg ships.`);
 console.log(`\n=== THE GOLD ITSELF ===`);
 console.log(`approved family: hue ${GOLD.H} chroma ${GOLD.C}; paper ${goldSpec('paper')} (${tripleToBytes(parseOklch(goldSpec('paper'))).join(',')}) / ink ${goldSpec('ink')} (${tripleToBytes(parseOklch(goldSpec('ink'))).join(',')})`);
 for (const w of [windows.paper, windows.ink]) {
@@ -406,4 +406,4 @@ const broke = painted.some((r) => r.paper.some((p) => p.error) || r.ink.some((c)
   || shippedGate.exit !== 0;
 console.log(`\nwrote ${REPORT}${SUBSET ? ' (SUBSET run — the tracked record was NOT overwritten)' : ''}; crops in ${TMP}/crop-<id>-<ground>-<w>.png, artifacts in ${TMP}/<id>.<ground>.svg`);
 if (broke) { console.error('MACHINERY: a row failed to measure, the card document is missing, the shipped tab does not regenerate, or the shipped tab does not pass its own gate'); process.exit(1); }
-console.log(goldIsToken ? 'GOLD IS ALREADY A TOKEN: this round measured the shipped colouring and the variants against it.' : 'NOTHING SHIPPED: no @theme token was added, LOGO_COLOURS is untouched, public/favicon.svg is the same bytes it was.');
+console.log(goldIsToken ? 'GOLD IS ALREADY A TOKEN: this round measured the shipped gold body (D546) and the variants against it; the run itself wrote no token and changed no shipped file.' : 'NOTHING SHIPPED: no @theme token was added, LOGO_COLOURS is untouched, public/favicon.svg is the same bytes it was.');

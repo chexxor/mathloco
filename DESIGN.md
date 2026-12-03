@@ -45,6 +45,10 @@ rounds that chose them (D101), and the same file `design/grill/palette-remap.mjs
 | `path-calendar` / `-meetup` / `-discord` / `-mobilizon` | `51/.11/205`, `49/.15/315`, `52/.15/262`, `51/.11/145` | one reserved hue per join path | 4.90 / 6.27 / 5.23 / 5.09 on paper |
 | `path-*-tint` | `93% .03 <hue>` | chip track, deliberately flat | 1.12–1.15 vs paper |
 | `path-*-on-ink` | `64/.11/205`, `64/.15/315`, `64/.15/262`, `64/.11/145` | the same four paths on the dark band | 5.78 / 5.15 / 5.41 / 5.77 |
+| `gold` | `oklch(65% .14 75)` `#c08000` | the logo's sphere body on a paper ground: ring and both equator arcs (D546) | 3.07 paper, 3.23 panel, **2.61 tint** — a gold line on a tint is a smudge, so the body is painted only on paper or ink |
+| `gold-on-ink` | `oklch(60% .14 75)` `#b07100` | the same body solved for the ink ground (the tab plate, the share card) | 4.59 ink, 3.74 paper, 3.17 tint |
+
+Two rows are new since that table was written: `gold` and `gold-on-ink`, the logo's sphere body, solved by round 27 and asserted by the same gate @measured 2026-12-03 by `npm run check:contrast` (**25 colour tokens, 42 asserted pairs**).
 
 Two things the round had to change rather than adopt. The read's `--rule #dfd6c2` measures **1.34** against
 paper — under the 3.0 boundary bar and under the 1.35 layer bar, so it is not a line, it is a smudge; `rule` is
@@ -984,34 +988,43 @@ against the 4.5 text bar, in the tree since the Init commit and untouched by the
 `--color-ink` (#17130c) ground with a `--color-paper` (#faf6ec) glyph, **17.15** @measured 2026-11-14 by
 `node design/grill/palette-remap.mjs`, the same pair the band and
 `::selection` use, and `rx 6` is `--radius-control`. On **2026-11-25** the `∑` glyph that had occupied the tab since the Init
-commit was **retired**: the tab now carries the logo itself — row **T1**, the sphere letterboxed on its own
-ground — the operator's pick of Operator ToDo **36** (**S117**, **D498**). Nobody types the bytes: `npm run
-tab:emit -- T1 --ground ink --pick "T1 (Operator ToDo 36)" --ruling D498 --out public/favicon.svg` writes them
+commit was **retired**: the tab now carries the logo itself — row **Q5**, the gold sphere letterboxed on its own
+ground, with the far half of the equator **not drawn at all** — the operator's pick of the 2026-12-02 letter
+(**S153**, **D546**, **D547**), replacing row T1 (Operator ToDo **36**, **S117**, **D498**). Nobody types the bytes: `npm run
+tab:emit -- Q5 --ground ink --pick "Q5 (operator letter 2026-12-02: the gold sphere body, the hidden far arc not drawn)" --ruling D547 --out public/favicon.svg` writes them
 from `LOGO` + `LOGO_COLOURS` in `design/logo-tab.mjs`, and `npm run tab:verify` regenerates the file and compares
 octets. Ink is the ground because browser chrome is usually dark and the mark reads brightest against it; the
 paper variant is emitted and measured as a specimen, so the choice is a flag, not a rewrite. `npm run
-check:favicon` asserts **nine things in two halves** (D485 + D494 + D498): the document parses; every paint
+check:favicon` asserts **ten things in two halves** (D485 + D494 + D498 + D547): the document parses; every paint
 literal is an `@theme` token's bytes; the mark sits on **one** covering plate and every other literal is a line
 the logo's own table names for that plate (`LOGO_COLOURS`, or the `paper`/`ink` surface tokens); each line clears
 the **3.0 graphic bar** against its plate, and a one-line mark still clears the **4.5 text bar**; a reserved
 `--color-path-*` hue may name a line but never the plate; the provenance comment names the row, ground and weight
 it claims; the file regenerates from the instrument byte for byte; the mark paints exactly the shapes the logo
-table declares; every line holds the graphic bar and the **1.0 device px** tab floor at the 16px slot; and at
-least one pixel actually reaches a declared ink byte. The old rule "at most two colours" is gone - round 23 priced it head-on and the ratified row C is six paints @measured 2026-11-25 by `npm run round23` (`design/grill/round23/report.json`, row T9: exit 1, "a logo is one ground and one glyph"). A count cap also left a 3+ paint mark with **no contrast check at all**; rule 4 measures every line now. Rules **1, 6, 7, 8 and 9** are calls into `design/logo-tab.mjs`, the one home for the drawing at tab size
+table declares; every line holds the graphic bar and the **1.0 device px** tab floor at the 16px slot; at least
+one pixel actually reaches a declared ink byte; and — rule **10**, added by **D547** — a document whose provenance
+names an operator pick contains **no `stroke-dasharray` at all**, because the far half of the equator is the half
+the sphere hides and a shipped 16px mark draws the equator once, unbroken. Specimen pages a pricing round emits
+may still carry the dash: the rule is scoped to documents whose provenance names an operator pick, so the
+rounds can keep measuring the hero's whole figure. The old rule "at most two colours" is gone - round 23 priced it head-on and the ratified row C is six paints @measured 2026-11-25 by `npm run round23` (`design/grill/round23/report.json`, row T9: exit 1, "a logo is one ground and one glyph"). A count cap also left a 3+ paint mark with **no contrast check at all**; rule 4 measures every line now. Rules **1, 6, 7, 8, 9 and 10** are calls into `design/logo-tab.mjs`, the one home for the drawing at tab size
 (D491), not restated numbers: only the instrument can know provenance, regeneration, shape roles and the pixel
 floor, and a gate that restates them is a second copy of them (S015). Rules **2, 3, 4, 5** stay in
 `scripts/check-favicon.mjs` because they read the committed palette and the plate, not the generator.
-@measured 2026-11-25 (Linux native, Node 24.22.1) by `npm run tab:measure -- public/favicon.svg --widths 16,32,64`:
-plate **117.4 x 117.46u**, paints `#17130c` / `#faf6ec`, pair contrast **17.15**; at 16px the thinnest line is
-**1.5–1.62 device px**, **186** pixels differ from the ground, **157** reach ≥3 of that pair, **55** are fully
-covered, coverage **61.33%**; 54% at 32px, 52% at 64px. `check:favicon:selftest` plants every one of those defects
+@measured 2026-12-03 (Linux native, Node 24.22.1) by `npm run tab:measure -- public/favicon.svg --widths 16,32,48,64`:
+plate **117.4 x 117.46u**, paints `#17130c` / `#b07100` / `#faf6ec`, pair contrasts **4.59** (the gold body against
+the plate) and **17.15** (the pole); at 16px the thinnest line is **1.5–1.62 device px**, **171** pixels differ from
+the ground, **106** reach ≥3 of a pair, **42** are fully covered, coverage **41.41%**; **43.75%** at 32px, **43.88%**
+at 48px, **44.48%** at 64px. The coverage went down with the gold: the ink ring pair was 17.15, the gold body pair
+is 3.07, so the sphere's own line is the one the tab instrument now measures against the 3.0 graphic bar rather
+than a plate-contrast line. `check:favicon:selftest` plants every one of those defects
 - a named colour, a Tailwind hex, a token the logo never paints, a line under each bar, a channel hue as the
 plate, a mark painted in its own ground, two grounds on one frame, no plate, a hairline under the 1.0 device px
 floor, a hand-edited stroke, a lying provenance weight, a stripped provenance line, a deleted pole dot, a
-comment carrying a token name (the D485 defect, reproduced byte-for-byte) and a missing file - beside **six**
-clean controls, every one of them **emitted by the instrument** rather than typed, the shipped tab among them
-(so a hand edit to the shipped file is itself a named failure) @measured 2026-11-25 by
-`node scripts/check-favicon.mjs --selftest`: **21 cases, 0 wrong**. `tab:verify` joins `verify` alongside them
+comment carrying a token name (the D485 defect, reproduced byte-for-byte), a mark painted in a colour the logo's
+table no longer names as a line for that plate, a shipped pick that still draws the far equator in dashes, and a
+missing file - beside **six** clean controls, every one of them **emitted by the instrument** rather than typed,
+the shipped tab among them (so a hand edit to the shipped file is itself a named failure) @measured 2026-12-03 by
+`node scripts/check-favicon.mjs --selftest`: **22 cases, 0 wrong**. `tab:verify` joins `verify` alongside them
 @measured 2026-11-25 at **0.36s** as the runner reports it.
 
 ## Graphics — the club's own diagram, drawn, one source of truth
@@ -1079,10 +1092,14 @@ Rules for drawing it:
   only shippable if it still reads at the 276px phone box, which needs a measured overlap test against real
   boundary data rather than an opinion.
 
-- **Colour by role, in literal classes**: `stroke-rule` (sphere), `stroke-ink` (routes), `stroke-accent`
-  (accents, meeting dot), `fill-accent`. Tailwind generates CSS only for classes it sees in source, so the
-  class string must be literal in the `.astro` file — a computed name paints nothing (D110). `ratify-check`
-  asserts the literals stay coupled to `LOGO_COLOURS`.
+- **Colour by role, in literal classes**: `stroke-gold` (the sphere's body: ring and both equator arcs),
+  `stroke-accent` and `stroke-path-calendar` (the two meridians, one Byrne red and one calendar blue),
+  `stroke-accent-strong` (the two right-angle marks), `fill-path-mobilizon` (the meeting point); on an ink
+  ground the body is `stroke-gold-on-ink` and the parts take the `-on-ink` twins. `rule` and `ink` paint the
+  logo's surface no longer (D546); `rule` still lives in `inset-shadow-rule` and `decoration-rule`, so it is not
+  an orphan, and `check:token-usage` is what would say so if it were. Tailwind generates CSS only for classes it
+  sees in source, so the class string must be literal in the `.astro` file — a computed name paints nothing
+  (D110). `ratify-check` asserts the literals stay coupled to `LOGO_COLOURS`.
 - **Intrinsic sizing, never a pixel box**: `<svg viewBox="0 0 240 150" class="w-full h-auto block">`. Any
   fixed height, or a lost `viewBox`, falls the box back to 300x150 — at the 320 floor that is wider than
   the viewport. The render gate compares the measured box ratio to the viewBox ratio.
@@ -1097,10 +1114,11 @@ Rules for drawing it:
   instrument enforces the stated 1px floor and counts the bytes themselves (rule 7, `TAB_FULL_PIXEL_MIN = 1`).
 
 Measured consequence, kept in view rather than tuned away: at 320 the sphere's 1.3-unit stroke lands at
-**1.56px** and its pixels reach **3.52** against the page ground where the token pair is 3.66 (96% of it — the
-ring is no longer the weak shape it was before D316 darkened `rule`), while the routes (1.68px, pair 17.15)
-and the accent lines (1.68px, pair 5.77) stay fully covered. @measured 2026-11-24 by `npm run check:logo`
-(`logo-pixels.mjs` @320: box 288x180 at scale 1.2). `node design/logo-pixels.mjs <shot> <report>`
+**1.56px** and its gold pixels reach **2.92** against the page ground where the token pair is **3.07** (95% of it —
+the same thin-line gap D119 describes, and the reason round 27 took L 65 rather than round 24's L 65.5, which
+measures 2.9996 @measured 2026-12-03 by `node design/grill/okcolor.mjs`), while the meridians (1.68px, pairs 5.77
+and 4.90), the right-angle marks (1.68px, pair 8.17) and the pole dot (1.2px, pair 5.09) stay fully covered.
+@measured 2026-12-03 by `npm run check:logo` (`logo-pixels.mjs` @320: box 288x180 at scale 1.2). `node design/logo-pixels.mjs <shot> <report>`
 re-measures this; changing `LOGO.shapes[*].sw` re-runs the card pipeline, not just the render gate.
 
 **Meaning is measured from two sides** (2026-11-02): `npm run check:logo` asks two probes about the built
@@ -1116,12 +1134,14 @@ and the screen can disagree.
   imply), a real crossing **at the pole this sphere projects** (|d − sqrt(r²−b²)| ≤ 1, not |d − r| ≤ 1), the
   pole dot there, and the right angles marked. The dot's position is measured against the rim it is **not**
   on — the bottom one, since the fifth ruling moved the dot to the top — so it cannot certify itself.
-- `logo-pixels.mjs` counts how much of the box's ink clears the bar: at the sixth-ruling geometry,
-  **1,036 px** at/over 3.0 in the phone box (288px wide at 320, 48.8% of the ink in it) and **1,850** in the
-  desktop box (376px at 1240, 55.5%) @measured 2026-11-24 by `npm run check:logo`. The figures this bullet
-  carried (**718 / 1,538**) were measured against the south-pole drawing, and the M-B figures in D125
-  (1,070 / 2,038) against the *wrong* drawing before that — none are comparable to these, which is why the
-  number is quoted with its date and its probe.
+- `logo-pixels.mjs` counts how much of the box's ink clears the bar: with the gold body shipped (D546),
+  **735 px** at/over 3.0 in the phone box (288px wide at 320, 34.2% of the ink in it) and **1,505** in the
+  desktop box (376px at 1240, 44.4%) @measured 2026-12-03 by `npm run check:logo`. The figures these bullets
+  carried (**1,036 / 1,850** @2026-11-24, **718 / 1,538** against the south-pole drawing, the M-B figures in D125
+  at **1,070 / 2,038**) belong to drawings this page no longer ships — none are comparable, which is why every
+  number carries its date and its probe. The drop is the gold, not a defect: `ink` on paper was a 17.15 pair, so
+  nearly every sphere pixel cleared 3.0; gold is a 3.07 pair and a thin line paints *below* its pair (D119), so
+  the sphere's own paint lands at **2.92** @320 and **2.99** @1242 while the pair the gate holds, 3.07, is met.
 - The probe decides **which shape a painted pixel belongs to by geometry**, not by colour: the table says where
   each shape is drawn and a pixel belongs to the nearest declared shape inside its own stroke band. Colour
   decides only whether the pixel is ink. The old colour rule ("under the geometric mean of the line and route

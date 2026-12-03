@@ -1,9 +1,8 @@
-<!-- logo-tab artifact: row T1 (sphere framing, pair colour plan), ground ink, weight k=8.471 (thinnest stroke 11.01 device px at 16px), drawn from src/lib/logo.mjs by design/logo-tab.mjs, operator pick T1 (Operator ToDo 36) under ruling D498 -->
+<!-- logo-tab artifact: row Q5 (sphere framing, goldRing colour plan), ground ink, weight k=8.471 (thinnest stroke 11.01 device px at 16px), drawn from src/lib/logo.mjs by design/logo-tab.mjs, operator pick Q5 (operator letter 2026-12-02: the gold sphere body, the hidden far arc not drawn) under ruling D547, gold from src/styles/global.css -->
 <svg xmlns="http://www.w3.org/2000/svg" width="117.4" height="117.46" viewBox="61.3 19.24 117.4 117.46">
   <rect x="61.3" y="19.24" width="117.4" height="117.46" rx="22.01" fill="#17130c"/>
-  <circle cx="120" cy="78" r="58" fill="none" stroke="#faf6ec" stroke-width="11.012"/>
-  <path d="M62 78 C62 50, 178 50, 178 78" fill="none" stroke="#faf6ec" stroke-width="11.012" stroke-dasharray="42.36 33.88"/>
-  <path d="M62 78 C62 106, 178 106, 178 78" fill="none" stroke="#faf6ec" stroke-width="11.012"/>
+  <circle cx="120" cy="78" r="58" fill="none" stroke="#b07100" stroke-width="11.012"/>
+  <path d="M62 78 C62 106, 178 106, 178 78" fill="none" stroke="#b07100" stroke-width="11.012"/>
   <path d="M94 97 C94 67.14, 105.64 34.43, 120 23.94" fill="none" stroke="#faf6ec" stroke-width="11.859"/>
   <path d="M146 97 C146 67.14, 134.36 34.43, 120 23.94" fill="none" stroke="#faf6ec" stroke-width="11.859"/>
   <path d="M99.9 98 L99.9 92 L94 91" fill="none" stroke="#faf6ec" stroke-width="11.859"/>

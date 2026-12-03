@@ -266,24 +266,29 @@ export const LOGO_SHAPE_COUNT = LOGO.shapes.length + 1;   // + the filled meetin
 // decided: the hero reads it into literal Tailwind classes, `scripts/make-social-share.mjs` into `var(--color-…)`,
 // `design/ratify-check.mjs` asserts the two agree, and grill round 21 prices a candidate against it.
 //
-// Row C of round 21, the operator's pick (seventh ruling, D483). Byrne's ink is red, yellow, blue and black on
-// white; there is no legal yellow in this palette (round 21 solved the window: at hue 60-105 the palest colour
-// clearing 3.0 on paper is ochre-brown, and at hue 60 with C >= 0.14 it falls inside the 0.05 same-colour bar
-// against Amazon orange), so the primaries here are the club's red `accent`, the calendar blue `path-calendar`
-// and the mobilizon green `path-mobilizon` on black `ink`.
-//   paper: ring/rear/front ink (17.15) · left accent (5.77) · right path-calendar (4.90)
+// Row C of round 21, the operator's pick (seventh ruling, D483), with the sphere's BODY moved to gold by the
+// 2026-12-02 ruling (D546, S153). Byrne's ink is red, yellow, blue and black on white; there is no legal yellow
+// in this palette (round 21 solved the window: at hue 60-105 the palest colour clearing 3.0 on paper is ochre-brown,
+// and at hue 60 with C >= 0.14 it falls inside the 0.05 same-colour bar against Amazon orange), so the primaries
+// here are the club's red `accent`, the calendar blue `path-calendar` and the mobilizon green `path-mobilizon`.
+// Round 24 painted the RING gold (D503); the operator's answer was that a gold ring around a black equator is not
+// a gold logo, so round 27 prices the sphere's own body — silhouette and both equator arcs — as ONE paint, and
+// leaves the lines that NAME a part (meridians, right angles, pole) on their Byrne colours.
+//   paper: ring/rear/front gold (3.07) · left accent (5.77) · right path-calendar (4.90)
 //          angleL/angleR accent-strong (8.17) · dot path-mobilizon (5.09)
-//   ink:   ring/rear/front band-text (16.43) · left accent-on-ink (5.69) · right path-calendar-on-ink (5.78)
+//   ink:   ring/rear/front gold-on-ink (4.59) · left accent-on-ink (5.69) · right path-calendar-on-ink (5.78)
 //          angleL/angleR accent-on-ink (5.69) · dot path-mobilizon-on-ink (5.77)
-//          — every pair @measured 2026-11-24 by npm run round21 (design/grill/round21/report.json, `pairs`).
+//          — every pair @measured 2026-12-03 by `npm run round27` (design/grill/round27/report.json) and asserted
+//          against the shipped @theme bytes by `npm run check:contrast`.
 // The `-on-ink` twins are not decoration: `accent` on ink is 2.97 and banned (DESIGN.md "Colour", D316), and no
 // colour between the two grounds can serve both (paper x ink ~= 13.5 demanded against the ground pair), which is
 // why the map is keyed per ground at all.
 //
-// What is NOT used here any more, and why that is a fact worth naming: the surface stopped painting `rule` (3.66
-// on paper, the lightest line the system has). Row C draws what Byrne draws — the GIVEN figure in black — so the
-// sphere is `ink`. `rule` still travels elsewhere in the artifact (`inset-shadow-rule`, `decoration-rule`), so it
-// is not an orphan token; `check:token-usage` is what would say so if it were.
+// What is NOT painted here any more, and why that is a fact worth naming: the sphere's surface stopped painting
+// `rule` (3.66 on paper, the lightest line the system has) in round 21, and stopped painting `ink` / `band-text`
+// when the body went gold (D546). Neither token is orphaned — `ink` is every page's text colour and the tab's
+// plate, `band-text` is the primary button label and the ink band's own text — and `check:token-usage` is what
+// would say so if one ever were.
 // Typed as `Record<string, string>` per ground rather than as eight literal keys: every reader that paints from
 // it (`HeroSection.astro`, `scripts/make-social-share.mjs`) looks a slot up from `LOGO.shapes[].slot`, which is a
 // `string` in a `.mjs`, and a concrete eight-key object refuses that lookup with ts(7053). The looseness is a
@@ -291,8 +296,8 @@ export const LOGO_SHAPE_COUNT = LOGO.shapes.length + 1;   // + the filled meetin
 // at import, so the build fails before any gate sees a slot with no token.
 /** @type {Record<'paper' | 'ink', Record<string, string>>} */
 export const LOGO_COLOURS = {
-  paper: { ring: 'ink', rear: 'ink', front: 'ink', left: 'accent', right: 'path-calendar', angleL: 'accent-strong', angleR: 'accent-strong', dot: 'path-mobilizon' },
-  ink: { ring: 'band-text', rear: 'band-text', front: 'band-text', left: 'accent-on-ink', right: 'path-calendar-on-ink', angleL: 'accent-on-ink', angleR: 'accent-on-ink', dot: 'path-mobilizon-on-ink' },
+  paper: { ring: 'gold', rear: 'gold', front: 'gold', left: 'accent', right: 'path-calendar', angleL: 'accent-strong', angleR: 'accent-strong', dot: 'path-mobilizon' },
+  ink: { ring: 'gold-on-ink', rear: 'gold-on-ink', front: 'gold-on-ink', left: 'accent-on-ink', right: 'path-calendar-on-ink', angleL: 'accent-on-ink', angleR: 'accent-on-ink', dot: 'path-mobilizon-on-ink' },
 };
 
 // The colour map and the slot table are the same eight names. A slot with no token paints nothing, and a token for

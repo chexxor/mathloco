@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-12-03 02:22",
+ "measuredAt": "2026-12-03 02:36",
  "ask": "operator, 2026-12-02: \"In all your variations, you didn't change the equator color, and a gold circle with a black equator does not look good. Please try more variations.\" and \"I approve the gold hue you recommend.\" The same letter repeats the 2026-11-27 favicon ask: \"remember that I asked you to remove the dotted line from the favicon renderings.\"",
  "scope": "Q0 is the shipped colouring (control). Q1-Q4 put the approved gold on the equator, on the sphere's body (ring + both arcs), on the body plus the meridians, and on every drawn line. Q5 is Q2's colouring on the tab's shape with the dashed far arc not drawn. Surfaces: hero on paper (320/640/1240), share card on ink (1200x630), tab on its own plate (16/32/48/64) through scripts/check-favicon.mjs.",
  "gold": {
@@ -15,7 +15,7 @@
    "ink": "gold-on-ink"
   },
   "why": "hue 75 chroma 0.14 is the approved family; L 65 on paper is the palest lightness in round 23's gold window (60-65.5) whose contrast against paper is 3.07 — above the bar, not on it. Round 24's 65.5 measures 2.9996 and is refused below.",
-  "alreadyToken": false,
+  "alreadyToken": true,
   "bytes": {
    "paper": [
     192,
@@ -69,7 +69,7 @@
    ]
   }
  },
- "shipsNothing": "no @theme token added, LOGO_COLOURS untouched, public/favicon.svg byte-for-byte unchanged: this round prices, it does not ship (D316).",
+ "shipsNothing": "@theme already declares the gold this round measures; nothing else was changed by this run.",
  "bars": {
   "graphic": 3,
   "sameColour": 0.05
@@ -109,9 +109,9 @@
   "derivedFrom": "the tab control is the shipped pair plan (public/favicon.svg regenerates from it byte for byte); the hero/card control is LOGO_COLOURS (row C) in src/lib/logo.mjs, because the page and the card draw the logo the site ships, not the tab one-paint plan",
   "lines": {
    "paper": {
-    "ring": "ink",
-    "rear": "ink",
-    "front": "ink",
+    "ring": "gold",
+    "rear": "gold",
+    "front": "gold",
     "left": "accent",
     "right": "path-calendar",
     "angleL": "accent-strong",
@@ -119,9 +119,9 @@
     "dot": "path-mobilizon"
    },
    "ink": {
-    "ring": "band-text",
-    "rear": "band-text",
-    "front": "band-text",
+    "ring": "gold-on-ink",
+    "rear": "gold-on-ink",
+    "front": "gold-on-ink",
     "left": "accent-on-ink",
     "right": "path-calendar-on-ink",
     "angleL": "accent-on-ink",
@@ -132,23 +132,23 @@
   "shippedTab": {
    "path": "public/favicon.svg",
    "provenance": {
-    "raw": "<!-- logo-tab artifact: row T1 (sphere framing, pair colour plan), ground ink, weight k=8.471 (thinnest stroke 11.01 device px at 16px), drawn from src/lib/logo.mjs by design/logo-tab.mjs, operator pick T1 (Operator ToDo 36) under ruling D498 -->",
-    "row": "T1",
+    "raw": "<!-- logo-tab artifact: row Q5 (sphere framing, goldRing colour plan), ground ink, weight k=8.471 (thinnest stroke 11.01 device px at 16px), drawn from src/lib/logo.mjs by design/logo-tab.mjs, operator pick Q5 (operator letter 2026-12-02: the gold sphere body, the hidden far arc not drawn) under ruling D547, gold from src/styles/global.css -->",
+    "row": "Q5",
     "ground": "ink",
     "k": "8.471",
-    "pick": "T1 (Operator ToDo 36)",
-    "ruling": "D498"
+    "pick": "Q5 (operator letter 2026-12-02: the gold sphere body, the hidden far arc not drawn)",
+    "ruling": "D547"
    },
    "regeneratesFromInstrument": true,
    "gate": {
     "path": "/home/chexxor/Git/mathloco/public/favicon.svg",
     "exit": 0,
     "findings": [],
-    "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
-    "headline": "/home/chexxor/Git/mathloco/public/favicon.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+    "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+    "headline": "/home/chexxor/Git/mathloco/public/favicon.svg: paints #17130c / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 25 colour tokens in src/styles/global.css",
     "crash": null
    },
-   "dashedArcInBytes": "42.36 33.88"
+   "dashedArcInBytes": null
   }
  },
  "rows": [
@@ -563,8 +563,8 @@
        "slot": "rear",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -582,8 +582,8 @@
        "slot": "front",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -695,12 +695,8 @@
      ],
      "distinctPaints": 2,
      "goldPaint": "#c08000",
-     "unadmittedLines": [
-      "gold"
-     ],
-     "candidates": [
-      "#c08000"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     },
     "ink": {
      "plate": "#17130c",
@@ -728,8 +724,8 @@
        "slot": "rear",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -747,8 +743,8 @@
        "slot": "front",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -860,12 +856,8 @@
      ],
      "distinctPaints": 2,
      "goldPaint": "#b07100",
-     "unadmittedLines": [
-      "gold-on-ink"
-     ],
-     "candidates": [
-      "#b07100"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     }
    }
   },
@@ -909,8 +901,8 @@
        "slot": "ring",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -928,8 +920,8 @@
        "slot": "rear",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -947,8 +939,8 @@
        "slot": "front",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1060,12 +1052,8 @@
      ],
      "distinctPaints": 2,
      "goldPaint": "#c08000",
-     "unadmittedLines": [
-      "gold"
-     ],
-     "candidates": [
-      "#c08000"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     },
     "ink": {
      "plate": "#17130c",
@@ -1074,8 +1062,8 @@
        "slot": "ring",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1093,8 +1081,8 @@
        "slot": "rear",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1112,8 +1100,8 @@
        "slot": "front",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1225,12 +1213,8 @@
      ],
      "distinctPaints": 2,
      "goldPaint": "#b07100",
-     "unadmittedLines": [
-      "gold-on-ink"
-     ],
-     "candidates": [
-      "#b07100"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     }
    }
   },
@@ -1276,8 +1260,8 @@
        "slot": "ring",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1295,8 +1279,8 @@
        "slot": "rear",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1314,8 +1298,8 @@
        "slot": "front",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1333,8 +1317,8 @@
        "slot": "left",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1352,8 +1336,8 @@
        "slot": "right",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1427,12 +1411,8 @@
      ],
      "distinctPaints": 2,
      "goldPaint": "#c08000",
-     "unadmittedLines": [
-      "gold"
-     ],
-     "candidates": [
-      "#c08000"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     },
     "ink": {
      "plate": "#17130c",
@@ -1441,8 +1421,8 @@
        "slot": "ring",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1460,8 +1440,8 @@
        "slot": "rear",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1479,8 +1459,8 @@
        "slot": "front",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1498,8 +1478,8 @@
        "slot": "left",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1517,8 +1497,8 @@
        "slot": "right",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1592,12 +1572,8 @@
      ],
      "distinctPaints": 2,
      "goldPaint": "#b07100",
-     "unadmittedLines": [
-      "gold-on-ink"
-     ],
-     "candidates": [
-      "#b07100"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     }
    }
   },
@@ -1646,8 +1622,8 @@
        "slot": "ring",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1665,8 +1641,8 @@
        "slot": "rear",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1684,8 +1660,8 @@
        "slot": "front",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1703,8 +1679,8 @@
        "slot": "left",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1722,8 +1698,8 @@
        "slot": "right",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1741,8 +1717,8 @@
        "slot": "angleL",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1760,8 +1736,8 @@
        "slot": "angleR",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1779,8 +1755,8 @@
        "slot": "dot",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -1797,12 +1773,8 @@
      ],
      "distinctPaints": 1,
      "goldPaint": "#c08000",
-     "unadmittedLines": [
-      "gold"
-     ],
-     "candidates": [
-      "#c08000"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     },
     "ink": {
      "plate": "#17130c",
@@ -1811,8 +1783,8 @@
        "slot": "ring",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1830,8 +1802,8 @@
        "slot": "rear",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1849,8 +1821,8 @@
        "slot": "front",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1868,8 +1840,8 @@
        "slot": "left",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1887,8 +1859,8 @@
        "slot": "right",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1906,8 +1878,8 @@
        "slot": "angleL",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1925,8 +1897,8 @@
        "slot": "angleR",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1944,8 +1916,8 @@
        "slot": "dot",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -1962,12 +1934,8 @@
      ],
      "distinctPaints": 1,
      "goldPaint": "#b07100",
-     "unadmittedLines": [
-      "gold-on-ink"
-     ],
-     "candidates": [
-      "#b07100"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     }
    }
   },
@@ -2009,8 +1977,8 @@
        "slot": "ring",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -2028,8 +1996,8 @@
        "slot": "front",
        "name": "gold",
        "hex": "#c08000",
-       "spec": "oklch(65.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(65% 0.14 75)",
+       "token": true,
        "vsPlate": 3.07,
        "vsPlateExact": 3.07,
        "clearsGraphic": true,
@@ -2141,12 +2109,8 @@
      ],
      "distinctPaints": 2,
      "goldPaint": "#c08000",
-     "unadmittedLines": [
-      "gold"
-     ],
-     "candidates": [
-      "#c08000"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     },
     "ink": {
      "plate": "#17130c",
@@ -2155,8 +2119,8 @@
        "slot": "ring",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -2174,8 +2138,8 @@
        "slot": "front",
        "name": "gold-on-ink",
        "hex": "#b07100",
-       "spec": "oklch(60.0% 0.14 75)",
-       "token": false,
+       "spec": "oklch(60% 0.14 75)",
+       "token": true,
        "vsPlate": 4.59,
        "vsPlateExact": 4.59,
        "clearsGraphic": true,
@@ -2287,12 +2251,8 @@
      ],
      "distinctPaints": 2,
      "goldPaint": "#b07100",
-     "unadmittedLines": [
-      "gold-on-ink"
-     ],
-     "candidates": [
-      "#b07100"
-     ]
+     "unadmittedLines": [],
+     "candidates": []
     }
    }
   }
@@ -2318,8 +2278,8 @@
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q0.paper.svg",
       "exit": 0,
       "findings": [],
-      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q0.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css",
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q0.paper.svg: paints #faf6ec / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c / #17130c; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -2570,8 +2530,8 @@
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q0.ink.svg",
       "exit": 0,
       "findings": [],
-      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, and has bytes at the 16px slot (nine rules in two halves: document 1/6/7/8/9 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498)",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q0.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q0.ink.svg: paints #17130c / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -2827,13 +2787,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.paper.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.paper.svg: #c08000 is not a token (nearest: --color-accent-on-ink renders #c77b67)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.paper.svg: #c08000 is not a line the logo names on a paper plate — LOGO_COLOURS.paper paints ink, accent, path-calendar, accent-strong, path-mobilizon plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.paper.svg: paints #faf6ec / #17130c / #c08000 / #c08000 / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.paper.svg: paints #faf6ec / #17130c / #c08000 / #c08000 / #17130c / #17130c / #17130c / #17130c / #17130c; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -3082,13 +3039,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.ink.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.ink.svg: paints #17130c / #faf6ec / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q1.ink.svg: paints #17130c / #faf6ec / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -3344,13 +3298,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.paper.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.paper.svg: #c08000 is not a token (nearest: --color-accent-on-ink renders #c77b67)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.paper.svg: #c08000 is not a line the logo names on a paper plate — LOGO_COLOURS.paper paints ink, accent, path-calendar, accent-strong, path-mobilizon plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.paper.svg: paints #faf6ec / #c08000 / #c08000 / #c08000 / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.paper.svg: paints #faf6ec / #c08000 / #c08000 / #c08000 / #17130c / #17130c / #17130c / #17130c / #17130c; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -3599,13 +3550,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.ink.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.ink.svg: paints #17130c / #b07100 / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q2.ink.svg: paints #17130c / #b07100 / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -3861,13 +3809,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.paper.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.paper.svg: #c08000 is not a token (nearest: --color-accent-on-ink renders #c77b67)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.paper.svg: #c08000 is not a line the logo names on a paper plate — LOGO_COLOURS.paper paints ink, accent, path-calendar, accent-strong, path-mobilizon plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.paper.svg: paints #faf6ec / #c08000 / #c08000 / #c08000 / #c08000 / #c08000 / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.paper.svg: paints #faf6ec / #c08000 / #c08000 / #c08000 / #c08000 / #c08000 / #17130c / #17130c / #17130c; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -4116,13 +4061,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.ink.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.ink.svg: paints #17130c / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q3.ink.svg: paints #17130c / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -4380,12 +4322,10 @@
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.paper.svg",
       "exit": 1,
       "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.paper.svg: #c08000 is not a token (nearest: --color-accent-on-ink renders #c77b67)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.paper.svg: #c08000 is not a line the logo names on a paper plate — LOGO_COLOURS.paper paints ink, accent, path-calendar, accent-strong, path-mobilizon plus the surface tokens paper/ink (rule 3, D494)",
        "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.paper.svg: #c08000 against its plate #faf6ec measures 3.07, under the 4.5 text bar (DESIGN.md contrast table, D101) (rule 4, D494)"
       ],
       "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.paper.svg: paints #faf6ec / #c08000 / #c08000 / #c08000 / #c08000 / #c08000 / #c08000 / #c08000 / #c08000; 23 colour tokens in src/styles/global.css",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.paper.svg: paints #faf6ec / #c08000 / #c08000 / #c08000 / #c08000 / #c08000 / #c08000 / #c08000 / #c08000; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -4634,13 +4574,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.ink.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.ink.svg: paints #17130c / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q4.ink.svg: paints #17130c / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100 / #b07100; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -4896,13 +4833,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.paper.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.paper.svg: #c08000 is not a token (nearest: --color-accent-on-ink renders #c77b67)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.paper.svg: #c08000 is not a line the logo names on a paper plate — LOGO_COLOURS.paper paints ink, accent, path-calendar, accent-strong, path-mobilizon plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.paper.svg: paints #faf6ec / #c08000 / #c08000 / #17130c / #17130c / #17130c / #17130c / #17130c; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.paper.svg: paints #faf6ec / #c08000 / #c08000 / #17130c / #17130c / #17130c / #17130c / #17130c; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -5136,13 +5070,10 @@
      },
      "gate": {
       "path": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.ink.svg",
-      "exit": 1,
-      "findings": [
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.ink.svg: #b07100 is not a token (nearest: --color-accent renders #a2432a)",
-       "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.ink.svg: #b07100 is not a line the logo names on a ink plate — LOGO_COLOURS.ink paints band-text, accent-on-ink, path-calendar-on-ink, path-mobilizon-on-ink plus the surface tokens paper/ink (rule 3, D494)"
-      ],
-      "pass": "",
-      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.ink.svg: paints #17130c / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 23 colour tokens in src/styles/global.css",
+      "exit": 0,
+      "findings": [],
+      "pass": "the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo's own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)",
+      "headline": "/home/chexxor/Git/mathloco/.design/tmp-round27/Q5.ink.svg: paints #17130c / #b07100 / #b07100 / #faf6ec / #faf6ec / #faf6ec / #faf6ec / #faf6ec; 25 colour tokens in src/styles/global.css",
       "crash": null
      },
      "sizes": {
@@ -5379,23 +5310,23 @@
       {
        "role": "ring",
        "tag": "circle",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 1.56,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "rear",
        "tag": "path",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 1.56,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "front",
        "tag": "path",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 1.56,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "left",
@@ -5439,9 +5370,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 2223,
-     "at30": 1435,
-     "at30Pct": 64.6
+     "inkPixels": 2146,
+     "at30": 735,
+     "at30Pct": 34.2
     },
     {
      "width": 640,
@@ -5452,23 +5383,23 @@
       {
        "role": "ring",
        "tag": "circle",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 2.77,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "rear",
        "tag": "path",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 2.77,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "front",
        "tag": "path",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 2.77,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "left",
@@ -5512,9 +5443,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 5944,
-     "at30": 4541,
-     "at30Pct": 76.4
+     "inkPixels": 5871,
+     "at30": 3293,
+     "at30Pct": 56.1
     },
     {
      "width": 1240,
@@ -5525,23 +5456,23 @@
       {
        "role": "ring",
        "tag": "circle",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 2.04,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "rear",
        "tag": "path",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 2.04,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "front",
        "tag": "path",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 2.04,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "left",
@@ -5585,9 +5516,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 3460,
-     "at30": 2451,
-     "at30Pct": 70.8
+     "inkPixels": 3390,
+     "at30": 1505,
+     "at30Pct": 44.4
     }
    ],
    "ink": [
@@ -5598,21 +5529,21 @@
      "shapes": [
       {
        "role": "ring",
-       "contrast": 16.43,
+       "contrast": 4.59,
        "swDevice": 2.27,
-       "hue": 88
+       "hue": 75
       },
       {
        "role": "rear",
-       "contrast": 16.43,
+       "contrast": 4.59,
        "swDevice": 2.27,
-       "hue": 88
+       "hue": 75
       },
       {
        "role": "front",
-       "contrast": 16.43,
+       "contrast": 4.59,
        "swDevice": 2.27,
-       "hue": 88
+       "hue": 75
       },
       {
        "role": "left",
@@ -5651,9 +5582,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 5534,
-     "at30": 4359,
-     "at30Pct": 78.8
+     "inkPixels": 5344,
+     "at30": 3700,
+     "at30Pct": 69.2
     }
    ]
   },
@@ -5669,9 +5600,9 @@
       {
        "role": "ring",
        "tag": "circle",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 1.56,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "rear",
@@ -5729,9 +5660,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 2192,
-     "at30": 1208,
-     "at30Pct": 55.1
+     "inkPixels": 2146,
+     "at30": 735,
+     "at30Pct": 34.2
     },
     {
      "width": 640,
@@ -5742,9 +5673,9 @@
       {
        "role": "ring",
        "tag": "circle",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 2.77,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "rear",
@@ -5802,9 +5733,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 5917,
-     "at30": 4118,
-     "at30Pct": 69.6
+     "inkPixels": 5871,
+     "at30": 3293,
+     "at30Pct": 56.1
     },
     {
      "width": 1240,
@@ -5815,9 +5746,9 @@
       {
        "role": "ring",
        "tag": "circle",
-       "contrast": 17.15,
+       "contrast": 3.07,
        "swDevice": 2.04,
-       "hue": 81.4
+       "hue": 75
       },
       {
        "role": "rear",
@@ -5875,9 +5806,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 3433,
-     "at30": 2136,
-     "at30Pct": 62.2
+     "inkPixels": 3390,
+     "at30": 1505,
+     "at30Pct": 44.4
     }
    ],
    "ink": [
@@ -5888,9 +5819,9 @@
      "shapes": [
       {
        "role": "ring",
-       "contrast": 16.43,
+       "contrast": 4.59,
        "swDevice": 2.27,
-       "hue": 88
+       "hue": 75
       },
       {
        "role": "rear",
@@ -5941,9 +5872,9 @@
      "pixels": {
       "ok": true
      },
-     "inkPixels": 5463,
-     "at30": 4130,
-     "at30Pct": 75.6
+     "inkPixels": 5344,
+     "at30": 3700,
+     "at30Pct": 69.2
     }
    ]
   },

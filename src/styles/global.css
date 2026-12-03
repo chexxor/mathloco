@@ -94,6 +94,21 @@ button:focus-visible {
   --color-accent-on-ink: oklch(66% 0.10 35.7); /* 5.69 on the ink band; the accent itself is 2.97 there — an invisible ring (D116) */
   --color-band-text: oklch(96% 0.012 88);     /* #f5f1e9 — 16.43 on the ink band; also the primary button label */
 
+  /* ---- The logo's BODY (D546, S153). Round 24 painted the ring only; the operator's 2026-12-02 letter
+     said "a gold circle with a black equator does not look good", so the sphere's own body — the silhouette
+     AND both equator arcs — takes one paint, while the lines that NAME a part (the two meridians, the two
+     right-angle marks, the pole) keep their Byrne colours. Two tokens because the ground decides the
+     lightness: gold on paper is 3.07, gold-on-ink on ink is 4.59. L 65 / L 60 are NOT the palest values that
+     round to 3.0 — round 24's L 65.5 measures 2.9996, and a token on a bar is a bar waiting to fail
+     @measured 2026-12-03 by `npm run round27` (design/grill/round27/report.json, `windows`).
+     GOLD IS NOT A RESERVED HUE: round 3b's 40-degree rule is about identity CHANNELS (the join paths), and
+     gold sits 6 degrees from the ink's hue (75 vs 81.4) while standing 5.58 lightness steps away from it.
+     Its identity is lightness against the plate, and `check:contrast` rule 3 measures that directly. It is
+     also 0.067 OKLab from Amazon deep orange, inside D88's 0.135 brand bar — a RECORDED deviation carried in
+     BRAND_ALLOW and escalated to the operator, exactly like the accent's 0.091 from Target red. ---- */
+  --color-gold: oklch(65% 0.14 75);           /* #c08000 — 3.07 on paper, 3.23 on a panel, 5.58 on ink: the sphere body on a light ground */
+  --color-gold-on-ink: oklch(60% 0.14 75);    /* #b07100 — 4.59 on ink, 3.74 on paper: the sphere body on the band, the card and the tab plate */
+
   /* ---- Join-path hues: one hue per real path, reserved, never reassigned (round 2). The rules are
      >= 4.5 as text on the ground it is printed on, and >= 40 degrees from every other reserved hue
      (round 3b). The new ink sits at hue 81.4 and the new accent at 35.7, so two paths had to move:

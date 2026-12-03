@@ -48,6 +48,8 @@ const ADOPTED_ = {
   'path-meetup-tint': ['oklch(93% 0.03 315)', 'chip track, deliberately flat'],
   'path-discord-tint': ['oklch(93% 0.03 262)', 'chip track, deliberately flat'],
   'path-mobilizon-tint': ['oklch(93% 0.03 145)', 'chip track, deliberately flat'],
+  gold: ['oklch(65% 0.14 75', "solved round 27 (design/grill/round27/report.json): the approved hue 75 at chroma 0.14 (operator, 2026-12-02). L 65 is the palest lightness in round 23's gold window that clears the 3.0 graphic bar EXACTLY: 3.07 against paper, 3.23 against a panel, 5.58 against ink. Round 24's L 65.5 ROUNDS to 3.00 but measures 2.9996 - on the bar is not over it, and a token sitting on a bar is a bar waiting to fail."],
+  'gold-on-ink': ['oklch(60% 0.14 75', "the same hue and chroma solved for the ink side: 4.59 against ink, 3.74 against paper. One gold cannot serve both grounds (round 27's `windows`), which is why the logo's colour table is keyed per ground at all (D483)."],
   'path-calendar-on-ink': ['oklch(64% 0.11 205)', "the band's own lightness: one step (L 64) for all four paths"],
   'path-meetup-on-ink': ['oklch(64% 0.15 315)', "the band's own lightness: one step (L 64) for all four paths"],
   'path-discord-on-ink': ['oklch(64% 0.15 262)', "the band's own lightness: one step (L 64) for all four paths"],
@@ -73,6 +75,9 @@ const PAIRS_ = [
   ['rule on panel', 'rule', 'panel', 'graphic'],
   ['rule on ink', 'rule', 'ink', 'graphic'],
   ['accent-strong on paper', 'accent-strong', 'paper', 'graphic'],
+  ['gold on paper', 'gold', 'paper', 'graphic'],
+  ['gold on panel', 'gold', 'panel', 'graphic'],
+  ['gold-on-ink on ink', 'gold-on-ink', 'ink', 'graphic'],
   ['accent-strong vs ink', 'accent-strong', 'ink', 'layer'],
   ['panel vs paper', 'panel', 'paper', 'flat'],
   ['tint vs paper', 'tint', 'paper', 'flat'],
@@ -111,6 +116,7 @@ const BANNED_ = [
   ['accent on tint', 'accent', 'tint', 4.5, 'report', 'tints carry ink; the accent carries paper (D102)'],
   ['ink on accent-strong', 'ink', 'accent-strong', 4.5, 'under', 'the hover fill is a dark fill: its label is band-text'],
   ['amber on paper (the read fills-only value)', null, null, 4.5, 'report', 'not adopted: 1.95 is a band, and it is 0.043 from Amazon orange'],
+  ['gold on a tint', 'gold', 'tint', 3.0, 'report', 'the sphere body paints a paper or ink plate only; gold on a tint measures 2.61, under the graphic bar, so a gold line on a tinted card would be a smudge rather than a line (D546)'],
 ];
 
 export const ADOPTED = ADOPTED_;

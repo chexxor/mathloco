@@ -113,14 +113,14 @@ compared. Held against the unrounded number the render gate compares, it measure
 
 // ---- 2. the control ----
 const shipped = need(CONTROL.shippedTab, 'control.shippedTab');
-parts.push(`<h2>2. The control: what the site ships today, and the dash the operator asked to remove</h2>
+parts.push(`<h2>2. The control: the gold-free pair plan, and the dash the operator asked to remove</h2>
 <p>The tab control is derived from <code>public/favicon.svg</code>'s own provenance comment, never from a row name typed
 into this round (D481 §c).</p>
 <ul>
 <li>shipped tab: row <b>${esc(shipped.provenance?.row ?? '(none — the file carries no provenance)')}</b>, ground ${esc(shipped.provenance?.ground ?? '?')}, weight k=${esc(shipped.provenance?.k ?? '?')}, pick ${esc(shipped.provenance?.pick ?? 'none')}</li>
 <li>regenerates from <code>design/logo-tab.mjs</code> byte for byte: <b>${shipped.regeneratesFromInstrument ? 'YES' : 'NO — every tab number below is about a tab the harness cannot reproduce'}</b></li>
 <li>the gate on the shipped file (exit ${shipped.gate.exit}): <span class="quote">${esc(shipped.gate.headline)}</span></li>
-<li><b>the dashed arc in the shipped bytes: ${shipped.dashedArcInBytes ? `<code>stroke-dasharray="${esc(shipped.dashedArcInBytes)}"</code> — still there, @measured this run` : 'none'}</b>. The 2026-11-27 ask and the 2026-12-02 repeat are both about this string. Row <b>Q5</b> is the artifact that removes it.</li>
+<li><b>the dashed arc in the shipped bytes: ${shipped.dashedArcInBytes ? `<code>stroke-dasharray="${esc(shipped.dashedArcInBytes)}"</code> — still there, @measured this run` : 'none — the shipped document draws no far arc at all'}</b>. The 2026-11-27 ask and the 2026-12-02 repeat are both about this string. Row <b>Q5</b> is the artifact that removes it.</li>
 <li>the hero and the card are measured against the colouring the page actually draws, <code>LOGO_COLOURS</code> row C: paper ${esc(Object.entries(CONTROL.lines.paper).map(([k, v]) => `${k}=${v}`).join(' '))}; ink ${esc(Object.entries(CONTROL.lines.ink).map(([k, v]) => `${k}=${v}`).join(' '))}. The tab's own plan is one paint for every line, which is a different document.</li>
 </ul>`);
 
