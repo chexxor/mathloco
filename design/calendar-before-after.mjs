@@ -7,10 +7,17 @@
  *
  * Why this exists (the operator's merge condition of 2026-12-02, **S152** / **D545**): a guard is a claim
  * about code nobody can read as a defect, because when it works nothing happens. `check:calendar-degradation`
- * proves the *detector* can go red (15 plantings, **D282**), but it cannot show what the site did before the
- * guard. So this probe takes the guard out - literally, by writing `HEAD`'s version of the three calendar
- * modules back over the working tree - builds, renders, and reads what the artifact paints, then restores the
- * guard, rebuilds, and reads the same artifact again. Same overlay, same clock, two trees.
+ * proves the *detector* can go red (**D282**), but it cannot show what the site did before the guard. So this
+ * probe takes the guard out - literally, by writing the pre-guard version of the three calendar modules back
+ * over the working tree - builds, renders, and reads what the artifact paints, then restores the guard,
+ * rebuilds, and reads the same artifact again. Same overlay, same clock, two trees.
+ *
+ * WHY "HEAD" IS NOT THE BEFORE. The guard and this probe landed in the same commit, `09d3e72`, so on the day
+ * it was written HEAD was the pre-guard tree @measured 2026-12-02. From the next session onward HEAD contains
+ * the guard, and a probe that takes "before" from HEAD compares the guard with itself and prints two clean
+ * columns for a defect it can no longer show - a probe that silently measures nothing while reporting numbers.
+ * The base is therefore pinned to `09d3e72^` and printed in the record, and a reader can check it with
+ * `git show 09d3e72^:src/lib/event-window.mjs | grep -c calendarDate` (0 @measured 2026-12-03).
  *
  * It mutates the tree, which is why it is a probe and not a gate (**D269**, the same reason `review:render`
  * sits outside `verify`): five builds - one per half of each case, plus the clean rebuild that leaves the tree
@@ -123,9 +130,10 @@ const page = (route) => {
 
 /* --------------------------------------------------------- the tree swap ----------------------- */
 if (!existsSync(KEEP_DIR)) mkdirSync(KEEP_DIR, { recursive: true });
-const saved = GUARD_FILES.map((f) => ({ path: f, text: readFileSync(resolve(f), 'utf8'), head: run('git', ['show', `HEAD:${f}`], 30000) }));
+const BASE_REF = process.env.BB_BASE_REF || '09d3e72^'; // the tip before the guard landed; see the header
+const saved = GUARD_FILES.map((f) => ({ path: f, text: readFileSync(resolve(f), 'utf8'), head: run('git', ['show', `${BASE_REF}:${f}`], 30000) }));
 for (const f of saved) {
-  if (f.head.status !== 0) { console.error(`cannot read HEAD:${f.path} - ${f.head.stderr}`); process.exit(1); }
+  if (f.head.status !== 0) { console.error(`cannot read ${BASE_REF}:${f.path} - ${f.head.stderr}`); process.exit(1); }
   writeFileSync(join(KEEP_DIR, f.path.split('/').pop()), f.text);
 }
 const clearOverlay = () => {
@@ -137,7 +145,7 @@ const plant = (caseName, row) => {
   clearOverlay();
   writeFileSync(join(OVERLAY_DIR, `events-${caseName}.json`), `${JSON.stringify({ events: [...tracked.events, row] }, null, 1)}\n`);
 };
-const writeHead = () => { for (const f of saved) writeFileSync(resolve(f.path), f.head.stdout); };
+const writeHead = () => { for (const f of saved) writeFileSync(resolve(f.path), f.head.stdout); }; // writes BASE_REF's modules, not HEAD's - see BASE_REF
 const restoreGuard = () => { for (const f of saved) writeFileSync(resolve(f.path), f.text); };
 
 // The clock the Worker actually has, from the snapshot's own zone (D512: the same helper the page uses).
@@ -148,11 +156,11 @@ for (const c of CASES) {
   if (only && only !== c.name) continue;
   const rec = { case: c.name, why: c.why, row: { uid: c.uid, start: c.row.start } };
 
-  // BEFORE: HEAD's calendar modules, the same overlay, the same clock.
+  // BEFORE: the pre-guard calendar modules, the same overlay, the same clock.
   writeHead();
   plant(c.name, c.row);
   const b = build();
-  rec.before = { guard: 'absent (HEAD)', build: b };
+  rec.before = { guard: `absent (${BASE_REF})`, build: b };
   if (b.exit === 0) {
     const r = render(TODAY);
     rec.before.render = r;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * check:empty-window — when no date is ahead, the page says so and points at the two groups that announce one.
+ * check:empty-window — when no date is ahead, the page ANSWERS, and points at the two groups that announce one.
  *
  *   npm run check:empty-window                  # the artifact as it ships, on today's clock
  *   npm run check:empty-window:selftest         # plant each defect, require each to FAIL (D282)
@@ -30,6 +30,13 @@
  *   FAIL  exit-undeclared — an exit's `data-cta` is not in the `data-cta-block` its own notice declares
  *         (`check:cta-context`'s rule, read here on the state this gate owns).
  *   FAIL  notice-prints-a-date — a `data-date` inside the block whose whole meaning is "nothing ahead".
+ *   FAIL  emptiness-phrasing — the state's block says the calendar is empty ("nothing scheduled", "no date is
+ *         on the calendar", "nothing listed"). MS69 (S156, D550), the operator's ruling of 2026-12-03: a surface
+ *         with no date to print answers with the club's own record - the cadence, the venue, the threads, the two
+ *         groups that announce a date - instead of announcing its own emptiness. An emptiness sentence is a fact
+ *         a reader cannot act on, and the record the reader CAN act on is already in the tree.
+ *   FAIL  answer-blocks-thin — fewer than two `data-answer-block` elements inside the state's block. The ring by
+ *         itself is a notice; the blocks around it are the answer (MS69).
  *
  * The frozen clock (MS50, S130): `scripts/render-snapshot.mjs --today` sets `globalThis.__FROZEN_TODAY`, which
  * `todayInZone()` in `src/lib/event-window.mjs` reads. That is how this gate can audit an all-past artifact
@@ -51,6 +58,12 @@ const argOne = (flag, dflt) => {
 };
 
 const DIST_DIR = resolve(argOne('--dist', 'dist/client'));
+
+/** What the ruling forbids, spelled out so a copy edit cannot re-shape it into something that reads differently
+ *  and slips past. "no date is on the calendar" and "nothing scheduled" are the shipped sentences this gate was
+ *  built to protect; MS69 retires them. @measured 2026-12-03 by `node scripts/check-empty-window.mjs --selftest`:
+ *  every phrase below is planted and each planting goes red. */
+const EMPTINESS = /nothing scheduled|nothing listed|nothing is listed|nothing on the calendar|no date is on the calendar|no date has finished|no finished date|the calendar is empty|no upcoming date|no dates are scheduled/i;
 const LOCAL_DIR = 'src/content.local';
 const HANDLE = 'data-surface="no-next-meeting"';
 
@@ -77,6 +90,21 @@ const printedDateHandles = (html) => [
 
 /** The span of the notice block, from its handle to the element that closes it. A depth walk rather than a
  *  regex, because the block contains nested divs and a regex over `</div>` stops at the ring. */
+function divSpan(html, needle) {
+  const at = html.indexOf(needle);
+  if (at < 0) return null;
+  const start = html.lastIndexOf('<', at);   // the opening tag itself, so the walk's depth starts at 1
+  let depth = 0;
+  for (let i = start; i < html.length; i++) {
+    if (html.startsWith('<div', i)) depth++;
+    else if (html.startsWith('</div>', i)) {
+      depth--;
+      if (depth === 0) return { open: start, close: i + 6, text: html.slice(start, i + 6) };
+    }
+  }
+  return null;
+}
+
 function noticeSpan(html) {
   const at = html.indexOf(HANDLE);
   if (at < 0) return null;
@@ -126,6 +154,19 @@ export function verdict(html, plan, today, page) {
   // 3. A "nothing ahead" block cannot print a date.
   for (const h of printedDateHandles(notice.text)) {
     fails.push(`notice-prints-a-date: the block declaring "no date ahead" on ${page} carries ${h.date} via ${h.via}`);
+  }
+
+  // 7. (MS69, S156, D550) The state answers; it does not announce its own emptiness. Read the whole block,
+  //    including the provenance line: an emptiness sentence anywhere in the state is the defect this rule
+  //    was written for.
+  const plain = notice.text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const hit = EMPTINESS.exec(plain);
+  if (hit) {
+    fails.push(`emptiness-phrasing: ${page}'s calendar state says "${hit[0]}" - the operator's ruling (2026-12-03) is that a surface with no date to print answers with the club's record (cadence, venue, threads, the two groups that announce a date), not with a statement that it has nothing. Delete the sentence; the blocks around the ring are the answer (MS69, S156, D550)`);
+  }
+  const blocks = [...notice.text.matchAll(/data-answer-block="([^"]*)"/g)].map((m) => m[1]);
+  if (blocks.length < 2) {
+    fails.push(`answer-blocks-thin: ${page}'s empty-calendar state paints ${blocks.length} answer block(s) (${blocks.join(', ') || 'none'}); the ring alone is a notice, not an answer (MS69 requires 2 or more)`);
   }
 
   // 4-6. The exits: both platforms, both control-weighted, both at the same weight.
@@ -231,16 +272,25 @@ if (selftest) {
   const hero = realPage('/');
   const dates = realPage('/dates');
 
+  // `divSpan` returns {open, close, text}, so the removal is a slice, not a `replace`: passing the object to
+  // `String.prototype.replace` stringifies it as "[object Object]", matches nothing, and makes the planting a
+  // silent no-op - the gate reports a clean control for a defect it was never given @measured 2026-12-03.
+  const stripSpan = (html, needle) => { const s = divSpan(html, needle); return s ? html.slice(0, s.open) + html.slice(s.close) : html; };
   const strip = (html, needle) => html.replace(needle, '');
   const cases = [
     { name: 'clean control — the real all-past render', html: hero, expect: 'clean' },
     { name: 'clean control — /dates in the same state', html: dates, expect: 'clean' },
-    { name: 'all dates past, no platform exit at all', html: strip(hero, /<div class="mt-4 flex flex-wrap gap-2">[\s\S]*?<\/div>\s*(?=<\/div>)/), expect: 'exit-missing' },
+    { name: 'all dates past, no platform exit at all', html: hero.replace(/<a href="https:\/\/www\.meetup\.com[^>]*>[\s\S]*?<\/a>/g, '').replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/g, ''), expect: 'exit-missing' },
     { name: 'the Facebook exit deleted', html: hero.replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/, ''), expect: 'exit-missing' },
     { name: 'the Meetup exit kept, its sibling demoted to prose', html: hero.replace(/data-cta="facebook-group"\s+data-control="secondary"\s+class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink[^"]*"/, 'data-cta="facebook-group" class="text-ink underline"'), expect: 'exit-not-control' },
     { name: 'one exit made primary, the other left secondary — a ranking', html: hero.replace('data-cta="meetup-group" data-control="secondary"', 'data-cta="meetup-group" data-control="primary"'), expect: 'exit-weights-differ' },
     { name: 'the notice loses its block declaration', html: strip(hero, ' data-cta-block="meetup-group facebook-group"'), expect: 'exit-undeclared' },
-    { name: 'the empty-window block is deleted outright', html: strip(hero, /<div data-surface="no-next-meeting"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/), expect: 'empty-window-silent' },
+    { name: 'the empty-window block is deleted outright', html: stripSpan(hero, HANDLE), expect: 'empty-window-silent' },
+    { name: 'the status word reverts to "Nothing scheduled"', html: hero.replace('How the club keeps its dates', 'Nothing scheduled'), expect: 'emptiness-phrasing' },
+    { name: 'the answer title restored to the old emptiness sentence', html: hero.replace('The club meets twice monthly in the Twin Cities.', 'No date is on the calendar yet.'), expect: 'emptiness-phrasing' },
+    { name: 'an emptiness clause slipped into the /dates body line', html: dates.replace('<p class="mt-2 text-body leading-prose text-ink-2 font-body">The club announces', '<p class="mt-2 text-body leading-prose text-ink-2 font-body">Nothing is listed right now. The club announces'), expect: 'emptiness-phrasing' },
+    { name: 'the answer blocks cut back to the ring alone', html: stripSpan(hero, 'data-answer-block="exits"'), expect: 'answer-blocks-thin' },
+    { name: 'the /dates state cut back to its exits only - ring, topics and venue record all gone', html: stripSpan(stripSpan(stripSpan(dates, 'data-answer-block="topics"'), 'data-answer-block="venue"'), 'data-answer-block="answer"'), expect: 'answer-blocks-thin' },
     { name: 'a past date painted on the page in the same state', html: hero.replace('data-surface="no-next-meeting"', 'data-surface="no-next-meeting" data-date="2026-12-12"'), expect: 'notice-prints-a-date' },
     { name: 'a row printed behind the clock', html: dates.replace('<section class="bg-paper py-8"', '<section class="bg-paper py-8" data-surface="row" data-date="2026-11-07"'), expect: 'past-date-painted' },
     { name: 'the notice painted while a date is ahead (the contradiction)', html: hero, plan: scheduleWindow(rows, '2026-12-01'), expect: 'notice-contradicts-the-window' },

@@ -20,7 +20,7 @@ import { timeSpan } from '../lib/content.ts';
 // that only appears in prose is the ts(6133) warning `npm run check` prints, so the import carries only what
 // the page uses.
 import { pastWindow, dateOf, plainDate } from '../lib/event-window.mjs';
-import { countWord } from '../lib/content.ts';
+import CalendarAnswer from '../components/CalendarAnswer.astro';
 import { forbidsIndexing } from '../lib/index-rules.mjs';
 
 /**
@@ -85,30 +85,18 @@ const closedOff = held.filter((r) => {
   const d = dateOf(r);
   return !!d && d < today && String(r.status ?? '').toUpperCase() === 'CANCELLED';
 }).length;
-// The cancelled variant used to be one hand-written string - "The dates our own calendar holds that have
-// already passed were announced cancelled." - and it was on the `check:copy-contract` hollow worklist, which
-// the author cleared by deletion on 2026-11-19 (**S079**, **D453**). A notice still owes one body line
-// (DESIGN.md "States": missing content is a state, never a blank; record 0010; `check:notice-announcement`
-// reads this box's role), so what replaced it is **generated from `closedOff`**, the count this page already
-// computes, rather than typed by a delegate: nothing is invented, and the line cannot go stale on the next
-// harvest the way the fixed string would have. The page header has always claimed this line is generated from
-// the count; that claim became true on 2026-11-19. `countWord` spells the number the way `/chat` spells its
-// thread count, and a spelled number is a fact the hollow detector counts (its lexicon has number words, not
-// bare counts) - which is why the new line is not itself a worklist item. Its wording deliberately does not
-// restate the page's lede: "Every date on our own calendar that has finished and was not called off." already owns
-// that sentence, and `check:content`'s `near-duplicate-surface` rule fails a new repeat the moment it ships - the
-// first draft of this line ("Two dates on our own calendar have finished and were called off.") went red against
-// the lede @measured 2026-11-19 by `npm run check:content`, so the line carries only what the lede does not: the
-// count, and the fact that the list is therefore empty. The **other** variant is worded for the same reason: it is
-// unpainted today (`closedOff` is 2 @measured 2026-11-19 from `data/events.json`), so no gate scores it, but the
-// sentence it used to carry - "Our calendar holds no date that has finished yet." - shares `date`, `finished` and
-// `calendar` with the lede and would fail on the first harvest that leaves nothing cancelled.
-const closedOffText = closedOff === 1
-  ? 'One date was called off, so nothing is listed.'
-  : `${countWord(closedOff)} dates were called off, so nothing is listed.`;
-const emptyBody = win.total === 0
-  ? (closedOff ? closedOffText : 'No date has finished yet.')
-  : null;
+// MS69 (S156, D550): the empty state's body used to be one generated sentence whose job was to say the list
+// was empty - "Two dates were called off, so nothing is listed." That is still a fact worth printing, so it
+// survives as ONE line inside the answer block, generated from `closedOff` (the count this page already
+// computes, D320) rather than typed. What changed is what sits around it: the state now answers with the
+// club's own record - the cadence, the two groups that announce a date, the venue the club uses, the threads
+// it takes up and the two answers a stranger asks before deciding - and `check:empty-window` fails any
+// emptiness phrasing that reaches a calendar surface, so "nothing is listed" is no longer a sentence this page
+// is allowed to build. The wording deliberately does not restate the lede: "Every date on our own calendar
+// that has finished and was not called off." already owns that claim, and `check:content`'s
+// `near-duplicate-surface` rule fails a new repeat the moment it ships - the first draft of this line went red
+// against the lede @measured 2026-11-19 by `npm run check:content`, so the line carries only what the lede does
+// not: the count.
 const olderText = win.hiddenCap > 0
   ? `This page lists ${win.shown.length} of them, newest first; ${win.hiddenCap} older date(s) are not listed here.`
   : null;
@@ -131,7 +119,7 @@ const olderText = win.hiddenCap > 0
         the list branch renders nothing today (see the header), and an empty <ul> is a hole a reader
         pays for, so the notice branch is what ships and it must not sit inside the list. */}
     {win.total > 0 && (
-      <ul class="mt-6 space-y-4 text-body leading-prose text-ink-2 font-body">
+      <ul class="mt-6 space-y-4 text-body leading-prose text-ink-2 font-body" data-surface="past-list">
         {win.shown.map((row) => {
           const d = dateOf(row);
           // MS64 items 2 and 3, the operator's 2026-12-01 letter (**S147**, **D539**): a destination per row and
@@ -167,17 +155,16 @@ const olderText = win.hiddenCap > 0
       </ul>
     )}
     {win.total > 0 && olderText && <p class="mt-4 text-label text-ink-3">{olderText}</p>}
+    {/* MS69 (S156, D550): this branch used to be a notice that said the list was empty. The operator's ruling
+       is that an empty calendar surface answers with the club's record instead: the cadence, the two groups that
+       announce a date, the venue the club uses, the threads it takes up, the two answers a stranger asks before
+       deciding, and the count of dates the calendar holds that were called off. The ring keeps the notice grammar
+       `check:render` measures and `check:notice-announcement` requires; `check:empty-window` is the gate that
+       refuses an emptiness sentence in this block. No date is printed here, which is what keeps
+       `check:dated-surfaces` green for this surface (D306). */}
     {win.total === 0 && (
-      // The empty state in the shipped notice grammar (DESIGN.md "States", the same block `Schedule.astro`
-      // chose in round 7): status word, title, one body line, one boundary. No date is printed here today,
-      // which is what keeps `check:dated-surfaces` green for this surface: a ruled page with nothing to
-      // list is a designed state, and a provenance date on it would be a second one.
-      <div class="mt-6 max-w-measure">
-        <div role="status" class="inset-shadow-rule rounded-control px-4 py-6">
-          <p class="text-label font-medium text-ink-3">Nothing listed yet</p>
-          <h2 class="mt-1 text-lede font-bold text-ink font-body">No finished date on our calendar</h2>
-          <p class="mt-2 text-body leading-prose text-ink-2 font-body">{emptyBody}</p>
-        </div>
+      <div class="mt-6 max-w-measure" data-surface="calendar-answer" data-cta-block="meetup-group facebook-group chat-page">
+        <CalendarAnswer surface="past" state="nothing-finished" closedOff={closedOff} />
       </div>
     )}
 

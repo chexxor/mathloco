@@ -7,7 +7,7 @@
     "source": "the operator's vision letter of 2026-11-19, docs/the-authors-vision-2026-11-19.md §3: 'Cadence is twice monthly.' Supersedes the ruling of 2026-10-31 ('Monthly is more generally correct; actual rhythm is ~every other week, occasionally skipped', recorded in .notes/roadmap-events.md), which is kept here because the older word is what the artifact used to claim. Corroborated, not derived: the organiser's own row titles in data/events.json say 'Bimonthly Social', and series.config.mjs holds two 14-day series (D175).",
     "asOf": "2026-11-19",
     "correction": "docs/the-authors-vision-2026-11-19.md §3 - the operator corrects this word by editing this value; the row stays to record what was shipped and when",
-    "note": "DESIGN.md forbids a frequency word with no source ('join us every week' survived two years - D92). This one has a named source, which is what keeps the slot legal. **No built page paints it**: the shipped rhythm sentence is generated from the rows the calendar publishes (src/lib/rhythm.mjs, D383), and `grep -rl cadence dist/client/` reads no hits @measured 2026-11-19. Two things a future round must not do quietly: (1) put a frequency word on a page without adding that exact phrase to src/lib/cadence.mjs, which is the list `check:content` fails on - the list carries 'twice a month' and 'bimonthly' but not 'twice monthly', so the author's words as typed would reach a page unchecked; (2) state a frequency at all without deciding that the generated weekday sentence is not the better answer, since a typed word is a claim the rows can disprove (D189: the source cannot confirm a rhythm). Set value to null and the copy falls back to naming the paths out instead of claiming a rhythm."
+    "note": "DESIGN.md forbids a frequency word with no source ('join us every week' survived two years - D92). This one has a named source, which is what keeps the slot legal. **It paints only in the empty state**: nothing on today's artifact says it (`grep -rl 'twice monthly' dist/client/ .design/rendered/` reads no hits @measured 2026-12-03 by those commands, because the window holds 3 dates), while the all-past frozen render paints it on `/` and `/dates` as the answer title in src/components/CalendarAnswer.astro - 2 files, 1 line each @measured 2026-12-03 by `node scripts/render-snapshot.mjs --today 2027-01-01 --out .design/rendered-past-selftest --quiet` (MS69, S156, D550). The generated rhythm sentence (src/lib/rhythm.mjs, D383) is a separate mechanism and still carries the dated rows. Two things a future round must not do quietly: (1) put a frequency word on a page without adding that exact phrase to src/lib/cadence.mjs, which is the list `check:content` fails on - it now carries 'twice monthly' alongside 'twice a month' and 'bimonthly', because the empty-state title types the author's words as they stand; `check:content:selftest` plants both the named and the unnamed version @measured 2026-12-03 by that command (31 cases, 0 wrong); (2) state a frequency at all without deciding that the generated weekday sentence is not the better answer, since a typed word is a claim the rows can disprove (D189: the source cannot confirm a rhythm). Set value to null and the empty-state title falls back to 'The club keeps its dates in its own groups.' instead of claiming a rhythm."
   },
   "focus": {
     "value": null,
@@ -63,7 +63,7 @@
     "value": "Coffee shops, bakeries and breweries in the Twin Cities - always a place where you are allowed to talk over a table.",
     "source": "operator, 2026-11-03, who named the venues the club has used (listed in `names` below)",
     "asOf": "2026-11-03",
-    "_rule": "The character line is what the home page says. The names are the pool a date gets a place from, and they print next to a date, not instead of one - a visitor cannot use a list of fifteen venues, and 'meetings happen at Bauhaus Brew Labs' with no date on it is a claim about a meeting that is not scheduled (D92's defect class). Do not sort or curate this list into a pattern: it is the set of places, in the order the operator gave.",
+    "_rule": "MS69 (S156, D550): the character line is painted where a calendar surface has no rows to print - src/components/CalendarAnswer.astro on `/dates` and `/past`. It is not painted on `/`: the hero lede states the same venue type in its own words, and `check:content`'s `near-duplicate-surface` rule fails a same-page repeat (the hero lede and this line share five content words, an overlap of 0.50 @measured 2026-12-03 by `npm run check:content`). The names are the pool a date gets a place from, and they print next to a date, not instead of one - a visitor cannot use a list of fifteen venues, and 'meetings happen at Bauhaus Brew Labs' with no date on it is a claim about a meeting that is not scheduled (D92's defect class). Do not sort or curate this list into a pattern: it is the set of places, in the order the operator gave.",
     "names": [
       "Minneapolis Cider Company",
       "UMN Alumni Center",
@@ -100,18 +100,11 @@
     "upcoming": [],
     "_upcoming": "Retired: the rows moved to data/events.json so the page and /events.ics cannot disagree about a date. This stays an empty array on purpose — if anything ever reads it again, the gate would then be auditing a second source of truth.",
     "empty": {
-      "status": "Nothing scheduled",
-      "title": "No date is on the calendar yet.",
-      "body": "Dates are set in the club's Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
-  "platformLine": {
-   "value": "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
-   "source": "MS50 (S130, D514). The two platforms are the ones `RSVP_PLATFORMS` in src/lib/rsvp.mjs names (Meetup and Facebook, MS49 ask 1, S021/D280), and the two URLs are the ones src/config.json declares with dated stamps: `meetupGroup` answered 200 @verified 2026-11-10, `facebookGroup` is operator-confirmed @confirmed 2026-11-11 and is probe-blind (PROBE_BLIND_KEYS). Written as a slot so the author can re-word it without touching a component (the D381 mechanism).",
-   "asOf": "2026-11-30"
-  },
-      "venueLine": {
-        "value": "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities.",
-        "source": "operator, 2026-11-03 - the venues are in `venues.names`",
-        "asOf": "2026-11-03"
+      "_rule": "MS69 (S156, D550): only the platform line survives here. The three sentences this slot used to hold - \"Nothing scheduled\", \"No date is on the calendar yet.\" and \"Dates are set in the club's Discord and posted on Meetup, where the calendar and the sign-up live\" - were DELETED, not reworded: an empty calendar is a state the surface is in, not a fact a reader can use, and the surfaces now answer with the club's own record instead (the cadence, the venue, the threads the club takes up). `scripts/check-empty-window.mjs` fails any emptiness phrasing that reaches a calendar surface, so a re-worded version of the same idea cannot come back through this slot.",
+      "platformLine": {
+        "value": "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
+        "source": "MS50 (S130, D514). The two platforms are the ones `RSVP_PLATFORMS` in src/lib/rsvp.mjs names (Meetup and Facebook, MS49 ask 1, S021/D280), and the two URLs are the ones src/config.json declares with dated stamps: `meetupGroup` answered 200 @verified 2026-11-10, `facebookGroup` is operator-confirmed @confirmed 2026-11-11 and is probe-blind (PROBE_BLIND_KEYS). Written as a slot so the author can re-word it without touching a component (the D381 mechanism).",
+        "asOf": "2026-11-30"
       }
     }
   },

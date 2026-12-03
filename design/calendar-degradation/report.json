@@ -1,8 +1,8 @@
 {
  "instrument": "scripts/calendar-state-demo.mjs",
- "generatedAt": "2026-12-02T21:34:11.146Z",
+ "generatedAt": "2026-12-03T04:53:52.571Z",
  "branch": "staging",
- "head": "f519538",
+ "head": "6a994df",
  "widths": [
   1240,
   390
@@ -15,7 +15,7 @@
    "why": "the clock the Worker actually has: dates inside the window",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 7512,
+   "ms": 7474,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -38,6 +38,8 @@
       "2026-12-05"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -46,10 +48,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 887
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
@@ -60,10 +65,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710
+        "lastCalendarBottom": 710,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -79,6 +87,8 @@
       "2026-12-09"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -87,10 +97,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1653
+        "lastCalendarBottom": 1653,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
@@ -101,10 +114,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1340
+        "lastCalendarBottom": 1340,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -119,6 +135,8 @@
       "2026-11-21"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -127,10 +145,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 430
+        "lastCalendarBottom": 430,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -141,10 +162,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396
+        "lastCalendarBottom": 396,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -159,7 +183,7 @@
    "why": "the day a meeting is happening - \"tonight\" is the answer",
    "clock": "2026-12-05",
    "error": null,
-   "ms": 7374,
+   "ms": 7257,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -182,6 +206,8 @@
       "2026-12-05"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -190,10 +216,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 887
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -204,10 +233,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710
+        "lastCalendarBottom": 710,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -223,6 +255,8 @@
       "2026-12-09"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -231,10 +265,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1653
+        "lastCalendarBottom": 1653,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
@@ -245,10 +282,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1340
+        "lastCalendarBottom": 1340,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -263,6 +303,8 @@
       "2026-11-21"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -271,11 +313,14 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 430
+        "lastCalendarBottom": 430,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -285,11 +330,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396
+        "lastCalendarBottom": 396,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -303,7 +351,7 @@
    "why": "the last held date still inside the window - the list has shrunk to one row",
    "clock": "2026-12-19",
    "error": null,
-   "ms": 7447,
+   "ms": 7624,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -326,6 +374,8 @@
       "2026-12-19"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-19",
      "browser": {
       "390": {
@@ -334,25 +384,31 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 831
+        "lastCalendarBottom": 831,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3135
+        "height": 3137
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654
+        "lastCalendarBottom": 654,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -365,6 +421,8 @@
       "2026-12-19"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-19",
      "browser": {
       "390": {
@@ -373,10 +431,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 949
+        "lastCalendarBottom": 949,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -387,10 +448,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 915
+        "lastCalendarBottom": 915,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
@@ -405,6 +469,8 @@
       "2026-11-21"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -413,11 +479,14 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 430
+        "lastCalendarBottom": 430,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -427,10 +496,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396
+        "lastCalendarBottom": 396,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -445,7 +517,7 @@
    "why": "every date the snapshot holds is behind the visitor's clock",
    "clock": "2026-12-20",
    "error": null,
-   "ms": 7566,
+   "ms": 7543,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -467,22 +539,29 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
         "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 4451
+        "height": 4538
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 803
+        "lastCalendarBottom": 831,
+        "lastStateBottom": 831,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -490,21 +569,37 @@
          "x": 16,
          "y": 439,
          "w": 346,
-         "h": 245,
-         "bottom": 683
+         "h": 273,
+         "bottom": 711
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 711,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 831,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3083
+        "height": 3111
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 626
+        "lastCalendarBottom": 654,
+        "lastStateBottom": 654,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -512,8 +607,22 @@
          "x": 76,
          "y": 373,
          "w": 512,
-         "h": 189,
-         "bottom": 562
+         "h": 217,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 654,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -528,58 +637,119 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "No date is on the calendar yet.",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
-        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
-        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 2383
+        "height": 2599
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1204
+        "lastCalendarBottom": 1421,
+        "lastStateBottom": 1317,
+        "blocksAboveFold": 1
        },
-       "noticesAboveFold": 0,
+       "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 466,
+         "y": 325,
          "w": 346,
-         "h": 554,
-         "bottom": 1020
+         "h": 273,
+         "bottom": 598
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 598,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1072,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1197,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1317,
+         "aboveFold": false,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1824
+        "height": 2097
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 867
+        "lastCalendarBottom": 1140,
+        "lastStateBottom": 1035,
+        "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 353,
+         "y": 269,
          "w": 512,
-         "h": 385,
-         "bottom": 738
+         "h": 217,
+         "bottom": 485
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 485,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 875,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 971,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1035,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -593,6 +763,8 @@
       "2026-11-21"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -601,11 +773,14 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 430
+        "lastCalendarBottom": 430,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -615,11 +790,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396
+        "lastCalendarBottom": 396,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -633,7 +811,7 @@
    "why": "every held date is more than 8 weeks ahead of the clock",
    "clock": "2026-09-11",
    "error": null,
-   "ms": 7105,
+   "ms": 7406,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -655,44 +833,68 @@
      "dates": [],
      "notices": [
       {
-       "status": "Past this page’s window",
-       "title": "",
+       "status": "How the club keeps its dates",
+       "title": "The next date is past the window this page shows.",
        "body": [
+        "That is more than 8 weeks out, and this page lists the 8 weeks it can show at once. The calendar file carries every date the organizer has made, however far out.",
         "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 4503
+        "height": 4711
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 831
+        "lastCalendarBottom": 980,
+        "lastStateBottom": 980,
+        "blocksAboveFold": 0
        },
-       "noticesAboveFold": 1,
+       "noticesAboveFold": 0,
        "noticeBoxes": [
         {
          "x": 16,
          "y": 439,
          "w": 346,
-         "h": 273,
-         "bottom": 711
+         "h": 422,
+         "bottom": 860
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 860,
+         "aboveFold": false,
+         "words": 74
+        },
+        {
+         "block": "exits",
+         "bottom": 980,
+         "aboveFold": false,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3135
+        "height": 3228
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654
+        "lastCalendarBottom": 746,
+        "lastStateBottom": 746,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -700,8 +902,22 @@
          "x": 76,
          "y": 373,
          "w": 512,
-         "h": 217,
-         "bottom": 590
+         "h": 309,
+         "bottom": 682
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 682,
+         "aboveFold": true,
+         "words": 74
+        },
+        {
+         "block": "exits",
+         "bottom": 746,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -716,33 +932,67 @@
      "dates": [],
      "notices": [
       {
-       "status": "Past this page’s window",
+       "status": "How the club keeps its dates",
        "title": "The next date is past the window this page shows.",
        "body": [
         "That is more than 8 weeks out, and this page lists the 8 weeks it can show at once. The calendar file carries every date the organizer has made, however far out.",
-        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
-        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 2411
+        "height": 2748
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1232
+        "lastCalendarBottom": 1570,
+        "lastStateBottom": 1465,
+        "blocksAboveFold": 1
        },
-       "noticesAboveFold": 0,
+       "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 466,
+         "y": 325,
          "w": 346,
-         "h": 582,
-         "bottom": 1048
+         "h": 422,
+         "bottom": 747
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 747,
+         "aboveFold": true,
+         "words": 74
+        },
+        {
+         "block": "topics",
+         "bottom": 1221,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1345,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1465,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -751,23 +1001,51 @@
       },
       "1240": {
        "doc": {
-        "height": 1852
+        "height": 2189
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 895
+        "lastCalendarBottom": 1232,
+        "lastStateBottom": 1128,
+        "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 353,
+         "y": 269,
          "w": 512,
-         "h": 413,
-         "bottom": 766
+         "h": 309,
+         "bottom": 578
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 578,
+         "aboveFold": true,
+         "words": 74
+        },
+        {
+         "block": "topics",
+         "bottom": 967,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1064,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1128,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -781,6 +1059,8 @@
       "2026-11-21"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -789,10 +1069,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 430
+        "lastCalendarBottom": 430,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -803,10 +1086,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396
+        "lastCalendarBottom": 396,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -821,7 +1107,7 @@
    "why": "no held date has finished yet, so /past has nothing to list",
    "clock": "2026-11-07",
    "error": null,
-   "ms": 7633,
+   "ms": 7938,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -844,6 +1130,8 @@
       "2026-11-21"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-11-21",
      "browser": {
       "390": {
@@ -852,25 +1140,31 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 887
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3191
+        "height": 3193
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710
+        "lastCalendarBottom": 710,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -887,6 +1181,8 @@
       "2026-12-09"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-11-21",
      "browser": {
       "390": {
@@ -895,11 +1191,14 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 2334
+        "lastCalendarBottom": 2334,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -909,10 +1208,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1740
+        "lastCalendarBottom": 1740,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
@@ -927,6 +1229,8 @@
       "2026-11-21"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -935,10 +1239,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 430
+        "lastCalendarBottom": 430,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -949,11 +1256,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396
+        "lastCalendarBottom": 396,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -967,7 +1277,7 @@
    "why": "the publisher wrote a snapshot with zero events",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 14111,
+   "ms": 13361,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -989,22 +1299,29 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
         "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 4354
+        "height": 4382
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 803
+        "lastCalendarBottom": 831,
+        "lastStateBottom": 831,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1012,8 +1329,22 @@
          "x": 16,
          "y": 439,
          "w": 346,
-         "h": 245,
-         "bottom": 683
+         "h": 273,
+         "bottom": 711
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 711,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 831,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1022,11 +1353,13 @@
       },
       "1240": {
        "doc": {
-        "height": 3015
+        "height": 3043
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 626
+        "lastCalendarBottom": 654,
+        "lastStateBottom": 654,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1034,8 +1367,22 @@
          "x": 76,
          "y": 373,
          "w": 512,
-         "h": 189,
-         "bottom": 562
+         "h": 217,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 654,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1050,33 +1397,66 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "No date is on the calendar yet.",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
-        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
-        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 2270
+        "height": 2543
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1092
+        "lastCalendarBottom": 1365,
+        "lastStateBottom": 1260,
+        "blocksAboveFold": 1
        },
-       "noticesAboveFold": 0,
+       "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 381,
+         "y": 269,
          "w": 346,
-         "h": 526,
-         "bottom": 907
+         "h": 273,
+         "bottom": 541
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 541,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1016,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1140,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1260,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1085,23 +1465,51 @@
       },
       "1240": {
        "doc": {
-        "height": 1796
+        "height": 2069
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 839
+        "lastCalendarBottom": 1111,
+        "lastStateBottom": 1007,
+        "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 325,
+         "y": 240,
          "w": 512,
-         "h": 385,
-         "bottom": 710
+         "h": 217,
+         "bottom": 457
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 457,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 847,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 943,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1007,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1113,22 +1521,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1136,33 +1554,99 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1176,7 +1660,7 @@
    "why": "every row in the snapshot was announced cancelled",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 15350,
+   "ms": 14568,
    "feed": {
     "vevents": 7,
     "cancelled": 7
@@ -1198,22 +1682,29 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
         "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 4451
+        "height": 4479
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 803
+        "lastCalendarBottom": 831,
+        "lastStateBottom": 831,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1221,8 +1712,22 @@
          "x": 16,
          "y": 439,
          "w": 346,
-         "h": 245,
-         "bottom": 683
+         "h": 273,
+         "bottom": 711
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 711,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 831,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1231,11 +1736,13 @@
       },
       "1240": {
        "doc": {
-        "height": 3083
+        "height": 3111
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 626
+        "lastCalendarBottom": 654,
+        "lastStateBottom": 654,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1243,8 +1750,22 @@
          "x": 76,
          "y": 373,
          "w": 512,
-         "h": 189,
-         "bottom": 562
+         "h": 217,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 654,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1259,55 +1780,116 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "No date is on the calendar yet.",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
-        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
-        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 2383
+        "height": 2599
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1204
+        "lastCalendarBottom": 1421,
+        "lastStateBottom": 1317,
+        "blocksAboveFold": 1
        },
-       "noticesAboveFold": 0,
+       "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 466,
+         "y": 325,
          "w": 346,
-         "h": 554,
-         "bottom": 1020
+         "h": 273,
+         "bottom": 598
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 598,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1072,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1197,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1317,
+         "aboveFold": false,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1824
+        "height": 2097
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 867
+        "lastCalendarBottom": 1140,
+        "lastStateBottom": 1035,
+        "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 353,
+         "y": 269,
          "w": 512,
-         "h": 385,
-         "bottom": 738
+         "h": 217,
+         "bottom": 485
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 485,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 875,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 971,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1035,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1322,22 +1904,33 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "Four dates were called off, so nothing is listed."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "note",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 1194
+        "height": 2286
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1598,
+        "lastStateBottom": 1534,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1345,33 +1938,111 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 188,
-         "bottom": 506
+         "h": 273,
+         "bottom": 590
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "note",
+         "bottom": 1414,
+         "aboveFold": false,
+         "words": 8
+        },
+        {
+         "block": "exits",
+         "bottom": 1534,
+         "aboveFold": false,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1903
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1283,
+        "lastStateBottom": 1219,
+        "blocksAboveFold": 6
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "note",
+         "bottom": 1155,
+         "aboveFold": true,
+         "words": 8
+        },
+        {
+         "block": "exits",
+         "bottom": 1219,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1385,7 +2056,7 @@
    "why": "exactly one date, no stack to show",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 17989,
+   "ms": 12750,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -1408,6 +2079,8 @@
       "2026-12-05"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -1416,10 +2089,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 831
+        "lastCalendarBottom": 831,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -1430,10 +2106,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654
+        "lastCalendarBottom": 654,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -1447,6 +2126,8 @@
       "2026-12-05"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -1455,10 +2136,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 892
+        "lastCalendarBottom": 892,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -1469,11 +2153,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 887
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1485,22 +2172,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1508,8 +2205,40 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loading,loaded",
@@ -1518,20 +2247,54 @@
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1548,7 +2311,7 @@
    "why": "more open dates than MAX_ROWS (8) can print, all inside the horizon",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 17856,
+   "ms": 13527,
    "feed": {
     "vevents": 10,
     "cancelled": 0
@@ -1571,19 +2334,24 @@
       "2026-12-04"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-04",
      "browser": {
       "390": {
        "doc": {
-        "height": 4643
+        "height": 4702
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 887
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -1593,10 +2361,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710
+        "lastCalendarBottom": 710,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -1617,6 +2388,8 @@
       "2026-12-25"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-04",
      "browser": {
       "390": {
@@ -1625,11 +2398,14 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 3415
+        "lastCalendarBottom": 3415,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -1639,11 +2415,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 2373
+        "lastCalendarBottom": 2373,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1655,22 +2434,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": "2026-12-04",
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1678,8 +2467,40 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loading,loaded",
@@ -1688,23 +2509,57 @@
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1718,7 +2573,7 @@
    "why": "every date is beyond the 8-week horizon - the window is empty while the calendar is not",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 15392,
+   "ms": 13229,
    "feed": {
     "vevents": 3,
     "cancelled": 0
@@ -1740,31 +2595,53 @@
      "dates": [],
      "notices": [
       {
-       "status": "Past this page’s window",
-       "title": "",
+       "status": "How the club keeps its dates",
+       "title": "The next date is past the window this page shows.",
        "body": [
+        "That is more than 8 weeks out, and this page lists the 8 weeks it can show at once. The calendar file carries every date the organizer has made, however far out.",
         "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 4474
+        "height": 4623
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 831
+        "lastCalendarBottom": 980,
+        "lastStateBottom": 980,
+        "blocksAboveFold": 0
        },
-       "noticesAboveFold": 1,
+       "noticesAboveFold": 0,
        "noticeBoxes": [
         {
          "x": 16,
          "y": 439,
          "w": 346,
-         "h": 273,
-         "bottom": 711
+         "h": 422,
+         "bottom": 860
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 860,
+         "aboveFold": false,
+         "words": 74
+        },
+        {
+         "block": "exits",
+         "bottom": 980,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1773,11 +2650,13 @@
       },
       "1240": {
        "doc": {
-        "height": 3109
+        "height": 3200
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654
+        "lastCalendarBottom": 746,
+        "lastStateBottom": 746,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1785,11 +2664,25 @@
          "x": 76,
          "y": 373,
          "w": 512,
-         "h": 217,
-         "bottom": 590
+         "h": 309,
+         "bottom": 682
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 682,
+         "aboveFold": true,
+         "words": 74
+        },
+        {
+         "block": "exits",
+         "bottom": 746,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1801,33 +2694,67 @@
      "dates": [],
      "notices": [
       {
-       "status": "Past this page’s window",
+       "status": "How the club keeps its dates",
        "title": "The next date is past the window this page shows.",
        "body": [
         "That is more than 8 weeks out, and this page lists the 8 weeks it can show at once. The calendar file carries every date the organizer has made, however far out.",
-        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
-        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 2355
+        "height": 2720
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1176
+        "lastCalendarBottom": 1542,
+        "lastStateBottom": 1437,
+        "blocksAboveFold": 1
        },
-       "noticesAboveFold": 0,
+       "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 409,
+         "y": 297,
          "w": 346,
-         "h": 582,
-         "bottom": 992
+         "h": 422,
+         "bottom": 718
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 718,
+         "aboveFold": true,
+         "words": 74
+        },
+        {
+         "block": "topics",
+         "bottom": 1193,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1317,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1437,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -1836,23 +2763,51 @@
       },
       "1240": {
        "doc": {
-        "height": 1824
+        "height": 2189
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 867
+        "lastCalendarBottom": 1232,
+        "lastStateBottom": 1128,
+        "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 325,
+         "y": 269,
          "w": 512,
-         "h": 413,
-         "bottom": 738
+         "h": 309,
+         "bottom": 578
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 578,
+         "aboveFold": true,
+         "words": 74
+        },
+        {
+         "block": "topics",
+         "bottom": 967,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1064,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1128,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1864,22 +2819,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -1887,30 +2852,96 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loading,loaded",
@@ -1927,7 +2958,7 @@
    "why": "a live row the organizer posted without a place",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 16413,
+   "ms": 12499,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -1950,33 +2981,41 @@
       "2026-12-06"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-06",
      "browser": {
       "390": {
        "doc": {
-        "height": 4329
+        "height": 4389
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 715
+        "lastCalendarBottom": 715,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3065
+        "height": 3067
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 537
+        "lastCalendarBottom": 537,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1989,6 +3028,8 @@
       "2026-12-06"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-06",
      "browser": {
       "390": {
@@ -1997,11 +3038,14 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 776
+        "lastCalendarBottom": 776,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2011,11 +3055,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 831
+        "lastCalendarBottom": 831,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2027,22 +3074,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": "2026-12-06",
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2050,33 +3107,99 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2090,7 +3213,7 @@
    "why": "a live row whose hour the organizer has not settled",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 15609,
+   "ms": 14310,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -2113,19 +3236,24 @@
       "2026-12-06"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-06",
      "browser": {
       "390": {
        "doc": {
-        "height": 4406
+        "height": 4465
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 831
+        "lastCalendarBottom": 831,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2135,10 +3263,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654
+        "lastCalendarBottom": 654,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
@@ -2152,6 +3283,8 @@
       "2026-12-06"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-06",
      "browser": {
       "390": {
@@ -2160,10 +3293,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 864
+        "lastCalendarBottom": 864,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
@@ -2174,11 +3310,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 887
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2190,22 +3329,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": "2026-12-06",
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2213,8 +3362,40 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2223,20 +3404,54 @@
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2253,7 +3468,7 @@
    "why": "a live row with no start at all",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 15084,
+   "ms": 16187,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -2275,22 +3490,29 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
         "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 4354
+        "height": 4442
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 803
+        "lastCalendarBottom": 831,
+        "lastStateBottom": 831,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2298,21 +3520,37 @@
          "x": 16,
          "y": 439,
          "w": 346,
-         "h": 245,
-         "bottom": 683
+         "h": 273,
+         "bottom": 711
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 711,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 831,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3017
+        "height": 3045
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 626
+        "lastCalendarBottom": 654,
+        "lastStateBottom": 654,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2320,8 +3558,22 @@
          "x": 76,
          "y": 373,
          "w": 512,
-         "h": 189,
-         "bottom": 562
+         "h": 217,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 654,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loading,loaded",
@@ -2336,33 +3588,66 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "No date is on the calendar yet.",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
-        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
-        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 2270
+        "height": 2543
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1092
+        "lastCalendarBottom": 1365,
+        "lastStateBottom": 1260,
+        "blocksAboveFold": 1
        },
-       "noticesAboveFold": 0,
+       "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 381,
+         "y": 269,
          "w": 346,
-         "h": 526,
-         "bottom": 907
+         "h": 273,
+         "bottom": 541
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 541,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1016,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1140,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1260,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2371,20 +3656,48 @@
       },
       "1240": {
        "doc": {
-        "height": 1796
+        "height": 2069
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 839
+        "lastCalendarBottom": 1111,
+        "lastStateBottom": 1007,
+        "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 325,
+         "y": 240,
          "w": 512,
-         "h": 385,
-         "bottom": 710
+         "h": 217,
+         "bottom": 457
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 457,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 847,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 943,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1007,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loading,loaded",
@@ -2399,22 +3712,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2422,8 +3745,40 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2432,23 +3787,57 @@
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2462,7 +3851,7 @@
    "why": "a row whose date is shaped like a date but is not one (2026-13-45)",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 14155,
+   "ms": 16725,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -2484,13 +3873,18 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
         "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
@@ -2499,7 +3893,9 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 831
+        "lastCalendarBottom": 831,
+        "lastStateBottom": 831,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2511,17 +3907,33 @@
          "bottom": 711
         }
        ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 711,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 831,
+         "aboveFold": true,
+         "words": 17
+        }
+       ],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3015
+        "height": 3043
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 626
+        "lastCalendarBottom": 654,
+        "lastStateBottom": 654,
+        "blocksAboveFold": 2
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2529,8 +3941,22 @@
          "x": 76,
          "y": 373,
          "w": 512,
-         "h": 189,
-         "bottom": 562
+         "h": 217,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "exits",
+         "bottom": 654,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2545,33 +3971,66 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing scheduled",
-       "title": "No date is on the calendar yet.",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "Dates are set in the club&#39;s Discord and posted on Meetup, where the calendar and the sign-up live. The discussion runs between meetings in the chat.",
-        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
-        "Wherever the last one was, it was a coffee shop or a brewery: the club has used fifteen places around the Twin Cities."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 2270
+        "height": 2543
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1092
+        "lastCalendarBottom": 1365,
+        "lastStateBottom": 1260,
+        "blocksAboveFold": 1
        },
-       "noticesAboveFold": 0,
+       "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 16,
-         "y": 381,
+         "y": 269,
          "w": 346,
-         "h": 526,
-         "bottom": 907
+         "h": 273,
+         "bottom": 541
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 541,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1016,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1140,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1260,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2580,20 +4039,48 @@
       },
       "1240": {
        "doc": {
-        "height": 1796
+        "height": 2069
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 839
+        "lastCalendarBottom": 1111,
+        "lastStateBottom": 1007,
+        "blocksAboveFold": 4
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
          "x": 32,
-         "y": 325,
+         "y": 240,
          "w": 512,
-         "h": 385,
-         "bottom": 710
+         "h": 217,
+         "bottom": 457
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 457,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 847,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 943,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "exits",
+         "bottom": 1007,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loading,loaded",
@@ -2608,22 +4095,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": null,
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2631,8 +4128,40 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2641,20 +4170,54 @@
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2671,7 +4234,7 @@
    "why": "a live row with no destination page on the club calendar",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 14734,
+   "ms": 14947,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -2694,19 +4257,24 @@
       "2026-12-07"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-07",
      "browser": {
       "390": {
        "doc": {
-        "height": 4506
+        "height": 4446
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 831
+        "lastCalendarBottom": 831,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2716,10 +4284,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 654
+        "lastCalendarBottom": 654,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -2733,6 +4304,8 @@
       "2026-12-07"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-07",
      "browser": {
       "390": {
@@ -2741,10 +4314,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 892
+        "lastCalendarBottom": 892,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -2755,11 +4331,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 887
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2771,22 +4350,32 @@
      "dates": [],
      "notices": [
       {
-       "status": "Nothing listed yet",
-       "title": "No finished date on our calendar",
+       "status": "How the club keeps its dates",
+       "title": "The club meets twice monthly in the Twin Cities.",
        "body": [
-        "No date has finished yet."
+        "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one."
        ]
       }
      ],
+     "answerBlocks": [
+      "answer",
+      "topics",
+      "venue",
+      "how",
+      "exits"
+     ],
+     "emptiness": null,
      "navChip": "2026-12-07",
      "browser": {
       "390": {
        "doc": {
-        "height": 1166
+        "height": 2214
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1526,
+        "lastStateBottom": 1462,
+        "blocksAboveFold": 1
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
@@ -2794,30 +4383,96 @@
          "x": 16,
          "y": 317,
          "w": 346,
-         "h": 160,
-         "bottom": 477
+         "h": 273,
+         "bottom": 590
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 590,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 1064,
+         "aboveFold": false,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 1189,
+         "aboveFold": false,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1342,
+         "aboveFold": false,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1462,
+         "aboveFold": false,
+         "words": 17
+        }
+       ],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 1036
+        "height": 1859
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": null
+        "lastCalendarBottom": 1239,
+        "lastStateBottom": 1175,
+        "blocksAboveFold": 5
        },
        "noticesAboveFold": 1,
        "noticeBoxes": [
         {
-         "x": 188,
+         "x": 182,
          "y": 284,
          "w": 512,
-         "h": 132,
-         "bottom": 416
+         "h": 217,
+         "bottom": 500
+        }
+       ],
+       "answerBlocks": [
+        {
+         "block": "answer",
+         "bottom": 500,
+         "aboveFold": true,
+         "words": 42
+        },
+        {
+         "block": "topics",
+         "bottom": 890,
+         "aboveFold": true,
+         "words": 95
+        },
+        {
+         "block": "venue",
+         "bottom": 986,
+         "aboveFold": true,
+         "words": 25
+        },
+        {
+         "block": "how",
+         "bottom": 1111,
+         "aboveFold": true,
+         "words": 35
+        },
+        {
+         "block": "exits",
+         "bottom": 1175,
+         "aboveFold": true,
+         "words": 17
         }
        ],
        "faces": "loaded,loaded,loaded",
@@ -2834,7 +4489,7 @@
    "why": "the snapshot was last read 60 days ago",
    "clock": "2026-12-02",
    "error": null,
-   "ms": 14590,
+   "ms": 14552,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -2857,19 +4512,24 @@
       "2026-12-05"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
        "doc": {
-        "height": 4618
+        "height": 4558
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 887
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2879,10 +4539,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 710
+        "lastCalendarBottom": 710,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -2898,6 +4561,8 @@
       "2026-12-09"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -2906,10 +4571,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 1653
+        "lastCalendarBottom": 1653,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
@@ -2920,11 +4588,14 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 1340
+        "lastCalendarBottom": 1340,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
-       "faces": "loaded,loading,loaded",
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2938,6 +4609,8 @@
       "2026-11-21"
      ],
      "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
      "navChip": "2026-12-05",
      "browser": {
       "390": {
@@ -2946,10 +4619,13 @@
        },
        "fold": {
         "vh": 844,
-        "lastCalendarBottom": 430
+        "lastCalendarBottom": 430,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -2960,10 +4636,13 @@
        },
        "fold": {
         "vh": 1400,
-        "lastCalendarBottom": 396
+        "lastCalendarBottom": 396,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
        },
        "noticesAboveFold": 0,
        "noticeBoxes": [],
+       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null

@@ -474,6 +474,20 @@ if (selftest) {
       tracked: { cadence: { value: 'Twice monthly', source: 'operator ruling, 2026-10-31: Monthly is more generally correct; actual rhythm is ~every other week, occasionally skipped' }, photos: { placeholders: false } },
       html: clean.replace('</body>', '<p>Every other Saturday at noon for a social.</p></body>'),
     },
+    // MS69 (S156, D550): the operator's own cadence phrase, in the exact words `CalendarAnswer.astro` prints.
+    // The pair proves the list covers the phrase and that the source still has to NAME it - the substring
+    // "monthly" inside "twice monthly" is not a licence for the claim @measured 2026-12-03 by
+    // `npm run check:content:selftest`.
+    {
+      name: 'twice-monthly-claim-not-named-by-source', rule: 'unsourced-cadence',
+      tracked: { cadence: { value: 'Twice monthly', source: 'operator ruling, 2026-10-31: the club meets monthly' }, photos: { placeholders: false } },
+      html: clean.replace('</body>', '<p>The club meets twice monthly in the Twin Cities.</p></body>'),
+    },
+    {
+      name: 'twice-monthly-claim-named-by-source', rule: 'unsourced-cadence', negative: true,
+      tracked: { cadence: { value: 'Twice monthly', source: "the operator's vision letter of 2026-11-19: 'Cadence is twice monthly.'" }, photos: { placeholders: false } },
+      html: clean.replace('</body>', '<p>The club meets twice monthly in the Twin Cities.</p></body>'),
+    },
     { name: 'invented-number', html: clean, src: 'Join our active community of ' + '${Math.random()}+ members.' },
     // Two surfaces, one statement, different vocabulary — the shape the operator actually found on the page. It is
     // planted against an EMPTY baseline (below) because the baseline is what makes the shipped pairs non-failures,

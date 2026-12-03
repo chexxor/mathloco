@@ -126,10 +126,16 @@
       },
       "rows": [
         {
+          "needle": "how the club keeps its dates",
+          "about": "the club and its next meeting",
+          "source": "src/components/CalendarAnswer.astro LABEL",
+          "note": "MS69 (S156, D550): the state's status word is now the name of the thing the block answers - how the club keeps its dates - rather than a statement that nothing is scheduled. It is a row because check:section-scope's paragraph floor counts it (six words) and R1 requires every painted paragraph to be registered."
+        },
+        {
           "needle": "the club announces every date in its meetup group and posts it in its facebook group",
           "about": "the club and its next meeting",
-          "source": "src/content.json schedule.empty.platformLine via standingExits()/value() in HeroSection.astro",
-          "note": "MS50 (S130, D514): the sentence that explains the two controls painted under the ring. The status word and the title line are NOT rows: `scheduleWindow` can be empty for two different reasons (no dates at all, or every date past the horizon) and the two titles differ, so a row naming one of them would read stale in the other state. `check:empty-window` is the gate that proves this region is painted at all when the window is empty."
+          "source": "src/content.json schedule.empty.platformLine, read by value() in CalendarAnswer.astro",
+          "note": "MS50 (S130, D514): the sentence that explains the two controls painted under the ring. MS69 deleted `status`, `title` and `body` from that slot - an empty calendar is a state, not a fact a reader can use - and the ring's body line is one paragraph in every state: the window explanation first when the window is the reason, then the platform line. The title line is still NOT a row: it is a heading, and its words change with the state."
         }
       ]
     },
@@ -523,34 +529,46 @@
       },
       "rows": [
         {
-          "needle": "dates are set in the club's discord and posted on meetup",
+          "needle": "how the club keeps its dates",
           "about": "the club's dates",
-          "source": "src/content.json schedule.empty.body",
-          "note": "MS50 (S130, D514): registered with the state that paints it, so a copy edit that deletes the sentence is a stale row rather than an invisible change."
+          "source": "src/components/CalendarAnswer.astro LABEL",
+          "note": "The same status word the hero paints (D511 parity): one state, one voice, three surfaces."
         },
         {
           "needle": "the club announces every date in its meetup group and posts it in its facebook group",
           "about": "the club's dates",
           "source": "src/content.json schedule.empty.platformLine",
-          "note": "The same slot the hero notice reads, on the page of record. One slot, two surfaces, one voice (D247 inverted)."
+          "note": "The same slot the hero notice reads, on the page of record (D514). MS69 deleted the emptiness sentences that used to sit beside it."
         },
         {
-          "needle": "wherever the last one was, it was a coffee shop or a brewery",
+          "needle": "what the club takes up",
           "about": "the club's dates",
-          "source": "src/content.json schedule.empty.venueLine",
-          "note": "Painted only in the empty state; the venue strip (PS-2) and the rows are absent there, so this is the only place the club says where it meets when it has no date."
+          "source": "src/components/CalendarAnswer.astro topics block",
+          "note": "MS69: when the window holds no row, the threads are what a reader can still act on. The list items are <li>s, not paragraphs, and carry no terminal punctuation on purpose (D273)."
+        },
+        {
+          "needle": "where the club sits",
+          "about": "the club's dates",
+          "source": "src/components/CalendarAnswer.astro venue block label",
+          "note": "MS69."
+        },
+        {
+          "needle": "coffee shops, bakeries and breweries in the twin cities",
+          "about": "the club's dates",
+          "source": "src/content.json venues.value (operator, 2026-11-03)",
+          "note": "The slot design/copy-inventory.mjs found painted nowhere for a year; MS69 gives it a home on the surfaces that have no rows to print. It is deliberately NOT painted on `/`: the hero lede states the same venue type, and check:content's near-duplicate rule fails a same-page repeat."
         },
         {
           "needle": "want to ask before you come?",
           "about": "the club's dates",
-          "source": "Schedule.astro, below the notice ring",
-          "note": "The chat path. It sits below the ring (operator ruling, 2026-11-03: one box, one edge) and is an inline link, not a control, so `check:render` reads one keylined box in this block."
+          "source": "src/components/CalendarAnswer.astro",
+          "note": "The chat path under the exits, at prose weight (DESIGN.md, D139)."
         },
         {
           "needle": "this page was built on",
           "about": "the club's dates",
-          "source": "Schedule.astro provenanceStamp() inside the notice",
-          "note": "MS49 ask 4 replaced the glyph and its definition with this key. In the empty state it is the only freshness the page can ground, and `check:freshness` owns the stamp itself."
+          "source": "src/components/Schedule.astro provenance line",
+          "note": "D306: an empty calendar still carries the build stamp, and check:dated-surfaces owns it."
         }
       ]
     },
@@ -1020,6 +1038,110 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        }
+      ]
+    },
+    {
+      "page": "/past",
+      "tag": "div",
+      "attrs": [
+        [
+          "data-surface",
+          "calendar-answer"
+        ]
+      ],
+      "region": "the calendar answer",
+      "subject": "the club and its dates",
+      "state": "the past window holds no finished date (pages/past.astro `win.total === 0` branch)",
+      "swapWith": {
+        "tag": "ul",
+        "attrs": [
+          [
+            "data-surface",
+            "past-list"
+          ]
+        ],
+        "region": "the past rows"
+      },
+      "rows": [
+        {
+          "needle": "how the club keeps its dates",
+          "about": "the club and its dates",
+          "source": "src/components/CalendarAnswer.astro LABEL",
+          "note": "MS69 (S156, D550): one status word on all three surfaces (D511)."
+        },
+        {
+          "needle": "the club announces every date in its meetup group and posts it in its facebook group",
+          "about": "the club and its dates",
+          "source": "src/content.json schedule.empty.platformLine",
+          "note": "The same slot `/` and `/dates` read."
+        },
+        {
+          "needle": "what the club takes up",
+          "about": "the club and its dates",
+          "source": "src/components/CalendarAnswer.astro topics block",
+          "note": "MS69."
+        },
+        {
+          "needle": "where the club sits",
+          "about": "the club and its dates",
+          "source": "src/components/CalendarAnswer.astro venue block",
+          "note": "MS69."
+        },
+        {
+          "needle": "coffee shops, bakeries and breweries in the twin cities",
+          "about": "the club and its dates",
+          "source": "src/content.json venues.value",
+          "note": "MS69: the venue record, sourced and dated."
+        },
+        {
+          "needle": "how a meeting works",
+          "about": "the club and its dates",
+          "source": "src/components/CalendarAnswer.astro how block",
+          "note": "MS69: `/past` has no rows, so the club's policy is the answer there. `/` and `/dates` paint the same material in their own 'How it works' card (D508), which is why the block is not painted on those surfaces - one page, one statement of the policy."
+        },
+        {
+          "needle": "walk in, find a table, buy a coffee if you want one",
+          "about": "the club and its dates",
+          "source": "src/lib/content.ts answers() (cost + membershipRule, D381)",
+          "note": "Generated from the same two slots the 'How it works' card reads."
+        },
+        {
+          "needle": "want to ask before you come?",
+          "about": "the club and its dates",
+          "source": "src/components/CalendarAnswer.astro",
+          "note": "The third path out, declared in the block's own data-cta-block (check:cta-context)."
+        }
+      ]
+    },
+    {
+      "page": "/past",
+      "tag": "div",
+      "attrs": [
+        [
+          "data-answer-block",
+          "note"
+        ]
+      ],
+      "region": "the cancelled-date note",
+      "subject": "dates the calendar holds that were called off",
+      "state": "the past window holds no finished date AND the snapshot holds finished dates announced cancelled (pages/past.astro `win.total === 0` and `closedOff > 0`, D72) - the R1-state mechanism @measured 2026-12-03 by `npm run check:section-scope`: today `win.total` is 2, so the rows are painted and the note is not",
+      "swapWith": {
+        "tag": "ul",
+        "attrs": [
+          [
+            "data-surface",
+            "past-list"
+          ]
+        ],
+        "region": "the past rows"
+      },
+      "rows": [
+        {
+          "needle": "the calendar holds",
+          "about": "dates the calendar holds that were called off",
+          "source": "src/components/CalendarAnswer.astro, generated from closedOff via countWord() (D320)",
+          "note": "The needle is the typed fragment, not the count: the count comes from the snapshot and changes with the harvest, so a needle carrying it goes stale the day the publisher posts another cancellation (D540s lesson)."
         }
       ]
     }

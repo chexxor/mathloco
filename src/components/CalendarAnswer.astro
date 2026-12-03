@@ -1,0 +1,179 @@
+---
+/**
+ * CalendarAnswer.astro - what a calendar surface says when it has no date to print.
+ *
+ * WHY THIS COMPONENT EXISTS (MS69, S156, D550). A calendar that runs out is a guaranteed condition of an
+ * upcoming-only feed (D238), so the empty state is not an edge case: it is the state every surface the club
+ * owns will reach. MS50 (S130, D514) made that state *visible* - status word, title, body, the two group
+ * exits - and `check:empty-window` and `check:calendar-degradation` proved it was painted. What they did not
+ * prove is that the state *answers*. The sentence a visitor got was "No date is on the calendar yet." plus
+ * "Dates are set in the club's Discord and posted on Meetup": true, and about as useful as a locked door
+ * with a sign on it. The operator's ruling of 2026-12-03 is the difference between the two: an empty calendar
+ * surface answers with real content instead of an emptiness notice.
+ *
+ * So the block carries four kinds of ratified material, and every one of it already exists in this tree with
+ * a source:
+ *   - the cadence, `content.cadence` (the operator's vision letter, docs/the-authors-vision-2026-11-19.md §3);
+ *   - the two groups that announce a date, `content.schedule.empty.platformLine` (MS50, D514);
+ *   - the venue record, `content.venues.value` (operator, 2026-11-03) - a slot that sat unpainted until this
+ *     round gave it a home;
+ *   - the threads the club takes up, `threads()` (operator, 2026-11-03), and the two answers a stranger asks
+ *     before deciding, `answers()` (D381).
+ * Nothing here is invented, and nothing here says the calendar is empty: `check:empty-window` now fails any
+ * emptiness phrasing that reaches a calendar surface (MS69), so the state is carried by the blocks, not by a
+ * statement of absence.
+ *
+ * WHY THE BLOCKS DIFFER BY SURFACE - and why that is a rule and not a taste:
+ *   `/`      answer + exits. The home page already paints the topic band, the venue clause and the
+ *            "How it works" card elsewhere on the page; repeating them inside the hero notice trips
+ *            `check:content`'s near-duplicate rule (the hero lede and `venues.value` share five content
+ *            words, an overlap of 0.50 @measured 2026-12-03 by `npm run check:content`), and R4 of
+ *            `check:section-scope` says the hero answers rather than explains.
+ *   `/dates` answer + topics + venue + exits. The page of record has no rows in this state, so the threads
+ *            and the venue are the two things a reader can still act on. Its "How it works" card is painted
+ *            here already, so the policy is not stated twice on one page.
+ *   `/past`  answer + topics + venue + how + note + exits. A page with nothing finished has nothing left but
+ *            the club's own record, and the count of dates the calendar holds that were called off is
+ *            generated from `closedOff`, never typed (D320).
+ *
+ * Deliberately NOT done here: the provenance line stays in `Schedule.astro` (it is a property of the page,
+ * not of the state, and `check:freshness` owns the stamp); the exits keep their one-weight rule, which
+ * `check:empty-window` audits; the ring keeps one boundary, which is the operator's ruling of 2026-11-03.
+ */
+import config from '../config.json';
+import { content, value, threads, answers, countWord } from '../lib/content.ts';
+import { standingExits } from '../lib/rsvp.mjs';
+import { newTabQualifier } from '../lib/links.mjs';
+import { HORIZON_WEEKS } from '../lib/event-window.mjs';
+
+interface Props {
+  /** Which surface is asking - decides which blocks are painted (see the header). */
+  surface: 'hero' | 'dates' | 'past';
+  /** The state the window rules put this surface in. */
+  state: 'no-dates' | 'beyond-window' | 'nothing-finished';
+  /** `/past` only: dates the snapshot holds that finished and were announced cancelled (D72 keeps them). */
+  closedOff?: number;
+}
+const { surface, state, closedOff = 0 } = Astro.props;
+
+/** One place the surface/block pairing is decided, so a gate reading `data-answer-block` and a component
+ *  painting it cannot disagree (D264). */
+const BLOCKS: Record<string, string[]> = {
+  hero: ['answer', 'exits'],
+  dates: ['answer', 'topics', 'venue', 'exits'],
+  past: ['answer', 'topics', 'venue', 'how', 'note', 'exits'],
+};
+const show = (block: string) => (BLOCKS[surface] ?? []).includes(block);
+
+/** The state's name in the reader's terms rather than a status code. Identical on every surface, so the three
+ *  surfaces describe one state in one voice (D511's parity rule, applied to a state). */
+const LABEL = 'How the club keeps its dates';
+
+/** A frequency word may reach a page only when a source names it (D92). `content.cadence` carries that source;
+ *  if the slot is ever emptied, the sentence goes with it rather than being replaced by an invented one
+ *  (record 0010: a hole is a designed state, never a bracket and never a guess). */
+const cadence = value(content.cadence);
+const TITLE = state === 'beyond-window'
+  ? 'The next date is past the window this page shows.'
+  : cadence
+    ? `The club meets ${cadence.toLowerCase()} in the Twin Cities.`
+    : 'The club keeps its dates in its own groups.';
+
+const windowLine = state === 'beyond-window'
+  ? `That is more than ${HORIZON_WEEKS} weeks out, and this page lists the ${HORIZON_WEEKS} weeks it can show at once. The calendar file carries every date the organizer has made, however far out.`
+  : null;
+const platformLine = value(content.schedule?.empty?.platformLine);
+// `venues` is not a Slot: src/lib/content.ts types it `{ value: string; source: string; ... }`, so
+// `value(content.venues.value)` reads `slot.value` of a string and returns null - the block would paint nothing
+// and every gate would report the venue record as unpainted @measured 2026-12-03 by `node scripts/render-snapshot.mjs
+// --today 2026-12-20 --out .design/rendered-empty` (0 hits for "Where the club sits" before this line was fixed).
+const venueLine = typeof content.venues?.value === 'string' && content.venues.value.trim() ? content.venues.value : null;
+const topicList = threads().slice(0, 6);
+const howLines = answers();
+const exits = standingExits(config.URLs);
+---
+{/* The notice ring: the state itself, in the notice grammar round 7 chose (status word, lede-weight title,
+   body line), in one box with one boundary (operator ruling, 2026-11-03). `role="status"` is what makes it
+   announced - `check:notice-announcement` reads the handle, `check:calendar-degradation` reads the parts. */}
+<div role="status" class="inset-shadow-rule rounded-control px-4 py-6" data-answer-block="answer">
+  {/* A `<p>` label, not a heading: `check:section-scope` counts every `<p>` of 3 words or more as a paragraph
+     and requires it to match a registered row, so the label is a registered row of this region. The title is a
+     heading because it is the section's only heading in the state where nothing else is painted, and because
+     the title line is the one line of this block whose words change with the state (no dates at all vs every
+     date past the horizon) - registering it as a row would make the record stale in the other state, which is
+     the same reason the hero notice row says the status word and title are not rows. */}
+  <p class="text-label font-medium text-ink-3">{LABEL}</p>
+  <h2 class="mt-1 text-lede font-bold text-ink font-body">{TITLE}</h2>
+  {windowLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{windowLine}</p>}
+  {platformLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{platformLine}</p>}
+</div>
+
+{show('topics') && topicList.length > 0 && (
+  <div class="mt-4 max-w-measure" data-answer-block="topics">
+    <p class="text-label font-medium text-ink-3">What the club takes up</p>
+    {/* No terminal punctuation on purpose: these are labels, not sentences, so `check:copy-index`'s sentence
+       filter and `check:content`'s near-duplicate scan read them as furniture rather than as prose competing
+       with the topic band on `/` and `/chat` (D273's coupling rule). */}
+    <ul class="mt-2 space-y-2 text-body leading-prose text-ink-2 font-body">
+      {topicList.map((t) => (
+        <li>{t.label}{t.gloss ? <span class="text-label text-ink-3">{' — '}{t.gloss}</span> : null}</li>
+      ))}
+    </ul>
+  </div>
+)}
+
+{show('venue') && venueLine && (
+  <div class="mt-4 max-w-measure" data-answer-block="venue">
+    <p class="text-label font-medium text-ink-3">Where the club sits</p>
+    {/* Painted only on the surfaces that do not already say it: on `/` the hero lede carries the same venue
+       type, and `check:content`'s `near-duplicate-surface` rule fails a same-page repeat the moment it ships. */}
+    <p class="mt-2 text-body leading-prose text-ink-2 font-body">{venueLine}</p>
+  </div>
+)}
+
+{show('how') && howLines.length > 0 && (
+  <div class="mt-4 max-w-measure" data-answer-block="how">
+    <p class="text-label font-medium text-ink-3">How a meeting works</p>
+    <p class="mt-2 text-body leading-prose text-ink-2 font-body">{howLines.join(' ')}</p>
+  </div>
+)}
+
+{show('note') && closedOff > 0 && (
+  <div class="mt-4 max-w-measure" data-answer-block="note">
+    {/* Generated from the count the page already computes, so the line cannot go stale on the next harvest the
+       way a typed sentence did (D320). It names why a date is not on this list without calling the calendar
+       empty, which is what `check:empty-window` now enforces. */}
+    <p class="text-body leading-prose text-ink-2 font-body">
+      {countWord(closedOff)} {closedOff === 1 ? 'date' : 'dates'} the calendar holds {closedOff === 1 ? 'was' : 'were'} announced cancelled.
+    </p>
+  </div>
+)}
+
+{show('exits') && (
+  <div class="mt-4 flex flex-wrap gap-2" data-answer-block="exits">
+    {/* MS50 (S130, D514) replaced the single primary here with the two group exits at one weight: both
+        `data-control="secondary"`, both the identical class list, both from `standingExits()`, so the notice
+        cannot paint a platform the resolver does not know (D264) or rank one platform above the other (the
+        operator's MS49 ask 1 ruling, S128). They sit BELOW the ring, not inside it: one box, one edge. */}
+    {exits.map((e) => (
+      <a
+        href={e.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta={e.cta}
+        data-control="secondary"
+        class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+      >{e.label}<span class="sr-only">{newTabQualifier(e.label, e.platform)}</span></a>
+    ))}
+  </div>
+)}
+
+{show('exits') && surface !== 'hero' && (
+  <p class="mt-2 text-body leading-prose text-ink-2 font-body">
+    {/* The third path out, at prose weight by design (DESIGN.md prices an in-sentence path at its 24px line;
+       D139 retired the 40px step for buttons). It is declared in the block's `data-cta-block`, which is what
+       `check:cta-context` reads. */}
+    Want to ask before you come? <a href="/chat" data-cta="chat-page" class="text-ink underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Ask in the chat</a> —
+    someone from the club reads it.
+  </p>
+)}

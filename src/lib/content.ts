@@ -104,7 +104,11 @@ export type Content = {
   schedule: {
     source: string | null;
     upcoming: UpcomingItem[];
-    empty: { status: string; title: string; body: string; platformLine: Slot; venueLine: Slot };
+    // MS69 (S156, D550): `status`, `title`, `body` and `venueLine` are gone. An empty calendar is a state the
+    // surface is in, not a fact to tell the reader, and `scripts/check-empty-window.mjs` now fails any
+    // emptiness phrasing a calendar surface paints. What is left is the one sentence the state still needs:
+    // the line naming the two groups that announce a date, painted by src/components/CalendarAnswer.astro.
+    empty: { platformLine: Slot };
     /**
      * MS48 (S126, D509): the sentence that a printed date is the date as of the last read, not a promise.
      * It sits under `schedule` because it is a claim about the calendar the schedule is built from, and it is

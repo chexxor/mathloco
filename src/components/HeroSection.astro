@@ -11,8 +11,9 @@ import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // MS42 (S092, D471): the per-date page lists come from `EVENT_PAGES` in the resolver, and it is empty until the
 // handoff carries a per-platform link set — so today this control falls back to the group's join page, and the
 // label below says what it is.
-import { EVENT_PAGES, signUpPaths, splitPaths, standingExits } from '../lib/rsvp.mjs';
+import { EVENT_PAGES, signUpPaths, splitPaths } from '../lib/rsvp.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
+import CalendarAnswer from './CalendarAnswer.astro';
 
 // This column used to hold a stock crowd photograph (`src/assets/math-group-image.jpg`, 6000x4000,
 // 1,756,478 B) with an invented alt text — "Math Study Group Session" — which asserted a session this
@@ -223,20 +224,13 @@ const heroPrimary = signUpFor?.perDate
    registers a meeting on — so the hero cannot paint a platform the rows do not know, and the pair is painted at
    one weight, which is the operator's ruling against preferring one platform (MS49 ask 1, S128). No date is
    printed here at all, which is what `scripts/check-dated-surfaces.mjs` requires of `/` (D306, D340). */
+/* MS69 (S156, D550): the state is passed to `CalendarAnswer.astro` as a NAME, not as a sentence. The hero used
+   to build status/title/body here from `content.schedule.empty`, which is the same pair of slots `/dates` read;
+   the two surfaces could only stay in voice by both reaching for the same strings, and neither of them could
+   carry the cadence, the venue record or the threads without the other drifting. The component is now the one
+   home for the state's content (D264), and what the hero decides is only WHICH state it is in. */
 const noDate = nextMeeting ? null : {
-  // Status and title are the same words `/dates`' notice uses (the same content slots, with the same fallbacks,
-  // and `Schedule.astro`'s `beyondWindow` branch), so one state reads the same on both surfaces (D511's parity
-  // rule, applied to a state rather than to a date).
-  status: heroWindow.total > 0
-    ? 'Past this page’s window'
-    : content.schedule?.empty?.status ?? 'Nothing scheduled',
-  title: heroWindow.total > 0
-    ? 'The next date is past the window this page shows.'
-    : content.schedule?.empty?.title ?? 'No date is on the calendar yet.',
-  // The same sourced slot `/dates`'s notice reads, so the two surfaces state the empty calendar in one voice
-  // and a copy edit reaches both (D247's defect class inverted: two sentences for one fact).
-  body: value(content.schedule?.empty?.platformLine),
-  exits: standingExits(config.URLs),
+  state: heroWindow.total > 0 ? 'beyond-window' : 'no-dates',
 };
 ---
 
@@ -421,37 +415,23 @@ const noDate = nextMeeting ? null : {
           )}
         </div>
       )}
-      {/* MS50 (S130, D514): the hero's "no date ahead" state, painted in the same notice grammar `/dates`
-            uses for its empty calendar — status word, lede-weight line, body — so the two surfaces say the same
-            kind of thing in the same shape. `role="status"` is what makes the block announce itself to an
-            assistive tech (the rule `scripts/check-notice-announcement.mjs` enforces for every notice handle),
-            and `data-surface="no-next-meeting"` is the handle the gates read: `check:empty-window` fails a page
-            in this state that prints no exit, and `design/section-scope.json` names this region as the state the
-            card region is replaced by, so a calendar running out does not read as a missing section.
+      {/* MS50 (S130, D514) made the hero's "no date ahead" state visible; MS69 (S156, D550) made it answer.
+            The wrapper still carries the handle every gate reads (`data-surface="no-next-meeting"`) and the
+            block declaration `check:cta-context` reads; `CalendarAnswer.astro` paints the ring, the blocks and
+            the exits. `role="status"` is what makes the ring announce itself (the rule
+            `scripts/check-notice-announcement.mjs` enforces for every notice handle), and
+            `design/section-scope.json` names this region as the state the card region is replaced by, so a
+            calendar running out does not read as a missing section.
             The exits sit BELOW the ring, not inside it, which is the same boundary the `/dates` notice keeps
             (operator ruling, 2026-11-03): the ring is the notice's only edge. Both are `data-control="secondary"`
             and carry the identical class list, so neither platform is heavier than the other.
-            No date appears in this block: `/` is not a dated surface (D306, D340), and a state whose whole point
-            is "nothing ahead" cannot print a date. */}
+            No date appears in this block: `/` is not a dated surface (D306, D340), and a state that cannot
+            name a date must not print one. The home page gets the two blocks it can carry without repeating
+            itself: the answer and the exits. Its topics, venue clause and "How it works" card are painted
+            elsewhere on the same page, and putting them here would trip `check:content`'s near-duplicate rule. */}
       {noDate && (
         <div data-surface="no-next-meeting" data-cta-block="meetup-group facebook-group" class="mt-6 sm:mt-8 max-w-measure">
-          <div role="status" class="inset-shadow-rule rounded-control px-4 py-6">
-            <p class="text-label font-medium text-ink-3">{noDate.status}</p>
-            <p class="mt-1 text-lede font-bold text-ink font-body">{noDate.title}</p>
-            <p class="mt-2 text-body leading-prose text-ink-2 font-body">{noDate.body}</p>
-          </div>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {noDate.exits.map((e) => (
-              <a
-                href={e.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta={e.cta}
-                data-control="secondary"
-                class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
-              >{e.label}<span class="sr-only">{newTabQualifier(e.label, e.platform)}</span></a>
-            ))}
-          </div>
+          <CalendarAnswer surface="hero" state={noDate.state} />
         </div>
       )}
 

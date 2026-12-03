@@ -4,15 +4,16 @@ import EventRow from './EventRow.astro';
 import PhotoSlot from './PhotoSlot.astro';
 import {
   content, value, answers, upcoming, copiedOn, formatDate, provenanceStamp,
-  scheduleConfigured,
 } from '../lib/content.ts';
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
 // can compare it against the same rule rather than a copy of it (D238).
 import { todayIn, snapshot } from '../lib/events.mjs';
 import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow } from '../lib/event-window.mjs';
-// MS50 (S130, D514): the empty-window state's exits come from the resolver's own platform list, not from two
-// hand-typed anchors, so the notice cannot paint a platform `src/lib/rsvp.mjs` does not know (D264).
-import { standingExits } from '../lib/rsvp.mjs';
+// MS69 (S156, D550): the empty-calendar state is painted by one component, `CalendarAnswer.astro`, so the hero,
+// the page of record and `/past` answer with the same blocks and cannot be edited apart. The exits it paints
+// still come from `standingExits()` in the resolver, so a notice cannot name a platform `src/lib/rsvp.mjs`
+// does not know (D264).
+import CalendarAnswer from './CalendarAnswer.astro';
 import type { UpcomingItem } from '../lib/content.ts';
 // Round-7 review (2026-11-18), `/dates`/Remove: the reach sentence leaves the page (D431), so the page no longer
 // computes a file window. `feedWindow`, `publishableRows` and `windowSentence` keep exactly one consumer each -
@@ -215,27 +216,11 @@ const zoneStarts = (() => {
 // venue's street, city and state in `LOCATION`, and the site still prints no map link (D372's absence, re-verified
 // by this round's census - `design/review-round-7-census.mjs` rows D5 and D6 return zero anchors for the four map
 // hosts a directions link could name).
-const empty = content.schedule?.empty;
-const venueLine = value(empty?.venueLine);
-// MS50 (S130, D514): the sentence that names the two groups the club posts dates to, and the pair of controls
-// under the notice. Both are derived from the resolver and the config, so the notice and the exit band cannot
-// disagree about which platforms exist (D264).
-const platformLine = value(empty?.platformLine);
-const emptyExits = standingExits(config.URLs);
-// The status word distinguishes "nothing scheduled" from "we have not wired the calendar yet" — the first
-// is a fact about the club, the second is a fact about this page, and only the first may be stated as the
-// club's. With no source configured the block says what the page knows: dates live on Meetup.
-let status = scheduleConfigured() ? (empty?.status ?? 'Nothing scheduled') : 'Dates live on Meetup';
-let emptyTitle = empty?.title ?? 'No date is on the calendar yet.';
-let emptyBody = empty?.body ?? 'Dates are set in the club\'s Discord and posted on Meetup, where the calendar and the sign-up live.';
-if (beyondWindow) {
-  // Same notice grammar `check:render` measures (status word, lede title, body, dated line) — only the words
-  // change, because the fact is different: the calendar has dates, this page just cannot show them yet.
-  status = 'Past this page’s window';
-  // Date-free on purpose: this block also renders on the homepage, which prints no date at all (D306).
-  emptyTitle = 'The next date is past the window this page shows.';
-  emptyBody = `That is more than ${HORIZON_WEEKS} weeks out, and this page lists the ${HORIZON_WEEKS} weeks it can show at once. The calendar file carries every date the organizer has made, however far out.`;
-}
+/* MS69 (S156, D550): `status`, `emptyTitle`, `emptyBody` and `venueLine` came out of `content.schedule.empty`,
+   and the hero read the same slots through a second copy of the same branches. Two surfaces building one state
+   from two files is D247's defect class: a copy edit reached one and not the other. `CalendarAnswer.astro` is
+   now the single home for the state's words; this page decides only which state it is in. */
+const emptyState = beyondWindow ? 'beyond-window' : 'no-dates';
 
 // The join band's copy, read from src/content.json with its source, exactly as `JoinCommunity.astro` read
 // it: where meetings are held (`venues`), and what the roster says and when it was read (`membership` —
@@ -377,8 +362,15 @@ const lede = compact
     // lands on. It is generated from the rows below it (D383), so it is the same sentence the hero prints, on a
     // different page - `check:content`'s near-duplicate rule is per built file, so two pages saying one generated
     // thing is not a defect the gate has to be talked into accepting.
-    [rhythm, kindDefinitions, 'These dates are copied from the club\u2019s own calendar.',
-      'Each one links to the page the club posts its sign-up on.', notifyLine]
+    // MS69 (S156, D550): the three sentences that point at ROWS are printed only when the page has rows. In the
+    // empty state they describe furniture that is not there, which is the same defect class as an emptiness
+    // notice: the page talks about what it lacks instead of answering. The answer in that state is the
+    // `CalendarAnswer` block below, and its platform line already says, in the same voice as `notifyLine`, that
+    // joining either group is how a date change reaches you (MS50, S130, D514) - so the lede does not repeat it.
+    [rhythm, kindDefinitions, ...(items.length > 0
+      ? ['These dates are copied from the club\u2019s own calendar.',
+         'Each one links to the page the club posts its sign-up on.', notifyLine]
+      : [])]
       .filter((s) => s)
       .join(' ');
 ---
@@ -416,59 +408,21 @@ const lede = compact
           reason on 2026-11-15 (D340). The compact band keeps its lede, its "How it works" card and its join
           machinery; the answer lives in the hero. */}
       {!compact && items.length === 0 && (
-        // The chosen empty state (round 7, option A) in the shipped notice grammar: status word, `--lede`
-        // title, body, the dated line, then the paths out. `min-h-20` is not needed: this block is prerendered
-        // at its full height, so there is no arrival to shift the page.
-        //
-        // One boundary (operator ruling, 2026-11-03): the ring is the notice's edge and the only edge in it,
-        // so the paths out sit BELOW the box rather than inside it. `role="status"` is what makes that block
-        // measurable — `check:render` holds it to the notice grammar (no fill, 1px ring at the ratified
-        // contrast, 48px+) and fails any filled or ringed action that ever moves back inside. Before this
-        // change the primary button sat inside the ring: one box, two edges.
+        // MS69 (S156, D550): the state keeps the notice grammar round 7 chose (status word, `--lede` title, body,
+        // then the paths out) and the operator's boundary ruling of 2026-11-03 (the ring is the notice's only
+        // edge), but its content is no longer a statement that the calendar is empty. `CalendarAnswer.astro`
+        // paints the cadence, the two groups that announce a date, the venue record and the threads the club
+        // takes up; `check:empty-window` fails this block if an emptiness sentence ever gets painted back.
         <div class="max-w-measure" data-surface="no-next-meeting" data-cta-block="meetup-group facebook-group chat-page">
-          <div role="status" class="inset-shadow-rule rounded-control px-4 py-6">
-            <p class="text-label font-medium text-ink-3">{status}</p>
-            <h3 class="mt-1 text-lede font-bold text-ink font-body">{emptyTitle}</h3>
-            <p class="mt-2 text-body leading-prose text-ink-2 font-body">{emptyBody}</p>
-            {/* MS50 (S130, D514): the line that names both groups, so the two controls below are explained by
-                the block that declares them (`scripts/check-cta-context.mjs` reads this block, not the label). */}
-            {platformLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{platformLine}</p>}
-            {venueLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{venueLine}</p>}
-            {/* D306: an empty calendar still renders this block on both widths, so it must not print a date either -
-                that was the 2026-11-14 audit's third finding (with no open date, `/` would have painted "built Nov 14,
-                2026" and `/schedule` a provenance date with no `data-date` handle). Ages carry the same freshness. */}
-            {/* D322 (2026-11-14 design read §D6): one provenance format for the whole site - an age inside 30
-                days, the calendar date beyond it. `allowDate: !compact` is not a second format; it is D306's
-                rule expressed as an argument, because `check:dated-surfaces` refuses any date-shaped string on
-                `/` and lists `/schedule` as the one surface that may carry one. */}
-            <p class="mt-2 text-label text-ink-3 tabular-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
-          </div>
-          {/* MS50 (S130, D514) replaced the single primary here with the two group exits at one weight.
-             The old block painted one `data-control="primary"` button to Meetup's `/join` form and nothing for
-             Facebook — a ranking wearing a button, which is the defect the operator named on 2026-11-28 (MS49
-             ask 1: "why is there no button for 'Join the Facebook Group'? ... we don't want to prefer one over
-             another"). Both exits are `secondary`, carry the identical class list, come from `standingExits()`
-             (so the href is the stamped `src/config.json` URL and the id is the registry's own name for that
-             destination), and address the group root rather than the `/join` form — the form D346 deleted from
-             every page and left only inside `joinUrl()` for a date that has no page. With no date printed, the
-             notice has no date's page to point at, so the root is the honest address.
-             The pair sits BELOW the ring, not inside it (operator ruling, 2026-11-03): one box, one edge. */}
-          <div class="mt-4 flex flex-wrap gap-2">
-            {emptyExits.map((e) => (
-              <a
-                href={e.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta={e.cta}
-                data-control="secondary"
-                class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
-              >{e.label}<span class="sr-only">{newTabQualifier(e.label, e.platform)}</span></a>
-            ))}
-          </div>
-          <p class="mt-2 text-body leading-prose text-ink-2 font-body">
-            Want to ask before you come? <a href="/chat" data-cta="chat-page" class="text-ink underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Ask in the chat</a> —
-            someone from the club reads it.
-          </p>
+          <CalendarAnswer surface="dates" state={emptyState} />
+          {/* D306: an empty calendar still renders this block on both widths, so it must not print a date either -
+              that was the 2026-11-14 audit's third finding (with no open date, `/` would have painted "built Nov 14,
+              2026" and `/schedule` a provenance date with no `data-date` handle). Ages carry the same freshness. */}
+          {/* D322 (2026-11-14 design read §D6): one provenance format for the whole site - an age inside 30
+              days, the calendar date beyond it. `allowDate: !compact` is not a second format; it is D306's
+              rule expressed as an argument, because `check:dated-surfaces` refuses any date-shaped string on
+              `/` and lists `/schedule` as the one surface that may carry one. */}
+          <p class="mt-2 text-label text-ink-3 tabular-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
         </div>
       )}
 

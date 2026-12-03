@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-01",
+ "measuredAt": "2026-12-02",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -25,8 +25,8 @@
   "routes": 6,
   "bodySentences": 58,
   "claimed": 58,
-  "intents": 57,
-  "shipped": 52,
+  "intents": 60,
+  "shipped": 55,
   "drafted": 0,
   "missing": 5,
   "duplicateIntentIds": 17,
@@ -402,9 +402,10 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D523",
-   "note": "The venue TYPE, not a venue. A named venue is a different intent (I46).",
+   "note": "The venue TYPE, not a venue. A named venue is a different intent (I46). The second needle is the operator's own character line, `src/content.json venues.value`, which MS69 (S156, D550) paints on the surfaces that have no rows to print - the sentence is one idea in the club's own words, not a second claim about where it meets.",
    "needles": [
-    "coffee shop or a brewery in the twin cities"
+    "coffee shop or a brewery in the twin cities",
+    "coffee shops, bakeries and breweries in the twin cities"
    ],
    "labelLines": [],
    "draftedFrom": null,
@@ -555,6 +556,7 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D524",
+   "note": "MS69 (S156, D550) adds a third carrying sentence, 'The club meets twice monthly in the Twin Cities.', painted by src/components/CalendarAnswer.astro on the three calendar surfaces when the window holds no date to print. The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`.",
    "needles": [
     "every other saturday at noon for a social",
     "every other wednesday at 6 pm for a study session"
@@ -579,6 +581,62 @@
     "/",
     "/dates"
    ],
+   "undeclared": []
+  },
+  {
+   "id": "I58",
+   "intent": "a calendar surface with no date to print answers with the club's own record: its cadence, the two groups that announce a date, the venue it uses, the threads it takes up",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D550",
+   "note": "MS69 (S156, D550), the operator's ruling of 2026-12-03: an empty calendar is a state the surface is in, not a fact a reader can use, so the state carries content instead of a notice of absence. `scripts/check-empty-window.mjs` is the detector: it fails any emptiness phrasing reaching a calendar surface and requires 2 or more `data-answer-block` elements. The evidence sentence is painted only in an empty-window render, not in today's artifact @measured 2026-12-03 by `node scripts/render-snapshot.mjs --today 2026-12-20 --out .design/rendered-empty` (2 blocks on `/`, 4 on `/dates`).",
+   "needles": [
+    "how the club keeps its dates",
+    "the club announces every date in its meetup group and posts it in its facebook group"
+   ],
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I59",
+   "intent": "the dates the club's own calendar holds that were announced cancelled are counted, not hidden",
+   "owner": "/past",
+   "status": "shipped",
+   "ruling": "D550",
+   "note": "Generated from the count `pages/past.astro` already computes (D320), so the line cannot go stale on the next harvest. Before MS69 it read 'Two dates were called off, so nothing is listed' - the count plus an emptiness claim; the claim is the part `check:empty-window` now refuses (S156, D550).",
+   "needles": [
+    "the calendar holds"
+   ],
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I60",
+   "intent": "a date beyond the window this page can show is named as beyond it, not reported as missing",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D550",
+   "note": "The horizon sentence MS50 introduced survives MS69 unchanged; it is a fact about the page's window, not a statement of emptiness, and `check:calendar-degradation`'s `notice-claims-no-dates` rule is the detector for the version that says 'no date' while the snapshot holds dates.",
+   "needles": [
+    "past the window this page shows",
+    "the calendar file carries every date the organizer has made"
+   ],
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2316,7 +2374,7 @@
    "owner": "/past",
    "status": "shipped",
    "ruling": "D520",
-   "note": "MS55 item 3, the operator's. Shipped in MS64 as the same generated line (S147, D539, D540). The fold price is now measured on the shipped page, not a specimen: 2 rows, 1,130 px @390 with 2 rows above the 844 fold @measured 2026-12-02 by `node design/grill/past-row-price.mjs`. Held apart from I49 on purpose: I49 is the place, I50 is the hour and the place together - one sentence, two intents, both /past.",
+   "note": "MS55 item 3, the operator's. Shipped in MS64 as the same generated line (S147, D539, D540). The fold price is now measured on the shipped page, not a specimen: 2 rows, page 1,134 px @390 / 1,340 @320 / 1,016 @1240, 0 of 2 rows below the 844 fold, last row ending 429.6 px @measured 2026-12-02 by `node design/grill/past-row-price.mjs`. Held apart from I49 on purpose: I49 is the place, I50 is the hour and the place together - one sentence, two intents, both /past.",
    "signoff": {
     "by": "operator",
     "on": "2026-12-01"

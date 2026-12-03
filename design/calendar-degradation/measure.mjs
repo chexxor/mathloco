@@ -11,7 +11,10 @@
 //   surfaces  every [data-surface] element that carries a date or a notice, with its box and its text
 //   notice    every role="status" box: status word, title, body lines, and whether it sits above the fold
 //   dates     every data-date painted on the page, with the surface that carries it
-//   fold      the viewport height and the bottom of the last calendar object above it
+//   blocks    every [data-answer-block] the empty state paints (MS69): its box, whether it ends above the
+//             fold, and its word count - the ring alone is a notice, the blocks are the answer (S156, D550)
+//   fold      the viewport height, the bottom of the last calendar object, and the bottom of the last block
+//             of the state: two different numbers once a surface answers with content
 //   doc       the settled document height
 //
 // The faces settle before the scan (the same rule line-length-measure.js follows): a notice's WRAP at 390 is
@@ -55,10 +58,20 @@
       surface: el.getAttribute('data-surface'),
       box: box(el),
     }));
+    out.answerBlocks = [...document.querySelectorAll('[data-answer-block]')].map((el) => {
+      const b = box(el);
+      return { block: el.getAttribute('data-answer-block'), box: b, aboveFold: b.bottom <= innerHeight, words: clean(el.textContent).split(/\s+/).filter(Boolean).length };
+    });
     out.leaves = [...document.querySelectorAll('[data-leaf],[data-event-rail]')].length;
     out.navChip = (() => { const c = document.querySelector('[data-nav-date]'); return c ? { date: c.getAttribute('data-nav-date'), text: clean(c.textContent), box: box(c) } : null; })();
     out.doc = { height: Math.round(document.documentElement.getBoundingClientRect().height) };
-    out.fold = { vh: innerHeight, lastCalendarBottom: out.surfaces.length ? Math.max(...out.surfaces.map((s) => s.box.bottom)) : null };
+    const stateBottoms = [...out.notices, ...(out.answerBlocks ?? [])].map((n) => n.box.bottom);
+    out.fold = {
+      vh: innerHeight,
+      lastCalendarBottom: out.surfaces.length ? Math.max(...out.surfaces.map((s) => s.box.bottom)) : null,
+      lastStateBottom: stateBottoms.length ? Math.max(...stateBottoms) : null,
+      blocksAboveFold: (out.answerBlocks ?? []).filter((b) => b.aboveFold).length,
+    };
   };
 
   const report = () => { out.done = true; out.elapsedMs = Date.now() - T0; out.faces = faceStatus(); send(); };

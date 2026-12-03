@@ -9,7 +9,7 @@
     {
       "pair": "add to a calendar google apple and outlook can all follow it and it changes when the club changes a date <> google apple and outlook can all follow that link and it changes when the club changes a date",
       "closedBy": "MS37 / the round-8 copy letter (2026-11-18)",
-      "how": "the standing row's second sentence was deleted: the round-8 review asked to remove 'repeated explanation', and one page printing the feed's qualification twice is the defect check:page-exit (D407) keeps the band from repeating. The band's copy is the only survivor, so nothing on a page pairs with it. `check:content` reported this baseline row as stale ('no longer matches anything on the page') until it was moved here @measured 2026-11-28 by `node scripts/check-content.mjs --print-baseline`."
+      "how": "the standing row's second sentence was deleted: the round-8 review asked to remove 'repeated explanation', and one page printing the feed's qualification twice is the defect check:page-exit (D407) keeps the band from repeating. The band's copy is the only survivor, so nothing on a page pairs with it. `check:content` reported this baseline row as stale ('no longer matches anything on the page') @measured 2026-11-28 by `node scripts/check-content.mjs --print-baseline`, and the row was deleted from `pairs` on 2026-12-03 - per ruleOfExit a pair in this file is an exemption, so a row whose second side no longer prints is a signature with no referent. Re-running `node scripts/check-content.mjs` at that tip prints 0 stale baseline rows @measured 2026-12-03 by that command."
     },
     {
       "pair": "copied from the club's own calendar <> these dates are copied from the club's own calendar",
@@ -81,17 +81,6 @@
       "surfaces": "section:Sat, Dec 19 — Social (the standing row's Facebook path, whose words are CALL_TO_ACTION['facebook-group'].says in src/lib/links.mjs) <> footer:How it works (the band's trademark line on every built page)",
       "why": "Opened by MS47: putting the Facebook exit in the band made the band's small print name all three platforms, and the row's destination label shares 'club', 'own' and 'Facebook' with it. They are not the same claim. One tells a reader what they are clicking into (the registry's `says`, the same string check:cta-context reads); the other is the disclaimer that keeps a platform's name from reading as an endorsement, and it has to name the platforms to do its job. Deleting either side would break a gate: drop the row sentence and check:cta-context has no destination named beside the anchor; drop the small print and check:naming's platform-name rule has no statement of it. @measured 2026-11-28 by `node scripts/check-content.mjs --print-baseline`.",
       "measuredAt": "2026-11-28"
-    },
-    {
-      "signature": "add to a calendar google apple and outlook can all follow it and it changes when the club changes a date <> google apple and outlook can all follow that link and it changes when the club changes a date",
-      "shared": 9,
-      "jaccard": 0.75,
-      "overlap": 0.9,
-      "status": "deliberate",
-      "ruled": "D369 (round-5 communication read A5, 2026-11-16)",
-      "surfaces": "section:Social (/schedule standing row, under the calendar link) <> footer:Social (the exit band on all five emitted pages - the footer paragraph inherits the last row's heading because the band's small print has no heading of its own)",
-      "why": "The same fact - what follows the calendar file, and that it moves with the club - stated once beside each place the file is offered: /schedule's standing row and the band's `Add to a calendar` path. A5's whole point is that the fact travels with the offer, so the repeat is the design; the band's copy is the same string on all five routes, which is D307's standing band. Deleting either side would leave one place where the reader gets a feed link and no qualification, which is the defect A5 closes. Signature is stable against wording that keeps the shared words; a re-word that drops below 3 shared content words retires it.",
-      "measuredAt": "2026-11-16"
     },
     {
       "signature": "people bring textbooks problem sets and halffinished projects nobody is teaching and nobody is being tested <> people work on what they brought and nobody sets an agenda",

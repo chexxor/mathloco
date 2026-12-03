@@ -23,8 +23,13 @@
  * "Every other Saturday" only when the published dates on that weekday are evenly fourteen days apart, and a
  * gap claim is a cadence claim under D92. Without this alternative the phrase would reach a page unchecked —
  * the same hole D301 closed for "Bimonthly". */
+/* "twice monthly" was the hole `src/content.json`'s cadence note named on 2026-11-19: the list carried
+ * "twice a month" and "bimonthly" but not the operator's own wording, so a page could print the author's
+ * phrase while the gate only ever saw the substring "monthly" and called it licensed. MS69 (S156, D550) puts
+ * that exact phrase on a calendar surface (`src/components/CalendarAnswer.astro`), so the phrase is in the
+ * list now and the source has to name it @measured 2026-12-03 by `npm run check:content:selftest`. */
 export const CADENCE =
-  /\b(weeklyn?|weekly|monthly|daily|nightly|biweekly|bimonthly|fortnightly|every other week|every other|every week|every month|each week|twice a month|most months)\b/gi;
+  /\b(weeklyn?|weekly|monthly|daily|nightly|biweekly|bimonthly|fortnightly|every other week|every other|every week|every month|each week|twice a month|twice monthly|most months)\b/gi;
 
 /** Every cadence word in `text`, lowercased, with how many times it appears. Fresh regex per call: a shared
  *  /g regex carries `lastIndex` between callers, which is how a scanning gate comes to miss the page it saw

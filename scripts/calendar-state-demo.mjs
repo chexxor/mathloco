@@ -118,11 +118,17 @@ const surfaceFacts = (html) => {
     title: clean((m[0].match(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/) ?? [])[1] ?? ''),
     body: [...m[0].matchAll(/<p class="[^"]*text-body[^"]*"[^>]*>([\s\S]*?)<\/p>/g)].map((b) => clean(b[1])).filter((t) => t.split(/\s+/).length >= 3),
   }));
+  // MS69 (S156, D550): the state is carried by the blocks, not by a sentence about the calendar being empty,
+  // so the demo records them. `check:calendar-degradation` fails an empty surface with fewer than two.
+  const answerBlocks = [...html.matchAll(/data-answer-block="([^"]*)"/g)].map((m) => m[1]);
+  const emptiness = /nothing scheduled|nothing listed|nothing is listed|nothing on the calendar|no date is on the calendar|no date has finished|no finished date|the calendar is empty|no upcoming date|no dates are scheduled/i.exec(clean(html).slice(0, 4000));
   return {
     dates,
     rows: (html.match(/data-surface="row"/g) ?? []).length,
     pastRows: (html.match(/data-surface="past-row"/g) ?? []).length,
     notices,
+    answerBlocks,
+    emptiness: emptiness ? emptiness[0] : null,
     navChip: (html.match(/data-nav-date="([^"]*)"/) ?? [])[1] ?? null,
     bytes: html.length,
   };
@@ -224,7 +230,7 @@ for (const st of (ONLY ? STATES.filter((s) => ONLY.includes(s.name)) : STATES)) 
   }
   entry.ms = Date.now() - t0;
   results.push(entry);
-  console.log(`  ${st.name.padEnd(16)} ${st.kind.padEnd(5)} clock ${st.clock}  ${entry.ms} ms  ${Object.entries(entry.surfaces).map(([r, s]) => `${r}:${s.rows ?? 0}r/${s.notices?.length ?? 0}n`).join(' ')}  feed ${entry.feed?.vevents ?? 0}`);
+  console.log(`  ${st.name.padEnd(16)} ${st.kind.padEnd(5)} clock ${st.clock}  ${entry.ms} ms  ${Object.entries(entry.surfaces).map(([r, s]) => `${r}:${s.rows ?? 0}r/${s.notices?.length ?? 0}n/${s.answerBlocks?.length ?? 0}b`).join(' ')}  feed ${entry.feed?.vevents ?? 0}${Object.values(entry.surfaces).some((s) => s.emptiness) ? '  EMPTINESS PHRASING' : ''}`);
 }
 
 // Put the artifact back: remove every overlay this run planted and rebuild the shipped page.
@@ -254,12 +260,13 @@ function stateRecord(r) {
         doc: b.doc, fold: b.fold,
         noticesAboveFold: (b.notices ?? []).filter((n) => n.aboveFold).length,
         noticeBoxes: (b.notices ?? []).map((n) => n.box),
+        answerBlocks: (b.answerBlocks ?? []).map((n) => ({ block: n.block, bottom: n.box.bottom, top: n.box.top, aboveFold: n.aboveFold, words: n.words })),
         faces: (b.faces ?? []).map((f) => f.status).join(','),
         probeErrors: (b.errors ?? []).slice(0, 3),
         error: b.error ?? null,
       };
     }
-    surfaces[route] = { rows: s.rows, pastRows: s.pastRows, dates: s.dates, notices: s.notices, navChip: s.navChip, browser };
+    surfaces[route] = { rows: s.rows, pastRows: s.pastRows, dates: s.dates, notices: s.notices, answerBlocks: s.answerBlocks, emptiness: s.emptiness, navChip: s.navChip, browser };
   }
   return {
     name: r.name, kind: r.kind, why: r.why, clock: r.clock, error: r.error ?? null, ms: r.ms, feed: r.feed,
@@ -284,7 +291,7 @@ const css = (() => {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rowsFor = (r) => Object.entries(r.surfaces ?? {}).map(([route, s]) => {
   if (s.error) return `<div class="specimen"><p class="meta">no page for ${esc(route)}: ${esc(s.error)}</p></div>`;
-  return `<div class="specimen"><div class="spec-head"><span class="tag">${esc(route)}</span><span class="meta">${s.rows} date card(s) · ${s.pastRows} past row(s) · ${s.notices.length} notice(s) · nav chip ${s.navChip ?? 'none'} · ${s.bytes} b${s.prerendered ? " · prerendered: this page's window is fixed at the build, not at the visitor's clock" : ''}</span></div>${s.fragment}</div>`;
+  return `<div class="specimen"><div class="spec-head"><span class="tag">${esc(route)}</span><span class="meta">${s.rows} date card(s) · ${s.pastRows} past row(s) · ${s.notices.length} notice(s) · ${(s.answerBlocks ?? []).length} answer block(s) (${(s.answerBlocks ?? []).join(', ') || 'none'}) · nav chip ${s.navChip ?? 'none'} · ${s.bytes} b${s.prerendered ? " · prerendered: this page's window is fixed at the build, not at the visitor's clock" : ''}</span></div>${s.fragment}</div>`;
 }).join('\n');
 
 const html = `<!doctype html>
@@ -322,11 +329,12 @@ table.figs .n { text-align: right; font-variant-numeric: tabular-nums; }
     <p class="meta">${esc(r.why)} — rendered at the clock <code>${esc(r.clock ?? '')}</code>${r.error ? ` — <b>${esc(r.error)}</b>` : ''}</p>
     ${rowsFor(r)}
     <table class="figs">
-      <tr><th>surface</th><th class="n">dates painted</th><th class="n">notice parts</th><th class="n">document height</th><th class="n">notice above the fold</th></tr>
+      <tr><th>surface</th><th class="n">dates painted</th><th class="n">notice parts</th><th class="n">answer blocks</th><th class="n">document height</th><th class="n">notice above the fold</th><th class="n">state ends at @390</th></tr>
       ${Object.entries(r.surfaces ?? {}).map(([route, s]) => {
-        if (s.error) return `<tr><td>${esc(route)}</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td></tr>`;
+        if (s.error) return `<tr><td>${esc(route)}</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td></tr>`;
         const b = s.browser[WIDTHS[0]] ?? {};
-        return `<tr><td>${esc(route)}</td><td class="n">${s.dates.length}</td><td class="n">${(s.notices[0] ? `${s.notices[0].status ? 'status' : ''} ${s.notices[0].title ? 'title' : ''} ${s.notices[0].body.length ? `${s.notices[0].body.length} body` : ''}`.trim() || 'none' : 'none')}</td><td class="n">${b.doc?.height ?? '-'}</td><td class="n">${b.noticesAboveFold ?? '-'}</td></tr>`;
+        const phone = s.browser[390] ?? {};
+        return `<tr><td>${esc(route)}</td><td class="n">${s.dates.length}</td><td class="n">${(s.notices[0] ? `${s.notices[0].status ? 'status' : ''} ${s.notices[0].title ? 'title' : ''} ${s.notices[0].body.length ? `${s.notices[0].body.length} body` : ''}`.trim() || 'none' : 'none')}</td><td class="n">${(s.answerBlocks ?? []).length} (${(s.answerBlocks ?? []).join(', ') || 'none'})</td><td class="n">${b.doc?.height ?? '-'}</td><td class="n">${b.noticesAboveFold ?? '-'}</td><td class="n">${phone.fold?.lastStateBottom ?? phone.fold?.lastCalendarBottom ?? '-'}</td></tr>`;
       }).join('\n')}
     </table>
   </section>`).join('\n')}

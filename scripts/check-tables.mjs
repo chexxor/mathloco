@@ -61,6 +61,11 @@ const FILES = [
   // MS61 (2026-11-30, S140): the copy index plan. Its tables ARE the ownership contract - a row that loses a
   // cell loses the page that owns the idea, which is the only thing the row was for.
   'docs/copy-index-plan-2026-11-30.md',
+  // MS69 round (2026-12-03, D550): the degradation demo's state table and fold table are the demo itself - a
+  // cell lost there is a state nobody can check - and the NYC Resistor inventory is twelve practices each with
+  // a price, a gate and a decider, the same shape as D416's round docs.
+  'docs/calendar-degradation-demo-2026-12-02.md',
+  'docs/nycresistor-practices-2026-12-03.md',
 ];
 
 // A hardcoded list is honest exactly as long as someone remembers to edit it - and the day it is forgotten,

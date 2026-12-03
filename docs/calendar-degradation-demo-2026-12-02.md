@@ -1,8 +1,14 @@
-# Calendar degradation: every state the calendar can be in, painted — 2026-12-02
+# Calendar degradation: every state the calendar can be in, painted — 2026-12-02, regenerated 2026-12-03
 
 **Answering:** the operator's merge condition of 2026-12-02 — calendar content must degrade gracefully, and the
 delegate has to demonstrate it before a merge. This is the demonstration, the defect it found, the guard that
 closes the defect, the gate that keeps it closed, and the three decisions the operator still has to make.
+
+**Regenerated 2026-12-03 against MS69 (S156, D550).** The operator's ruling of 2026-12-03 is that a calendar
+surface with no date to print **answers with the club's own record** — the cadence, the threads, the venue, how a
+meeting works, the count of dates called off, the two groups that announce a date — instead of announcing its own
+emptiness. `src/components/CalendarAnswer.astro` is that answer and `check:empty-window` now fails the emptiness
+sentences it used to protect. Every figure below is the **2026-12-03** run, not the 2026-12-02 one.
 
 **Read it in order:** §0 is the ask, §1 the definition, §2 the demo, §3 the defect, §4–§5 what was built,
 §7 the decisions. If you only want to see the pages, open `design/calendar-degradation/states.html`.
@@ -29,6 +35,12 @@ two questions:
 
 1. **Did the surface answer at this clock** — a date, or a complete notice (status word + title + body)?
 2. **Is every date it printed a date the rules allow at this clock, and a date a calendar can place?**
+3. **Is the notice an answer?** MS69 (S156, D550) adds this: the state may not say "nothing scheduled", and it may
+   not be a ring alone. The ring is the notice; the material around it is the answer — at least two
+   `data-answer-block` elements of ratified content, on every surface that has no date to print.
+
+Question 3 is new this round and it is the one the demo was regenerated to show. Questions 1 and 2 were answered
+in the 2026-12-02 round; a surface could pass them while still being a locked door with a sign on it.
 
 Question 2 is the one nobody asked before this session. Four gates already audit calendar states, each on one
 surface at one clock: `check:empty-window` (the empty window on `/` and `/dates`, today), `check:schedule-window`
@@ -44,14 +56,15 @@ node scripts/calendar-state-demo.mjs --no-shots # the facts only, no Firefox
 node scripts/calendar-state-demo.mjs --only=bad-date,no-rows,cancelled-only
 ```
 
-@measured 2026-12-02 (Linux native, Node 24.22.1, Firefox 160.0): **17 states** — **6 clock** and **11 data** —
-over **13 builds** and **102 Firefox loads**, **215.9s** of state time and **230.7s** wall, printed by the run
+@measured 2026-12-03 (Linux native, Node 24.22.1, Firefox): **17 states** — **6 clock** and **11 data** —
+over **13 builds** and **102 Firefox loads**, **201.9s** of state time and **216.9s** wall, printed by the run
 itself (`demo:calendar-states` prints its own build/load/wall totals, so the figure a doc quotes is the figure
 the instrument reports). It writes three things, all of them kept: `design/calendar-degradation/report.json`
-(the machine record, 59,975 bytes, `generatedAt 2026-12-02T21:34:11Z` at HEAD `f519538`),
-`design/calendar-degradation/states.html` (the demo itself, 403,714 bytes: each state's actual painted markup,
+(the machine record, 96,865 bytes, `generatedAt 2026-12-03T04:53:52Z` at HEAD `6a994df`),
+`design/calendar-degradation/states.html` (the demo itself, 451,486 bytes: each state's actual painted markup,
 styled by the shipped stylesheet inlined into the file), and screenshots at 1240 and 390 px into gitignored
-`.design/calendar-degradation-shots/` (102 of them).
+`.design/calendar-degradation-shots/` (102 of them). The record grew by 36,890 bytes because every surface now
+also carries its `answerBlocks` and its `emptiness` reading — the two fields MS69 made auditable.
 
 **Two kinds of state, and the difference is load-bearing.** `/` and `/dates` declare `prerender = false`
 (ADR-0012, **D512**), so a frozen clock (`render-snapshot.mjs --today`) changes what they paint. `/past`, `/chat`,
@@ -68,61 +81,86 @@ and a line of the gate's output describe the same state. (`@measured 2026-12-02:
 five names, which is why the demo and the gate each described a clock the other did not have — a rule with two
 names for one thing is two rules, **D264**.)
 
-Cell reads `N rows` when the surface printed dates, `notice: …` when it printed the empty state. Feed counts are
-VEVENTs in `/events.ics`, and how many of them carry `STATUS:CANCELLED`.
+Cell reads `N rows` when the surface printed dates, `answer: N blocks (…)` when it printed the MS69 state — the
+blocks are named as `data-answer-block` values, so the cell is the instrument's own list, not a description.
+Feed counts are VEVENTs in `/events.ics`, and how many of them carry `STATUS:CANCELLED`.
 
 | state | kind | clock | `/` | `/dates` | `/past` | `/events.ics` |
 |---|---|---|---|---|---|---|
 | `real` | clock | 2026-12-02 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `meeting-day` | clock | 2026-12-05 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `last-open` | clock | 2026-12-19 | hero card dated 2026-12-19 | 1 row | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
-| `day-after` | clock | 2026-12-20 | notice: Nothing scheduled | notice: Nothing scheduled — "No date is on the calendar yet." | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
-| `beyond-window` | clock | 2026-09-11 | notice: Past this page's window | notice: Past this page's window — "The next date is past the window this page shows." | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `day-after` | clock | 2026-12-20 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `beyond-window` | clock | 2026-09-11 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `young` | clock | 2026-11-07 | hero card dated 2026-11-21 | 5 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
-| `no-rows` | data | 2026-12-02 | notice: Nothing scheduled | notice: Nothing scheduled — "No date is on the calendar yet." | notice: Nothing listed yet — "No finished date on our calendar" | 0 VEVENT |
-| `cancelled-only` | data | 2026-12-02 | notice: Nothing scheduled | notice: Nothing scheduled | notice: Nothing listed yet — "Four dates were called off, so nothing is listed." | 7 VEVENT, 7 CANCELLED |
-| `one-row` | data | 2026-12-02 | hero card dated 2026-12-05 | 1 row | notice: Nothing listed yet | 1 VEVENT |
-| `over-cap` | data | 2026-12-02 | hero card dated 2026-12-04 | 8 rows, plus the line "It lists at most 8 dates, and 2 more are inside that window." | notice: Nothing listed yet | 10 VEVENT |
-| `far-out` | data | 2026-12-02 | notice: Past this page's window | notice: Past this page's window, body names the 8-week horizon | notice: Nothing listed yet | 3 VEVENT |
-| `no-venue` | data | 2026-12-02 | hero prints date and time, no venue, the two group exits in its place | 1 row, venue line absent | notice: Nothing listed yet | 1 VEVENT |
-| `no-time` | data | 2026-12-02 | hero prints "Sunday, Dec 6 at time not set", venue still named | 1 row, same wording | notice: Nothing listed yet | 1 VEVENT |
-| `no-date` | data | 2026-12-02 | notice: Nothing scheduled | notice: Nothing scheduled | notice: Nothing listed yet | 0 VEVENT |
-| `bad-date` | data | 2026-12-02 | notice: Nothing scheduled | notice: Nothing scheduled | notice: Nothing listed yet | 0 VEVENT |
-| `no-url` | data | 2026-12-02 | hero card dated 2026-12-07 | 1 row, no destination-page link, venue and `geo:` exit still painted | notice: Nothing listed yet | 1 VEVENT |
+| `no-rows` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
+| `cancelled-only` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 6 blocks (answer, topics, venue, how, note, exits) | 7 VEVENT, 7 CANCELLED |
+| `one-row` | data | 2026-12-02 | hero card dated 2026-12-05 | 1 row | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
+| `over-cap` | data | 2026-12-02 | hero card dated 2026-12-04 | 8 rows, plus the line "It lists at most 8 dates, and 2 more are inside that window." | answer: 5 blocks (answer, topics, venue, how, exits) | 10 VEVENT |
+| `far-out` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 3 VEVENT |
+| `no-venue` | data | 2026-12-02 | hero prints date and time, no venue, the two group exits in its place | 1 row, venue line absent | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
+| `no-time` | data | 2026-12-02 | hero prints "Sunday, Dec 6 at time not set", venue still named | 1 row, same wording | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
+| `no-date` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
+| `bad-date` | data | 2026-12-02 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
+| `no-url` | data | 2026-12-02 | hero card dated 2026-12-07 | 1 row, no destination-page link, venue and `geo:` exit still painted | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
 | `stale-read` | data | 2026-12-02 | hero card dated 2026-12-05 | 3 rows, provenance line reads "Last checked Oct 3, 2026" | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 
 What each of these proves, in one line each:
 
-- **The empty states are designed, not improvised.** Every empty surface carries the three-part notice
-  (status word, title, body) and `role="status"`, so assistive tech announces the state the visitor is in.
+- **The empty states answer, and the answer is the same on all three surfaces.** Every one opens with the label
+  "How the club keeps its dates", the title "The club meets twice monthly in the Twin Cities." and the body "The
+  club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how
+  a person hears about the next one." — then the threads, the venue, the walk-in policy, and the exits. Zero
+  emptiness sentences are painted anywhere @measured 2026-12-03 by `npm run check:empty-window` and by the demo's
+  own `emptiness` field, which is `null` on all 51 surface readings.
+- **The blocks differ by surface on purpose.** `/` carries 2 (answer + exits), `/dates` 4 (answer, topics, venue,
+  exits), `/past` 5, or 6 when the cancelled-date count is non-zero. `/` does not repeat the topic band and the
+  venue clause it already paints elsewhere on the page — that repeat is `check:content`'s
+  `near-duplicate-surface` rule, and the hero lede and `venues.value` share five content words, an overlap of
+  0.50 @measured 2026-12-03 by `npm run check:content`.
 - **A window that is empty is not the same as a calendar that is empty.** At `beyond-window` and `far-out` the
-  snapshot holds 5 and 3 dates respectively, and `/dates` says "the next date is past the window this page shows"
-  rather than "no date is on the calendar yet" — the sentence the plan's own `hiddenHorizon` count generates
-  (`src/components/Schedule.astro:168`).
+  snapshot holds 5 and 3 dates respectively, and the state's title is "The next date is past the window this page
+  shows." followed by "That is more than 8 weeks out, and this page lists the 8 weeks it can show at once. The
+  calendar file carries every date the organizer has made, however far out." — the horizon sentence the page
+  already generates from `hiddenHorizon`, not a claim about the calendar being empty.
+- **Nothing on a calendar surface may say it is empty.** `check:empty-window`'s `EMPTINESS` regex is the list of
+  retired sentences ("nothing scheduled", "nothing listed", "nothing on the calendar", "no upcoming date", and
+  their shapes), and the demo's `emptiness` field is `null` on all 51 surface readings @measured 2026-12-03.
 - **The feed keeps rows the page hides, on purpose.** `over-cap` prints 8 rows and publishes 10 VEVENTs; the page
   says so in words. `far-out` prints nothing and publishes 3. A subscriber's calendar is not the page's window
   (**D72**, **D264**).
-- **A cancelled date is retired visibly.** `cancelled-only` paints notices everywhere while the feed carries 7
-  VEVENTs all marked `STATUS:CANCELLED`, and `/past` says "Four dates were called off, so nothing is listed."
+- **A cancelled date is retired visibly.** `cancelled-only` paints the answer everywhere while the feed carries 7
+  VEVENTs all marked `STATUS:CANCELLED`, and `/past` adds one generated line — "Four dates the calendar holds were
+  announced cancelled." — counted from `closedOff` (`src/pages/past.astro:84`), never typed (D320). The old
+  sentence said the same thing *plus* "so nothing is listed"; the second half is exactly what MS69 removes.
 - **A missing venue, a missing hour and a missing link degrade to a row that still reads.** Each prints the date
   it can print and the exits it can offer.
 - **A date that is not a date is dropped before it reaches a page** — the finding this session found (§3).
 
-### Where the empty notice sits on a phone
+### Where the answer sits on a phone
 
-`report.json` records the notice box's rect at 390x844 and 1240x1400 for every state that has one
-@measured 2026-12-02 by `node design/grill/dist-measure.mjs dist/client <route> design/calendar-degradation/measure.mjs <w> <h>`:
+`report.json` records every `data-answer-block`'s rect at 390x844 and 1240x1400 for every state that paints one
+@measured 2026-12-03 by `node design/grill/dist-measure.mjs dist/client <route> design/calendar-degradation/measure.mjs <w> <h>`:
 
-| surface | notice box at 390x844 | above the 844 fold? | at 1240x1400 |
-|---|---|---|---|
-| `/` hero | top 439, bottom 683 (empty state) / 711 (past-window) | **yes** | top 373, bottom 562–590 — yes |
-| `/dates` | top 381–466, bottom 907–1048 | **no, in every empty state** | top 325–353, bottom 710–766 — yes |
-| `/past` | top 317, bottom 477–506 | yes | top 284, bottom 416 — yes |
+| surface | state | blocks, in paint order | words | last block bottom @390 | blocks above the 844 fold @390 | ring box bottom @390 | last block bottom @1240 | blocks above the 1400 fold @1240 |
+|---|---|---|---|---|---|---|---|---|
+| `/` | no date at all | answer, exits | 42 + 17 = 59 | 831 | 2 of 2 | 711 | 654 | 2 of 2 |
+| `/` | date past the horizon | answer, exits | 42 + 32 + 17 = 91 | 980 | **0 of 2** | 860 | 746 | 2 of 2 |
+| `/dates` | no date at all | answer, topics, venue, exits | 42 + 95 + 25 + 17 = 179 | 1260–1317 | **1 of 4** | 541–598 | 1007–1035 | 4 of 4 |
+| `/dates` | date past the horizon | answer, topics, venue, exits | 42 + 32 + 95 + 25 + 17 = 211 | 1437–1465 | **1 of 4** | 718–747 | 1128 | 4 of 4 |
+| `/past` | nothing finished | answer, topics, venue, how, exits | 42 + 95 + 25 + 35 + 17 = 214 | 1462 | **1 of 5** | 590 | 1175 | 5 of 5 |
+| `/past` (cancelled-only) | nothing finished + cancelled count | answer, topics, venue, how, note, exits | 42 + 95 + 25 + 35 + 8 + 17 = 222 | 1534 | **1 of 6** | 590 | 1219 | 6 of 6 |
 
-`/dates`'s notice **starts** at 381–466, so a phone reader sees its status word and part of its title; the body
-line is below the fold. That is a design observation, not a defect the gates hold: `check:card-size` bounds cards
-and the primary control (**D542**), and a list-shaped page has no fold rule of its own (**D533**'s parked row).
-It is the second item in §7.
+On the phone the ring is above the fold in **22 of the 24** empty readings (its box ends between 541 and 860 px,
+inside 844 except in the two `/` horizon states, where the body runs 32 words longer and the ring ends at 860 px).
+On those two, neither block of the answer is above the fold at 390. On `/dates` and `/past` the reader sees the ring
+and nothing else of the answer until they scroll; at 1240 every block is above the fold. The demo prints this as its own column — states.html now carries a "state
+ends at @390" figure next to each specimen, and `measure.mjs` reports `fold.lastStateBottom` and
+`fold.blocksAboveFold` separately from the old `lastCalendarBottom`, because once a surface answers with content
+those are two different numbers.
+
+That is a design observation, not a defect the gates hold: `check:card-size` bounds cards and the primary control
+(**D542**), and a list-shaped page has no fold rule of its own (**D533**'s parked row). It is the second item in §7.
 
 ## 3. The defect the sweep found: a date that is not a date
 
@@ -209,7 +247,8 @@ npm run check:calendar-degradation:selftest     # plant each defect, require eac
 node scripts/check-calendar-degradation.mjs --only=all-past,beyond-window
 ```
 
-Eight rules, each naming the fix in its own finding text:
+Ten rules, each naming the fix in its own finding text. The last two are MS69's (S156, D550) and they are read
+the same way by `check:empty-window`, which owns `/` and `/dates` and now carries the same two failures:
 
 | finding | what it catches |
 |---|---|
@@ -221,15 +260,24 @@ Eight rules, each naming the fix in its own finding text:
 | `date-not-in-window` | a printed `data-date` that `scheduleWindow`/`pastWindow` does not allow at that clock (the **D72** case: cancelled rows stay in the snapshot for the feed, and only `pastWindow` keeps them off `/past`) |
 | `painted-date-not-a-real-date` | a printed `data-date` that is not a calendar date |
 | `snapshot-row-date-unreadable` | a snapshot row whose `start` is not a calendar date — the one calendar defect that never reaches a rendered page, because the guard drops it before any surface sees it |
+| `notice-emptiness` | the state's own block says the calendar is empty — "nothing scheduled", "nothing listed", "no date is on the calendar". MS69 refuses the sentence, not the state |
+| `notice-not-an-answer` | the state's ring carries fewer than two `data-answer-block` elements — a notice with nothing around it is a sign on a locked door |
 
-**Verdict at this tip:** @measured 2026-12-02 (Linux native, Node 24.22.1, no browser) the sweep runs
-**6 clock states over 3 surfaces with 0 findings, exit 0**, and the selftest runs **15 cases + 8 guard
-assertions, 0 wrong, exit 0** — 14 plantings plus the shipped snapshot as the clean control, so a green run
-means the detector is not merely always green.
+**Verdict at this tip:** @measured 2026-12-03 (Linux native, Node 24.22.1, no browser) the sweep runs
+**6 clock states over 3 surfaces with 0 findings, exit 0**, and the selftest runs **19 cases + 8 guard
+assertions, 0 wrong, exit 0** — 18 plantings plus the shipped artifact as the clean control. Four of the new
+plantings are MS69's: the emptiness sentence restored on `/`, the same sentence on `/past` (a surface
+`check:empty-window` cannot reach, because `/past` is prerendered), the `/past` answer reduced to the ring alone,
+and the `/dates` answer keeping its ring and its exits while the topics, venue and exit blocks stop declaring
+themselves as answers.
 
-**Cost @measured 2026-12-02** by `/usr/bin/time -f "%e s wall, %U s user" node scripts/check-calendar-degradation.mjs`
-(Linux native, Node 24.22.1, rig load 5.98/16cpu, against the artifact `verify` already built): gate **1.17s wall
-/ 0.99s user**, selftest **1.15s wall**, six `render-snapshot` runs at **0.15s** each. It is browser-free and
+`/past`'s empty state is **spliced into the planting** rather than reached by the clock sweep: it is prerendered,
+so no clock moves its window, and the gate says so on every line it prints. That is why `pastEmpty()` exists in
+the selftest — a gate that can only audit a state it can reach is a gate that quietly covers two surfaces.
+
+**Cost @measured 2026-12-03** by `/usr/bin/time -f "%e s wall, %U s user" node scripts/check-calendar-degradation.mjs`
+(Linux native, Node 24.22.1, rig load 7.2/16cpu, against the artifact `verify` already built): gate **1.17s wall
+/ 1.03s user**, selftest **1.03s wall / 0.91s user**, six `render-snapshot` runs inside the sweep. It is browser-free and
 non-mutating, so it belongs in `verify`; `demo:calendar-states` does not, for the same reason `review:render` is
 outside it (**D269**, **D157**): it plants an overlay in gitignored `src/content.local/`, rebuilds the site 13
 times and opens 102 Firefox loads.
@@ -299,13 +347,16 @@ cannot ship without your signature (**D461**). **What would change the ranking:*
 actually produces an unreadable row — currently 0 in the tracked snapshot; if a real harvest produces one a
 month, (b) becomes the cheap fix and (a) becomes unnecessary.
 
-**B. Does `/dates`'s empty notice need a fold rule?** It is the only empty-state notice that starts below the
-844 fold at 390 (§2). **(a)** leave it — the status word and title are visible; **(b)** give list-shaped pages a
-fold rule as `check:card-size` R5 gives the hero a bound (**D542**); **(c)** shorten the notice body so the box
-ends above the fold. **Recommendation: (a)** — record it as a measurement, and let it become a milestone when
-`/past` or `/dates` gains a row near the fold, which is exactly **D533**'s trigger. Access: none. What would
-change the ranking: a fresh-reader round showing whether a phone reader can state *why* there is no date from
-the part of the notice above the fold.
+**B. Does the answer need a fold rule of its own?** On a phone the ring is visible in 22 of the 24 empty
+readings, but the material around it is not: `/dates` and `/past` put **1 of 4** and **1 of 5** blocks above the
+844 fold at 390, and `/`'s horizon wording (`beyond-window`, `far-out`) puts **0 of 2** above it — the ring alone
+ends at 860 px, past the fold (§2). **(a)** leave it — the ring is the state, and the blocks are the depth behind
+it; **(b)** give list-shaped pages a fold rule as `check:card-size` R5 gives the hero a bound (**D542**); **(c)**
+shorten the horizon sentence so the ring ends above 844. **Recommendation: (a)** — record it as a measurement, and
+let it become a milestone when `/past` or `/dates` gains a row near the fold, which is exactly **D533**'s trigger.
+Access: none. What would change the ranking: a fresh-reader round showing whether a phone reader can state *why*
+there is no date from the part of the answer above the fold — the two horizon states are where that question bites,
+because there the fold cuts the ring itself.
 
 **C. Should the demo ever become a gate?** No — see §5. If you want its numbers refreshed automatically, the
 right instrument is the sweep (`check:calendar-degradation`), which is in `verify` and cheap.
