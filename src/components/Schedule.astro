@@ -397,12 +397,15 @@ const lede = compact
       )}
       {/* D340 (2026-11-15): the compact band has no lede while it has rows, so the paragraph is conditional —
           an empty <p> under a heading is a hole the reader pays for and `check:render` would measure.
-          MS71 (the operator, 2026-12-03): on `/dates` the lede moved BELOW the rows. This page is the page of
-          record for dates, and at 1240x900 the rows began at y=735 with 146 words and a 338px photo band above
-          them @measured 2026-12-03 by `node design/communication-survey.mjs` (design/communication/fold.json):
-          the answer was under the fold. The heading stays first (a page names itself, D117); the copy that
-          explains the rows now follows them, so the first screen carries the dates themselves. The compact band
-          has no lede in either state (D340, D514), so this is a `/dates` change only. */}
+          MS71 (the operator, 2026-12-03): on `/dates` the lede moved BELOW the rows, so this heading block now
+          holds the heading only. This page is the page of record for dates, and at 1240x900 the rows began at
+          y=735 with 146 words and a 338px photo band above them @measured 2026-12-03 by
+          `node design/communication-survey.mjs` (design/communication/fold.json): the answer was under the
+          fold. The heading stays first (a page names itself, D117); the copy that explains the rows now follows
+          them, so the first screen carries the dates themselves. One consequence is not visible in this diff: the
+          lede is painted inside the `items.length > 0` fragment, so with no rows there is no lede at all — in that
+          state CalendarAnswer above is the answer (MS69, S156, D550), and cadence prose repeating it is the
+          duplication D340 retired on the compact band. The compact band has no lede in either state (D340, D514). */}
     </div>
 
     <div class="mt-6">
@@ -487,16 +490,16 @@ const lede = compact
               The venue band moves with it: a 338px photograph was the largest thing between the title and the
               dates, and the strip is about the room the dates happen in, not about the dates themselves. */}
           {lede && <p class="mt-6 max-w-measure text-body leading-prose text-ink-2 font-body">{lede}</p>}
-          {!compact && (
-            <div data-slot="PS-2">
-              <PhotoSlot
-                slot="venue"
-                ratio="1192 / 320"
-                alt="Angel Food's cup and a handwritten sheet on the table"
-                provenance="the club’s own photograph, taken at Angel Food Bakery"
-              />
-            </div>
-          )}
+          {/* No `!compact` guard here: this whole fragment is painted only when `!compact && items.length > 0`,
+              so a second test of the same condition reads as a second rule the reader has to verify. */}
+          <div data-slot="PS-2">
+            <PhotoSlot
+              slot="venue"
+              ratio="1192 / 320"
+              alt="Angel Food's cup and a handwritten sheet on the table"
+              provenance="the club’s own photograph, taken at Angel Food Bakery"
+            />
+          </div>
           {/* D218's dated line, once for the list rather than once per row: "is this current?" is asked of the
               calendar, not of a row. The stamp is the feed's own `source.fetchedAt` (`copiedOn()`), which is
               what every published `DTSTAMP` in `/events.ics` derives from \u2014 so the page and the file a

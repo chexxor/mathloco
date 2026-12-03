@@ -156,7 +156,7 @@ export function verdict(html, plan, today, page) {
     fails.push(`notice-prints-a-date: the block declaring "no date ahead" on ${page} carries ${h.date} via ${h.via}`);
   }
 
-  // 7. (MS69, S156, D550) The state answers; it does not announce its own emptiness. Read the whole block,
+  // 4. (MS69, S156, D550) The state answers; it does not announce its own emptiness. Read the whole block,
   //    including the provenance line: an emptiness sentence anywhere in the state is the defect this rule
   //    was written for.
   const plain = notice.text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -169,7 +169,7 @@ export function verdict(html, plan, today, page) {
     fails.push(`answer-blocks-thin: ${page}'s empty-calendar state paints ${blocks.length} answer block(s) (${blocks.join(', ') || 'none'}); the ring alone is a notice, not an answer (MS69 requires 2 or more)`);
   }
 
-  // 4-6. The exits: both platforms, both control-weighted, both at the same weight.
+  // 5-7. The exits: both platforms, both control-weighted, both at the same weight.
   const want = standingExits(CONFIG_URLS);
   // Only the platform exits are this gate's business. The notice also carries an inline chat path, which is
   // deliberately prose-weight (DESIGN.md prices an in-sentence path at its 24px line; D139 retired the 40px

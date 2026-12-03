@@ -29,9 +29,9 @@
 // Writes .design/render/logo-<w>.png and .design/render/_-<w>.json (gitignored scratch), prints both probes,
 // and exits 1 if either fails — this is a diagnostic, deliberately not in `npm run verify`.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LOGO, LOGO_COLOURS } from '../src/lib/logo.mjs';
+import { LOGO } from '../src/lib/logo.mjs';
 
 // The probes live beside THIS file. Naming them bare ('logo-geometry.mjs') resolves against the process cwd,
 // which is the repo root for every runner that calls this gate (npm, gate-run.mjs, CI) - so a rename that
@@ -69,6 +69,7 @@ if (!pageFile('/', resolve('dist/client'))) {
 // logo measured off it is a logo that is not shipped (design/dist-fresh.mjs).
 import { distState, staleLine } from './dist-fresh.mjs';
 import { shotHeight } from './grill/shot-height.mjs';
+import { logoSpecimen } from './grill/paint-logo.mjs';
 const STALE = distState();
 if (!STALE.fresh && !STALE.allowed) { console.error(`check:logo: ${staleLine(STALE)}`); process.exit(1); }
 mkdirSync('.design/render', { recursive: true });
@@ -79,45 +80,31 @@ mkdirSync('.design/render', { recursive: true });
 // gates (check:render 4e, check:favicon), so they are not measured here.
 const BOXES = [376];
 
-// The built stylesheet, copied beside the specimen so the specimen paints with the SAME bytes the site paints.
-// Tailwind only generates a utility it saw in source (D110), so every class used below is one the shipped sheet
-// already carries; if the copy is missing the gate says so instead of painting the page ground and reporting a
-// contrast failure about a colour that was never asked for.
-function shippedSheet() {
-  const dir = resolve('dist/client/_astro');
-  const sheets = readdirSync(dir).filter((f) => f.endsWith('.css'));
-  if (!sheets.length) throw new Error('check:logo: no built stylesheet in dist/client/_astro — run npm run build first');
-  return sheets.sort((a, b) => statSize(resolve(dir, b)) - statSize(resolve(dir, a)))[0];
+// The stylesheet the shipped page links, copied beside the specimen so the specimen paints with the SAME bytes
+// the site paints. Tailwind only generates a utility it saw in source (D110), so every class the specimen uses
+// is one the shipped sheet already carries; if the copy is missing the gate says so instead of painting the page
+// ground and reporting a contrast failure about a colour that was never asked for.
+//
+// One specimen builder, not two (S159 review, D556): the page the specimen is planted into is built by
+// `logoSpecimen()` in design/grill/paint-logo.mjs, the same function every colour round uses. This gate used to
+// write its own copy of that HTML — same table, same classes, a different aria-label and a "largest .css in
+// _astro" guess at the stylesheet instead of the sheet the page actually links. Two builders of one artifact is
+// two things to keep in sync, and the sync is invisible until a round measures a page the gate never built.
+const SHIPPED_PAGE = readFileSync(pageFile('/'), 'utf8');
+const sheetHref = (SHIPPED_PAGE.match(/<link[^>]*href="([^"]+\.css)"/i) ?? [])[1];
+if (!sheetHref) {
+  console.error('check:logo: the shipped page links no stylesheet — the specimen would paint unstyled; run npm run build first');
+  process.exit(1);
 }
-const statSize = (p) => { try { return statSync(p).size; } catch { return 0; } };
-
-// The whole table, painted exactly as src/lib/logo.mjs declares it, on the page ground. This is the surface the
-// geometry probe can measure; it is not a second rendering of the logo to keep in sync — it is built from the
-// one table (D118 applied to surfaces).
-function specimenPage(boxW) {
-  const shapes = LOGO.shapes.map((s) => {
-    const cls = `fill-none stroke-${LOGO_COLOURS.paper[s.slot]}`;
-    const dash = s.dash ? ` stroke-dasharray="${s.dash}"` : '';
-    return s.tag === 'circle'
-      ? `<circle cx="${s.cx}" cy="${s.cy}" r="${s.r}" stroke-width="${s.sw}"${dash} class="${cls}" />`
-      : `<path d="${s.d}" stroke-width="${s.sw}"${dash} class="${cls}" />`;
-  });
-  const dot = `<circle cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}" class="stroke-none fill-${LOGO_COLOURS.paper[LOGO.dot.slot]}" />`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>logo geometry specimen</title>
-<link rel="stylesheet" href="logo-specimen.css"></head>
-<body class="bg-paper"><div class="max-w-screen-xl mx-auto px-4 mt-12">
-<svg data-logo="hero" viewBox="0 0 ${LOGO.vbW} ${LOGO.vbH}" width="${boxW}" height="${Math.round(boxW * LOGO.vbH / LOGO.vbW)}" role="img" aria-label="Two parallel lines leaving a sphere's equator and crossing at its pole">
-${shapes.join('\n')}
-${dot}
-</svg></div></body></html>`;
-}
-
 const failed = [];
-const sheet = shippedSheet();
-writeFileSync('.design/render/logo-specimen.css', readFileSync(resolve('dist/client/_astro', sheet)));
+writeFileSync('.design/render/logo-specimen.css', readFileSync(resolve('dist/client', sheetHref.replace(/^\/+/, ''))));
 for (const box of BOXES) {
   const page = `.design/render/logo-${box}.html`;
-  writeFileSync(page, specimenPage(box));
+  writeFileSync(page, logoSpecimen(SHIPPED_PAGE, box, {
+    sheet: 'logo-specimen.css',
+    air: 'mt-12',
+    label: "Two parallel lines leaving a sphere's equator and crossing at its pole",
+  }));
   // mt-12 (48px) of air above the figure is not decoration: the selftest's record-0015 planting cuts the shot
   // at the logo's own top edge, and a figure painted at y=0 has no window that excludes it, so the case would
   // stop being plantable (a selftest case that cannot fail is a hole, D118).

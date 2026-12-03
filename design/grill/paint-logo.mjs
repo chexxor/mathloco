@@ -62,8 +62,8 @@ const paintValue = (TOKENS) => (v) => (String(v).startsWith('oklch(') ? v : `var
 // paper ground, inside the copy of `dist/client` the round is already writing into, so the stylesheet the
 // specimen links is the stylesheet the site ships. Same shapes, same classes, same sheet — one fewer thing a
 // round can measure wrongly.
-export function logoSpecimen(pageHtml, box = 376) {
-  const link = (pageHtml.match(/<link[^>]*href="([^"]+\.css)"/i) ?? [])[1];
+export function logoSpecimen(pageHtml, box = 376, { sheet = null, air = '', label = "The club's logo, drawn for measurement" } = {}) {
+  const link = sheet ?? (pageHtml.match(/<link[^>]*href="([^"]+\.css)"/i) ?? [])[1];
   if (!link) throw new Error('paint-logo: the built page carries no stylesheet link, so a specimen written beside it would paint unstyled');
   const href = link.replace(/^\/+/, '');                       // relative: the specimen lives in the DIST copy
   const shapes = LOGO.shapes.map((s) => (s.tag === 'circle'
@@ -72,8 +72,8 @@ export function logoSpecimen(pageHtml, box = 376) {
   const dot = `<circle cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}" class="stroke-none fill-${LOGO_COLOURS.paper[LOGO.dot.slot]}" />`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>logo colour specimen</title>
 <link rel="stylesheet" href="${href}"></head>
-<body class="bg-paper"><div class="max-w-screen-xl mx-auto px-4">
-<svg data-logo="hero" width="${box}" height="${Math.round(box * LOGO.vbH / LOGO.vbW)}" viewBox="0 0 ${LOGO.vbW} ${LOGO.vbH}" role="img" aria-label="The club's logo, drawn for measurement">
+<body class="bg-paper"><div class="max-w-screen-xl mx-auto px-4 ${air}">
+<svg data-logo="hero" width="${box}" height="${Math.round(box * LOGO.vbH / LOGO.vbW)}" viewBox="0 0 ${LOGO.vbW} ${LOGO.vbH}" role="img" aria-label="${label}">
     ${shapes}
     ${dot}
 </svg></div></body></html>`;
