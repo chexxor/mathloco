@@ -41,7 +41,13 @@ process.stdout.on('error', () => process.exit(0));      // this report gets pipe
 const flag = (n, d) => { const i = argv.indexOf(`--${n}`); return i === -1 ? d : argv[i + 1] ?? d; };
 const positional = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--index' && argv[i - 1] !== '--table');
 const [shot, jsonFile] = positional;
-const idx = Number(flag('index', positional[2] ?? '0'));
+// WHICH drawing this probe measures is chosen by NAME, not by position. Since MS45 the page carries two
+// `data-logo` drawings (the hero and the nav mark), and DOM order puts the nav first: a probe that reads
+// `marks[0]` silently measures a 20px abbreviation against the full geometry table and reports a broken logo
+// on a page that is fine (D245's class — a gate that is loud about the wrong thing). An explicit index still
+// works for specimen pages that name nothing.
+const sel = flag('name', positional[2] ?? 'hero');
+const idx = Number(flag('index', '0'));
 const tablePath = argv.includes('--table') ? resolve(flag('table')) : resolve('src/lib/logo.mjs');
 const JSONOUT = argv.includes('--json');
 if (!shot || !jsonFile) {
@@ -52,8 +58,9 @@ for (const f of [shot, jsonFile, tablePath]) if (!existsSync(f)) { console.error
 
 const { LOGO } = await import(tablePath);
 const j = JSON.parse(readFileSync(jsonFile, 'utf8'));
-const m = (j.marks || [])[idx];
-if (!m) { console.error(`${jsonFile} reports no measured logo at index ${idx}`); process.exit(1); }
+const marks = j.marks || [];
+const m = marks.find((x) => x.name === sel) ?? marks[idx];
+if (!m) { console.error(`${jsonFile} reports no measured logo named "${sel}" (measured: ${marks.map((x) => x.name || '(unnamed)').join(', ') || 'none'} or index ${idx}) — the probe and the page disagree about which drawing is the logo`); process.exit(1); }
 
 // ---------- the table: read the figure out of the geometry, do not assume it ----------
 const num = (s) => (s.match(/-?\d+(\.\d+)?/g) || []).map(Number);

@@ -47,6 +47,7 @@
 // 2026-11-16 (D373): the route the `Dates` label points at moved from `/schedule` to `/dates`. The label never
 // said `schedule` — the nav, the band and the page's own h1 all said `Dates` while the URL said something else,
 // which is the defect the round-5 read priced as Batch D; the words and the path now match.
+import LogoMark from './LogoMark.astro';
 import { upcoming, dateParts, formatDate } from '../lib/content.ts';
 import { todayIn } from '../lib/events.mjs';
 import { scheduleWindow } from '../lib/event-window.mjs';
@@ -101,11 +102,20 @@ const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${datePa
          site ships). With nowrap, a label set that stops fitting shows up as a failed width probe
          instead of a silent re-wrap. -->
     <div class="flex flex-nowrap items-center gap-4">
+      <!-- MS45 (operator ToDo 37, ticked 2026-11-26, D503 §c; the 20px size and the build are the
+         2026-12-03 letter, S155, D549): the sphere stands BESIDE the name, never instead of it, because
+         `check:naming` requires the club's name on every surface a visitor navigates by. The mark is the
+         nav's own abbreviated figure (src/lib/logo.mjs -> NAV_MARK), not the favicon: the tab artifact has a
+         plate and a 16px-solved weight. The width it costs is measured, not asserted: `node design/nav-lockup.mjs
+         --no-build` prints the fitted row at 320/390/640/1240 and the mark's thinnest line in device px, and
+         `check:render` fails the row if the sum stops fitting (D100: the row is nowrap, so it overflows rather
+         than wraps). -->
       <a
         href="/"
-        class="flex-shrink-0 whitespace-nowrap py-2 font-body text-body text-ink"
+        class="flex flex-shrink-0 items-center gap-2 whitespace-nowrap py-2 font-body text-body text-ink"
         aria-label="Matheapolis, home"
       >
+        <LogoMark />
         Matheapolis
       </a>
       <div class="flex flex-nowrap items-center gap-4">

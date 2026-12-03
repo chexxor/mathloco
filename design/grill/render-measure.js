@@ -419,6 +419,31 @@
       const needed = leaves.reduce((a, l) => a + l.scrollWidth, 0) + gap * Math.max(0, leaves.length - 1);
       return { needed: +needed.toFixed(1), available: row.clientWidth, gap };
     })(),
+    // MS45 (S155): the identity anchor now carries the sphere beside the name. The row probe above already
+    // pays for it (scrollWidth is the anchor's own extent, mark included), but the mark has its own failure
+    // modes the row cannot see: it can be missing, it can be the wrong size, and it can be drawn so thin that
+    // its lines are sub-pixel (D119). One record, three numbers, checked by `check:render`.
+    mark: (() => {
+      const svg = navEl.querySelector('svg[data-logo="navMark"]');
+      if (!svg) return null;
+      const r = svg.getBoundingClientRect();
+      const vb = (svg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+      const scale = vb[2] ? r.width / vb[2] : 0;
+      const strokes = [...svg.querySelectorAll('circle,path,rect,line')]
+        .map((el) => getComputedStyle(el))
+        .filter((cs) => cs.stroke !== 'none')
+        .map((cs) => (parseFloat(cs.strokeWidth) || 0) * scale);
+      return {
+        w: +r.width.toFixed(1), h: +r.height.toFixed(1),
+        count: svg.querySelectorAll('circle,path,rect,line,polygon,polyline,ellipse').length,
+        // Named, in paint order: a count can be right while the figure is wrong (a mark that draws the far arc
+        // and loses the pole still has 7 shapes), and an abbreviation has to be distinguishable from a dropped
+        // line (D480: a shape quietly zipped to the wrong declaration reads as a fine logo and a loud probe).
+        slots: [...svg.querySelectorAll('circle,path,rect,line,polygon,polyline,ellipse')].map((el) => el.getAttribute('data-slot') || '').join(','),
+        floor: parseFloat(svg.getAttribute('data-mark-floor')) || null,
+        thinnestDevicePx: strokes.length ? +Math.min(...strokes).toFixed(3) : null,
+      };
+    })(),
   } : null;
 
   // drawn logos (D120): the club's logo is geometry, not bytes, so nothing but a measurement proves it
@@ -450,6 +475,11 @@
       const fc = cs.fill && cs.fill !== 'none' ? parse(cs.fill) : null;
       return {
         tag: el.tagName.toLowerCase(),
+        // WHICH shape this is, by name, not by position. A surface that draws an abbreviated figure (the 20px
+        // nav mark leaves the far equator arc out, src/lib/logo.mjs NAV_MARK) has a painted-shape list that is
+        // shorter than the table, so zipping painted shape #i to declaration #i mis-pairs every later shape and
+        // the gate then measures a right-angle mark against the ring's dash (D480's class, one surface smaller).
+        slot: el.getAttribute('data-slot') || null,
         stroke: cs.stroke, fill: cs.fill,
         strokePaints: cs.stroke !== 'none',   // is there a stroke at all — opacity and contrast are measured separately
         sw, swDevice: +(sw * (scale || 0)).toFixed(2),

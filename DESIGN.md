@@ -512,16 +512,30 @@ it freshness.
   contrast oracle allows, and never in the nav, where the row has no room for it — see the nav-fit arithmetic below.) It is the home path, and
   its `aria-label` carries the name. D100 rejected a 13px target, so do
   not shave the padding.
+- **The nav carries the sphere beside the name, never instead of it** (Operator ToDo 37, **S155**, **D549**). The mark is
+  `src/components/LogoMark.astro`, drawn from the same geometry table the hero draws from (`src/lib/logo.mjs`) — one table,
+  two renderers — filtered to `MARK_SLOTS` so the far half of the equator is **not drawn**, the same abbreviation the tab
+  ships (**D547**). At 20px the ink box is 117.4 viewBox units wide, so the hero's 1.3-unit stroke would land at 0.22 device
+  px and paint nothing a visitor can see (**D119**); `markStrokes()` solves the weight for the 1.0 device-px floor the way
+  the tab rows solve theirs (**D498**): ring and near equator 5.88 units → **1.002 device px**, meridians and right-angle
+  marks 6.33 → **1.078** @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build` (Linux native, Node 24.22.1,
+  Firefox, faces settled). `check:render` holds it to three numbers read out of the artifact rather than remembered here:
+  the painted box within ±1 of the declared 20, exactly 7 shapes (`ring, front, left, right, angleL, angleR, dot` — a count
+  is the only way to tell an abbreviation from a dropped line, **D480**), and the thinnest line at or above the floor the
+  markup itself declares (`data-mark-floor`). It costs **28px** of the row: the identity anchor measures 125px = 20 mark +
+  8 gap inside the anchor + 97 wordmark @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`. The 16px variant
+  was priced and refused: its thinnest line lands at **0.801 device px**, under the floor **D119** sets.
 - **The label set is the wordmark plus `Dates`, `Chat` and `Ways in`.** `Schedule` and `Members` were dropped on
   2026-11-02 (D117): the build then emitted `index.html`, `chat/index.html` and `404.html` only, and `public/` has
   no redirect rules, so those two labels were links to the 404 page — on `main` as well as here. A nav item requires
   a page, and each label now has one: the schedule page landed 2026-11-07, the join page 2026-11-13 (MS14). At the
-  320 floor the row **needs 257px** against a container that offers **276** — 19px of slack — and every number in it
-  is a measurement, not arithmetic: wordmark 97, `Dates` 36, `Chat` 29, `Ways in` 47, three 16px gaps
-  @measured 2026-11-14 by `node design/nav-fit.mjs --no-build` (Linux native, Firefox 159.0, faces settled, the same
-  needed-vs-available arithmetic `check:render` runs). Earlier lines here said **176px** (2026-11-03, when the wordmark
-  was `MPLS Math Club`) and **217px** (2026-11-07, two labels); both were true of the row that existed then and are
-  kept as history, not as a figure to quote. `--breakpoint-nav-narrow` (370px) and the narrow `text-micro` nav tier
+  320 floor the row **needs 262px** against a container that offers **276** — 14px of slack — and every number in it
+  is a measurement, not arithmetic: identity anchor 125 (20 mark + 8 gap + 97 wordmark), `Dates 5 Dec` 36, `Chat` 29,
+  `Join` 24, three 16px gaps @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build` (Linux native, Node 24.22.1,
+  Firefox 159.0, faces settled, the same needed-vs-available arithmetic `check:render` runs). Earlier lines here said
+  **176px** (2026-11-03, when the wordmark was `MPLS Math Club`), **217px** (2026-11-07, two labels) and **257px**
+  (2026-11-14, `Ways in` instead of `Join`); each was true of the row that existed then and is kept as history, not as a
+  figure to quote. `--breakpoint-nav-narrow` (370px) and the narrow `text-micro` nav tier
   went with the dead labels — a tier that fits everywhere is not a tier. An arbitrary `min-[…]:` / `max-[…]:` bracket
   in live markup is banned outright, because the gates read tokens and a bracket writes nothing to any token.
 - **A fourth label is paid for, not squeezed in.** `design/nav-fit.mjs` prices every candidate against the floor,
@@ -537,10 +551,11 @@ it freshness.
 - **The nav may carry the next date, subordinate to the label, and only where the row has room for it** (D311,
   2026-11-14). The chip is a `data-nav-date` span inside the same anchor, taken from the same
   `scheduleWindow(upcoming(), todayIn())` call the schedule page makes, `hidden xs:inline` (D329 lifted the tier from
-  `sm` to `--breakpoint-xs: 380px`) because the row carrying the chip needs **314px** and the 320 floor offers
-  **276** — 38px over — @measured 2026-11-15 by `node design/nav-fit.mjs --no-build`, while the shipped row without
-  it needs **257 of 276**; at 390 the row with the chip needs **306 of 346**, so the chip paints from 380 up and the
-  round-3 read's criterion 5 ("visible at 390px") is met @measured 2026-11-15 by `npm run check:render:dist`. A date in the
+  `sm` to `--breakpoint-xs: 380px`) because the row carrying it does not fit at the floor: at 320 the chip is hidden and
+  the row needs **262 of 276**, and the chip itself is 40px (the `Dates` anchor measures 36 without it, 76 with it)
+  @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`. At 390 the row with the chip needs **302 of 346**, so the
+  chip paints from 380 up and the round-3 read's criterion 5 ("visible at 390px") is met @measured 2026-12-03 by
+  `npm run check:render:dist`. A date in the
   nav is chrome, not a dated surface: `check:dated-surfaces` fails a chip whose date is not the first date
   `/dates` prints (the route moved from `/schedule` on 2026-11-16 under **D373**), and a chip when the page prints no date.
 - **One name per page** (D309, 2026-11-14): the nav label is the page's name, and the `<title>` stem, the exit-band
@@ -548,8 +563,8 @@ it freshness.
   prose ("When We Meet", "All 5 dates →") are counted and reported, not failed, because they do a different job.
 - **The site's floor is 320px** (D114, operator ruling 2026-11-02), and `check:render` refuses to run a
   default width set that has dropped 320. What sets the floor changed with D117: it used to be the nav
-  (3px of margin at 320); the nav clears the floor by 19px (needs 257, offered 276) @measured 2026-11-14 by
-  `node design/nav-fit.mjs --no-build`, and the binding constraint is the hero
+  (3px of margin at 320); the nav clears the floor by 14px (needs 262, offered 276) @measured 2026-12-03 by
+  `node design/nav-lockup.mjs --no-build`, and the binding constraint is the hero
   primary control, which measures 48px at 310 and wraps to 64px at 300 — breaking the control grammar.
   Below the floor the gate says so rather than hiding it. Ask for the sub-floor widths any time with
   `RENDER_WIDTHS=1240,640,390,375,360,320,310,300 node design/render-gate.mjs /`. The **default** set is

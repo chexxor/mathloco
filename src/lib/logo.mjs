@@ -309,3 +309,71 @@ for (const [ground, map] of Object.entries(LOGO_COLOURS)) {
   if (missing.length || extra.length)
     throw new Error(`logo: LOGO_COLOURS.${ground} is not keyed by LOGO_SLOTS — missing ${missing.join(',') || '(none)'}, not a slot ${extra.join(',') || '(none)'}. Slots: ${LOGO_SLOTS.join(', ')}`);
 }
+
+// ---------- the NAV MARK (MS45, S155, D549) ----------
+// The operator's 2026-11-26 ask (Operator ToDo 37, ticked 2026-11-26, D503 §c): the sphere BESIDE the name in
+// the nav, not instead of it - option 2 was refused while `check:naming` stands. The size, 20px, is the
+// operator's 2026-12-03 letter; the figure is the one the tab ships (row Q5, D547): the silhouette, the near
+// half of the equator, the two meridians, the two right-angle marks and the pole - and NOT the far half.
+// Two reasons the far arc is not drawn here, both measured: at 20px its `5 4` dash lands as 3.85/3.08 device
+// px, coarse enough to read as a broken line rather than as occlusion, and the operator has twice asked for
+// the dashed arc to go from the small renderings (2026-11-27, repeated 2026-12-02).
+//
+// WHY THE STROKES ARE NOT THE HERO'S. `sw` is in viewBox units; the mark's ink box is 117.36 units wide and
+// drawn at 20 device px, so a 1.3-unit stroke lands at 0.22 device px - a smudge with no measurable colour
+// identity (D119). The mark therefore draws the SAME shapes at a solved weight, exactly as the tab rows do
+// (D498): `k = floorPx / (minStroke * scale)`, so the thinnest line lands at exactly the floor. `design/
+// logo-tab.mjs`'s `weightFor` solves the identical equation for the tab; this is the same arithmetic on the
+// same table, in the file that owns the table, because `src/` cannot import a design instrument.
+export const MARK_SLOTS = LOGO_SLOTS.filter((s) => s !== 'rear');
+export const NAV_MARK = { size: 20, floorPx: 1.0, slots: MARK_SLOTS };
+// 6 stroked shapes + the filled pole. A mark missing one of them is a different figure, and `check:render`
+// counts it against this number rather than against the hero's 8.
+export const NAV_MARK_SHAPE_COUNT = MARK_SLOTS.filter((s) => s !== 'dot').length + 1;
+
+const pointPairs = (d) => {
+  const n = d.match(/-?\d+(\.\d+)?/g).map(Number);
+  const p = [];
+  for (let i = 0; i + 1 < n.length; i += 2) p.push([n[i], n[i + 1]]);
+  return p;
+};
+
+// The ink bounding box of the shapes a mark draws, padded by half its thickest stroke so nothing is clipped.
+export function markInkBox(slots = MARK_SLOTS) {
+  const pts = [];
+  for (const s of LOGO.shapes) {
+    if (!slots.includes(s.slot)) continue;
+    if (s.tag === 'circle') pts.push([s.cx - s.r, s.cy - s.r], [s.cx + s.r, s.cy + s.r]);
+    else pts.push(...pointPairs(s.d));
+  }
+  if (slots.includes('dot')) pts.push([LOGO.dot.cx - LOGO.dot.r, LOGO.dot.cy - LOGO.dot.r], [LOGO.dot.cx + LOGO.dot.r, LOGO.dot.cy + LOGO.dot.r]);
+  const strokes = LOGO.shapes.filter((s) => slots.includes(s.slot) && s.sw);
+  const pad = strokes.length ? Math.max(...strokes.map((s) => s.sw)) / 2 : 0;
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  return {
+    x: +(Math.min(...xs) - pad).toFixed(2), y: +(Math.min(...ys) - pad).toFixed(2),
+    w: +(Math.max(...xs) - Math.min(...xs) + 2 * pad).toFixed(2),
+    h: +(Math.max(...ys) - Math.min(...ys) + 2 * pad).toFixed(2),
+  };
+}
+
+// stroke-width in viewBox units for a mark drawn at `size` device px whose thinnest line reaches `floorPx`.
+// Solved, not remembered: if the table's `sw` changes, the mark's weight changes with it in the same commit.
+export function markStrokes(size = NAV_MARK.size, floorPx = NAV_MARK.floorPx, slots = MARK_SLOTS) {
+  const box = markInkBox(slots);
+  const scale = Math.min(size / box.w, size / box.h);
+  const strokes = LOGO.shapes.filter((s) => slots.includes(s.slot) && s.sw);
+  if (!strokes.length) throw new Error(`logo: mark slots ${slots.join(', ')} declare no stroke - a mark with no line has nothing to hold the ${floorPx} device px floor`);
+  const min = Math.min(...strokes.map((s) => s.sw));
+  const k = floorPx / (min * scale);
+  // Round UP, never to the nearest: 1.3 * 4.5176 = 5.8729 units, and a value rounded to 5.87 lands at 0.9995
+  // device px — under the floor by a rounding hair, which is exactly the "ON the bar is not OVER it" lesson of
+  // D546. Every solved weight is therefore checked against the floor here, at import, so a future change to
+  // `sw` or `size` cannot hand the browser a sub-pixel line and leave the gate to discover it.
+  const sw = Object.fromEntries(LOGO.shapes.map((s) => [s.slot, +Math.ceil(s.sw * k * 100) / 100]));
+  for (const s of strokes) {
+    if (sw[s.slot] * scale < floorPx)
+      throw new Error(`logo: mark slot "${s.slot}" solves to ${sw[s.slot]} viewBox units = ${(sw[s.slot] * scale).toFixed(4)} device px at ${size}px, under the ${floorPx} device px floor (D119) — the solver rounded below the floor it exists to hold`);
+  }
+  return { k: +k.toFixed(3), scale: +scale.toFixed(4), box, sw };
+}

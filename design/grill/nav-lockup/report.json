@@ -1,6 +1,6 @@
 {
   "instrument": "design/nav-lockup.mjs",
-  "measuredAt": "2026-11-28T01:32:51.631Z",
+  "measuredAt": "2026-12-03T03:17:25.747Z",
   "os": "Linux native (D131: the OS is named in every measurement)",
   "node": "v24.22.1",
   "browser": "Firefox (design/grill/dist-measure.mjs), faces settled before the row is measured",
@@ -17,56 +17,52 @@
     28,
     32
   ],
-  "markSource": "src/lib/logo.mjs through design/logo-tab.mjs — the hero drawing cropped to its ink box, plate and all of the tab tuning absent",
-  "inkBox": {
-    "x": 61.3,
-    "y": 19.24,
-    "w": 117.4,
-    "h": 117.46
+  "markSource": "src/lib/logo.mjs — LOGO.shapes filtered to MARK_SLOTS (the far equator arc is not drawn), weight solved by markStrokes() for each size",
+  "declared": {
+    "size": 20,
+    "floorPx": 1,
+    "slots": [
+      "ring",
+      "front",
+      "left",
+      "right",
+      "angleL",
+      "angleR",
+      "dot"
+    ]
   },
-  "thinnestLineUnits": 1.3,
-  "markStrokeDevicePx": {
-    "16": 0.18,
-    "20": 0.22,
-    "24": 0.27,
-    "28": 0.31,
-    "32": 0.35
-  },
-  "markStrokeAt1pxFloor": {
-    "16": {
-      "k": 5.647,
-      "thinnestDevicePx": 1,
-      "thickestDevicePx": 1.08
-    },
-    "20": {
-      "k": 4.518,
-      "thinnestDevicePx": 1,
-      "thickestDevicePx": 1.08
-    },
-    "24": {
-      "k": 3.765,
-      "thinnestDevicePx": 1,
-      "thickestDevicePx": 1.08
-    },
-    "28": {
-      "k": 3.227,
-      "thinnestDevicePx": 1,
-      "thickestDevicePx": 1.08
-    },
-    "32": {
-      "k": 2.824,
-      "thinnestDevicePx": 1,
-      "thickestDevicePx": 1.08
+  "shippedMark": {
+    "present": true,
+    "w": 20,
+    "h": 20,
+    "count": 7,
+    "slots": "ring,front,left,right,angleL,angleR,dot",
+    "floor": 1,
+    "strokeStats": {
+      "thinnest": 1.002,
+      "thickest": 1.078,
+      "scale": 0.1704
     }
   },
-  "thickestLineUnits": 1.4,
-  "floorNote": "D119: a stroke under 1 device px has no measurable colour identity. The tab rows solve a stroke floor for this reason; the nav has never been asked.",
   "rows": [
     {
       "width": 320,
       "available": 276,
       "gap": 16,
-      "nameWidth": "Matheapolis",
+      "nameWidth": 125,
+      "mark": {
+        "present": true,
+        "w": 20,
+        "h": 20,
+        "count": 7,
+        "slots": "ring,front,left,right,angleL,angleR,dot",
+        "floor": 1,
+        "strokeStats": {
+          "thinnest": 1.002,
+          "thickest": 1.078,
+          "scale": 0.1704
+        }
+      },
       "labels": [
         {
           "text": "Dates 5 Dec",
@@ -84,8 +80,21 @@
       "variants": [
         {
           "id": "C0",
-          "desc": "shipped: the name alone",
-          "mark": null,
+          "desc": "shipped: the sphere and the name in one anchor",
+          "mark": 20,
+          "thinnestPx": 1.002,
+          "thickestPx": null,
+          "needed": 262,
+          "available": 276,
+          "slack": 14,
+          "verdict": "fits by 14.0px"
+        },
+        {
+          "id": "C1",
+          "desc": "the same row with the sphere removed (the row before MS45)",
+          "mark": 0,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 234,
           "available": 276,
           "slack": 42,
@@ -95,51 +104,74 @@
           "id": "M16",
           "desc": "sphere 16px beside the name",
           "mark": 16,
+          "thinnestPx": 0.801,
+          "thickestPx": 0.863,
+          "needed": 258,
+          "available": 276,
+          "slack": 18,
+          "verdict": "fits by 18.0px"
+        },
+        {
+          "id": "M20",
+          "desc": "sphere 20px beside the name",
+          "mark": 20,
+          "thinnestPx": 1.002,
+          "thickestPx": 1.078,
+          "needed": 262,
+          "available": 276,
+          "slack": 14,
+          "verdict": "fits by 14.0px"
+        },
+        {
+          "id": "M24",
+          "desc": "sphere 24px beside the name",
+          "mark": 24,
+          "thinnestPx": 1.202,
+          "thickestPx": 1.294,
           "needed": 266,
           "available": 276,
           "slack": 10,
           "verdict": "fits by 10.0px"
         },
         {
-          "id": "M20",
-          "desc": "sphere 20px beside the name",
-          "mark": 20,
+          "id": "M28",
+          "desc": "sphere 28px beside the name",
+          "mark": 28,
+          "thinnestPx": 1.402,
+          "thickestPx": 1.51,
           "needed": 270,
           "available": 276,
           "slack": 6,
           "verdict": "fits by 6.0px"
         },
         {
-          "id": "M24",
-          "desc": "sphere 24px beside the name",
-          "mark": 24,
+          "id": "M32",
+          "desc": "sphere 32px beside the name",
+          "mark": 32,
+          "thinnestPx": 1.603,
+          "thickestPx": 1.725,
           "needed": 274,
           "available": 276,
           "slack": 2,
           "verdict": "fits by 2.0px"
         },
         {
-          "id": "M28",
-          "desc": "sphere 28px beside the name",
-          "mark": 28,
-          "needed": 278,
+          "id": "X20",
+          "desc": "sphere 20px, NO name (refused while check:naming stands)",
+          "mark": 20,
+          "thinnestPx": null,
+          "thickestPx": null,
+          "needed": 157,
           "available": 276,
-          "slack": -2,
-          "verdict": "OVERFLOWS by 2.0px"
-        },
-        {
-          "id": "M32",
-          "desc": "sphere 32px beside the name",
-          "mark": 32,
-          "needed": 282,
-          "available": 276,
-          "slack": -6,
-          "verdict": "OVERFLOWS by 6.0px"
+          "slack": 119,
+          "verdict": "fits by 119.0px"
         },
         {
           "id": "X24",
           "desc": "sphere 24px, NO name (refused while check:naming stands)",
           "mark": 24,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 161,
           "available": 276,
           "slack": 115,
@@ -149,6 +181,8 @@
           "id": "X32",
           "desc": "sphere 32px, NO name (refused while check:naming stands)",
           "mark": 32,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 169,
           "available": 276,
           "slack": 107,
@@ -164,7 +198,20 @@
       "width": 390,
       "available": 346,
       "gap": 16,
-      "nameWidth": "Matheapolis",
+      "nameWidth": 125,
+      "mark": {
+        "present": true,
+        "w": 20,
+        "h": 20,
+        "count": 7,
+        "slots": "ring,front,left,right,angleL,angleR,dot",
+        "floor": 1,
+        "strokeStats": {
+          "thinnest": 1.002,
+          "thickest": 1.078,
+          "scale": 0.1704
+        }
+      },
       "labels": [
         {
           "text": "Dates 5 Dec",
@@ -182,8 +229,21 @@
       "variants": [
         {
           "id": "C0",
-          "desc": "shipped: the name alone",
-          "mark": null,
+          "desc": "shipped: the sphere and the name in one anchor",
+          "mark": 20,
+          "thinnestPx": 1.002,
+          "thickestPx": null,
+          "needed": 302,
+          "available": 346,
+          "slack": 44,
+          "verdict": "fits by 44.0px"
+        },
+        {
+          "id": "C1",
+          "desc": "the same row with the sphere removed (the row before MS45)",
+          "mark": 0,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 274,
           "available": 346,
           "slack": 72,
@@ -193,51 +253,74 @@
           "id": "M16",
           "desc": "sphere 16px beside the name",
           "mark": 16,
+          "thinnestPx": 0.801,
+          "thickestPx": 0.863,
+          "needed": 298,
+          "available": 346,
+          "slack": 48,
+          "verdict": "fits by 48.0px"
+        },
+        {
+          "id": "M20",
+          "desc": "sphere 20px beside the name",
+          "mark": 20,
+          "thinnestPx": 1.002,
+          "thickestPx": 1.078,
+          "needed": 302,
+          "available": 346,
+          "slack": 44,
+          "verdict": "fits by 44.0px"
+        },
+        {
+          "id": "M24",
+          "desc": "sphere 24px beside the name",
+          "mark": 24,
+          "thinnestPx": 1.202,
+          "thickestPx": 1.294,
           "needed": 306,
           "available": 346,
           "slack": 40,
           "verdict": "fits by 40.0px"
         },
         {
-          "id": "M20",
-          "desc": "sphere 20px beside the name",
-          "mark": 20,
+          "id": "M28",
+          "desc": "sphere 28px beside the name",
+          "mark": 28,
+          "thinnestPx": 1.402,
+          "thickestPx": 1.51,
           "needed": 310,
           "available": 346,
           "slack": 36,
           "verdict": "fits by 36.0px"
         },
         {
-          "id": "M24",
-          "desc": "sphere 24px beside the name",
-          "mark": 24,
+          "id": "M32",
+          "desc": "sphere 32px beside the name",
+          "mark": 32,
+          "thinnestPx": 1.603,
+          "thickestPx": 1.725,
           "needed": 314,
           "available": 346,
           "slack": 32,
           "verdict": "fits by 32.0px"
         },
         {
-          "id": "M28",
-          "desc": "sphere 28px beside the name",
-          "mark": 28,
-          "needed": 318,
+          "id": "X20",
+          "desc": "sphere 20px, NO name (refused while check:naming stands)",
+          "mark": 20,
+          "thinnestPx": null,
+          "thickestPx": null,
+          "needed": 197,
           "available": 346,
-          "slack": 28,
-          "verdict": "fits by 28.0px"
-        },
-        {
-          "id": "M32",
-          "desc": "sphere 32px beside the name",
-          "mark": 32,
-          "needed": 322,
-          "available": 346,
-          "slack": 24,
-          "verdict": "fits by 24.0px"
+          "slack": 149,
+          "verdict": "fits by 149.0px"
         },
         {
           "id": "X24",
           "desc": "sphere 24px, NO name (refused while check:naming stands)",
           "mark": 24,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 201,
           "available": 346,
           "slack": 145,
@@ -247,6 +330,8 @@
           "id": "X32",
           "desc": "sphere 32px, NO name (refused while check:naming stands)",
           "mark": 32,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 209,
           "available": 346,
           "slack": 137,
@@ -262,7 +347,20 @@
       "width": 640,
       "available": 580,
       "gap": 16,
-      "nameWidth": "Matheapolis",
+      "nameWidth": 125,
+      "mark": {
+        "present": true,
+        "w": 20,
+        "h": 20,
+        "count": 7,
+        "slots": "ring,front,left,right,angleL,angleR,dot",
+        "floor": 1,
+        "strokeStats": {
+          "thinnest": 1.002,
+          "thickest": 1.078,
+          "scale": 0.1704
+        }
+      },
       "labels": [
         {
           "text": "Dates 5 Dec",
@@ -280,8 +378,21 @@
       "variants": [
         {
           "id": "C0",
-          "desc": "shipped: the name alone",
-          "mark": null,
+          "desc": "shipped: the sphere and the name in one anchor",
+          "mark": 20,
+          "thinnestPx": 1.002,
+          "thickestPx": null,
+          "needed": 302,
+          "available": 580,
+          "slack": 278,
+          "verdict": "fits by 278.0px"
+        },
+        {
+          "id": "C1",
+          "desc": "the same row with the sphere removed (the row before MS45)",
+          "mark": 0,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 274,
           "available": 580,
           "slack": 306,
@@ -291,51 +402,74 @@
           "id": "M16",
           "desc": "sphere 16px beside the name",
           "mark": 16,
+          "thinnestPx": 0.801,
+          "thickestPx": 0.863,
+          "needed": 298,
+          "available": 580,
+          "slack": 282,
+          "verdict": "fits by 282.0px"
+        },
+        {
+          "id": "M20",
+          "desc": "sphere 20px beside the name",
+          "mark": 20,
+          "thinnestPx": 1.002,
+          "thickestPx": 1.078,
+          "needed": 302,
+          "available": 580,
+          "slack": 278,
+          "verdict": "fits by 278.0px"
+        },
+        {
+          "id": "M24",
+          "desc": "sphere 24px beside the name",
+          "mark": 24,
+          "thinnestPx": 1.202,
+          "thickestPx": 1.294,
           "needed": 306,
           "available": 580,
           "slack": 274,
           "verdict": "fits by 274.0px"
         },
         {
-          "id": "M20",
-          "desc": "sphere 20px beside the name",
-          "mark": 20,
+          "id": "M28",
+          "desc": "sphere 28px beside the name",
+          "mark": 28,
+          "thinnestPx": 1.402,
+          "thickestPx": 1.51,
           "needed": 310,
           "available": 580,
           "slack": 270,
           "verdict": "fits by 270.0px"
         },
         {
-          "id": "M24",
-          "desc": "sphere 24px beside the name",
-          "mark": 24,
+          "id": "M32",
+          "desc": "sphere 32px beside the name",
+          "mark": 32,
+          "thinnestPx": 1.603,
+          "thickestPx": 1.725,
           "needed": 314,
           "available": 580,
           "slack": 266,
           "verdict": "fits by 266.0px"
         },
         {
-          "id": "M28",
-          "desc": "sphere 28px beside the name",
-          "mark": 28,
-          "needed": 318,
+          "id": "X20",
+          "desc": "sphere 20px, NO name (refused while check:naming stands)",
+          "mark": 20,
+          "thinnestPx": null,
+          "thickestPx": null,
+          "needed": 197,
           "available": 580,
-          "slack": 262,
-          "verdict": "fits by 262.0px"
-        },
-        {
-          "id": "M32",
-          "desc": "sphere 32px beside the name",
-          "mark": 32,
-          "needed": 322,
-          "available": 580,
-          "slack": 258,
-          "verdict": "fits by 258.0px"
+          "slack": 383,
+          "verdict": "fits by 383.0px"
         },
         {
           "id": "X24",
           "desc": "sphere 24px, NO name (refused while check:naming stands)",
           "mark": 24,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 201,
           "available": 580,
           "slack": 379,
@@ -345,6 +479,8 @@
           "id": "X32",
           "desc": "sphere 32px, NO name (refused while check:naming stands)",
           "mark": 32,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 209,
           "available": 580,
           "slack": 371,
@@ -360,7 +496,20 @@
       "width": 1240,
       "available": 1164,
       "gap": 16,
-      "nameWidth": "Matheapolis",
+      "nameWidth": 125,
+      "mark": {
+        "present": true,
+        "w": 20,
+        "h": 20,
+        "count": 7,
+        "slots": "ring,front,left,right,angleL,angleR,dot",
+        "floor": 1,
+        "strokeStats": {
+          "thinnest": 1.002,
+          "thickest": 1.078,
+          "scale": 0.1704
+        }
+      },
       "labels": [
         {
           "text": "Dates 5 Dec",
@@ -378,8 +527,21 @@
       "variants": [
         {
           "id": "C0",
-          "desc": "shipped: the name alone",
-          "mark": null,
+          "desc": "shipped: the sphere and the name in one anchor",
+          "mark": 20,
+          "thinnestPx": 1.002,
+          "thickestPx": null,
+          "needed": 302,
+          "available": 1164,
+          "slack": 862,
+          "verdict": "fits by 862.0px"
+        },
+        {
+          "id": "C1",
+          "desc": "the same row with the sphere removed (the row before MS45)",
+          "mark": 0,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 274,
           "available": 1164,
           "slack": 890,
@@ -389,51 +551,74 @@
           "id": "M16",
           "desc": "sphere 16px beside the name",
           "mark": 16,
+          "thinnestPx": 0.801,
+          "thickestPx": 0.863,
+          "needed": 298,
+          "available": 1164,
+          "slack": 866,
+          "verdict": "fits by 866.0px"
+        },
+        {
+          "id": "M20",
+          "desc": "sphere 20px beside the name",
+          "mark": 20,
+          "thinnestPx": 1.002,
+          "thickestPx": 1.078,
+          "needed": 302,
+          "available": 1164,
+          "slack": 862,
+          "verdict": "fits by 862.0px"
+        },
+        {
+          "id": "M24",
+          "desc": "sphere 24px beside the name",
+          "mark": 24,
+          "thinnestPx": 1.202,
+          "thickestPx": 1.294,
           "needed": 306,
           "available": 1164,
           "slack": 858,
           "verdict": "fits by 858.0px"
         },
         {
-          "id": "M20",
-          "desc": "sphere 20px beside the name",
-          "mark": 20,
+          "id": "M28",
+          "desc": "sphere 28px beside the name",
+          "mark": 28,
+          "thinnestPx": 1.402,
+          "thickestPx": 1.51,
           "needed": 310,
           "available": 1164,
           "slack": 854,
           "verdict": "fits by 854.0px"
         },
         {
-          "id": "M24",
-          "desc": "sphere 24px beside the name",
-          "mark": 24,
+          "id": "M32",
+          "desc": "sphere 32px beside the name",
+          "mark": 32,
+          "thinnestPx": 1.603,
+          "thickestPx": 1.725,
           "needed": 314,
           "available": 1164,
           "slack": 850,
           "verdict": "fits by 850.0px"
         },
         {
-          "id": "M28",
-          "desc": "sphere 28px beside the name",
-          "mark": 28,
-          "needed": 318,
+          "id": "X20",
+          "desc": "sphere 20px, NO name (refused while check:naming stands)",
+          "mark": 20,
+          "thinnestPx": null,
+          "thickestPx": null,
+          "needed": 197,
           "available": 1164,
-          "slack": 846,
-          "verdict": "fits by 846.0px"
-        },
-        {
-          "id": "M32",
-          "desc": "sphere 32px beside the name",
-          "mark": 32,
-          "needed": 322,
-          "available": 1164,
-          "slack": 842,
-          "verdict": "fits by 842.0px"
+          "slack": 967,
+          "verdict": "fits by 967.0px"
         },
         {
           "id": "X24",
           "desc": "sphere 24px, NO name (refused while check:naming stands)",
           "mark": 24,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 201,
           "available": 1164,
           "slack": 963,
@@ -443,6 +628,8 @@
           "id": "X32",
           "desc": "sphere 32px, NO name (refused while check:naming stands)",
           "mark": 32,
+          "thinnestPx": null,
+          "thickestPx": null,
           "needed": 209,
           "available": 1164,
           "slack": 955,

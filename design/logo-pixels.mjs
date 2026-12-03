@@ -24,15 +24,19 @@ const argv = process.argv.slice(2);
 // this probe's output gets piped into head a lot; a closed pipe is not a crash
 process.stdout.on('error', () => process.exit(0));
 const flag = (name, def) => { const i = argv.indexOf(`--${name}`); return i === -1 ? def : argv[i + 1] ?? def; };
-const positional = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--crop' && argv[i - 1] !== '--zoom');
-const [shot, jsonFile, idxArg = '0'] = positional;
+const positional = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--crop' && argv[i - 1] !== '--zoom' && argv[i - 1] !== '--name');
+const [shot, jsonFile, sel = 'hero'] = positional;
+const idxArg = flag('index', '0');
 const cropOut = argv.includes('--crop') ? flag('crop') : null;
 const JSONOUT = argv.includes('--json');
 const zoom = Math.max(1, Number(flag('zoom', 3)));
 if (!shot || !jsonFile) { console.error('usage: node logo-pixels.mjs <shot.png> <render-json> [markIndex] [--crop out.png] [--zoom 3]'); process.exit(2); }
 const j = JSON.parse(readFileSync(jsonFile, 'utf8'));
-const m = j.marks[Number(idxArg)];
-if (!m) { console.error(`${jsonFile} reports no measured logo`); process.exit(1); }
+const marks = j.marks || [];
+// By name, not by position: the page now carries a hero AND a nav mark, and DOM order puts the nav first
+// (MS45). A probe reading index 0 would cluster the pixels of a 20px abbreviation and call it the logo.
+const m = marks.find((x) => x.name === sel) ?? marks[Number(idxArg)];
+if (!m) { console.error(`${jsonFile} reports no measured logo named "${sel}" (measured: ${marks.map((x) => x.name || '(unnamed)').join(', ') || 'none'} or index ${idxArg})`); process.exit(1); }
 
 const img = await sharp(shot).raw().toBuffer({ resolveWithObject: true });
 const { width, height, channels } = img.info;

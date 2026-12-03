@@ -54,7 +54,18 @@
 import { execFileSync, execFile } from 'node:child_process';
 import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LOGO, LOGO_SHAPE_COUNT } from '../src/lib/logo.mjs';
+import { LOGO, LOGO_SLOTS, LOGO_SHAPE_COUNT, NAV_MARK, NAV_MARK_SHAPE_COUNT, MARK_SLOTS } from '../src/lib/logo.mjs';
+
+// What a drawn figure must contain is a property of the SURFACE, not of the logo (MS45, S155). The hero draws
+// the whole table; the nav mark draws the abbreviation the tab ships too — the same shapes minus the far half
+// of the equator, at 20px with the strokes solved to a device-px floor (src/lib/logo.mjs NAV_MARK). One count
+// for every `data-logo` drawing would either fail the mark or excuse a hero that lost a shape, so the gate
+// reads each surface's own declaration. A surface not named here is held to the whole figure: the safe default
+// is "draw everything", so shortening a drawing is a decision written in this file, not a gate that stops
+// looking.
+const SURFACE = {
+  navMark: { slots: MARK_SLOTS, count: NAV_MARK_SHAPE_COUNT, size: NAV_MARK.size, floor: NAV_MARK.floorPx, why: 'src/lib/logo.mjs NAV_MARK (MS45, S155)' },
+};
 import { BARS } from './grill/okcolor.mjs';
 import { servedRoutes, pageFile } from './emitted-routes.mjs';
 
@@ -444,6 +455,20 @@ for (const route of routes) {
       }
       const small = j.nav.links.filter((l) => l.h < 32);
       if (small.length) fails.push(`${at}: ${small.length} nav target(s) under 32px tall (${small.map((l) => l.h).join(', ')}) — the accepted shape pads to 32 (D100 rejected the 13px summary target)`);
+      // 4e. the nav mark (MS45, S155, D549): present, at the size the row was priced for, and drawn at a weight
+      //     a pixel can resolve. D100 made the row a width probe; putting art in it makes the row's geometry and
+      //     the art's legibility two separate failures — a 20px mark with a 0.4px line fits the row and paints
+      //     nothing a visitor can see.
+      if (!j.nav.mark) fails.push(`${at}: the nav's identity anchor carries no logo mark — MS45 put the ${NAV_MARK.size}px sphere beside the name, and the fit rule above is priced against a row that has it`);
+      else {
+        if (Math.abs(j.nav.mark.w - NAV_MARK.size) > 1 || Math.abs(j.nav.mark.h - NAV_MARK.size) > 1)
+          fails.push(`${at}: nav mark measures ${j.nav.mark.w}x${j.nav.mark.h}, declared at ${NAV_MARK.size}x${NAV_MARK.size} (${SURFACE.navMark.why}) — the row's width was priced for the declared size`);
+        if (j.nav.mark.count !== NAV_MARK_SHAPE_COUNT)
+          fails.push(`${at}: nav mark draws ${j.nav.mark.count} shapes, the nav figure declares ${NAV_MARK_SHAPE_COUNT} (${MARK_SLOTS.join(', ')}) — the far equator arc is left out on purpose, so a shape count is the only way to tell an abbreviation from a dropped line`);
+        if (j.nav.mark.thinnestDevicePx === null) fails.push(`${at}: nav mark paints no stroke at all — a mark with no line is a dot, not the club's sphere`);
+        else if (j.nav.mark.thinnestDevicePx < NAV_MARK.floorPx)
+          fails.push(`${at}: nav mark's thinnest line lands at ${j.nav.mark.thinnestDevicePx} device px at ${j.nav.mark.w}x${j.nav.mark.h}, under the ${NAV_MARK.floorPx}px floor the mark declares (D119: a sub-pixel line has no measurable colour identity)`);
+      }
     } else {
       fails.push(`${at}: no <nav> in the page at all — the D100 width probe cannot run`);
     }
@@ -488,14 +513,29 @@ for (const route of routes) {
     if (declared !== reported) {
       fails.push(`${at}: the page's markup declares ${declared} drawing(s) with data-logo and the probe reported ${reported} — the probe and this gate disagree about the record shape (D487 deliberately kept the probe-side key "marks" for logo-geometry, logo-pixels and rounds 17/21/22), so every mark check below measured nothing`);
     }
-    if (route === '/' && !(j.marks || []).length) {
+    if (route === '/' && !(j.marks || []).some((x) => x.name === 'hero')) {
       fails.push(`${at}: the landing page draws no logo at all — the hero column's graphic IS the club's logo (D120); an empty column is a defect, not a blank`);
     }
     for (const m of j.marks || []) {
       const at2 = `${at} logo "${m.name}"`;
-      if (m.count !== LOGO_SHAPE_COUNT) fails.push(`${at2}: ${m.count} shape(s) in the document, the geometry table has ${LOGO_SHAPE_COUNT} — an <svg> drops children whose subtree it treats as foreign content, without a word (D118 lesson 1)`);
+      // WHICH figure this drawing is supposed to be is the surface's declaration, not one number for every
+      // `data-logo` in the tree (MS45, S155). The hero paints the whole table; the nav mark paints the
+      // abbreviation the tab ships too. A shared count would either fail the mark or excuse a hero that lost a
+      // shape, and a shape zipped to the wrong declaration by position is D480 wearing a logo costume.
+      const surf = SURFACE[m.name];
+      const wantSlots = surf ? surf.slots : LOGO_SLOTS;
+      const wantCount = surf ? surf.count : LOGO_SHAPE_COUNT;
+      if (m.count !== wantCount) fails.push(`${at2}: ${m.count} shape(s) in the document, ${surf ? `the nav figure declares ${wantCount} (${wantSlots.join(', ')} — the far equator arc is left out of the mark on purpose, so the count is the only way to tell an abbreviation from a dropped line)` : `the geometry table has ${wantCount}`} — an <svg> drops children whose subtree it treats as foreign content, without a word (D118 lesson 1)`);
+      const drawn = m.shapes.map((s) => s.slot).filter(Boolean);
+      if (drawn.length === m.count && (drawn.join(',') !== wantSlots.join(','))) {
+        const missing = wantSlots.filter((x) => !drawn.includes(x));
+        const extra = drawn.filter((x) => !wantSlots.includes(x));
+        fails.push(`${at2}: draws [${drawn.join(', ')}] where this surface's figure names [${wantSlots.join(', ')}] — ${missing.length ? `missing ${missing.join(', ')}` : ''}${missing.length && extra.length ? '; ' : ''}${extra.length ? `extra ${extra.join(', ')}` : ''} (${surf ? surf.why : 'src/lib/logo.mjs LOGO_SLOTS'})`);
+      }
       if (m.wantRatio && Math.abs(m.ratio - m.wantRatio) > 0.02 * m.wantRatio) fails.push(`${at2}: box is ${m.w}x${m.h} (ratio ${m.ratio}) but the viewBox says ${m.wantRatio} — an inline <svg> that loses its intrinsic ratio falls back to 300x150`);
-      if (m.w < 40 || m.h < 20) fails.push(`${at2}: box is ${m.w}x${m.h} — the logo collapsed instead of scaling to its column`);
+      if (surf) {
+        if (Math.abs(m.w - surf.size) > 1 || Math.abs(m.h - surf.size) > 1) fails.push(`${at2}: box is ${m.w}x${m.h}, declared at ${surf.size}x${surf.size} (${surf.why}) — the nav row's width is priced for the declared size, so a mark that grows or collapses is a layout finding as well as a drawing one`);
+      } else if (m.w < 40 || m.h < 20) fails.push(`${at2}: box is ${m.w}x${m.h} — the logo collapsed instead of scaling to its column`);
       if (m.role === 'img' && !m.label) fails.push(`${at2}: role="img" with no accessible name — it announces nothing`);
       if (!m.role && !m.hidden) fails.push(`${at2}: visible with no role and no aria-hidden — name it or hide it (the hero's old photo invented "Math Study Group Session", D120)`);
       for (const [i, s] of m.shapes.entries()) {
@@ -516,12 +556,29 @@ for (const route of routes) {
         // (src/lib/logo.mjs, operator ruling 2026-11-02). Two silent failures are possible: a renderer that
         // drops stroke-dasharray, and a drawn scale so small the dashes fuse back into one line — either turns the
         // sphere back into a disc without changing the shape count or a single contrast number.
-        const want = LOGO.shapes[i]?.dash;
-        if (want && (!s.dash || s.dash === 'none')) fails.push(`${at2}: shape ${i} declares dash "${want}" but paints dash "${s.dash}" — the far half of the equator is no longer denoted differently from the near half, so the logo reads as a disc`);
-        if (!want && s.dash && s.dash !== 'none') fails.push(`${at2}: shape ${i} paints dash "${s.dash}" but the geometry table declares none — an undeclared dash on the near half would hide the side of the sphere the viewer is standing on`);
+        // Keyed by SLOT, not by index: an abbreviated surface has fewer painted shapes than the table, so
+        // `LOGO.shapes[i]` pairs the mark's pole with the far arc's dash and measures a rule against a shape it
+        // never named (D480).
+        const decl = LOGO.shapes.find((x) => x.slot === s.slot) ?? LOGO.shapes[i];
+        const want = decl?.dash;
+        const who = s.slot ?? `shape ${i}`;
+        if (want && (!s.dash || s.dash === 'none')) fails.push(`${at2}: ${who} declares dash "${want}" but paints dash "${s.dash}" — the far half of the equator is no longer denoted differently from the near half, so the logo reads as a disc`);
+        if (!want && s.dash && s.dash !== 'none') fails.push(`${at2}: ${who} paints dash "${s.dash}" but the geometry table declares none — an undeclared dash on the near half would hide the side of the sphere the viewer is standing on`);
         if (want && Array.isArray(s.dashDevice)) {
           const [on, off] = s.dashDevice;
-          if (on < 1.5 || (off ?? 0) < 1.5) fails.push(`${at2}: shape ${i}'s dash lands at ${on}px on / ${off}px off at scale ${m.scale} — under 1.5px the pattern fuses into a solid line (D119's floor, applied to the gap as well as the line)`);
+          if (on < 1.5 || (off ?? 0) < 1.5) fails.push(`${at2}: ${who}'s dash lands at ${on}px on / ${off}px off at scale ${m.scale} — under 1.5px the pattern fuses into a solid line (D119's floor, applied to the gap as well as the line)`);
+        }
+      }
+      // The mark's own legibility rule (MS45, S155): a 20px drawing is a different machine from a 276px one,
+      // and it declares its floor in the markup (`data-mark-floor`) so the gate reads the number from the thing
+      // it describes instead of remembering it (D119, and the same "read it out of the artifact" rule round 8
+      // applied to the type ramp).
+      if (surf?.floor) {
+        const lines = m.shapes.filter((s) => s.strokePaints && s.sw > 0);
+        if (!lines.length) fails.push(`${at2}: declares a ${surf.floor} device px line floor and paints no stroke at all — a filled dot with no lines is not the club's sphere`);
+        else {
+          const thinnest = Math.min(...lines.map((s) => s.swDevice));
+          if (thinnest < surf.floor) fails.push(`${at2}: thinnest line lands at ${thinnest} device px on a ${m.w}x${m.h} box, under the ${surf.floor}px floor the figure declares (${surf.why}, D119)`);
         }
       }
     }
@@ -548,7 +605,7 @@ for (const route of routes) {
     }
     for (const s of j.shadows) console.log(`   shdw  ${s.shadow.slice(0, 70)}  ${(s.cls || '').slice(0, 40)}`);
     for (const m of j.marks || []) {
-      console.log(`   logo  ${m.name} ${m.w}x${m.h} at ${m.x},${m.y} (viewBox ${m.vbW}x${m.vbH}, scale ${m.scale}, shapes ${m.count}/${LOGO_SHAPE_COUNT}, ratio ${m.ratio} vs ${m.wantRatio}) role="${m.role}" ${JSON.stringify(m.label)}`);
+      console.log(`   logo  ${m.name} ${m.w}x${m.h} at ${m.x},${m.y} (viewBox ${m.vbW}x${m.vbH}, scale ${m.scale}, shapes ${m.count}/${SURFACE[m.name] ? SURFACE[m.name].count : LOGO_SHAPE_COUNT}, ratio ${m.ratio} vs ${m.wantRatio}) role="${m.role}" ${JSON.stringify(m.label)}`);
       for (const s of m.shapes.filter((x) => x.dash && x.dash !== 'none')) console.log(`         dashed: <${s.tag}> declared "${s.dash}" units -> ${s.dashDevice} px on screen`);
       for (const s of m.shapes) console.log(`         ${s.tag.padEnd(6)} ${s.strokePaints === false ? 'no stroke  (fill only)'.padEnd(21) : `${String(s.sw).padStart(4)}u = ${String(s.swDevice).padStart(5)}px`.padEnd(21)}  stroke ${String(s.strokeContrast).padStart(6)} fill ${String(s.fillContrast).padStart(6)}  ${(s.stroke !== 'none' ? s.stroke : s.fill).padEnd(24)} ${s.cls.slice(0, 24)}`);
     }

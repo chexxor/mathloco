@@ -1,0 +1,61 @@
+---
+// LogoMark.astro — the club's sphere at NAV size (MS45, S155, D549).
+//
+// WHY THIS EXISTS AND WHY IT IS NOT THE FAVICON. `public/favicon.svg` is a tab artifact with its own plate,
+// its own ground and a weight solved for a 16px slot (D498). The nav mark is the hero's drawing, so it comes
+// from the same shape table the hero paints (src/lib/logo.mjs) — one table, two renderers, exactly as the
+// share-card composer already does. The operator's tick (ToDo 37, 2026-11-26, D503 §c) chose the sphere
+// BESIDE the name and refused the sphere INSTEAD of it while `check:naming` stands; the 20px size is their
+// 2026-12-03 letter.
+//
+// WHY THE STROKES ARE NOT THE HERO'S. `sw` is in viewBox units. The mark's ink box is 117.4 units wide;
+// drawn at 20 device px a 1.3-unit stroke lands at 0.22 device px, and a sub-pixel line has no measurable
+// colour identity (D119). `markStrokes()` solves the weight for the 1.0 device px floor the same way the tab
+// rows solve theirs (D498), from the table rather than from a remembered number: change `sw`, and the mark's
+// weight changes in the same commit.
+//
+// WHY THE FAR ARC IS NOT DRAWN. At this size its `5 4` dash lands at 3.85/3.08 device px — coarse enough to
+// read as a broken line instead of occlusion — and the operator has twice asked for the dashed arc to go from
+// the small renderings (2026-11-27, repeated 2026-12-02). The mark is the same abbreviated figure the tab
+// ships (row Q5, D547).
+//
+// The class strings are LITERAL, not computed: Tailwind generates CSS only for classes it sees in source, so
+// a computed name paints nothing (D110). The assertion below is the build-time half of the coupling;
+// `npm run check:render` is the painted half.
+import { LOGO, LOGO_COLOURS, NAV_MARK, MARK_SLOTS, markStrokes } from '../lib/logo.mjs';
+
+const STROKE_CLASS: Record<string, string> = {
+  ring: 'stroke-gold', front: 'stroke-gold',
+  left: 'stroke-accent', right: 'stroke-path-calendar',
+  angleL: 'stroke-accent-strong', angleR: 'stroke-accent-strong',
+};
+const FILL_CLASS: Record<string, string> = { dot: 'fill-path-mobilizon' };
+
+for (const slot of MARK_SLOTS) {
+  if (slot === 'dot') continue;
+  const want = `stroke-${LOGO_COLOURS.paper[slot]}`;
+  if (STROKE_CLASS[slot] !== want)
+    throw new Error(`LogoMark.astro paints slot "${slot}" with ${STROKE_CLASS[slot] ?? '(nothing)'} but LOGO_COLOURS.paper names ${want} — the nav mark drifted from the ratified colour table (D483, D546)`);
+}
+const wantDot = `fill-${LOGO_COLOURS.paper[LOGO.dot.slot]}`;
+if (FILL_CLASS[LOGO.dot.slot] !== wantDot)
+  throw new Error(`LogoMark.astro paints the pole with ${FILL_CLASS[LOGO.dot.slot] ?? '(nothing)'} but LOGO_COLOURS.paper names ${wantDot}`);
+if (MARK_SLOTS.includes('rear'))
+  throw new Error('LogoMark.astro draws the far half of the equator; the nav mark is the abbreviated figure (S155, D549)');
+
+const m = markStrokes(NAV_MARK.size, NAV_MARK.floorPx);
+---
+<svg
+  data-logo="navMark"
+  width={NAV_MARK.size}
+  height={NAV_MARK.size}
+  viewBox={`${m.box.x} ${m.box.y} ${m.box.w} ${m.box.h}`}
+  class="flex-shrink-0"
+  aria-hidden="true"
+  data-mark-floor={NAV_MARK.floorPx}
+>
+  {LOGO.shapes.filter((s) => MARK_SLOTS.includes(s.slot)).map((s) => (s.tag === 'circle'
+    ? <circle data-slot={s.slot} cx={s.cx} cy={s.cy} r={s.r} stroke-width={m.sw[s.slot]} class={`fill-none ${STROKE_CLASS[s.slot]}`} />
+    : <path data-slot={s.slot} d={s.d} stroke-width={m.sw[s.slot]} class={`fill-none ${STROKE_CLASS[s.slot]}`} />))}
+  <circle data-slot="dot" cx={LOGO.dot.cx} cy={LOGO.dot.cy} r={LOGO.dot.r} class={`stroke-none ${FILL_CLASS[LOGO.dot.slot]}`} />
+</svg>

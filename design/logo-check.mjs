@@ -104,7 +104,10 @@ for (const w of WIDTHS) {
   for (const probe of PROBES) {
     console.log(`\n=== ${probe} @ ${w} (${shot}, ${rep})`);
     try {
-      process.stdout.write(execFileSync(process.execPath, [probe, shot, rep], { encoding: 'utf8' }));
+      // `--name hero`: the built page now carries two drawings, and the nav mark comes first in DOM order.
+      // Asking for the hero by name is what keeps this gate measuring the logo rather than the 20px mark
+      // (MS45, S155).
+      process.stdout.write(execFileSync(process.execPath, [probe, shot, rep, '--name', 'hero'], { encoding: 'utf8' }));
     } catch (e) {
       process.stdout.write(e.stdout ?? '');
       failed.push(`${probe} @ ${w}`);

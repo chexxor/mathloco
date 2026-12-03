@@ -69,6 +69,21 @@ const seedExit = (h, mark = MARK_16) => {
   return h.replace(CLUSTER_OPEN, (open) => SPRITE + open).replace(CLUSTER_NOTE, (p) => p + anchor);
 };
 
+// The control: the page as shipped. Plantings only prove a gate can go RED; they say nothing about whether it
+// is right about a GREEN page. If the shipped nav mark or hero logo already fails, this run says so before
+// spending a firefox per planting.
+let controlOut = '';
+try {
+  controlOut = execFileSync(process.execPath, ['design/render-gate.mjs', '/', '--no-build'], { encoding: 'utf8', env: { ...process.env, RENDER_WIDTHS: '1240' } });
+} catch (e) {
+  const hits = `${e.stdout ?? ''}${e.stderr ?? ''}`.split('\n').filter((l) => l.startsWith('FAIL'));
+  console.error(`SELFTEST CONTROL: FAIL — the UNmutated page already fails check:render (${hits.length} finding(s)); a selftest run on a broken page measures nothing:`);
+  for (const l of hits) console.error(`  - ${l.slice(0, 160)}`);
+  process.exit(1);
+}
+const markLine = controlOut.split('\n').find((l) => l.includes('navMark'));
+console.log(`selftest control: the shipped page is clean; nav mark line: ${markLine ? markLine.trim() : '(no navMark drawing measured — the mark rule has no surface)'}`);
+
 // Optional case-name substrings as arguments run a subset — each case is a firefox run, so iterating on
 // one case should not cost five.
 const only = process.argv.slice(2);
@@ -88,6 +103,11 @@ const arcs = LOGO.shapes.filter((s) => s.role === 'sphere' && s.tag === 'path');
 const dashed = LOGO.shapes.find((s) => s.dash);
 const solidArc = LOGO.shapes.find((s) => s.role === 'sphere' && s.tag === 'path' && !s.dash);
 const swStroke = LOGO.shapes.find((s) => s.sw);
+// The nav mark (MS45, S155, D549): the figure, its declared size and its solved strokes, taken from the same
+// table the component draws from, so a retuned `sw` or a resized NAV_MARK moves these plantings with it.
+import { NAV_MARK, MARK_SLOTS, markStrokes } from '../src/lib/logo.mjs';
+const MK = markStrokes(NAV_MARK.size, NAV_MARK.floorPx, MARK_SLOTS);
+if (!MK.sw.ring) { console.error('the mark solver returned no stroke for the ring — the nav-mark plantings have nothing to mutate'); process.exit(1); }
 if (!arcs.length || !dashed || !solidArc || !swStroke) { console.error('the geometry table no longer has the shapes these cases expect — re-read src/lib/logo.mjs'); process.exit(1); }
 // Re-anchored 2026-11-15 (D316): the "painted into the ground" case used to match the literal string
 // `class="fill-none stroke-gold"`, and the palette round renamed the logo's paint roles (the sphere now paints
@@ -150,6 +170,13 @@ const cases = [
   ['meeting point given a real stroke under 1px', (h) => h.replace(
     new RegExp(`(<circle cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}") class="stroke-none `),
     (m, el) => `${el} stroke="#101014" stroke-width="0.3" class="`), /stroke lands at [\d.]+px on screen/],
+  // 5c-5f. the NAV mark (MS45, S155, D549). The 20px sphere in the identity anchor is a separate machine from
+  //   the hero: its own shape count, its own declared box and its own line floor, all held by render-gate 4e
+  //   and the per-surface branch of rule 7. Each of the four failures a nav mark can have is planted here.
+  ['nav mark deleted from the identity anchor', (h) => h.replace(/<svg data-logo="navMark"[\s\S]*?<\/svg>/, ''), /identity anchor carries no logo mark/],
+  ['nav mark grown past its declared box', (h) => h.replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, 'data-logo="navMark" width="40" height="40"'), /nav mark measures 40x40, declared at 20x20/],
+  ['nav mark stroke solved below its floor', (h) => h.replace(`stroke-width="${MK.sw.ring}"`, 'stroke-width="5.01"'), /nav mark's thinnest line lands at [\d.]+ device px/],
+  ['nav mark missing the pole dot', (h) => h.replace(new RegExp(`<circle data-slot="dot" cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}"[^>]*></circle>`), ''), /nav figure declares 7/],
   // 6. controls, by the ROLE the markup declares (D140). These three are the counterfactual for the pair of
   //    rules that used to match on class substrings: design/records/0016 measured three shipped 40px tap
   //    targets the gate never saw, because the probe truncated `cls` at 120 characters and the class the rules
