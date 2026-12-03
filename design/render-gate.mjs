@@ -554,7 +554,11 @@ for (const route of routes) {
     // clause is not relaxed, it is retired — the rule it enforced is still enforced, by the surface that ships.
     // Deleting the clause without naming where the rule moved is how a gate quietly stops gating (D173).
     if (!(j.marks || []).length && (pageHtml(route).match(/data-logo="[^"]*"/g) || []).length === 0 && /<nav/.test(pageHtml(route))) {
-      fails.push(`${at}: the page paints no logo drawing at all — the identity anchor's mark is the club's logo on every emitted route (MS45, S155, D549; the hero drawing left `/` on 2026-12-03, S159)`);
+      // The message is written without backticks on purpose: an unescaped backtick inside a template
+      // literal ends the literal, the rest parses as a division, and the gate pushes NaN into fails — a
+      // rule that fails loudly with no words (found by planting a missing mark and reading every pushed
+      // value @measured 2026-12-03 by `node design/render-gate.mjs --no-build --widths 1240`).
+      fails.push(`${at}: the page paints no logo drawing at all — the identity anchor's mark is the club's logo on every emitted route (MS45, S155, D549; the hero drawing left the landing page on 2026-12-03, S159)`);
     }
     for (const m of j.marks || []) {
       const at2 = `${at} logo "${m.name}"`;

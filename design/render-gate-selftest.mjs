@@ -165,7 +165,10 @@ const cases = [
   ['mark line painted into the ground it stands on', (h) => paintIntoGround(h, FRONT), /under the 3\.0 graphic bar/],
   // 3. the page stopped drawing a logo at all. This is the D108 rule (missing content is a defect, never a
   //    blank), and after S159 the surface it applies to is the identity anchor, not the hero column.
-  ['the identity anchor draws no mark at all', (h) => h.replace('data-logo="navMark"', 'data-nothing="navMark"'), /paints no logo drawing at all|identity anchor carries no logo mark/],
+  // The assertion names THIS clause's own words, not 4e's. Both fire on the same planting, so a regex that
+  // accepted either message would pass on 4e alone and leave the new clause unproven (@measured 2026-12-03:
+  // the clause pushed NaN, so its text never appeared, and the case still read ok on 4e).
+  ['the identity anchor draws no mark at all', (h) => h.replace('data-logo="navMark"', 'data-nothing="navMark"'), /paints no logo drawing at all/],
   // 4. a box that lost its viewBox ratio: the mark squashes and every class still resolves, because "the
   //    class exists" was never "the box is the shape".
   ['mark box off its own viewBox ratio', (h) => h.replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, `data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size * 2}"`), /box is .* but the viewBox says/],
