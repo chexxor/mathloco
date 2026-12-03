@@ -1,12 +1,13 @@
 {
   "instrument": "design/nav-lockup.mjs",
-  "measuredAt": "2026-12-03T03:17:25.747Z",
+  "measuredAt": "2026-12-03T06:58:24.389Z",
   "os": "Linux native (D131: the OS is named in every measurement)",
   "node": "v24.22.1",
   "browser": "Firefox (design/grill/dist-measure.mjs), faces settled before the row is measured",
   "widths": [
     320,
     390,
+    420,
     640,
     1240
   ],
@@ -19,7 +20,7 @@
   ],
   "markSource": "src/lib/logo.mjs — LOGO.shapes filtered to MARK_SLOTS (the far equator arc is not drawn), weight solved by markStrokes() for each size",
   "declared": {
-    "size": 20,
+    "size": 24,
     "floorPx": 1,
     "slots": [
       "ring",
@@ -33,15 +34,15 @@
   },
   "shippedMark": {
     "present": true,
-    "w": 20,
-    "h": 20,
+    "w": 24,
+    "h": 24,
     "count": 7,
     "slots": "ring,front,left,right,angleL,angleR,dot",
     "floor": 1,
     "strokeStats": {
       "thinnest": 1.002,
-      "thickest": 1.078,
-      "scale": 0.1704
+      "thickest": 1.079,
+      "scale": 0.2044
     }
   },
   "rows": [
@@ -49,18 +50,18 @@
       "width": 320,
       "available": 276,
       "gap": 16,
-      "nameWidth": 125,
+      "nameWidth": 129,
       "mark": {
         "present": true,
-        "w": 20,
-        "h": 20,
+        "w": 24,
+        "h": 24,
         "count": 7,
         "slots": "ring,front,left,right,angleL,angleR,dot",
         "floor": 1,
         "strokeStats": {
           "thinnest": 1.002,
-          "thickest": 1.078,
-          "scale": 0.1704
+          "thickest": 1.079,
+          "scale": 0.2044
         }
       },
       "labels": [
@@ -81,13 +82,13 @@
         {
           "id": "C0",
           "desc": "shipped: the sphere and the name in one anchor",
-          "mark": 20,
+          "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 262,
+          "needed": 266,
           "available": 276,
-          "slack": 14,
-          "verdict": "fits by 14.0px"
+          "slack": 10,
+          "verdict": "fits by 10.0px"
         },
         {
           "id": "C1",
@@ -104,8 +105,8 @@
           "id": "M16",
           "desc": "sphere 16px beside the name",
           "mark": 16,
-          "thinnestPx": 0.801,
-          "thickestPx": 0.863,
+          "thinnestPx": 0.668,
+          "thickestPx": 0.72,
           "needed": 258,
           "available": 276,
           "slack": 18,
@@ -115,8 +116,8 @@
           "id": "M20",
           "desc": "sphere 20px beside the name",
           "mark": 20,
-          "thinnestPx": 1.002,
-          "thickestPx": 1.078,
+          "thinnestPx": 0.835,
+          "thickestPx": 0.899,
           "needed": 262,
           "available": 276,
           "slack": 14,
@@ -126,8 +127,8 @@
           "id": "M24",
           "desc": "sphere 24px beside the name",
           "mark": 24,
-          "thinnestPx": 1.202,
-          "thickestPx": 1.294,
+          "thinnestPx": 1.002,
+          "thickestPx": 1.079,
           "needed": 266,
           "available": 276,
           "slack": 10,
@@ -137,8 +138,8 @@
           "id": "M28",
           "desc": "sphere 28px beside the name",
           "mark": 28,
-          "thinnestPx": 1.402,
-          "thickestPx": 1.51,
+          "thinnestPx": 1.169,
+          "thickestPx": 1.259,
           "needed": 270,
           "available": 276,
           "slack": 6,
@@ -148,8 +149,8 @@
           "id": "M32",
           "desc": "sphere 32px beside the name",
           "mark": 32,
-          "thinnestPx": 1.603,
-          "thickestPx": 1.725,
+          "thinnestPx": 1.336,
+          "thickestPx": 1.439,
           "needed": 274,
           "available": 276,
           "slack": 2,
@@ -198,18 +199,18 @@
       "width": 390,
       "available": 346,
       "gap": 16,
-      "nameWidth": 125,
+      "nameWidth": 129,
       "mark": {
         "present": true,
-        "w": 20,
-        "h": 20,
+        "w": 24,
+        "h": 24,
         "count": 7,
         "slots": "ring,front,left,right,angleL,angleR,dot",
         "floor": 1,
         "strokeStats": {
           "thinnest": 1.002,
-          "thickest": 1.078,
-          "scale": 0.1704
+          "thickest": 1.079,
+          "scale": 0.2044
         }
       },
       "labels": [
@@ -230,13 +231,13 @@
         {
           "id": "C0",
           "desc": "shipped: the sphere and the name in one anchor",
-          "mark": 20,
+          "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 302,
+          "needed": 306,
           "available": 346,
-          "slack": 44,
-          "verdict": "fits by 44.0px"
+          "slack": 40,
+          "verdict": "fits by 40.0px"
         },
         {
           "id": "C1",
@@ -253,8 +254,8 @@
           "id": "M16",
           "desc": "sphere 16px beside the name",
           "mark": 16,
-          "thinnestPx": 0.801,
-          "thickestPx": 0.863,
+          "thinnestPx": 0.668,
+          "thickestPx": 0.72,
           "needed": 298,
           "available": 346,
           "slack": 48,
@@ -264,8 +265,8 @@
           "id": "M20",
           "desc": "sphere 20px beside the name",
           "mark": 20,
-          "thinnestPx": 1.002,
-          "thickestPx": 1.078,
+          "thinnestPx": 0.835,
+          "thickestPx": 0.899,
           "needed": 302,
           "available": 346,
           "slack": 44,
@@ -275,8 +276,8 @@
           "id": "M24",
           "desc": "sphere 24px beside the name",
           "mark": 24,
-          "thinnestPx": 1.202,
-          "thickestPx": 1.294,
+          "thinnestPx": 1.002,
+          "thickestPx": 1.079,
           "needed": 306,
           "available": 346,
           "slack": 40,
@@ -286,8 +287,8 @@
           "id": "M28",
           "desc": "sphere 28px beside the name",
           "mark": 28,
-          "thinnestPx": 1.402,
-          "thickestPx": 1.51,
+          "thinnestPx": 1.169,
+          "thickestPx": 1.259,
           "needed": 310,
           "available": 346,
           "slack": 36,
@@ -297,8 +298,8 @@
           "id": "M32",
           "desc": "sphere 32px beside the name",
           "mark": 32,
-          "thinnestPx": 1.603,
-          "thickestPx": 1.725,
+          "thinnestPx": 1.336,
+          "thickestPx": 1.439,
           "needed": 314,
           "available": 346,
           "slack": 32,
@@ -344,48 +345,48 @@
       ]
     },
     {
-      "width": 640,
-      "available": 580,
+      "width": 420,
+      "available": 376,
       "gap": 16,
-      "nameWidth": 125,
+      "nameWidth": 148,
       "mark": {
         "present": true,
-        "w": 20,
-        "h": 20,
+        "w": 24,
+        "h": 24,
         "count": 7,
         "slots": "ring,front,left,right,angleL,angleR,dot",
         "floor": 1,
         "strokeStats": {
           "thinnest": 1.002,
-          "thickest": 1.078,
-          "scale": 0.1704
+          "thickest": 1.079,
+          "scale": 0.2044
         }
       },
       "labels": [
         {
           "text": "Dates 5 Dec",
-          "width": 76
+          "width": 91
         },
         {
           "text": "Chat",
-          "width": 29
+          "width": 35
         },
         {
           "text": "Join",
-          "width": 24
+          "width": 29
         }
       ],
       "variants": [
         {
           "id": "C0",
           "desc": "shipped: the sphere and the name in one anchor",
-          "mark": 20,
+          "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 302,
-          "available": 580,
-          "slack": 278,
-          "verdict": "fits by 278.0px"
+          "needed": 351,
+          "available": 376,
+          "slack": 25,
+          "verdict": "fits by 25.0px"
         },
         {
           "id": "C1",
@@ -393,65 +394,65 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 274,
-          "available": 580,
-          "slack": 306,
-          "verdict": "fits by 306.0px"
+          "needed": 319,
+          "available": 376,
+          "slack": 57,
+          "verdict": "fits by 57.0px"
         },
         {
           "id": "M16",
           "desc": "sphere 16px beside the name",
           "mark": 16,
-          "thinnestPx": 0.801,
-          "thickestPx": 0.863,
-          "needed": 298,
-          "available": 580,
-          "slack": 282,
-          "verdict": "fits by 282.0px"
+          "thinnestPx": 0.668,
+          "thickestPx": 0.72,
+          "needed": 343,
+          "available": 376,
+          "slack": 33,
+          "verdict": "fits by 33.0px"
         },
         {
           "id": "M20",
           "desc": "sphere 20px beside the name",
           "mark": 20,
-          "thinnestPx": 1.002,
-          "thickestPx": 1.078,
-          "needed": 302,
-          "available": 580,
-          "slack": 278,
-          "verdict": "fits by 278.0px"
+          "thinnestPx": 0.835,
+          "thickestPx": 0.899,
+          "needed": 347,
+          "available": 376,
+          "slack": 29,
+          "verdict": "fits by 29.0px"
         },
         {
           "id": "M24",
           "desc": "sphere 24px beside the name",
           "mark": 24,
-          "thinnestPx": 1.202,
-          "thickestPx": 1.294,
-          "needed": 306,
-          "available": 580,
-          "slack": 274,
-          "verdict": "fits by 274.0px"
+          "thinnestPx": 1.002,
+          "thickestPx": 1.079,
+          "needed": 351,
+          "available": 376,
+          "slack": 25,
+          "verdict": "fits by 25.0px"
         },
         {
           "id": "M28",
           "desc": "sphere 28px beside the name",
           "mark": 28,
-          "thinnestPx": 1.402,
-          "thickestPx": 1.51,
-          "needed": 310,
-          "available": 580,
-          "slack": 270,
-          "verdict": "fits by 270.0px"
+          "thinnestPx": 1.169,
+          "thickestPx": 1.259,
+          "needed": 355,
+          "available": 376,
+          "slack": 21,
+          "verdict": "fits by 21.0px"
         },
         {
           "id": "M32",
           "desc": "sphere 32px beside the name",
           "mark": 32,
-          "thinnestPx": 1.603,
-          "thickestPx": 1.725,
-          "needed": 314,
-          "available": 580,
-          "slack": 266,
-          "verdict": "fits by 266.0px"
+          "thinnestPx": 1.336,
+          "thickestPx": 1.439,
+          "needed": 359,
+          "available": 376,
+          "slack": 17,
+          "verdict": "fits by 17.0px"
         },
         {
           "id": "X20",
@@ -459,10 +460,10 @@
           "mark": 20,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 197,
-          "available": 580,
-          "slack": 383,
-          "verdict": "fits by 383.0px"
+          "needed": 223,
+          "available": 376,
+          "slack": 153,
+          "verdict": "fits by 153.0px"
         },
         {
           "id": "X24",
@@ -470,10 +471,10 @@
           "mark": 24,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 201,
-          "available": 580,
-          "slack": 379,
-          "verdict": "fits by 379.0px"
+          "needed": 227,
+          "available": 376,
+          "slack": 149,
+          "verdict": "fits by 149.0px"
         },
         {
           "id": "X32",
@@ -481,10 +482,159 @@
           "mark": 32,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 209,
+          "needed": 235,
+          "available": 376,
+          "slack": 141,
+          "verdict": "fits by 141.0px"
+        }
+      ],
+      "faces": [
+        "PT Serif 400 loaded",
+        "PT Serif 700 loaded"
+      ]
+    },
+    {
+      "width": 640,
+      "available": 580,
+      "gap": 16,
+      "nameWidth": 148,
+      "mark": {
+        "present": true,
+        "w": 24,
+        "h": 24,
+        "count": 7,
+        "slots": "ring,front,left,right,angleL,angleR,dot",
+        "floor": 1,
+        "strokeStats": {
+          "thinnest": 1.002,
+          "thickest": 1.079,
+          "scale": 0.2044
+        }
+      },
+      "labels": [
+        {
+          "text": "Dates 5 Dec",
+          "width": 91
+        },
+        {
+          "text": "Chat",
+          "width": 35
+        },
+        {
+          "text": "Join",
+          "width": 29
+        }
+      ],
+      "variants": [
+        {
+          "id": "C0",
+          "desc": "shipped: the sphere and the name in one anchor",
+          "mark": 24,
+          "thinnestPx": 1.002,
+          "thickestPx": null,
+          "needed": 351,
           "available": 580,
-          "slack": 371,
-          "verdict": "fits by 371.0px"
+          "slack": 229,
+          "verdict": "fits by 229.0px"
+        },
+        {
+          "id": "C1",
+          "desc": "the same row with the sphere removed (the row before MS45)",
+          "mark": 0,
+          "thinnestPx": null,
+          "thickestPx": null,
+          "needed": 319,
+          "available": 580,
+          "slack": 261,
+          "verdict": "fits by 261.0px"
+        },
+        {
+          "id": "M16",
+          "desc": "sphere 16px beside the name",
+          "mark": 16,
+          "thinnestPx": 0.668,
+          "thickestPx": 0.72,
+          "needed": 343,
+          "available": 580,
+          "slack": 237,
+          "verdict": "fits by 237.0px"
+        },
+        {
+          "id": "M20",
+          "desc": "sphere 20px beside the name",
+          "mark": 20,
+          "thinnestPx": 0.835,
+          "thickestPx": 0.899,
+          "needed": 347,
+          "available": 580,
+          "slack": 233,
+          "verdict": "fits by 233.0px"
+        },
+        {
+          "id": "M24",
+          "desc": "sphere 24px beside the name",
+          "mark": 24,
+          "thinnestPx": 1.002,
+          "thickestPx": 1.079,
+          "needed": 351,
+          "available": 580,
+          "slack": 229,
+          "verdict": "fits by 229.0px"
+        },
+        {
+          "id": "M28",
+          "desc": "sphere 28px beside the name",
+          "mark": 28,
+          "thinnestPx": 1.169,
+          "thickestPx": 1.259,
+          "needed": 355,
+          "available": 580,
+          "slack": 225,
+          "verdict": "fits by 225.0px"
+        },
+        {
+          "id": "M32",
+          "desc": "sphere 32px beside the name",
+          "mark": 32,
+          "thinnestPx": 1.336,
+          "thickestPx": 1.439,
+          "needed": 359,
+          "available": 580,
+          "slack": 221,
+          "verdict": "fits by 221.0px"
+        },
+        {
+          "id": "X20",
+          "desc": "sphere 20px, NO name (refused while check:naming stands)",
+          "mark": 20,
+          "thinnestPx": null,
+          "thickestPx": null,
+          "needed": 223,
+          "available": 580,
+          "slack": 357,
+          "verdict": "fits by 357.0px"
+        },
+        {
+          "id": "X24",
+          "desc": "sphere 24px, NO name (refused while check:naming stands)",
+          "mark": 24,
+          "thinnestPx": null,
+          "thickestPx": null,
+          "needed": 227,
+          "available": 580,
+          "slack": 353,
+          "verdict": "fits by 353.0px"
+        },
+        {
+          "id": "X32",
+          "desc": "sphere 32px, NO name (refused while check:naming stands)",
+          "mark": 32,
+          "thinnestPx": null,
+          "thickestPx": null,
+          "needed": 235,
+          "available": 580,
+          "slack": 345,
+          "verdict": "fits by 345.0px"
         }
       ],
       "faces": [
@@ -496,45 +646,45 @@
       "width": 1240,
       "available": 1164,
       "gap": 16,
-      "nameWidth": 125,
+      "nameWidth": 148,
       "mark": {
         "present": true,
-        "w": 20,
-        "h": 20,
+        "w": 24,
+        "h": 24,
         "count": 7,
         "slots": "ring,front,left,right,angleL,angleR,dot",
         "floor": 1,
         "strokeStats": {
           "thinnest": 1.002,
-          "thickest": 1.078,
-          "scale": 0.1704
+          "thickest": 1.079,
+          "scale": 0.2044
         }
       },
       "labels": [
         {
           "text": "Dates 5 Dec",
-          "width": 76
+          "width": 91
         },
         {
           "text": "Chat",
-          "width": 29
+          "width": 35
         },
         {
           "text": "Join",
-          "width": 24
+          "width": 29
         }
       ],
       "variants": [
         {
           "id": "C0",
           "desc": "shipped: the sphere and the name in one anchor",
-          "mark": 20,
+          "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 302,
+          "needed": 351,
           "available": 1164,
-          "slack": 862,
-          "verdict": "fits by 862.0px"
+          "slack": 813,
+          "verdict": "fits by 813.0px"
         },
         {
           "id": "C1",
@@ -542,65 +692,65 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 274,
+          "needed": 319,
           "available": 1164,
-          "slack": 890,
-          "verdict": "fits by 890.0px"
+          "slack": 845,
+          "verdict": "fits by 845.0px"
         },
         {
           "id": "M16",
           "desc": "sphere 16px beside the name",
           "mark": 16,
-          "thinnestPx": 0.801,
-          "thickestPx": 0.863,
-          "needed": 298,
+          "thinnestPx": 0.668,
+          "thickestPx": 0.72,
+          "needed": 343,
           "available": 1164,
-          "slack": 866,
-          "verdict": "fits by 866.0px"
+          "slack": 821,
+          "verdict": "fits by 821.0px"
         },
         {
           "id": "M20",
           "desc": "sphere 20px beside the name",
           "mark": 20,
-          "thinnestPx": 1.002,
-          "thickestPx": 1.078,
-          "needed": 302,
+          "thinnestPx": 0.835,
+          "thickestPx": 0.899,
+          "needed": 347,
           "available": 1164,
-          "slack": 862,
-          "verdict": "fits by 862.0px"
+          "slack": 817,
+          "verdict": "fits by 817.0px"
         },
         {
           "id": "M24",
           "desc": "sphere 24px beside the name",
           "mark": 24,
-          "thinnestPx": 1.202,
-          "thickestPx": 1.294,
-          "needed": 306,
+          "thinnestPx": 1.002,
+          "thickestPx": 1.079,
+          "needed": 351,
           "available": 1164,
-          "slack": 858,
-          "verdict": "fits by 858.0px"
+          "slack": 813,
+          "verdict": "fits by 813.0px"
         },
         {
           "id": "M28",
           "desc": "sphere 28px beside the name",
           "mark": 28,
-          "thinnestPx": 1.402,
-          "thickestPx": 1.51,
-          "needed": 310,
+          "thinnestPx": 1.169,
+          "thickestPx": 1.259,
+          "needed": 355,
           "available": 1164,
-          "slack": 854,
-          "verdict": "fits by 854.0px"
+          "slack": 809,
+          "verdict": "fits by 809.0px"
         },
         {
           "id": "M32",
           "desc": "sphere 32px beside the name",
           "mark": 32,
-          "thinnestPx": 1.603,
-          "thickestPx": 1.725,
-          "needed": 314,
+          "thinnestPx": 1.336,
+          "thickestPx": 1.439,
+          "needed": 359,
           "available": 1164,
-          "slack": 850,
-          "verdict": "fits by 850.0px"
+          "slack": 805,
+          "verdict": "fits by 805.0px"
         },
         {
           "id": "X20",
@@ -608,10 +758,10 @@
           "mark": 20,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 197,
+          "needed": 223,
           "available": 1164,
-          "slack": 967,
-          "verdict": "fits by 967.0px"
+          "slack": 941,
+          "verdict": "fits by 941.0px"
         },
         {
           "id": "X24",
@@ -619,10 +769,10 @@
           "mark": 24,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 201,
+          "needed": 227,
           "available": 1164,
-          "slack": 963,
-          "verdict": "fits by 963.0px"
+          "slack": 937,
+          "verdict": "fits by 937.0px"
         },
         {
           "id": "X32",
@@ -630,10 +780,10 @@
           "mark": 32,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 209,
+          "needed": 235,
           "available": 1164,
-          "slack": 955,
-          "verdict": "fits by 955.0px"
+          "slack": 929,
+          "verdict": "fits by 929.0px"
         }
       ],
       "faces": [

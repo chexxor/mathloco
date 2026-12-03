@@ -47,6 +47,20 @@ button:focus-visible {
      Nothing else in src/ uses `xs:`; adding a second use of this tier is a design decision, not a class. */
   --breakpoint-xs: 380px;
 
+  /* MS70 (S157, D551): the nav's own scale step, read by `check:render` from this block rather than
+     remembered there. The operator's 2026-12-03 ask was "the nav and everything inside it larger by 20%".
+     20% is exactly one rung of the ratified 1.200 type ramp, so the nav moves up one rung; where it can is
+     a measurement, not a taste call, because the row is `flex-nowrap` (D100) and the floor is 320 (D114).
+     Measured @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`: the shipped row needs **266** of
+     the **276** the floor offers at 320; the scaled row needs **351** - 75px over that box, and 5px over the
+     **346** a 390 container offers (the row at 390 is 306 unscaled). 420 offers **376**, so it is the narrowest
+     width at which the scaled row fits (25px of slack): the scale flips here and nowhere else, and 420 is in
+     the render gate's width matrix so the flip is measured rather than assumed.
+     Below it the row keeps its shipped tier and only the mark moves: the 24px sphere costs 4px more than the
+     20px one and takes the row to 266 of 276, 10px inside the floor. Gaps do not move, so the row grows 14.7%
+     (306 -> 351) while every element inside it grows 20%. */
+  --breakpoint-nav-scale: 26.25rem;   /* 420px, rem so the gate that reports breakpoints can read it (D117) */
+
   /* RETIRED (D117, apply 4f): --breakpoint-nav-narrow is gone, and it stays gone. The nav needed a
      narrow type tier only because it carried four labels (wordmark + Schedule + Chat + Members), and two of
      those pointed at pages the build never emitted. With the dead paths dropped the wide tier needs 171px
@@ -172,6 +186,16 @@ button:focus-visible {
   --text-micro--line-height: 16px;
   --text-label: 13.3px;
   --text-label--line-height: 16px;
+  /* MS70 (S157, D551): the nav's scaled tier, 1.2x `text-label` and one rung up the ramp from `text-body`
+     for the wordmark. These are nav-only on purpose: `--text-label` drives control height everywhere
+     (`label line box + 2 x pad`), and round 8 measured what moving it does - every control goes 48/40 ->
+     52/44 (D383). Nav targets become 20 + 2 x 8 = 36px, still over the 32px floor D100 set. Gaps and the
+     header padding stay at the ratified 16px: the 4px spacing ladder has no 19.2 step, and `check:scale`
+     exists to refuse a bracket value written to force one. */
+  --text-nav-label: 16px;             /* 13.3 x 1.2 = 15.96, on the 4px grid */
+  --text-nav-label--line-height: 20px;
+  --text-nav-wordmark: 21.1px;        /* the ramp step above text-body: 17.6 x 1.2 = 21.12 */
+  --text-nav-wordmark--line-height: 28px;
   --text-body: 17.6px;
   --text-body--line-height: 24px;
   --text-lede: 21.1px;

@@ -36,8 +36,10 @@
 //     rule contrast, text at or above the 4.5 bar, and a height that clears D98's 48px one-line figure
 //   - the nav: one row at every width, flex-wrap: nowrap, one type tier per viewport, and the row must
 //     FIT the container's content box (D100's needed-vs-available probe, run on the built artifact).
-//     The tier boundary, if there is one, is read from --breakpoint-nav-narrow so this gate cannot
-//     drift from the CSS; that token is currently retired (D117), so the nav holds one tier everywhere.
+//     The tier boundary, if there is one, is read from a token so this gate cannot drift from the CSS.
+//     --breakpoint-nav-narrow is retired (D117); MS70 (S157, D551) adds --breakpoint-nav-scale (420px) with
+//     --text-nav-label and --text-nav-wordmark above it, so the nav now holds two rungs and the gate reads
+//     both from the block — and refuses a width matrix that does not measure the step.
 //   - one display step per screen
 //   - no horizontal overflow at any measured width, and tap targets that clear 44px at 390
 //
@@ -58,7 +60,8 @@ import { LOGO, LOGO_SLOTS, LOGO_SHAPE_COUNT, NAV_MARK, NAV_MARK_SHAPE_COUNT, MAR
 
 // What a drawn figure must contain is a property of the SURFACE, not of the logo (MS45, S155). The hero draws
 // the whole table; the nav mark draws the abbreviation the tab ships too — the same shapes minus the far half
-// of the equator, at 20px with the strokes solved to a device-px floor (src/lib/logo.mjs NAV_MARK). One count
+// of the equator, at NAV_MARK.size (24px since MS70) with the strokes solved to a device-px floor
+// (src/lib/logo.mjs NAV_MARK). One count
 // for every `data-logo` drawing would either fail the mark or excuse a hero that lost a shape, so the gate
 // reads each surface's own declaration. A surface not named here is held to the whole figure: the safe default
 // is "draw everything", so shortening a drawing is a decision written in this file, not a gate that stops
@@ -69,12 +72,15 @@ const SURFACE = {
 import { BARS } from './grill/okcolor.mjs';
 import { servedRoutes, pageFile } from './emitted-routes.mjs';
 
-// The site's FLOOR is 320px (D114, operator ruling 2026-11-02): the nav's narrow tier needs 273px and
+// The site's FLOOR is 320px (D114, operator ruling 2026-11-02): the shipped nav row needs 266px at 320
+// @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build` and
 // a 320 viewport's container offers 276 (288 on a page short enough not to scroll). Below 320 the
 // grammar does not fit — at 310 the container offers 266 and at 300 it offers 256, and at 300 the hero
 // primary also wraps to 64px. That is declared, not discovered: the alternative measured 254 (the wordmark
-// down a tier), which fits 256 by 2px, and D100 keeps the wordmark at 16px serif at every width because the
-// face is what carries the club's name. 300/310 are still worth looking at, so ask for them:
+// down a tier), which fits 256 by 2px, and D100 keeps the wordmark on the serif body rung at every width
+// below the nav scale step (17.6px `--text-body`) because the face is what carries the club's name — MS70
+// lifts it to `--text-nav-wordmark` only above 420px, where the measured row has room for it. 300/310 are
+// still worth looking at, so ask for them:
 //   RENDER_WIDTHS=1240,390,375,360,320,310,300 node design/render-gate.mjs /
 // They report the overflow instead of hiding it, and the gate refuses to run a default set that has
 // quietly dropped the floor.
@@ -84,7 +90,7 @@ const FLOOR = 320;
 // jumped 320 -> 390 -> 1240, crossing none of them. A phone in landscape is 640-932 CSS px, so `sm:` is a
 // narrow-viewport event, not a tablet one. 768/1024 stay out: they are not narrow, and each width costs a
 // firefox per route. The boundary is reported, not remembered - see the breakpoint note the gate prints.
-const widths = (process.env.RENDER_WIDTHS || "1240,640,390,320").split(",").map(Number);
+const widths = (process.env.RENDER_WIDTHS || "1240,640,420,390,320").split(",").map(Number);
 const argv = process.argv.slice(2);
 const NO_BUILD = argv.includes('--no-build');
 // Three firefoxes, not four. Measured 2026-11-04 (Linux, native): at JOBS=4 the @390 cell - the tallest page on the
@@ -145,9 +151,31 @@ const NAV_NARROW = navTier ? Number(navTier[1]) : null;
 // threshold is only a fact for as long as it is read from the thing it describes.
 const textTok = (name) => { const m = THEMED.match(new RegExp(`--text-${name}:\\s*([\\d.]+)px`)); return m ? Number(m[1]) : null; };
 const LABEL = textTok('label');
+const BODY = textTok('body');
 const DISPLAY_FLOOR = textTok('display-1');
 if (DISPLAY_FLOOR === null) { console.error('--text-display-1 is not in the token block — the gate cannot tell a display step from a heading, and guessing a px threshold is what just broke'); process.exit(1); }
 if (LABEL === null) { console.error('--text-label is not in the token block — the nav tier cannot be checked'); process.exit(1); }
+// MS70 (S157, D551): the nav's scale step is read here, not remembered. A breakpoint declared in CSS with
+// no rung token next to it is a flip the gate cannot verify, and a rung remembered in this file is the same
+// forgetting the --breakpoint-nav-narrow literal used to be.
+const navScaleTok = THEMED.match(/--breakpoint-nav-scale:\s*([0-9.]+)rem/);
+const NAV_SCALE = navScaleTok ? Math.round(Number(navScaleTok[1]) * 16) : null;
+const NAV_LABEL = textTok('nav-label');
+const NAV_WORDMARK = textTok('nav-wordmark');
+if (NAV_SCALE !== null && (NAV_LABEL === null || NAV_WORDMARK === null)) {
+  console.error(`--breakpoint-nav-scale is declared at ${NAV_SCALE}px but the block declares no ${NAV_LABEL === null ? '--text-nav-label' : '--text-nav-wordmark'} — the gate cannot tell which rung the row is supposed to paint above it`);
+  process.exit(1);
+}
+// Same shape as the floor rule below: the shipped matrix must contain the step; a hand-run RENDER_WIDTHS
+// may narrow it (the selftest control runs one width), and narrowing it is then reported, not refused.
+if (NAV_SCALE !== null && !widths.includes(NAV_SCALE)) {
+  if (process.env.RENDER_WIDTHS) {
+    console.log(`NOTE  the nav scales at ${NAV_SCALE}px and this run's width set omits it, so the flip itself is unmeasured here (the shipped matrix carries ${NAV_SCALE} for exactly that reason).`);
+  } else {
+    console.error(`the default width set dropped ${NAV_SCALE}px — the nav scales there (MS70, S157, D551), and a flip nobody measures is a layout nobody has looked at (the same reason 640 joined the set)`);
+    process.exit(1);
+  }
+}
 if (process.env.RENDER_WIDTHS) {
   if (!widths.includes(FLOOR)) console.log(`NOTE  RENDER_WIDTHS overrides the default set and omits ${FLOOR} — the declared floor. The shipped gate must measure it.`);
 } else if (!widths.includes(FLOOR)) {
@@ -419,7 +447,7 @@ for (const route of routes) {
         if (!l.mark) fails.push(`${at}: sign-up link ${JSON.stringify(l.t)} (${l.platform}, ${c.date}) paints no platform mark — F3(b) rules one 16px mark before every label (S026, D294)`);
         else {
           if (Math.abs(l.mark.w - 16) > 0.5 || Math.abs(l.mark.h - 16) > 0.5) {
-            fails.push(`${at}: sign-up link ${JSON.stringify(l.t)} mark is ${l.mark.w}x${l.mark.h}px, want the 16px mark F3(b) ruled (w-4 h-4, 16px — the same box D100 keeps the nav mark at)`);
+            fails.push(`${at}: sign-up link ${JSON.stringify(l.t)} mark is ${l.mark.w}x${l.mark.h}px, want the 16px mark F3(b) ruled (w-4 h-4, 16px); the nav's 24px sphere is a different surface (MS70), not a box this rule is willing to grow)`);
           }
           if (!l.mark.id) fails.push(`${at}: sign-up link ${JSON.stringify(l.t)} mark has no <use href> — an empty svg is decoration, not a platform mark (D294)`);
           else if (l.mark.id !== `pm-${(l.platform || '').toLowerCase()}`) {
@@ -446,8 +474,15 @@ for (const route of routes) {
       const links = j.nav.links.slice(1);              // links[0] is the wordmark
       const tiers = new Set(links.map((l) => l.fs));
       if (tiers.size > 1) fails.push(`${at}: nav links mix ${tiers.size} type tiers (${[...tiers].join(', ')}) — one tier per viewport` + (NAV_NARROW === null ? ', and no --breakpoint-nav-narrow is declared: a second tier needs a ratified token, not a bracket (D117)' : ''));
-      const want = NAV_NARROW === null ? `${LABEL}px` : (w < NAV_NARROW ? `${textTok('micro')}px` : `${LABEL}px`);   // DESIGN.md's type table, read from the block
+      const want = NAV_SCALE !== null && w >= NAV_SCALE ? `${NAV_LABEL}px`
+        : NAV_NARROW === null ? `${LABEL}px`
+        : (w < NAV_NARROW ? `${textTok('micro')}px` : `${LABEL}px`);   // DESIGN.md's type table, read from the block
       for (const l of links) if (l.fs !== want) fails.push(`${at}: nav link ${JSON.stringify(l.t)} renders ${l.fs} at ${w}px, want ${want}`);
+      // MS70: the wordmark is not a nav link for the tier rule (it is the identity, set in serif), but its
+      // rung is still a number the gate can read off the artifact rather than remember.
+      const wm = j.nav.links[0];
+      const wantWm = NAV_SCALE !== null && w >= NAV_SCALE ? `${NAV_WORDMARK}px` : `${BODY}px`;
+      if (wm && wm.fs !== wantWm) fails.push(`${at}: the nav wordmark renders ${wm.fs} at ${w}px, want ${wantWm} (${NAV_SCALE !== null && w >= NAV_SCALE ? `--text-nav-wordmark, the rung above --text-body at the nav scale step of ${NAV_SCALE}px` : '--text-body'}) — MS70, S157, D551`);
       const right = Math.max(...j.nav.links.map((l) => l.right));
       if (right > j.vw) fails.push(`${at}: nav row reaches ${right}px on a ${j.vw}px viewport — the label set no longer fits (D100's probe)`);
       if (j.nav.row && j.nav.row.needed > j.nav.row.available + 0.5) {

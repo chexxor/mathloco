@@ -12,9 +12,12 @@
 // over the floor, and `flex-nowrap` means that shows up as a failed probe rather than a silent wrap.
 // Keeping `Ways in` therefore means paying for it with `Schedule` -> `Dates`: 97 + 36 + 29 + 47 + 3 gaps
 // = 257, 19px inside the floor. That 257 is a CANDIDATE, not the shipped row: D390 replaced `Ways in` with
-// `Join` on 2026-11-16 and nobody re-derived the sum. The shipped row is 97 + 36 + 29 + 24 + 3 gaps = **234**,
-// 42px inside the floor @measured 2026-11-28 by `node design/nav-fit.mjs --no-build` (Linux native, Node
-// 24.22.1, Firefox, faces settled) — the row the probe now prints as its CONTROL.
+// `Join` on 2026-11-16 and nobody re-derived the sum. The row at that time was 97 + 36 + 29 + 24 + 3 gaps =
+// **234**, 42px inside the floor @measured 2026-11-28 by `node design/nav-fit.mjs --no-build` (Linux native,
+// Node 24.22.1, Firefox, faces settled). It is history, not the control: the sphere joined the anchor on
+// 2026-12-03 (MS45, S155, D549) and MS70 (S157, D551) took the lockup one rung up the ramp above 420px, so
+// the row `node design/nav-lockup.mjs --no-build` prints as its CONTROL today needs **266 of 276** at 320
+// and **351 of 376** at 420 @measured 2026-12-03 (Linux native, Node 24.22.1, Firefox, faces settled).
 //
 // Headroom, as it was measured before the schedule page existed, kept so a later reader does not re-argue it:
 // the row was the wordmark plus `Chat` (171px of the 276 the floor offers), and `Schedule` at 57.6px would have
@@ -26,16 +29,18 @@
 // and `Schedule` came down to `Dates` to pay for it, because the floor cannot hold both words and the shorter
 // candidates (`Join` 24, `Visit` 28, `Meet` 32, `Attend` 42 at 1px of margin) say less than the page does.
 // Every label behind it is a page the build emits (D117), and `check:render` holds the shipped row inside the
-// floor: **234 needed of 276 offered** at 320 @measured 2026-11-28 by `node design/nav-fit.mjs --no-build`.
+// floor: **266 needed of 276 offered** at 320 @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`
+// — 129 for the identity anchor (24 mark + 8 gap + 97 wordmark), 36 + 29 + 24 for the labels and three 16px
+// gaps. Above `--breakpoint-nav-scale` (420px) the same row needs **351** against the 376 that width offers.
 // The nav's subordinate date (2026-11-14, S036/D311): the commissioned read asked for "the next date in the
 // nav". It is taken from the SAME call `/schedule` makes - `scheduleWindow(upcoming(), todayIn())` - so the
 // chip cannot disagree with the page it points at; there is no second calendar in this file. `shown[0]` is the
 // first date inside the window, which is exactly the first row the page paints.
 //
-// Width, measured on the built row by `node design/nav-fit.mjs --no-build` (Linux native, Firefox 159.0):
-// `Dates` 36px, the chip `21 Nov` 41px, and the pair inside one anchor 80px. At the 320px floor (D114, 276px of
-// content box, 16px gaps) the shipped row needs 234px; forcing the chip in at the floor needs 234 + 41 + 16 =
-// 291px - 15px OVER it, and
+// Width, measured on the built row by `node design/nav-lockup.mjs --no-build` (Linux native, Firefox 159.0):
+// `Dates` 36px, the chip 40px, and the pair inside one anchor 76px. At the 320px floor (D114, 276px of
+// content box, 16px gaps) the shipped row needs 266px; forcing the chip in at the floor needs 266 + 40 + 16 =
+// 322px - 46px OVER it, and
 // `flex-nowrap` means that is a failed probe, not a wrap. So the chip is hidden below the tier where it fits:
 // `hidden xs:inline` with `--breakpoint-xs: 380px` in src/styles/global.css. It paints from 390 up - the row
 // with the chip needs 274 of the 346 that width offers @measured 2026-11-28 by `node design/nav-fit.mjs
@@ -93,26 +98,32 @@ const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${datePa
 <header class="inset-shadow-rule">
   <nav class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
     <!-- D100 shape B, re-measured on the built artifact by `npm run check:render`: one row at every
-         width, `flex-wrap: nowrap`, one type tier (text-label) at every width, 16px gaps, and link
-         targets 32px tall (16px line box + py-2). D100 rejected a 13px target, so the pad is
-         load-bearing — do not shave it.
+         width, `flex-wrap: nowrap`, one type tier per viewport (text-label below the nav scale step,
+         text-nav-label above it — MS70, S157, D551), 16px gaps, and link targets 32px tall (line box + py-2).
+         Gaps do not scale: the ratified spacing ladder has no 19.2px step, and `check:scale` exists to refuse a
+         bracket written to force one, so the row grows 14.7% (306 → 351) while every element inside it grows 20%.
+         D100 rejected a 13px target, so the pad is load-bearing — do not shave it.
 
          `flex-nowrap` is the load-bearing part. The shipped nav was `flex-col` + `flex-wrap`, which is
          why the page clipped and links disappeared (A needed 397px, more than every content box this
          site ships). With nowrap, a label set that stops fitting shows up as a failed width probe
          instead of a silent re-wrap. -->
     <div class="flex flex-nowrap items-center gap-4">
-      <!-- MS45 (operator ToDo 37, ticked 2026-11-26, D503 §c; the 20px size and the build are the
-         2026-12-03 letter, S155, D549): the sphere stands BESIDE the name, never instead of it, because
+      <!-- MS45 (operator ToDo 37, ticked 2026-11-26, D503 §c; the figure and the 20px size are the
+         2026-12-03 letter, S155, D549) and MS70 (S157, D551: the operator's "make the nav and everything
+         inside it larger by 20%", 2026-12-03) — the mark is 24px at every width, the labels and the wordmark
+         step up one rung of the 1.200 ramp above --breakpoint-nav-scale (420px), and the sphere stands BESIDE
+         the name, never instead of it, because
          `check:naming` requires the club's name on every surface a visitor navigates by. The mark is the
          nav's own abbreviated figure (src/lib/logo.mjs -> NAV_MARK), not the favicon: the tab artifact has a
          plate and a 16px-solved weight. The width it costs is measured, not asserted: `node design/nav-lockup.mjs
          --no-build` prints the fitted row at 320/390/640/1240 and the mark's thinnest line in device px, and
          `check:render` fails the row if the sum stops fitting (D100: the row is nowrap, so it overflows rather
-         than wraps). -->
+         than wraps) and fails a nav that mixes tiers or leaves the wordmark on the body rung, with both rungs
+         and the 420px step read out of `src/styles/global.css` rather than remembered here. -->
       <a
         href="/"
-        class="flex flex-shrink-0 items-center gap-2 whitespace-nowrap py-2 font-body text-body text-ink"
+        class="flex flex-shrink-0 items-center gap-2 whitespace-nowrap py-2 font-body text-body nav-scale:text-nav-wordmark text-ink"
         aria-label="Matheapolis, home"
       >
         <LogoMark />
@@ -122,15 +133,16 @@ const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${datePa
         {navItems.map(item => (
           <a
             href={item.href}
-            class="whitespace-nowrap py-2 text-label text-ink font-medium hover:text-accent"
+            class="whitespace-nowrap py-2 text-label nav-scale:text-nav-label text-ink font-medium hover:text-accent"
             aria-label={item.date ? `${item.label} ${chipWords(item.date)}, next meeting ${formatDate(item.date, 'wide')}` : item.label}
           >
             {item.label}
             {/* The subordinate date, not a second nav item. `data-nav-date` is the handle
                 scripts/check-dated-surfaces.mjs reads: a chrome date is allowed only when it equals the first
                 date the window says the schedule page prints (D311), so the nav can never print a stale date
-                the page of record does not. Hidden below `sm` for the measured 25px the pair needs at the
-                320px floor. The gap in front of the chip is a TEXT NODE, not ml-2: Astro ate the newline between
+                the page of record does not. Hidden below `--breakpoint-xs: 380px` because the chip costs 40px
+                plus the 16px gap it sits in, and the row already needs 266 of the 276 the 320px floor offers
+                @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`. The gap in front of the chip is a TEXT NODE, not ml-2: Astro ate the newline between
                 the two expressions, so the anchor serialized as >Dates<span data-nav-date=... and the two visible
                 words were one word - which is what axe-core's label-in-name rule (SC 2.5.7) called on all four
                 pages, and a margin says nothing to a screen reader anyway (D333, measured 2026-11-15 by
@@ -148,7 +160,7 @@ const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${datePa
                 rule nav-chip-name-thin. With no date on the calendar the anchor falls back to the plain label: no
                 sentence about a meeting that does not exist. */}
             {item.date && (
-              <span data-nav-date={item.date} class="hidden xs:inline text-label text-ink-3 tabular-nums">
+              <span data-nav-date={item.date} class="hidden xs:inline text-label nav-scale:text-nav-label text-ink-3 tabular-nums">
                 {' '}{chipWords(item.date)}
               </span>
             )}

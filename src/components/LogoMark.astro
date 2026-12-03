@@ -1,16 +1,16 @@
 ---
-// LogoMark.astro — the club's sphere at NAV size (MS45, S155, D549).
+// LogoMark.astro — the club's sphere at NAV size (MS45, S155, D549; 24px since MS70, S157, D551).
 //
 // WHY THIS EXISTS AND WHY IT IS NOT THE FAVICON. `public/favicon.svg` is a tab artifact with its own plate,
 // its own ground and a weight solved for a 16px slot (D498). The nav mark is the hero's drawing, so it comes
 // from the same shape table the hero paints (src/lib/logo.mjs) — one table, two renderers, exactly as the
 // share-card composer already does. The operator's tick (ToDo 37, 2026-11-26, D503 §c) chose the sphere
 // BESIDE the name and refused the sphere INSTEAD of it while `check:naming` stands; the 20px size is their
-// 2026-12-03 letter.
+// 2026-12-03 letter and MS70 took it to 24 the same day, one rung up the same reasoning.
 //
 // WHY THE STROKES ARE NOT THE HERO'S. `sw` is in viewBox units. The mark's ink box is 117.4 units wide;
-// drawn at 20 device px a 1.3-unit stroke lands at 0.22 device px, and a sub-pixel line has no measurable
-// colour identity (D119). `markStrokes()` solves the weight for the 1.0 device px floor the same way the tab
+// drawn at 24 device px the scale is 0.2043 and a 1.3-unit stroke lands at 0.27 device px, and a sub-pixel
+// line has no measurable colour identity (D119). `markStrokes()` solves the weight for the 1.0 device px floor the same way the tab
 // rows solve theirs (D498), from the table rather than from a remembered number: change `sw`, and the mark's
 // weight changes in the same commit.
 //

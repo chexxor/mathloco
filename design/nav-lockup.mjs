@@ -8,10 +8,13 @@
 // WHY THIS EXISTS. On 2026-11-26 the operator approved "the sphere BESIDE the name" in the nav and refused
 // "the sphere instead of the name" while `check:naming` stands (D503 §c, recorded in
 // .notes/roadmap-home-sections.md §D). MS45 priced it before it was built; the 20px mark shipped on
-// 2026-12-03 (S155, D549). The probe stayed, because the two numbers it answers are the two a nav mark can
-// fail at: the row is `flex-nowrap` (D100), so the mark is millimetres out of a 276px content box at the
-// 320px floor (D114); and a 20px drawing is a different machine from a 276px one — the logo's 1.3-unit stroke
-// lands at 0.22 device px there, and a sub-pixel line has no measurable colour identity (D119).
+// 2026-12-03 (S155, D549) and MS70 took the whole lockup one rung up the ramp the same day (S157, D551):
+// the mark at 24px, the labels and the wordmark stepped up above --breakpoint-nav-scale (420px). The probe
+// stayed, because the two numbers it answers are the two a nav lockup can fail at: the row is `flex-nowrap`
+// (D100), so every element is millimetres out of a 276px content box at the 320px floor (D114) — the scaled
+// row needs 351px, which is why the step is 420px and not 390 (351 of 346 at 390: it does not fit); and a
+// 24px drawing is a different machine from a 276px one — the logo's 1.3-unit stroke lands at 0.27 device px
+// there, and a sub-pixel line has no measurable colour identity (D119).
 //
 // WHAT IT MEASURES, on the artifact: C0 the shipped row, C1 the same row with the sphere removed (the
 // counterfactual — without it the mark's cost is an assumption, D481 §c), then M16..M32 with the shipped
@@ -29,7 +32,10 @@ const MARK_SIZES = [16, 20, 24, 28, 32];
 const REPORT = resolve('design/grill/nav-lockup/report.json');
 const SPECIMEN = resolve('design/grill/nav-lockup.html');
 const TMP = resolve('.design/tmp-nav-lockup');
-const widths = (process.env.NAV_WIDTHS || '320,390,640,1240').split(',').map(Number);
+// 420 joined the set with the nav's scale step (MS70, S157, D551): it is the narrowest width at which the
+// scaled row fits, so the flip is measured rather than assumed — `check:render` refuses a default matrix
+// that drops it.
+const widths = (process.env.NAV_WIDTHS || '320,390,420,640,1240').split(',').map(Number);
 
 // The mark, drawn from the ONE table the page draws it from (src/lib/logo.mjs), with the weight solved for
 // the size being priced — exactly the arithmetic LogoMark.astro uses. A specimen drawn with remembered

@@ -174,9 +174,21 @@ const cases = [
   //   the hero: its own shape count, its own declared box and its own line floor, all held by render-gate 4e
   //   and the per-surface branch of rule 7. Each of the four failures a nav mark can have is planted here.
   ['nav mark deleted from the identity anchor', (h) => h.replace(/<svg data-logo="navMark"[\s\S]*?<\/svg>/, ''), /identity anchor carries no logo mark/],
-  ['nav mark grown past its declared box', (h) => h.replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, 'data-logo="navMark" width="40" height="40"'), /nav mark measures 40x40, declared at 20x20/],
-  ['nav mark stroke solved below its floor', (h) => h.replace(`stroke-width="${MK.sw.ring}"`, 'stroke-width="5.01"'), /nav mark's thinnest line lands at [\d.]+ device px/],
+  ['nav mark grown past its declared box', (h) => h.replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, 'data-logo="navMark" width="40" height="40"'), new RegExp(`nav mark measures 40x40, declared at ${NAV_MARK.size}x${NAV_MARK.size}`)],
+  // The under-floor weight is DERIVED, not typed. A literal was the 20px-era number (5.01 at scale 0.1704 =
+  // 0.854 device px); at the 24px rung (scale 0.2043, ring solved to 4.9 = 1.0011 viewBox-unit arithmetic, the browser measures 1.002 @measured
+  // 2026-12-03 by node design/nav-lockup.mjs) the same literal measures 1.024 px and the case comes back
+  // GREEN - a planting that stops planting is worse than no planting, because the line still reads "ok".
+  ['nav mark stroke solved below its floor', (h) => h.replace(`stroke-width="${MK.sw.ring}"`, `stroke-width="${(MK.sw.ring * 0.9).toFixed(2)}"`), /nav mark's thinnest line lands at [\d.]+ device px/],
   ['nav mark missing the pole dot', (h) => h.replace(new RegExp(`<circle data-slot="dot" cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}"[^>]*></circle>`), ''), /nav figure declares 7/],
+  // 5g. the nav SCALE (MS70, S157, D551): render-gate 4d now reads two rungs from the token block — the
+  //   scaled label tier above --breakpoint-nav-scale and the wordmark's rung. Both failures are a class
+  //   removed from the built page, which is the only honest way to plant them: an injected class Tailwind
+  //   never saw in source paints nothing (D110), so taking the real one away is what the browser actually
+  //   shows. The control width for these cases is 1240, above the 420 scale step, so the gate wants 16px
+  //   labels and a 21.1px wordmark there.
+  ['nav label never steps up at the scale breakpoint', (h) => h.replace(' nav-scale:text-nav-label', ''), /nav link .* renders 13\.3px at 1240px, want 16px|nav links mix 2 type tiers/],
+  ['nav wordmark left on the body rung', (h) => h.replace(' nav-scale:text-nav-wordmark', ''), /nav wordmark renders 17\.6px at 1240px, want 21\.1px/],
   // 6. controls, by the ROLE the markup declares (D140). These three are the counterfactual for the pair of
   //    rules that used to match on class substrings: design/records/0016 measured three shipped 40px tap
   //    targets the gate never saw, because the probe truncated `cls` at 120 characters and the class the rules

@@ -312,21 +312,23 @@ for (const [ground, map] of Object.entries(LOGO_COLOURS)) {
 
 // ---------- the NAV MARK (MS45, S155, D549) ----------
 // The operator's 2026-11-26 ask (Operator ToDo 37, ticked 2026-11-26, D503 §c): the sphere BESIDE the name in
-// the nav, not instead of it - option 2 was refused while `check:naming` stands. The size, 20px, is the
-// operator's 2026-12-03 letter; the figure is the one the tab ships (row Q5, D547): the silhouette, the near
+// the nav, not instead of it - option 2 was refused while `check:naming` stands. The size is 24px: MS45 built
+// it at 20 (the operator's 2026-12-03 letter, S155, D549) and the nav round of the same day asked for the nav
+// and everything inside it 20% larger (S157, D551), which on this mark is one 4px step of the ratified 4px
+// grid. The figure is the one the tab ships (row Q5, D547): the silhouette, the near
 // half of the equator, the two meridians, the two right-angle marks and the pole - and NOT the far half.
 // Two reasons the far arc is not drawn here, both measured: at 20px its `5 4` dash lands as 3.85/3.08 device
 // px, coarse enough to read as a broken line rather than as occlusion, and the operator has twice asked for
 // the dashed arc to go from the small renderings (2026-11-27, repeated 2026-12-02).
 //
-// WHY THE STROKES ARE NOT THE HERO'S. `sw` is in viewBox units; the mark's ink box is 117.36 units wide and
-// drawn at 20 device px, so a 1.3-unit stroke lands at 0.22 device px - a smudge with no measurable colour
+// WHY THE STROKES ARE NOT THE HERO'S. `sw` is in viewBox units; the mark's ink box is 117.36 units wide, so
+// drawn at 20 device px a 1.3-unit stroke lands at 0.22 device px - a smudge with no measurable colour
 // identity (D119). The mark therefore draws the SAME shapes at a solved weight, exactly as the tab rows do
 // (D498): `k = floorPx / (minStroke * scale)`, so the thinnest line lands at exactly the floor. `design/
 // logo-tab.mjs`'s `weightFor` solves the identical equation for the tab; this is the same arithmetic on the
 // same table, in the file that owns the table, because `src/` cannot import a design instrument.
 export const MARK_SLOTS = LOGO_SLOTS.filter((s) => s !== 'rear');
-export const NAV_MARK = { size: 20, floorPx: 1.0, slots: MARK_SLOTS };
+export const NAV_MARK = { size: 24, floorPx: 1.0, slots: MARK_SLOTS };
 // 6 stroked shapes + the filled pole. A mark missing one of them is a different figure, and `check:render`
 // counts it against this number rather than against the hero's 8.
 export const NAV_MARK_SHAPE_COUNT = MARK_SLOTS.filter((s) => s !== 'dot').length + 1;
