@@ -58,7 +58,7 @@
     const labelSum = labels.reduce((s, a) => s + a.scrollWidth, 0);
     // The row's needed width from the identity anchor's own extent: the mark is INSIDE that anchor, so its
     // scrollWidth already carries the sphere and the space between it and the name.
-    const rowNeeded = (identityWidth) => +(identityWidth + labelSum + gap * labels.length).toFixed(1);
+    const rowNeeded = (identityWidth, sum = labelSum) => +(identityWidth + sum + gap * labels.length).toFixed(1);
 
     const markEl = idLink.querySelector('svg[data-logo="navMark"]');
     const variants = [];
@@ -87,6 +87,20 @@
     push('C0', 'shipped: the sphere and the name in one anchor', rowNeeded(idLink.scrollWidth),
       { mark: shipped.w, thinnestPx: shipped.strokeStats ? shipped.strokeStats.thinnest : null });
 
+    // N0 prices the DATE CHIP at the rung being measured (D311): the same row with the `data-nav-date`
+    // span hidden. At the 320 floor the span is `hidden xs:inline`, so the delta there is 0 and the
+    // probe proves it instead of asserting it; each rung gets its own number rather than one number
+    // carried across three tiers.
+    const chipEl = navEl.querySelector('[data-nav-date]');
+    if (chipEl) {
+      const restore = chipEl.style.display;
+      const visible = chipEl.getBoundingClientRect().width > 0;
+      chipEl.style.display = 'none';
+      const sumNoChip = labels.reduce((s, a) => s + a.scrollWidth, 0);
+      chipEl.style.display = restore;
+      push('N0', visible ? 'the shipped row with the date chip hidden' : 'the shipped row; the date chip is already hidden at this width', rowNeeded(idLink.scrollWidth, sumNoChip), { mark: shipped.w });
+    }
+
     if (markEl) {
       const before = { w: markEl.getAttribute('width'), h: markEl.getAttribute('height') };
 
@@ -97,14 +111,25 @@
       markEl.style.display = '';
       push('C1', 'the same row with the sphere removed (the row before MS45)', rowNeeded(nameOnly), { mark: 0 });
 
+      // The box has two possible homes: the attributes and, above --breakpoint-nav-wide, a Tailwind class
+      // (MS72, S162, D557). Mutating only the attributes paints nothing once the class is in force, which makes
+      // every candidate size measure the shipped row - a probe that reports five identical numbers is not
+      // pricing five sizes. An inline style beats both, so every candidate is actually painted.
       for (const size of SIZES) {
         markEl.setAttribute('width', size);
         markEl.setAttribute('height', size);
+        markEl.style.width = `${size}px`;
+        markEl.style.height = `${size}px`;
         const stats = strokeStats(markEl);
+        const painted = markEl.getBoundingClientRect().width;
         const identityWidth = idLink.scrollWidth;
         markEl.setAttribute('width', before.w);
         markEl.setAttribute('height', before.h);
+        markEl.style.width = '';
+        markEl.style.height = '';
         push(`M${size}`, `sphere ${size}px beside the name`, rowNeeded(identityWidth), {
+          painted: painted,
+          mark: size,
           mark: size,
           thinnestPx: stats ? stats.thinnest : null,
           thickestPx: stats ? stats.thickest : null,

@@ -1,5 +1,6 @@
 ---
-// LogoMark.astro — the club's sphere at NAV size (MS45, S155, D549; 24px since MS70, S157, D551).
+// LogoMark.astro — the club's sphere at NAV size (MS45, S155, D549; 24px since MS70, S157, D551; 28px above
+// --breakpoint-nav-wide since MS72, S162, D557).
 //
 // WHY THIS EXISTS AND WHY IT IS NOT THE FAVICON. `public/favicon.svg` is a tab artifact with its own plate,
 // its own ground and a weight solved for a 16px slot (D498). The nav mark is the hero's drawing, so it comes
@@ -22,7 +23,7 @@
 // The class strings are LITERAL, not computed: Tailwind generates CSS only for classes it sees in source, so
 // a computed name paints nothing (D110). The assertion below is the build-time half of the coupling;
 // `npm run check:render` is the painted half.
-import { LOGO, LOGO_COLOURS, NAV_MARK, MARK_SLOTS, markStrokes } from '../lib/logo.mjs';
+import { LOGO, LOGO_COLOURS, NAV_MARK, NAV_MARK_WIDE, MARK_SLOTS, markStrokes } from '../lib/logo.mjs';
 
 const STROKE_CLASS: Record<string, string> = {
   ring: 'stroke-gold', front: 'stroke-gold',
@@ -44,13 +45,22 @@ if (MARK_SLOTS.includes('rear'))
   throw new Error('LogoMark.astro draws the far half of the equator; the nav mark is the abbreviated figure (S155, D549)');
 
 const m = markStrokes(NAV_MARK.size, NAV_MARK.floorPx);
+
+/* MS72 (S162, D557): above --breakpoint-nav-wide (640px) the mark's BOX moves, written as a literal Tailwind
+   class because Tailwind generates CSS only for classes it sees in source (D110). The assert is the build-time
+   half of the coupling; `check:render` is the painted half. The strokes are not re-solved for the wider box:
+   they are solved for the smaller rung, and painting them 4px wider thickens the thinnest line from 1.002 to
+   1.169 device px, which is over D119's floor rather than under it. */
+const WIDE_BOX = 'nav-wide:w-7 nav-wide:h-7';   // 28px, the rung NAV_MARK_WIDE declares
+if (NAV_MARK_WIDE.size !== 28)
+  throw new Error(`LogoMark.astro paints the wide rung as ${WIDE_BOX} (28px) but src/lib/logo.mjs declares NAV_MARK_WIDE.size = ${NAV_MARK_WIDE.size} - a class Tailwind can see and a size the gate reads must be one number (D110, D264)`);
 ---
 <svg
   data-logo="navMark"
   width={NAV_MARK.size}
   height={NAV_MARK.size}
   viewBox={`${m.box.x} ${m.box.y} ${m.box.w} ${m.box.h}`}
-  class="flex-shrink-0"
+  class={`flex-shrink-0 ${WIDE_BOX}`}
   aria-hidden="true"
   data-mark-floor={NAV_MARK.floorPx}
 >

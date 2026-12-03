@@ -56,7 +56,7 @@
 import { execFileSync, execFile } from 'node:child_process';
 import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LOGO, LOGO_SLOTS, LOGO_SHAPE_COUNT, NAV_MARK, NAV_MARK_SHAPE_COUNT, MARK_SLOTS } from '../src/lib/logo.mjs';
+import { LOGO, LOGO_SLOTS, LOGO_SHAPE_COUNT, NAV_MARK, NAV_MARK_WIDE, NAV_MARK_SHAPE_COUNT, MARK_SLOTS } from '../src/lib/logo.mjs';
 
 // What a drawn figure must contain is a property of the SURFACE, not of the logo (MS45, S155). The hero draws
 // the whole table; the nav mark draws the abbreviation the tab ships too — the same shapes minus the far half
@@ -173,6 +173,29 @@ if (NAV_SCALE !== null && !widths.includes(NAV_SCALE)) {
     console.log(`NOTE  the nav scales at ${NAV_SCALE}px and this run's width set omits it, so the flip itself is unmeasured here (the shipped matrix carries ${NAV_SCALE} for exactly that reason).`);
   } else {
     console.error(`the default width set dropped ${NAV_SCALE}px — the nav scales there (MS70, S157, D551), and a flip nobody measures is a layout nobody has looked at (the same reason 640 joined the set)`);
+    process.exit(1);
+  }
+}
+// MS72 (S162, D557): the nav's second rung, read the same way. A breakpoint with no rung token beside it is a
+// flip this gate cannot verify, and a rung a second rung sits *below* the first is not a second rung - it is two
+// rules for the same viewport, which is how a nav starts mixing tiers without anyone noticing.
+const navWideTok = THEMED.match(/--breakpoint-nav-wide:\s*([0-9.]+)rem/);
+const NAV_WIDE = navWideTok ? Math.round(Number(navWideTok[1]) * 16) : null;
+const NAV_LABEL_WIDE = textTok('nav-label-wide');
+const NAV_WORDMARK_WIDE = textTok('nav-wordmark-wide');
+if (NAV_WIDE !== null && (NAV_LABEL_WIDE === null || NAV_WORDMARK_WIDE === null)) {
+  console.error(`--breakpoint-nav-wide is declared at ${NAV_WIDE}px but the block declares no ${NAV_LABEL_WIDE === null ? '--text-nav-label-wide' : '--text-nav-wordmark-wide'} — the gate cannot tell which rung the row is supposed to paint above it (MS72, S162, D557)`);
+  process.exit(1);
+}
+if (NAV_WIDE !== null && NAV_SCALE !== null && NAV_WIDE <= NAV_SCALE) {
+  console.error(`--breakpoint-nav-wide (${NAV_WIDE}px) is at or below --breakpoint-nav-scale (${NAV_SCALE}px) — two rungs declared at the same step means no viewport can tell which one it wants`);
+  process.exit(1);
+}
+if (NAV_WIDE !== null && !widths.includes(NAV_WIDE)) {
+  if (process.env.RENDER_WIDTHS) {
+    console.log(`NOTE  the nav takes its second rung at ${NAV_WIDE}px and this run's width set omits it, so that flip is unmeasured here.`);
+  } else {
+    console.error(`the default width set dropped ${NAV_WIDE}px — the nav steps up there (MS72, S162, D557), and a flip nobody measures is a layout nobody has looked at`);
     process.exit(1);
   }
 }
@@ -474,15 +497,17 @@ for (const route of routes) {
       const links = j.nav.links.slice(1);              // links[0] is the wordmark
       const tiers = new Set(links.map((l) => l.fs));
       if (tiers.size > 1) fails.push(`${at}: nav links mix ${tiers.size} type tiers (${[...tiers].join(', ')}) — one tier per viewport` + (NAV_NARROW === null ? ', and no --breakpoint-nav-narrow is declared: a second tier needs a ratified token, not a bracket (D117)' : ''));
-      const want = NAV_SCALE !== null && w >= NAV_SCALE ? `${NAV_LABEL}px`
+      const want = NAV_WIDE !== null && w >= NAV_WIDE ? `${NAV_LABEL_WIDE}px`
+        : NAV_SCALE !== null && w >= NAV_SCALE ? `${NAV_LABEL}px`
         : NAV_NARROW === null ? `${LABEL}px`
         : (w < NAV_NARROW ? `${textTok('micro')}px` : `${LABEL}px`);   // DESIGN.md's type table, read from the block
       for (const l of links) if (l.fs !== want) fails.push(`${at}: nav link ${JSON.stringify(l.t)} renders ${l.fs} at ${w}px, want ${want}`);
       // MS70: the wordmark is not a nav link for the tier rule (it is the identity, set in serif), but its
       // rung is still a number the gate can read off the artifact rather than remember.
       const wm = j.nav.links[0];
-      const wantWm = NAV_SCALE !== null && w >= NAV_SCALE ? `${NAV_WORDMARK}px` : `${BODY}px`;
-      if (wm && wm.fs !== wantWm) fails.push(`${at}: the nav wordmark renders ${wm.fs} at ${w}px, want ${wantWm} (${NAV_SCALE !== null && w >= NAV_SCALE ? `--text-nav-wordmark, the rung above --text-body at the nav scale step of ${NAV_SCALE}px` : '--text-body'}) — MS70, S157, D551`);
+      const wantWm = NAV_WIDE !== null && w >= NAV_WIDE ? `${NAV_WORDMARK_WIDE}px`
+        : NAV_SCALE !== null && w >= NAV_SCALE ? `${NAV_WORDMARK}px` : `${BODY}px`;
+      if (wm && wm.fs !== wantWm) fails.push(`${at}: the nav wordmark renders ${wm.fs} at ${w}px, want ${wantWm} (${NAV_WIDE !== null && w >= NAV_WIDE ? `--text-nav-wordmark-wide, the second rung at the nav's ${NAV_WIDE}px step` : NAV_SCALE !== null && w >= NAV_SCALE ? `--text-nav-wordmark, the rung above --text-body at the nav scale step of ${NAV_SCALE}px` : '--text-body'}) — MS70, S157, D551; MS72, S162, D557`);
       const right = Math.max(...j.nav.links.map((l) => l.right));
       if (right > j.vw) fails.push(`${at}: nav row reaches ${right}px on a ${j.vw}px viewport — the label set no longer fits (D100's probe)`);
       if (j.nav.row && j.nav.row.needed > j.nav.row.available + 0.5) {
@@ -496,8 +521,11 @@ for (const route of routes) {
       //     nothing a visitor can see.
       if (!j.nav.mark) fails.push(`${at}: the nav's identity anchor carries no logo mark — MS45 put the ${NAV_MARK.size}px sphere beside the name, and the fit rule above is priced against a row that has it`);
       else {
-        if (Math.abs(j.nav.mark.w - NAV_MARK.size) > 1 || Math.abs(j.nav.mark.h - NAV_MARK.size) > 1)
-          fails.push(`${at}: nav mark measures ${j.nav.mark.w}x${j.nav.mark.h}, declared at ${NAV_MARK.size}x${NAV_MARK.size} (${SURFACE.navMark.why}) — the row's width was priced for the declared size`);
+        // 4e's size is rung-dependent (MS72, S162, D557): 24 below --breakpoint-nav-wide, 28 above it. Both
+        // numbers come from src/lib/logo.mjs, so a retuned rung re-prices this gate in the same commit.
+        const markWant = (NAV_WIDE !== null && w >= NAV_WIDE) ? NAV_MARK_WIDE.size : NAV_MARK.size;
+        if (Math.abs(j.nav.mark.w - markWant) > 1 || Math.abs(j.nav.mark.h - markWant) > 1)
+          fails.push(`${at}: nav mark measures ${j.nav.mark.w}x${j.nav.mark.h}, declared at ${markWant}x${markWant} for this width (${NAV_WIDE !== null && w >= NAV_WIDE ? 'NAV_MARK_WIDE, the second rung at ' + NAV_WIDE + 'px' : 'NAV_MARK, the rung below it'}) — the row's width was priced for the declared size`);
         if (j.nav.mark.count !== NAV_MARK_SHAPE_COUNT)
           fails.push(`${at}: nav mark draws ${j.nav.mark.count} shapes, the nav figure declares ${NAV_MARK_SHAPE_COUNT} (${MARK_SLOTS.join(', ')}) — the far equator arc is left out on purpose, so a shape count is the only way to tell an abbreviation from a dropped line`);
         if (j.nav.mark.thinnestDevicePx === null) fails.push(`${at}: nav mark paints no stroke at all — a mark with no line is a dot, not the club's sphere`);
@@ -578,7 +606,11 @@ for (const route of routes) {
       }
       if (m.wantRatio && Math.abs(m.ratio - m.wantRatio) > 0.02 * m.wantRatio) fails.push(`${at2}: box is ${m.w}x${m.h} (ratio ${m.ratio}) but the viewBox says ${m.wantRatio} — an inline <svg> that loses its intrinsic ratio falls back to 300x150`);
       if (surf) {
-        if (Math.abs(m.w - surf.size) > 1 || Math.abs(m.h - surf.size) > 1) fails.push(`${at2}: box is ${m.w}x${m.h}, declared at ${surf.size}x${surf.size} (${surf.why}) — the nav row's width is priced for the declared size, so a mark that grows or collapses is a layout finding as well as a drawing one`);
+        // MS72 (S162, D557): the nav mark has two rungs, 24 below --breakpoint-nav-wide and 28 above it. The
+        // width this viewport is in decides which one the artifact is held to, so a mark that grows on the
+        // wrong side of the step is still a finding.
+        const wantSize = (NAV_WIDE !== null && w >= NAV_WIDE) ? NAV_MARK_WIDE.size : surf.size;
+        if (Math.abs(m.w - wantSize) > 1 || Math.abs(m.h - wantSize) > 1) fails.push(`${at2}: box is ${m.w}x${m.h}, declared at ${wantSize}x${wantSize} for this width (${NAV_WIDE !== null && w >= NAV_WIDE ? 'NAV_MARK_WIDE, the second rung at ' + NAV_WIDE + 'px' : surf.why}) — the nav row's width is priced for the declared size, so a mark that grows or collapses is a layout finding as well as a drawing one`);
       } else if (m.w < 40 || m.h < 20) fails.push(`${at2}: box is ${m.w}x${m.h} — the logo collapsed instead of scaling to its column`);
       if (m.role === 'img' && !m.label) fails.push(`${at2}: role="img" with no accessible name — it announces nothing`);
       if (!m.role && !m.hidden) fails.push(`${at2}: visible with no role and no aria-hidden — name it or hide it (the hero's old photo invented "Math Study Group Session", D120)`);

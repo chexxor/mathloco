@@ -23,7 +23,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { LOGO } from '../src/lib/logo.mjs';
+import { LOGO, NAV_MARK_WIDE } from '../src/lib/logo.mjs';
 import { MARKS } from '../src/lib/platform-marks.mjs';
 import { pageFile } from './emitted-routes.mjs';
 
@@ -100,7 +100,7 @@ const dEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Editing the padding step of the first anchor that declares a control role. Attribute order in the built HTML
 // follows the source, so `data-control` precedes `class`; `extra` appends inert classes for the length case.
 const shrinkRole = (h, role, from, to, extra = '') =>
-  h.replace(new RegExp(`(<a[^>]*data-control="${role}"[^>]*class=")([^"]*)(")`), (m, head, cls, tail) => head + cls.replace(from, to) + extra + tail);
+  h.replace(new RegExp(`(<a[^>]*data-control="${role}"[^>]*class=")([^"]*)(")`), (_m, head, cls, tail) => head + cls.replace(from, to) + extra + tail);
 // Every logo case below breaks the NAV MARK, the only drawing an emitted page paints since S159. The anchors
 // are the mark's own handles (`data-slot`), which the component owns, not a snapshot of a class list.
 const pathEl = (s) => new RegExp(`<path data-slot="${s.slot}" d="${dEsc(s.d)}"[^>]*></path>`);
@@ -171,14 +171,14 @@ const cases = [
   ['the identity anchor draws no mark at all', (h) => h.replace('data-logo="navMark"', 'data-nothing="navMark"'), /paints no logo drawing at all/],
   // 4. a box that lost its viewBox ratio: the mark squashes and every class still resolves, because "the
   //    class exists" was never "the box is the shape".
-  ['mark box off its own viewBox ratio', (h) => h.replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, `data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size * 2}"`), /box is .* but the viewBox says/],
+  ['mark box off its own viewBox ratio', (h) => h.replace(' nav-wide:w-7 nav-wide:h-7', '').replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, `data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size * 2}"`), /box is .* but the viewBox says/],
   // 5b. the same line floor on the shape the floor is NOT supposed to look at: the meeting point is a filled
   //     disc (`stroke-none`), so the cascade's `stroke-width` is the SVG initial 1 and nothing strokes. The gate
   //     skips it — and this case is what stops that skip from being a hole: give the disc a REAL stroke under
   //     1px and it must fail exactly like a line does. A presentation attribute, not a class (case 2's lesson).
   ['pole dot given a real stroke under 1px', (h) => h.replace(
     new RegExp(`(<circle data-slot="dot" cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}") class="stroke-none `),
-    (m, el) => `${el} stroke="#101014" stroke-width="0.3" class="`), /stroke lands at [\d.]+px on screen/],
+    (_m, el) => `${el} stroke="#101014" stroke-width="0.3" class="`), /stroke lands at [\d.]+px on screen/],
   // 5b2. the D487 guard itself: the gate compares the drawings the MARKUP declares with the drawings the probe
   //       REPORTS. A `data-logo` on a non-svg element declares a drawing the probe cannot report — exactly the
   //       shape of the rename that made six routes read an empty `marks` array while the hero SVG sat in the
@@ -188,21 +188,31 @@ const cases = [
   //   the hero: its own shape count, its own declared box and its own line floor, all held by render-gate 4e
   //   and the per-surface branch of rule 7. Each of the four failures a nav mark can have is planted here.
   ['nav mark deleted from the identity anchor', (h) => h.replace(/<svg data-logo="navMark"[\s\S]*?<\/svg>/, ''), /identity anchor carries no logo mark/],
-  ['nav mark grown past its declared box', (h) => h.replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, 'data-logo="navMark" width="40" height="40"'), new RegExp(`nav mark measures 40x40, declared at ${NAV_MARK.size}x${NAV_MARK.size}`)],
+  // MS72 (S162, D557): at the 1240 control width the mark's box comes from the CSS rung (w-7/h-7 = 28px), not
+  // from the width/height attributes, so a planting that only edits the attributes paints nothing different -
+  // the case would read "ok" on a page the gate never looked at. Take the rung class away first, then the box.
+  ['nav mark grown past its declared box', (h) => h.replace(' nav-wide:w-7 nav-wide:h-7', '').replace(`data-logo="navMark" width="${NAV_MARK.size}" height="${NAV_MARK.size}"`, 'data-logo="navMark" width="40" height="40"'), new RegExp(`nav mark measures 40x40, declared at ${NAV_MARK_WIDE.size}x${NAV_MARK_WIDE.size} for this width`)],
   // The under-floor weight is DERIVED, not typed. A literal was the 20px-era number (5.01 at scale 0.1704 =
   // 0.854 device px); at the 24px rung (scale 0.2043, ring solved to 4.9 = 1.0011 viewBox-unit arithmetic, the browser measures 1.002 @measured
   // 2026-12-03 by node design/nav-lockup.mjs) the same literal measures 1.024 px and the case comes back
   // GREEN - a planting that stops planting is worse than no planting, because the line still reads "ok".
-  ['nav mark stroke solved below its floor', (h) => h.replace(`stroke-width="${MK.sw.ring}"`, `stroke-width="${(MK.sw.ring * 0.9).toFixed(2)}"`), /nav mark's thinnest line lands at [\d.]+ device px/],
+  ['nav mark stroke solved below its floor', (h) => h.replace(`stroke-width="${MK.sw.ring}"`, `stroke-width="${(MK.sw.ring * 0.8).toFixed(2)}"`), /nav mark's thinnest line lands at [\d.]+ device px/],
   ['nav mark missing the pole dot', (h) => h.replace(new RegExp(`<circle data-slot="dot" cx="${LOGO.dot.cx}" cy="${LOGO.dot.cy}" r="${LOGO.dot.r}"[^>]*></circle>`), ''), /nav figure declares 7/],
-  // 5g. the nav SCALE (MS70, S157, D551): render-gate 4d now reads two rungs from the token block — the
-  //   scaled label tier above --breakpoint-nav-scale and the wordmark's rung. Both failures are a class
-  //   removed from the built page, which is the only honest way to plant them: an injected class Tailwind
-  //   never saw in source paints nothing (D110), so taking the real one away is what the browser actually
-  //   shows. The control width for these cases is 1240, above the 420 scale step, so the gate wants 16px
-  //   labels and a 21.1px wordmark there.
-  ['nav label never steps up at the scale breakpoint', (h) => h.replace(' nav-scale:text-nav-label', ''), /nav link .* renders 13\.3px at 1240px, want 16px|nav links mix 2 type tiers/],
-  ['nav wordmark left on the body rung', (h) => h.replace(' nav-scale:text-nav-wordmark', ''), /nav wordmark renders 17\.6px at 1240px, want 21\.1px/],
+  // 5g. the nav RUNGS (MS70, S157, D551; MS72, S162, D557): render-gate 4d reads two steps of the ramp out of
+  //   the token block -- --breakpoint-nav-scale (420) and --breakpoint-nav-wide (640) -- and asks for the rung
+  //   that viewport is in. Both failures are a class removed from the built page, which is the only honest way
+  //   to plant them: an injected class Tailwind never saw in source paints nothing (D110), so taking the real
+  //   one away is what the browser actually shows. The control width for these cases is 1240, above BOTH steps,
+  //   so the gate wants 19.2px labels and a 25.3px wordmark there. That is also why the two MS70 cases now take
+  //   both rungs away: with the 640 rung still on the anchor, deleting only nav-scale changes nothing the
+  //   browser paints, and a case that passes for a reason other than the rule it names is not a detector (D555).
+  ['nav label takes no rung at all', (h) => h.replace(' nav-scale:text-nav-label nav-wide:text-nav-label-wide', ''), /nav link .* renders 13\.3px at 1240px, want 19\.2px/],
+  ['nav label stops at the first rung', (h) => h.replace(' nav-wide:text-nav-label-wide', ''), /nav link .* renders 16px at 1240px, want 19\.2px/],
+  ['nav wordmark left on the body rung', (h) => h.replace(' nav-scale:text-nav-wordmark nav-wide:text-nav-wordmark-wide', ''), /nav wordmark renders 17\.6px at 1240px, want 25\.3px/],
+  ['nav wordmark stops at the first rung', (h) => h.replace(' nav-wide:text-nav-wordmark-wide', ''), /nav wordmark renders 21\.1px at 1240px, want 25\.3px/],
+  // 5h. the mark's second box (MS72): the wide rung is declared in src/lib/logo.mjs as NAV_MARK_WIDE.size = 28,
+  //   so a mark that stays 24px at 1240 is the row's width priced against a figure the page is not painting.
+  ['nav mark left at the narrow box above the wide step', (h) => h.replace(' nav-wide:w-7 nav-wide:h-7', ''), /nav mark measures 24x24, declared at 28x28 for this width \(NAV_MARK_WIDE, the second rung at 640px\)/],
   // 6. controls, by the ROLE the markup declares (D140). These three are the counterfactual for the pair of
   //    rules that used to match on class substrings: design/records/0016 measured three shipped 40px tap
   //    targets the gate never saw, because the probe truncated `cls` at 120 characters and the class the rules

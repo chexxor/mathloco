@@ -25,7 +25,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { distState, staleLine } from './dist-fresh.mjs';
-import { LOGO, LOGO_COLOURS, MARK_SLOTS, NAV_MARK, markStrokes } from '../src/lib/logo.mjs';
+import { LOGO, LOGO_COLOURS, MARK_SLOTS, NAV_MARK, NAV_MARK_WIDE, markStrokes } from '../src/lib/logo.mjs';
 
 const args = process.argv.slice(2);
 const MARK_SIZES = [16, 20, 24, 28, 32];
@@ -36,6 +36,20 @@ const TMP = resolve('.design/tmp-nav-lockup');
 // scaled row fits, so the flip is measured rather than assumed — `check:render` refuses a default matrix
 // that drops it.
 const widths = (process.env.NAV_WIDTHS || '320,390,420,640,1240').split(',').map(Number);
+
+// The rungs are READ from the token block, never remembered here (D117, the same rule check:render follows):
+// a probe that types the breakpoint it is testing cannot notice the breakpoint moving, and the nav now has two
+// steps (--breakpoint-nav-scale 420 and --breakpoint-nav-wide 640, MS70 and MS72). Each rung carries the mark
+// box it paints as well as the type sizes, because the row's width is priced on all three at once.
+const CSS = readFileSync(resolve('src/styles/global.css'), 'utf8');
+const px = (name) => { const m = CSS.match(new RegExp(`--${name}:\\s*([0-9.]+)px`)); return m ? Number(m[1]) : null; };
+const rem = (name) => { const m = CSS.match(new RegExp(`--${name}:\\s*([0-9.]+)rem`)); return m ? Math.round(Number(m[1]) * 16) : null; };
+const RUNGS = [
+  { name: 'floor', from: 0, mark: NAV_MARK.size, label: px('text-label'), wordmark: px('text-body') },
+  { name: 'scale', from: rem('breakpoint-nav-scale'), mark: NAV_MARK.size, label: px('text-nav-label'), wordmark: px('text-nav-wordmark') },
+  { name: 'wide', from: rem('breakpoint-nav-wide'), mark: NAV_MARK_WIDE.size, label: px('text-nav-label-wide'), wordmark: px('text-nav-wordmark-wide') },
+].filter((r) => r.from !== null && r.label !== null && r.wordmark !== null);
+const rungFor = (w) => RUNGS.filter((r) => w >= r.from).pop() ?? RUNGS[0];
 
 // The mark, drawn from the ONE table the page draws it from (src/lib/logo.mjs), with the weight solved for
 // the size being priced — exactly the arithmetic LogoMark.astro uses. A specimen drawn with remembered
@@ -73,7 +87,12 @@ for (const w of widths) {
     try { json = JSON.parse(raw.slice(raw.indexOf('{'))); } catch { console.error(`  no report posted at ${w}px — retrying once`); }
   }
   if (!json) { console.error(`nav-lockup: firefox posted nothing at ${w}px after two attempts`); process.exit(1); }
-  rows.push({ width: w, available: json.available, gap: json.gap, nameWidth: json.nameWidth, mark: json.mark, labels: json.labels, variants: json.variants, faces: json.fonts });
+  const rung = rungFor(w);
+  rows.push({ width: w, available: json.available, gap: json.gap, rung: rung.name, rungFrom: rung.from, nameWidth: json.nameWidth, mark: json.mark, labels: json.labels, variants: json.variants, faces: json.fonts,
+    // The rung the artifact paints against the rung the token block declares. A row that paints the floor's
+    // sizes at 1240 fits the arithmetic and still measures nothing, so the probe reports the disagreement
+    // instead of quietly reporting a number.
+    rungOk: Math.abs((json.mark && json.mark.w) - rung.mark) <= 1 });
 }
 
 const report = {
@@ -86,6 +105,8 @@ const report = {
   markSizes: MARK_SIZES,
   markSource: 'src/lib/logo.mjs — LOGO.shapes filtered to MARK_SLOTS (the far equator arc is not drawn), weight solved by markStrokes() for each size',
   declared: { size: NAV_MARK.size, floorPx: NAV_MARK.floorPx, slots: MARK_SLOTS },
+  rungSource: 'src/styles/global.css --breakpoint-nav-scale / --breakpoint-nav-wide and the --text-nav-* tokens beside them (D117), plus NAV_MARK / NAV_MARK_WIDE in src/lib/logo.mjs',
+  rungs: RUNGS,
   shippedMark: rows[0]?.mark ?? null,
   rows,
 };
@@ -94,7 +115,8 @@ writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n');
 console.log(`nav-lockup: the nav lockup, measured @measured ${report.measuredAt.slice(0, 10)} (${report.os}, Node ${report.node}, ${report.browser})`);
 for (const r of rows) {
   const m = r.mark;
-  console.log(`\n@ ${r.width}px — row content box ${r.available}px, gap ${r.gap}px, identity anchor ${r.nameWidth}px, labels ${r.labels.map((l) => `${l.text} ${l.width}`).join(' · ')}`);
+  console.log(`\n@ ${r.width}px — ${r.rung} rung (declared at ${r.rungFrom}px) — row content box ${r.available}px, gap ${r.gap}px, identity anchor ${r.nameWidth}px, labels ${r.labels.map((l) => `${l.text} ${l.width}`).join(' · ')}`);
+  if (!r.rungOk) console.log(`  RUNG MISMATCH: the token block declares a ${RUNGS.find((x) => x.name === r.rung).mark}px mark at this width; the artifact paints ${m && m.w}px`);
   if (m && m.present) {
     const s = m.strokeStats;
     console.log(`  shipped mark: ${m.w}x${m.h}px, ${m.count} shapes [${m.slots}], thinnest line ${s ? s.thinnest : 'n/a'} device px (declared floor ${m.floor}) ${s && s.thinnest < m.floor ? 'REFUSED by D119' : 'clears D119'}`);
@@ -104,9 +126,11 @@ for (const r of rows) {
   for (const v of r.variants) {
     console.log(`  ${v.id}  ${v.desc.padEnd(52)} needs ${String(v.needed).padStart(6)}  ${v.verdict}${v.thinnestPx !== null ? `  (thinnest line ${v.thinnestPx} device px)` : ''}`);
   }
+  const c0 = r.variants.find((v) => v.id === 'C0'), n0 = r.variants.find((v) => v.id === 'N0');
+  if (c0 && n0) console.log(`  date chip (D311): C0 - N0 = ${(c0.needed - n0.needed).toFixed(1)}px at this rung (${n0.desc}) — the floor's cost is measured, not assumed`);
 }
 console.log(`D100: the row is nowrap, so a lockup that does not fit fails check:render at that width — it does not wrap.`);
-console.log(`check:render holds the shipped mark to ${NAV_MARK.size}x${NAV_MARK.size} and to the ${NAV_MARK.floorPx} device px line floor (src/lib/logo.mjs NAV_MARK).`);
+console.log(`check:render holds the painted mark to the rung this viewport is in (${RUNGS.map((r) => `${r.mark}px from ${r.from}px`).join(', ')}), and every line to the ${NAV_MARK.floorPx} device px floor (src/lib/logo.mjs NAV_MARK / NAV_MARK_WIDE).`);
 
 writeFileSync(SPECIMEN, specimen(report));
 console.log(`specimen -> ${SPECIMEN}`);
@@ -119,17 +143,18 @@ function specimen(R) {
     : `<p class="miss">no screenshot for ${w}px — re-run the measurement half</p>`;
   const tokens = [...new Set([...MARK_SLOTS, LOGO.dot.slot].map((s) => LOGO_COLOURS.paper[s]))];
   const rowsHtml = R.rows.map((r) => {
+    const rung = (R.rungs || []).find((x) => x.name === r.rung) || { mark: NAV_MARK.size, label: 13.3, wordmark: 17.6, from: 0, name: 'floor' };
     const body = r.variants.map((v) => `
       <div class="rowline">
         <div class="box" style="width:${r.available}px" title="the measured content box: ${r.available}px">
           ${v.mark ? markSvg(v.mark) : ''}
-          ${v.id.startsWith('X') ? '' : '<span class="name">Matheapolis</span>'}
+          ${v.id.startsWith('X') ? '' : `<span class="name" style="font-size:${rung.wordmark}px;line-height:${(rung.wordmark * 1.3).toFixed(1)}px">Matheapolis</span>`}
           ${v.id.startsWith('X') ? '' : r.labels.map((l) => `<a class="lbl">${esc(l.text)}</a>`).join('')}
         </div>
         <span class="num">${v.id} · needs ${v.needed} of ${r.available} · ${v.verdict}${v.thinnestPx !== null ? ` · thinnest line ${v.thinnestPx} device px` : ''}</span>
       </div>`).join('');
-    return `<section class="width"><h2>@ ${r.width}px — content box ${r.available}px, gap ${r.gap}px</h2>
-      <p class="why">The row is <code>flex-nowrap</code> (D100), so a lockup that needs more than ${r.available}px does not wrap: it fails <code>check:render</code>. <b>C0 is the shipped row</b>, so it reproduces the artifact exactly; C1 is the same row with the sphere removed — the counterfactual that makes the mark's cost a measured delta instead of a guess (D481 §c). M* draws the shipped figure at each candidate size, with its weight re-solved for that size; X* removes the name (refused while <code>check:naming</code> stands, priced anyway so the refusal has a number next to it).</p>
+    return `<section class="width"><h2>@ ${r.width}px — ${r.rung} rung (declared at ${r.rungFrom}px): content box ${r.available}px, gap ${r.gap}px, mark ${rung.mark}px, label ${rung.label}px, wordmark ${rung.wordmark}px</h2>
+      <p class="why">The row is <code>flex-nowrap</code> (D100), so a lockup that needs more than ${r.available}px does not wrap: it fails <code>check:render</code>. <b>C0 is the shipped row</b>, so it reproduces the artifact exactly; C1 is the same row with the sphere removed — the counterfactual that makes the mark's cost a measured delta instead of a guess (D481 §c). N0 is the shipped row with the date chip hidden, so the chip's cost is a measured delta at each rung rather than one number carried across three tiers (D311); M* draws the shipped figure at each candidate size, with its weight re-solved for that size; X* removes the name (refused while <code>check:naming</code> stands, priced anyway so the refusal has a number next to it).</p>
       ${body}
       ${shot(r.width)}
       </section>`;

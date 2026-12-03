@@ -61,6 +61,16 @@ button:focus-visible {
      (306 -> 351) while every element inside it grows 20%. */
   --breakpoint-nav-scale: 26.25rem;   /* 420px, rem so the gate that reports breakpoints can read it (D117) */
 
+  /* MS72 (the operator, 2026-12-03): "make the content in the nav bar 20% larger - I want to reduce the empty
+     space up there." The second rung of the same 1.200 ramp, declared as a token so `check:render` reads it
+     rather than remembering it (D117). It cannot start at the floor: `node design/nav-lockup.mjs --no-build`
+ @measured 2026-12-03 says the row at the 420 rung needs **351** where 420 offers **376** and where 320 offers
+     **276** - a third rung at the floor is 75px over the box, so `flex-nowrap` (D100) would fail the probe
+     rather than wrap. 640 is where the row can pay for it with room to spare, and 640 is already in the render
+     gate's width matrix, so the flip is measured at the width where it happens. */
+  --breakpoint-nav-wide: 40rem;       /* 640px: the nav's second step, named for the nav so a reader does not
+                                        mistake it for Tailwind's `sm` doing layout work it was never asked to do */
+
   /* RETIRED (D117, apply 4f): --breakpoint-nav-narrow is gone, and it stays gone. The nav needed a
      narrow type tier only because it carried four labels (wordmark + Schedule + Chat + Members), and two of
      those pointed at pages the build never emitted. With the dead paths dropped the wide tier needs 171px
@@ -196,6 +206,15 @@ button:focus-visible {
   --text-nav-label--line-height: 20px;
   --text-nav-wordmark: 21.1px;        /* the ramp step above text-body: 17.6 x 1.2 = 21.12 */
   --text-nav-wordmark--line-height: 28px;
+  /* MS72 (S162, D557): the nav's second rung, one more 1.200 step above the first. 16 x 1.2 = 19.2 and
+     21.1 x 1.2 = 25.32; the wordmark lands on the rung `--text-subhead` already occupies, so the nav takes an
+     existing step rather than inventing one. The sphere steps 24 -> 28 (src/lib/logo.mjs NAV_MARK_WIDE): 24 x 1.2
+     = 28.8 is not a 4px-grid size, and D119's floor is solved for the SMALLEST rung - a mark drawn with the 24px
+     strokes and painted at 28px lands at 1.169 device px, above the floor, not below it. */
+  --text-nav-label-wide: 19.2px;      /* 16 x 1.2 */
+  --text-nav-label-wide--line-height: 24px;
+  --text-nav-wordmark-wide: 25.3px;   /* 21.1 x 1.2 = 25.32, the same step --text-subhead sits on */
+  --text-nav-wordmark-wide--line-height: 32px;
   --text-body: 17.6px;
   --text-body--line-height: 24px;
   --text-lede: 21.1px;

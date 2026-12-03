@@ -144,6 +144,8 @@ Round 8 (operator ruling, 2026-11-02): the reading ladder went up 10% and the ch
 | `text-label` | 13.3px | 16px | buttons, meta, status word, the nav labels **below** the scale step |
 | `text-nav-label` | 16px | 20px *(derived)* | nav labels and the nav date chip **above** `--breakpoint-nav-scale` (420px) — MS70 |
 | `text-nav-wordmark` | 21.1px | 28px *(derived)* | the nav wordmark above the same step — MS70 |
+| `text-nav-label-wide` | 19.2px | 24px *(derived)* | nav labels and the nav date chip **above** `--breakpoint-nav-wide` (640px) — MS72 |
+| `text-nav-wordmark-wide` | 25.3px | 32px *(derived)* | the nav wordmark above the same step — the step `text-subhead` already occupies — MS72 |
 | `text-body` | 17.6px | 24px | body copy, and the nav wordmark below the step |
 | `text-lede` | 21.1px | 28px | intro paragraph, card title |
 | `text-subhead` | 25.3px | 32px *(derived)* | section heading |
@@ -510,7 +512,16 @@ it freshness.
   `--breakpoint-nav-scale` (**420px**) the labels sit at `text-label` (13.3px) and the wordmark at
   `text-body` (17.6px); above it each takes the **next step of the 1.200 ramp** — `text-nav-label` 16px,
   `text-nav-wordmark` 21.1px — because a size bump that is not a rung is a new scale nobody ratified
-  (MS70, **S157**, **D551**). The sphere is 24px at **every** width; the step is type, not the drawing. The **wordmark** is the club's own name — `Matheapolis` since the 2026-11-07 rename, `MPLS Math Club`
+  (MS70, **S157**, **D551**). **MS72 declares the second rung the same way**: above `--breakpoint-nav-wide`
+  (**640px**) the labels take `text-nav-label-wide` 19.2px and the wordmark `text-nav-wordmark-wide` 25.3px —
+  16 × 1.2 and 21.1 × 1.2, one more step of the same ratified ramp, and 25.3 is the step `text-subhead` already
+  occupies, so the nav takes an existing rung rather than inventing one (the operator's "make the content in the
+  nav bar 20% larger", 2026-12-03; **S162**, **D557**). It cannot start below 420: the row at the scale rung needs
+  **351** where a 320 container offers **276**, so a third rung at the floor is 75px over the box and
+  `flex-nowrap` (D100) makes that a failed probe rather than a wrap @measured 2026-12-03 by
+  `node design/nav-lockup.mjs --no-build`. The sphere steps with the type — 24px below the wide step, 28px above
+  it (`NAV_MARK_WIDE` in `src/lib/logo.mjs`): 24 × 1.2 = 28.8 is not a size the 4px grid has, so the wide rung
+  takes 28, 16.7% larger. The **wordmark** is the club's own name — `Matheapolis` since the 2026-11-07 rename, `MPLS Math Club`
   before it — in `font-body` at the `text-body` step, ink, no accent: the old accent-coloured `Math` inside the wordmark depended on
   "Math" being a word inside the wordmark, and a coined single word has no word boundary to colour. (The `∑` summand
   went on 2026-11-16 under **S050/D379**; until then it sat only on the ink band, where `accent-on-ink` is the hue the
@@ -525,13 +536,20 @@ it freshness.
   stroke would land at 0.27 device px and paint nothing a visitor can see (**D119**); `markStrokes()` solves the weight for
   the 1.0 device-px floor the way the tab rows solve theirs (**D498**): ring and near equator 4.9 units → **1.002 device px**,
   meridians and right-angle marks 5.28 → **1.079** @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`
-  (Linux native, Node 24.22.1, Firefox, faces settled). `check:render` holds it to three numbers read out of the artifact
-  rather than remembered here: the painted box within ±1 of the declared `NAV_MARK.size`, exactly 7 shapes (`ring, front,
-  left, right, angleL, angleR, dot` — a count is the only way to tell an abbreviation from a dropped line, **D480**), and the
-  thinnest line at or above the floor the markup itself declares (`data-mark-floor`). It costs **32px** of the row: the
-  identity anchor measures **129px** at the floor (24 mark + 8 gap inside the anchor + 97 wordmark) and **148px** above the
-  scale step (24 + 8 + 116) @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`. The 16px variant
-  was priced and refused: its thinnest line lands at **0.801 device px**, under the floor **D119** sets.
+  (Linux native, Node 24.22.1, Firefox, faces settled). Painted at the wide rung's 28px the scale is 0.2385 and the
+  **same** solved strokes land at **1.169 device px** @measured 2026-12-03 by the same probe: the mark steps by box,
+  not by re-solved weight, because re-solving for 28 would put the 420 rung's thinnest line at 0.86 device px —
+  under the floor for a viewport that is not the one being widened.
+  `check:render` holds it to three numbers read out of the artifact rather than remembered here: the painted box
+  within ±1 of the size the *rung this viewport is in* declares — `NAV_MARK.size` (24) below
+  `--breakpoint-nav-wide`, `NAV_MARK_WIDE.size` (28) above it, both from `src/lib/logo.mjs` — exactly 7 shapes
+  (`ring, front, left, right, angleL, angleR, dot` — a count is the only way to tell an abbreviation from a dropped
+  line, **D480**), and the thinnest line at or above the floor the markup itself declares (`data-mark-floor`).
+  The mark's own cost is measured, not assumed: the identity anchor is **129px** at the floor (24 mark + 8 gap
+  inside the anchor + 97 wordmark), **148px** above the scale step (24 + 8 + 116) and **175px** above the wide step
+  (28 + 8 + 139) @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build` — 32px of the row at the two phone
+  rungs, 36px above 640. The 16px variant was priced and refused: its thinnest line lands at **0.668 device px**, the
+  20px one at **0.835**, both under the floor **D119** sets @measured 2026-12-03 by the same probe.
 - **The label set is the wordmark plus `Dates`, `Chat` and `Ways in`.** `Schedule` and `Members` were dropped on
   2026-11-02 (D117): the build then emitted `index.html`, `chat/index.html` and `404.html` only, and `public/` has
   no redirect rules, so those two labels were links to the 404 page — on `main` as well as here. A nav item requires
@@ -542,7 +560,11 @@ it freshness.
   Firefox 159.0, faces settled, the same needed-vs-available arithmetic `check:render` runs). **Above the scale step**
   (420px and wider) the same row needs **351**: anchor 148 (24 + 8 + 116 wordmark), `Dates 5 Dec` 91, `Chat` 35,
   `Join` 29, three 16px gaps @measured 2026-12-03 by the same probe — 25px inside the 376px box 420 offers, 229 inside
-  640's, 813 inside 1240's. That 351 is the number a new nav element has to be priced against, not the 276. Earlier lines here said
+  640's, 813 inside 1240's. **Above the wide step (640px and wider) it needs 409**: anchor 175 (28 + 8 + 139),
+  `Dates 5 Dec` 109, `Chat` 42, `Join` 35, three 16px gaps @measured 2026-12-03 by the same probe — 171 inside 640's
+  580px box, 755 inside 1240's 1164px. The number a new nav element is priced against is therefore **runged**: 266 at
+  the floor, 351 from 420, 409 from 640 — quoting one of them as "the nav's width" is the error MS70's row already
+  named. Earlier lines here said
   **176px** (2026-11-03, when the wordmark was `MPLS Math Club`), **217px** (2026-11-07, two labels) and **257px**
   (2026-11-14, `Ways in` instead of `Join`); each was true of the row that existed then and is kept as history, not as a
   figure to quote. `--breakpoint-nav-narrow` (370px) and the narrow `text-micro` nav tier
@@ -562,9 +584,11 @@ it freshness.
   2026-11-14). The chip is a `data-nav-date` span inside the same anchor, taken from the same
   `scheduleWindow(upcoming(), todayIn())` call the schedule page makes, `hidden xs:inline` (D329 lifted the tier from
   `sm` to `--breakpoint-xs: 380px`) because the row carrying it does not fit at the floor: at 320 the chip is hidden and
-  the row needs **266 of 276**, and the chip itself is 40px (the `Dates` anchor measures 36 without it, 76 with it)
-  @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`. Above the nav scale step the same chip costs **56px**
-  (`Dates` 35 → `Dates 5 Dec` 91) @measured 2026-12-03 by the same probe. At 390 the row with the chip needs **306 of 346**, so the
+  the row needs **266 of 276**, and the chip is measured as a delta, not as arithmetic: the probe's **N0** variant is
+  the shipped row with the `data-nav-date` span hidden, so the chip costs **0px** at the 320 floor (it is already
+  hidden there — the probe proves the assertion instead of restating it), **40px** at 390 (`Dates` 36 → `Dates 5 Dec` 76),
+  **48px** at the scale rung (43 → 91) and **57px** at the wide rung (52 → 109) @measured 2026-12-03 by
+  `node design/nav-lockup.mjs --no-build`. At 390 the row with the chip needs **306 of 346**, so the
   chip paints from 380 up and the round-3 read's criterion 5 ("visible at 390px") is met @measured 2026-12-03 by
   `npm run check:render:dist`. A date in the
   nav is chrome, not a dated surface: `check:dated-surfaces` fails a chip whose date is not the first date
@@ -1358,7 +1382,7 @@ npm run check:render            # build, then measure dist/client in Firefox: co
                                 # Builds first unless --no-build; 4 firefox at once, one retry per cell.
 npm run check:render:dist       # the same measurement on the dist that exists (--no-build): right after verify,
                                 # or whenever a rebuild would undo the thing being measured
-node design/render-gate-selftest.mjs   # mutate the built page thirty-two ways (9 logo, 6 nav, 4 control,
+node design/render-gate-selftest.mjs   # mutate the built page thirty-five ways (9 logo, 9 nav, 4 control,
                                 # 1 notice boundary, 2 inset ring, 1 leaked comment, 9 sign-up cluster) and require
                                 # check:render to FAIL each one, with the unmutated page as the clean control — D118,
                                 # applied to a pixel gate

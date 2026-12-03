@@ -329,6 +329,13 @@ for (const [ground, map] of Object.entries(LOGO_COLOURS)) {
 // same table, in the file that owns the table, because `src/` cannot import a design instrument.
 export const MARK_SLOTS = LOGO_SLOTS.filter((s) => s !== 'rear');
 export const NAV_MARK = { size: 24, floorPx: 1.0, slots: MARK_SLOTS };
+/* MS72 (S162, D557): the nav's second rung, 640px up. 24 x 1.2 = 28.8, which is not a size the 4px grid has,
+   so the wide rung takes 28 - 16.7% bigger, the nearest rung-shaped number. `floorPx` stays 1.0 and the
+   strokes stay solved for the SMALLER rung: painted at 28px a line solved to the 24px floor lands at 1.169
+   device px @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`, above D119's floor. Solving them
+   for 28 instead would put the 420 rung's thinnest line at 0.86 device px, under the floor - the reason the
+   mark scales by box size and not by re-solved strokes. */
+export const NAV_MARK_WIDE = { size: 28, floorPx: NAV_MARK.floorPx, slots: MARK_SLOTS, rungOf: NAV_MARK.size };
 // 6 stroked shapes + the filled pole. A mark missing one of them is a different figure, and `check:render`
 // counts it against this number rather than against the hero's 8.
 export const NAV_MARK_SHAPE_COUNT = MARK_SLOTS.filter((s) => s !== 'dot').length + 1;

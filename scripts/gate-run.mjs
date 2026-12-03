@@ -594,7 +594,7 @@ const BROWSER = [
   // read-only probes, a logo or space probe could measure a planted page and report a finding that never
   // happened — a race that reads as a flaky browser gate. (It must not rebuild either: check:render would
   // build over its own fixtures and selftest nothing.)
-  { name: 'check:render:selftest', desc: 'thirty-two mutations, each of which check:render must FAIL, led by a clean-control run on the UNmutated page (**32 cases, 0 wrong** @measured 2026-12-03 by `node design/render-gate-selftest.mjs`; 6 of them are the nav: the 24px mark deleted, grown past its declared box, thinned under its 1px floor, pole dropped, and each of the two MS70 scale rungs taken away). Last: it mutates dist', needs: ['check:render:dist', 'check:logo', 'check:social:live', 'check:space', 'check:ground'] },
+  { name: 'check:render:selftest', desc: 'thirty-five mutations, each of which check:render must FAIL, led by a clean-control run on the UNmutated page (**35 cases, 0 wrong** @measured 2026-12-03 by `node design/render-gate-selftest.mjs`; 9 of them are the nav: the mark deleted, grown past its declared box, thinned under its 1px floor, pole dropped, and each rung taken away - the label and the wordmark left on the tier below the step this viewport is in, and the mark left at the narrow box above the 640px wide step (MS70, S157; MS72, S162). Last: it mutates dist', needs: ['check:render:dist', 'check:logo', 'check:social:live', 'check:space', 'check:ground'] },
 ];
 
 const args = process.argv.slice(2);
