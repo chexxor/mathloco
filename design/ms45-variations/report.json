@@ -1,11 +1,22 @@
 {
-  "generatedAt": "2026-12-04T00:45:30.576Z",
-  "headFull": "8fcc9317fcca194010abe5d693288f35f44e98d8",
+  "generatedAt": "2026-12-04T06:15:09.437Z",
+  "headFull": "58aa18b692b18730414cad2d64b8b2f1f2d2376c",
   "dirtyPaths": [
-    "M design/ms45-variations/options.mjs",
-    " M docs/nycresistor-practices-2026-12-03.md"
+    "M design/emitted-routes.mjs",
+    " M design/ms45-variations.mjs",
+    " M design/ms45-variations/options.mjs",
+    " M design/ms45-variations/report.json",
+    " M package.json",
+    " M scripts/check-line-art.mjs",
+    " M scripts/check-naming.mjs",
+    " M scripts/check-outline.mjs",
+    " M scripts/check-page-exit.mjs",
+    " M scripts/check-provenance.mjs",
+    "?? design/surface-fit.mjs",
+    "?? design/surface-fit/",
+    "?? scripts/check-surface-options.mjs"
   ],
-  "artifactStamp": 1796344985445.1626,
+  "artifactStamp": 1796364560603.08,
   "widths": [
     320,
     390,
@@ -13,6 +24,171 @@
   ],
   "linkCeiling": 6,
   "note": "MS45 §B variations, measured on specimens of this tip's dist/client. Nothing ships: every plant lives in a throwaway copy under .design/, and no candidate has an intent row or a copy-contract row (S141: index first, then page, then sentence).",
+  "surfaceAudit": {
+    "idea": "MS45 §B: the tagline, the closing-block facts, the conduct policy, the directions",
+    "instrument": "design/surface-fit.mjs",
+    "inventory": "design/surface-fit/report.json",
+    "partial": false,
+    "candidates": [
+      {
+        "id": "A0",
+        "family": "Tagline",
+        "surface": "control: no tagline anywhere",
+        "kind": "existing-surface",
+        "route": "/"
+      },
+      {
+        "id": "A1",
+        "family": "Tagline",
+        "surface": "title only (painted nowhere)",
+        "kind": "existing-surface",
+        "route": "/"
+      },
+      {
+        "id": "A2",
+        "family": "Tagline",
+        "surface": "hero subline, under the lede",
+        "kind": "existing-surface",
+        "route": "/"
+      },
+      {
+        "id": "A3",
+        "family": "Tagline",
+        "surface": "a line in the closing band",
+        "kind": "closing-band",
+        "route": "/"
+      },
+      {
+        "id": "B0",
+        "family": "Closing-block facts",
+        "surface": "control: the band as shipped",
+        "kind": "closing-band",
+        "route": "/"
+      },
+      {
+        "id": "B1",
+        "family": "Closing-block facts",
+        "surface": "band + the venue record only",
+        "kind": "closing-band",
+        "route": "/"
+      },
+      {
+        "id": "B2",
+        "family": "Closing-block facts",
+        "surface": "band + venue + cadence",
+        "kind": "closing-band",
+        "route": "/"
+      },
+      {
+        "id": "B3",
+        "family": "Closing-block facts",
+        "surface": "band + the whole record (venue, cadence, platforms, the person)",
+        "kind": "closing-band",
+        "route": "/"
+      },
+      {
+        "id": "C0",
+        "family": "Code of conduct",
+        "surface": "control: the word \"conduct\" appears nowhere",
+        "kind": "existing-surface",
+        "route": "/"
+      },
+      {
+        "id": "C1",
+        "family": "Code of conduct",
+        "surface": "a two-sentence block in the closing band, pointing at the chat",
+        "kind": "closing-band",
+        "route": "/"
+      },
+      {
+        "id": "C2",
+        "family": "Code of conduct",
+        "surface": "a conduct section on /chat, four headings",
+        "kind": "existing-section",
+        "route": "/chat"
+      },
+      {
+        "id": "C3",
+        "family": "Code of conduct",
+        "surface": "\"Conduct\" as a fifth nav label",
+        "kind": "nav-label",
+        "route": "/"
+      },
+      {
+        "id": "geo0",
+        "family": "Location & directions",
+        "surface": "control: the shipped geo: exit per row",
+        "kind": "existing-surface",
+        "route": "/dates"
+      },
+      {
+        "id": "geo1",
+        "family": "Location & directions",
+        "surface": "geo: + Google Maps",
+        "kind": "existing-surface",
+        "route": "/dates"
+      },
+      {
+        "id": "geo2",
+        "family": "Location & directions",
+        "surface": "geo: + Google + OpenStreetMap",
+        "kind": "existing-surface",
+        "route": "/dates"
+      },
+      {
+        "id": "geo3",
+        "family": "Location & directions",
+        "surface": "four providers + printed coordinates, the way they do it",
+        "kind": "existing-surface",
+        "route": "/dates"
+      },
+      {
+        "id": "P0",
+        "family": "A surface the site does not have",
+        "surface": "control: the shipped artifact, no conduct page anywhere",
+        "kind": "existing-surface",
+        "route": "/"
+      },
+      {
+        "id": "P1",
+        "family": "A surface the site does not have",
+        "surface": "a /conduct page in the shipped chrome, reached from the closing band",
+        "kind": "new-route",
+        "route": "/conduct"
+      },
+      {
+        "id": "P2",
+        "family": "A surface the site does not have",
+        "surface": "the same page, plus \"Conduct\" as a fifth nav label",
+        "kind": "new-route",
+        "route": "/conduct"
+      }
+    ],
+    "newRoute": {
+      "priced": true,
+      "route": "/conduct",
+      "chromeHeight": {
+        "320": 629,
+        "390": 556,
+        "1240": 524
+      },
+      "pageHeight": {
+        "320": 1404,
+        "390": 1243,
+        "1240": 1087
+      },
+      "contentCost": {
+        "320": 775,
+        "390": 687,
+        "1240": 563
+      },
+      "bandLinkCost": null,
+      "ids": [
+        "P1",
+        "P2"
+      ]
+    }
+  },
   "controls": {
     "/": {
       "320": {
@@ -338,6 +514,7 @@
       "decider": "the club writes it (D247), the operator signs it (D461)",
       "gate": "check:copy-index (a shipped sentence with no intent row fails) + check:copy-contract (the section needs a reader row)",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -522,6 +699,7 @@
       "decider": "the club writes it (D247), the operator signs it (D461)",
       "gate": "check:copy-index (a shipped sentence with no intent row fails) + check:copy-contract (the section needs a reader row)",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -706,6 +884,7 @@
       "decider": "the club writes it (D247), the operator signs it (D461)",
       "gate": "check:copy-index (a shipped sentence with no intent row fails) + check:copy-contract (the section needs a reader row)",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -904,6 +1083,7 @@
       "decider": "the club writes it (D247), the operator signs it (D461)",
       "gate": "check:copy-index (a shipped sentence with no intent row fails) + check:copy-contract (the section needs a reader row)",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -1101,6 +1281,7 @@
       "decider": "delegate, reversibly, only if it duplicates nothing already painted on the page (D273)",
       "gate": "check:content (near-duplicate-surface), check:section-scope, check:cta-context, check:copy-index R7 (the cadence is declared sole-surface under S164)",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -1285,6 +1466,7 @@
       "decider": "delegate, reversibly, only if it duplicates nothing already painted on the page (D273)",
       "gate": "check:content (near-duplicate-surface), check:section-scope, check:cta-context, check:copy-index R7 (the cadence is declared sole-surface under S164)",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -1483,6 +1665,7 @@
       "decider": "delegate, reversibly, only if it duplicates nothing already painted on the page (D273)",
       "gate": "check:content (near-duplicate-surface), check:section-scope, check:cta-context, check:copy-index R7 (the cadence is declared sole-surface under S164)",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -1681,6 +1864,7 @@
       "decider": "delegate, reversibly, only if it duplicates nothing already painted on the page (D273)",
       "gate": "check:content (near-duplicate-surface), check:section-scope, check:cta-context, check:copy-index R7 (the cadence is declared sole-surface under S164)",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -1882,6 +2066,7 @@
       "decider": "the club (D247): a conduct policy is an answer the club has to give, not a component the delegate can invent",
       "gate": "check:copy-contract, check:section-scope, check:naming, check:docs-routes (if the policy lives in docs/), check:render nav-fit",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -2066,6 +2251,7 @@
       "decider": "the club (D247): a conduct policy is an answer the club has to give, not a component the delegate can invent",
       "gate": "check:copy-contract, check:section-scope, check:naming, check:docs-routes (if the policy lives in docs/), check:render nav-fit",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -2266,6 +2452,7 @@
       "decider": "the club (D247): a conduct policy is an answer the club has to give, not a component the delegate can invent",
       "gate": "check:copy-contract, check:section-scope, check:naming, check:docs-routes (if the policy lives in docs/), check:render nav-fit",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -2468,6 +2655,7 @@
       "decider": "the club (D247): a conduct policy is an answer the club has to give, not a component the delegate can invent",
       "gate": "check:copy-contract, check:section-scope, check:naming, check:docs-routes (if the policy lives in docs/), check:render nav-fit",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -2667,6 +2855,7 @@
       "decider": "the operator picks the provider set; the delegate builds it once picked (item 1 of the 2026-11-28 list, still open)",
       "gate": "check:venue-map (a printed row carries exactly one map exit, in geo: form, no provider URL anywhere in the row), check:ext-links, check:rsvp:links (dated liveness stamps), check:cta-context",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -2866,6 +3055,7 @@
       "decider": "the operator picks the provider set; the delegate builds it once picked (item 1 of the 2026-11-28 list, still open)",
       "gate": "check:venue-map (a printed row carries exactly one map exit, in geo: form, no provider URL anywhere in the row), check:ext-links, check:rsvp:links (dated liveness stamps), check:cta-context",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -3065,6 +3255,7 @@
       "decider": "the operator picks the provider set; the delegate builds it once picked (item 1 of the 2026-11-28 list, still open)",
       "gate": "check:venue-map (a printed row carries exactly one map exit, in geo: form, no provider URL anywhere in the row), check:ext-links, check:rsvp:links (dated liveness stamps), check:cta-context",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -3267,6 +3458,7 @@
       "decider": "the operator picks the provider set; the delegate builds it once picked (item 1 of the 2026-11-28 list, still open)",
       "gate": "check:venue-map (a printed row carries exactly one map exit, in geo: form, no provider URL anywhere in the row), check:ext-links, check:rsvp:links (dated liveness stamps), check:cta-context",
       "note": null,
+      "newRoute": false,
       "at": {
         "320": {
           "vw": 320,
@@ -3457,6 +3649,799 @@
         "outsideBand": 18,
         "over": 12,
         "verdict": "over the ruled ceiling of 6 (R1(a), 2026-11-16): 18 absolute URLs outside the band"
+      }
+    },
+    {
+      "id": "P0",
+      "family": "A surface the site does not have",
+      "docRow": 5,
+      "name": "control: the shipped artifact, no conduct page anywhere",
+      "route": "/",
+      "whatItSays": "the word conduct appears nowhere in the built site; there is no conduct route and no conduct sentence.",
+      "decider": "the operator (the shape); the club writes the policy (D247)",
+      "gate": "check:outline, check:naming, check:page-exit, check:section-scope (a new page needs a register row), check:cta-context (a new data-cta id must be declared in src/lib/links.mjs), check:render nav-fit for the nav label",
+      "note": null,
+      "newRoute": false,
+      "at": {
+        "320": {
+          "vw": 320,
+          "vh": 844,
+          "pageHeight": 4971,
+          "footer": {
+            "w": 308,
+            "h": 589.3,
+            "top": 4381.9,
+            "bottom": 4971.2
+          },
+          "nav": {
+            "available": 276,
+            "needed": 266,
+            "items": 4,
+            "gap": 16,
+            "over": -10,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 7,
+          "outsideBand": 4,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "390": {
+          "vw": 390,
+          "vh": 844,
+          "pageHeight": 4444,
+          "footer": {
+            "w": 378,
+            "h": 483.5,
+            "top": 3960.6,
+            "bottom": 4444.1
+          },
+          "nav": {
+            "available": 346,
+            "needed": 306,
+            "items": 4,
+            "gap": 16,
+            "over": -40,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 7,
+          "outsideBand": 4,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "1240": {
+          "vw": 1240,
+          "vh": 1400,
+          "pageHeight": 3131,
+          "footer": {
+            "w": 1228,
+            "h": 443.5,
+            "top": 2687.4,
+            "bottom": 3130.9
+          },
+          "nav": {
+            "available": 1164,
+            "needed": 409,
+            "items": 4,
+            "gap": 16,
+            "over": -755,
+            "top": 16,
+            "bottom": 64
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 7,
+          "outsideBand": 4,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        }
+      },
+      "gates": {
+        "check:content": {
+          "exit": 0,
+          "lines": [
+            "No placeholder, no fabricated number, no dead path, no unsourced cadence, no uncorrectable draft claim and no new near-duplicate sentence in the built pages.",
+            "Run `npm run check:content:selftest` to see that these checks can still fail."
+          ]
+        },
+        "check:venue-map": {
+          "exit": 0,
+          "lines": [
+            "check:venue-map - 1 page(s) with date rows, 3 row(s), 3 map anchor(s), coordinates read from data/events.json (7 date(s), 14 date+venue keys))",
+            "ok - one geo: exit per printed date, every pair matched to the feed, no provider URL painted"
+          ]
+        },
+        "check:ext-links": {
+          "exit": 0,
+          "lines": [
+            "check:ext-links — 6 built page(s), 37 outbound anchor(s), 37 with the sr-only qualifier, 37 link(s) held to the rules",
+            "  every outbound link: rel carries noopener, the qualifier is sr-only, no platform named twice."
+          ]
+        },
+        "check:section-scope": {
+          "exit": 0,
+          "lines": [
+            "  /past: 2 region(s), 12 paragraph(s)",
+            "ok — every paragraph is registered to the section that paints it, every truncated list ends with a control, and every date surface has rail before copy"
+          ]
+        },
+        "check:cta-context": {
+          "exit": 0,
+          "lines": [
+            "check:cta-context — 6 built page(s), 59 marked link(s) = 53 action(s) + 6 declared link(s) the classifier does not call an action, {\"other-link\":6,\"offsite-link\":32,\"control:secondary\":9,\"control:primary\":3,\"action-link\":9}, 29 declared block(s); each block held to a 6-word floor and a 67%-of-page ceiling",
+            "  every action on every built page is in a block that names its destination, its ask, and what it enrols you in."
+          ]
+        }
+      },
+      "delta": {
+        "320": {
+          "pageHeight": 0,
+          "footerHeight": 0,
+          "navNeeded": 0,
+          "navOver": -10,
+          "variantHeight": null,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 4
+        },
+        "390": {
+          "pageHeight": 0,
+          "footerHeight": 0,
+          "navNeeded": 0,
+          "navOver": -40,
+          "variantHeight": null,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 4
+        },
+        "1240": {
+          "pageHeight": 0,
+          "footerHeight": 0,
+          "navNeeded": 0,
+          "navOver": -755,
+          "variantHeight": null,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 4
+        }
+      },
+      "shots": {
+        "320": ".design/ms45-variations/shots/control-home-320.png",
+        "390": ".design/ms45-variations/shots/control-home-390.png"
+      },
+      "ceiling": {
+        "outsideBand": 4,
+        "over": -2,
+        "verdict": "inside the ruled ceiling of 6"
+      }
+    },
+    {
+      "id": "P1",
+      "family": "A surface the site does not have",
+      "docRow": 5,
+      "name": "a /conduct page in the shipped chrome, reached from the closing band",
+      "route": "/conduct",
+      "whatItSays": "a page of its own: an h1, a lede, four headings one sentence each, reached by one band link. Its control is the same chrome with the main emptied, so the number printed is the content, not the page.",
+      "decider": "the operator (the shape); the club writes the policy (D247)",
+      "gate": "check:outline, check:naming, check:page-exit, check:section-scope (a new page needs a register row), check:cta-context (a new data-cta id must be declared in src/lib/links.mjs), check:render nav-fit for the nav label",
+      "note": "The gate verdicts on this row are the requirements a new route has to meet, not defects of the plant: check:section-scope refuses an unregistered region and check:cta-context refuses an undeclared data-cta id.",
+      "newRoute": true,
+      "at": {
+        "320": {
+          "vw": 320,
+          "vh": 844,
+          "pageHeight": 1404,
+          "footer": {
+            "w": 308,
+            "h": 621.3,
+            "top": 783.1,
+            "bottom": 1404.4
+          },
+          "nav": {
+            "available": 276,
+            "needed": 266,
+            "items": 4,
+            "gap": 16,
+            "over": -10,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": {
+            "w": 308,
+            "h": 481.8,
+            "top": 301.3,
+            "bottom": 783.1
+          },
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "390": {
+          "vw": 390,
+          "vh": 844,
+          "pageHeight": 1243,
+          "footer": {
+            "w": 378,
+            "h": 515.5,
+            "top": 727,
+            "bottom": 1242.5
+          },
+          "nav": {
+            "available": 346,
+            "needed": 306,
+            "items": 4,
+            "gap": 16,
+            "over": -40,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": {
+            "w": 378,
+            "h": 425.7,
+            "top": 301.3,
+            "bottom": 727
+          },
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "1240": {
+          "vw": 1240,
+          "vh": 1400,
+          "pageHeight": 1087,
+          "footer": {
+            "w": 1240,
+            "h": 475.5,
+            "top": 611.1,
+            "bottom": 1086.6
+          },
+          "nav": {
+            "available": 1176,
+            "needed": 409,
+            "items": 4,
+            "gap": 16,
+            "over": -767,
+            "top": 16,
+            "bottom": 64
+          },
+          "variant": {
+            "w": 512,
+            "h": 369.3,
+            "top": 241.8,
+            "bottom": 611.1
+          },
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        }
+      },
+      "gates": {
+        "check:content": {
+          "exit": 0,
+          "lines": [
+            "No placeholder, no fabricated number, no dead path, no unsourced cadence, no uncorrectable draft claim and no new near-duplicate sentence in the built pages.",
+            "Run `npm run check:content:selftest` to see that these checks can still fail."
+          ]
+        },
+        "check:venue-map": {
+          "exit": 0,
+          "lines": [
+            "check:venue-map - 1 page(s) with date rows, 3 row(s), 3 map anchor(s), coordinates read from data/events.json (7 date(s), 14 date+venue keys))",
+            "ok - one geo: exit per printed date, every pair matched to the feed, no provider URL painted"
+          ]
+        },
+        "check:ext-links": {
+          "exit": 0,
+          "lines": [
+            "check:ext-links — 7 built page(s), 40 outbound anchor(s), 40 with the sr-only qualifier, 40 link(s) held to the rules",
+            "  every outbound link: rel carries noopener, the qualifier is sr-only, no platform named twice."
+          ]
+        },
+        "check:section-scope": {
+          "exit": 1,
+          "lines": [
+            "FAIL R1-region-uncovered [/conduct conduct-heading] a <section> is painted on /conduct and design/section-scope.json has no row for it",
+            "FAIL R1-region-uncovered [/conduct <footer>] a <footer> is painted on /conduct and design/section-scope.json has no row for it",
+            "FAIL R1-paragraph-unlanded [/conduct] \"four things the club asks of a meeting, and one place to say\" is painted inside no recorded region",
+            "FAIL R1-paragraph-unlanded [/conduct] \"a meeting is open to a person who has never been to one, and\" is painted inside no recorded region",
+            "FAIL R1-paragraph-unlanded [/conduct] \"someone else is working on the problem in front of you; the \" is painted inside no recorded region",
+            "FAIL R1-paragraph-unlanded [/conduct] \"notebook pages and whiteboards belong to the people writing \" is painted inside no recorded region"
+          ]
+        },
+        "check:cta-context": {
+          "exit": 0,
+          "lines": [
+            "check:cta-context — 7 built page(s), 63 marked link(s) = 57 action(s) + 6 declared link(s) the classifier does not call an action, {\"other-link\":6,\"offsite-link\":35,\"control:secondary\":9,\"control:primary\":3,\"action-link\":10}, 30 declared block(s); each block held to a 6-word floor and a 67%-of-page ceiling",
+            "  every action on every built page is in a block that names its destination, its ask, and what it enrols you in."
+          ]
+        }
+      },
+      "delta": {
+        "320": {
+          "pageHeight": 775,
+          "footerHeight": 64,
+          "navNeeded": 0,
+          "navOver": -10,
+          "variantHeight": 481.8,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 0
+        },
+        "390": {
+          "pageHeight": 687,
+          "footerHeight": 32,
+          "navNeeded": 0,
+          "navOver": -40,
+          "variantHeight": 425.7,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 0
+        },
+        "1240": {
+          "pageHeight": 563,
+          "footerHeight": 32,
+          "navNeeded": 0,
+          "navOver": -767,
+          "variantHeight": 369.3,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 0
+        }
+      },
+      "control": {
+        "320": {
+          "vw": 320,
+          "vh": 844,
+          "pageHeight": 629,
+          "footer": {
+            "w": 320,
+            "h": 557.3,
+            "top": 72,
+            "bottom": 629.3
+          },
+          "nav": {
+            "available": 288,
+            "needed": 266,
+            "items": 4,
+            "gap": 16,
+            "over": -22,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "390": {
+          "vw": 390,
+          "vh": 844,
+          "pageHeight": 556,
+          "footer": {
+            "w": 390,
+            "h": 483.5,
+            "top": 72,
+            "bottom": 555.5
+          },
+          "nav": {
+            "available": 358,
+            "needed": 306,
+            "items": 4,
+            "gap": 16,
+            "over": -52,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "1240": {
+          "vw": 1240,
+          "vh": 1400,
+          "pageHeight": 524,
+          "footer": {
+            "w": 1240,
+            "h": 443.5,
+            "top": 80,
+            "bottom": 523.5
+          },
+          "nav": {
+            "available": 1176,
+            "needed": 409,
+            "items": 4,
+            "gap": 16,
+            "over": -767,
+            "top": 16,
+            "bottom": 64
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        }
+      },
+      "navAt": null,
+      "shots": {
+        "320": ".design/ms45-variations/shots/P1-320.png",
+        "390": ".design/ms45-variations/shots/P1-390.png"
+      },
+      "ceiling": {
+        "outsideBand": 0,
+        "over": -6,
+        "verdict": "inside the ruled ceiling of 6"
+      }
+    },
+    {
+      "id": "P2",
+      "family": "A surface the site does not have",
+      "docRow": 5,
+      "name": "the same page, plus \"Conduct\" as a fifth nav label",
+      "route": "/conduct",
+      "whatItSays": "P1 plus the word painted in the nav row beside Dates, Chat and Join.",
+      "decider": "the operator (the shape); the club writes the policy (D247)",
+      "gate": "check:outline, check:naming, check:page-exit, check:section-scope (a new page needs a register row), check:cta-context (a new data-cta id must be declared in src/lib/links.mjs), check:render nav-fit for the nav label",
+      "note": "The nav is priced on the home page the label lands on; the page itself is measured on its own route.",
+      "newRoute": true,
+      "at": {
+        "320": {
+          "vw": 320,
+          "vh": 844,
+          "pageHeight": 1404,
+          "footer": {
+            "w": 308,
+            "h": 621.3,
+            "top": 783.1,
+            "bottom": 1404.4
+          },
+          "nav": {
+            "available": 276,
+            "needed": 266,
+            "items": 4,
+            "gap": 16,
+            "over": -10,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": {
+            "w": 308,
+            "h": 481.8,
+            "top": 301.3,
+            "bottom": 783.1
+          },
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "390": {
+          "vw": 390,
+          "vh": 844,
+          "pageHeight": 1243,
+          "footer": {
+            "w": 378,
+            "h": 515.5,
+            "top": 727,
+            "bottom": 1242.5
+          },
+          "nav": {
+            "available": 346,
+            "needed": 306,
+            "items": 4,
+            "gap": 16,
+            "over": -40,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": {
+            "w": 378,
+            "h": 425.7,
+            "top": 301.3,
+            "bottom": 727
+          },
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "1240": {
+          "vw": 1240,
+          "vh": 1400,
+          "pageHeight": 1087,
+          "footer": {
+            "w": 1240,
+            "h": 475.5,
+            "top": 611.1,
+            "bottom": 1086.6
+          },
+          "nav": {
+            "available": 1176,
+            "needed": 409,
+            "items": 4,
+            "gap": 16,
+            "over": -767,
+            "top": 16,
+            "bottom": 64
+          },
+          "variant": {
+            "w": 512,
+            "h": 369.3,
+            "top": 241.8,
+            "bottom": 611.1
+          },
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        }
+      },
+      "gates": {
+        "check:content": {
+          "exit": 0,
+          "lines": [
+            "No placeholder, no fabricated number, no dead path, no unsourced cadence, no uncorrectable draft claim and no new near-duplicate sentence in the built pages.",
+            "Run `npm run check:content:selftest` to see that these checks can still fail."
+          ]
+        },
+        "check:venue-map": {
+          "exit": 0,
+          "lines": [
+            "check:venue-map - 1 page(s) with date rows, 3 row(s), 3 map anchor(s), coordinates read from data/events.json (7 date(s), 14 date+venue keys))",
+            "ok - one geo: exit per printed date, every pair matched to the feed, no provider URL painted"
+          ]
+        },
+        "check:ext-links": {
+          "exit": 0,
+          "lines": [
+            "check:ext-links — 7 built page(s), 40 outbound anchor(s), 40 with the sr-only qualifier, 40 link(s) held to the rules",
+            "  every outbound link: rel carries noopener, the qualifier is sr-only, no platform named twice."
+          ]
+        },
+        "check:section-scope": {
+          "exit": 1,
+          "lines": [
+            "FAIL R1-region-uncovered [/conduct conduct-heading] a <section> is painted on /conduct and design/section-scope.json has no row for it",
+            "FAIL R1-region-uncovered [/conduct <footer>] a <footer> is painted on /conduct and design/section-scope.json has no row for it",
+            "FAIL R1-paragraph-unlanded [/conduct] \"four things the club asks of a meeting, and one place to say\" is painted inside no recorded region",
+            "FAIL R1-paragraph-unlanded [/conduct] \"a meeting is open to a person who has never been to one, and\" is painted inside no recorded region",
+            "FAIL R1-paragraph-unlanded [/conduct] \"someone else is working on the problem in front of you; the \" is painted inside no recorded region",
+            "FAIL R1-paragraph-unlanded [/conduct] \"notebook pages and whiteboards belong to the people writing \" is painted inside no recorded region"
+          ]
+        },
+        "check:cta-context": {
+          "exit": 0,
+          "lines": [
+            "check:cta-context — 7 built page(s), 63 marked link(s) = 57 action(s) + 6 declared link(s) the classifier does not call an action, {\"other-link\":6,\"offsite-link\":35,\"control:secondary\":9,\"control:primary\":3,\"action-link\":10}, 30 declared block(s); each block held to a 6-word floor and a 67%-of-page ceiling",
+            "  every action on every built page is in a block that names its destination, its ask, and what it enrols you in."
+          ]
+        }
+      },
+      "delta": {
+        "320": {
+          "pageHeight": 775,
+          "footerHeight": 64,
+          "navNeeded": 0,
+          "navOver": -10,
+          "variantHeight": 481.8,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 0
+        },
+        "390": {
+          "pageHeight": 687,
+          "footerHeight": 32,
+          "navNeeded": 0,
+          "navOver": -40,
+          "variantHeight": 425.7,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 0
+        },
+        "1240": {
+          "pageHeight": 563,
+          "footerHeight": 32,
+          "navNeeded": 0,
+          "navOver": -767,
+          "variantHeight": 369.3,
+          "firstRowHeight": 0,
+          "absoluteAnchors": 0,
+          "outsideBand": 0
+        }
+      },
+      "control": {
+        "320": {
+          "vw": 320,
+          "vh": 844,
+          "pageHeight": 629,
+          "footer": {
+            "w": 320,
+            "h": 557.3,
+            "top": 72,
+            "bottom": 629.3
+          },
+          "nav": {
+            "available": 288,
+            "needed": 266,
+            "items": 4,
+            "gap": 16,
+            "over": -22,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "390": {
+          "vw": 390,
+          "vh": 844,
+          "pageHeight": 556,
+          "footer": {
+            "w": 390,
+            "h": 483.5,
+            "top": 72,
+            "bottom": 555.5
+          },
+          "nav": {
+            "available": 358,
+            "needed": 306,
+            "items": 4,
+            "gap": 16,
+            "over": -52,
+            "top": 16,
+            "bottom": 56
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        },
+        "1240": {
+          "vw": 1240,
+          "vh": 1400,
+          "pageHeight": 524,
+          "footer": {
+            "w": 1240,
+            "h": 443.5,
+            "top": 80,
+            "bottom": 523.5
+          },
+          "nav": {
+            "available": 1176,
+            "needed": 409,
+            "items": 4,
+            "gap": 16,
+            "over": -767,
+            "top": 16,
+            "bottom": 64
+          },
+          "variant": null,
+          "firstRow": null,
+          "rowCount": 0,
+          "anchors": 3,
+          "outsideBand": 0,
+          "faces": [
+            "PT Serif 400 loaded",
+            "PT Serif 700 loaded",
+            "Public Sans Variable 100 900 loaded"
+          ],
+          "done": true
+        }
+      },
+      "navAt": {
+        "available": 276,
+        "needed": 335,
+        "items": 5,
+        "gap": 16,
+        "over": 59,
+        "top": 16,
+        "bottom": 56
+      },
+      "shots": {
+        "320": ".design/ms45-variations/shots/P2-320.png",
+        "390": ".design/ms45-variations/shots/P2-390.png"
+      },
+      "ceiling": {
+        "outsideBand": 0,
+        "over": -6,
+        "verdict": "inside the ruled ceiling of 6"
       }
     }
   ]

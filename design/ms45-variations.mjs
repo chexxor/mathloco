@@ -27,10 +27,10 @@
 // It refuses a stale dist through design/dist-fresh.mjs, for the reason that gate exists: after a branch
 // switch a probe measures the page the previous branch built.
 import { execFileSync } from 'node:child_process';
-import { existsSync, rmSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, rmSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
-import { fixtureArtifact, artifactStamp } from './emitted-routes.mjs';
-import { FAMILIES } from './ms45-variations/options.mjs';
+import { fixtureArtifact, artifactStamp, ensureSnapshot } from './emitted-routes.mjs';
+import { FAMILIES, conductChrome } from './ms45-variations/options.mjs';
 
 // The ruled link ceiling (R1(a), the operator's rulings letter of 2026-11-16): no page paints more than 6
 // absolute URLs outside the exit band. Quoted here so the specimen's count is read against the ruling that
@@ -57,12 +57,21 @@ try {
   console.error('design/dist-fresh.mjs says this dist is not the build this tree would make; measure nothing against it');
   process.exit(2);
 }
+// `/` and `/dates` are rendered, not emitted (ADR-0012), and a snapshot older than the artifact is refused
+// by pageFile(). A fixture built straight after `npm run build` therefore has no index.html for `/` @measured
+// 2026-12-04 by `node design/surface-fit.mjs --idea conduct` throwing ENOENT on a fixture's index.html; the
+// snapshot is refreshed here so a plant always has the page it means to plant.
+ensureSnapshot(DIST);
 
 const git = (cmd) => { try { return execFileSync('git', cmd, { encoding: 'utf8' }).trim(); } catch { return ''; } };
 
 // A specimen is a fixture artifact: design/emitted-routes.mjs' fixtureArtifact() copies dist/client and
 // writes the two server-rendered routes into it as files, because `/` and `/dates` have no page in dist
 // (ADR-0012, D512) and a plant with no file to edit measures nothing.
+// Every page file in a fixture, read before any probe copy has been written into it.
+const allHtmlFiles = (dir) => readdirSync(dir, { recursive: true }).map((f) => String(f))
+  .filter((f) => f.endsWith('.html')).map((f) => resolve(dir, f));
+
 function fixture(name) {
   const dir = resolve(SCRATCH, name);
   if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
@@ -111,7 +120,9 @@ const head = git(['rev-parse', 'HEAD']);
 const dirty = git(['status', '--short', '--', '.']).split('\n').filter(Boolean);
 const stamp = artifactStamp(DIST);
 
-const routes = [...new Set(FAMILIES.flatMap((f) => f.rows.map((r) => r.route)))];
+// A new route has no shipped page to be the control, so it is excluded from the control sweep: its control
+// is the chrome-only fixture built when the row is planted (S171).
+const routes = [...new Set(FAMILIES.flatMap((f) => f.rows).filter((r) => !r.newPage).map((r) => r.route))];
 const controls = {};
 const controlDir = {};
 for (const route of routes) {
@@ -129,6 +140,18 @@ for (const route of routes) {
   }
 }
 
+// What kind of surface a candidate is. The gate scripts/check-surface-options.mjs reads this: a decision
+// whose candidates are all surfaces the artifact already has is exactly the defect the operator named
+// (S171, D566), so the record has to say which kind each candidate is.
+// Applied to the *measured entry*, not the option row: the option's `newPage` is a function, the entry's
+// `newRoute` is the fact that the row priced a route the artifact does not serve. A row that both plants a
+// band link and builds a page is a new route first - that is the kind check:surface-options.mjs (S171) reads.
+const surfaceKind = (e) => e.newRoute ? 'new-route'
+  : /nav/i.test(e.name) ? 'nav-label'
+  : /band/i.test(e.name) ? 'closing-band'
+  : /\/(chat|dates|join|past)/.test(e.name) ? 'existing-section'
+  : 'existing-surface';
+
 const rows = [];
 for (const fam of FAMILIES) {
   if (onlyFamily && !fam.family.toLowerCase().includes(onlyFamily.toLowerCase())) continue;
@@ -136,13 +159,61 @@ for (const fam of FAMILIES) {
     const entry = {
       id: row.id, family: fam.family, docRow: fam.docRow, name: row.name, route: row.route,
       whatItSays: row.whatItSays, decider: fam.decider, gate: fam.gate, note: row.note ?? null,
-      at: {}, gates: {}, delta: {},
+      newRoute: Boolean(row.newPage), at: {}, gates: {}, delta: {},
     };
     // `dir` is the one fixture this row's verdicts and numbers come from. Re-fixture-ing it below would
     // wipe the plant and run the gates on the unmutated copy - a FAIL then reported for the variation
     // would actually be the control's verdict.
     let dir = null;
-    if (row.plant) {
+    if (row.newPage) {
+      // A route the artifact does not have cannot be planted into; it has to be built (S171, D566).
+      // The control for a new page is the same chrome with the <main> emptied, so the delta this row
+      // prints is the content alone - the nav, the band and the footer are paid by every page already.
+      dir = fixture(row.id);
+      const chromeDir = fixture(`${row.id}-chrome`);
+      const base = readFileSync(resolve(dir, 'join', 'index.html'), 'utf8');
+      for (const d of [dir, chromeDir]) mkdirSync(resolve(d, row.route.slice(1)), { recursive: true });
+      const page = row.newPage(base, row);
+      const file = resolve(dir, row.route.slice(1), 'index.html');
+      writeFileSync(file, page);
+      writeFileSync(resolve(chromeDir, row.route.slice(1), 'index.html'), conductChrome(base, row.route));
+      if (page === conductChrome(base, row.route)) throw new Error(`${row.id}: the new page carried no body - the specimen would price an empty route as free`);
+      // The link that reaches the page goes in the band of every page in the fixture, because a page no
+      // one can reach is not a surface a reader can use.
+      if (row.bandLink) {
+        const BAND = /(<div data-cta-block="calendar-feed meetup-group discord-server facebook-group">)/;
+        const link = `<a href="${row.route}" data-ms45-variant="band-link" class="min-h-8 inline-flex items-center text-label font-medium text-band-text underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">How the club behaves</a>`;
+        let n = 0;
+        for (const f of allHtmlFiles(dir)) {
+          const h = readFileSync(f, 'utf8');
+          const a = h.replace(BAND, `${link}$1`);
+          if (a !== h) { writeFileSync(f, a); n++; }
+        }
+        if (!n) throw new Error(`${row.id}: no page in the fixture carries the closing band - the band anchor moved`);
+      }
+      if (row.navPlant) {
+        const homeFile = resolve(dir, 'index.html');
+        const h = readFileSync(homeFile, 'utf8');
+        const a = row.navPlant(h);
+        if (a === h) throw new Error(`${row.id}: the nav plant matched nothing in ${homeFile}`);
+        writeFileSync(homeFile, a);
+      }
+      entry.control = {};
+      for (const w of WIDTHS) entry.control[w] = measure(chromeDir, row.route, w);
+      for (const w of WIDTHS) entry.at[w] = measure(dir, row.route, w);
+      // The nav price of a fifth label is measured on `/`, not on the new page: the label is planted in the
+      // home nav, and reading the new page's own nav would print the shipped row and call it the cost of
+      // the label @measured 2026-12-04 by this probe printing 266 of 276 for a row that carries five labels.
+      entry.navAt = row.navPlant ? measure(dir, '/', 320).nav : null;
+      if (takeShots) {
+        entry.shots = {};
+        for (const w of [320, 390]) {
+          const p = shot(dir, row.route, w, entry.at[w].pageHeight, row.id);
+          if (!p) throw new Error(`${row.id}: no photograph at ${w} - the specimen would print a row with nothing to look at`);
+          entry.shots[w] = p;
+        }
+      }
+    } else if (row.plant) {
       dir = fixture(row.id);
       const file = row.route === '/' ? resolve(dir, 'index.html') : resolve(dir, row.route.slice(1), 'index.html');
       const html = readFileSync(file, 'utf8');
@@ -180,7 +251,7 @@ for (const fam of FAMILIES) {
       };
     }
     for (const w of WIDTHS) {
-      const c = controls[row.route]?.[w];
+      const c = entry.control?.[w] ?? controls[row.route]?.[w];
       const m = entry.at[w];
       if (!c || !m) continue;
       entry.delta[w] = {
@@ -213,6 +284,29 @@ const report = {
   widths: WIDTHS,
   linkCeiling: LINK_CEILING,
   note: "MS45 §B variations, measured on specimens of this tip's dist/client. Nothing ships: every plant lives in a throwaway copy under .design/, and no candidate has an intent row or a copy-contract row (S141: index first, then page, then sentence).",
+  surfaceAudit: {
+    idea: 'MS45 §B: the tagline, the closing-block facts, the conduct policy, the directions',
+    instrument: 'design/surface-fit.mjs',
+    inventory: 'design/surface-fit/report.json',
+    partial: Boolean(onlyFamily),
+    candidates: rows.map((r) => ({ id: r.id, family: r.family, surface: r.name, kind: surfaceKind(r), route: r.route })),
+    // The row check:surface-options.mjs reads (S171, D566): did this decision price a surface the artifact
+    // does not have? A priced new route carries its own chrome/content numbers so the claim is checkable
+    // without opening the rows.
+    newRoute: (() => {
+      const r = rows.filter((x) => x.newRoute && x.at[320])[0];
+      if (!r) return { priced: false, refusal: null };
+      return {
+        priced: true,
+        route: r.route,
+        chromeHeight: Object.fromEntries(WIDTHS.map((w) => [w, r.control[w].pageHeight])),
+        pageHeight: Object.fromEntries(WIDTHS.map((w) => [w, r.at[w].pageHeight])),
+        contentCost: Object.fromEntries(WIDTHS.map((w) => [w, r.delta[w].pageHeight])),
+        bandLinkCost: r.bandLinkCost ?? null,
+        ids: rows.filter((x) => x.newRoute).map((x) => x.id),
+      };
+    })(),
+  },
   controls,
   rows,
 };
@@ -239,6 +333,7 @@ for (const fam of FAMILIES) {
       if (r.at[390].variant) console.log(`      planted block ${r.at[320].variant.w}x${r.at[320].variant.h} px @320, ${r.at[390].variant.w}x${r.at[390].variant.h} @390, ${r.at[1240].variant.w}x${r.at[1240].variant.h} @1240`);
       if (r.at[320].nav) console.log(`      nav row needs ${r.at[320].nav.needed} of ${r.at[320].nav.available} at 320, ${r.at[390].nav.needed} of ${r.at[390].nav.available} at 390: ${r.at[320].nav.over > 0 ? `check:render's nav-fit rule FAILS at the 320 floor (over by ${r.at[320].nav.over} px)` : `fits at the floor with ${-r.at[320].nav.over} px slack`}`);
       if (r.ceiling) console.log(`      link ceiling: ${r.ceiling.verdict}`);
+      if (r.navAt) console.log(`      nav row on / with the fifth label: needs ${r.navAt.needed} of ${r.navAt.available} px at 320: ${r.navAt.over > 0 ? `check:render's nav-fit rule FAILS at the floor (over by ${r.navAt.over} px)` : `fits at the floor with ${-r.navAt.over} px slack`}`);
     }
     for (const [g, v] of Object.entries(r.gates)) {
       console.log(`      ${g} on the specimen: ${v.exit === 0 ? 'PASS' : `FAIL (exit ${v.exit})`}${v.lines.length ? ' - ' + v.lines.join(' | ') : ''}`);

@@ -122,7 +122,47 @@ export const FAMILIES = [
         plant: (html) => googlePlus(html, ['apple', 'citymapper', 'google', 'openstreetmap'], { coords: true }) },
     ],
   },
+  {
+    family: 'A surface the site does not have',
+    docRow: 5,
+    question: 'Row 5 asks for a conduct page. Every row above bolts onto a surface the artifact already carries - the band, a section, the nav. This family prices the surface that does not exist: a route of its own, in the chrome every page already pays for.',
+    decider: 'the operator (the shape); the club writes the policy (D247)',
+    gate: 'check:outline, check:naming, check:page-exit, check:section-scope (a new page needs a register row), check:cta-context (a new data-cta id must be declared in src/lib/links.mjs), check:render nav-fit for the nav label',
+    note: 'Added because the operator asked why a page was never an option (2026-12-04, S171, D566). design/surface-fit.mjs is the instrument that enumerates surfaces before a decision is written; this family is what that enumeration produces.',
+    rows: [
+      { id: 'P0', name: 'control: the shipped artifact, no conduct page anywhere', route: '/', plant: null,
+        whatItSays: 'the word conduct appears nowhere in the built site; there is no conduct route and no conduct sentence.' },
+      { id: 'P1', name: 'a /conduct page in the shipped chrome, reached from the closing band', route: '/conduct',
+        newPage: (html, r) => conductPage(html, r.route), bandLink: true,
+        whatItSays: 'a page of its own: an h1, a lede, four headings one sentence each, reached by one band link. Its control is the same chrome with the main emptied, so the number printed is the content, not the page.',
+        note: 'The gate verdicts on this row are the requirements a new route has to meet, not defects of the plant: check:section-scope refuses an unregistered region and check:cta-context refuses an undeclared data-cta id.' },
+      { id: 'P2', name: 'the same page, plus "Conduct" as a fifth nav label', route: '/conduct',
+        newPage: (html, r) => conductPage(html, r.route), bandLink: true,
+        navPlant: (html) => html.replace(/(<a href="\/join"[^>]*aria-label="Join">Join<\/a>)/,
+          `$1<a href="/conduct" data-ms45-variant="nav-conduct" class="whitespace-nowrap py-2 text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink font-medium hover:text-accent" aria-label="Conduct">Conduct</a>`),
+        whatItSays: 'P1 plus the word painted in the nav row beside Dates, Chat and Join.',
+        note: 'The nav is priced on the home page the label lands on; the page itself is measured on its own route.' },
+    ],
+  },
 ];
+
+// A new route is built from a shipped page's own bytes with its <main> emptied: the chrome (nav, band,
+// footer) is what every page already pays for, so subtracting it leaves the cost of the content alone.
+const conductChrome = (html, route) => html
+  .replace(/<main[\s\S]*?<\/main>/, '<main id="main" data-surface="page-body"></main>')
+  .replace(/<title>[^<]*<\/title>/, '<title>Matheapolis - conduct</title>')
+  .replace(/href="https:\/\/matheapolis\.com\/join"/, `href="https://matheapolis.com${route}"`);
+
+function conductPage(html, route) {
+  const body = `<h1 class="text-display font-bold text-ink mb-4">How the club behaves</h1>` +
+    `<p class="mt-2 text-lede leading-prose text-ink-2 font-body">Four things the club asks of a meeting, and one place to say something went wrong.</p>` +
+    `<section class="mt-8 max-w-measure" id="conduct" aria-labelledby="conduct-heading"><h2 id="conduct-heading" class="text-heading font-bold text-ink mb-4">What a meeting asks</h2>` +
+    `<div data-ms45-variant="conduct-page"><h3 class="text-lede font-bold text-ink">Anyone can come.</h3><p class="mt-2 text-body leading-prose text-ink-2 font-body">A meeting is open to a person who has never been to one, and no one has to belong to anything to sit down.</p>` +
+    `<h3 class="text-lede font-bold text-ink">The table is shared.</h3><p class="mt-2 text-body leading-prose text-ink-2 font-body">Someone else is working on the problem in front of you; the room is not yours to fill.</p>` +
+    `<h3 class="text-lede font-bold text-ink">Ask before you photograph.</h3><p class="mt-2 text-body leading-prose text-ink-2 font-body">Notebook pages and whiteboards belong to the people writing on them.</p>` +
+    `<h3 class="text-lede font-bold text-ink">Say something when it goes wrong.</h3><p class="mt-2 text-body leading-prose text-ink-2 font-body">The chat is where the club's leadership reads, so that is where a complaint reaches the people who can act on it.</p></div></section>`;
+  return conductChrome(html, route).replace(/(<main id="main" data-surface="page-body">)(<\/main>)/, `$1${body}$2`);
+}
 
 // The provider anchors, written in the shipped row's own grammar (check:ext-links requires rel="noopener
 // noreferrer", target=_blank and the sr-only "opens in a new tab" qualifier on every outbound anchor - a
@@ -154,4 +194,4 @@ function googlePlus(html, providers, opts = {}) {
   return out;
 }
 
-export {};
+export { conductChrome, conductPage };
