@@ -1,9 +1,9 @@
 {
  "instrument": "scripts/calendar-state-demo.mjs",
- "generatedAt": "2026-12-04T00:41:56.168Z",
+ "generatedAt": "2026-12-04T01:19:42.228Z",
  "branch": "staging",
- "head": "d0d160f",
- "headFull": "d0d160f5a1b2542639e6c4ddd04e69179972b94c",
+ "head": "b8903f9",
+ "headFull": "b8903f90b49803e1074039bb75c33a67e3ee750f",
  "dirtyPaths": 3,
  "widths": [
   1240,
@@ -17,7 +17,175 @@
    "why": "the clock the Worker actually has: dates inside the window",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 6860,
+   "ms": 7785,
+   "feed": {
+    "vevents": 7,
+    "cancelled": 2
+   },
+   "window": {
+    "total": 3,
+    "shown": 3,
+    "hiddenHorizon": 0,
+    "hiddenCap": 0
+   },
+   "past": {
+    "total": 2,
+    "shown": 2
+   },
+   "surfaces": {
+    "/": {
+     "rows": 0,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05"
+     ],
+     "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 4444
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 887,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 3131
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 718,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/dates": {
+     "rows": 3,
+     "pastRows": 0,
+     "dates": [
+      "2026-12-05",
+      "2026-12-19",
+      "2026-12-09"
+     ],
+     "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 3016
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 1269,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 2425
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 856,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    },
+    "/past": {
+     "rows": 0,
+     "pastRows": 2,
+     "dates": [
+      "2026-11-25",
+      "2026-11-21"
+     ],
+     "notices": [],
+     "answerBlocks": [],
+     "emptiness": null,
+     "navChip": "2026-12-05",
+     "browser": {
+      "390": {
+       "doc": {
+        "height": 1118
+       },
+       "fold": {
+        "vh": 844,
+        "lastCalendarBottom": 430,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      },
+      "1240": {
+       "doc": {
+        "height": 1024
+       },
+       "fold": {
+        "vh": 1400,
+        "lastCalendarBottom": 404,
+        "lastStateBottom": null,
+        "blocksAboveFold": 0
+       },
+       "noticesAboveFold": 0,
+       "noticeBoxes": [],
+       "answerBlocks": [],
+       "faces": "loaded,loaded,loaded",
+       "probeErrors": [],
+       "error": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "meeting-day",
+   "kind": "clock",
+   "why": "the day a meeting is happening - \"tonight\" is the answer",
+   "clock": "2026-12-05",
+   "error": null,
+   "ms": 7374,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -154,174 +322,6 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
-       "probeErrors": [],
-       "error": null
-      },
-      "1240": {
-       "doc": {
-        "height": 1024
-       },
-       "fold": {
-        "vh": 1400,
-        "lastCalendarBottom": 404,
-        "lastStateBottom": null,
-        "blocksAboveFold": 0
-       },
-       "noticesAboveFold": 0,
-       "noticeBoxes": [],
-       "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
-       "probeErrors": [],
-       "error": null
-      }
-     }
-    }
-   }
-  },
-  {
-   "name": "meeting-day",
-   "kind": "clock",
-   "why": "the day a meeting is happening - \"tonight\" is the answer",
-   "clock": "2026-12-05",
-   "error": null,
-   "ms": 7581,
-   "feed": {
-    "vevents": 7,
-    "cancelled": 2
-   },
-   "window": {
-    "total": 3,
-    "shown": 3,
-    "hiddenHorizon": 0,
-    "hiddenCap": 0
-   },
-   "past": {
-    "total": 2,
-    "shown": 2
-   },
-   "surfaces": {
-    "/": {
-     "rows": 0,
-     "pastRows": 0,
-     "dates": [
-      "2026-12-05"
-     ],
-     "notices": [],
-     "answerBlocks": [],
-     "emptiness": null,
-     "navChip": "2026-12-05",
-     "browser": {
-      "390": {
-       "doc": {
-        "height": 4504
-       },
-       "fold": {
-        "vh": 844,
-        "lastCalendarBottom": 887,
-        "lastStateBottom": null,
-        "blocksAboveFold": 0
-       },
-       "noticesAboveFold": 0,
-       "noticeBoxes": [],
-       "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
-       "probeErrors": [],
-       "error": null
-      },
-      "1240": {
-       "doc": {
-        "height": 3131
-       },
-       "fold": {
-        "vh": 1400,
-        "lastCalendarBottom": 718,
-        "lastStateBottom": null,
-        "blocksAboveFold": 0
-       },
-       "noticesAboveFold": 0,
-       "noticeBoxes": [],
-       "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
-       "probeErrors": [],
-       "error": null
-      }
-     }
-    },
-    "/dates": {
-     "rows": 3,
-     "pastRows": 0,
-     "dates": [
-      "2026-12-05",
-      "2026-12-19",
-      "2026-12-09"
-     ],
-     "notices": [],
-     "answerBlocks": [],
-     "emptiness": null,
-     "navChip": "2026-12-05",
-     "browser": {
-      "390": {
-       "doc": {
-        "height": 3016
-       },
-       "fold": {
-        "vh": 844,
-        "lastCalendarBottom": 1269,
-        "lastStateBottom": null,
-        "blocksAboveFold": 0
-       },
-       "noticesAboveFold": 0,
-       "noticeBoxes": [],
-       "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
-       "probeErrors": [],
-       "error": null
-      },
-      "1240": {
-       "doc": {
-        "height": 2425
-       },
-       "fold": {
-        "vh": 1400,
-        "lastCalendarBottom": 856,
-        "lastStateBottom": null,
-        "blocksAboveFold": 0
-       },
-       "noticesAboveFold": 0,
-       "noticeBoxes": [],
-       "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
-       "probeErrors": [],
-       "error": null
-      }
-     }
-    },
-    "/past": {
-     "rows": 0,
-     "pastRows": 2,
-     "dates": [
-      "2026-11-25",
-      "2026-11-21"
-     ],
-     "notices": [],
-     "answerBlocks": [],
-     "emptiness": null,
-     "navChip": "2026-12-05",
-     "browser": {
-      "390": {
-       "doc": {
-        "height": 1118
-       },
-       "fold": {
-        "vh": 844,
-        "lastCalendarBottom": 430,
-        "lastStateBottom": null,
-        "blocksAboveFold": 0
-       },
-       "noticesAboveFold": 0,
-       "noticeBoxes": [],
-       "answerBlocks": [],
        "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
@@ -353,7 +353,7 @@
    "why": "the last held date still inside the window - the list has shrunk to one row",
    "clock": "2026-12-19",
    "error": null,
-   "ms": 7730,
+   "ms": 7552,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -399,7 +399,7 @@
       },
       "1240": {
        "doc": {
-        "height": 3076
+        "height": 3075
        },
        "fold": {
         "vh": 1400,
@@ -410,7 +410,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -440,7 +440,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -519,7 +519,7 @@
    "why": "every date the snapshot holds is behind the visitor's clock",
    "clock": "2026-12-20",
    "error": null,
-   "ms": 6916,
+   "ms": 7524,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -557,7 +557,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4424
+        "height": 4365
        },
        "fold": {
         "vh": 844,
@@ -589,7 +589,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -706,7 +706,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -762,7 +762,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -824,7 +824,7 @@
    "why": "every held date is more than 8 weeks ahead of the clock",
    "clock": "2026-09-11",
    "error": null,
-   "ms": 6593,
+   "ms": 7525,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -1132,7 +1132,7 @@
    "why": "no held date has finished yet, so /past has nothing to list",
    "clock": "2026-11-07",
    "error": null,
-   "ms": 6419,
+   "ms": 7472,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -1161,7 +1161,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4504
+        "height": 4444
        },
        "fold": {
         "vh": 844,
@@ -1172,13 +1172,13 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3132
+        "height": 3131
        },
        "fold": {
         "vh": 1400,
@@ -1189,7 +1189,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1271,7 +1271,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -1302,7 +1302,7 @@
    "why": "the publisher wrote a snapshot with zero events",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 12031,
+   "ms": 12695,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -1340,7 +1340,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4365
+        "height": 4424
        },
        "fold": {
         "vh": 844,
@@ -1372,7 +1372,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -1633,7 +1633,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -1695,7 +1695,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -1709,7 +1709,7 @@
    "why": "every row in the snapshot was announced cancelled",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 11202,
+   "ms": 12872,
    "feed": {
     "vevents": 7,
     "cancelled": 7
@@ -1747,7 +1747,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4424
+        "height": 4365
        },
        "fold": {
         "vh": 844,
@@ -1779,7 +1779,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2047,7 +2047,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2115,7 +2115,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2129,7 +2129,7 @@
    "why": "exactly one date, no stack to show",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 16512,
+   "ms": 12754,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -2158,7 +2158,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4388
+        "height": 4448
        },
        "fold": {
         "vh": 844,
@@ -2169,7 +2169,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2216,7 +2216,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2321,7 +2321,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2383,7 +2383,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -2397,7 +2397,7 @@
    "why": "more open dates than MAX_ROWS (8) can print, all inside the horizon",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 15841,
+   "ms": 13483,
    "feed": {
     "vevents": 10,
     "cancelled": 0
@@ -2426,7 +2426,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4444
+        "height": 4504
        },
        "fold": {
         "vh": 844,
@@ -2437,7 +2437,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2596,7 +2596,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -2672,7 +2672,7 @@
    "why": "every date is beyond the 8-week horizon - the window is empty while the calendar is not",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 14599,
+   "ms": 13754,
    "feed": {
     "vevents": 3,
     "cancelled": 0
@@ -3006,7 +3006,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -3082,7 +3082,7 @@
    "why": "a live row the organizer posted without a place",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 13619,
+   "ms": 14815,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -3111,7 +3111,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4332
+        "height": 4272
        },
        "fold": {
         "vh": 844,
@@ -3122,7 +3122,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -3186,7 +3186,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3274,7 +3274,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -3336,7 +3336,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -3350,7 +3350,7 @@
    "why": "a live row whose hour the organizer has not settled",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 14423,
+   "ms": 13670,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -3379,7 +3379,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4388
+        "height": 4448
        },
        "fold": {
         "vh": 844,
@@ -3390,7 +3390,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -3437,7 +3437,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -3542,7 +3542,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -3618,7 +3618,7 @@
    "why": "a live row with no start at all",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 16914,
+   "ms": 14731,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -4025,7 +4025,7 @@
    "why": "a row whose date is shaped like a date but is not one (2026-13-45)",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 20444,
+   "ms": 13111,
    "feed": {
     "vevents": 0,
     "cancelled": 0
@@ -4063,7 +4063,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4365
+        "height": 4424
        },
        "fold": {
         "vh": 844,
@@ -4095,7 +4095,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -4212,7 +4212,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -4268,7 +4268,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -4356,7 +4356,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -4418,7 +4418,7 @@
          "words": 17
         }
        ],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -4432,7 +4432,7 @@
    "why": "a live row with no destination page on the club calendar",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 15909,
+   "ms": 13527,
    "feed": {
     "vevents": 1,
     "cancelled": 0
@@ -4461,7 +4461,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4388
+        "height": 4448
        },
        "fold": {
         "vh": 844,
@@ -4472,7 +4472,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -4519,7 +4519,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -4536,7 +4536,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -4700,7 +4700,7 @@
    "why": "the snapshot was last read 60 days ago",
    "clock": "2026-12-03",
    "error": null,
-   "ms": 12365,
+   "ms": 15936,
    "feed": {
     "vevents": 7,
     "cancelled": 2
@@ -4729,7 +4729,7 @@
      "browser": {
       "390": {
        "doc": {
-        "height": 4504
+        "height": 4444
        },
        "fold": {
         "vh": 844,
@@ -4740,13 +4740,13 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       },
       "1240": {
        "doc": {
-        "height": 3132
+        "height": 3131
        },
        "fold": {
         "vh": 1400,
@@ -4757,7 +4757,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }
@@ -4789,7 +4789,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loaded,loaded",
+       "faces": "loaded,loading,loaded",
        "probeErrors": [],
        "error": null
       },
@@ -4854,7 +4854,7 @@
        "noticesAboveFold": 0,
        "noticeBoxes": [],
        "answerBlocks": [],
-       "faces": "loaded,loading,loaded",
+       "faces": "loaded,loaded,loaded",
        "probeErrors": [],
        "error": null
       }

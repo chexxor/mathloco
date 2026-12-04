@@ -56,17 +56,18 @@ node scripts/calendar-state-demo.mjs --no-shots # the facts only, no Firefox
 node scripts/calendar-state-demo.mjs --only=bad-date,no-rows,cancelled-only
 ```
 
-@measured 2026-12-03 (Linux native, Node 24.22.1, Firefox): **17 states** — **6 clock** and **11 data** —
-over **13 builds** and **102 Firefox loads**, **190.8s** of state time and **203.7s** wall, printed by the run
+@measured 2026-12-04 (Linux native, Node 24.22.1, Firefox): **17 states** — **6 clock** and **11 data** —
+over **13 builds** and **102 Firefox loads**, **196.6s** of state time and **211.4s** wall, printed by the run
 itself (`demo:calendar-states` prints its own build/load/wall totals, so the figure a doc quotes is the figure
 the instrument reports). It writes three things, all of them kept: `design/calendar-degradation/report.json`
-(the machine record, 96,912 bytes, `generatedAt 2026-12-03T14:19:38.032Z`, `head 82bf221`, `headFull 82bf221f2c6a71a28e801a842e330cf47ba35ea9`, `dirtyPaths 4`),
-`design/calendar-degradation/states.html` (the demo itself, 420,750 bytes: each state's actual painted markup,
+(the machine record, 100,172 bytes, `generatedAt 2026-12-04T01:19:42.228Z`, `head b8903f9`, `headFull b8903f90b49803e1074039bb75c33a67e3ee750f`, `dirtyPaths 3` — the three measurement records regenerated at the same tip, no source change among them),
+`design/calendar-degradation/states.html` (the demo itself, 419,985 bytes: each state's actual painted markup,
 styled by the shipped stylesheet inlined into the file), and screenshots at 1240 and 390 px into gitignored
-`.design/calendar-degradation-shots/` (102 of them). Every surface record carries its `answerBlocks` and its
+`.design/calendar-degradation-shots/` (102 loads). Every surface record carries its `answerBlocks` and its
 `emptiness` reading — the two fields **MS69** made auditable (**S156**, **D550**) — and this run is the one that
-regenerated them against the `/dates` markup **MS71** moved (**S160**): the lede and the venue band now sit below
-the rows, so every `/dates` fold figure below is the figure after the move.
+regenerated them against the `/dates` markup **MS71** moved (**S160**) and **MS73** rewrote (**S163**, **D558**):
+the lede and the venue band sit below the rows, and the topic band on `/dates` has become the platform
+introductions and the line naming the person to ask, so every `/dates` fold figure below is the figure after both.
 
 **The record now says which tree it measured.** `head` is the commit that existed when the run *started*, so a
 demo launched before its own commit stamps an older HEAD: the 2026-12-03T11:14:27Z record said `a41c85c` while
@@ -99,32 +100,33 @@ Feed counts are VEVENTs in `/events.ics`, and how many of them carry `STATUS:CAN
 | `real` | clock | 2026-12-03 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `meeting-day` | clock | 2026-12-05 | hero card dated 2026-12-05 | 3 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `last-open` | clock | 2026-12-19 | hero card dated 2026-12-19 | 1 row | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
-| `day-after` | clock | 2026-12-20 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
-| `beyond-window` | clock | 2026-09-11 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `day-after` | clock | 2026-12-20 | answer: 2 blocks (answer, exits) | answer: 5 blocks (answer, platforms, venue, contact, exits) | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
+| `beyond-window` | clock | 2026-09-11 | answer: 2 blocks (answer, exits) | answer: 5 blocks (answer, platforms, venue, contact, exits) | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 | `young` | clock | 2026-11-07 | hero card dated 2026-11-21 | 5 rows | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
-| `no-rows` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
-| `cancelled-only` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 6 blocks (answer, topics, venue, how, note, exits) | 7 VEVENT, 7 CANCELLED |
-| `one-row` | data | 2026-12-03 | hero card dated 2026-12-06 | 1 row | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
-| `over-cap` | data | 2026-12-03 | hero card dated 2026-12-05 | 8 rows, plus the line "It lists at most 8 dates, and 2 more are inside that window." | answer: 5 blocks (answer, topics, venue, how, exits) | 10 VEVENT |
-| `far-out` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 3 VEVENT |
-| `no-venue` | data | 2026-12-03 | hero prints date and time, no venue, the two group exits in its place | 1 row, venue line absent | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
-| `no-time` | data | 2026-12-03 | hero prints "Monday, Dec 7 at time not set", venue still named | 1 row, same wording | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
-| `no-date` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
-| `bad-date` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 4 blocks (answer, topics, venue, exits) | answer: 5 blocks (answer, topics, venue, how, exits) | 0 VEVENT |
-| `no-url` | data | 2026-12-03 | hero card dated 2026-12-08 | 1 row, no destination-page link, venue and `geo:` exit still painted | answer: 5 blocks (answer, topics, venue, how, exits) | 1 VEVENT |
+| `no-rows` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 5 blocks (answer, platforms, venue, contact, exits) | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 0 VEVENT |
+| `cancelled-only` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 5 blocks (answer, platforms, venue, contact, exits) | answer: 7 blocks (answer, topics, venue, how, note, contact, exits) | 7 VEVENT, 7 CANCELLED |
+| `one-row` | data | 2026-12-03 | hero card dated 2026-12-06 | 1 row | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 1 VEVENT |
+| `over-cap` | data | 2026-12-03 | hero card dated 2026-12-05 | 8 rows, plus the line "It lists at most 8 dates, and 2 more are inside that window." | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 10 VEVENT |
+| `far-out` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 5 blocks (answer, platforms, venue, contact, exits) | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 3 VEVENT |
+| `no-venue` | data | 2026-12-03 | hero prints date and time, no venue, the two group exits in its place | 1 row, venue line absent | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 1 VEVENT |
+| `no-time` | data | 2026-12-03 | hero prints "Monday, Dec 7 at time not set", venue still named | 1 row, same wording | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 1 VEVENT |
+| `no-date` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 5 blocks (answer, platforms, venue, contact, exits) | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 0 VEVENT |
+| `bad-date` | data | 2026-12-03 | answer: 2 blocks (answer, exits) | answer: 5 blocks (answer, platforms, venue, contact, exits) | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 0 VEVENT |
+| `no-url` | data | 2026-12-03 | hero card dated 2026-12-08 | 1 row, no destination-page link, venue and `geo:` exit still painted | answer: 6 blocks (answer, topics, venue, how, contact, exits) | 1 VEVENT |
 | `stale-read` | data | 2026-12-03 | hero card dated 2026-12-05 | 3 rows, provenance line reads "Last checked Oct 3, 2026" | 2 rows (build stamp) | 7 VEVENT, 2 CANCELLED |
 
 What each of these proves, in one line each:
 
-- **The empty states answer, and the answer is the same on all three surfaces.** Every one opens with the label
-  "How the club keeps its dates", the title "The club meets twice monthly in the Twin Cities." and the body "The
-  club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how
-  a person hears about the next one." — then the threads, the venue, the walk-in policy, and the exits. Zero
-  emptiness sentences are painted anywhere @measured 2026-12-03 by `npm run check:empty-window` and by the demo's
-  own `emptiness` field, which is `null` on all 51 surface readings.
-- **The blocks differ by surface on purpose.** `/` carries 2 (answer + exits), `/dates` 4 (answer, topics, venue,
-  exits), `/past` 5, or 6 when the cancelled-date count is non-zero. `/` does not repeat the topic band and the
-  venue clause it already paints elsewhere on the page — that repeat is `check:content`'s
+- **The empty states answer, and no surface answers with a sentence about the calendar being empty.** Every one
+  opens with the label "How the club keeps its dates". `/` and `/past` then title it "The club keeps its dates in
+  its own groups." and name the two standing groups; `/dates` titles it "The club meets twice monthly in the Twin
+  Cities." and introduces the platforms that post a date, the venue, and the person to ask (**MS73**, **S163**,
+  **D558**) instead of repeating the topic band `/chat` owns. Zero emptiness sentences are painted anywhere
+  @measured 2026-12-04 by `npm run demo:calendar-states` (the `emptiness` field is `null` on all 51 surface
+  readings) and by `npm run check:empty-window`.
+- **The blocks differ by surface on purpose.** `/` carries 2 (answer + exits), `/dates` 5 (answer, platforms,
+  venue, contact, exits), `/past` 6, or 7 when the cancelled-date count is non-zero. `/` does not repeat the topic
+  band and the venue clause it already paints elsewhere on the page — that repeat is `check:content`'s
   `near-duplicate-surface` rule, and the hero lede and `venues.value` share five content words, an overlap of
   0.50 @measured 2026-12-03 by `npm run check:content`.
 - **A window that is empty is not the same as a calendar that is empty.** At `beyond-window` and `far-out` the
@@ -134,7 +136,7 @@ What each of these proves, in one line each:
   already generates from `hiddenHorizon`, not a claim about the calendar being empty.
 - **Nothing on a calendar surface may say it is empty.** `check:empty-window`'s `EMPTINESS` regex is the list of
   retired sentences ("nothing scheduled", "nothing listed", "nothing on the calendar", "no upcoming date", and
-  their shapes), and the demo's `emptiness` field is `null` on all 51 surface readings @measured 2026-12-03.
+  their shapes), and the demo's `emptiness` field is `null` on all 51 surface readings @measured 2026-12-04.
 - **The feed keeps rows the page hides, on purpose.** `over-cap` prints 8 rows and publishes 10 VEVENTs; the page
   says so in words. `far-out` prints nothing and publishes 3. A subscriber's calendar is not the page's window
   (**D72**, **D264**).
@@ -149,31 +151,35 @@ What each of these proves, in one line each:
 ### Where the answer sits on a phone
 
 `report.json` records every `data-answer-block`'s rect at 390x844 and 1240x1400 for every state that paints one
-@measured 2026-12-03 by `node design/grill/dist-measure.mjs dist/client <route> design/calendar-degradation/measure.mjs <w> <h>`:
+@measured 2026-12-04 by `node design/grill/dist-measure.mjs dist/client <route> design/calendar-degradation/measure.mjs <w> <h>`:
 
 | surface | state | blocks, in paint order | words | last block bottom @390 | blocks above the 844 fold @390 | ring box bottom @390 | last block bottom @1240 | blocks above the 1400 fold @1240 |
 |---|---|---|---|---|---|---|---|---|
-| `/` | no date at all | answer, exits | 42 + 17 = 59 | 831 | 2 of 2 | 711 | 658 | 2 of 2 |
-| `/` | date past the horizon | answer, exits | 42 + 32 + 17 = 91 | 980 | **0 of 2** | 860 | 750 | 2 of 2 |
-| `/dates` | no date at all | answer, topics, venue, exits | 42 + 95 + 25 + 17 = 179 | 1160 | **1 of 4** | 441 | 939 | 4 of 4 |
-| `/dates` | date past the horizon | answer, topics, venue, exits | 42 + 32 + 95 + 25 + 17 = 211 | 1309 | **1 of 4** | 590 | 1031 | 4 of 4 |
-| `/past` | nothing finished | answer, topics, venue, how, exits | 42 + 95 + 25 + 35 + 17 = 214 | 1462 | **1 of 5** | 590 | 1179 | 5 of 5 |
-| `/past` (cancelled-only) | nothing finished + cancelled count | answer, topics, venue, how, note, exits | 42 + 95 + 25 + 35 + 8 + 17 = 222 | 1534 | **1 of 6** | 590 | 1223 | 6 of 6 |
+| `/` | no date at all | answer, exits | 42 + 17 = 59 | 831 | 2 of 2 | 711 | 634 | 2 of 2 |
+| `/` | date past the horizon | answer, exits | 42 + 32 + 17 = 91 | 980 | **0 of 2** | 860 | 754 | 2 of 2 |
+| `/dates` | no date at all | answer, platforms, venue, contact, exits | 14 + 25 + 25 + 21 + 17 = 102 | 822 | 5 of 5 | 292 | 689 | 5 of 5 |
+| `/dates` | date past the horizon | answer, platforms, venue, contact, exits | 46 + 25 + 25 + 21 + 17 = 134 | 971 | **3 of 5** | 441 | 782 | 5 of 5 |
+| `/past` | nothing finished | answer, topics, venue, how, contact, exits | 42 + 95 + 25 + 35 + 21 + 17 = 235 | 1586 | **1 of 6** | 590 | 1251 | 6 of 6 |
+| `/past` (cancelled-only) | nothing finished + cancelled count | answer, topics, venue, how, note, contact, exits | 42 + 95 + 25 + 35 + 8 + 21 + 17 = 243 | 1658 | **1 of 7** | 590 | 1295 | 7 of 7 |
 
 **MS71 moved the `/dates` answer up by 100px on the phone and 68px on the desktop** @measured 2026-12-03 by
 `npm run demo:calendar-states`, read as a before/after pair out of two runs of the same instrument: the run
 whose record is `generatedAt 2026-12-03T04:53:52Z` at HEAD `6a994df` (the markup before the move) put the empty
-state's last answer block at **1260 px** @390 and its ring at **541 px**, and at this tip the same state ends at
-**1160 px** and **441 px**. On the desktop the last block moves **1007 → 939 px** @1240. The lede and the 338px
+state's last answer block at **1260 px** @390 and its ring at **541 px**, and the run immediately after the move
+ended that state at **1160 px** and **441 px**, **1007 → 939 px** @1240. **MS73 moved it again**: the same state at
+this tip ends at **971 px** @390 and **782 px** @1240, with the ring still at **441 px** @measured 2026-12-04 by
+`npm run demo:calendar-states` — the topic band it retired was longer than the platform introductions and the
+contact line it replaced. The lede and the 338px
 venue band used to sit *above* the state (the dated-state figures were 1317 px and 1035 px, the ring 598 px), so
 the whole answer came after a block of copy the page had to read first; with the copy below the rows the thing the
 page is for comes first. That is the same move the operator asked for on the dated page, and it helps the empty
 page too, for the same reason.
 
-On the phone the ring is above the fold in **22 of the 24** empty readings (its box ends between 441 and 860 px,
+On the phone the ring is above the fold in **22 of the 24** empty readings (its box ends between 292 and 860 px,
 inside 844 except in the two `/` horizon states, where the body runs 32 words longer and the ring ends at 860 px).
-On those two, neither block of the answer is above the fold at 390. On `/dates` and `/past` the reader sees the ring
-and nothing else of the answer until they scroll; at 1240 every block is above the fold. The demo prints this as its own column — states.html now carries a "state
+On those two, neither block of the answer is above the fold at 390. On `/past` the reader sees the ring and nothing
+else of the answer until they scroll; after **MS73** the whole `/dates` answer fits above the fold in the ordinary
+empty state (5 of 5 blocks) and only the horizon state leaves the last two blocks below it. The demo prints this as its own column — states.html now carries a "state
 ends at @390" figure next to each specimen, and `measure.mjs` reports `fold.lastStateBottom` and
 `fold.blocksAboveFold` separately from the old `lastCalendarBottom`, because once a surface answers with content
 those are two different numbers.
@@ -287,8 +293,8 @@ the same way by `check:empty-window`, which owns `/` and `/dates` and now carrie
 assertions, 0 wrong, exit 0** — 19 plantings plus the shipped artifact as the clean control. Four of MS69's
 plantings are the emptiness sentence restored on `/`, the same sentence on `/past` (a surface
 `check:empty-window` cannot reach, because `/past` is prerendered), the `/past` answer reduced to the ring alone,
-and the `/dates` answer keeping its ring and its exits while the topics, venue and exit blocks stop declaring
-themselves as answers. MS73 (S163, D558) adds the planting that makes `notice-thin` a detector of a *hollow*
+and the `/dates` answer keeping its ring and its exits while the platforms, venue, contact and exit blocks stop
+declaring themselves as answers. MS73 (S163, D558) adds the planting that makes `notice-thin` a detector of a *hollow*
 answer rather than a missing one: **the `/dates` empty state keeps its five blocks and deletes every sentence in
 them** — the count of `data-answer-block` elements is unchanged, so a rule that only counts blocks would stay
 green over an answer with no content in it. The body line `noticeParts` reads is now the whole notice, not the
@@ -378,8 +384,8 @@ actually produces an unreadable row — currently 0 in the tracked snapshot; if 
 month, (b) becomes the cheap fix and (a) becomes unnecessary.
 
 **B. Does the answer need a fold rule of its own?** — **Ruled: no fold rule; the measurement is recorded and D533's trigger stands** (S167, D562). Option (c) was also weighed and refused: shortening the horizon sentence to move the ring above 844 px would change a ratified block without a re-measure, and the ring is the state, not the answer. On a phone the ring is visible in 22 of the 24 empty
-readings, but the material around it is not: `/dates` and `/past` put **1 of 4** and **1 of 5** blocks above the
-844 fold at 390, and `/`'s horizon wording (`beyond-window`, `far-out`) puts **0 of 2** above it — the ring alone
+readings, but the material around it is not: the `/dates` horizon state puts **3 of 5** and `/past` puts **1 of 6**
+blocks above the 844 fold at 390, and `/`'s horizon wording (`beyond-window`, `far-out`) puts **0 of 2** above it — the ring alone
 ends at 860 px, past the fold (§2). **(a)** leave it — the ring is the state, and the blocks are the depth behind
 it; **(b)** give list-shaped pages a fold rule as `check:card-size` R5 gives the hero a bound (**D542**); **(c)**
 shorten the horizon sentence so the ring ends above 844. **Recommendation: (a)** — record it as a measurement, and
