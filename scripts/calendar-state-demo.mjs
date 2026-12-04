@@ -135,14 +135,25 @@ const surfaceFacts = (html) => {
 };
 
 /** The painted calendar region, for the demo page: the page's own <main>, scripts stripped (an island's
- *  client chunk is not what a state looks like; its server-rendered branch is). */
-const fragment = (html) => {
+ *  client chunk is not what a state looks like; its server-rendered branch is).
+ *
+ *  The ids are namespaced per specimen. Seventeen states share one document, so the shipped page's own ids
+ *  arrive seventeen times: `id="main"` 51 times, `id="when-we-meet"` and `id="how-it-works"` 17 times each
+ *  @measured 2026-12-03 by `grep -o 'id="[^"]*" design/calendar-degradation/states.html | sort | uniq -c`.
+ *  Nothing visible breaks - the demo has no in-page links - but a page whose ids collide is a page a reader
+ *  cannot navigate by anchor, and the copy-contract and section-scope records name surfaces by those ids, so
+ *  a fragment that keeps them verbatim is the only place a collision is ever seen. Rewriting the anchor hrefs
+ *  with the same slug keeps the fragment self-consistent. */
+const fragment = (html, tag) => {
   const at = html.indexOf('<main id="main"');
   if (at < 0) return html;
   const end = html.indexOf('</main>', at);
   let f = html.slice(at, end + 7);
   f = f.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<astro-island[\s\S]*?<\/astro-island>/g, '');
-  return f;
+  const slug = String(tag).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return f
+    .replace(/\bid="([^"]+)"/g, (_m, id) => `id="${slug}-${id}"`)
+    .replace(/\bhref="#([^"]+)"/g, (_m, id) => `href="#${slug}-${id}"`);
 };
 
 /* ------------------------------------------------------------------ the run ------------------------------------------------------- */
@@ -226,7 +237,13 @@ for (const st of (ONLY ? STATES.filter((s) => ONLY.includes(s.name)) : STATES)) 
       browser[w] = m;
       if (shot && existsSync(shot)) entry.shots.push(`${shot.replace(resolve('.design/'), '.design/')}`);
     }
-    entry.surfaces[route] = { ...facts, prerendered, browser, fragment: fragment(html) };
+    entry.surfaces[route] = {
+      ...facts, prerendered, browser,
+      // The tag is the specimen's own address: state + route. Seventeen states share one document, so an
+      // un-namespaced id collides (id="main" appeared 51 times @measured 2026-12-03 by
+      // `grep -o 'id="[^"]*" design/calendar-degradation/states.html | sort | uniq -c`).
+      fragment: fragment(html, `${st.name}__${route === '/' ? 'home' : route.replace(/^\//, '')}`),
+    };
   }
   entry.ms = Date.now() - t0;
   results.push(entry);
