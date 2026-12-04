@@ -94,6 +94,34 @@ row("Feed-shaped home",
   "their home page IS the archive; ours is an introduction with one computed date (D306), and check:dated-surfaces fails a date on a page a ruling put date-free");
 
 /* 4. Closing-block facts ------------------------------------------------------------------- */
+/* What the calendar surfaces say in the state MS69 (S156, D550) and MS73 (S163, D558) designed for. A
+   closing block only makes sense if it is not a second copy of what the page already paints, so the probe
+   measures the answer the surfaces carry when the window is empty - by rendering the artifact at a clock
+   behind every held date, the same frozen-clock instrument `check:empty-window:selftest` uses. @measured
+   2026-12-03 by `node design/nycresistor-inventory.mjs`. */
+const EMPTY_CLOCK = '2027-01-01';
+const EMPTY_DIR = '.design/rendered-empty';
+spawnSync('node', ['scripts/render-snapshot.mjs', '--today', EMPTY_CLOCK, '--out', EMPTY_DIR, '--quiet'], { capture: true, text: true });
+const answerBlocks = (html) => {
+  const out = [];
+  for (const m of html.matchAll(/data-answer-block="([^"]*)"/g)) {
+    const start = html.lastIndexOf('<div', m.index);
+    let depth = 0, end = -1;
+    for (let i = start; i < html.length; i++) {
+      if (html.startsWith('<div', i)) depth++;
+      else if (html.startsWith('</div>', i)) { depth--; if (depth === 0) { end = i + 6; break; } }
+    }
+    if (end > start) out.push({ name: m[1], words: words(strip(html.slice(start, end))) });
+  }
+  return out;
+};
+const stateLine = ['/', '/dates', '/past'].map((route) => {
+  const f = pageFile(route, EMPTY_DIR);
+  if (!f) return `${route}: no frozen render at ${EMPTY_CLOCK} (run npm run render:snapshot)`;
+  const blocks = answerBlocks(readFileSync(f, 'utf8'));
+  if (!blocks.length) return `${route} 0 blocks - its answer paints only when its own window is empty, and this artifact's holds dates`;
+  return `${route} ${blocks.length} blocks / ${blocks.reduce((n, b) => n + b.words, 0)} words (${blocks.map((b) => `${b.name} ${b.words}`).join(', ')})`;
+}).join('; ');
 const sidebarOf = (h) => (h.match(/<aside[^>]*id="sidebar"[\s\S]*?<\/aside>/) ?? [null])[0];
 const widgetNames = (h) => [...(sidebarOf(h) ?? '').matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)].map((m) => text(m[1]));
 const perPage = ['home', 'participate', 'contact', 'membership-subscription'].map((p) => `${p}: ${widgetNames(pages[p]).length}`).join(', ');
@@ -102,7 +130,7 @@ const widgetHeads = (n1240?.headings ?? []).filter((h) => widgetNames(pages.home
 const sidebarSpan = widgetHeads.length ? +(widgetHeads[widgetHeads.length - 1].y - widgetHeads[0].y).toFixed(1) : 0;
 row("Closing-block facts",
   `one sidebar repeats on every page measured (${perPage} widgets each): ${widgetNames(pages.home).join(' / ')} - the block spans ${sidebarSpan} px of the page at 1240, from its first widget heading (y=${widgetHeads[0]?.y}) to the last (y=${widgetHeads[widgetHeads.length - 1]?.y})`,
-  ourPages.length ? `the closing block is the footer (${ourPages.filter((p) => /<footer/.test(p.html)).length} of ${ourPages.length} pages carry one, ${ourPages.reduce((n, p) => n + words(strip(footerOf(p))), 0)} footer words in total); the footer box measures ${o1240?.footer?.box?.h} px tall at 1240 and ${o320?.footer?.box?.h} px at 320: ${strip(footerOf(ourPages[0])).slice(0, 200) || 'no footer text found'}` : 'no built artifact',
+  ourPages.length ? `the closing block is the footer (${ourPages.filter((p) => /<footer/.test(p.html)).length} of ${ourPages.length} pages carry one, ${ourPages.reduce((n, p) => n + words(strip(footerOf(p))), 0)} footer words in total); the footer box measures ${o1240?.footer?.box?.h} px tall at 1240 and ${o320?.footer?.box?.h} px at 320: ${strip(footerOf(ourPages[0])).slice(0, 200) || 'no footer text found'}; the calendar surfaces already answer in the empty state (clock ${EMPTY_CLOCK}): ${stateLine}` : 'no built artifact',
   "they put the club's record at the end of every page, so it is reachable from any entry point; MS44 gave Footer.astro the same job (host line, first year, former name)");
 
 /* 5. Code of conduct ----------------------------------------------------------------------- */
@@ -130,10 +158,11 @@ row("Upcoming events",
 /* 8. Categories and authors ----------------------------------------------------------------- */
 const cats = [...new Set(every(pages.home, /href="https:\/\/www\.nycresistor\.com\/category\/([^"]*)"/g))];
 const authors = [...new Set(every(pages.home, /href="https:\/\/www\.nycresistor\.com\/author\/([^"]*)"/g))];
-const topicCount = ((onPage('/dates').match(/data-answer-block="topics"[\s\S]*?<\/ul>/) ?? [''])[0].match(/<li>/g) ?? []).length;
+const threadRecord = (json('src/content.json')?.threads?.items ?? []).filter((t) => t?.value).length;
+const chatThreadRows = ourPages.reduce((n, p) => n + [...p.html.matchAll(/data-thread-count="(\d+)"/g)].reduce((s, m) => s + Number(m[1]), 0), 0);
 row("Categories & authors",
   `${cats.length} category pages (${cats.join(', ')}) and ${authors.length} author pages (${authors.join(', ')}) linked from the home feed`,
-  ourPages.length ? `topics are attributed to subjects, not people: the record carries ${topicCount} thread labels in the empty state (${topicCount ? 'painted on the dates page now' : 'the window holds dates today, so the block is not painted right now'}) and no author or person page exists in src/` : 'no built artifact',
+  ourPages.length ? `topics are attributed to subjects, not people: ${chatThreadRows} thread rows painted on /chat under ${(ourPages.find((p) => p.route === '/chat')?.html.match(/data-thread-heading="[^"]*"/g) ?? []).length} group heads, ${threadRecord} labels in src/content.json threads.items, and no author or person page exists in src/ - since MS73 (S163) the thread list paints on /past only, never on /dates (src/components/CalendarAnswer.astro BLOCKS table, sliced to 6)` : 'no built artifact',
   "their archive credits people, ours names threads - the difference between a blog and a club; check:copy-index maps sentences to intents rather than posts to authors (S141)");
 
 /* 9. Pagination ----------------------------------------------------------------------------- */

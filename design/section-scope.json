@@ -214,12 +214,6 @@
       "subject": "how a meeting works",
       "rows": [
         {
-          "needle": "every other saturday at noon for a social, every other wednesday at 6 pm for a study session",
-          "about": "how a meeting works",
-          "source": "src/lib/rhythm.mjs rhythmSentence() over the published rows",
-          "note": "MS47 ask 3 (S125, D508): the cadence sentence left the hero meeting card, where it read as part of one date. It paints on the surface that prints the card, outside the card. MS49 ask 9 (the operator, 2026-11-29) corrected the gap the sentence claims: the phrase 'every other' comes from dayGap() in src/lib/rhythm.mjs, which reads the spacing of the published dates and says nothing when they are not evenly spaced. Putting it above the card inside the hero was measured and refused: at 390x844 the hero block starts at y=438.6 with a 405.4px budget and the paragraph costs 87px @measured 2026-11-28 by `node design/fold-answers.mjs --no-build`, and `check:card-size` R3 is the gate that would go red."
-        },
-        {
           "needle": "walk in, find a table, buy a coffee if you want one",
           "about": "how a meeting works",
           "source": "Schedule.astro compact card"
@@ -541,10 +535,34 @@
           "note": "The same slot the hero notice reads, on the page of record (D514). MS69 deleted the emptiness sentences that used to sit beside it."
         },
         {
-          "needle": "what the club takes up",
+          "needle": "where the club posts its dates",
           "about": "the club's dates",
-          "source": "src/components/CalendarAnswer.astro topics block",
-          "note": "MS69: when the window holds no row, the threads are what a reader can still act on. The list items are <li>s, not paragraphs, and carry no terminal punctuation on purpose (D273)."
+          "source": "src/components/CalendarAnswer.astro platforms block label (MS73, S163, D558)",
+          "note": "The label of the block the operator's letter of 2026-12-03 asked for: introduce the platforms, not the chat topics. The topics block is not painted on `/dates` any more, so the old 'what the club takes up' row is deleted rather than left as an allowance nothing paints (R1 measures coverage, D118)."
+        },
+        {
+          "needle": "meetup is where the club announces its dates and keeps the rsvp list",
+          "about": "the club's dates",
+          "source": "src/content.json schedule.empty.platformIntros.meetup (operator's letter, 2026-12-03)",
+          "note": "A punctuated sentence, not a gloss: the sentence filter in design/copy-reading.mjs has to read it, and design/copy-index.mjs claims it under I33."
+        },
+        {
+          "needle": "facebook is the club's own public facebook group",
+          "about": "the club's dates",
+          "source": "src/content.json schedule.empty.platformIntros.facebook",
+          "note": "Same block, same reader. The ring's `platformLine` is suppressed wherever these two sentences paint, so the page states the platforms' job once (D273)."
+        },
+        {
+          "needle": "who to ask",
+          "about": "the club's dates",
+          "source": "src/components/CalendarAnswer.astro contact block label (MS73, S163, D558)",
+          "note": "The label above the route to a person. Three words, so check:section-scope's paragraph test (3 words or more) still registers it."
+        },
+        {
+          "needle": "alex berg sets the club's dates and reads its chat",
+          "about": "the club's dates",
+          "source": "src/content.json leadership (operator's letter of 2026-12-03: 'Ask them to contact Alex Berg on those platforms')",
+          "note": "Replaces the old 'Want to ask before you come?' line: the same prose-weight chat path, now naming the person. One chat path per state (D264)."
         },
         {
           "needle": "where the club sits",
@@ -557,12 +575,6 @@
           "about": "the club's dates",
           "source": "src/content.json venues.value (operator, 2026-11-03)",
           "note": "The slot design/copy-inventory.mjs found painted nowhere for a year; MS69 gives it a home on the surfaces that have no rows to print. It is deliberately NOT painted on `/`: the hero lede states the same venue type, and check:content's near-duplicate rule fails a same-page repeat."
-        },
-        {
-          "needle": "want to ask before you come?",
-          "about": "the club's dates",
-          "source": "src/components/CalendarAnswer.astro",
-          "note": "The chat path under the exits, at prose weight (DESIGN.md, D139)."
         },
         {
           "needle": "this page was built on",
@@ -1107,10 +1119,16 @@
           "note": "Generated from the same two slots the 'How it works' card reads."
         },
         {
-          "needle": "want to ask before you come?",
+          "needle": "who to ask",
           "about": "the club and its dates",
-          "source": "src/components/CalendarAnswer.astro",
-          "note": "The third path out, declared in the block's own data-cta-block (check:cta-context)."
+          "source": "src/components/CalendarAnswer.astro contact block label (MS73, S163, D558)",
+          "note": "The same block `/dates` paints, in the same voice (D511's parity rule applied to a state)."
+        },
+        {
+          "needle": "alex berg sets the club's dates and reads its chat",
+          "about": "the club and its dates",
+          "source": "src/content.json leadership (operator's letter of 2026-12-03)",
+          "note": "Replaces 'Want to ask before you come? Ask in the chat — someone from the club reads it.', the line this round's letter replaced with a name."
         }
       ]
     },

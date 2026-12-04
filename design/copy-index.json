@@ -23,13 +23,13 @@
  },
  "totals": {
   "routes": 6,
-  "bodySentences": 58,
-  "claimed": 58,
+  "bodySentences": 57,
+  "claimed": 57,
   "intents": 60,
-  "shipped": 55,
+  "shipped": 56,
   "drafted": 0,
-  "missing": 5,
-  "duplicateIntentIds": 17,
+  "missing": 4,
+  "duplicateIntentIds": 16,
   "sentencesOnWrongPage": 0,
   "labelLines": 18,
   "labelLinesUnclaimed": 0,
@@ -407,6 +407,7 @@
     "coffee shop or a brewery in the twin cities",
     "coffee shops, bakeries and breweries in the twin cities"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -432,6 +433,7 @@
    "needles": [
     "we work through something together"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -457,6 +459,7 @@
    "needles": [
     "a paper, a proof, a proof assistant, a puzzle with a strange answer"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -482,6 +485,7 @@
    "needles": [
     "threads that are open in the club's chat"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -508,6 +512,7 @@
     "dropped mid-sentence",
     "list changes when the chat changes"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -534,6 +539,7 @@
    "needles": [
     "the whole list is on the chat page"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -556,44 +562,49 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D524",
-   "note": "MS69 (S156, D550) adds a third carrying sentence, 'The club meets twice monthly in the Twin Cities.', painted by src/components/CalendarAnswer.astro on the three calendar surfaces when the window holds no date to print. The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`.",
+   "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`.",
    "needles": [
     "every other saturday at noon for a social",
     "every other wednesday at 6 pm for a study session"
    ],
+   "fragments": [
+    "the club meets twice monthly in the twin cities"
+   ],
+   "soleSurface": true,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
-    {
-     "page": "/",
-     "section": "How it works",
-     "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
-    },
     {
      "page": "/dates",
      "section": "Study session",
      "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
     }
    ],
-   "fragmentsFound": [],
+   "fragmentsFound": [
+    {
+     "id": "I07",
+     "fragment": "the club meets twice monthly in the twin cities",
+     "on": []
+    }
+   ],
    "on": [
-    "/",
     "/dates"
    ],
    "undeclared": []
   },
   {
    "id": "I58",
-   "intent": "a calendar surface with no date to print answers with the club's own record: its cadence, the two groups that announce a date, the venue it uses, the threads it takes up",
+   "intent": "a calendar surface with no date to print answers with the club's own record: its cadence, the platforms that post a date, the venue it uses, the person to ask, the threads it takes up",
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D550",
-   "note": "MS69 (S156, D550), the operator's ruling of 2026-12-03: an empty calendar is a state the surface is in, not a fact a reader can use, so the state carries content instead of a notice of absence. `scripts/check-empty-window.mjs` is the detector: it fails any emptiness phrasing reaching a calendar surface and requires 2 or more `data-answer-block` elements. The evidence sentence is painted only in an empty-window render, not in today's artifact @measured 2026-12-03 by `node scripts/render-snapshot.mjs --today 2026-12-20 --out .design/rendered-empty` (2 blocks on `/`, 4 on `/dates`).",
+   "note": "MS69 (S156, D550), the operator's ruling of 2026-12-03: an empty calendar is a state the surface is in, not a fact a reader can use, so the state carries content instead of a notice of absence. **MS73 (S163, D558)** is the second half of that ruling, from the same day's letter: on `/dates` the threads block is replaced by the two platform introductions and the route to the person who sets the dates, because the page of record repeating `/chat`'s topic list is the club's chat inventory standing where its dates should be. `scripts/check-empty-window.mjs` is the detector: it fails any emptiness phrasing reaching a calendar surface and requires 2 or more `data-answer-block` elements. None of this copy is in today's artifact - the window holds 3 dates - so every needle here is proven against a frozen render: `node scripts/render-snapshot.mjs --today 2027-01-01 --out .design/rendered-past-selftest` paints 2 blocks on `/`, 5 on `/dates` and 6 on `/past` @measured 2026-12-03 by that command.",
    "needles": [
     "how the club keeps its dates",
     "the club announces every date in its meetup group and posts it in its facebook group"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -612,6 +623,7 @@
    "needles": [
     "the calendar holds"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -631,6 +643,7 @@
     "past the window this page shows",
     "the calendar file carries every date the organizer has made"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -648,6 +661,7 @@
    "needles": [
     "walk in, find a table, buy a coffee if you want one"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -688,6 +702,7 @@
    "fragments": [
     "free."
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -735,6 +750,7 @@
    "needles": [
     "no membership needed - you just come"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -772,6 +788,7 @@
    "needles": [
     "bring nothing, prepare nothing"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -803,6 +820,7 @@
    "needles": [
     "there is no syllabus, no reading list to keep up with"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -834,6 +852,7 @@
    "needles": [
     "conversation runs in the club's chat"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -865,6 +884,7 @@
    "needles": [
     "dates can change - check here before you plan around one"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -896,6 +916,7 @@
    "needles": [
     "usually three to seven people at a table"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -933,6 +954,7 @@
    "needles": [
     "the club keeps its own discord server"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -964,6 +986,7 @@
    "needles": [
     "rsvp on meetup or facebook to hear when a date changes"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -996,6 +1019,7 @@
     "a social is an afternoon around a table",
     "a social: an afternoon around a table at a bakery or a coffee shop"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1028,6 +1052,7 @@
     "a study session is an evening working side by side",
     "a study session: an evening working side by side on whatever each person is learning"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1060,6 +1085,7 @@
    "needles": [
     "these dates are copied from the club's own calendar"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1085,6 +1111,7 @@
    "needles": [
     "each one links to the page the club posts its sign-up on"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1111,6 +1138,7 @@
    "needles": [
     "no sign-up page for this date yet"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1137,6 +1165,7 @@
    "needles": [
     "thirty-one threads the club is pulling on"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1162,6 +1191,7 @@
    "needles": [
     "our bot writes this section from recent channel activity"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1187,6 +1217,7 @@
    "needles": [
     "the link may be old, or the address may have a typo"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1213,6 +1244,7 @@
    "needles": [
     "everything the club publishes sits behind two links"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1238,6 +1270,7 @@
    "needles": [
     "looking for a specific meetup"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1263,6 +1296,7 @@
    "needles": [
     "three ways in, and you only need one to start"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1290,6 +1324,7 @@
     "people bring textbooks, problem sets, and half-finished projects",
     "people work on what they brought, and nobody sets an agenda"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1320,6 +1355,7 @@
    "needles": [
     "pick a date that works and sign up for that one"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1346,6 +1382,7 @@
    "needles": [
     "the dates page lists each date and whatever the club has posted for it"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1371,6 +1408,7 @@
    "needles": [
     "the conversation, on an ordinary day, in the club's own discord server"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1393,12 +1431,15 @@
    "owner": "/join",
    "status": "shipped",
    "ruling": "D531",
-   "note": "D531: the platform roles are stated twice on the same page - once as prose, once as the gloss under each link. The glosses stay (they are the link's accessible context, which check:cta-context requires); the prose sentence goes.",
+   "note": "D531: the platform roles are stated twice on the same page - once as prose, once as the gloss under each link. The glosses stay (they are the link's accessible context, which check:cta-context requires); the prose sentence goes. MS73 (S163, D558) carries the same two roles onto `/dates` in the empty state, as two punctuated sentences under 'Where the club posts its dates', which is what the operator's letter of 2026-12-03 asked for ('introduce the event platforms we use and briefly introduce each of them').",
    "needles": [
     "meetup is where the club announces dates and keeps its rsvp list",
     "where the club announces dates, and keeps the rsvp list",
-    "the club's own public facebook group"
+    "the club's own public facebook group",
+    "meetup is where the club announces its dates and keeps the rsvp list",
+    "facebook is the club's own public facebook group"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1434,6 +1475,7 @@
    "needles": [
     "nothing is expected of you"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1459,6 +1501,7 @@
    "needles": [
     "want to ask something before you turn up"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1485,6 +1528,7 @@
    "needles": [
     "every date on our own calendar that has finished and was not called off"
    ],
+   "soleSurface": false,
    "labelLines": [
     {
      "family": "date",
@@ -1526,6 +1570,7 @@
     "<n>:<n> pm - <n>:<n> pm",
     "<month> <n> <weekday>"
    ],
+   "soleSurface": false,
    "labelLines": [
     {
      "family": "date",
@@ -1593,6 +1638,7 @@
    "needles": [
     "<venue-key>"
    ],
+   "soleSurface": false,
    "labelLines": [
     {
      "family": "venue",
@@ -1660,6 +1706,7 @@
    "needles": [
     "add to a calendar: google, apple and outlook can all follow it"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1688,6 +1735,7 @@
     "this page was rebuilt on",
     "every date on it was copied from the club's schedule when the build ran"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1720,6 +1768,7 @@
    "needles": [
     "ask for the host; they're usually the one with the laptop open"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1746,6 +1795,7 @@
    "needles": [
     "the club's first year was"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1772,6 +1822,7 @@
    "needles": [
     "formerly the minneapolis mathematics book club"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1798,6 +1849,7 @@
    "needles": [
     "meetup, discord and facebook are the platforms"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1824,6 +1876,7 @@
    "fragments": [
     "minneapolis, minnesota"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1865,6 +1918,7 @@
     "join the facebook group",
     "add to a calendar"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -1942,6 +1996,7 @@
     "chat",
     "join"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2017,6 +2072,7 @@
     "angel food bakery 8100 minnetonka boulevard",
     "8100 minnetonka boulevard, saint louis park"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2057,6 +2113,7 @@
     "14 threads",
     "4 threads"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2101,6 +2158,7 @@
     "on": "2026-12-01"
    },
    "needles": [],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": {
     "doc": "docs/copy-index-plan-2026-11-30.md",
@@ -2347,6 +2405,7 @@
    "needles": [
     "it met at"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2382,6 +2441,7 @@
    "needles": [
     "it met at"
    ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2411,6 +2471,7 @@
    "ruling": "D520",
    "note": "The data holds it (data/events.json + schedule.empty.count) and no page says it. Drafted text in docs/copy-index-plan-2026-11-30.md.",
    "needles": [],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2427,6 +2488,7 @@
    "ruling": "D520",
    "note": "src/content.json holds fifteen venue names (venues.names) that reach no page @measured 2026-11-30 by design/copy-inventory.mjs - the data claims a history no page states.",
    "needles": [],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2443,6 +2505,7 @@
    "ruling": "D523",
    "note": "The RSVP line says how to hear about a change; nothing says what a missed date costs you. Drafted text in the plan doc.",
    "needles": [],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2454,11 +2517,18 @@
   {
    "id": "I54",
    "intent": "who runs the club, and whether you can talk to a person",
-   "owner": "/join",
-   "status": "missing",
+   "owner": "/dates",
+   "status": "shipped",
    "ruling": "D523",
-   "note": "The band's host line (I39) is the only human contact anywhere in the artifact, and it describes a person at a meeting rather than a way to reach one.",
-   "needles": [],
+   "note": "Before 2026-12-03 the band's host line (I39) was the only human contact anywhere in the artifact, and it describes a person at a table rather than a way to reach one. The operator's letter of 2026-12-03 named the name and the route: 'recommend they contact the group leadership via a chat platform or social platform, and provide a name and links to get them started. Ask them to contact Alex Berg on those platforms.' The name is a Slot in src/content.json (`leadership`), not markup, so a change is a one-line edit (D415).",
+   "signoff": {
+    "by": "operator",
+    "on": "2026-12-03"
+   },
+   "needles": [
+    "alex berg sets the club's dates and reads its chat"
+   ],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
@@ -2475,6 +2545,7 @@
    "ruling": "D381",
    "note": "src/content.json's membership.value claims it and no built page carries it @measured 2026-11-30 by design/copy-inventory.mjs. Either the sentence ships or the slot is deleted; a fact in data that reaches nobody is a fact nobody can correct.",
    "needles": [],
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],

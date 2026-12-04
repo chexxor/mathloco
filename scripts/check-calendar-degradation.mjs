@@ -172,13 +172,24 @@ function noticeBlock(html, route) {
   return html.slice(start, start + 1500);
 }
 
-/** The status box inside a notice: status word, title, body. */
+/** The status box inside a notice: status word, title, and the prose the state is answered with.
+ *  MS73 (S163, D558) moved the body of the answer out of the ring and into the blocks beside it on `/dates`
+ *  (the platform introductions, the venue record, the route to a person). A rule that read only the ring box
+ *  would then call a state that answers well "thin" @measured 2026-12-03 by
+ *  `node scripts/check-calendar-degradation.mjs`: at clock 2026-12-20 the `/dates` ring has a status word and a
+ *  title and no paragraph of its own, and its five sibling blocks carry the sentences. `body` is therefore read
+ *  across the whole notice, and `ringBody` is kept so the ring's own line is still visible to a reader of this
+ *  function. The gate still fails a state with no prose anywhere, and `notice-not-an-answer` still fails a state
+ *  with fewer than two answer blocks - the two rules together are the MS69 requirement, not one of them alone. */
 const noticeParts = (block) => {
   if (!block) return null;
   const box = /role="status"[\s\S]*?(?=<\/div>)/.exec(block)?.[0] ?? block;
   const clean = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const statusText = (box.match(/<p class="[^"]*text-label[^"]*"[^>]*>([\s\S]*?)<\/p>/) ?? [])[1] ?? '';
   const titleText = (box.match(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/) ?? box.match(/<p class="[^"]*text-lede[^"]*"[^>]*>([\s\S]*?)<\/p>/) ?? [])[1] ?? '';
+  const prose = (scope) => [...scope.matchAll(/<p class="[^"]*text-body[^"]*"[^>]*>([\s\S]*?)<\/p>/g)]
+    .map((m) => clean(m[1]))
+    .filter((t) => t.split(/\s+/).length >= 3);
   // The hero states its title as a `text-lede` paragraph and `/dates` as an `<h3>` (HeroSection.astro vs
   // Schedule.astro). Both are the notice grammar; a rule that only accepted a heading would call the hero's
   // empty state thin @measured 2026-12-02 by reading the two rendered notices.
@@ -188,9 +199,8 @@ const noticeParts = (block) => {
     titleText: clean(titleText),
     status: Boolean(clean(statusText)),
     title: Boolean(clean(titleText)),
-    body: [...box.matchAll(/<p class="[^"]*text-body[^"]*"[^>]*>([\s\S]*?)<\/p>/g)]
-      .map((m) => clean(m[1]))
-      .filter((t) => t.split(/\s+/).length >= 3),
+    body: prose(block),
+    ringBody: prose(box),
   };
 };
 
@@ -443,10 +453,14 @@ if (selftest) {
     { name: 'the role="status" attribute dropped', route: '/', page: empty, mutate: (h) => h.replace('<div role="status" class="inset-shadow-rule rounded-control px-4 py-6" data-answer-block="answer">', '<div class="inset-shadow-rule rounded-control px-4 py-6" data-answer-block="answer">'), expect: 'notice-unannounced' },
     // The MS69 pair (S156, D550): the state may not announce its own emptiness, and the answer has to be more
     // than the ring. Both are planted on the real all-past render, not on a paraphrase (D118).
-    { name: 'the empty-state title restored to the shipped emptiness sentence', route: '/', page: empty, mutate: (h) => h.replace('The club meets twice monthly in the Twin Cities.', 'Nothing scheduled.'), expect: 'notice-emptiness' },
+    { name: 'the empty-state title restored to the shipped emptiness sentence', route: '/', page: empty, mutate: (h) => h.replace('The club keeps its dates in its own groups.', 'Nothing scheduled.'), expect: 'notice-emptiness' },
     { name: 'the /past empty state says the list is empty - the surface check:empty-window never reads', route: '/past', page: pastEmpty(), mutate: (h) => h.replace('The club meets twice monthly in the Twin Cities.', 'No finished date on our calendar, so nothing is listed.'), expect: 'notice-emptiness' },
-    { name: 'the /past empty state answers with the ring only', route: '/past', page: pastEmpty(), mutate: (h) => h.replace(/data-answer-block="(topics|venue|how|note|exits)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },
-    { name: 'the /dates answer keeps its ring and exits while the topics, venue and exit blocks stop declaring themselves as answers', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/data-answer-block="(topics|venue|exits)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },
+    { name: 'the /past empty state answers with the ring only', route: '/past', page: pastEmpty(), mutate: (h) => h.replace(/data-answer-block="(platforms|topics|venue|how|note|contact|exits)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },
+    { name: 'the /dates answer keeps its ring while the platforms, venue, contact and exit blocks stop declaring themselves as answers', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/data-answer-block="(platforms|venue|contact|exits)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },
+    // MS73 moved the body prose out of the ring and into the blocks, so the re-scoped `notice-thin` has to be
+    // shown to go red when the whole state is stripped of sentences: five blocks standing, not one of them
+    // saying anything @measured 2026-12-03 by `node scripts/check-calendar-degradation.mjs --selftest`.
+    { name: 'the /dates empty state keeps its five blocks and deletes every sentence in them', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/<p class="mt-2 text-body leading-prose text-ink-2 font-body">[\s\S]*?<\/p>/g, ''), expect: 'notice-thin' },
     { name: 'the hero title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/', page: pages['beyond-window']['/'], mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
     { name: 'the /dates title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/dates', page: beyond, mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
     { name: 'a date that has not happened printed on /past', route: '/past', page: pastPage, mutate: (h) => h.replace(/data-surface="past-row" data-date="2026-11-25"/, 'data-surface="past-row" data-date="2027-06-01"'), expect: 'past-surface-prints-a-future' },

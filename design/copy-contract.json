@@ -67,7 +67,7 @@
         {
           "section": "Dates",
           "audience": "first-visitor",
-          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page - and they know how a change to one of those dates reaches them: the platforms the club posts a date on are the platforms a person joins and RSVPs on",
+          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences",
           "style": "data-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         },
@@ -190,7 +190,7 @@
         {
           "section": "Past meetings",
           "audience": "first-visitor",
-          "goal": "they can tell what this page holds and where the club's finished sessions are written down",
+          "goal": "they can tell what this page holds and where the club's finished sessions are written down, and when nothing has finished yet they can name the platforms the club posts dates on, the venue it uses and the person to ask",
           "style": "state-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         }

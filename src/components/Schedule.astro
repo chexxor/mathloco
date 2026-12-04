@@ -583,18 +583,18 @@ const lede = compact
                     command that corrects them. The one number is data, not markup, so the operator's corrected
                     figure is a one-line edit to `src/content.json`. */}
                 <div class="mt-2 space-y-3 text-body leading-prose text-ink-2 font-body">
-                  {/* MS47 ask 3 (the operator, 2026-11-28: "inside that event-card, it includes the high-level
-                      schedule … which doesn't make sense. The high-level schedule should be outside the card,
-                      perhaps above it to provide context"). The cadence sentence left the hero meeting card; it is
-                      generated from the published rows (`src/lib/rhythm.mjs`, D383), so it cannot name a cadence the
-                      club stopped keeping. It sits here, outside the card, on the surface that carries the card.
-                      On `/dates` the cadence is already the page's own lede, above the rows (line above this
-                      block), so it is not printed twice on one page. Placing it above the card **inside the hero**
-                      was measured and refused: at 390x844 the hero block starts at y=438.6 against a 405.4px
-                      budget and the paragraph costs 87px @measured 2026-11-28 by `node design/fold-answers.mjs
-                      --no-build` and `node scripts/check-card-size.mjs` - `check:card-size` R3 is the gate that
-                      would go red the day anyone tried it. */}
-                  {compact && rhythm && <p>{rhythm}</p>}
+                  {/* MS47 ask 3 (the operator, 2026-11-28) moved the cadence sentence out of the hero meeting card
+                      to sit beside it; S164 (the operator's letter of 2026-12-03, D559) deleted it from this card
+                      outright: "this idea is still communicated in multiple places on the site, so whatever gate is
+                      protecting from that is not properly implemented", and the ruling is strictly one surface per
+                      idea. The idea now lives on `/dates` alone - the lede when the page has rows
+                      (`rhythmSentence`, D383) and the answer ring's title when it does not (`CalendarAnswer.astro`).
+                      `rhythm` is still computed above because the `/dates` lede uses it; the compact band's copy is
+                      the first-ten-minutes paragraph below. Placing it above the card **inside the hero** was
+                      measured and refused: at 390x844 the hero block starts at y=438.6 against a 405.4px budget and
+                      the paragraph costs 87px @measured 2026-11-28 by `node design/fold-answers.mjs --no-build` and
+                      `node scripts/check-card-size.mjs` - `check:card-size` R3 is the gate that would go red the day
+                      anyone tried it. */}
                   <p>Walk in, find a table, buy a coffee if you want one — that is the rent.</p>
                   {/* MS47 ask 5: the attendee policy, in the club's own words, on the page a visitor is looking at
                       when they are deciding whether to come. `answers()` is the one home for both sentences

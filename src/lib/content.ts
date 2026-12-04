@@ -108,7 +108,16 @@ export type Content = {
     // surface is in, not a fact to tell the reader, and `scripts/check-empty-window.mjs` now fails any
     // emptiness phrasing a calendar surface paints. What is left is the one sentence the state still needs:
     // the line naming the two groups that announce a date, painted by src/components/CalendarAnswer.astro.
-    empty: { platformLine: Slot };
+    empty: {
+      platformLine: Slot;
+      /**
+       * MS73 (**S163**, **D558**): the operator's letter of 2026-12-03 asked for the platforms to be
+       * *introduced* on the page of record, not just named. Two Slots rather than markup so the wording is
+       * editable from a phone (D415), and the `source` on the group is inherited by both children when
+       * `unsourcedSlots` walks ancestors.
+       */
+      platformIntros?: { source?: string | null; asOf?: string | null; meetup?: Slot; facebook?: Slot };
+    };
     /**
      * MS48 (S126, D509): the sentence that a printed date is the date as of the last read, not a promise.
      * It sits under `schedule` because it is a claim about the calendar the schedule is built from, and it is
@@ -124,6 +133,12 @@ export type Content = {
     notifyLine: Slot;
   };
   venue: Slot;
+  /**
+   * MS73 (**S163**, **D558**): the person a visitor can ask. The operator named the name in the letter of
+   * 2026-12-03; it is a Slot so a change is a data edit rather than a component edit (D415), and so
+   * `scripts/check-content.mjs` can see the source behind a named person.
+   */
+  leadership?: Slot;
   membership: Slot;
   /**
    * What a meeting costs (q05). D376 shipped a refusal here because no source in the tree carried the answer;

@@ -35,6 +35,8 @@
 //      by no intent row and exempted by no ruling - the operator's answer to the coverage-floor question was
 //      option (c): gate the two families a reader actually asks about, not every label-shaped string
 //      (docs/copy-index-plan-2026-11-30.md §7, S147).
+//  11. (R7, S164, D559) an intent marked `soleSurface` carries an `alsoOn`, or its copy reaches a route other
+//      than its owner - the operator's ruling of 2026-12-03: strictly one surface per idea.
 //
 // What it does NOT do: it does not rewrite copy, and it does not decide which page should own an idea. It
 // names the sentence, the intent and the page, and the ruling that decided the ownership is the thing a human
@@ -123,6 +125,19 @@ function verdict({ authored, derived, checkedIn }) {
     for (const p of row.undeclared) findings.push(`page-carries-unowned-intent - ${p} paints copy for ${row.id} ("${row.intent}") but the row declares only ${[row.owner, ...(authored.intents.find((i) => i.id === row.id)?.alsoOn ?? []).map((a) => a.page)].join(', ')}, so the idea is stated on a page whose purpose does not own it (add an alsoOn with a ruling, or remove the sentence)`);
   }
 
+  // R7 - one surface per idea (S164, D559). The operator's answer to this round's duplication question was
+  // "strictly one surface per idea", and the cadence sentence is the case that proved the rule was not
+  // enforceable: an idea can be painted on a second page through a generated component (the compact band's
+  // paragraph and the empty-state ring both come from the same source) while every row that declares it stays
+  // green. A row marked `soleSurface` is therefore held to two things: it may carry no alsoOn at all, and its
+  // needles, fragments or painted lines may reach no route but its owner.
+  const soleRows = derived.rows.filter((r) => r.soleSurface);
+  for (const row of soleRows) {
+    const authoredRow = authored.intents.find((i) => i.id === row.id);
+    if ((authoredRow?.alsoOn ?? []).length) findings.push(`sole-surface-carried - ${row.id} ("${row.intent}") is marked soleSurface but declares alsoOn (${authoredRow.alsoOn.map((a) => a.page).join(', ')}): a row that says one page owns this idea cannot also license a second one (S164, D559)`);
+    if (row.undeclared.length) findings.push(`sole-surface-duplicated - ${row.id} ("${row.intent}") is marked soleSurface with ${row.owner} as its owner, and the artifact paints its copy on ${row.undeclared.join(', ')} too: the idea is stated on a page its row does not own (delete the sentence there, or drop soleSurface and write the ruling that keeps it)`);
+  }
+
   // R6 - the label floor (MS65, S149, D541): the WHEN line and the WHERE line a meeting surface paints are
   // inside the index. Everything else label-shaped stays outside until a rewrite round removes the duplicate
   // rows (S147 option (c)), so this rule is narrow on purpose and says so in design/copy-index/intents.json.
@@ -179,7 +194,7 @@ catch (err) { console.log(`cannot derive the index from the artifact: ${err.mess
 const checkedIn = existsSync(join(ROOT, INDEX)) ? (() => { try { return JSON.parse(readFileSync(join(ROOT, INDEX), 'utf8')); } catch (err) { console.log(`${INDEX} does not parse: ${err.message}`); process.exit(1); } })() : null;
 
 if (args.includes('--list-rules')) {
-  for (const n of ['index-not-generated', 'index-row-missing', 'index-stale', 'index-status-stale', 'index-row-orphan', 'sentence-unindexed', 'exemption-stale', 'exemption-unruled', 'intent-two-owners', 'owner-unknown', 'intent-duplicated', 'intent-unruled', 'intent-unsupported', 'missing-intent-present', 'drafted-copy-shipped-unsigned', 'drafted-intent-untracked', 'carry-unruled', 'carry-self', 'page-carries-unowned-intent', 'band-sentence-unindexed', 'coverage-below-floor', 'no-shipped-intents', 'label-unclaimed', 'label-declaration-stale', 'label-claim-unruled', 'label-claim-unknown-intent', 'label-exemption-unruled', 'label-exemption-stale']) console.log(`  ${n}`);
+  for (const n of ['index-not-generated', 'index-row-missing', 'index-stale', 'index-status-stale', 'index-row-orphan', 'sentence-unindexed', 'exemption-stale', 'exemption-unruled', 'intent-two-owners', 'owner-unknown', 'intent-duplicated', 'intent-unruled', 'intent-unsupported', 'missing-intent-present', 'drafted-copy-shipped-unsigned', 'drafted-intent-untracked', 'carry-unruled', 'carry-self', 'page-carries-unowned-intent', 'band-sentence-unindexed', 'coverage-below-floor', 'no-shipped-intents', 'sole-surface-carried', 'sole-surface-duplicated', 'label-unclaimed', 'label-declaration-stale', 'label-claim-unruled', 'label-claim-unknown-intent', 'label-exemption-unruled', 'label-exemption-stale']) console.log(`  ${n}`);
   process.exit(0);
 }
 
@@ -392,6 +407,39 @@ function runSelftest(base) {
     const d = clone(base.derived);
     d.labelFloor.exemptions = a.labelFloor.exemptions;
     plant('a label exemption whose needle matches no label line (label-exemption-stale)', a, d, base.checkedIn, ['label-exemption-stale']);
+  }
+
+  // 21-23 - R7, one surface per idea (S164, D559): the cadence is the shipped case, and the operator's letter of
+  // 2026-12-03 is what named the class.
+  const sole = base.derived.rows.findIndex((r) => r.soleSurface);
+  if (sole < 0) {
+    cases.push({ name: 'no row in the index claims soleSurface, so R7 has nothing to plant on (the guard is inert)', caught: false, want: 'sole-surface-carried', fired: [] });
+  } else {
+    // 21 - the row contradicts itself: it claims one surface and licenses two.
+    {
+      const a = clone(base.authored);
+      const row = a.intents.find((i) => i.id === base.derived.rows[sole].id);
+      row.alsoOn = [{ page: '/', why: 'the hero says it too', ruling: 'D559' }];
+      const d = clone(base.derived);
+      d.rows[sole].on.push('/');
+      plant('a soleSurface row that declares an alsoOn (sole-surface-carried)', a, d, base.checkedIn, ['sole-surface-carried']);
+    }
+    // 22 - the copy reaches a second route through a component nobody edited, with no row declaring it.
+    {
+      const d = clone(base.derived);
+      d.rows[sole].on.push('/');
+      d.rows[sole].undeclared = ['/'];
+      plant('soleSurface copy painted on a route its owner does not cover (sole-surface-duplicated)', base.authored, d, base.checkedIn, ['sole-surface-duplicated']);
+    }
+    // 23 - the same idea carried by a second row instead of a second page: R3 fires, and R7 stays quiet - the
+    // planting proves the rule does not double-report what another rule already names.
+    {
+      const d = clone(base.derived);
+      d.rows[sole].soleSurface = false;
+      d.rows[sole].on.push('/');
+      d.rows[sole].undeclared = ['/'];
+      plant('a duplicated idea whose row does not claim soleSurface (page-carries-unowned-intent only)', base.authored, d, base.checkedIn, ['page-carries-unowned-intent']);
+    }
   }
 
   console.log('check:copy-index:selftest - each planting must produce its named finding; the control must be clean');

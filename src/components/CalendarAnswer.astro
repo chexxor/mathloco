@@ -11,10 +11,13 @@
  * with a sign on it. The operator's ruling of 2026-12-03 is the difference between the two: an empty calendar
  * surface answers with real content instead of an emptiness notice.
  *
- * So the block carries four kinds of ratified material, and every one of it already exists in this tree with
- * a source:
+ * So the block carries material that already exists in this tree with a source:
  *   - the cadence, `content.cadence` (the operator's vision letter, docs/the-authors-vision-2026-11-19.md §3);
- *   - the two groups that announce a date, `content.schedule.empty.platformLine` (MS50, D514);
+ *   - the two groups that announce a date, `content.schedule.empty.platformLine` (MS50, D514) and, on the
+ *     page of record, the two one-sentence introductions in `content.schedule.empty.platformIntros` (the
+ *     operator's letter of 2026-12-03, **S163**, **D558**);
+ *   - the person a visitor can ask, `content.leadership` (the same letter: "Ask them to contact Alex Berg on
+ *     those platforms");
  *   - the venue record, `content.venues.value` (operator, 2026-11-03) - a slot that sat unpainted until this
  *     round gave it a home;
  *   - the threads the club takes up, `threads()` (operator, 2026-11-03), and the two answers a stranger asks
@@ -29,12 +32,16 @@
  *            `check:content`'s near-duplicate rule (the hero lede and `venues.value` share five content
  *            words, an overlap of 0.50 @measured 2026-12-03 by `npm run check:content`), and R4 of
  *            `check:section-scope` says the hero answers rather than explains.
- *   `/dates` answer + topics + venue + exits. The page of record has no rows in this state, so the threads
- *            and the venue are the two things a reader can still act on. Its "How it works" card is painted
- *            here already, so the policy is not stated twice on one page.
- *   `/past`  answer + topics + venue + how + note + exits. A page with nothing finished has nothing left but
- *            the club's own record, and the count of dates the calendar holds that were called off is
- *            generated from `closedOff`, never typed (D320).
+ *   `/dates` answer + platforms + venue + contact + exits. The operator's letter of 2026-12-03 refused the
+ *            threads here: a page of record repeating `/chat`'s topic list is the club's chat inventory
+ *            standing where its dates should be. What replaces it introduces the two platforms the dates live
+ *            on and names the person a reader can ask. `platformLine` is NOT painted here, because the two
+ *            introductions say the same job in two sentences and a page stating it twice is what
+ *            `check:content`'s near-duplicate rule exists for (**D273**).
+ *   `/past`  answer + topics + venue + how + note + contact + exits. A page with nothing finished has nothing
+ *            left but the club's own record - the threads included - and the count of dates the calendar holds
+ *            that were called off is generated from `closedOff`, never typed (D320). The contact line appears
+ *            here too, in the same voice as `/dates` (**D511**'s parity rule applied to a state).
  *
  * Deliberately NOT done here: the provenance line stays in `Schedule.astro` (it is a property of the page,
  * not of the state, and `check:freshness` owns the stamp); the exits keep their one-weight rule, which
@@ -60,8 +67,8 @@ const { surface, state, closedOff = 0 } = Astro.props;
  *  painting it cannot disagree (D264). */
 const BLOCKS: Record<string, string[]> = {
   hero: ['answer', 'exits'],
-  dates: ['answer', 'topics', 'venue', 'exits'],
-  past: ['answer', 'topics', 'venue', 'how', 'note', 'exits'],
+  dates: ['answer', 'platforms', 'venue', 'contact', 'exits'],
+  past: ['answer', 'topics', 'venue', 'how', 'note', 'contact', 'exits'],
 };
 const show = (block: string) => (BLOCKS[surface] ?? []).includes(block);
 
@@ -73,9 +80,13 @@ const LABEL = 'How the club keeps its dates';
  *  if the slot is ever emptied, the sentence goes with it rather than being replaced by an invented one
  *  (record 0010: a hole is a designed state, never a bracket and never a guess). */
 const cadence = value(content.cadence);
+/** **S164** / **D559** (the operator's answer to this round's question, 2026-12-03): the cadence idea is
+ *  painted on exactly one surface, and that surface is the page of record. The hero ring and the `/past` ring
+ *  therefore take the fallback - a cadence stated on three surfaces is three statements of one fact, and
+ *  `check:copy-index` R7 is the gate that now refuses it. */
 const TITLE = state === 'beyond-window'
   ? 'The next date is past the window this page shows.'
-  : cadence
+  : cadence && surface === 'dates'
     ? `The club meets ${cadence.toLowerCase()} in the Twin Cities.`
     : 'The club keeps its dates in its own groups.';
 
@@ -83,6 +94,12 @@ const windowLine = state === 'beyond-window'
   ? `That is more than ${HORIZON_WEEKS} weeks out, and this page lists the ${HORIZON_WEEKS} weeks it can show at once. The calendar file carries every date the organizer has made, however far out.`
   : null;
 const platformLine = value(content.schedule?.empty?.platformLine);
+// The two introductions are painted only on the surface that asks for them (the operator's letter of
+// 2026-12-03, S163), and the ring's one-line version is painted only where they are not - one statement of
+// what the platforms do per page, never two (**D273**).
+const intros = content.schedule?.empty?.platformIntros ?? {};
+const platformIntros = [value(intros.meetup), value(intros.facebook)].filter((s) => s);
+const leader = value(content.leadership);
 // `venues` is not a Slot: src/lib/content.ts types it `{ value: string; source: string; ... }`, so
 // `value(content.venues.value)` reads `slot.value` of a string and returns null - the block would paint nothing
 // and every gate would report the venue record as unpainted @measured 2026-12-03 by `node scripts/render-snapshot.mjs
@@ -105,8 +122,18 @@ const exits = standingExits(config.URLs);
   <p class="text-label font-medium text-ink-3">{LABEL}</p>
   <h2 class="mt-1 text-lede font-bold text-ink font-body">{TITLE}</h2>
   {windowLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{windowLine}</p>}
-  {platformLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{platformLine}</p>}
+  {!show('platforms') && platformLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{platformLine}</p>}
 </div>
+
+{show('platforms') && platformIntros.length > 0 && (
+  <div class="mt-4 max-w-measure" data-answer-block="platforms">
+    <p class="text-label font-medium text-ink-3">Where the club posts its dates</p>
+    {/* One `<p>` per platform, punctuated, so `design/copy-reading.mjs` reads each as a sentence and
+       `check:content`'s near-duplicate scan can see it: an inline `<span>` would split the unit and start the
+       fragment lowercase, which the sentence filter drops @measured 2026-12-03 by `node design/copy-reading.mjs`. */}
+    {platformIntros.map((s) => <p class="mt-2 text-body leading-prose text-ink-2 font-body">{s}</p>)}
+  </div>
+)}
 
 {show('topics') && topicList.length > 0 && (
   <div class="mt-4 max-w-measure" data-answer-block="topics">
@@ -149,6 +176,21 @@ const exits = standingExits(config.URLs);
   </div>
 )}
 
+{show('contact') && leader && (
+  <div class="mt-4 max-w-measure" data-answer-block="contact" data-cta-block="chat-page">
+    {/* The route to a person, in the operator's own terms ("recommend they contact the group leadership via a
+       chat platform or social platform, and provide a name and links to get them started"). The name is data,
+       not markup (D415): `content.leadership` holds it with its source, so a change is a one-line edit.
+       The path is the club's own /chat at prose weight - DESIGN.md prices an in-sentence path at its 24px line
+       and D139 retired the 40px step for buttons - and it replaces the old trailing "Want to ask before you
+       come?" line, so the state carries one chat path rather than two. */}
+    <p class="text-label font-medium text-ink-3">Who to ask</p>
+    <p class="mt-2 text-body leading-prose text-ink-2 font-body">
+      {leader} sets the club's dates and reads its chat: <a href="/chat" data-cta="chat-page" class="text-ink underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">ask them there</a> — someone from the club answers.
+    </p>
+  </div>
+)}
+
 {show('exits') && (
   <div class="mt-4 flex flex-wrap gap-2" data-answer-block="exits">
     {/* MS50 (S130, D514) replaced the single primary here with the two group exits at one weight: both
@@ -168,12 +210,7 @@ const exits = standingExits(config.URLs);
   </div>
 )}
 
-{show('exits') && surface !== 'hero' && (
-  <p class="mt-2 text-body leading-prose text-ink-2 font-body">
-    {/* The third path out, at prose weight by design (DESIGN.md prices an in-sentence path at its 24px line;
-       D139 retired the 40px step for buttons). It is declared in the block's `data-cta-block`, which is what
-       `check:cta-context` reads. */}
-    Want to ask before you come? <a href="/chat" data-cta="chat-page" class="text-ink underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Ask in the chat</a> —
-    someone from the club reads it.
-  </p>
-)}
+{/* The third path out used to be this paragraph - "Want to ask before you come? Ask in the chat — someone from
+   the club reads it." - on every surface but the hero. **S163** replaces it with the `contact` block above:
+   same prose weight, same single chat path, but now it names the person instead of a faceless "someone".
+   It is gone rather than reworded so the state has exactly one chat line (D264: one home per rule). */}
