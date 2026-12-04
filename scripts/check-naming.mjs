@@ -275,7 +275,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 const pages = servedRoutes(DIST).map((route) => {
-  const file = pageFile(route);
+  const file = pageFile(route, DIST);
   return { route, html: existsSync(file) ? readFileSync(file, 'utf8') : '' };
 });
 

@@ -147,10 +147,14 @@ if (!existsSync(DIST)) {
   console.error(`check:page-exit: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
   process.exit(1);
 }
-const pages = servedRoutes(DIST).map((route) => ({
-  route,
-  html: readFileSync(pageFile(route), 'utf8'),
-}));
+// The file lookup uses DIST, not the default dist/client: a gate pointed at a specimen that reads the
+// shipped tree audits bytes it was never shown, and used to crash outright on a fixture-only route
+// (pageFile returns null, readFileSync(null) throws) @measured 2026-12-04 by
+// `node scripts/check-page-exit.mjs --dist .design/surface-fit/page`.
+const pages = servedRoutes(DIST).map((route) => {
+  const f = pageFile(route, DIST);
+  return { route, html: f ? readFileSync(f, 'utf8') : '' };
+});
 const fails = pageExitFindings(pages);
 const withBand = pages.filter((p) => BAND_ANY.test(p.html)).map((p) => p.route);
 console.log(`check:page-exit — ${pages.length} built page(s), ${withBand.length} closing with the exit band (${withBand.join(', ')})`);

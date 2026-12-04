@@ -121,7 +121,10 @@ const runReal = () => {
     process.exit(1);
   }
   const pages = servedRoutes(DIST).map((route) => {
-    const f = pageFile(route);
+    // pageFile's second argument is the artifact this gate was pointed at. Left out, the route list comes
+    // from the fixture and the bytes come from dist/client: a specimen run then audits the shipped tree
+    // while reporting about the specimen @measured 2026-12-04 by `node design/surface-fit.mjs`.
+    const f = pageFile(route, DIST);
     return { route, html: existsSync(f) ? readFileSync(f, 'utf8') : '' };
   });
   const { fails, census } = lineArtFindings(pages);

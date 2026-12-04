@@ -19,6 +19,7 @@
 // are not stale, they are scoped, and each says so in its own header.
 import { readdirSync, existsSync, statSync, readFileSync, cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 // The render snapshot (ADR-0012, D512). `/` and `/dates` declare `prerender = false` so their date window
 // is computed from the request clock; the build emits NO file for them, and a probe that enumerates
@@ -160,12 +161,31 @@ export const servedRoutes = (distDir = resolve('dist/client')) => {
 export const renderedRoutes = (distDir = resolve('dist/client')) =>
   servedRoutes(distDir).filter((r) => !emittedRoutes(distDir).includes(r));
 
+/** Refresh the render snapshot so a fixture copy of dist carries a file for every served route.
+ *
+ * `/` and `/dates` are rendered at request time (ADR-0012), so `pageFile('/')` answers with the snapshot -
+ * and `renderedPage` refuses a snapshot whose stamp predates the artifact on disk. A probe that builds its
+ * own fixture straight after `npm run build` therefore gets a copy with NO index.html for `/`: @measured
+ * 2026-12-04 by `node design/surface-fit.mjs --idea conduct` throwing ENOENT on
+ * `.design/surface-fit/page/index.html` seconds after a fresh build. A specimen missing the home page is a
+ * specimen that measures four pages while the Worker serves six, so every instrument that makes its own
+ * fixture calls this first. */
+export function ensureSnapshot(distDir = resolve('dist/client')) {
+  const snap = snapshotManifest();
+  if (snap && snap.artifactStamp >= artifactStamp(distDir)) return snap;
+  const repoRoot = new URL('..', import.meta.url).pathname;
+  execFileSync('node', [join(repoRoot, 'scripts', 'render-snapshot.mjs'), '--quiet'], { stdio: 'inherit' });
+  return snapshotManifest();
+}
+
 /** A fixture copy of the artifact in which EVERY served page sits at a path the walker can open.
  *  Selftests plant defects by editing a page in a copy of dist; `/` and `/dates` are rendered, so a bare
  *  cpSync leaves those plantings with no file to edit and the selftest throws (or, worse, plants nothing).
  *  The copy is synthetic by definition - it is a scratch artifact, not the thing that ships - so writing
  *  the rendered pages into it as emitted files is honest: nothing outside the fixture is touched, and the
- *  snapshot rule ("no rendered page inside dist/client") is about the deployed artifact, not a scratch dir. */
+ *  snapshot rule ("no rendered page inside dist/client") is about the deployed artifact, not a scratch dir.
+ *  It reads the snapshot, so a caller that runs it straight after a fresh build must refresh that snapshot
+ *  first - see `ensureSnapshot` above. */
 export function fixtureArtifact(srcDist = resolve('dist/client'), dest) {
   cpSync(srcDist, dest, { recursive: true });
   for (const route of servedRoutes(srcDist)) {

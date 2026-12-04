@@ -229,7 +229,7 @@ const runReal = () => {
   const pages = [];
   if (existsSync(DIST)) {
     for (const route of servedRoutes(DIST)) {
-      const f = pageFile(route);
+      const f = pageFile(route, DIST);
       if (existsSync(f)) pages.push({ route, text: readFileSync(f, 'utf8') });
     }
   }
