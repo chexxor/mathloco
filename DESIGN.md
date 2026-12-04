@@ -1409,7 +1409,7 @@ npm run check:card-size         # the hero meeting card measured as a BOX in Fir
 npm run check:card-size:selftest # 17 cases in copies of dist — the row layout with a shrink-0 rail put back, an inline
                                 # 88px copy zone, a card padded taller than it is wide, the answers pushed past the
                                 # fold, answers inside the 40px headroom bar, detail that grows while the answers stay
-                                # above the fold (R4 alone), and three controls that must stay
+                                # above the fold (R4 alone), and four controls that must stay
                                 # silent (D118) - plus 37 threshold pins that straddle each bar from both sides at
                                 # both folds, runnable with no Firefox (17 cases, 37 pins, 0 wrong @measured 2026-12-02 by
                                 # `node scripts/check-card-size.mjs --selftest`):
