@@ -201,6 +201,7 @@ export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {
       signoff: i.signoff,
       needles: i.needles,
       fragments: i.fragments,
+      soleSurface: i.soleSurface === true,
       labelLines: labelLinesOf,
       draftedFrom: i.draftedIn ? { doc: i.draftedIn, section: i.draftedSection, lines: drafted.length } : null,
       painted,
