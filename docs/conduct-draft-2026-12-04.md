@@ -143,9 +143,12 @@ the artifact this tree builds:
   589.3 to 621.3 px at 320, 483.5 to 515.5 at 390, 443.5 to 475.5 at 1240, measured against the shipped home
   page in the same harness @measured 2026-12-04 by `node design/surface-fit.mjs` (`newRoute.bandLinkCost`,
   `newRoute.bandLinkFooter`); rows P0 and P1 of `design/ms45-variations/report.json` give the same **+32** @measured 2026-12-03. **Ruled:** the band is how the page is reached, and a fifth nav label stays refused (**S173**, **D568**).
-- **A fifth nav label: refused.** "Conduct" needs **335 px of the 276 px** row at the 320 floor
-  (**59 px over**) and **375 of 346** at 390; `check:render`'s nav-fit rule fails it, and the shipped
-  row already needs 266 of 276 — **10 px** of slack @measured 2026-12-04 by `node design/nav-lockup.mjs --no-build`.
+- **A fifth nav label: refused.** "Conduct" needs **335 px against the 276 px** the floor rung offers at 320
+  (**59 px over**) and **375 against 346** at 390 @measured 2026-12-04 by `node design/ms45-variations.mjs`
+  row C3; it fits at 1240 (501 of 1164), so the refusal is about the narrow rungs, not the nav as an idea.
+  `check:render`'s nav-fit rule is the gate that fails it, and the shipped four-item row already needs
+  266 of 276 — **10 px** of slack @measured 2026-12-04 by `node design/nav-lockup.mjs --no-build`. Both
+  halves now sit in `design/surface-fit/report.json` under `nav.refused` (`widthsThatFail: [320, 390]`).
 - **Two gate obligations before a byte ships**: a `design/section-scope.json` register row for the new
   region (`check:section-scope` R1) and a declared `data-cta` id in `src/lib/links.mjs`
   (`check:cta-context`) @measured 2026-12-04 by running both gates against the specimen page.
