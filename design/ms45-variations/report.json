@@ -1,34 +1,11 @@
 {
-  "generatedAt": "2026-12-04T00:22:46.126Z",
-  "headFull": "efbf399aeb3b3a23e876f34af00c4218ee7d1d50",
+  "generatedAt": "2026-12-04T00:45:30.576Z",
+  "headFull": "8fcc9317fcca194010abe5d693288f35f44e98d8",
   "dirtyPaths": [
-    "M DECISIONS.index.md",
-    " M MILESTONES.md",
-    " M design/README.md",
-    " M design/calendar-degradation/report.json",
-    " M design/calendar-degradation/states.html",
-    " M design/copy-contract.json",
-    " M design/copy-index.json",
-    " M design/copy-index.mjs",
-    " M design/copy-index/intents.json",
-    " M design/grill/nav-lockup.html",
-    " M design/grill/nav-lockup/report.json",
-    " M design/nycresistor-inventory.mjs",
-    " M design/section-scope.json",
-    " M docs/calendar-degradation-demo-2026-12-02.md",
-    " M docs/nycresistor-practices-2026-12-03.md",
-    " M scripts/check-calendar-degradation.mjs",
-    " M scripts/check-copy-index.mjs",
-    " M scripts/check-empty-window.mjs",
-    " M scripts/gate-run.mjs",
-    " M src/components/CalendarAnswer.astro",
-    " M src/components/Schedule.astro",
-    " M src/content.json",
-    " M src/lib/content.ts",
-    "?? design/ms45-variations.mjs",
-    "?? design/ms45-variations/"
+    "M design/ms45-variations/options.mjs",
+    " M docs/nycresistor-practices-2026-12-03.md"
   ],
-  "artifactStamp": 1796335912032.2493,
+  "artifactStamp": 1796344985445.1626,
   "widths": [
     320,
     390,
@@ -2681,7 +2658,7 @@
       }
     },
     {
-      "id": "D0",
+      "id": "geo0",
       "family": "Location & directions",
       "docRow": 6,
       "name": "control: the shipped geo: exit per row",
@@ -2880,7 +2857,7 @@
       }
     },
     {
-      "id": "D1",
+      "id": "geo1",
       "family": "Location & directions",
       "docRow": 6,
       "name": "geo: + Google Maps",
@@ -3069,8 +3046,8 @@
         }
       },
       "shots": {
-        "320": ".design/ms45-variations/shots/D1-320.png",
-        "390": ".design/ms45-variations/shots/D1-390.png"
+        "320": ".design/ms45-variations/shots/geo1-320.png",
+        "390": ".design/ms45-variations/shots/geo1-390.png"
       },
       "ceiling": {
         "outsideBand": 9,
@@ -3079,7 +3056,7 @@
       }
     },
     {
-      "id": "D2",
+      "id": "geo2",
       "family": "Location & directions",
       "docRow": 6,
       "name": "geo: + Google + OpenStreetMap",
@@ -3271,8 +3248,8 @@
         }
       },
       "shots": {
-        "320": ".design/ms45-variations/shots/D2-320.png",
-        "390": ".design/ms45-variations/shots/D2-390.png"
+        "320": ".design/ms45-variations/shots/geo2-320.png",
+        "390": ".design/ms45-variations/shots/geo2-390.png"
       },
       "ceiling": {
         "outsideBand": 12,
@@ -3281,7 +3258,7 @@
       }
     },
     {
-      "id": "D3",
+      "id": "geo3",
       "family": "Location & directions",
       "docRow": 6,
       "name": "four providers + printed coordinates, the way they do it",
@@ -3473,8 +3450,8 @@
         }
       },
       "shots": {
-        "320": ".design/ms45-variations/shots/D3-320.png",
-        "390": ".design/ms45-variations/shots/D3-390.png"
+        "320": ".design/ms45-variations/shots/geo3-320.png",
+        "390": ".design/ms45-variations/shots/geo3-390.png"
       },
       "ceiling": {
         "outsideBand": 18,
