@@ -335,7 +335,7 @@ export const NAV_MARK = { size: 24, floorPx: 1.0, slots: MARK_SLOTS };
    device px @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`, above D119's floor. Solving them
    for 28 instead would put the 420 rung's thinnest line at 0.86 device px, under the floor - the reason the
    mark scales by box size and not by re-solved strokes. */
-export const NAV_MARK_WIDE = { size: 28, floorPx: NAV_MARK.floorPx, slots: MARK_SLOTS, rungOf: NAV_MARK.size };
+export const NAV_MARK_WIDE = { size: 28, floorPx: NAV_MARK.floorPx, slots: MARK_SLOTS };
 // 6 stroked shapes + the filled pole. A mark missing one of them is a different figure, and `check:render`
 // counts it against this number rather than against the hero's 8.
 export const NAV_MARK_SHAPE_COUNT = MARK_SLOTS.filter((s) => s !== 'dot').length + 1;
