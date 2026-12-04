@@ -87,6 +87,43 @@ export function lineExempted(exemption, line) {
 }
 
 /** Read the authored rows and the artifact, and derive which sentence carries which intent. */
+/**
+ * R8's material: the metadata-only claim (MS45 §B row 2, A1: **S169**, **D564**; wired 2026-12-04 by **S174**,
+ * **D569**). "In the slots and painted nowhere" is TWO facts the artifact has to answer together, so both are read
+ * from the same bytes: the phrase in each declared slot of every emitted page, and the phrase anywhere in the page
+ * a reader sees (`pageText` blanks `<head>`, so metadata is never counted as painting). A slot the generator cannot
+ * read and a route the build never emits are carried in the record as `unknownSlots` and `missingRoutes` so R8 can
+ * name them, rather than a claim reading as satisfied because nothing was ever checked.
+ */
+const METADATA_SLOTS = {
+  title: (html) => norm(decode((html.match(/<title>([^<]*)<\/title>/) ?? [])[1] ?? '')),
+  'og:description': (html) => norm(decode((html.match(/property="og:description" content="([^"]*)"/) ?? [])[1] ?? '')),
+  description: (html) => norm(decode((html.match(/name="description" content="([^"]*)"/) ?? [])[1] ?? '')),
+};
+
+function claimFacts(c, pages, pageNorm, exemptions) {
+  const n = norm(c.phrase ?? '');
+  const slots = c.slots ?? ['title', 'og:description', 'description'];
+  const routes = c.routes ?? pages.map((p) => p.route);
+  const emitted = pages.filter((p) => routes.includes(p.route));
+  const carriers = emitted.map((p) => {
+    const html = readFileSync(p.file, 'utf8');
+    const row = { route: p.route };
+    for (const slot of slots) row[slot] = Boolean(n && (METADATA_SLOTS[slot] ?? (() => ''))(html).includes(n));
+    return row;
+  });
+  const painted = pages.map((p, i) => (n && pageNorm[i].includes(n) ? p.route : null)).filter(Boolean);
+  const missingRoutes = routes.filter((r) => !emitted.some((p) => p.route === r));
+  const exempt = (route, slot) => exemptions.some((e) => e.route === route && e.slot === slot);
+  const missingSlots = carriers.filter((k) => slots.some((s) => !k[s] && !exempt(k.route, s))).length;
+  return { ...c, slots, carriers, painted, missingRoutes, unknownSlots: slots.filter((s) => !METADATA_SLOTS[s]), missingSlots };
+}
+
+export function metadataFacts(pages, pageNorm, mdBlock) {
+  const exemptions = (mdBlock?.exemptions ?? []).filter((e) => e.route && e.slot);
+  return (mdBlock?.claims ?? []).map((c) => claimFacts(c, pages, pageNorm, exemptions));
+}
+
 export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {}) {
   if (!existsSync(authoredPath)) throw new Error(`${authoredPath} does not exist - the index has no authored rows to derive evidence for`);
   const intents = JSON.parse(readFileSync(authoredPath, 'utf8'));
@@ -153,6 +190,7 @@ export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {
 
   // Fragments: declared short-form copy (a venue name, a count label, a nav label) checked against the page.
   const pageNorm = pages.map((p) => norm(decode(pageText(readFileSync(p.file, 'utf8'))).replace(/<[^>]+>/g, ' ')));
+  const metadataClaims = metadataFacts(pages, pageNorm, intents.metadataOnly ?? null);
   const fragmentHits = [];
   for (const i of intents.intents) {
     for (const f of i.fragments ?? []) {
@@ -227,8 +265,13 @@ export function derive({ dist = DIST, authoredPath = AUTHORED, root = ROOT } = {
     doubleClaimed,
     bandUnclaimed,
     labelFloor: { routes: floor?.routes ?? [], claims: labelClaims, lines: floorLines, unclaimed: unclaimedLines, exemptions: floor?.exemptions ?? [] },
+    metadataOnly: { routes: intents.metadataOnly?.routes ?? [], claims: metadataClaims, exemptions: intents.metadataOnly?.exemptions ?? [] },
     totals: {
       routes: pages.length,
+      metadataClaims: metadataClaims.length,
+      metadataSlotsMissing: metadataClaims.reduce((a, c) => a + (c.missingSlots ?? 0), 0),
+      metadataRoutesUnknown: metadataClaims.reduce((a, c) => a + (c.missingRoutes ?? []).length, 0),
+      metadataPainted: metadataClaims.reduce((a, c) => a + (c.painted ?? []).length, 0),
       bodySentences: body.length,
       claimed: body.length - unclaimed.length,
       intents: rows.length,
@@ -268,6 +311,7 @@ function main() {
     doubleClaimed: d.doubleClaimed,
     bandUnclaimed: d.bandUnclaimed,
     labelFloor: d.labelFloor,
+    metadataOnly: d.metadataOnly,
     intents: d.rows,
   };
   writeFileSync(OUT, `${JSON.stringify(record, null, 1)}\n`);

@@ -49,6 +49,34 @@
     "exemptions": [],
     "notInScope": "The /past venue line ('It met at Angel Food Bakery, 5-7 pm.') is prose: it ends in a period, runs five words or more and starts with a capital, so design/copy-reading.mjs's sentence filter already puts it in the floor and I49/I50 claim it with the framing needle 'it met at' @measured 2026-12-02 by `npm run check:copy-index`. Declaring it a second time here would be a second memory of the same fact (D264)."
   },
+  "metadataOnly": {
+    "rule": "MS45 §B row 2, answered 2026-12-04 (S169, D564): the club's one-line 'what is this?' is **metadata, not painted copy** - A1. A claim here names the phrase, the slots that must carry it, the routes those slots must carry it on, and the ruling that chose metadata over a painted line. The gate reads the phrase out of every built page's <title>, og:description and name=description, and out of the page's body: A1 is only A1 while the phrase is IN the slots and PAINTED nowhere. The moment it is painted it is a second surface for one idea (R7, S164) and the claim goes red.",
+    "gate": "npm run check:copy-index (rule R8)",
+    "howToRegenerate": "npm run build && node design/copy-index.mjs",
+    "slots": {
+      "title": "the <title> element the crawler is given",
+      "og:description": "the share-card description a link unfurl shows",
+      "description": "the name=description meta, the same string the card reads"
+    },
+    "claims": [
+      {
+        "intent": "I61",
+        "phrase": "a Minneapolis math club",
+        "slots": ["title", "og:description", "description"],
+        "routes": ["/", "/404", "/chat", "/dates", "/join", "/past"],
+        "ruling": "D564",
+        "why": "The descriptor the artifact already carries in every route's metadata. It is not the club's tagline sentence - the club has never written one (D247, D461) - it is the phrase that answers 'what is this?' to a reader arriving from a search result or a share card. A1 chose metadata over a painted line because a painted line costs 65-73 px of page height and reaches a reader who is already on the page @measured 2026-12-03 by `node design/ms45-variations.mjs`. When the club writes its own tagline, THIS is the row the phrase goes in, and the same rule holds: in the slots, painted nowhere."
+      }
+    ],
+    "exemptions": [
+      {
+        "route": "/404",
+        "slot": "title",
+        "ruling": "D569",
+        "why": "A 404's title names the problem, not the club: 'Page not found - Matheapolis' is what a reader needs from a dead link, and the descriptor still reaches that route through og:description and name=description @measured 2026-12-04 by `node design/copy-index.mjs` (the claim's carriers read the artifact's own metadata)."
+      }
+    ]
+  },
   "pagePurpose": {
     "/": "the club's offer in one screen: decide whether this is the kind of thing you want",
     "/dates": "pick a date and get to it",
@@ -122,6 +150,7 @@
     { "id": "I52", "intent": "where the club has met, and how often it changes venue", "owner": "/past", "status": "missing", "needles": [], "ruling": "D520", "note": "src/content.json holds fifteen venue names (venues.names) that reach no page @measured 2026-11-30 by design/copy-inventory.mjs - the data claims a history no page states." },
     { "id": "I53", "intent": "what to do if you cannot make a date", "owner": "/dates", "status": "missing", "needles": [], "ruling": "D523", "note": "The RSVP line says how to hear about a change; nothing says what a missed date costs you. Drafted text in the plan doc." },
     { "id": "I54", "intent": "who runs the club, and whether you can talk to a person", "owner": "/dates", "status": "shipped", "needles": ["alex berg sets the club's dates and reads its chat"], "ruling": "D523", "alsoOn": [{ "page": "/past", "why": "MS73 (S163, D558): the same answer block paints the same line on the second calendar surface, in one voice (D511); a reader who lands on `/past` with nothing listed still needs the route to a person", "ruling": "D558" }], "note": "Before 2026-12-03 the band's host line (I39) was the only human contact anywhere in the artifact, and it describes a person at a table rather than a way to reach one. The operator's letter of 2026-12-03 named the name and the route: 'recommend they contact the group leadership via a chat platform or social platform, and provide a name and links to get them started. Ask them to contact Alex Berg on those platforms.' The name is a Slot in src/content.json (`leadership`), not markup, so a change is a one-line edit (D415).", "signoff": { "by": "operator", "on": "2026-12-03" } },
+    { "id": "I61", "intent": "what the club is, in the one phrase a search result and a share card carry", "owner": "/", "status": "shipped", "metadataOnly": true, "needles": ["a Minneapolis math club"], "ruling": "D564", "note": "A1 (S169, D564): the phrase lives in <title>, og:description and name=description and is painted nowhere on any page, which is why this row has no body needles and no body evidence - its evidence is the metadata itself, derived by design/copy-index.mjs's `metadataOnly` facts and enforced by `check:copy-index` R8. The club's own tagline sentence does not exist yet (D247, D461); when it is written it replaces the phrase in this row's claim, and R8 holds the shape then exactly as it holds it now @measured 2026-12-04 by `node design/copy-index.mjs --report`." },
     { "id": "I55", "intent": "the club's members are its Meetup group list", "owner": "/join", "status": "missing", "needles": [], "ruling": "D381", "note": "src/content.json's membership.value claims it and no built page carries it @measured 2026-11-30 by design/copy-inventory.mjs. Either the sentence ships or the slot is deleted; a fact in data that reaches nobody is a fact nobody can correct." }
   ]
 }

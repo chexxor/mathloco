@@ -138,6 +138,39 @@ function verdict({ authored, derived, checkedIn }) {
     if (row.undeclared.length) findings.push(`sole-surface-duplicated - ${row.id} ("${row.intent}") is marked soleSurface with ${row.owner} as its owner, and the artifact paints its copy on ${row.undeclared.join(', ')} too: the idea is stated on a page its row does not own (delete the sentence there, or drop soleSurface and write the ruling that keeps it)`);
   }
 
+  // R8 - metadata-only copy (MS45 §B row 2, A1: S169, D564; wired 2026-12-04 by S174, D569). The operator chose
+  // the shape: the club's one-line "what is this?" sits in <title> and og:description and is painted nowhere.
+  // A shape is only a rule while an instrument holds it, so the gate checks the two halves of A1 together: the
+  // phrase must be IN the declared slots on the declared routes, and PAINTED on no page. Either half alone is
+  // satisfiable by accident.
+  const md = derived.metadataOnly ?? { claims: [], exemptions: [] };
+  for (const c of md.claims ?? []) {
+    if (!String(c.ruling ?? '').trim()) findings.push(`metadata-claim-unruled - ${AUTHORED} declares ${JSON.stringify(c.phrase)} as metadata-only for ${c.intent} with no ruling; "in the metadata, painted nowhere" is a decision, and a decision nobody wrote is a preference (D269)`);
+    if (!c.phrase) { findings.push(`metadata-claim-empty - ${c.intent}'s metadataOnly claim names no phrase, so the rule has nothing to match and cannot fail (D282)`); continue; }
+    const slots = c.slots ?? [];
+    if ((c.unknownSlots ?? []).length) findings.push(`metadata-slot-unreadable - ${c.intent}'s claim names slot(s) ${c.unknownSlots.join(', ')} that design/copy-index.mjs has no reader for, so the claim is checked against nothing and reads as satisfied by default (D282)`);
+    if ((c.missingRoutes ?? []).length) findings.push(`metadata-route-unknown - ${c.intent}'s claim names ${c.missingRoutes.join(', ')} but the build emits no such page: the gate cannot read a route that does not exist, so either the route ships or the claim stops naming it (S141: the index is authored before the markup, but a promise an artifact cannot answer is not a rule)`);
+    for (const slot of slots) {
+      for (const carrier of (c.carriers ?? []).filter((k) => !k[slot])) {
+        const exempt = (md.exemptions ?? []).filter((e) => e.route === carrier.route && e.slot === slot);
+        if (!exempt.length) findings.push(`metadata-slot-empty - ${c.intent}'s phrase ${JSON.stringify(c.phrase)} is not in ${slot} on ${carrier.route}, so the claim that this reader gets it from the metadata is false on the artifact (A1, D564)`);
+        for (const e of exempt) if (!String(e.ruling ?? '').trim()) findings.push(`metadata-exemption-unruled - ${carrier.route} is exempted from the ${slot} slot for ${c.intent} with no named ruling; an exemption is a loophole with no author (name the D### or delete it)`);
+      }
+    }
+    for (const e of md.exemptions ?? []) {
+      if (!String(e.ruling ?? '').trim()) findings.push(`metadata-exemption-unruled - the metadataOnly exemption for ${e.route}/${e.slot} names no ruling, so an exemption is a loophole with no author`);
+      if (slots.length && !slots.includes(e.slot)) findings.push(`metadata-exemption-slot-undeclared - the metadataOnly exemption for ${e.route}/${e.slot} covers a slot ${c.intent}'s claim never declares: an exemption for a field nobody promised is a hole cut in nothing (D282)`);
+      const carrier = (c.carriers ?? []).find((k) => k.route === e.route && !k[e.slot]);
+      if (!carrier) findings.push(`metadata-exemption-stale - the metadataOnly exemption for ${e.route}/${e.slot} covers a route whose ${e.slot} already carries ${JSON.stringify(c.phrase)}: the exemption exempts a defect the artifact does not have (D282)`);
+    }
+    if ((c.painted ?? []).length) findings.push(`metadata-painted - ${c.intent}'s phrase ${JSON.stringify(c.phrase)} is painted on ${c.painted.join(', ')}: A1 (D564) says the phrase lives in the metadata and nowhere on the page, and painted copy of it is a second surface for one idea (R7, S164). Either the ruling changes or the sentence goes`);
+    const anySlot = (c.carriers ?? []).some((k) => slots.some((s) => k[s]));
+    if (!anySlot && !(c.painted ?? []).length) findings.push(`metadata-claim-stale - ${c.intent}'s phrase ${JSON.stringify(c.phrase)} is in no metadata slot on any built route and painted nowhere: a claim that matches nothing is a green light that was never a detector (D282)`);
+  }
+  if (checkedIn.metadataOnly && JSON.stringify(checkedIn.metadataOnly.claims ?? null) !== JSON.stringify((derived.metadataOnly ?? {}).claims ?? null)) {
+    findings.push(`index-stale - ${INDEX}'s metadataOnly facts do not match what the artifact carries right now; regenerate with npm run build && node design/copy-index.mjs`);
+  }
+
   // R6 - the label floor (MS65, S149, D541): the WHEN line and the WHERE line a meeting surface paints are
   // inside the index. Everything else label-shaped stays outside until a rewrite round removes the duplicate
   // rows (S147 option (c)), so this rule is narrow on purpose and says so in design/copy-index/intents.json.
@@ -194,7 +227,7 @@ catch (err) { console.log(`cannot derive the index from the artifact: ${err.mess
 const checkedIn = existsSync(join(ROOT, INDEX)) ? (() => { try { return JSON.parse(readFileSync(join(ROOT, INDEX), 'utf8')); } catch (err) { console.log(`${INDEX} does not parse: ${err.message}`); process.exit(1); } })() : null;
 
 if (args.includes('--list-rules')) {
-  for (const n of ['index-not-generated', 'index-row-missing', 'index-stale', 'index-status-stale', 'index-row-orphan', 'sentence-unindexed', 'exemption-stale', 'exemption-unruled', 'intent-two-owners', 'owner-unknown', 'intent-duplicated', 'intent-unruled', 'intent-unsupported', 'missing-intent-present', 'drafted-copy-shipped-unsigned', 'drafted-intent-untracked', 'carry-unruled', 'carry-self', 'page-carries-unowned-intent', 'band-sentence-unindexed', 'coverage-below-floor', 'no-shipped-intents', 'sole-surface-carried', 'sole-surface-duplicated', 'label-unclaimed', 'label-declaration-stale', 'label-claim-unruled', 'label-claim-unknown-intent', 'label-exemption-unruled', 'label-exemption-stale']) console.log(`  ${n}`);
+  for (const n of ['index-not-generated', 'index-row-missing', 'index-stale', 'index-status-stale', 'index-row-orphan', 'sentence-unindexed', 'exemption-stale', 'exemption-unruled', 'intent-two-owners', 'owner-unknown', 'intent-duplicated', 'intent-unruled', 'intent-unsupported', 'missing-intent-present', 'drafted-copy-shipped-unsigned', 'drafted-intent-untracked', 'carry-unruled', 'carry-self', 'page-carries-unowned-intent', 'band-sentence-unindexed', 'coverage-below-floor', 'no-shipped-intents', 'sole-surface-carried', 'sole-surface-duplicated', 'metadata-claim-unruled', 'metadata-claim-empty', 'metadata-slot-empty', 'metadata-slot-unreadable', 'metadata-route-unknown', 'metadata-painted', 'metadata-claim-stale', 'metadata-exemption-unruled', 'metadata-exemption-stale', 'metadata-exemption-slot-undeclared', 'label-unclaimed', 'label-declaration-stale', 'label-claim-unruled', 'label-claim-unknown-intent', 'label-exemption-unruled', 'label-exemption-stale']) console.log(`  ${n}`);
   process.exit(0);
 }
 
@@ -439,6 +472,75 @@ function runSelftest(base) {
       d.rows[sole].on.push('/');
       d.rows[sole].undeclared = ['/'];
       plant('a duplicated idea whose row does not claim soleSurface (page-carries-unowned-intent only)', base.authored, d, base.checkedIn, ['page-carries-unowned-intent']);
+    }
+  }
+
+  // 24-32 - R8, metadata-only copy (MS45 §B A1, S169, D564; wired 2026-12-04 by S174, D569). The shipped
+  // artifact is the clean control: the descriptor is in every route's metadata and painted nowhere.
+  const mdIdx = base.derived.metadataOnly?.claims?.length ? 0 : -1;
+  if (mdIdx < 0) {
+    cases.push({ name: 'no metadataOnly claim in the index, so R8 has nothing to plant on (the guard is inert)', caught: false, want: 'metadata-painted', fired: [] });
+  } else {
+    // 24 - the phrase is painted on a page: A1 is broken, and the gate has to see painting, not just metadata.
+    {
+      const d = clone(base.derived);
+      d.metadataOnly.claims[mdIdx].painted = ['/'];
+      plant('the metadata-only phrase is painted on a built page (metadata-painted)', base.authored, d, base.checkedIn, ['metadata-painted']);
+    }
+    // 25 - the slot a claim promises stops carrying the phrase: the reader A1 was for gets nothing.
+    {
+      const d = clone(base.derived);
+      d.metadataOnly.claims[mdIdx].carriers[0]['og:description'] = false;
+      d.metadataOnly.claims[mdIdx].carriers[0].description = false;
+      plant('the phrase is missing from a declared metadata slot on a declared route (metadata-slot-empty)', base.authored, d, base.checkedIn, ['metadata-slot-empty']);
+    }
+    // 26 - the claim's phrase matches nothing anywhere: the round-7 trap, a rule that cannot fire.
+    {
+      const d = clone(base.derived);
+      d.metadataOnly.claims[mdIdx].phrase = 'a phrase the club never wrote';
+      d.metadataOnly.claims[mdIdx].carriers = d.metadataOnly.claims[mdIdx].carriers.map((k) => ({ ...k, title: false, 'og:description': false, description: false }));
+      d.metadataOnly.claims[mdIdx].painted = [];
+      plant('a metadataOnly claim whose phrase is nowhere in the artifact (metadata-claim-stale)', base.authored, d, base.checkedIn, ['metadata-claim-stale']);
+    }
+    // 27 - the exemption has no author.
+    {
+      const a = clone(base.authored);
+      a.metadataOnly.exemptions = [{ route: '/404', slot: 'title', why: 'the delegate called it chrome' }];
+      const d = clone(base.derived);
+      d.metadataOnly.exemptions = a.metadataOnly.exemptions;
+      plant('a metadataOnly exemption with no named ruling (metadata-exemption-unruled)', a, d, base.checkedIn, ['metadata-exemption-unruled']);
+    }
+    // 28 - an exemption for a route that no longer needs one: it exempts a defect the artifact does not have.
+    {
+      const d = clone(base.derived);
+      d.metadataOnly.exemptions = [{ route: '/chat', slot: 'title', ruling: 'D569', why: 'planted by the selftest' }];
+      plant('a metadataOnly exemption covering a route whose slot already carries the phrase (metadata-exemption-stale)', base.authored, d, base.checkedIn, ['metadata-exemption-stale']);
+    }
+    // 29 - the claim names no ruling: "metadata only" is a decision, not a habit.
+    {
+      const d = clone(base.derived);
+      d.metadataOnly.claims[mdIdx].ruling = '';
+      plant('a metadataOnly claim with no ruling behind it (metadata-claim-unruled)', base.authored, d, base.checkedIn, ['metadata-claim-unruled']);
+    }
+    // 30 - the claim names a route the build never emits: the gate would read zero carriers and pass.
+    {
+      const d = clone(base.derived);
+      d.metadataOnly.claims[mdIdx].routes = [...(d.metadataOnly.claims[mdIdx].routes ?? []), '/conduct'];
+      d.metadataOnly.claims[mdIdx].missingRoutes = ['/conduct'];
+      plant('a metadataOnly claim naming a route the build does not emit (metadata-route-unknown)', base.authored, d, base.checkedIn, ['metadata-route-unknown']);
+    }
+    // 31 - the claim names a slot the generator has no reader for.
+    {
+      const d = clone(base.derived);
+      d.metadataOnly.claims[mdIdx].slots = [...(d.metadataOnly.claims[mdIdx].slots ?? []), 'twitter:description'];
+      d.metadataOnly.claims[mdIdx].unknownSlots = ['twitter:description'];
+      plant('a metadataOnly claim naming a slot the generator cannot read (metadata-slot-unreadable)', base.authored, d, base.checkedIn, ['metadata-slot-unreadable']);
+    }
+    // 32 - an exemption for a slot nobody promised.
+    {
+      const d = clone(base.derived);
+      d.metadataOnly.exemptions = [...(d.metadataOnly.exemptions ?? []), { route: '/join', slot: 'keywords', ruling: 'D569', why: 'planted by the selftest' }];
+      plant('a metadataOnly exemption covering a slot the claim never declares (metadata-exemption-slot-undeclared)', base.authored, d, base.checkedIn, ['metadata-exemption-slot-undeclared']);
     }
   }
 

@@ -156,8 +156,14 @@ any built route that belongs to no intent, an idea with two owning pages, a page
 not declare, an index row whose evidence is no longer in the artifact, an exemption with no named ruling, and
 `drafted-copy-shipped-unsigned` — copy that reached the page before the operator signed it (**D461**). It also
 bounds the **label floor**: the WHEN/WHERE lines on `/`, `/dates` and `/past` must be claimed by an intent row or
-exempted by a named ruling (**D541**, **S149**). Its selftest plants each of those and keeps the shipped artifact
-as the clean control @measured 2026-12-02 by `npm run check:copy-index:selftest` (24 cases, 0 wrong). `--report` prints the index as the artifact reads it;
+exempted by a named ruling (**D541**, **S149**). And since **S174**/**D569** it holds **R8**, the metadata-only rule:
+`design/copy-index/intents.json`'s `metadataOnly` block names a phrase, the slots that must carry it (`title`,
+`og:description`, `name=description`) and the routes those slots must carry it on; the generator reads the phrase out
+of every built page's metadata and out of its body (**`pageText` blanks `<head>`, so metadata is never counted as
+painting**), and the gate fails a slot that stopped carrying it, a phrase **painted** anywhere on a page, a claim with
+no ruling, an empty phrase, a claim matching nothing, and an exemption with no author or no longer needed. A1
+(**D564**) is only A1 while both halves hold. Its selftest plants each of those and keeps the shipped artifact
+as the clean control @measured 2026-12-04 by `npm run check:copy-index:selftest` (36 cases, 0 wrong). `--report` prints the index as the artifact reads it;
 `--list-rules` prints the rule names.
 
 The index is a **pointer**: it cites the sentence and the section, and `design/copy-contract.json` plus the

@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-03",
+ "measuredAt": "2026-12-04",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -23,10 +23,14 @@
  },
  "totals": {
   "routes": 6,
+  "metadataClaims": 1,
+  "metadataSlotsMissing": 0,
+  "metadataRoutesUnknown": 0,
+  "metadataPainted": 0,
   "bodySentences": 57,
   "claimed": 57,
-  "intents": 60,
-  "shipped": 56,
+  "intents": 61,
+  "shipped": 57,
   "drafted": 0,
   "missing": 4,
   "duplicateIntentIds": 16,
@@ -394,6 +398,80 @@
   ],
   "unclaimed": [],
   "exemptions": []
+ },
+ "metadataOnly": {
+  "routes": [],
+  "claims": [
+   {
+    "intent": "I61",
+    "phrase": "a Minneapolis math club",
+    "slots": [
+     "title",
+     "og:description",
+     "description"
+    ],
+    "routes": [
+     "/",
+     "/404",
+     "/chat",
+     "/dates",
+     "/join",
+     "/past"
+    ],
+    "ruling": "D564",
+    "why": "The descriptor the artifact already carries in every route's metadata. It is not the club's tagline sentence - the club has never written one (D247, D461) - it is the phrase that answers 'what is this?' to a reader arriving from a search result or a share card. A1 chose metadata over a painted line because a painted line costs 65-73 px of page height and reaches a reader who is already on the page @measured 2026-12-03 by `node design/ms45-variations.mjs`. When the club writes its own tagline, THIS is the row the phrase goes in, and the same rule holds: in the slots, painted nowhere.",
+    "carriers": [
+     {
+      "route": "/",
+      "title": true,
+      "og:description": true,
+      "description": true
+     },
+     {
+      "route": "/404",
+      "title": false,
+      "og:description": true,
+      "description": true
+     },
+     {
+      "route": "/chat",
+      "title": true,
+      "og:description": true,
+      "description": true
+     },
+     {
+      "route": "/dates",
+      "title": true,
+      "og:description": true,
+      "description": true
+     },
+     {
+      "route": "/join",
+      "title": true,
+      "og:description": true,
+      "description": true
+     },
+     {
+      "route": "/past",
+      "title": true,
+      "og:description": true,
+      "description": true
+     }
+    ],
+    "painted": [],
+    "missingRoutes": [],
+    "unknownSlots": [],
+    "missingSlots": 0
+   }
+  ],
+  "exemptions": [
+   {
+    "route": "/404",
+    "slot": "title",
+    "ruling": "D569",
+    "why": "A 404's title names the problem, not the club: 'Page not found - Matheapolis' is what a reader needs from a dead link, and the descriptor still reaches that route through og:description and name=description @measured 2026-12-04 by `node design/copy-index.mjs` (the claim's carriers read the artifact's own metadata)."
+   }
+  ]
  },
  "intents": [
   {
@@ -2527,6 +2605,25 @@
    },
    "needles": [
     "alex berg sets the club's dates and reads its chat"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I61",
+   "intent": "what the club is, in the one phrase a search result and a share card carry",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D564",
+   "note": "A1 (S169, D564): the phrase lives in <title>, og:description and name=description and is painted nowhere on any page, which is why this row has no body needles and no body evidence - its evidence is the metadata itself, derived by design/copy-index.mjs's `metadataOnly` facts and enforced by `check:copy-index` R8. The club's own tagline sentence does not exist yet (D247, D461); when it is written it replaces the phrase in this row's claim, and R8 holds the shape then exactly as it holds it now @measured 2026-12-04 by `node design/copy-index.mjs --report`.",
+   "needles": [
+    "a Minneapolis math club"
    ],
    "soleSurface": false,
    "labelLines": [],

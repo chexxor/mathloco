@@ -70,10 +70,13 @@ each of those and requires a named failure. Both are in `verify`.
      section's row in `design/copy-contract.json`, then touch the markup. `npm run check:copy-index` is the
      enforcement: it fails a shipped body sentence belonging to no intent, an idea with two owning pages, a
      page carrying an idea its row does not declare, an evidence sentence the artifact no longer contains, and
-     an exemption with no named ruling; `:selftest` proves it can still fail (23 named plantings + the shipped
-     artifact as clean control - **24 cases, 0 wrong** @measured 2026-12-02 by `npm run check:copy-index:selftest`),
+     an exemption with no named ruling; `:selftest` proves it can still fail (35 named plantings + the shipped
+     artifact as clean control - **36 cases, 0 wrong** @measured 2026-12-04 by `npm run check:copy-index:selftest`),
      and since **MS65** it also bounds the label floor: the date line and the venue line on `/`, `/dates` and
-     `/past` must be claimed by a row or exempted by a named ruling (**D541**, **S149**). Writing the sentence first produces an index that records
+     `/past` must be claimed by a row or exempted by a named ruling (**D541**, **S149**). Since **S174**/**D569** it
+     also holds **R8**, the metadata-only rule (**A1**, **D564**): a phrase declared in `metadataOnly` must be in the
+     slots it names on every route it names and **painted on no page** - the generator reads both halves off the
+     artifact, and an exemption needs a named ruling and a defect the artifact still has. Writing the sentence first produces an index that records
      whatever a page happened to say, which is the defect the index was built to remove
    - before merging anything → `code-review-and-quality/SKILL.md`
    - at the start of a session → `resume-checkin/SKILL.md` - one command prints branch, HEAD, dirty paths,
