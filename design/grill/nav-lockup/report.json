@@ -1,6 +1,6 @@
 {
   "instrument": "design/nav-lockup.mjs",
-  "measuredAt": "2026-12-04T02:34:41.555Z",
+  "measuredAt": "2026-12-04T07:14:36.568Z",
   "os": "Linux native (D131: the OS is named in every measurement)",
   "node": "v24.22.1",
   "browser": "Firefox (design/grill/dist-measure.mjs), faces settled before the row is measured",
