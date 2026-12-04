@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-12-04T22:32:28.495Z",
-  "head": "a0f05df",
-  "headFull": "a0f05dfc1b59ed016e7d9a50e3199b1177afc8da",
-  "dirtyPaths": [],
-  "artifactStamp": 1796423534402.2026,
+  "generatedAt": "2026-12-04T23:18:07.827Z",
+  "head": "0ac6491",
+  "headFull": "0ac64913a1df23e53be36c7b0fcbc1e2af41952e",
+  "dirtyPaths": [
+    "M design/ground/report.json",
+    " M design/surface-fit.mjs",
+    " M design/surface-fit/report.json"
+  ],
+  "artifactStamp": 1796425507824.5032,
   "idea": null,
   "widths": [
     320,
@@ -596,7 +600,35 @@
         "available": 1164,
         "slack": 755
       }
-    ]
+    ],
+    "refused": {
+      "surface": "a fifth nav label beside Dates, Chat and Join",
+      "route": "/",
+      "source": "design/ms45-variations/report.json row C3 (nav row measured on /)",
+      "measuredAt": "2026-12-04T06:15:09.437Z",
+      "widthsThatFail": [
+        320,
+        390
+      ],
+      "needed": {
+        "320": 335,
+        "390": 375,
+        "1240": 501
+      },
+      "available": {
+        "320": 276,
+        "390": 346,
+        "1240": 1164
+      },
+      "over": {
+        "320": 59,
+        "390": 29,
+        "1240": -663
+      },
+      "refusedBy": "check:render nav-fit rule (the row must fit the rung box it is measured against)",
+      "ruling": "S173, D568",
+      "numberThatWouldChangeTheRuling": "a five-label row fitting the floor rung box - slack above 69 px at 320"
+    }
   },
   "newRoute": {
     "kind": "new-route",

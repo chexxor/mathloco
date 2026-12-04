@@ -103,6 +103,32 @@ try {
   };
 } catch { navHeadroom = null; }
 
+// A surface can also be *refused*, and a refusal in a record has to carry the number that refused it.
+// The fifth nav label is that case: `check:render`'s nav-fit rule is the gate, `design/ms45-variations.mjs`
+// row C3 is the measurement, and this block is where the ruling cites it, so the record answers "what was
+// offered and why is it not an option?" without anyone reaching for prose.
+let navRefusal = null;
+try {
+  const ms45 = JSON.parse(readFileSync(resolve('design/ms45-variations/report.json'), 'utf8'));
+  const row = (ms45.rows ?? []).find((r) => r.id === 'C3');
+  if (row?.at) {
+    navRefusal = {
+      surface: 'a fifth nav label beside Dates, Chat and Join',
+      route: '/',
+      source: 'design/ms45-variations/report.json row C3 (nav row measured on /)',
+      measuredAt: ms45.measuredAt ?? ms45.generatedAt ?? null,
+      widthsThatFail: Object.entries(row.at).filter(([, m]) => m.nav && m.nav.over > 0).map(([w]) => Number(w)),
+      needed: Object.fromEntries(Object.entries(row.at).map(([w, m]) => [w, m.nav?.needed ?? null])),
+      available: Object.fromEntries(Object.entries(row.at).map(([w, m]) => [w, m.nav?.available ?? null])),
+      over: Object.fromEntries(Object.entries(row.at).map(([w, m]) => [w, m.nav?.over ?? null])),
+      refusedBy: 'check:render nav-fit rule (the row must fit the rung box it is measured against)',
+      ruling: 'S173, D568',
+      numberThatWouldChangeTheRuling: 'a five-label row fitting the floor rung box - slack above 69 px at 320',
+    };
+  }
+} catch { navRefusal = null; }
+if (navHeadroom) navHeadroom.refused = navRefusal;
+
 // --- the route that does not exist, priced ------------------------------------
 // The chrome is not invented: it is a shipped page's own file with its <main> emptied, so the number is
 // "what a new page costs before it says anything", measured in the same browser harness as every other
@@ -223,4 +249,7 @@ if (newRoute) {
   console.log(`  new route priced: chrome ${JSON.stringify(newRoute.chromeHeight)} px, content ${JSON.stringify(newRoute.contentHeight)} px -> cost ${JSON.stringify(newRoute.contentCost)} px at ${WIDTHS.join('/')}`);
   console.log(`  the link that reaches it costs ${JSON.stringify(newRoute.bandLinkCost)} px on / @ ${WIDTHS.join('/')}`);
   console.log('  gates a new route must pass:', Object.entries(newRoute.gates).map(([k, v]) => `${k} exit ${v.exit}`).join(', '));
+}
+if (navRefusal) {
+  console.log(`  refused surface: ${navRefusal.surface} - needs ${Object.values(navRefusal.needed).join('/')} px of the ${Object.values(navRefusal.available).join('/')} the rungs offer (${Object.values(navRefusal.over).join('/')} px over) @ ${navRefusal.source}, ruled ${navRefusal.ruling}`);
 }
