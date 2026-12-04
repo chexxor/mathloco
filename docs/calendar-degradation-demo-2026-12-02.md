@@ -283,12 +283,16 @@ the same way by `check:empty-window`, which owns `/` and `/dates` and now carrie
 | `notice-not-an-answer` | the state's ring carries fewer than two `data-answer-block` elements — a notice with nothing around it is a sign on a locked door |
 
 **Verdict at this tip:** @measured 2026-12-03 (Linux native, Node 24.22.1, no browser) the sweep runs
-**6 clock states over 3 surfaces with 0 findings, exit 0**, and the selftest runs **19 cases + 8 guard
-assertions, 0 wrong, exit 0** — 18 plantings plus the shipped artifact as the clean control. Four of the new
-plantings are MS69's: the emptiness sentence restored on `/`, the same sentence on `/past` (a surface
+**6 clock states over 3 surfaces with 0 findings, exit 0**, and the selftest runs **20 cases + 8 guard
+assertions, 0 wrong, exit 0** — 19 plantings plus the shipped artifact as the clean control. Four of MS69's
+plantings are the emptiness sentence restored on `/`, the same sentence on `/past` (a surface
 `check:empty-window` cannot reach, because `/past` is prerendered), the `/past` answer reduced to the ring alone,
 and the `/dates` answer keeping its ring and its exits while the topics, venue and exit blocks stop declaring
-themselves as answers.
+themselves as answers. MS73 (S163, D558) adds the planting that makes `notice-thin` a detector of a *hollow*
+answer rather than a missing one: **the `/dates` empty state keeps its five blocks and deletes every sentence in
+them** — the count of `data-answer-block` elements is unchanged, so a rule that only counts blocks would stay
+green over an answer with no content in it. The body line `noticeParts` reads is now the whole notice, not the
+title alone, for the same reason.
 
 `/past`'s empty state is **spliced into the planting** rather than reached by the clock sweep: it is prerendered,
 so no clock moves its window, and the gate says so on every line it prints. That is why `pastEmpty()` exists in
@@ -336,7 +340,8 @@ for three rows plus a chip. The count now reads off the same set rule 6 uses.
    one. If a future surface builds a date from a raw string, the fence is one call away, not in the function.
 2. **A dropped row leaves no trace on the page.** Nothing on `/dates` says "one date could not be read". The
    record exists (the `dropped` log, the gate's FAIL) but a visitor and the club's organiser see only a calendar
-   with one fewer date. That is the first decision in §8.
+   with one fewer date. That was the first decision in §8; it is now ruled **(c) — no public sentence** (S166,
+   D561), so this stays a gap by design rather than by omission.
 3. **`/past`'s window is frozen at the build stamp.** It is prerendered, so a visitor's clock cannot move it, and
    the gate audits it at the stamp and says so on every line it prints. A `/past` row that has since been
    cancelled upstream stays on the page until the next deploy (**D72** is the reason the row is in the feed at
@@ -345,9 +350,15 @@ for three rows plus a chip. The count now reads off the same set rule 6 uses.
    but no live harvest has yet produced an unreadable row — the tracked snapshot has 0 @measured 2026-12-02 by
    `node scripts/check-calendar-degradation.mjs`.
 
-## 8. The decisions the operator has to make
+## 8. The decisions the operator has to make — and the answers, as ruled on 2026-12-03
 
-**A. Should the site say a row could not be read?** Ranked:
+All three were asked in this round and all three are answered: **A no, B no, C no** (S166/S167/S168, D561/D562/D563).
+The ranking and the trade-offs stay written below, because the answer is only worth reading next to the
+alternatives it refused, and each answer names the measurement that would reopen it.
+
+**A. Should the site say a row could not be read?** — **Ruled: no public sentence (S166, D561).** The guard and
+the gate carry the finding; a shipped sentence about a publisher's error is a voice decision the club has not
+made. Ranked:
 
 - **(a) Print a notice naming the dropped row** ("One date from the club's calendar could not be read — the
   organiser has been told.") Pros: the failure becomes visible to a visitor and to the club, not just to a gate;
@@ -366,7 +377,7 @@ cannot ship without your signature (**D461**). **What would change the ranking:*
 actually produces an unreadable row — currently 0 in the tracked snapshot; if a real harvest produces one a
 month, (b) becomes the cheap fix and (a) becomes unnecessary.
 
-**B. Does the answer need a fold rule of its own?** On a phone the ring is visible in 22 of the 24 empty
+**B. Does the answer need a fold rule of its own?** — **Ruled: no fold rule; the measurement is recorded and D533's trigger stands** (S167, D562). Option (c) was also weighed and refused: shortening the horizon sentence to move the ring above 844 px would change a ratified block without a re-measure, and the ring is the state, not the answer. On a phone the ring is visible in 22 of the 24 empty
 readings, but the material around it is not: `/dates` and `/past` put **1 of 4** and **1 of 5** blocks above the
 844 fold at 390, and `/`'s horizon wording (`beyond-window`, `far-out`) puts **0 of 2** above it — the ring alone
 ends at 860 px, past the fold (§2). **(a)** leave it — the ring is the state, and the blocks are the depth behind
@@ -377,8 +388,10 @@ Access: none. What would change the ranking: a fresh-reader round showing whethe
 there is no date from the part of the answer above the fold — the two horizon states are where that question bites,
 because there the fold cuts the ring itself.
 
-**C. Should the demo ever become a gate?** No — see §5. If you want its numbers refreshed automatically, the
-right instrument is the sweep (`check:calendar-degradation`), which is in `verify` and cheap.
+**C. Should the demo ever become a gate?** — **Ruled: no, and it stays out of `verify` (S168, D563)** — see §5.
+It mutates the tree, spends a browser, and reports numbers rather than a verdict, which is the same reason
+`check:area`, `check:rhythm` and `check:color` sit outside the set (D269). If you want its numbers refreshed
+automatically, the right instrument is the sweep (`check:calendar-degradation`), which is in `verify` and cheap.
 
 ## 9. Reproduce it in four commands
 
@@ -386,7 +399,7 @@ right instrument is the sweep (`check:calendar-degradation`), which is in `verif
 # 1. the sweep (no browser, ~1.3s, no tree mutation)
 npm run check:calendar-degradation
 
-# 2. the detector's own proof (15 cases + 8 guard assertions)
+# 2. the detector's own proof (20 cases + 8 guard assertions)
 npm run check:calendar-degradation:selftest
 
 # 3. see every state painted
