@@ -263,6 +263,14 @@ const DEPLOY = [
   // Cost @measured 2026-11-19 by these steps: 0.06s gate, 0.16s selftest.
   { name: 'check:census-rows', desc: 'every census row that makes a page say a sentence names where that sentence comes from (content slot / source file / generated file / ruling id), and the citation actually holds the string' },
   { name: 'check:census-rows:selftest', desc: 'the census-provenance gate can still fail (11 cases: an unattributed row, a slot that does not exist, a file that does not exist, a real file that does not hold the sentence, a malformed author, a slot holding the wrong sentence, plus a generated:/ruling/declined row accepted and the clean control)' },
+  // The operator's question of 2026-12-04 (S171, D566): "Why was a new page never offered as one of the conduct
+  // options?" Because the instrument that priced the options only priced surfaces the artifact already had.
+  // A content decision is not priced until the surfaces it could occupy are enumerated, and a route the site
+  // does not have yet is one of them - so the record that carries the candidates has to say which kind each one
+  // is, and either price a new route or name the ruling that refused one. Source-only: it reads the design
+  // records, never dist, so before `build` (D118). Cost @measured 2026-12-04 by these steps: 0.06s gate, 0.03s selftest.
+  { name: 'check:surface-options', desc: 'every variation record under design/ enumerates surfaces: a candidate set of existing surfaces only, with no priced new route and no ruling refusing one, is incomplete (S171, D566)' },
+  { name: 'check:surface-options:selftest', desc: 'the surface-enumeration gate can still fail (12 cases @measured 2026-12-04 by `node scripts/check-surface-options.mjs --selftest`: a missing surfaceAudit, an empty candidate list, no new-surface candidate and no refusal, a refusal in prose, a refusal citing an id DECISIONS.index.md does not define, a priced new route whose inventory is missing, an inventory with no new-route price; plus the clean control, the partial-run exemption, and two scoping cases proving the `{H,C}` family rows of a colour round are NOT read as a surface decision - the false positive this gate produced on design/grill/round24/report.json on its first run)' },
   { name: 'build', desc: 'astro build -> dist/' },
   // ADR-0012 (D512): `/` and `/dates` are server-rendered, so the artifact contains NO file for them and a
   // probe that walks dist/client measures four pages while the Worker serves six. This instrument renders

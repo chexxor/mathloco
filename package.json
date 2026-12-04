@@ -128,6 +128,8 @@
     "check:plan:selftest": "node scripts/check-plan.mjs --selftest",
     "decisions:index": "node scripts/decision-index.mjs",
     "check:decisions": "node scripts/decision-index.mjs --check",
+    "check:surface-options": "node scripts/check-surface-options.mjs",
+    "check:surface-options:selftest": "node scripts/check-surface-options.mjs --selftest",
     "check:figures": "node scripts/check-figures.mjs",
     "check:tables": "node scripts/check-tables.mjs",
     "check:tables:selftest": "node scripts/check-tables.mjs --selftest",

@@ -164,6 +164,28 @@ The index is a **pointer**: it cites the sentence and the section, and `design/c
 communication census still own them (**D264**). A second home for the same copy is the defect this file warns
 about in every other section.
 
+## Before pricing an idea: enumerate the surfaces it could occupy (**S171**, **D566**)
+
+A content decision is priced against surfaces, and a variation instrument can only price a surface its candidate
+list thought to look for. `design/ms45-variations/options.mjs` listed the closing band, a section on `/chat` and
+a nav label — every one of them a surface the artifact already has — so "give the conduct policy a page of its
+own" was never a row on the table, and the operator had to ask for it @measured 2026-12-04.
+
+**Shortcut:** run `node design/surface-fit.mjs --idea <the idea>` before writing the candidates. It reads every
+route the build emits, every region `design/section-scope.json` declares, the closing band and the nav headroom,
+and **prices the route the site does not have** as a page wearing the shipped chrome plus the band link that
+reaches it (`design/surface-fit/report.json`). A variation set whose candidates are all existing surfaces is
+incomplete, and `npm run check:surface-options` (in `verify`) makes that red rather than a memory: it fails a
+record with no `surfaceAudit` block, a candidate set containing no `new-route` row and no refusal, a refusal that
+cites no `S###`/`D###`, or a priced new route whose inventory file does not exist.
+
+Two things the enumeration says that a hand-written list cannot: **no declared section on this site has conduct
+as its subject** (`--idea conduct` returns **0** of the 27 registered regions @measured 2026-12-04 by
+`node design/surface-fit.mjs --idea conduct`), so conduct in an existing section is a gate finding before it is a
+layout choice; and a page of its own costs **743 / 655 / 531 px** of content at 320 / 390 / 1240 on top of the
+**629 / 556 / 524 px** of chrome every page already pays, plus **32 px** at every width for the band link that
+makes it reachable @measured 2026-12-04 by `node design/surface-fit.mjs`.
+
 ## The exercises
 
 Run these in order. Each leaves an artifact a human can check.

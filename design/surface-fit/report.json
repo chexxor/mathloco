@@ -1,0 +1,703 @@
+{
+  "generatedAt": "2026-12-04T06:19:56.672Z",
+  "head": "58aa18b",
+  "headFull": "58aa18b692b18730414cad2d64b8b2f1f2d2376c",
+  "dirtyPaths": [
+    "M .agents/skills/copy-vision/SKILL.md",
+    " M design/README.md",
+    " M design/emitted-routes.mjs",
+    " M design/ms45-variations.mjs",
+    " M design/ms45-variations/options.mjs",
+    " M design/ms45-variations/report.json",
+    " M package.json",
+    " M scripts/check-line-art.mjs",
+    " M scripts/check-naming.mjs",
+    " M scripts/check-outline.mjs",
+    " M scripts/check-page-exit.mjs",
+    " M scripts/check-provenance.mjs",
+    " M scripts/gate-run.mjs",
+    "?? design/surface-fit.mjs",
+    "?? design/surface-fit/",
+    "?? scripts/check-surface-options.mjs"
+  ],
+  "artifactStamp": 1796364560603.08,
+  "idea": null,
+  "widths": [
+    320,
+    390,
+    1240
+  ],
+  "note": "The enumeration a content decision should start from. Every row is read off the artifact this tree builds; nothing here ships. A decision record that lists candidates from this inventory must either price the new-route row or name the ruling that refused it - scripts/check-surface-options.mjs is the detector.",
+  "routes": [
+    "/",
+    "/404",
+    "/chat",
+    "/dates",
+    "/join",
+    "/past"
+  ],
+  "surfaces": [
+    {
+      "kind": "section",
+      "route": "/",
+      "surface": "/ · hero",
+      "subject": "the club and its next meeting",
+      "registeredRows": 3,
+      "needles": [
+        "minneapolis math club",
+        "we meet around a table in a coffee shop or a brewery",
+        "minneapolis math club"
+      ],
+      "canTakeAnotherSubject": false,
+      "forbiddenSubjects": [
+        "how a meeting works",
+        "club history"
+      ],
+      "answersOnly": true
+    },
+    {
+      "kind": "section",
+      "route": "/",
+      "surface": "/ · hero meeting card",
+      "subject": "the next meeting",
+      "registeredRows": 4,
+      "needles": [
+        "central",
+        "angel food bakery",
+        "8100 minnetonka boulevard, saint louis park",
+        "join and rsvp on meetup or facebook"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/",
+      "surface": "/ · hero empty-window notice",
+      "subject": "the club and its next meeting",
+      "registeredRows": 2,
+      "needles": [
+        "how the club keeps its dates",
+        "the club announces every date in its meetup group and posts it in its facebook group"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/",
+      "surface": "/ · What we take up",
+      "subject": "threads the club takes up",
+      "registeredRows": 2,
+      "needles": [
+        "threads that are open in the club's chat",
+        "the whole list is on the chat page"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/",
+      "surface": "/ · the plate",
+      "subject": "a page from a book the club reads",
+      "registeredRows": 0,
+      "needles": [],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/",
+      "surface": "/ · When we meet",
+      "subject": "how a meeting works",
+      "registeredRows": 8,
+      "needles": [
+        "walk in, find a table, buy a coffee if you want one",
+        "nice to buy a drink or a snack for yourself at the venue",
+        "bring nothing, prepare nothing",
+        "there is no syllabus, no reading list to keep up with",
+        "usually three to seven people at a table",
+        "dates can change - check here before you plan around one",
+        "dates and places go up on the club’s meetup group",
+        "the club keeps its own discord server"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/",
+      "surface": "/ · closing block",
+      "subject": "the club in its own words",
+      "registeredRows": 7,
+      "needles": [
+        "add to a calendar: google, apple and outlook",
+        "ask for the host",
+        "the club’s first year was 2019",
+        "formerly the minneapolis mathematics book club",
+        "meetup, discord and facebook are the platforms’ own names",
+        "© 2026 matheapolis",
+        "this page was rebuilt on"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/chat",
+      "surface": "/chat · chat intro",
+      "subject": "the chat",
+      "registeredRows": 3,
+      "needles": [
+        "the live channel, and the threads worth reading",
+        "the club keeps its own discord server",
+        "no summary this week. our bot writes this section"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/chat",
+      "surface": "/chat · threads",
+      "subject": "threads the club takes up",
+      "registeredRows": 1,
+      "needles": [
+        "thirty-one threads the club is pulling on"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/chat",
+      "surface": "/chat · closing block",
+      "subject": "the club in its own words",
+      "registeredRows": 7,
+      "needles": [
+        "add to a calendar: google, apple and outlook",
+        "ask for the host",
+        "the club’s first year was 2019",
+        "formerly the minneapolis mathematics book club",
+        "meetup, discord and facebook are the platforms’ own names",
+        "© 2026 matheapolis",
+        "this page was rebuilt on"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/dates",
+      "surface": "/dates · When we meet",
+      "subject": "the club's dates",
+      "registeredRows": 11,
+      "needles": [
+        "every other saturday at noon for a social, every other wednesday at 6 pm for a study session",
+        "12:00 pm – 1:00 pm",
+        "angel food bakery",
+        "8100 minnetonka boulevard, saint louis park",
+        "6:00 pm – 8:00 pm",
+        "kowalski's market",
+        "5327 lyndale avenue south, minneapolis",
+        "copied from the club’s own calendar",
+        "no sign-up page for this date yet",
+        "last checked",
+        "join and rsvp on meetup or facebook"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/dates",
+      "surface": "/dates · empty-window notice",
+      "subject": "the club's dates",
+      "registeredRows": 10,
+      "needles": [
+        "how the club keeps its dates",
+        "the club announces every date in its meetup group and posts it in its facebook group",
+        "where the club posts its dates",
+        "meetup is where the club announces its dates and keeps the rsvp list",
+        "facebook is the club's own public facebook group",
+        "who to ask",
+        "alex berg sets the club's dates and reads its chat",
+        "where the club sits",
+        "coffee shops, bakeries and breweries in the twin cities",
+        "this page was built on"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/dates",
+      "surface": "/dates · How it works",
+      "subject": "how a meeting works",
+      "registeredRows": 6,
+      "needles": [
+        "walk in, find a table, buy a coffee if you want one",
+        "nice to buy a drink or a snack for yourself at the venue",
+        "bring nothing, prepare nothing",
+        "there is no syllabus, no reading list to keep up with",
+        "usually three to seven people at a table",
+        "dates can change - check here before you plan around one"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/dates",
+      "surface": "/dates · closing block",
+      "subject": "the club in its own words",
+      "registeredRows": 7,
+      "needles": [
+        "add to a calendar: google, apple and outlook",
+        "ask for the host",
+        "the club’s first year was 2019",
+        "formerly the minneapolis mathematics book club",
+        "meetup, discord and facebook are the platforms’ own names",
+        "© 2026 matheapolis",
+        "this page was rebuilt on"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/join",
+      "surface": "/join · join intro",
+      "subject": "the ways in",
+      "registeredRows": 3,
+      "needles": [
+        "three ways in, and you only need one to start",
+        "nice to buy a drink or a snack for yourself at the venue",
+        "usually three to seven people at a table"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/join",
+      "surface": "/join · What a meeting is",
+      "subject": "how a meeting works",
+      "registeredRows": 3,
+      "needles": [
+        "a social: an afternoon around a table at a bakery",
+        "people bring textbooks, problem sets, and half-finished projects",
+        "the dates page names the next one"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/join",
+      "surface": "/join · Signing up",
+      "subject": "signing up for a date",
+      "registeredRows": 2,
+      "needles": [
+        "pick a date that works and sign up for that one",
+        "the dates page lists each date and whatever the club has posted"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/join",
+      "surface": "/join · The chat",
+      "subject": "the chat",
+      "registeredRows": 1,
+      "needles": [
+        "the conversation, on an ordinary day, in the club’s own discord server"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/join",
+      "surface": "/join · The feeds",
+      "subject": "the club's feeds",
+      "registeredRows": 3,
+      "needles": [
+        "meetup is where the club announces dates and keeps its rsvp list; facebook is the club’s public group",
+        "where the club announces dates, and keeps the rsvp list",
+        "the club's own public facebook group"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/join",
+      "surface": "/join · Your first meeting",
+      "subject": "how a meeting works",
+      "registeredRows": 3,
+      "needles": [
+        "walk in, find a table, buy a coffee if you want one",
+        "nothing is expected of you. people work on what they brought",
+        "want to ask something before you turn up"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/join",
+      "surface": "/join · closing block",
+      "subject": "the club in its own words",
+      "registeredRows": 7,
+      "needles": [
+        "add to a calendar: google, apple and outlook",
+        "ask for the host",
+        "the club’s first year was 2019",
+        "formerly the minneapolis mathematics book club",
+        "meetup, discord and facebook are the platforms’ own names",
+        "© 2026 matheapolis",
+        "this page was rebuilt on"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/past",
+      "surface": "/past · past intro",
+      "subject": "meetings that have finished",
+      "registeredRows": 4,
+      "needles": [
+        "every date on our own calendar that has finished",
+        "the club keeps its sessions on its own meetup group page",
+        "the dates still to come are the page of record",
+        "it met at"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/past",
+      "surface": "/past · closing block",
+      "subject": "the club in its own words",
+      "registeredRows": 7,
+      "needles": [
+        "add to a calendar: google, apple and outlook",
+        "ask for the host",
+        "the club’s first year was 2019",
+        "formerly the minneapolis mathematics book club",
+        "meetup, discord and facebook are the platforms’ own names",
+        "© 2026 matheapolis",
+        "this page was rebuilt on"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/404",
+      "surface": "/404 · not-found intro",
+      "subject": "where to go when a link is dead",
+      "registeredRows": 2,
+      "needles": [
+        "the link may be old, or the address may have a typo",
+        "looking for a specific meetup"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/404",
+      "surface": "/404 · closing block",
+      "subject": "the club in its own words",
+      "registeredRows": 7,
+      "needles": [
+        "add to a calendar: google, apple and outlook",
+        "ask for the host",
+        "the club’s first year was 2019",
+        "formerly the minneapolis mathematics book club",
+        "meetup, discord and facebook are the platforms’ own names",
+        "© 2026 matheapolis",
+        "this page was rebuilt on"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/past",
+      "surface": "/past · the calendar answer",
+      "subject": "the club and its dates",
+      "registeredRows": 9,
+      "needles": [
+        "how the club keeps its dates",
+        "the club announces every date in its meetup group and posts it in its facebook group",
+        "what the club takes up",
+        "where the club sits",
+        "coffee shops, bakeries and breweries in the twin cities",
+        "how a meeting works",
+        "walk in, find a table, buy a coffee if you want one",
+        "who to ask",
+        "alex berg sets the club's dates and reads its chat"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "section",
+      "route": "/past",
+      "surface": "/past · the cancelled-date note",
+      "subject": "dates the calendar holds that were called off",
+      "registeredRows": 1,
+      "needles": [
+        "the calendar holds"
+      ],
+      "canTakeAnotherSubject": true,
+      "forbiddenSubjects": [],
+      "answersOnly": false
+    },
+    {
+      "kind": "page",
+      "route": "/",
+      "surface": "/"
+    },
+    {
+      "kind": "page",
+      "route": "/404",
+      "surface": "/404"
+    },
+    {
+      "kind": "page",
+      "route": "/chat",
+      "surface": "/chat"
+    },
+    {
+      "kind": "page",
+      "route": "/dates",
+      "surface": "/dates"
+    },
+    {
+      "kind": "page",
+      "route": "/join",
+      "surface": "/join"
+    },
+    {
+      "kind": "page",
+      "route": "/past",
+      "surface": "/past"
+    }
+  ],
+  "band": [
+    {
+      "kind": "closing-band",
+      "route": "/",
+      "bandBlocks": 2,
+      "footerChars": 10426,
+      "pageWords": 726
+    },
+    {
+      "kind": "closing-band",
+      "route": "/404",
+      "bandBlocks": 2,
+      "footerChars": 10426,
+      "pageWords": 322
+    },
+    {
+      "kind": "closing-band",
+      "route": "/chat",
+      "bandBlocks": 1,
+      "footerChars": 10426,
+      "pageWords": 998
+    },
+    {
+      "kind": "closing-band",
+      "route": "/dates",
+      "bandBlocks": 4,
+      "footerChars": 10426,
+      "pageWords": 773
+    },
+    {
+      "kind": "closing-band",
+      "route": "/join",
+      "bandBlocks": 4,
+      "footerChars": 10426,
+      "pageWords": 576
+    },
+    {
+      "kind": "closing-band",
+      "route": "/past",
+      "bandBlocks": 4,
+      "footerChars": 10426,
+      "pageWords": 348
+    }
+  ],
+  "nav": {
+    "source": "design/grill/nav-lockup/report.json",
+    "measuredAt": "2026-12-04T02:34:41.555Z",
+    "rungs": [
+      {
+        "name": "floor",
+        "from": 0,
+        "mark": 24,
+        "label": 13.3,
+        "wordmark": 17.6
+      },
+      {
+        "name": "scale",
+        "from": 420,
+        "mark": 24,
+        "label": 16,
+        "wordmark": 21.1
+      },
+      {
+        "name": "wide",
+        "from": 640,
+        "mark": 28,
+        "label": 19.2,
+        "wordmark": 25.3
+      }
+    ],
+    "slack": [
+      {
+        "width": 320,
+        "available": 276,
+        "slack": 10
+      },
+      {
+        "width": 390,
+        "available": 346,
+        "slack": 40
+      },
+      {
+        "width": 420,
+        "available": 376,
+        "slack": 25
+      },
+      {
+        "width": 640,
+        "available": 580,
+        "slack": 171
+      },
+      {
+        "width": 1240,
+        "available": 1164,
+        "slack": 755
+      }
+    ]
+  },
+  "newRoute": {
+    "kind": "new-route",
+    "surface": "a route the site does not have yet (/conduct), the same specimen design/ms45-variations.mjs measures",
+    "chromeHeight": {
+      "320": 629,
+      "390": 556,
+      "1240": 524
+    },
+    "contentHeight": {
+      "320": 1372,
+      "390": 1211,
+      "1240": 1055
+    },
+    "gates": {
+      "check:outline": {
+        "exit": 0,
+        "lines": [
+          "/past: h1 Past meetings",
+          "7 page(s), every ladder starts at h1 and never skips a level."
+        ]
+      },
+      "check:naming": {
+        "exit": 0,
+        "lines": [
+          "  /join: 2 label(s) in the artifact — \"Join\", \"Join the club\"",
+          "One name per page in the nav, the title, the exit band and the page itself."
+        ]
+      },
+      "check:page-exit": {
+        "exit": 0,
+        "lines": [
+          "check:page-exit — 7 built page(s), 7 closing with the exit band (/, /404, /chat, /conduct, /dates, /join, /past)",
+          "Every emitted page ends with the band that carries the paths out."
+        ]
+      },
+      "check:section-scope": {
+        "exit": 1,
+        "lines": [
+          "FAIL R1-region-uncovered [/conduct conduct-heading] a <section> is painted on /conduct and design/section-scope.json has no row for it",
+          "FAIL R1-region-uncovered [/conduct <footer>] a <footer> is painted on /conduct and design/section-scope.json has no row for it",
+          "FAIL R1-paragraph-unlanded [/conduct] \"four things the club asks of a meeting, and one place to say\" is painted inside no recorded region",
+          "FAIL R1-paragraph-unlanded [/conduct] \"a meeting is open to a person who has never been to one, and\" is painted inside no recorded region",
+          "FAIL R1-paragraph-unlanded [/conduct] \"someone else is working on the problem in front of you; the \" is painted inside no recorded region",
+          "FAIL R1-paragraph-unlanded [/conduct] \"notebook pages and whiteboards belong to the people writing \" is painted inside no recorded region",
+          "FAIL R1-paragraph-unlanded [/conduct] \"the chat is where the club's leadership reads, so that is wh\" is painted inside no recorded region",
+          "FAIL R1-paragraph-unlanded [/conduct] \"add to a calendar: google, apple and outlook can all follow \" is painted inside no recorded region"
+        ]
+      },
+      "check:cta-context": {
+        "exit": 1,
+        "lines": [
+          "  FAIL cta-unknown-id: / other-link \"How the club behaves\" -> /conduct: data-cta=\"conduct-link\" is not in src/lib/links.mjs, so nothing defines what its block must name"
+        ]
+      },
+      "check:content": {
+        "exit": 0,
+        "lines": [
+          "No placeholder, no fabricated number, no dead path, no unsourced cadence, no uncorrectable draft claim and no new near-duplicate sentence in the built pages.",
+          "Run `npm run check:content:selftest` to see that these checks can still fail."
+        ]
+      },
+      "check:alt": {
+        "exit": 0,
+        "lines": [
+          "word counts: 10x3 12x1",
+          "Every alt describes what the picture shows; every source is in a caption."
+        ]
+      }
+    },
+    "contentCost": {
+      "320": 743,
+      "390": 655,
+      "1240": 531
+    },
+    "bandLinkCost": {
+      "320": 32,
+      "390": 32,
+      "1240": 32
+    },
+    "bandLinkFooter": {
+      "320": 32,
+      "390": 32,
+      "1240": 32
+    }
+  }
+}
