@@ -1,26 +1,9 @@
 {
-  "generatedAt": "2026-12-04T06:19:56.672Z",
-  "head": "58aa18b",
-  "headFull": "58aa18b692b18730414cad2d64b8b2f1f2d2376c",
-  "dirtyPaths": [
-    "M .agents/skills/copy-vision/SKILL.md",
-    " M design/README.md",
-    " M design/emitted-routes.mjs",
-    " M design/ms45-variations.mjs",
-    " M design/ms45-variations/options.mjs",
-    " M design/ms45-variations/report.json",
-    " M package.json",
-    " M scripts/check-line-art.mjs",
-    " M scripts/check-naming.mjs",
-    " M scripts/check-outline.mjs",
-    " M scripts/check-page-exit.mjs",
-    " M scripts/check-provenance.mjs",
-    " M scripts/gate-run.mjs",
-    "?? design/surface-fit.mjs",
-    "?? design/surface-fit/",
-    "?? scripts/check-surface-options.mjs"
-  ],
-  "artifactStamp": 1796364560603.08,
+  "generatedAt": "2026-12-04T22:32:28.495Z",
+  "head": "a0f05df",
+  "headFull": "a0f05dfc1b59ed016e7d9a50e3199b1177afc8da",
+  "dirtyPaths": [],
+  "artifactStamp": 1796423534402.2026,
   "idea": null,
   "widths": [
     320,
@@ -563,7 +546,7 @@
   ],
   "nav": {
     "source": "design/grill/nav-lockup/report.json",
-    "measuredAt": "2026-12-04T02:34:41.555Z",
+    "measuredAt": "2026-12-04T07:14:36.568Z",
     "rungs": [
       {
         "name": "floor",
