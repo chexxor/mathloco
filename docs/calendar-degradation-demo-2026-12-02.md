@@ -57,10 +57,10 @@ node scripts/calendar-state-demo.mjs --only=bad-date,no-rows,cancelled-only
 ```
 
 @measured 2026-12-04 (Linux native, Node 24.22.1, Firefox): **17 states** — **6 clock** and **11 data** —
-over **13 builds** and **102 Firefox loads**, **196.6s** of state time and **211.4s** wall, printed by the run
+over **13 builds** and **102 Firefox loads**, **195.3s** of state time and **210.0s** wall, printed by the run
 itself (`demo:calendar-states` prints its own build/load/wall totals, so the figure a doc quotes is the figure
 the instrument reports). It writes three things, all of them kept: `design/calendar-degradation/report.json`
-(the machine record, 100,172 bytes, `generatedAt 2026-12-04T01:19:42.228Z`, `head b8903f9`, `headFull b8903f90b49803e1074039bb75c33a67e3ee750f`, `dirtyPaths 3` — the three measurement records regenerated at the same tip, no source change among them),
+(the machine record, 100,180 bytes, `generatedAt 2026-12-04T02:09:27.955Z`, `head 4798d2f`, `headFull 4798d2fb9337e6667dc528908937870dd2d84ac1`, `dirtyPaths 0` — the tree it built is the tree at that commit, which is the condition a provenance header has to be able to state),
 `design/calendar-degradation/states.html` (the demo itself, 419,985 bytes: each state's actual painted markup,
 styled by the shipped stylesheet inlined into the file), and screenshots at 1240 and 390 px into gitignored
 `.design/calendar-degradation-shots/` (102 loads). Every surface record carries its `answerBlocks` and its
