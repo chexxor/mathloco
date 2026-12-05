@@ -182,8 +182,9 @@ Two things that table settles, and neither is a guess:
    date with the standing group link instead. That fallback is already written and already ruled on
    (`docs/spec/source-contract.md` §1: a date only on Meetup is printed as booked, not confirmed).
 
-The same two files were read by `scripts/check-rsvp-page.mjs`, `scripts/check-rsvp-preference.mjs` and
-`scripts/check-ics.mjs` (`feedUrl`), so retiring them re-ruled three gates, not one. That is done: `check:ics`
+The same two files were read by `check:rsvp-page`, `check:rsvp-preference` (retired in MS76, ruling **S189** /
+decision **D584**: the standing sign-up row it measured stopped being painted, so the browser gate had no
+surface to plant on) and `check:ics` (`feedUrl`), so retiring them re-ruled three gates, not one. That is done: `check:ics`
 replaced `stale-live-row` with `stale-snapshot` (**D471**), `check:rsvp` lost its two snapshot-freshness rules and
 `SNAPSHOT_FRESH_DAYS` with them, and `check:rsvp-page` now checks the page's stamp pair against `data/events.json`
 and fails a page that claims a Discord snapshot this build has no source for. No second freshness number survives

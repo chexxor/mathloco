@@ -1307,6 +1307,17 @@ and the screen can disagree.
   makes an HTML height attribute inert — the png this page shipped asked for `200x80` and rendered **200×192** —
   and a lazy image whose box is undeclared reflows the page: measured **2495px → 2607px, 112px**, which is also
   why a measurement has to let the images settle before it chooses a crop.
+- **What ratio a plate actually carries is read off the artifact, not remembered here** (MS76 **F8**, **S188**,
+  **D583**). `node design/plate-ratio.mjs` takes every `<img>` on every served route out of the render snapshot,
+  decodes the `/_image?href=` URL to the file in `dist/client/_astro`, reads that file's own pixels from its header,
+  and prints the ratio the call site declares beside the delta from the round-4 **R5** brief (**3:2**,
+  `docs/rulings-round-4-2026-11-16.md:118`) @measured 2026-12-05 (Linux native, Node 24.22.1, no browser): **4** plates
+  on 6 routes — hero `376/549` = **0.685:1**, the horizon leaf (**no inline ratio**, 698x351), join `532/128` =
+  **4.156:1**, venue `1192/320` = **3.725:1**; **4** off the brief, **0** upscaled. The join plate is the one round 6
+  flagged: 3:2 in its 532px slot needs **1064x709** delivered pixels and `join.jpg` has **256** of height, so the plate
+  cannot be brought to the brief by cropping — the asset has to come from the operator's meeting photograph (R5's
+  trigger), and 3:2 there would add **227px** of page. Record `design/plate-ratio/report.json`. Probe, not a gate
+  (**D269**): it prints and exits 0, because choosing an asset is the operator's errand, not a build verdict.
 - **The reserved sizes are measured columns, not drawn guesses, and the specimen looks them up rather than
   remembering them** (`npm run round10` fails if a matcher finds no such slot on the built page, and measures the
   drawing back to within 1px; the numbers come from `npm run check:space`, which walks grid/flex children by
@@ -1465,13 +1476,18 @@ npm run check:outline           # one h1 per built page and no skipped level: 6 
                                 # (13 plantings, 6 clean controls, 0 wrong) @measured 2026-12-02 by `node scripts/check-outline.mjs --selftest`
 npm run check:ext-links         # every anchor that leaves the site: rel carries noopener, it opens a new tab, the
                                 # "opens in a new tab" words are sr-only, no platform is named twice in one
-                                # accessible name, no word repeats side by side in one link's name, and no club
-                                # route is painted target=_blank — 21 outbound anchors, 21 qualified, 21 held to the rules
-                                # @measured 2026-12-02 by `node scripts/check-ext-links.mjs` (its selftest is
-                                # **20 cases, 0 wrong**: 12 plantings, 7 clean controls and the derivation
-                                # assertion @measured 2026-12-02 by `node scripts/check-ext-links.mjs --selftest`)
+                                # accessible name, no word repeats side by side in one link's name, no club route is
+                                # painted target=_blank, and since MS76 (F9, S180) no anchor uses a scheme the
+                                # denominator cannot count — every outbound link must be https, with `mailto:` and
+                                # `tel:` the two named exceptions (a `geo:` href is a link no rule reaches, so it
+                                # became a planting rather than a clean control) — 4 built pages, 21 outbound anchors,
+                                # 21 qualified, 21 held to the rules @measured 2026-12-05 by `node scripts/check-ext-links.mjs`
+                                # (its selftest is **22 cases, 0 wrong**: 16 plantings, 5 clean controls and the
+                                # derivation assertion @measured 2026-12-05 by `node scripts/check-ext-links.mjs --selftest`)
 npm run check:cta-context     # every call to action on a built page sits in a declared block that names where it
-                                # leads, what the visitor does there, and what an exit enrols them in (S090, D467):
+                                # leads, what the visitor does there, and what an exit enrols them in (S090, D467);
+                                # MS76 (F12, S186) adds `sign up` and `rsvp` to the `calendar-event` vocabulary so a
+                                # control whose own label names the ask is not failed for not naming it:
                                 # the id is `data-cta`, the block is `data-cta-block`, and the vocabulary is the row
                                 # in src/lib/links.mjs, so the sentence a reader reads and the sentence the gate
                                 # expects cannot be edited apart. Fails action-undeclared, cta-unknown-id,
@@ -1482,11 +1498,14 @@ npm run check:cta-context     # every call to action on a built page sits in a d
                                 # cta-platform-unmapped (a join row or platform with no registry id), and
                                 # exemption-stale - an exemption whose needle matches no anchor on the artifact,
                                 # which is round 7's F6 as a rule. Reads the built bytes through the same page
-                                # reading as design/cta-rules.mjs (D264). 6 built page(s), 59 marked link(s) = 53
-                                # action(s) + 6 declared link(s) the verb classifier does not call an action, 29
-                                # declared block(s), 0 finding(s) @measured 2026-12-02 by
-                                # `node scripts/check-cta-context.mjs`; the 17-case selftest plants whole fixture
-                                # PAGES so the nav and band zones exist (0.07s gate, 0.06s selftest, no browser)
+                                # reading as design/cta-rules.mjs (D264). 6 built page(s), 61 marked link(s) = 59
+                                # action(s) + 2 declared link(s) the verb classifier does not call an action, 28
+                                # declared block(s), 0 finding(s) @measured 2026-12-05 by
+                                # `node scripts/check-cta-context.mjs`; the **19-case** selftest plants whole fixture
+                                # PAGES so the nav and band zones exist — including a calendar control naming the
+                                # calendar and no ask, a venue anchor still on the retired `geo:` scheme and one
+                                # pointing at a different provider (0.14s gate, no browser @measured 2026-12-05 by
+                                # `node scripts/check-cta-context.mjs --selftest`)
 npm run check:provenance        # every "how current is this" line goes through `provenanceStamp()` in
                                 # `src/lib/provenance.mjs`: an age only for a stamp taken today or yesterday, the
                                 # calendar date beyond (**D322**'s register, **D431**'s `AGE_HONEST = 1`). 46 source
@@ -1509,10 +1528,12 @@ npm run check:route-targets   # MS35: every <a href="/…"> a built page paints 
                                 # and exempts the dead paths the /404 page cites on purpose; 0.17s gate, 0.14s selftest)
 npm run check:primary-action    # MS35: at most one data-control="primary" per built page — / and /join and /404
                                 # carry one, /chat /dates /past carry none; the secondary count is printed, not
-                                # bounded (see "One page, one primary") @measured 2026-11-18 by
-                                # `node scripts/check-primary-action.mjs` (8-case selftest: it plants the shipped
-                                # Schedule fixture with its notice's quiet label promoted to primary and a join page
-                                # whose computed lead paints twice; 0.15s gate, 0.13s selftest)
+                                # bounded (see "One page, one primary"). MS76 (F12, S186, D581) adds the meeting
+                                # block: the element declaring `data-cta-block="calendar-event"` paints at most one
+                                # primary and one secondary, names no destination twice at two weights, and puts
+                                # every sign-up exit on its single `data-exit-line` — 6 pages, 3 primaries, 9
+                                # secondaries, 0 findings @measured 2026-12-05 by `node scripts/check-primary-action.mjs`
+                                # (**17 cases + the declaration mutation, 0 wrong**)
 npm run check:notice-announcement # MS35: a painted notice handle (inset-shadow-rule rounded-control) carries a
                                 # live region, an assertive region, or its own title first — compiled island code
                                 # is skipped, so `dist/client/_astro/*.js` strings never read as markup; 2 painted
@@ -1527,6 +1548,32 @@ npm run check:reduced-motion    # MS35: the stylesheet that ships a transition s
                                 # block deleted, a block written but commented out, a block that sets only a colour,
                                 # a block scoped to `.notice`, and a block written into dist/ and never into src/;
                                 # 0.17s gate, 0.15s selftest)
+npm run check:prose-join       # MS76 (F1, F14, S177): the words a visitor reads, read off the rendered bytes.
+                                # Every `/chat` topic/gloss seam carries a visible separator with a space, the gloss
+                                # sits inside its own `data-topic-row`, no gloss is painted empty or outside a row,
+                                # and no body paragraph joins two clauses with " - " (the page's own `<title>` is
+                                # exempt: **D247** rules the metadata joiner a separator, not a sentence) — 31 topic
+                                # rows across 1 page, 0 findings @measured 2026-12-05 by `node scripts/check-prose-join.mjs`
+                                # (selftest **9 cases, 0 wrong**: shipped artifact as clean control + 6 plantings).
+npm run check:date-order       # MS76 (F2, S177): the dates a page prints come out in the order `scheduleWindow()`
+                                # produces — ascending on `/dates`, descending on `/past`, every `data-date` a real
+                                # calendar date — window `2026-12-05, 2026-12-09, 2026-12-19` @measured 2026-12-05 by
+                                # `node scripts/check-date-order.mjs` (selftest **6 cases, 0 wrong**).
+npm run check:time-zone        # MS76 (F6, S178): every painted clock, in a `<time>` or in body text, carries the
+                                # zone `src/lib/event-item.mjs` declares — 3 pages, 4 clocks in `<time>`, 6 in body
+                                # text @measured 2026-12-05 by `node scripts/check-time-zone.mjs` (selftest **9 cases
+                                # + the `zoneWord()` mutation, 0 wrong`). `check:row-geometry` used to hold the zone
+                                # word; it now checks the rail and the copy zone only, one home per rule (**D264**).
+npm run check:claim-link       # MS76 (F3, F4, F11, S179, S187): a claim a page makes about its own links has to be
+                                # true of the anchors beside it — every `[data-surface="row"]` with a calendar exit
+                                # links to the URL `data/events.json` carries for that date, no two rows share one
+                                # exit, and the promise is still worded the way `design/copy-index/intents.json` (I21)
+                                # declares it — and no shipped sentence sends the reader to a role the build never
+                                # names @measured 2026-12-05 by `node scripts/check-claim-link.mjs` (6 pages, 1 with
+                                # dated rows, 3 rows, 0 findings; selftest **14 cases, 0 wrong**).
+npm run check:prose-repeat     # MS76 (F7, S182): no run of 2 or more consecutive body sentences ships verbatim on
+                                # 2 or more routes unless an intent row declares every route it sits on @measured
+                                # 2026-12-05 by `node scripts/check-prose-repeat.mjs` (selftest **8 cases, 0 wrong**).
 npm run verify                  # the browser-free CI gate set (everything above except the pixel gates)
 ```
 
@@ -1539,15 +1586,16 @@ finding that reported a missing nav was an instrument's blindness rather than an
 saying "position: fixed elements are excluded and the count is printed" is the same trap from the other side.
 
 **These pixel gates are the ones CI does not run, and they are no longer cheap — the cost is now stated, not
-assumed.** @measured 2026-12-02 by `npm run verify:browser` (Linux native, 16 CPU, Firefox 159.0, load 6.3 →
-3.2/16cpu; re-run it to refresh these): `check:render:dist` over its **20 cells** (4 widths × 5 routes: `/`,
-`/dates`, `/join`, `/chat`, `/404`) **13.86s**, `check:logo` **10.24s** with its selftest **12.70s**, `check:space`
-**7.16s**, `check:ground` **8.54s** and `check:ground:selftest` **15.58s**, `check:card-size` **59.29s** and its
-selftest **281.47s** — the single most expensive step in any set, 61% of the browser ritual (17 cases + 37 pins,
-0 wrong; the pins-only path costs 0.03s and is what CI runs, D518) — the render selftest **31.54s**, `check:social:live`
-**1.94s**, `check:rsvp-preference` **3.73s** with its selftest **14.39s** — `npm run verify:browser` end to end is
-**460.4s of work** (it was 122.4s on 2026-11-14 before MS56 and MS66 put their plantings and pins on the card gate;
-D146; the browser `workSecs` baseline in
+assumed.** @measured 2026-12-05 by `npm run verify:browser` (Linux native, 16 CPU, Firefox 159.0, jobs=4, load
+4.8 → 2.3/16cpu; re-run it to refresh these): `check:render:dist` over its **30 cells** (5 widths — 1240, 640, 420,
+390, 320 — × 6 routes: `/`, `/dates`, `/join`, `/chat`, `/past`, `/404`) **16.56s**, `check:logo` **1.58s** with its
+selftest **4.21s**, `check:space` **7.83s**, `check:ground` **8.24s** and `check:ground:selftest` **14.89s**,
+`check:card-size` **71.90s** and its selftest **279.31s** — the single most expensive step in any set, 62% of the
+browser ritual (17 cases + 37 pins, 0 wrong; the pins-only path costs 0.03s and is what CI runs, D518) — the render
+selftest **41.61s** (35 mutations, the unmutated page as clean control) and `check:social:live` **1.51s**:
+`npm run verify:browser` end to end is **447.7s of work** across **10 steps** (it was 122.4s on 2026-11-14 before
+MS56 and MS66 put their plantings and pins on the card gate; **12** steps and 472.7s of work before MS76 retired
+`check:rsvp-preference` and its selftest, **S189**/**D584**; D146; the browser `workSecs` baseline in
 `design/gate-cost.json` is what the 2x cost guard compares against, D269). Every step's full output is written
 even when it passes, under `.design/tmp-gate-logs/` (**D144**), so a green run leaves the evidence rather than the
 word "ok". `verify` stays browser-free

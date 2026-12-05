@@ -61,16 +61,31 @@ const SPRITE = `<svg class="hidden" aria-hidden="true">${MARKS.map((m) => `<symb
 const MARK_16 = '<svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#pm-Meetup"/></svg>';
 const CLUSTER_OPEN = /<div class="[^"]*" data-rsvp-cluster[^>]*>/;
 const CLUSTER_NOTE = /<p class="text-label text-ink-3">No sign-up page for this date yet[^<]*<\/p>/;
+// MS76 (round 6, ruling S189, decision D584): S184/D579 made the standing row render only when it has exits to
+// paint, and the band owns every club-wide URL, so the shipped artifact paints NO cluster at all
+// @measured 2026-12-05 by `grep -c 'data-rsvp-cluster' .design/rendered/*.html` — 0 on every route. Rule 4c
+// iterates only the clusters a page actually paints, so it is silent rather than wrong; the only way to keep it
+// a detector instead of a branch nobody can prove is to SEED the surface in the fixture copy. The root below is
+// `SignUpLinksCluster.svelte`'s own element, class list and attribute list, copied from the component rather
+// than remembered. Trigger that makes the seed unnecessary: the day `splitPaths(...).standing` is non-empty for
+// a printed date.
+const CLUSTER_ROOT = 'class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1" data-rsvp-cluster data-rsvp-state="none" data-rsvp-date="2026-12-05" data-rsvp-hour="12:00" data-rsvp-snapshot="none" data-rsvp-age="unknown" data-rsvp-discord-snapshot="none" data-rsvp-discord-age="unknown"';
+// Where the island's cluster sat on the page of record: directly above the row's exit line.
+const SEED_POINT = /<div data-exit-line class="mt-2 flex flex-wrap gap-x-4 gap-y-1">/;
 // The anchor `SignUpLinksCluster.svelte` renders for one destination, byte for byte in its class list and
 // its attributes; only the href is a stand-in (a per-date Meetup event page, the shape `signUpPaths()`
-// returns when EVENT_PAGES is filled).
+// returns when EVENT_PAGES is filled). `mark: null` paints the cluster with its note and NO anchor, which is
+// the shape the "no link and no note" case needs.
 const seedExit = (h, mark = MARK_16) => {
-  if (!CLUSTER_OPEN.test(h) || !CLUSTER_NOTE.test(h)) {
-    throw new Error('the standing cluster on /dates no longer looks like what the island renders - re-read dist/client/dates/index.html');
+  const anchor = mark === null ? '' : `<a href="https://www.meetup.com/minneapolis-mathematics-book-club/events/123456789/" target="_blank" rel="noopener noreferrer" data-cta="meetup-group" data-rsvp-platform="Meetup" data-rsvp-date="2026-12-05" class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">${mark}Sign up on Meetup<span class="sr-only">, opens in a new tab</span></a>`;
+  if (CLUSTER_OPEN.test(h)) {
+    if (!CLUSTER_NOTE.test(h)) throw new Error('the standing cluster on /dates no longer looks like what the island renders - re-read .design/rendered/dates.html');
+    return h.replace(CLUSTER_OPEN, (open) => SPRITE + open).replace(CLUSTER_NOTE, (p) => p + anchor);
   }
-  const anchor = `<a href="https://www.meetup.com/minneapolis-mathematics-book-club/events/123456789/" target="_blank" rel="noopener noreferrer" data-cta="meetup-group" data-rsvp-platform="Meetup" data-rsvp-date="2026-12-05" class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">${mark}Sign up on Meetup<span class="sr-only">, opens in a new tab</span></a>`;
-  return h.replace(CLUSTER_OPEN, (open) => SPRITE + open).replace(CLUSTER_NOTE, (p) => p + anchor);
+  if (!SEED_POINT.test(h)) throw new Error('the /dates row has no exit line to hang a seeded cluster on - re-read .design/rendered/dates.html');
+  return h.replace(SEED_POINT, (open) => `${SPRITE}<div ${CLUSTER_ROOT}>${CLUSTER_NOTE_SOURCE}${anchor}</div>${open}`);
 };
+const CLUSTER_NOTE_SOURCE = '<p class="text-label text-ink-3">No sign-up page for this date yet</p>';
 
 // The control: the page as shipped. Plantings only prove a gate can go RED; they say nothing about whether it
 // is right about a GREEN page. If the shipped nav mark or hero logo already fails, this run says so before
@@ -282,8 +297,8 @@ const cases = [
   // see, so each is planted here. All three anchors are on `data-rsvp-cluster` / `data-rsvp-platform` rather
   // than on the class list, for the reason the cases above record (D190): a spacing ruling edits a class,
   // an attribute is what the component owns.
-  ['sign-up cluster given a fill', (h) => h.replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1bg-panel $2$3 data-rsvp-cluster'), /sign-up cluster on .* paints a fill/, 'schedule'],
-  ['sign-up cluster given its own ring', (h) => h.replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1inset-shadow-rule $2$3 data-rsvp-cluster'), /sign-up cluster on .* carries its own inset ring/, 'schedule'],
+  ['sign-up cluster given a fill', (h) => seedExit(h, null).replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1bg-panel $2$3 data-rsvp-cluster'), /sign-up cluster on .* paints a fill/, 'schedule'],
+  ['sign-up cluster given its own ring', (h) => seedExit(h, null).replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1inset-shadow-rule $2$3 data-rsvp-cluster'), /sign-up cluster on .* carries its own inset ring/, 'schedule'],
   ['sign-up label loses its 32px box', (h) => seedExit(h).replace('min-h-8 inline-flex items-center gap-1 text-label', 'inline-flex items-center gap-1 text-label'), /sign-up link .* is [\d.]+px tall — the quiet label reserves min-h-8/, 'schedule'],
   // 8a. the EMPTY standing cluster (D272), re-derived 2026-11-28 by S125 / D508. MS47 moved every club-wide
   //  exit into the band, so the standing cluster now paints no platform link at all and stands on the
@@ -291,7 +306,7 @@ const cases = [
   //  Two sides, because a one-sided planting cannot tell a corrected rule from a rule gone silent: delete the
   //  note from the shipped empty cluster and the gate must name it; the shipped artifact (empty links, note
   //  present) is the control the clean run already proves says nothing.
-  ['empty sign-up cluster loses its note too', (h) => h.replace(/<p class="text-label text-ink-3">No sign-up page for this date yet[^<]*<\/p>/, ''), /sign-up cluster on .* prints neither a sign-up link nor a note/, 'schedule'],
+  ['empty sign-up cluster loses its note too', (h) => seedExit(h, null).replace(/<p class="text-label text-ink-3">No sign-up page for this date yet[^<]*<\/p>/, ''), /sign-up cluster on .* prints neither a sign-up link nor a note/, 'schedule'],
   ['sign-up label promoted to a control', (h) => h.replace(/ data-rsvp-platform="Meetup"/, ' data-control="primary" data-rsvp-platform="Meetup"'), /primary control .* is 32px tall, not 48/, 'schedule'],
   // 8b. the platform mark (S026, D294). Four defects the byte gate cannot see and this one can: the mark is
   // gone, the mark is the wrong size, the mark points at a symbol the sprite never declared (an EMPTY 16px

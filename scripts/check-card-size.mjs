@@ -226,7 +226,11 @@ const LEAF_RE = /data-leaf data-event-rail class="[^"]*"/;
 // the address, the map exit and the RSVP exits in the card, so any anchor written as "the closing tags that
 // used to sit here" is a literal that rots the day the markup moves (the same silent-planting defect the header
 // above describes). One occurrence on the page @measured 2026-11-29 by grepping dist/client/index.html.
-const EXITS_RE = /<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">/;
+// MS76 (round 6, F12, ruling S186) gave the exit line a handle: the artifact now paints
+// `<div data-exit-line class="mt-2 flex flex-wrap gap-x-4 gap-y-1">`. Anchoring on the handle the page declares
+// rather than on the class string is what keeps these three plantings alive when the utility order changes
+// (D173: a handle is part of the interface; D190: never anchor on a whole tag).
+const EXITS_RE = /<div data-exit-line class="mt-2 flex flex-wrap gap-x-4 gap-y-1">/;
 const WRAPPER_RE = /<div data-surface="next-meeting"[^>]*max-w-measure/;
 const COPY_RE = /<div data-copy data-event-copy class="min-w-0 flex-1"/;
 // The venue-address paragraph, found by its handle rather than by its words. Every planting below that
