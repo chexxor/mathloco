@@ -27,6 +27,12 @@
 //                                  day it has not had yet
 //   FAIL marker-destination-dead   a painted marker's `#fragment` is not an id on the same page
 //   FAIL marker-points-elsewhere   the marker points at an id that exists but is not the freshness key's id
+//   FAIL stamp-not-build-date      (MS76, round 6, F5, S178, D574) a "Last checked <date>" line names a date
+//                                  that is not the page's own `data-generated-on` - the round-6 artifact printed
+//                                  "Last checked Nov 13" on a page built 2026-12-05, because the stamp came from
+//                                  the feed's stored harvest date rather than the build
+//   FAIL stamp-no-handle           a "Last checked <date>" line with no readable data-generated-on handle on
+//                                  the page: nothing on the page proves what the stamp is a stamp of
 //   FAIL legend-names-a-glyph      the key explains a marker character ("the * beside a date …") while no
 //                                  element on the page carries data-freshness-marker. MS49 ask 4 (the operator,
 //                                  2026-11-29) deleted both the glyph on the card and its definition in the key;
@@ -46,6 +52,7 @@ import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 import { PHRASES } from './check-provenance.mjs';
+import { formatSince } from '../src/lib/provenance.mjs';
 
 const args = process.argv.slice(2);
 const SELFTEST = args.includes('--selftest');
@@ -55,6 +62,8 @@ const MARKER = 'data-freshness-marker';
 const NOTE = /<(p|div|span)\b[^>]*data-freshness-note[^>]*>([\s\S]*?)<\/\1>/;
 const GENERATED = /\bdata-generated-on="([^"]*)"/;
 const BARE_DATE = /\b([A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2})\b/;
+// The stamp line itself, in whichever order the surface writes it: "Last checked Dec 5, 2026" on /dates.
+const LAST_CHECKED = /Last checked\s+([A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2})/gi;
 
 /** The subtree of an element: everything up to its matching close tag, depth counted on that tag alone.
  *  `check-cta-duplicates.mjs` walks regions the same way; a region is a region. */
@@ -138,6 +147,23 @@ export const freshnessFindings = (pages, now = new Date()) => {
         }
       }
 
+      // R8 (MS76 round 6, F5, S178, D574) - a stamp naming a date must name THIS page's build. The line says the
+      // dates were copied when the build ran; a feed's stored harvest date is a claim about a different event, and
+      // the round-6 artifact printed exactly that: "Last checked Nov 13, 2026" on a page whose own key said
+      // 2026-12-05 @measured 2026-12-05 by `grep -o "Last checked [A-Za-z]* [0-9]*" .design/rendered/dates.html`.
+      const pageGenerated = GENERATED.exec(html)?.[1];
+      for (const m of html.matchAll(LAST_CHECKED)) {
+        const printed = m[1];
+        if (!isRealDate(pageGenerated)) {
+          fails.push({ rule: 'stamp-no-handle', detail: `${route}: "Last checked ${printed}" is printed with no readable data-generated-on handle on the page, so the stamp is a date the reader cannot trace to a build (MS76 F5, S178). Put the ISO date on the footer key's handle.` });
+          continue;
+        }
+        const expected = /^\d{4}-\d{2}-\d{2}$/.test(printed) ? printed : formatSince(pageGenerated);
+        if (printed !== expected) {
+          fails.push({ rule: 'stamp-not-build-date', detail: `${route}: "Last checked ${printed}" but the page carries data-generated-on="${pageGenerated}" (${formatSince(pageGenerated)}). The stamp claims the dates were copied when this page was built, so it can only name the build - print buildStamp(), never a stored harvest date (MS76 F5, S178, D574).` });
+        }
+      }
+
       // R6 - a legend has to describe something the page actually paints.
       if (text.includes('*') && !html.includes(MARKER)) {
         fails.push({ rule: 'legend-names-a-glyph', detail: `${route}: the freshness key says "${text.slice(0, 80)}" but no element on the page carries data-freshness-marker. A key that explains a glyph no card paints is a legend for a symbol the reader cannot find (MS49 ask 4: the operator removed the * from the card and its definition from the footer together). Either paint the marker or delete the sentence that names it.` });
@@ -197,6 +223,10 @@ const NOTE_LIT = 'This page was rebuilt on <span data-generated-on="';
 const FOOTER_KEY_SENTENCE = "Every date on it was copied from the club's schedule when the build ran.";
 const DELETED_LEGEND = "The * beside a date means the club's own schedule is where it came from.";
 const ADDRESS_LIT = '<p class="mt-1 text-body leading-prose text-ink-2 font-body" data-venue-address="8100 Minnetonka Boulevard, Saint Louis Park">8100 Minnetonka Boulevard, Saint Louis Park</p>';
+// The stamp line, read out of the shipped page rather than typed here, so a rewording stops the selftest
+// instead of planting nothing (D265).
+const STAMP_LIT = /Last checked [A-Za-z]{3} \d{1,2}, \d{4}/.exec(readFileSync(pageFile('/dates', DIST), 'utf8'))?.[0];
+if (!STAMP_LIT) { console.error('check:freshness:selftest: no "Last checked <date>" line in the built /dates page - the stamp rule has nothing to measure, so re-read Schedule.astro before planting against it (D265).'); process.exit(1); }
 
 function plant(name, mutator, target = 'index.html') {
   const dir = join(SCRATCH, name);
@@ -252,6 +282,13 @@ const CASES = [
   ['marker-destination-dead', (h) => h.replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3"><a href="#not-here" data-freshness-marker aria-label="How current is this date?">*</a></p>`)],
   // The key is on every page, including the one the build emits flat as `404.html`.
   ['freshness-note-missing', (h) => h.replace(/<p id="data-note"[^>]*>[\s\S]*?<\/p>/, ''), '404.html'],
+  // MS76 (round 6, F5, S178, D574): the stamp names the feed's harvest date instead of the build it sits on.
+  ['stamp-not-build-date', (h) => h.replace(STAMP_LIT, 'Last checked Nov 13, 2026'), 'dates/index.html'],
+  // The same rule in the other direction: a page whose stamp agrees with its key is clean (the control above
+  // proves it on the shipped artifact); this one proves the rule is about the PAIR and not about the words.
+  ['stamp-date-moved-but-handle-moved-too-clean', (h) => h.replace(STAMP_LIT, 'Last checked Jan 9, 2026').replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2026-01-09"'), 'dates/index.html'],
+  // The stamp with no handle anywhere on the page: nothing proves what it is a stamp of.
+  ['stamp-no-handle', (h) => h.replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, ''), 'dates/index.html'],
 ];
 
 let wrong = 0;
