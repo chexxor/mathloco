@@ -8,9 +8,11 @@
  * Two decisions the renderer owns, so no caller can opt out of them (D318, D319, both 2026-11-14):
  *   - a row the grouping supersedes is not emitted (`src/lib/event-groups.mjs`);
  *   - the `DESCRIPTION` is the club's own copy, not the upstream boilerplate (`src/lib/event-description.mjs`).
- * A third is now owned here too (round-5 read B2, q18, D371): the `DESCRIPTION` carries the **window the file
- * itself covers**, computed from the very rows it emits — so no caller, page or gate, can be handed a calendar
- * whose reach sentence disagrees with its `DTSTART`s.
+ * A third is now owned here too (round-5 read B2, q18, **D371**; re-placed by **MS76 G8**, **S185**, **D580**): the
+ * file states the **window it covers**, computed from the very rows it emits — so no caller, page or gate can be
+ * handed a calendar whose reach sentence disagrees with its `DTSTART`s. Where that sentence sits changed: it used
+ * to ride in every `DESCRIPTION`, so a subscriber opening one meeting read a claim about the whole season. It now
+ * rides once, on `X-WR-CALDESC`, at the level the claim is about.
  * A fourth (D429, round-7 review): the `SUMMARY` is the name the **site** owns, produced by the same
  * `publishedName` the page paints its row heading with, so a subscriber's calendar and the Dates page cannot
  * disagree about what kind of meeting a row is; the organizer's own spelling stays in `data/events.json`.
@@ -34,7 +36,7 @@
  */
 
 import { publishableRows, publishedName } from './event-groups.mjs';
-import { feedDescription } from './event-description.mjs';
+import { feedDescription, windowSentence } from './event-description.mjs';
 import { feedWindow, calendarDate } from './event-window.mjs';
 // D398: the `URL` a subscriber clicks through to is the page for this date. The resolver in `src/lib/rsvp.mjs`
 // decides it per date (`feedUrl()`), and the gate that reads the shipped bytes (`scripts/check-ics.mjs`) re-runs
@@ -206,7 +208,10 @@ export const vevent = (row, calendar) => {
   // source said) and is what `check:ics`'s feed-copy rule plants against. The window clause (D371) is computed
   // from `calendar.window`, which `renderCalendar` derives from the rows it emitted, so the sentence a subscriber
   // reads is derived from the same rows the subscriber reads.
-  lines.push(contentLine('DESCRIPTION', null, escapeText(feedDescription(row, calendar.window))));
+  // MS76 G8 (S185, D580): no window clause here. An event body describes the meeting; the season it belongs to
+  // is the file's fact, stated once on `X-WR-CALDESC` below. `scripts/check-ics.mjs`'s `description-season-range`
+  // rule fails any event body that carries a date range anyway.
+  lines.push(contentLine('DESCRIPTION', null, escapeText(feedDescription(row))));
   // D398 (round-6 review, feed/Revise): the URL a subscriber follows has to be the page this site means by
   // "the page for this date", not whichever page a scraper happened to read. `feedUrl()` returns one only when
   // this build holds exactly one open page for the row's date and hour; when it does not, the row's own `url`
@@ -239,6 +244,9 @@ export const renderCalendar = (data) => {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     ...(cal.name ? [contentLine('X-WR-CALNAME', null, escapeText(cal.name))] : []),
+    // D371's answer, once per file instead of once per event (MS76 G8, S185, D580). Derived from the rows this
+    // render emitted, immediately above, so the reach a subscriber reads is the reach the file has.
+    ...(cal.window.count ? [contentLine('X-WR-CALDESC', null, escapeText(windowSentence(cal.window)))] : []),
     // X-WR-* are not in RFC 5545; Google, Apple and Outlook all read them, and without X-WR-TIMEZONE a
     // subscriber that meets the calendar in another zone renders the wall clock in its own.
     contentLine('X-WR-TIMEZONE', null, cal.timezone),

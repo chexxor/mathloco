@@ -534,10 +534,15 @@ const RULES = [
   // D371 (round-5 communication read B2, q18): the reach of the file, **inside** the file. A subscriber who added
   // this feed in November and opened it in December cannot tell how far it reaches or which of its rows already
   // passed; the answer is in the `DTSTART`s and nothing wraps it. The window here is derived from the **published
-  // bytes** — the same rows the subscriber reads, grouping applied, cancellations included — and the rule demands
-  // the generated sentence appear in every `DESCRIPTION`. That direction is the point: the gate does not compare
-  // the sentence against `data`, it compares it against the rows, so a sentence hand-written into the copy, or one
-  // left behind by a harvest that moved a date, fails by name instead of shipping a reach the file does not have.
+  // bytes** — the same rows the subscriber reads, grouping applied, cancellations included.
+  //
+  // **MS76 G8 re-ruled where that sentence sits (S185, D580).** It used to be demanded in *every*
+  // `DESCRIPTION`; the round-6 letter's feed item was exactly that repetition, and the artifact showed it:
+  // 7 `VEVENT`s, 7 copies of "The club's dates run from Nov 7, 2026 through Dec 19, 2026." @measured 2026-12-05
+  // by `grep -c "run from" dist/client/events.ics`. A season is not a property of one meeting, so the reach now
+  // rides once on `X-WR-CALDESC`. What the rule keeps is the direction that matters: it never reads a written
+  // sentence, it derives one from the rows in the file, so a hand-written range or one left behind by a harvest
+  // that moved a date fails by name instead of shipping a reach the file does not have.
   (_data, text) => {
     const out = [];
     const iso = (d) => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`;
@@ -548,22 +553,53 @@ const RULES = [
       })
       .filter(Boolean)
       .sort();
-  // No VEVENT at all is the runway rules' failure, not this one; asserting a window over an empty file would
+    // No VEVENT at all is the runway rules' failure, not this one; asserting a window over an empty file would
     // add a second message for the same defect.
     if (!days.length) return out;
     const sentence = windowSentence({ first: iso(days[0]), last: iso(days[days.length - 1]), count: days.length });
     const want = escapeText(sentence);
+    const caldesc = unfold(text)
+      .split(CRLF)
+      .filter((line) => line.startsWith('X-WR-CALDESC:'))
+      .map((line) => line.slice('X-WR-CALDESC:'.length));
+    const reach = `${plainDate(iso(days[0]))} through ${plainDate(iso(days[days.length - 1]))} across ${days.length} row(s)`;
+    if (!caldesc.length) {
+      out.push({
+        rule: 'calendar-window',
+        detail: `the file carries no X-WR-CALDESC, so nothing in it says how far these rows reach — q18's answer is back to bare DTSTARTs a subscriber has to count (${reach}). renderCalendar() emits the line from the window it derives; if the line is gone the renderer lost it (D371, S185)`,
+      });
+    } else if (caldesc.length > 1) {
+      out.push({ rule: 'calendar-window', detail: `X-WR-CALDESC appears ${caldesc.length} times — one file states its reach once (S185)` });
+    } else if (!caldesc[0].includes(want)) {
+      out.push({
+        rule: 'calendar-window',
+        detail: `X-WR-CALDESC does not match the rows the file publishes. Its own DTSTARTs run ${reach}; the line reads ${JSON.stringify(caldesc[0])}. The sentence is generated from the rows, so a written range is the defect (D371)`,
+      });
+    }
+    return out;
+  },
+
+  // **MS76 G8** (S185, D580), the detector for the defect this round actually reproduced: the calendar's date
+  // range recited inside an event's own body. It is the same class as `feed-meta-commentary` (D399) one word
+  // further in — a fact about the file delivered in a subscriber's calendar on every event — and the reason it
+  // needs its own rule is that the range is *generated*, so deleting the framing left the repetition untouched:
+  // the shipped file said the season seven times. The rule is deliberately shape-based rather than string-based:
+  // it fires on any "run from … through …" range or any bare "N dates" count in a `DESCRIPTION`, whatever the
+  // harvest writes next.
+  (_data, text) => {
+    const out = [];
+    const RANGE = /\bdates run from\b|\brun from [A-Za-z]{3} \d{1,2}, \d{4} through\b|\b\d+ dates\b/i;
     for (const block of eventsOf(text)) {
       const u = unfold(block);
       const uid = propOf(u, 'UID')?.value ?? '(no uid)';
       const desc = propOf(u, 'DESCRIPTION');
-      if (!desc) {
-        out.push({ rule: 'calendar-window', detail: `${uid}: a VEVENT with no DESCRIPTION cannot name the file it belongs to or how far that file reaches (D371)` });
-        continue;
-      }
-      if (!desc.value.includes(want)) {
-        out.push({ rule: 'calendar-window', detail: `${uid}: DESCRIPTION does not name the window these rows carry. The file's own DTSTARTs run ${plainDate(iso(days[0]))} through ${plainDate(iso(days[days.length - 1]))} across ${days.length} row(s); the sentence the renderer generates is ${JSON.stringify(sentence)} (D371: how far the file reaches is printed nowhere, so the answer lives only as bare dates a subscriber has to count)` });
-      }
+      if (!desc) continue;
+      const hit = RANGE.exec(desc.value);
+      if (!hit) continue;
+      out.push({
+        rule: 'description-season-range',
+        detail: `${uid}: the event's own DESCRIPTION carries the file's date range — ${JSON.stringify(hit[0])}. A season is not a property of one meeting; the reach is stated once on X-WR-CALDESC and every event body that repeats it lands in a subscriber's calendar seven times (MS76 G8, S185, D580)`,
+      });
     }
     return out;
   },
@@ -655,21 +691,16 @@ const RULES = [
   (data, text) => {
     const out = [];
     const rowsByUid = new Map((data.events ?? []).map((r) => [String(r.uid ?? ''), r]));
-    // D371: the window clause is part of the generated copy, so the gate compares the whole DESCRIPTION against
-    // the same call the renderer makes — with the window the renderer would have had, derived from the rows the
-    // grouping publishes (not from every snapshot row, which is a different count). A DESCRIPTION that lost the
-    // clause, or kept a stale one, fails here rather than shipping.
-    const wantWindow = feedWindow(publishableRows(data.events ?? []).rows);
+    // D371: the DESCRIPTION is generated copy, so the gate compares the whole thing against the same call the
+    // renderer makes. **MS76 G8** (S185, D580) took the window clause out of it, so there is no window to pass:
+    // the reach lives on `X-WR-CALDESC` and `calendar-window` above is what holds it to the rows.
     for (const block of eventsOf(text)) {
       const u = unfold(block);
       const uid = String(propOf(u, 'UID')?.value ?? '');
       const desc = propOf(u, 'DESCRIPTION');
       if (!desc) continue;
       const row = rowsByUid.get(uid) ?? { uid };
-      // D371: the window clause is part of the generated copy, so the gate compares the whole DESCRIPTION against
-      // the same call the renderer makes — with the window the renderer would have had, derived from the snapshot.
-      // A DESCRIPTION that lost the clause, or kept a stale one, fails here rather than shipping.
-      const want = escapeText(feedDescription(row, wantWindow));
+      const want = escapeText(feedDescription(row));
       if (desc.value !== want) {
         out.push({ rule: 'feed-copy', detail: `${uid}: DESCRIPTION is not the copy src/lib/event-description.mjs generates — the feed proxies upstream boilerplate (D319)` });
       }
@@ -727,6 +758,10 @@ const report = (data) => {
     lines.push(`${dropped.length} row(s) superseded by the grouping (D318): ${dropped.map((d) => `${d.uid} (${d.reason})`).join('; ')} — they stay in data/events.json and are never published`);
   }
   const daysTo = (row) => daysBetween(today, String(row.start).slice(0, 10));
+  // The reach the file states about itself, printed on a green run too (D118): after MS76 G8 (S185, D580) that
+  // claim is one line at the file level, and a reader should not have to open the gate to find what it says.
+  const reach = feedWindow(publishableRows(data.events ?? []).rows);
+  if (reach.count) lines.push(`reach: X-WR-CALDESC states ${windowSentence(reach)} — derived from the ${reach.count} row(s) this render emits (D371, S185)`);
   // D471: the stamp age is what `stale-snapshot` fails, so the number it fails on is printed on a green run too —
   // the same reason the runway line is here (D118: a reader should not have to open the gate to find the margin).
   const stamp = String(data.source?.fetchedAt ?? '');
@@ -743,7 +778,7 @@ const report = (data) => {
   const soon = upcoming.filter((e) => e.timeConfirmed !== true && daysTo(e) <= 7);
   if (soon.length) lines.push(`${soon.length} row(s) within 7 days still have no confirmed hour — the feed publishes the DATE and the page says "time not set"`);
   if (runway > RUNWAY_DAYS && runway <= RUNWAY_WARN_DAYS) lines.push(`${runway} days of runway — inside the ${RUNWAY_WARN_DAYS}-day warning band: worth a word to the organizer before this becomes the stale-schedule failure (M6)`);
-  if (hatch != null) lines.push(`hatch present: stalenessOkUntil ${hatch} (it only matters below ${RUNWAY_DAYS} days, and it expires on its own)`);
+  if (hatch != null) lines.push(`hatch present: stalenessOkUntil ${hatch} — since D471 it covers both the runway rule and the age of the harvest stamp, and it expires on its own date`);
   return lines;
 };
 
@@ -823,17 +858,17 @@ if (IS_MAIN && selftest) {
     // landed rather than the rule merely going quiet (D471(d)). The stamp is moved on the file and on every row
     // together, because `MH-FR-023` demands one instant per file and a planting that breaks two rules at once
     // measures neither.
-    { name: 'a-harvest-stamp-older-than-the-runway', data: (d) => { const old = `${dayShift(-(RUNWAY_DAYS + 3))}T00:00:00Z`; d.source.fetchedAt = old; for (const e of d.events) e.source.fetchedAt = old; return d; }, rule: 'stale-snapshot' },
+    { name: 'a-harvest-stamp-older-than-the-runway', data: (d) => { const old = `${dayShift(-(RUNWAY_DAYS + 3))}T00:00:00Z`; d.source.fetchedAt = old; for (const e of d.events) e.source.fetchedAt = old; delete d.stalenessOkUntil; return d; }, rule: 'stale-snapshot' },
     { name: 'an-old-stamp-with-an-expired-hatch', data: (d) => { const old = `${dayShift(-(RUNWAY_DAYS + 3))}T00:00:00Z`; d.source.fetchedAt = old; for (const e of d.events) e.source.fetchedAt = old; d.stalenessOkUntil = dayShift(-1); return d; }, rule: 'stale-snapshot' },
-    { name: 'a-carried-finished-row-is-legal', clean: true, data: (d) => { moveRow(d.events.find((e) => String(e.status ?? 'CONFIRMED').toUpperCase() !== 'CANCELLED'), dayShift(-4)); return d; }, rule: 'stale-snapshot' },
+    { name: 'a-carried-finished-row-is-legal', clean: true, data: (d) => { const fresh = `${dayShift(-3)}T00:00:00Z`; d.source.fetchedAt = fresh; for (const e of d.events) e.source.fetchedAt = fresh; delete d.stalenessOkUntil; moveRow(d.events.find((e) => String(e.status ?? 'CONFIRMED').toUpperCase() !== 'CANCELLED'), dayShift(-4)); return d; }, rule: 'stale-snapshot' },
     { name: 'an-old-stamp-with-a-live-hatch', clean: true, data: (d) => { const old = `${dayShift(-(RUNWAY_DAYS + 3))}T00:00:00Z`; d.source.fetchedAt = old; for (const e of d.events) e.source.fetchedAt = old; d.stalenessOkUntil = dayShift(7); return d; }, rule: 'stale-snapshot' },
     // The window's edge, pinned from both sides. Found by experiment, not by reading: inverting `age <= RUNWAY_DAYS`
     // to `age < RUNWAY_DAYS` left all 50 plantings green @measured 2026-11-23 by mutating the rule and re-running
     // `--selftest` — a one-day drift in the only freshness number this repository has was invisible. So the pair:
     // a stamp at exactly the window stays silent, and one day past it fires by name. With the pair in place the
     // same mutation fails as `a-stamp-at-exactly-the-window` and the selftest prints 1 undetected.
-    { name: 'a-stamp-at-exactly-the-window', clean: true, data: (d) => { const at = `${dayShift(-RUNWAY_DAYS)}T00:00:00Z`; d.source.fetchedAt = at; for (const e of d.events) e.source.fetchedAt = at; return d; }, rule: 'stale-snapshot' },
-    { name: 'a-stamp-one-day-past-the-window', data: (d) => { const at = `${dayShift(-(RUNWAY_DAYS + 1))}T00:00:00Z`; d.source.fetchedAt = at; for (const e of d.events) e.source.fetchedAt = at; return d; }, rule: 'stale-snapshot' },
+    { name: 'a-stamp-at-exactly-the-window', clean: true, data: (d) => { const at = `${dayShift(-RUNWAY_DAYS)}T00:00:00Z`; d.source.fetchedAt = at; for (const e of d.events) e.source.fetchedAt = at; delete d.stalenessOkUntil; return d; }, rule: 'stale-snapshot' },
+    { name: 'a-stamp-one-day-past-the-window', data: (d) => { const at = `${dayShift(-(RUNWAY_DAYS + 1))}T00:00:00Z`; d.source.fetchedAt = at; for (const e of d.events) e.source.fetchedAt = at; delete d.stalenessOkUntil; return d; }, rule: 'stale-snapshot' },
     // D371. The class is a reach sentence that does not match the rows — what a hand-written window looks like
     // the first harvest after it moves a date. The swap is done on the **unfolded logical line** and the line is
     // re-folded through the renderer's own `contentLine`, so the planting plants the window defect and nothing
@@ -842,10 +877,29 @@ if (IS_MAIN && selftest) {
         const good = escapeText(windowSentence(feedWindow(publishableRows(snapshot.events).rows)));
         const stale = escapeText(windowSentence({ first: '2026-11-01', last: '2026-12-01', count: 6 }));
       return unfold(String(t).replace(/\r\n$/, '')).split(CRLF).map((line) => {
-        if (!line.startsWith('DESCRIPTION:')) return line;
-        return contentLine('DESCRIPTION', null, line.slice('DESCRIPTION:'.length).replace(good, stale));
+        if (!line.startsWith('X-WR-CALDESC:')) return line;
+        return contentLine('X-WR-CALDESC', null, line.slice('X-WR-CALDESC:'.length).replace(good, stale));
       }).join(CRLF) + CRLF;
       }, rule: 'calendar-window' },
+    // The other two ways the file loses its reach: the line is gone, and the line is doubled. Both were
+    // plantable only after MS76 G8 moved the sentence to the file level (S185, D580).
+    { name: 'the-file-states-no-reach', text: (t) => t.replace(/^X-WR-CALDESC:[^\r]*(?:\r\n [^\r]*)*\r\n/m, ''), rule: 'calendar-window' },
+    { name: 'the-reach-stated-then-doubled', text: (t) => t.replace(/^(X-WR-CALDESC:[^\r]*)\r\n/m, '$1\r\n$1\r\n'), rule: 'calendar-window' },
+    { name: 'the-reach-sits-on-the-file-line', clean: true, rule: 'calendar-window' },
+    // MS76 G8's own defect: the season inside an event body. One row gets the sentence; the clean control is the
+    // shipped file, where the range appears once and not in any event.
+    {
+      name: 'an-event-body-recites-the-season',
+      text: (t) => {
+        const sentence = escapeText(windowSentence(feedWindow(publishableRows(snapshot.events).rows)));
+        return unfold(String(t).replace(/\r\n$/, '')).split(CRLF).map((line) => {
+          if (!line.startsWith('DESCRIPTION:')) return line;
+          return contentLine('DESCRIPTION', null, `${line.slice('DESCRIPTION:'.length)} ${sentence}`);
+        }).join(CRLF) + CRLF;
+      },
+      rule: 'description-season-range',
+    },
+    { name: 'the-description-names-the-meeting-only', clean: true, rule: 'description-season-range' },
     { name: 'a-stale-superseded-log', data: (d) => { d.superseded = [{ uid: 'ghost-row', group: '2026-11-21|angel|social', reason: 'dropped last week' }]; return d; }, rule: 'superseded-log' },
     { name: 'the-grouping-is-silent-on-the-shipped-snapshot', clean: true, rule: 'grouping' },
     { name: 'the-log-matches-the-live-decision', clean: true, data: (d) => { d.superseded = publishableRows(d.events).dropped; return d; }, rule: 'superseded-log' },
@@ -879,15 +933,21 @@ if (IS_MAIN && selftest) {
     { name: 'artifact-drift', text: (t) => `${t}BEGIN:VEVENT\r\nUID:ghost\r\nEND:VEVENT\r\n`, rule: 'envelope' },
     // The runway gate (A8, D188). Each of these is a way a published calendar goes quietly stale; the last is
     // an assertion of SILENCE, because a hatch that never works is as wrong as a gate that never fires.
-    { name: 'snapshot-holds-nothing-upcoming', data: (d) => { for (const e of d.events) moveRow(e, dayShift(-30)); return d; }, rule: 'runway' },
-    { name: 'runway-beyond-N', data: (d) => { for (const e of d.events) moveRow(e, dayShift(40)); return d; }, rule: 'runway' },
-    { name: 'cancelled-rows-are-not-runway', data: (d) => { for (const e of d.events) { moveRow(e, dayShift(3)); e.status = 'CANCELLED'; } return d; }, rule: 'runway' },
+    // The hatch is live in the shipped snapshot now (MS76 G8, **D580**), so every planting that expects the
+    // runway or the stamp-age rule to fire deletes it first — otherwise the hatch silences the rule and the
+    // planting measures nothing while printing "ok".
+    { name: 'snapshot-holds-nothing-upcoming', data: (d) => { for (const e of d.events) moveRow(e, dayShift(-30)); delete d.stalenessOkUntil; return d; }, rule: 'runway' },
+    { name: 'runway-beyond-N', data: (d) => { for (const e of d.events) moveRow(e, dayShift(40)); delete d.stalenessOkUntil; return d; }, rule: 'runway' },
+    { name: 'cancelled-rows-are-not-runway', data: (d) => { for (const e of d.events) { moveRow(e, dayShift(3)); e.status = 'CANCELLED'; } delete d.stalenessOkUntil; return d; }, rule: 'runway' },
     { name: 'hatch-expired', data: (d) => { for (const e of d.events) moveRow(e, dayShift(-30)); d.stalenessOkUntil = dayShift(-1); return d; }, rule: 'runway' },
     { name: 'hatch-not-a-date', data: (d) => { for (const e of d.events) moveRow(e, dayShift(40)); d.stalenessOkUntil = 'next month or so'; return d; }, rule: 'runway' },
     { name: 'hatch-name-typo', data: (d) => { d.staleOkUntil = dayShift(30); return d; }, rule: 'snapshot-keys' },
     // The one clean assertion: a live hatch on a stale snapshot must NOT fail. Planted like the others so the
     // selftest proves both directions of the escape hatch.
     { name: 'live-hatch-on-a-stale-snapshot', clean: true, data: (d) => { for (const e of d.events) moveRow(e, dayShift(-30)); d.stalenessOkUntil = dayShift(7); return d; }, rule: 'runway' },
+    // A hatch granted while the calendar is healthy is the other half of the same assertion: the hatch is a
+    // dated grant, not a permanent exemption (MS76 G8, D580 sets the first one in the shipped file).
+    { name: 'a-hatch-granted-while-the-runway-is-fine', clean: true, data: (d) => { d.stalenessOkUntil = dayShift(30); return d; }, rule: 'runway' },
     // D398 and D399 (round-6 review, feed): the two new rules. `feed-url-shape` plants the defect the review
     // found — the feed pointing at a page the club never mentions — by rewriting the URL line to a page this
     // build holds no record of, folded through the renderer's own contentLine so the planting is a legal line
@@ -912,19 +972,19 @@ if (IS_MAIN && selftest) {
     },
     { name: 'the-url-dropped-from-a-row-with-a-page', text: (t) => t.replace(/^URL:[^\r]*(?:\r\n [^\r]*)*/gm, ''), rule: 'feed-url-shape' },
     { name: 'the-feed-url-is-the-club-s-own-page', clean: true, rule: 'feed-url-shape' },
-    // D399: the framing, not the fact. The sentence is swapped on the **unfolded** logical line and re-folded
-    // through contentLine, the same move `the-window-sentence-lags-the-rows` uses — a naive replace over wire
-    // bytes would miss, because the renderer wrapped the sentence across content lines.
+    // D399: the framing, not the fact. **MS76 G8** (S185, D580) moved the generated range to the file level, so
+    // this planting now writes the meta-commentary into an event body rather than editing a sentence that is no
+    // longer there — re-folded through contentLine, the same move `an-event-body-recites-the-season` uses, so the
+    // planted line is legal and only the copy changed.
     {
       name: 'the-description-talks-about-the-file',
       text: (t) => {
-        const good = escapeText(windowSentence(feedWindow(publishableRows(snapshot.events).rows)));
-        const framed = good.replace('The club\u2019s dates run from', 'The calendar file carries the club\u2019s 7 dates from');
+        const note = escapeText('This page was written for the club\u2019s website.');
         return unfold(String(t).replace(/\r\n$/, ''))
           .split(CRLF)
           .map((line) => {
             if (!line.startsWith('DESCRIPTION:')) return line;
-            return contentLine('DESCRIPTION', null, line.slice('DESCRIPTION:'.length).replace(good, framed));
+            return contentLine('DESCRIPTION', null, `${line.slice('DESCRIPTION:'.length)} ${note}`);
           })
           .join(CRLF) + CRLF;
       },

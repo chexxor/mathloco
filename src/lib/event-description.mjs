@@ -13,10 +13,14 @@
  * normalizes; it does not proxy" — failing in the direction that costs a subscriber a wrong expectation of a
  * meeting they are about to walk into.
  *
- * The rule the copy obeys, from the 2026-11-14 read (§7 D2): **two sentences, then the window clause, then the
- * chat link.** The window clause (round-5 read B2, q18, D371) is not authored here at all — it is generated from
- * the file's own `DTSTART`s by `windowSentence` — because a date written into a sentence is a claim that expires
- * with the next harvest, which is the half of "the publisher normalizes" that no prose rule can enforce.
+ * The rule the copy obeys, from the 2026-11-14 read (§7 D2), as re-ruled by **MS76 G8** (**S185**, **D580**):
+ * **two sentences, then the chat link.** The window clause (round-5 read B2, q18, **D371**) is still generated
+ * from the file's own `DTSTART`s by `windowSentence` — a date written into a sentence is a claim that expires with
+ * the next harvest, which is the half of "the publisher normalizes" that no prose rule can enforce — but it is no
+ * longer part of an event's body. Seven events, seven copies of a sentence about the season, was round 6's
+ * `events.ics` item: the reach is a fact about the file, so `src/lib/ics.mjs` prints it once on `X-WR-CALDESC`.
+ * `check:ics`'s `calendar-window` rule holds the file to it and its `description-season-range` rule fails any
+ * event body that carries a range anyway.
  *
  * Every
  * sentence is taken from copy this repo already carries a source for (the hero lede, `src/config.json`'s
@@ -115,9 +119,11 @@ export const descriptionKind = (row) => {
  * have already passed?") by naming the **first** date: a file that says it starts before today, and that marks
  * those rows cancelled, has told a subscriber which of its rows are past (D370's retirement pair).
  *
- * It is deliberately one sentence, used in the file and in `/schedule`'s lede, rather than two: the page and the
- * file would otherwise carry the same window twice in different words, and `check:content` would then need a
- * signature for a pair that is only deliberate because it is the same generated string.
+ * It is one sentence, printed **once**, at the level the claim is about (**S185**). It used to sit in every
+ * event's `DESCRIPTION` and in `/schedule`'s lede: **D431** took it off the page because the stated range
+ * disagreed with the rows the page was allowed to show, and **MS76 G8** took it out of the events because a season
+ * is not a property of one meeting. `check:ics`'s `calendar-window` rule now holds the `X-WR-CALDESC` line to it
+ * and `description-season-range` fails any event body that carries a range.
  *
  * Round-6 communication review, `/dates`/Remove and feed/Remove (D399): what is deleted is the **framing and
  * the count**, not the fact. "The calendar file carries the club's 7 dates from…" is this site talking about
@@ -134,15 +140,15 @@ export const windowSentence = (window) => {
 };
 
 /**
- * The text a `VEVENT`'s DESCRIPTION carries: two sentences for the meeting's kind — with the meeting's own
- * city filled into the slot D429 opened — then the window the file carries, then the chat link. `window` is
- * required, not defaulted — a DESCRIPTION that silently loses the window clause is the defect `check:ics`'s
- * `calendar-window` rule exists to catch, and a default would hide exactly the drift that rule is written to
- * fail on.
+ * The text a `VEVENT`'s DESCRIPTION carries: two sentences for the meeting's kind — with the meeting's own city
+ * filled into the slot D429 opened — then the chat link. Nothing else: **MS76 G8** (**S185**, **D580**) took the
+ * window clause out, because a range of dates is a fact about the file, not about the meeting, and seven events
+ * each reciting the season is the defect the round-6 letter named. There is no `window` parameter to forget to
+ * pass: the renderer states the reach once on `X-WR-CALDESC`, and `check:ics`'s `description-season-range` rule
+ * fails a body that carries one.
  */
-export const feedDescription = (row, window) => {
+export const feedDescription = (row) => {
   const template = DESCRIPTIONS[descriptionKind(row)] ?? DESCRIPTIONS.general;
-  const clause = windowSentence(window);
   const sentences = template.sentences.map((s) => s.replace('{city}', rowCity(row)));
-  return [sentences.join(' '), clause, CHAT_LINE].filter((s) => s).join(' ');
+  return [sentences.join(' '), CHAT_LINE].join(' ');
 };
