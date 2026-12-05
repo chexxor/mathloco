@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-05T10:13:10.279Z",
+  "measuredAt": "2026-12-05T10:45:30.726Z",
   "command": "node design/plate-ratio.mjs",
   "artifact": "/home/chexxor/Git/mathloco/dist/client",
   "routes": [
