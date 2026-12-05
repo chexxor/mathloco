@@ -13,9 +13,9 @@
 // for utility writes, check:design audits design/ artifacts, and check:render measures pages in a browser
 // that never renders a favicon.
 //
-// TEN rules, in TWO halves, and the split is the point (D498, S117): a tab glyph is a DOCUMENT and a COLOURING,
+// ELEVEN rules, in TWO halves, and the split is the point (D498, S117): a tab glyph is a DOCUMENT and a COLOURING,
 // and the two halves are policed by different instruments because only one of them can draw it.
-//   THE DOCUMENT HALF — rules 1, 6, 7, 8, 9, 10 — is `tabFindings` in design/logo-tab.mjs, the instrument that
+//   THE DOCUMENT HALF — rules 1, 6, 7, 8, 9, 10, 11 — is `tabFindings` in design/logo-tab.mjs, the instrument that
 //   generates the artifact. It asks a renderer whether the document parses; forbids a comment XML 1.0 §7.4
 //   forbids; demands a provenance line naming the row, ground and weight it was generated from; REGENERATES the
 //   artifact from the logo table and compares the octets; counts the shapes the table declares (7 stroked, 1
@@ -23,7 +23,9 @@
 //   render gate states, measured in S112); counts the pixels that actually reach the declared ink byte
 //   (TAB_FULL_PIXEL_MIN = 1); and — since **D547** — refuses a dashed line in a document that names an operator
 //   pick, because the far half of the equator is the half the sphere hides and a shipped mark draws the equator
-//   once, unbroken.
+//   once, unbroken. Rule **11**, added by **D572**, pins WHICH plate a shipped pick may sit on: regeneration is
+//   checked against the ground the artifact CLAIMS, so without this rule the tab could drift back to the ink
+//   plate and every other rule would still print PASS.
 //   THE COLOUR HALF — rules 2, 3, 4, 5 — is this file:
 //     2. every colour literal in the SVG paints one of the @theme tokens, matching the bytes that token renders as;
 //     3. ONE PLATE, MANY LINES. Exactly one rect covering the whole frame declares the ground, every other paint
@@ -285,7 +287,7 @@ if (process.argv.includes('--selftest')) {
     // CONTROLS. The shipped glyph, and artifacts the instrument itself generated: the pair framing (T1) and
     // the ratified row C (T9) on BOTH grounds. T9 is the control that proves the re-derived rule admits the
     // colouring the old count cap refused.
-    ['shipped tab passes (the generated T1 sphere)', SVG, []],
+    ['shipped tab passes (public/favicon.svg: row Q5 on the ratified paper plate)', SVG, []],
     ['control: generated T1/paper (the pair, 1.5 device px at 16)', put('t1-paper.svg', emit('T1', 'paper')), []],
     ['control: generated T1/ink (the shipped drawing, rebuilt in a temp file)', put('t1-ink.svg', base), []],
     ['control: generated T9/paper (row C, six paints — the re-derived rule admits it)', put('t9-paper.svg', emit('T9', 'paper')), []],
@@ -294,7 +296,11 @@ if (process.argv.includes('--selftest')) {
     // table no longer names for an ink plate: the sphere body is `gold-on-ink`, and `band-text` is text, not a
     // line. The case stays in the set as a planting, because rule 3 is exactly what has to say so.
     ['a mark painted in a colour the logo no longer names as a line (T8: every line `band-text` on ink, D546)', put('t8-ink.svg', emit('T8', 'ink')), ['not a line the logo names']],
-    ['a shipped pick that still draws the far equator arc in dashes (the defect D547 removes)', put('shippeddash.svg', emitArtifact(tabRow('T1'), 'ink', 'T1 (Operator ToDo 36)', 'D498')), ['dashed line(s)']],
+    // Both plantings below are emitted on the RATIFIED ground (paper) so that each names exactly one defect:
+    // emitted on ink they would also trip rule 11, and a case that fails for two reasons cannot show that the
+    // rule it is planting is the reason it failed.
+    ['a shipped pick that still draws the far equator arc in dashes (the defect D547 removes)', put('shippeddash.svg', emitArtifact(tabRow('T1'), 'paper', 'T1 (Operator ToDo 36)', 'D498')), ['dashed line(s)']],
+    ['a shipped pick regenerated on the plate the ruling does not allow (the ink ground, refused since D572)', put('wrongplate.svg', emitArtifact(tabRow('Q5'), 'ink', 'Q5 (operator letter 2026-12-02: the gold sphere body, the hidden far arc not drawn)', 'D547')), ['the ratified tab ground is paper']],
     // Rule 5's control IS row C. A hand-typed fixture cannot be a clean control once rule 8 demands
     // regeneration, so the "a join-path hue may name a LINE" case is not built here: T9 (the ratified colouring,
     // D483) names two reserved join-path hues as line colours on both grounds, and it passes above. @measured
@@ -342,7 +348,7 @@ const svg = readFileSync(target, 'utf8');
 const paints = paintLiterals(svg);
 console.log(`${target}: paints ${paints.join(' / ') || 'nothing'}; ${Object.keys(themeTokens()).length} colour tokens in ${THEME}`);
 if (!findings.length) {
-  console.log('PASS: the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo\'s own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, and carries no dashed line in a document that names an operator pick (ten rules in two halves: document 1/6/7/8/9/10 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547)');
+  console.log('PASS: the document parses, carries provenance naming its row/ground/weight, regenerates from design/logo-tab.mjs byte for byte, paints the shapes the logo table declares, uses only @theme tokens, sits on ONE plate, draws only lines the logo\'s own table names for that plate, holds every line at the 3.0 graphic bar (4.5 for a one-line mark), never makes a reserved join-path hue the ground, has bytes at the 16px slot, carries no dashed line in a document that names an operator pick, and sits on the plate the ratified ground names (eleven rules in two halves: document 1/6/7/8/9/10/11 delegated to design/logo-tab.mjs, colour 2/3/4/5 here — D485 + D494 + D498 + D547 + D572)');
   process.exit(0);
 }
 findings.forEach((f) => console.log(`FAIL: ${f}`));

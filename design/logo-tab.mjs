@@ -688,6 +688,19 @@ export async function browserFixture(svg, want) {
 // operator chose> and --ruling <the D### that records it>. A scratch path needs neither, because a specimen is
 // not a ship. The guard is a function so the selftest can plant the refusal without touching the shipped file.
 export const SHIPPED_TAB = 'public/favicon.svg';
+
+// Rule 11 (D572): THE PLATE IS A RULING, NOT THE EMITTER'S DEFAULT.
+// `--ground` is a flag, so a regeneration that quietly returns to the other plate still matches its OWN
+// provenance line byte for byte: rule 8 checks the artifact against the row and ground it claims, and a claim
+// is not a ruling. The shape was picked under D547; the surface it sits on was picked by the operator's
+// letter of 2026-12-04 ("Make the favicon not have a black background"). Two decisions, one instrument,
+// so the instrument names the plate the shipped mark is allowed to wear. A specimen - a document whose
+// provenance names no operator pick - is not held to it, because a pricing round measures both grounds.
+// Measured on the artifact this pins: gold #c08000 against paper #faf6ec = 3.07 (the 3.0 graphic bar, D101);
+// ink #17130c against paper = 17.15; 173 of the 256 pixels of the 16px slot differ from the plate and 42 reach
+// a declared ink byte @measured 2026-12-05 by `npm run tab:measure -- public/favicon.svg --widths 16,32,48,64`.
+export const SHIPPED_GROUND = { ground: 'paper', ruling: 'D572' };
+
 export function shipGuard(outPath, pick, ruling) {
   if (path.resolve(outPath) !== path.resolve(SHIPPED_TAB)) return null;
   if (!pick || !ruling) {
@@ -785,7 +798,11 @@ function provenanceColourNote(row) {
 }
 
 export function provenanceComment(row, ground, w, pick, ruling) {
-  const s = `logo-tab artifact: row ${row.id} (${row.frame} framing, ${row.colours} colour plan), ground ${ground}, weight k=${w.k} (thinnest stroke ${w.swMin} device px at ${w.at}px), drawn from src/lib/logo.mjs by design/logo-tab.mjs${pick && ruling ? `, operator pick ${pick} under ruling ${ruling}` : ', specimen only: no operator pick yet'}${provenanceColourNote(row)}`;
+  // `swMin` is in VIEWBOX units (min stroke x k), not device px: the shipped mark's 11.01u ring lands at 1.50
+  // device px in the 16px slot @measured 2026-12-05 by `npm run tab:measure -- public/favicon.svg --widths 16`.
+  // The line used to print "thinnest stroke 11.01 device px at 16px", which the instrument's own pixel counter
+  // contradicts by a factor of 7.4 - a provenance line that states a number its artifact does not have.
+  const s = `logo-tab artifact: row ${row.id} (${row.frame} framing, ${row.colours} colour plan), ground ${ground}, weight k=${w.k} (thinnest stroke ${w.swMin}u = ${(w.swMin * w.scale).toFixed(2)} device px at ${w.at}px), drawn from src/lib/logo.mjs by design/logo-tab.mjs${pick && ruling ? `, operator pick ${pick} under ruling ${ruling}` : ', specimen only: no operator pick yet'}${provenanceColourNote(row)}`;
   if (s.includes('--')) throw new Error(`logo-tab: the provenance comment would contain a double hyphen, which XML 1.0 §7.4 forbids inside a comment (the defect D485 found in the shipped tab): "${s}"`);
   return `<!-- ${s} -->`;
 }
@@ -977,6 +994,11 @@ export async function tabFindings(svgPath) {
       const dashed = [...svg.matchAll(/stroke-dasharray="([^"]+)"/g)].map((m) => m[1]);
       if (dashed.length)
         findings.push(`${svgPath} is a shipped operator pick and paints ${dashed.length} dashed line(s) (${dashed.map((d) => `"${d}"`).join(', ')}) — the far half of the equator is the half the sphere hides from the viewer, and a shipped 16px glyph carries one unbroken equator (rule 10, D547)`);
+      // 11. the plate the ruling names. `ground` is a CLI default (`paper`), so without this rule the shipped
+      //     tab could drift back to the ink plate and every rule above would still print PASS, because rule 8
+      //     compares the artifact with the ground the artifact itself claims (D572).
+      if (prov.ground !== SHIPPED_GROUND.ground)
+        findings.push(`${svgPath} is a shipped operator pick sitting on a ${prov.ground} plate; the ratified tab ground is ${SHIPPED_GROUND.ground} (${SHIPPED_GROUND.ruling}) — the plate is a ruling, not the emitter's default, and a mark regenerated on the other one is a different artifact (rule 11, D572)`);
     }
     let row;
     try { row = tabRow(prov.row); } catch (e) { findings.push(e.message); }
@@ -1011,6 +1033,11 @@ export async function tabFindings(svgPath) {
 
 // Read the artifact as a browser sees it: rasterized at the tab sizes, with the line widths the document's own
 // stroke literals land at, and the ink counted in device pixels.
+// CHROME_REFS are reference surfaces, NEVER painted by anything in this repo: the two ends of the range a
+// browser's own tab strip occupies. `tab:measure` prints every paint literal in the mark against them so the
+// question a ground ruling turns on - does the mark still read when its plate disappears into the chrome -
+// has a re-takable number instead of a remembered one (D572).
+export const CHROME_REFS = { light: '#ffffff', dark: '#1f1f1f' };
 export async function measureArtifact(svgPath, widths = [16, 32, 48, 64]) {
   const svg = stripComments(readFileSync(svgPath, 'utf8'));
   const vb = (svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)"/) || []).slice(1).map(Number);
@@ -1107,6 +1134,8 @@ export async function main(argv = process.argv.slice(2)) {
     const m = await measureArtifact(p, widths);
     console.log(`${m.path}: plate ${m.frame.w}x${m.frame.h}u, paints ${m.paints.join(' / ')}, ground ${m.ground}`);
     console.log(`  pair contrast: ${m.pairContrast.map((c) => `${c.ink} vs ground = ${c.vsGround}`).join(', ') || 'single colour'}`);
+    for (const p of m.paints)
+      console.log(`  chrome read: ${p} against a light tab strip (${CHROME_REFS.light}) = ${+contrastRGB(hex2rgb(p), hex2rgb(CHROME_REFS.light)).toFixed(2)}, against a dark one (${CHROME_REFS.dark}) = ${+contrastRGB(hex2rgb(p), hex2rgb(CHROME_REFS.dark)).toFixed(2)}`);
     for (const r of m.rows) {
     console.log(`  @${r.width}px  scale ${r.scale}u/px  stroke ${r.strokeMinPx ?? 'none (no stroked shape)'}-${r.strokeMaxPx ?? ''} device px  any ${r.anyPx} px  at3 ${r.at3Px} px  full ${r.fullPx} px  coverage ${r.coveragePct}%  max contrast ${r.maxContrast}`);
     // `null < 1.0` is true in JS, so a document with no stroked shape at all (the shipped summand is a FILL) would
@@ -1164,6 +1193,10 @@ async function selftest() {
   // The D485 planting is the exact string the shipped tab carried: a token name written with its `--` prefix.
   add2('a comment carrying a token name (D485)', cPaper.body + '\n<!-- rx 6 is --radius-control -->\n', ['double hyphen']);
   add2('the meeting point deleted by hand', cPaper.body.replace(/<circle cx="[\d.]+" cy="[\d.]+" r="[\d.]+" fill="#[0-9a-f]{6}" stroke="none"\/>/, ''), ['filled shape', 'does not regenerate']);
+  // Rule 11 (D572): the plate is a ruling, so a regenerated artifact wearing the other one is a defect the
+  // instrument has to name. Emitted WITH a pick (a specimen is not held to the rule) and with no dash, so the
+  // only finding is the ground.
+  add2('a shipped pick on the plate the ruling does not allow (ink, refused by rule 11 since D572)', emitArtifact(tabRow('Q5'), 'ink', 'Q5 (operator letter 2026-12-02: the gold sphere body, the hidden far arc not drawn)', 'D547'), ['the ratified tab ground is paper']);
   // The legibility plantings are not mutations: they are the instrument's own output for rows that cannot be
   // read at 16 device px. Naming them as cases is what turns "T2 is lighter" into a gate finding, and it is
   // the price the operator is choosing between (ToDo 36): a lighter glyph is a glyph with no bytes.
