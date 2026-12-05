@@ -66,6 +66,9 @@ const FILES = [
   // a price, a gate and a decider, the same shape as D416's round docs.
   'docs/calendar-degradation-demo-2026-12-02.md',
   'docs/nycresistor-practices-2026-12-03.md',
+  // MS76 (2026-12-05, S177–S189): the round-6 register is a defect table and a gate table - a row that loses a
+  // cell loses the detector assigned to a defect, which is the entire content of the document.
+  'docs/render-truth-round-6-2026-12-05.md',
 ];
 
 // A hardcoded list is honest exactly as long as someone remembers to edit it - and the day it is forgotten,
