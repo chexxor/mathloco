@@ -2,8 +2,14 @@
 // check:alt — every picture the build ships has an alt that says what it shows, and its source is written
 // where a visitor can read it.
 //
-//   npm run check:alt              # over the built dist/client
+//   npm run check:alt              # over every route the artifact serves
 //   npm run check:alt:selftest     # plant each defect, require each to FAIL, with clean controls
+//
+// The denominator (MS76 class, **S192**, **D587**): `servedRoutes()` through `pageFile()`, not a walk of
+// `dist/client`. Every `<img>` on this site sits on `/` or `/dates`, both of which are `prerender = false`
+// (ADR-0012) and therefore have no file in the artifact, so the walk found **4 pages and 0 images**
+// @measured 2026-12-05 by `npm run check:alt` - a gate counting alts on no alt-bearing page is green by
+// construction (**D265**), not green by checking.
 //
 // Why this gate exists (2026-11-14, MS04 read, D312). `PhotoSlot.astro` already refuses to build a picture
 // with no alt, and D170 rules that alt text is quoted from the picture's own page rather than invented. What
@@ -31,9 +37,10 @@
 //                                 alt and there is no <figcaption> after the image. Move it into the caption.
 //   FAIL  img-no-intrinsic-size   an <img> with no width and height attributes - the layout shift Astro's
 //                                 asset pipeline prevents and a hand-written tag does not.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { servedRoutes, emittedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -119,6 +126,25 @@ export const altFindings = (pages) => {
   return { fails, alts, decorative };
 };
 
+
+/** Every served page of an artifact: the files the build emitted plus the routes the Worker renders at
+ *  request time (ADR-0012). A served route with no readable page is reported, not skipped: a gate that
+ *  audits "every page" and audits four of six is green by not looking (S192, D587). */
+const artifactPages = (dist) => {
+  const routes = servedRoutes(dist);
+  if (!routes.length) return { pages: [], missing: [], routes: 0, rendered: [], images: 0 };
+  const pages = [];
+  const missing = [];
+  for (const route of routes) {
+    const f = pageFile(route, dist);
+    if (!f) { missing.push(route); continue; }
+    pages.push({ route, html: readFileSync(f, 'utf8') });
+  }
+  const emitted = new Set(emittedRoutes(dist));
+  for (const p of pages) p.rendered = !emitted.has(p.route);
+  return { pages, missing, routes: routes.length, rendered: pages.filter((p) => p.rendered).map((p) => p.route), images: pages.reduce((n, p) => n + (p.html.match(IMG) ?? []).length, 0) };
+};
+
 if (selftest) {
   const img = (alt) => `<figure><img src="/x.png" width="698" height="350" alt="${alt}"></figure>`;
   const cases = [
@@ -145,7 +171,47 @@ if (selftest) {
     if (!ok) bad++;
     console.log(`${ok ? 'ok   caught' : 'FAIL missed'}  ${c.name.padEnd(58)} ${got.join(',') || 'nothing'}${miss.length ? ` — missing: ${miss.join(',')}` : ''}${extra.length ? ` — unexpected: ${extra.join(',')}` : ''}`);
   }
-  console.log(`\ncheck:alt selftest — ${cases.length} cases, ${bad} wrong`);
+  // The denominator itself, proved rather than asserted (S192, D587). Without the artifact these cases
+  // cannot run, so a selftest with no build exits 2 instead of printing a clean verdict.
+  if (!existsSync(DIST)) {
+    console.error(`check:alt:selftest: no artifact at ${DIST} - the denominator guards read the shipped pages; run npm run build first (D265: the clean control is the shipped artifact).`);
+    process.exit(2);
+  }
+  const shipped = artifactPages(DIST);
+  const guards = [
+    ['guard-served-denominator', shipped.routes === shipped.pages.length && shipped.rendered.length > 0,
+      `expected every served route (${servedRoutes(DIST).length}), got ${shipped.pages.length} (${shipped.pages.map((p) => p.route).join(', ')}), of which ${shipped.rendered.length} are Worker-rendered (${shipped.rendered.join(', ') || 'none'})`],
+    ['guard-no-served-route-skipped', shipped.missing.length === 0,
+      shipped.missing.length ? `served route(s) with no page to read: ${shipped.missing.join(', ')}` : 'every served route has a page'],
+    ['guard-plates-present', shipped.images > 0, `the gate counts alts, so it must open at least one <img>: found ${shipped.images} across ${shipped.pages.length} served route(s)`],
+    ['control-shipped-artifact', altFindings(shipped.pages).fails.length === 0,
+      altFindings(shipped.pages).fails.length ? `the shipped artifact is not clean: ${altFindings(shipped.pages).fails[0].rule}` : 'clean'],
+  ];
+  // Plant the defect on a route the dist walk cannot open: `/dates` is Worker-rendered (ADR-0012) and its
+  // venue plate is one of the four <img>s the artifact paints.
+  const SCRATCH = resolve('.design/tmp-alt-selftest');
+  rmSync(SCRATCH, { recursive: true, force: true });
+  fixtureArtifact(DIST, SCRATCH);
+  const fixture = artifactPages(SCRATCH);
+  const target = fixture.pages.find((p) => p.route === '/dates');
+  let planted;
+  if (!target) planted = { ok: false, detail: 'the fixture has no /dates page to plant into (D265)' };
+  else {
+    const next = target.html.replace(/<img[^>]*alt="Angel Food's cup and a handwritten sheet on the table"[^>]*>/, '<img src="/_image?href=%2F_astro%2Fvenue.CNpDJLer.jpg&width=1192&height=320">');
+    if (next === target.html) planted = { ok: false, detail: 'the planting found no venue plate on /dates - the markup it edits is not in the built page (D265)' };
+    else {
+      writeFileSync(pageFile('/dates', SCRATCH), next);
+      const rules = altFindings(artifactPages(SCRATCH).pages).fails.map((f) => f.rule);
+      planted = { ok: rules.includes('alt-missing'), detail: `expected alt-missing on /dates, got ${rules.join(', ') || 'nothing'}` };
+    }
+  }
+  guards.push(['planting-alt-deleted-on-a-worker-rendered-route', planted.ok, planted.detail]);
+
+  for (const [name, ok, detail] of guards) {
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok   ' : 'FAIL '}  ${name.padEnd(58)} ${detail}`);
+  }
+  console.log(`\ncheck:alt selftest — ${cases.length + guards.length} cases, ${bad} wrong`);
   process.exit(bad ? 1 : 0);
 }
 
@@ -154,20 +220,20 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && !selftest) {
     console.error(`check:alt: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
     process.exit(1);
   }
-  const pages = [];
-  const walk = (dir, prefix) => {
-    for (const e of readdirSync(dir, { withFileTypes: true })) {
-      const full = resolve(dir, e.name);
-      if (e.isDirectory()) walk(full, `${prefix}/${e.name}`);
-      else if (e.name.endsWith('.html')) pages.push({ route: e.name === 'index.html' ? (prefix === '' ? '/' : prefix) : `/${prefix}/${e.name}`, html: readFileSync(full, 'utf8') });
-    }
-  };
-  walk(DIST, '');
-  const { fails, alts, decorative } = altFindings(pages);
+  const art = artifactPages(DIST);
+  if (art.missing.length) {
+    console.log(`FAIL served-route-unreadable ${art.missing.length} served route(s) have no page to read (${art.missing.join(', ')}) - the render snapshot is missing or older than the artifact on disk; run npm run render:snapshot (ADR-0012, S192).`);
+    process.exit(1);
+  }
+  if (art.images === 0) {
+    console.log('FAIL no-plates-in-denominator the served routes paint no <img>, so this gate has nothing to count and cannot be a detector (S192, D587).');
+    process.exit(1);
+  }
+  const { fails, alts, decorative } = altFindings(art.pages);
   const counts = {};
   for (const a of alts) counts[a.words] = (counts[a.words] ?? 0) + 1;
   const longest = alts.reduce((m, a) => (a.words > m.words ? a : m), { words: 0, alt: '' });
-  console.log(`check:alt — ${alts.length} described alt(s) + ${decorative.length} declared-decorative plate(s) across ${pages.length} built page(s); longest ${longest.words} words on ${longest.route}: "${longest.alt}"`);
+  console.log(`check:alt — ${alts.length} described alt(s) + ${decorative.length} declared-decorative plate(s) + ${art.images - alts.length - decorative.length} uncounted <img>(s) across ${art.pages.length} served route(s) (${art.images} <img> in all); longest ${longest.words} words on ${longest.route}: "${longest.alt}"`);
   console.log(`word counts: ${Object.entries(counts).sort((a, b) => Number(a[0]) - Number(b[0])).map(([w, c]) => `${w}x${c}`).join(' ')}`);
   for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
   console.log(fails.length ? `\n${fails.length} finding(s).` : `\nEvery alt describes what the picture shows; every source is in a caption.`);

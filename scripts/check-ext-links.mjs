@@ -1,8 +1,14 @@
 #!/usr/bin/env node
 // check:ext-links — every link that leaves the site says so, safely, and once.
 //
-//   npm run check:ext-links            # over the built dist/client
+//   npm run check:ext-links            # over every route the artifact serves
 //   npm run check:ext-links:selftest   # plant each defect, require each to FAIL, with clean controls
+//
+// The denominator (MS76, S191, D586): every route a visitor can reach, not every file the build wrote.
+// `/` and `/dates` are server-rendered (ADR-0012), so `dist/client` holds no file for them and a walk of
+// that directory audits 4 pages while the Worker serves 6 - the exact gap that let F9's `geo:` hrefs sit
+// outside this gate. The routes come from `design/emitted-routes.mjs`, the same source every other
+// render-truth gate uses.
 //
 // Why (2026-11-14, S041, D317). The commissioned read (§5.5) asked for "target=_blank rel=noopener plus an
 // SVG arrow and <span class="sr-only">(opens in a new tab)</span>, consistent on every page". Checked against
@@ -35,10 +41,11 @@
 //   FAIL label-repeats-word  the same word twice in a row anywhere in the link's accessible name (S043)
 //
 // The wording itself lives in `src/lib/rsvp.mjs` (`NEW_TAB_QUALIFIER`); this gate only checks the artifact.
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PLATFORMS, NEW_TAB_QUALIFIER, newTabQualifier } from '../src/lib/rsvp.mjs';
+import { servedRoutes, pageFile, emittedRoutes, fixtureArtifact } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -162,6 +169,40 @@ export const extLinkFindings = (html, pageName = 'page') => {
   return { fails, checked };
 };
 
+// ------------------------------------------------------------------ the denominator, in one place
+
+/** Every served page of an artifact: {route, html, rendered}, where `rendered` marks a route the build did
+ *  NOT emit and the Worker paints at request time (ADR-0012). A served route with no file is not silently
+ *  skipped - it is reported, because a gate that audits every page and audits four of six is a gate that
+ *  passes by not looking (the `check:freshness` 5-vs-6 lesson, D586). */
+const artifactPages = (dist) => {
+  const emitted = new Set(emittedRoutes(dist));
+  const routes = servedRoutes(dist);
+  const pages = [];
+  const missing = [];
+  for (const route of routes) {
+    const file = pageFile(route, dist);
+    if (!file) { missing.push(route); continue; }
+    pages.push({ route, html: readFileSync(file, 'utf8'), rendered: !emitted.has(route) });
+  }
+  return { pages, missing, routes: routes.length, rendered: pages.filter((p) => p.rendered).map((p) => p.route) };
+};
+
+/** Scan a whole artifact (a real dist or a scratch fixture) and return the same shape the run prints. */
+const scanArtifact = (dist) => {
+  const { pages, missing, routes, rendered } = artifactPages(dist);
+  let total = 0, external = 0, qualified = 0;
+  const fails = [];
+  for (const p of pages) {
+    const { fails: f, checked } = extLinkFindings(p.html, p.route);
+    total += checked;
+    external += [...p.html.matchAll(ANCHOR)].filter((m) => isExternal(attr(m[1], 'href') ?? '')).length;
+    qualified += [...p.html.matchAll(ANCHOR)].filter((m) => isExternal(attr(m[1], 'href') ?? '') && /opens in a new tab/i.test(accessibleName(m[2], m[1]))).length;
+    fails.push(...f);
+  }
+  return { pages, missing, routes, rendered, total, external, qualified, fails };
+};
+
 // ------------------------------------------------------------------ selftest
 
 if (selftest) {
@@ -198,26 +239,55 @@ if (selftest) {
     if (!ok) bad++;
     console.log(`${ok ? 'ok   caught' : 'FAIL missed'}  ${c.name.padEnd(48)} ${got.join(',') || 'nothing'}${miss.length ? ` — missing: ${miss.join(',')}` : ''}${extra.length ? ` — unexpected: ${extra.join(',')}` : ''}`);
   }
+  // The denominator the round-6 audit asked for (F9, S180, D576; widened under S191, D586): the gate reads
+  // every SERVED route, and at least one of them is a route the build never emitted. Without the artifact
+  // this guard cannot run, so a selftest executed with no build is refused rather than printed green.
+  if (!existsSync(DIST)) {
+    console.error(`check:ext-links:selftest: no artifact at ${DIST} - the denominator guard reads the shipped pages, so run npm run build first (D265: a clean control is the shipped artifact).`);
+    process.exit(2);
+  }
+  const shipped = scanArtifact(DIST);
+  const guardCases = [];
+  guardCases.push(['guard-served-denominator', shipped.routes === shipped.pages.length && shipped.rendered.length > 0,
+    `expected ${servedRoutes(DIST).length} served routes scanned, got ${shipped.pages.length} (${shipped.pages.map((p) => p.route).join(', ')}), of which ${shipped.rendered.length} are Worker-rendered (${shipped.rendered.join(', ') || 'none'})`]);
+  guardCases.push(['guard-no-served-route-skipped', shipped.missing.length === 0,
+    shipped.missing.length ? `served route(s) with no page to read: ${shipped.missing.join(', ')}` : 'every served route has a page']);
+  guardCases.push(['control-shipped-artifact', shipped.fails.length === 0,
+    shipped.fails.length ? `${shipped.fails[0].rule} on ${shipped.fails[0].detail}` : 'clean']);
+
+  // Plant the round-6 defect on a route the emitted-page walk cannot see: `/dates`, which the build does not
+  // emit. If the denominator were the dist walk, this planting would print ok (D265: a silent planting).
+  const SCRATCH = resolve('.design/tmp-ext-links-selftest');
+  const planted = (() => {
+    rmSync(SCRATCH, { recursive: true, force: true });
+    fixtureArtifact(DIST, SCRATCH);
+    const file = pageFile('/dates', SCRATCH);
+    if (!file) return { error: 'the fixture has no /dates page to plant into (D265)' };
+    const html = readFileSync(file, 'utf8');
+    const next = html.replace('<a href="https://maps.google.com/?q=44.9498412,-93.3824443"', '<a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443"');
+    if (next === html) return { error: 'planting found no map exit on /dates to retire - the markup it edits is not in the built page (D265)' };
+    writeFileSync(file, next);
+    return { rules: scanArtifact(SCRATCH).fails.map((f) => f.rule) };
+  })();
+  const plantOk = !planted.error && planted.rules.includes('scheme-not-https');
+  guardCases.push(['planting-geo-on-a-worker-rendered-route', plantOk, planted.error ? planted.error : `expected scheme-not-https on /dates, got ${planted.rules.join(', ') || 'nothing'}`]);
+
+  for (const [name, ok, detail] of guardCases) {
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok   ' : 'FAIL '}  ${name.padEnd(48)} ${detail}`);
+  }
+
   // The derivation the components use, asserted here so the gate and the markup cannot disagree.
   const derivedOk = newTabQualifier('Sign up on Meetup', 'Meetup') === NEW_TAB_QUALIFIER
     && newTabQualifier('Common Denominator - Study Session', 'Meetup') === ' on Meetup, opens in a new tab'
     && newTabQualifier('Join the chat', 'Discord') === ' on Discord, opens in a new tab';
   console.log(`${derivedOk ? 'ok   derived' : 'FAIL derived'}  newTabQualifier names the platform only when the label does not`);
   if (!derivedOk) bad++;
-  console.log(`\ncheck:ext-links selftest — ${cases.length + 1} cases, ${bad} wrong`);
+  console.log(`\ncheck:ext-links selftest — ${cases.length + guardCases.length + 1} cases, ${bad} wrong`);
   process.exit(bad ? 1 : 0);
 }
 
 // ------------------------------------------------------------------ the real run
-
-const htmlFiles = (dir, out = []) => {
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) htmlFiles(p, out);
-    else if (name.endsWith('.html')) out.push(p);
-  }
-  return out;
-};
 
 if (isMain && !existsSync(DIST)) {
   console.error(`check:ext-links: ${DIST} missing — this gate reads the built artifact, so build first (npm run build).`);
@@ -225,23 +295,15 @@ if (isMain && !existsSync(DIST)) {
 }
 
 if (isMain) {
-  const pages = htmlFiles(DIST);
-  let total = 0, external = 0, qualified = 0;
-  const fails = [];
-  for (const p of pages) {
-    const html = readFileSync(p, 'utf8');
-    const route = p.slice(DIST.length + 1).replace(/\/index\.html$/, '/') || '/';
-    const { fails: f, checked } = extLinkFindings(html, route);
-    total += checked;
-    external += [...html.matchAll(ANCHOR)].filter((m) => isExternal(attr(m[1], 'href') ?? '')).length;
-    qualified += [...html.matchAll(ANCHOR)].filter((m) => isExternal(attr(m[1], 'href') ?? '') && /opens in a new tab/i.test(accessibleName(m[2], m[1]))).length;
-    fails.push(...f);
+  const s = scanArtifact(DIST);
+  if (s.missing.length) {
+    console.log(`FAIL served-route-unreadable ${s.missing.length} served route(s) have no page to read (${s.missing.join(', ')}) - the render snapshot is missing or older than the artifact on disk; run npm run render:snapshot (ADR-0012, D586).`);
+    process.exit(1);
   }
-
-  console.log(`check:ext-links — ${pages.length} built page(s), ${external} outbound anchor(s), ${qualified} with the sr-only qualifier, ${total} link(s) held to the rules`);
-  if (fails.length) {
-    for (const f of fails) console.log(`  FAIL ${f.rule}: ${f.detail}`);
-    console.log(`\n${fails.length} finding(s). Every outbound link must carry rel=noopener, name its platform once, and put "opens in a new tab" in an sr-only span (S041, D317).`);
+  console.log(`check:ext-links — ${s.pages.length} served route(s) (${s.rendered.length} Worker-rendered: ${s.rendered.join(', ') || 'none'}), ${s.external} outbound anchor(s), ${s.qualified} with the sr-only qualifier, ${s.total} link(s) held to the rules`);
+  if (s.fails.length) {
+    for (const f of s.fails) console.log(`  FAIL ${f.rule}: ${f.detail}`);
+    console.log(`\n${s.fails.length} finding(s). Every outbound link must carry rel=noopener, name its platform once, and put "opens in a new tab" in an sr-only span (S041, D317).`);
     process.exit(1);
   }
   console.log('  every outbound link: rel carries noopener, the qualifier is sr-only, no platform named twice.');

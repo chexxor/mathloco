@@ -1,6 +1,6 @@
 # Round 6 — the render-truth register: fourteen defects, and the gate that holds each
 
-**MS76**, rulings **S177–S189**, decisions **D573–D584**, landed on `staging` 2026-12-05. Linux native,
+**MS76**, rulings **S177–S192**, decisions **D573–D587**, landed on `staging` 2026-12-05. Linux native,
 Node 24.22.1, Firefox 159.0.
 
 The premise of the round is one sentence: **a defect that lives only in the rendered bytes is invisible to
@@ -32,7 +32,7 @@ the clean control.
 | F6 | `12:00 pm – 1:00 pm` bare on `/dates`; `/past` printed `It met at Kowalski's Market, 6:00 pm – 8:00 pm.` with no zone | yes | `check:time-zone` — a painted hour without `zoneWord()`, a zone on an unset hour, a `<time>` contradicting its own `datetime`, a dated card with no `<time>` handle | **9 cases + the `zoneWord()` mutation, 0 wrong** |
 | F7 | Eight sentences shipped verbatim on both `/` and `/dates` ("There is no syllabus…", "Bring nothing, prepare nothing…") | yes | `check:prose-repeat` — a run of 2+ consecutive body sentences on 2+ routes must be claimed by an intent row naming every route it sits on, with a ruling | **8 cases, 0 wrong** |
 | F8 | The join plate ships `532/128` = 4.156:1 against the round-4 **R5** brief of **3:2** | yes | probe, not a gate (**D269**): `node design/plate-ratio.mjs` → `design/plate-ratio/report.json`. **4** plates on 6 routes, **4** off the brief, **0** upscaled; `join.jpg` is 1064x256, so 3:2 in a 532px slot needs 1064x709 — the file has 256 of height, so no crop can reach the brief | n/a (prints, exits 0) |
-| F9 | `href="geo:44.9498412,-93.3824443?q=…"` on `/` and twice on `/dates` | yes | `check:ext-links` (scheme denominator: every outbound anchor must be https; `mailto:`/`tel:` named exceptions) plus `check:venue-map` (the ruled `maps.google.com` host, coordinates read from `data/events.json`) | **22 cases** and **11 cases + the provider mutation, 0 wrong** |
+| F9 | `href="geo:44.9498412,-93.3824443?q=…"` on `/` and twice on `/dates` | yes | `check:ext-links` (scheme denominator: every outbound anchor on **every served route** must be https; `mailto:`/`tel:` named exceptions — the denominator was widened from the emitted files to the served routes, **S191**, **D586**) plus `check:venue-map` (the ruled `maps.google.com` host, coordinates read from `data/events.json`) | **26 cases, 0 wrong** and **11 cases + the provider mutation, 0 wrong** |
 | F10 | `Between meetings:` painted as its own `<p>` over a block that held no links at all | yes | `check:rsvp-page` rule 1 (at most one standing cluster per page, and a page of rows may paint none) with the guard in `src/components/SignUpLinks.astro`; the label-only block shape is `check:cta-context`'s `block-thin` | **75 cases** and **19 cases, 0 wrong** |
 | F11 | The closing band of all six routes said "Ask for the host; they're usually the one with the laptop open" — an instruction to ask a person nobody names | yes | `check:claim-link` `ask-names-no-one`: ask/contact/write to/talk to/reach/message + an article + a role word fails unless the sentence carries the name `src/content.json`'s `leadership` slot publishes | **14 cases, 0 wrong** |
 | F12 | Five control-weighted elements stacked on the fold of `/`: 1 primary + 4 secondary, the card's ways in split across more than one element | yes | `check:primary-action` — `meeting-block-overloaded`, `meeting-block-asks-twice`, `exit-line-split`, `exit-not-on-the-line` on the element declaring `data-cta-block="calendar-event"` | **17 cases + the declaration mutation, 0 wrong** |
@@ -66,7 +66,8 @@ home was extended in that home (**D264**).
 | `check:freshness` | extended | a stamp must equal the build it sits on, not the day a harvest ran | 6 pages carry the build key, 0 findings |
 | `check:primary-action` | extended | the meeting block paints one shout, one pointer, one exit line | 6 pages, 3 primaries, 9 secondaries, 0 findings |
 | `check:ics` | extended | the feed states its reach once (`X-WR-CALDESC`), and no event body recites a season range | 8 rows, 186 content lines, 7,598 octets, 0 findings from 25 rules |
-| `check:ext-links` | extended | the scheme denominator: no outbound anchor may be non-https except the two named exceptions | 4 pages, 21 outbound anchors, 21 qualified |
+| `check:ext-links` | extended | the scheme denominator: no outbound anchor may be non-https except the two named exceptions — read over **every served route**, not the files `dist/client` happens to contain (**S191**, **D586**) | 6 served routes (2 Worker-rendered: `/`, `/dates`), 45 outbound anchors, 45 qualified, 0 findings |
+| `check:alt` | denominator fixed, no new rule | every served route instead of the emitted files — all four plates the site paints are on `/` and `/dates`, both Worker-rendered (**S192**, **D587**) | 6 served routes, 4 `<img>`, 4 described alts, 0 findings |
 
 One gate was **retired rather than silenced** (**S189**, **D584**). `check:rsvp-preference` asserted the
 order of a cluster the artifact stopped painting: **S184**/**D579** made the standing sign-up row render only
@@ -107,6 +108,31 @@ seam — **D269**), the dash rule reads every served route, and the selftest now
 on `/dates` plus a guard that asserts the dash denominator equals the served-route list and contains at least
 one rowless route. Both denominators are printed on every live run, so a reader can see which pages a rule
 actually opened.
+
+**The same class, second instance: `check:ext-links` (**S191**, **D586**).** The gate that holds F9's `geo:`
+hrefs enumerated its pages by walking `dist/client`. `/` and `/dates` are `prerender = false` (ADR-0012), so
+the build writes no file for them and the walk printed `4 built page(s), 21 outbound anchor(s), 21 qualified`
+@measured 2026-12-05 while the Worker serves **6** routes — the two pages the round quoted the `geo:` exits
+from were never opened. `check:venue-map`'s denominator is the pages painting date rows, so `/` is outside it
+as well: the rule was real, the coverage was not. The denominator is now `servedRoutes()` resolved through
+`pageFile()`, the same pair every render-truth gate uses, and a served route with no readable page is a
+**failure** rather than a skip. The selftest plants the retired `geo:` href on `/dates` — the route a file
+walk cannot reach — and guards that the scanned list equals `servedRoutes()` and contains at least one
+Worker-rendered route. Live run @measured 2026-12-05: `6 served route(s) (2 Worker-rendered: /, /dates), 45
+outbound anchor(s), 45 with the sr-only qualifier, 45 link(s) held to the rules`, **26 cases, 0 wrong**.
+
+**Third instance of the class: `check:alt` (**S192**, **D587**).** Auditing the class found a gate that was
+green for a worse reason than a narrow rule. `check:alt` walked `dist/client` and printed
+`0 described alt(s) + 0 declared-decorative plate(s) across 4 built page(s)` @measured 2026-12-05, while the
+artifact paints **4** `<img>`s — hero, horizon leaf and join plate on `/`, venue plate on `/dates` — all of
+them on the two `prerender = false` routes (ADR-0012), which have no file in the artifact. The gate written
+to catch a 30-word citation in an alt (**D312**, **D324**) had not read a single alt. Its 13-case selftest
+passed because every case is a hand-written HTML string, not the shipped page (**D265**). It now reads
+`servedRoutes()` through `pageFile()`, fails if a served route has no page to read, and fails with a named
+reason if the denominator contains no `<img>` at all — the **S189**/**D584** trigger to retire a gate rather
+than silence it. Live: `4 described alt(s) + 0 declared-decorative plate(s) ... across 6 served route(s)
+(4 <img> in all)`, longest 12 words on `/`; selftest **18 cases, 0 wrong**, including an alt deleted from
+`/dates`'s venue plate.
 
 Same class as **D265** (a planting that measures nothing) and **D443**'s lesson about numbers that describe a
 set the code does not have: a gate that reports a coverage it does not have is green prose, not a detector.
