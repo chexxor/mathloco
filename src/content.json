@@ -67,7 +67,7 @@
     ]
   },
   "venues": {
-    "value": "Coffee shops, bakeries and breweries in the Twin Cities - always a place where you are allowed to talk over a table.",
+    "value": "Coffee shops, bakeries and breweries in the Twin Cities — always a place where you are allowed to talk over a table.",
     "source": "operator, 2026-11-03, who named the venues the club has used (listed in `names` below)",
     "asOf": "2026-11-03",
     "_rule": "MS69 (S156, D550): the character line is painted where a calendar surface has no rows to print - src/components/CalendarAnswer.astro on `/dates` and `/past`. It is not painted on `/`: the hero lede states the same venue type in its own words, and `check:content`'s `near-duplicate-surface` rule fails a same-page repeat (the hero lede and this line share five content words, an overlap of 0.50 @measured 2026-12-03 by `npm run check:content`). The names are the pool a date gets a place from, and they print next to a date, not instead of one - a visitor cannot use a list of fifteen venues, and 'meetings happen at Bauhaus Brew Labs' with no date on it is a claim about a meeting that is not scheduled (D92's defect class). Do not sort or curate this list into a pattern: it is the set of places, in the order the operator gave.",
@@ -93,10 +93,10 @@
     "source": "the club's own calendar: Mobilizon (self-hosted), read by social-event-publisher and handed to this repo as a commit at data/events.json, which is published as /events.ics (D70, D73; the fetch moved out of this repo on 2026-11-23, MS42, ADR-0010)",
     "_source": "Corrected 2026-11-04: the earlier line here said the operator still had to provision a calendar and so 'no date on this page is knowable'. That stopped being true the day the group feed was harvested (D169) — the rows now live in data/events.json, which `src/lib/events.mjs` reads, and `upcoming` below is retired in favour of it. `src/content.json` keeps the words around the dates (the empty state), not the dates.",
     "changeNote": {
-      "value": "Dates can change - check here before you plan around one.",
+      "value": "Dates can change — check here before you plan around one.",
       "source": "MS48 (S126, D509). Derived from what this build already does, not from an opinion: `data/events.json` is a snapshot handed to this repo by social-event-publisher (ADR-0010, D471) and `/events.ics` publishes a raised SEQUENCE when a date moves (`scripts/check-ics.mjs`, D72), so every date on a page is the date as of the last read, never a promise. The sentence's whole job is to say that out loud to a visitor, which is why it is a slot rather than markup: the operator can re-word it from a phone without touching a component (the D381 mechanism).",
       "asOf": "2026-11-28",
-      "note": "Painted on both surfaces from the same call - the 'How it works' card in `src/components/Schedule.astro`, which `check:section-scope` registers as its own region on both `/` and `/dates`. It does NOT sit in the hero meeting card: MS48's fold gate measures that card at 320x844 with a 40px headroom bar, and one more line in it is 24px @measured 2026-11-28 by `npm run check:card-size` (D509)."
+      "note": "MS76 (round 6, **F5**, **S178**): `/dates` takes this from the page lede now, not from the 'How it works' card, because that card ships on `/` only (**S182**). It does NOT sit in the hero meeting card: MS48's fold gate measures that card at 320x844 with a 40px headroom bar, and one more line in it is 24px @measured 2026-11-28 by `npm run check:card-size` (D509)."
     },
     "notifyLine": {
       "value": "Join and RSVP on Meetup or Facebook to hear when a date changes.",
@@ -140,11 +140,11 @@
     "note": "History, so a later session does not re-derive it: D376 shipped a refusal ('Nothing here says what a meeting costs, and no price is printed') because no source in the tree carried the answer, and the round-6 review called that sentence 'the worst paragraph on the site' - it converts an unasked question into an anxious one. The operator granted the answer, which supersedes D376's content while keeping its mechanism: the value is data here, not markup, so the operator's word can replace it from a phone without touching a component. `answers()` in src/lib/content.ts renders it on `/` and `/join`. It is a DRAFT CLAIM: correct it by editing this value, and the claims ledger row for it in the reply doc is where the correction path is written. Nothing here is an age-bearing date on a page: `check:dated-surfaces` still names `/dates` and `/past` as the only surfaces that print a calendar date."
   },
   "membershipRule": {
-    "value": "No membership needed - you just come; an RSVP with your name is all the club asks.",
+    "value": "No membership needed — you just come; an RSVP with your name is all the club asks.",
     "source": "operator grant, 2026-11-16 (D381), CORRECTED 2026-11-17 by the operator's letter - 'no membership required except an rsvp with a name'. The mechanism (a sourced slot with a correction path) is D381's and is unchanged; only the value it carries moved (**D421**); no source in this tree states a rule for arriving",
     "asOf": "2026-11-17",
     "correction": "docs/reply-to-the-communication-review-round-6-2026-11-16.md §4 ledger C2 — the operator corrects this claim by editing this value",
-    "note": "Supersedes D377's content, not its mechanism: the value is here so the operator's word replaces it without a component edit. Distinct from `membership` above, which is the member LIST (its tally stays off the page under D276); this slot is the rule for arriving, the question a first-time visitor asks between 'when' and 'how do I get in'. DRAFT CLAIM - the correction path is the ledger row in the reply doc. The hyphen is an en dash because DESIGN.md's type rule pairs clauses with one; `check:escapes` reads the built bytes, so a stray escape here would show up as a build failure rather than a typo."
+    "note": "Supersedes D377's content, not its mechanism: the value is here so the operator's word replaces it without a component edit. Distinct from `membership` above, which is the member LIST (its tally stays off the page under D276); this slot is the rule for arriving, the question a first-time visitor asks between 'when' and 'how do I get in'. DRAFT CLAIM - the correction path is the ledger row in the reply doc. **F14** (round 6, **D578**): the character between the clauses is an em dash, matching the two other clause-pairing dashes the site already prints ('Walk in, find a table, buy a coffee if you want one — that is the rent.' and `cadence.mjs`'s rhythm sentence); the hyphen that used to sit here was a dash doing a comma's job @measured 2026-12-05 by `grep -oE '[A-Za-z] - [A-Za-z]' .design/rendered/index.html .design/rendered/dates.html`. `check:escapes` reads the built bytes, so a stray escape here would show up as a build failure rather than a typo."
   },
   "turnout": {
     "value": "Usually three to seven people at a table.",
@@ -165,10 +165,11 @@
     "_note": "true draws measured shot-cards in the reserved photo places (PS-1, PS-3) so a preview shows the geometry a real photograph will take. It is only ever true in src/content.local.json: check:content fails a build whose HTML carries a placeholder fill."
   },
   "hostLine": {
-    "value": "Ask for the host; they're usually the one with the laptop open.",
+    "value": "Ask anyone at the table — the host is usually the one with the laptop open.",
     "source": "round-8 review, 2026-11-18, Home/Add 'one sentence naming a human' + copy line 'Ask for [host name]; they're usually the one with the laptop open.' The standing grant S052/D381 is what lets reviewer-drafted copy ship marked, same as studySessionShape (D432). This tree holds no roster of hosts and no name for one, so the shipped sentence says 'the host' rather than inventing one (D415 forbids shipping a literal bracket).",
-    "asOf": "2026-11-18",
-    "correction": "docs/reply-to-the-communication-review-round-8-2026-11-18.md §4 ledger C7 — the operator supplies a host name here; the sentence then names them. Keep the sentence in this slot: a name in markup is a claim no source can follow."
+    "asOf": "2026-12-05",
+    "correction": "docs/reply-to-the-communication-review-round-8-2026-11-18.md §4 ledger C7 — the operator supplies a host name here; the sentence then names them. Keep the sentence in this slot: a name in markup is a claim no source can follow.",
+    "note": "MS76 (F11, **S187**/**D582**) reworded the sentence on 2026-12-05: `check:claim-link`'s `band-ask-names-no-one` rule fails a closing-band instruction that tells the reader to ask for a role nobody names. This tree still holds no roster of hosts, so the ask moved from an unnameable role ('ask for the host') to something a reader can actually do at the meeting (ask anyone seated), with the laptop as how to spot the host. Naming a person here is the operator's letter (**D558** supplies the name for the calendar states; the band is a different surface) and stays unshipped until they write it."
   },
   "pastLine": {
     "value": "The club's first year was 2019.",

@@ -64,8 +64,9 @@ const items = threads();
 // calendar date to `check:dated-surfaces`, whose DATE_TEXT wants a month name or an ISO date, so this adds no
 // date string and the ruled set of dated surfaces is untouched (D449, and the record's own fact lexicon gained
 // a stated year the same day so the sentence is a fact and not worklist).
-// MOVED OUT, 2026-11-27 (MS44, S119, R1): this band no longer reads those two slots. "Ask for the host" and
-// "The club's first year was 2019" are the club's history, not the subject its heading states, so they paint in
+// MOVED OUT, 2026-11-27 (MS44, S119, R1): this band no longer reads those two slots. The host line — then
+// "Ask for the host", reworded in MS76 to "Ask anyone at the table" — and "The club's first year was 2019"
+// are the club's history, not the subject its heading states, so they paint in
 // the closing block (`src/components/Footer.astro`), where the provenance for both sentences now lives. This band
 // reads one source now, `threads()` — a section with one subject takes its sentences from one place (S119, R1).
 const VISIBLE = 6;

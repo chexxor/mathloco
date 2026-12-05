@@ -133,7 +133,11 @@
     out.sylInHero = syl ? !!syl.closest('[data-slot="PS-0"], header') || !!syl.closest('section')?.matches('[data-astro-cid-j7bcmehv]') : null;
 
     // --- E: who owns the two club-fact lines.
-    const factLines = ['Ask for the host', 'first year was 2019'].map((needle) => {
+    // The band's host sentence was reworded in MS76 (F11, S187, D582): "Ask for the host; they're usually
+    // the one with the laptop open" became "Ask anyone at the table - the host is usually the one with the
+    // laptop open". round25/report.json keeps the wording it measured on 2026-11-26; this needle follows the
+    // sentence that ships, so re-running the round measures the page rather than a ghost of it.
+    const factLines = ['Ask anyone at the table', 'first year was 2019'].map((needle) => {
       const p = [...document.querySelectorAll('p, span, li')].find((el) => new RegExp(needle).test(el.textContent || ''));
       return { needle, box: box(p), owner: owner(p) };
     });

@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-04",
+ "measuredAt": "2026-12-05",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -27,13 +27,13 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 57,
-  "claimed": 57,
-  "intents": 61,
-  "shipped": 57,
+  "bodySentences": 48,
+  "claimed": 48,
+  "intents": 60,
+  "shipped": 56,
   "drafted": 0,
   "missing": 4,
-  "duplicateIntentIds": 16,
+  "duplicateIntentIds": 13,
   "sentencesOnWrongPage": 0,
   "labelLines": 18,
   "labelLinesUnclaimed": 0,
@@ -44,7 +44,7 @@
   {
    "page": "/past",
    "section": "Past meetings",
-   "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm.",
+   "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central.",
    "intents": [
     "I49",
     "I50"
@@ -53,7 +53,7 @@
   {
    "page": "/past",
    "section": "Past meetings",
-   "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm.",
+   "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm Central.",
    "intents": [
     "I49",
     "I50"
@@ -111,18 +111,6 @@
      {
       "surface": "row",
       "kind": "leaf",
-      "text": "Dec 19 Sat",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "time",
-      "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "leaf",
       "text": "Dec 9 Wed",
       "claimed": true
      },
@@ -130,6 +118,18 @@
       "surface": "row",
       "kind": "time",
       "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "leaf",
+      "text": "Dec 19 Sat",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "time",
+      "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central",
       "claimed": true
      }
     ]
@@ -175,18 +175,6 @@
      {
       "surface": "row",
       "kind": "name",
-      "text": "Angel Food Bakery",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "address",
-      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "name",
       "text": "Kowalski's Market",
       "claimed": true
      },
@@ -194,6 +182,18 @@
       "surface": "row",
       "kind": "address",
       "text": "5327 Lyndale Avenue South, Minneapolis",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "name",
+      "text": "Angel Food Bakery",
+      "claimed": true
+     },
+     {
+      "surface": "row",
+      "kind": "address",
+      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
       "claimed": true
      }
     ]
@@ -306,43 +306,6 @@
     "surface": "row",
     "family": "date",
     "kind": "leaf",
-    "text": "Dec 19 Sat",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "time",
-    "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery",
-    "timeIso": "2026-12-19"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "name",
-    "text": "Angel Food Bakery",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "address",
-    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "leaf",
     "text": "Dec 9 Wed",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market"
@@ -374,6 +337,43 @@
     "text": "5327 Lyndale Avenue South, Minneapolis",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "date",
+    "kind": "leaf",
+    "text": "Dec 19 Sat",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "date",
+    "kind": "time",
+    "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery",
+    "timeIso": "2026-12-19"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "venue",
+    "kind": "name",
+    "text": "Angel Food Bakery",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/dates",
+    "surface": "row",
+    "family": "venue",
+    "kind": "address",
+    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/past",
@@ -655,7 +655,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Study session",
+     "section": "Social",
      "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
     }
    ],
@@ -736,6 +736,7 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
+   "note": "MS76 (S182, D578) took this sentence off `/dates`: the round-6 artifact printed the whole 'How it works' card verbatim on both `/` and `/dates`, eight sentences on two routes, and `check:prose-repeat` is the detector that refuses it. `/` is the page a first visitor reads the club's mechanics on; `/dates` owes its reader the dates.",
    "needles": [
     "walk in, find a table, buy a coffee if you want one"
    ],
@@ -750,11 +751,6 @@
      "text": "Walk in, find a table, buy a coffee if you want one — that is the rent."
     },
     {
-     "page": "/dates",
-     "section": "How it works",
-     "text": "Walk in, find a table, buy a coffee if you want one — that is the rent."
-    },
-    {
      "page": "/join",
      "section": "Your first one",
      "text": "Walk in, find a table, buy a coffee if you want one — that is the rent."
@@ -763,7 +759,6 @@
    "fragmentsFound": [],
    "on": [
     "/",
-    "/dates",
     "/join"
    ],
    "undeclared": []
@@ -774,6 +769,7 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
+   "note": "MS76 (S182, D578): off `/dates`, for the same reason as I08.",
    "needles": [
     "nice to buy a drink or a snack for yourself at the venue"
    ],
@@ -791,11 +787,6 @@
      "text": "It's nice to buy a drink or a snack for yourself at the venue."
     },
     {
-     "page": "/dates",
-     "section": "How it works",
-     "text": "It's nice to buy a drink or a snack for yourself at the venue."
-    },
-    {
      "page": "/join",
      "section": "Join the club",
      "text": "It's nice to buy a drink or a snack for yourself at the venue."
@@ -807,14 +798,12 @@
      "fragment": "free.",
      "on": [
       "/",
-      "/dates",
       "/join"
      ]
     }
    ],
    "on": [
     "/",
-    "/dates",
     "/join"
    ],
    "undeclared": []
@@ -825,8 +814,10 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
+   "note": "MS76 (S182, D578): off `/dates`. The needle is written on 2026-12-05 without the hyphen the artifact printed, because **F14** turned that hyphen into an em dash and a needle typed on the wrong character is a needle for a sentence the site no longer prints @measured 2026-12-05 by `npm run check:copy-index`.",
    "needles": [
-    "no membership needed - you just come"
+    "no membership needed",
+    "you just come"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -836,23 +827,17 @@
     {
      "page": "/",
      "section": "How it works",
-     "text": "No membership needed - you just come; an RSVP with your name is all the club asks."
-    },
-    {
-     "page": "/dates",
-     "section": "How it works",
-     "text": "No membership needed - you just come; an RSVP with your name is all the club asks."
+     "text": "No membership needed — you just come; an RSVP with your name is all the club asks."
     },
     {
      "page": "/join",
      "section": "Join the club",
-     "text": "No membership needed - you just come; an RSVP with your name is all the club asks."
+     "text": "No membership needed — you just come; an RSVP with your name is all the club asks."
     }
    ],
    "fragmentsFound": [],
    "on": [
     "/",
-    "/dates",
     "/join"
    ],
    "undeclared": []
@@ -863,6 +848,7 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
+   "note": "MS76 (S182, D578): `/dates` no longer carries this card, so the carried copy the rewrite round was owed is gone and the row owns one surface.",
    "needles": [
     "bring nothing, prepare nothing"
    ],
@@ -875,17 +861,11 @@
      "page": "/",
      "section": "How it works",
      "text": "Bring nothing, prepare nothing, and bring a question if you have one."
-    },
-    {
-     "page": "/dates",
-     "section": "How it works",
-     "text": "Bring nothing, prepare nothing, and bring a question if you have one."
     }
    ],
    "fragmentsFound": [],
    "on": [
-    "/",
-    "/dates"
+    "/"
    ],
    "undeclared": []
   },
@@ -895,6 +875,7 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
+   "note": "MS76 (S182, D578): one slot, one surface. The `/dates` copy of the 'How it works' card is deleted, which is the duplication D515 tolerated until an instrument could see it.",
    "needles": [
     "there is no syllabus, no reading list to keep up with"
    ],
@@ -907,17 +888,11 @@
      "page": "/",
      "section": "How it works",
      "text": "There is no syllabus, no reading list to keep up with, and no current focus."
-    },
-    {
-     "page": "/dates",
-     "section": "How it works",
-     "text": "There is no syllabus, no reading list to keep up with, and no current focus."
     }
    ],
    "fragmentsFound": [],
    "on": [
-    "/",
-    "/dates"
+    "/"
    ],
    "undeclared": []
   },
@@ -939,17 +914,11 @@
      "page": "/",
      "section": "How it works",
      "text": "People bring what they are curious about, and the conversation runs in the club's chat."
-    },
-    {
-     "page": "/dates",
-     "section": "How it works",
-     "text": "People bring what they are curious about, and the conversation runs in the club's chat."
     }
    ],
    "fragmentsFound": [],
    "on": [
-    "/",
-    "/dates"
+    "/"
    ],
    "undeclared": []
   },
@@ -959,8 +928,10 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D524",
+   "note": "MS76 (S182, D578): `/dates` gets this from the page lede, not from the 'How it works' card, because `/dates` no longer paints that card. The needle is written in two pieces so it survives both the em-dash fix (F14) and any rewording of the clause in between.",
    "needles": [
-    "dates can change - check here before you plan around one"
+    "dates can change",
+    "check here before you plan around one"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -970,12 +941,12 @@
     {
      "page": "/",
      "section": "How it works",
-     "text": "Dates can change - check here before you plan around one."
+     "text": "Dates can change — check here before you plan around one."
     },
     {
      "page": "/dates",
-     "section": "How it works",
-     "text": "Dates can change - check here before you plan around one."
+     "section": "Social",
+     "text": "Dates can change — check here before you plan around one."
     }
    ],
    "fragmentsFound": [],
@@ -991,6 +962,7 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
+   "note": "MS76 (S182, D578): two surfaces, not three - the `/dates` card is deleted.",
    "needles": [
     "usually three to seven people at a table"
    ],
@@ -1005,11 +977,6 @@
      "text": "Usually three to seven people at a table."
     },
     {
-     "page": "/dates",
-     "section": "How it works",
-     "text": "Usually three to seven people at a table."
-    },
-    {
      "page": "/join",
      "section": "Join the club",
      "text": "Usually three to seven people at a table."
@@ -1018,7 +985,6 @@
    "fragmentsFound": [],
    "on": [
     "/",
-    "/dates",
     "/join"
    ],
    "undeclared": []
@@ -1076,7 +1042,7 @@
     },
     {
      "page": "/dates",
-     "section": "Study session",
+     "section": "Social",
      "text": "Join and RSVP on Meetup or Facebook to hear when a date changes."
     }
    ],
@@ -1104,7 +1070,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Study session",
+     "section": "Social",
      "text": "A social is an afternoon around a table, nothing to prepare."
     },
     {
@@ -1137,7 +1103,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Study session",
+     "section": "Social",
      "text": "A study session is an evening working side by side."
     },
     {
@@ -1150,33 +1116,6 @@
    "on": [
     "/dates",
     "/join"
-   ],
-   "undeclared": []
-  },
-  {
-   "id": "I20",
-   "intent": "the dates on this page came from the club's own calendar",
-   "owner": "/dates",
-   "status": "shipped",
-   "ruling": "D527",
-   "note": "The band states the same fact (I39). D527 keeps the band's version as the site-wide provenance line and makes the page's own line a duplicate to remove in the rewrite round.",
-   "needles": [
-    "these dates are copied from the club's own calendar"
-   ],
-   "soleSurface": false,
-   "labelLines": [],
-   "draftedFrom": null,
-   "painted": [],
-   "evidence": [
-    {
-     "page": "/dates",
-     "section": "Study session",
-     "text": "These dates are copied from the club’s own calendar."
-    }
-   ],
-   "fragmentsFound": [],
-   "on": [
-    "/dates"
    ],
    "undeclared": []
   },
@@ -1196,7 +1135,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Study session",
+     "section": "Social",
      "text": "Each one links to the page the club posts its sign-up on."
     }
    ],
@@ -1220,17 +1159,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/dates",
-     "section": "Study session",
-     "text": "No sign-up page for this date yet — ask in the chat and the club will tell you when it is posted."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/dates"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -1678,18 +1609,6 @@
      "family": "date",
      "surface": "row",
      "kind": "leaf",
-     "text": "Dec 19 Sat"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "time",
-     "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "leaf",
      "text": "Dec 9 Wed"
     },
     {
@@ -1697,6 +1616,18 @@
      "surface": "row",
      "kind": "time",
      "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
+    },
+    {
+     "family": "date",
+     "surface": "row",
+     "kind": "leaf",
+     "text": "Dec 19 Sat"
+    },
+    {
+     "family": "date",
+     "surface": "row",
+     "kind": "time",
+     "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central"
     }
    ],
    "draftedFrom": null,
@@ -1746,18 +1677,6 @@
      "family": "venue",
      "surface": "row",
      "kind": "name",
-     "text": "Angel Food Bakery"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "address",
-     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "name",
      "text": "Kowalski's Market"
     },
     {
@@ -1765,6 +1684,18 @@
      "surface": "row",
      "kind": "address",
      "text": "5327 Lyndale Avenue South, Minneapolis"
+    },
+    {
+     "family": "venue",
+     "surface": "row",
+     "kind": "name",
+     "text": "Angel Food Bakery"
+    },
+    {
+     "family": "venue",
+     "surface": "row",
+     "kind": "address",
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
     }
    ],
    "draftedFrom": null,
@@ -1843,8 +1774,10 @@
    "owner": "site-band",
    "status": "shipped",
    "ruling": "D523",
+   "note": "MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558).",
    "needles": [
-    "ask for the host; they're usually the one with the laptop open"
+    "ask anyone at the table",
+    "the host is usually the one with the laptop open"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1854,7 +1787,7 @@
     {
      "page": "site-band",
      "section": "exit band",
-     "text": "Ask for the host; they're usually the one with the laptop open.",
+     "text": "Ask anyone at the table — the host is usually the one with the laptop open.",
      "onPages": 6
     }
    ],
@@ -2491,12 +2424,12 @@
     {
      "page": "/past",
      "section": "Past meetings",
-     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm."
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central."
     },
     {
      "page": "/past",
      "section": "Past meetings",
-     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm."
+     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm Central."
     }
    ],
    "fragmentsFound": [],
@@ -2527,12 +2460,12 @@
     {
      "page": "/past",
      "section": "Past meetings",
-     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm."
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central."
     },
     {
      "page": "/past",
      "section": "Past meetings",
-     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm."
+     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm Central."
     }
    ],
    "fragmentsFound": [],

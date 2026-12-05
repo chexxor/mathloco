@@ -175,7 +175,7 @@
           "why": "R1, the operator's 2026-11-26 walk item 3: club history is not a thread. check:section-scope fails the build if either fact reappears here."
         },
         {
-          "needle": "ask for the host",
+          "needle": "ask anyone at the table",
           "was": "the foot of this band",
           "now": "closing block",
           "why": "same ruling; the band's goal row in copy-contract.json is about recognising a subject, not about who hosts."
@@ -241,10 +241,10 @@
           "source": "src/content.json turnout"
         },
         {
-          "needle": "dates can change - check here before you plan around one",
+          "needle": "dates can change — check here before you plan around one",
           "about": "how a meeting works",
           "source": "src/content.json schedule.changeNote",
-          "note": "MS48 (S126, D509): the sentence that a printed date is the date as of the last read. It is painted here rather than inside the hero meeting card because check:card-size R3 now measures a 40px headroom bar at both 320x844 and 390x844 and a line costs 24px @measured 2026-11-28 by `npm run check:card-size`; this card is painted on / and /dates by the same call, so the caveat travels with the dates instead of attaching to one date."
+          "note": "MS48 (S126, D509): the sentence that a printed date is the date as of the last read. It is painted here rather than inside the hero meeting card because check:card-size R3 now measures a 40px headroom bar at both 320x844 and 390x844 and a line costs 24px @measured 2026-11-28 by `npm run check:card-size`. **MS76 (S182, D578)**: the em dash in the needle is the artifact's character, not a stylistic choice - the slot printed a hyphen until F14 fixed it @measured 2026-12-05 by `grep -oE '[A-Za-z] - [A-Za-z]' .design/rendered/index.html`, and a needle typed on the old character is a needle for a sentence the build no longer prints. The card is painted on `/` only: `/dates` lost it, so the caveat no longer travels with the rows."
         },
         {
           "needle": "dates and places go up on the club’s meetup group",
@@ -278,7 +278,7 @@
           "source": "Footer.astro standing row"
         },
         {
-          "needle": "ask for the host",
+          "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine",
           "note": "MS44 §C step 2: re-homed from the threads band to the closing block, priced by the NYC Resistor precedent in roadmap-home-sections §D."
@@ -380,7 +380,7 @@
           "source": "Footer.astro"
         },
         {
-          "needle": "ask for the host",
+          "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine"
         },
@@ -433,8 +433,8 @@
         {
           "needle": "12:00 pm – 1:00 pm",
           "about": "the club's dates",
-          "source": "EventRow.astro rail",
-          "note": "The zone word is deliberately NOT in the needle. 'Central' is painted only on the FIRST row of a venue run (D397), and MS53 (S133) groups rows by series, so a same-venue row that is second in its group carries no zone word. A needle that includes 'central' is a needle that goes stale whenever the window moves a row out of a run start - the hour is the fact, the zone word is layout."
+          "source": "EventCard.astro clock, printed by timeSpan() from scheduleWindow()",
+          "note": "MS76 (round 6, **F6**, ruling **S178**, decision **D574**): the zone word now rides on every printed clock, so the hour stays the needle and `scripts/check-time-zone.mjs` is the detector for the zone. The note this row carried - that ’Central’ is painted only on the FIRST row of a venue run (D397) - was stale on the artifact @measured 2026-12-05: `/dates` printed `12:00 pm – 1:00 pm Central` once and `12:00 pm – 1:00 pm` bare. A needle carrying both hour and zone goes stale whenever the window moves a row, so the hour is the needle and the zone is the constant the component types."
         },
         {
           "needle": "angel food bakery",
@@ -451,8 +451,8 @@
         {
           "needle": "6:00 pm – 8:00 pm",
           "about": "the club's dates",
-          "source": "EventRow.astro rail",
-          "note": "Same reason as the noon row: the zone word is a venue-run property (D397), not part of the hour the page states."
+          "source": "EventCard.astro clock",
+          "note": "Same anatomy as the noon row: the hour is the needle, the zone word is the constant `zoneWord()` prints on every clock since **S178**."
         },
         {
           "needle": "kowalski's market",
@@ -467,21 +467,16 @@
           "note": "The state is dropped only from the card, never from the feed (D189)."
         },
         {
-          "needle": "copied from the club’s own calendar",
+          "needle": "each one links to the page the club posts its sign-up on",
           "about": "the club's dates",
           "source": "Schedule.astro lede",
-          "note": "The sentence that names the source stays where it always was; MS47 ask 2 only shortened the stamp two lines below it."
-        },
-        {
-          "needle": "no sign-up page for this date yet",
-          "about": "the club's dates",
-          "source": "SignUpLinksCluster empty state"
+          "note": "MS76 (round 6, **F4**, ruling **S179**): the sentence is a claim the page has to earn. `scripts/check-claim-link.mjs` reads it off the artifact and then requires every [data-surface=\"row\"] on the page to carry an anchor whose href is that row’s own event page in data/events.json. F3/F4 @measured 2026-12-05: three identical `.../join` hrefs printed under a sentence promising each date its own page."
         },
         {
           "needle": "last checked",
           "about": "the club's dates",
-          "source": "data/events.json source.fetchedAt via copiedOn()",
-          "note": "MS49 (S128, D511): the stamp stays at the LIST level on the page of record, where one line covers every row. It came off the hero card, where it sat beside a single date and read as that card’s own claim."
+          "source": "buildStamp() in src/lib/provenance.mjs, called by Schedule.astro (MS76, S178, D574)",
+          "note": "MS49 (S128, D511): the stamp stays at the LIST level on the page of record, where one line covers every row. MS76 changed WHICH date it prints - the build, never `data/events.json`’s `source.fetchedAt` @measured 2026-12-05 by `grep -o \"Last checked [A-Za-z]* [0-9]*\" .design/rendered/dates.html`, which read \"Last checked Nov 13\" on a page whose own `data-generated-on` said 2026-12-05. `scripts/check-freshness.mjs` is the detector."
         },
         {
           "needle": "join and rsvp on meetup or facebook",
@@ -586,53 +581,6 @@
     },
     {
       "page": "/dates",
-      "tag": "div",
-      "attrs": [
-        [
-          "data-role",
-          "how-it-works"
-        ]
-      ],
-      "region": "How it works",
-      "subject": "how a meeting works",
-      "note": "MS47 (S125, D508): the cadence sentence is NOT a row here. /dates prints it as the section lede above the rows and the card prints it only on the compact band (`compact && rhythm`), so one page never states the rhythm twice. Rows are the paragraphs the card actually paints; a row for a sentence the build does not paint is a stale row by R1.",
-      "rows": [
-        {
-          "needle": "walk in, find a table, buy a coffee if you want one",
-          "about": "how a meeting works",
-          "source": "Schedule.astro, the same card the compact band paints on /"
-        },
-        {
-          "needle": "nice to buy a drink or a snack for yourself at the venue",
-          "about": "how a meeting works",
-          "source": "src/content.json cost + membershipRule via answers()",
-          "note": "MS47 ask 5: this is the home the operator asked for — 'Where are we putting similar information, which is like the club's policy for event attendees? Probably on the events/dates page, right?' The card now paints on /dates as well as on /, so one card states one policy on both surfaces instead of the homepage carrying a claim the calendar page does not."
-        },
-        {
-          "needle": "bring nothing, prepare nothing",
-          "about": "how a meeting works",
-          "source": "Schedule.astro"
-        },
-        {
-          "needle": "there is no syllabus, no reading list to keep up with",
-          "about": "how a meeting works",
-          "source": "src/content.json noSyllabus"
-        },
-        {
-          "needle": "usually three to seven people at a table",
-          "about": "how a meeting works",
-          "source": "src/content.json turnout"
-        },
-        {
-          "needle": "dates can change - check here before you plan around one",
-          "about": "how a meeting works",
-          "source": "src/content.json schedule.changeNote",
-          "note": "MS48 (S126, D509): same paragraph the compact card paints on /, from the same slot - one card, one statement, two surfaces (D247 inverted)."
-        }
-      ]
-    },
-    {
-      "page": "/dates",
       "tag": "footer",
       "attrs": [
         [
@@ -649,7 +597,7 @@
           "source": "Footer.astro"
         },
         {
-          "needle": "ask for the host",
+          "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine"
         },
@@ -859,7 +807,7 @@
           "source": "Footer.astro"
         },
         {
-          "needle": "ask for the host",
+          "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine"
         },
@@ -945,7 +893,7 @@
           "source": "Footer.astro"
         },
         {
-          "needle": "ask for the host",
+          "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine"
         },
@@ -1020,7 +968,7 @@
           "source": "Footer.astro"
         },
         {
-          "needle": "ask for the host",
+          "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine"
         },
