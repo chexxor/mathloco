@@ -1,0 +1,224 @@
+{
+  "measuredAt": "2026-12-05T10:13:10.279Z",
+  "command": "node design/plate-ratio.mjs",
+  "artifact": "/home/chexxor/Git/mathloco/dist/client",
+  "routes": [
+    "/",
+    "/404",
+    "/chat",
+    "/dates",
+    "/join",
+    "/past"
+  ],
+  "brief": {
+    "ratio": 1.5,
+    "source": "docs/rulings-round-4-2026-11-16.md R5 (line 118): \">=1600px on the long edge, 3:2, natural light, no filter\" @retrieved 2026-12-05",
+    "tolerance": 0.02
+  },
+  "plates": [
+    {
+      "route": "/",
+      "slot": "PS-1",
+      "asset": "hero.DkNL5zLX.png",
+      "src": "/_astro/hero.DkNL5zLX.png",
+      "delivered": {
+        "w": 688,
+        "h": 1005
+      },
+      "declared": {
+        "w": 376,
+        "h": 549,
+        "ratio": 0.6848816029143898
+      },
+      "objectFit": "object-cover",
+      "alt": "A hexagon inscribed in a circle, with its diameters drawn",
+      "native": {
+        "w": 688,
+        "h": 1005,
+        "kind": "png"
+      },
+      "nativeRatio": 0.6845771144278607,
+      "ratio": 0.6848816029143898,
+      "againstBrief": -0.815,
+      "briefCrop": {
+        "w": 688,
+        "h": 458
+      },
+      "briefAtSlot": {
+        "cssW": 376,
+        "cssH": 251,
+        "needPixels": {
+          "w": 752,
+          "h": 501
+        },
+        "possible": false,
+        "pageDelta": -298
+      },
+      "upscaled": false
+    },
+    {
+      "route": "/",
+      "slot": "PS-5",
+      "asset": "horizon-euler1910.Bfja9Pgx.png",
+      "src": "/_astro/horizon-euler1910.Bfja9Pgx.png",
+      "delivered": {
+        "w": 698,
+        "h": 351
+      },
+      "declared": null,
+      "objectFit": null,
+      "alt": "Arcs cut from two centres, with a circle tangent to all four",
+      "native": {
+        "w": 698,
+        "h": 351,
+        "kind": "png"
+      },
+      "nativeRatio": 1.9886039886039886,
+      "ratio": 1.9886039886039886,
+      "againstBrief": 0.489,
+      "briefCrop": {
+        "w": 526,
+        "h": 351
+      },
+      "briefAtSlot": {
+        "cssW": 349,
+        "cssH": 233,
+        "needPixels": {
+          "w": 698,
+          "h": 465
+        },
+        "possible": false,
+        "pageDelta": null
+      },
+      "upscaled": false
+    },
+    {
+      "route": "/",
+      "slot": "PS-3",
+      "asset": "join.BqNPUZDr.jpg",
+      "src": "/_astro/join.BqNPUZDr.jpg",
+      "delivered": {
+        "w": 1064,
+        "h": 256
+      },
+      "declared": {
+        "w": 532,
+        "h": 128,
+        "ratio": 4.15625
+      },
+      "objectFit": "object-cover",
+      "alt": "A member writes in a notebook propped on a laptop",
+      "native": {
+        "h": 256,
+        "w": 1064,
+        "kind": "jpeg"
+      },
+      "nativeRatio": 4.15625,
+      "ratio": 4.15625,
+      "againstBrief": 2.656,
+      "briefCrop": {
+        "w": 384,
+        "h": 256
+      },
+      "briefAtSlot": {
+        "cssW": 532,
+        "cssH": 355,
+        "needPixels": {
+          "w": 1064,
+          "h": 709
+        },
+        "possible": false,
+        "pageDelta": 227
+      },
+      "upscaled": false
+    },
+    {
+      "route": "/dates",
+      "slot": "PS-2",
+      "asset": "venue.CNpDJLer.jpg",
+      "src": "/_astro/venue.CNpDJLer.jpg",
+      "delivered": {
+        "w": 1192,
+        "h": 320
+      },
+      "declared": {
+        "w": 1192,
+        "h": 320,
+        "ratio": 3.725
+      },
+      "objectFit": "object-cover",
+      "alt": "Angel Food's cup and a handwritten sheet on the table",
+      "native": {
+        "h": 320,
+        "w": 1192,
+        "kind": "jpeg"
+      },
+      "nativeRatio": 3.725,
+      "ratio": 3.725,
+      "againstBrief": 2.225,
+      "briefCrop": {
+        "w": 480,
+        "h": 320
+      },
+      "briefAtSlot": {
+        "cssW": 1192,
+        "cssH": 795,
+        "needPixels": {
+          "w": 2384,
+          "h": 1589
+        },
+        "possible": false,
+        "pageDelta": 475
+      },
+      "upscaled": false
+    }
+  ],
+  "summary": {
+    "plates": 4,
+    "declaredRatios": [
+      "1192/320",
+      "376/549",
+      "532/128",
+      "none"
+    ],
+    "offBrief": [
+      {
+        "route": "/",
+        "slot": "PS-1",
+        "asset": "hero.DkNL5zLX.png",
+        "ratio": 0.685,
+        "delta": -0.815,
+        "sourceCanSupply32": false,
+        "pageDeltaIf32": -298
+      },
+      {
+        "route": "/",
+        "slot": "PS-5",
+        "asset": "horizon-euler1910.Bfja9Pgx.png",
+        "ratio": 1.989,
+        "delta": 0.489,
+        "sourceCanSupply32": false,
+        "pageDeltaIf32": null
+      },
+      {
+        "route": "/",
+        "slot": "PS-3",
+        "asset": "join.BqNPUZDr.jpg",
+        "ratio": 4.156,
+        "delta": 2.656,
+        "sourceCanSupply32": false,
+        "pageDeltaIf32": 227
+      },
+      {
+        "route": "/dates",
+        "slot": "PS-2",
+        "asset": "venue.CNpDJLer.jpg",
+        "ratio": 3.725,
+        "delta": 2.225,
+        "sourceCanSupply32": false,
+        "pageDeltaIf32": 475
+      }
+    ],
+    "upscaled": []
+  }
+}
