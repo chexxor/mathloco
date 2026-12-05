@@ -24,7 +24,7 @@ the clean control.
 
 | # | Defect, as it read in the artifact | Reproduces? | Detector that holds it now | Its selftest @measured 2026-12-05 |
 |---|---|---|---|---|
-| F1 | `/chat` topic and its gloss meet with nothing between them: `…with draws<span … data-topic-gloss>how long a random walk lasts…` — painted as "drawshow" | yes | `check:prose-join` — `seam-no-separator`, `seam-no-space`, `gloss-empty`, `gloss-before-topic`, `topic-handle-missing`, `gloss-orphan` | **9 cases, 0 wrong** |
+| F1 | `/chat` topic and its gloss meet with nothing between them: `…with draws<span … data-topic-gloss>how long a random walk lasts…` — painted as "drawshow" | yes | `check:prose-join` — `seam-no-separator`, `seam-no-space`, `gloss-empty`, `gloss-before-topic`, `topic-handle-missing`, `gloss-orphan` | **10 cases + the denominator guard, 0 wrong** |
 | F2 | `/dates` printed `2026-12-05`, `2026-12-19`, `2026-12-09` — the third row dated before the second | yes | `check:date-order` — the printed order must equal `scheduleWindow().shown` (ascending on `/dates`, descending on `/past`) | **6 cases, 0 wrong** |
 | F3 | Three identical `href="…/join"` and three identical group URLs; no per-date page anywhere on the page | yes | `check:claim-link` — every `[data-surface="row"]` with a calendar exit links to the URL `data/events.json` carries for that date; two rows sharing one exit fails | **14 cases, 0 wrong** |
 | F4 | The page claims "each one links to the page the club posts its sign-up on" while printing no per-date link | yes (F3's consequence) | `check:claim-link` — the claim's needle is read from `design/copy-index/intents.json` **I21**, so the sentence and the rule cannot be edited apart | **14 cases, 0 wrong** |
@@ -37,7 +37,7 @@ the clean control.
 | F11 | The closing band of all six routes said "Ask for the host; they're usually the one with the laptop open" — an instruction to ask a person nobody names | yes | `check:claim-link` `ask-names-no-one`: ask/contact/write to/talk to/reach/message + an article + a role word fails unless the sentence carries the name `src/content.json`'s `leadership` slot publishes | **14 cases, 0 wrong** |
 | F12 | Five control-weighted elements stacked on the fold of `/`: 1 primary + 4 secondary, the card's ways in split across more than one element | yes | `check:primary-action` — `meeting-block-overloaded`, `meeting-block-asks-twice`, `exit-line-split`, `exit-not-on-the-line` on the element declaring `data-cta-block="calendar-event"` | **17 cases + the declaration mutation, 0 wrong** |
 | F13 | The cadence sentence on `/` conflicting with the one-surface ruling | **no — does not reproduce** | `/` paints no cadence sentence at all; the only "Every other …" on the artifact is on `/dates` @measured 2026-12-05 by `grep -o "Every other[^<]*" .design/rendered/*.html` (1 hit). The rule already exists: `design/copy-index/intents.json` **I07** declares `soleSurface`, and `check:copy-index` **R7** fails an idea reaching a second route | **27 cases, 0 wrong** (`check:copy-index:selftest`, MS74) |
-| F14 | Body copy joining clauses with a hyphen: "Mathematical - a", "needed - you", "change - check" | yes | `check:prose-join` `prose-hyphen-dash`. Scope note: `<head>` is stripped before the scan, because the page's own `<title>` is ruled to keep " - " as its joiner (**D247**) — a metadata separator is not a sentence | **9 cases, 0 wrong** |
+| F14 | Body copy joining clauses with a hyphen: "Mathematical - a", "needed - you", "change - check" | yes | `check:prose-join` `prose-hyphen-dash`, read over **every served route** — not only the pages that paint a topic row (**S190**, **D585**). Scope note: `<head>` is stripped before the scan, because the page's own `<title>` is ruled to keep " - " as its joiner (**D247**) — a metadata separator is not a sentence | **10 cases + the denominator guard, 0 wrong** |
 
 ## The one item the round-6 note got wrong, and the correction that made the gate real
 
@@ -58,7 +58,7 @@ home was extended in that home (**D264**).
 
 | Gate | New or extended | What it now sees | Live run @measured 2026-12-05 |
 |---|---|---|---|
-| `check:prose-join` | new | seams, glosses and clause joiners in rendered prose | 31 topic rows across 1 page (`/chat`), 0 findings |
+| `check:prose-join` | new | seams, glosses and clause joiners in rendered prose | 31 topic rows on 1 page (`/chat`); the clause-joiner rule reads all **6** served routes, 5 of which paint no topic row; 0 findings |
 | `check:date-order` | new | the order every dated surface prints, against the window rule | 2 pages, window `2026-12-05, 2026-12-09, 2026-12-19`, 0 findings |
 | `check:time-zone` | new | every painted clock, in `<time>` or in body text | 3 pages, 4 clocks in `<time>`, 6 in body text, 0 findings |
 | `check:claim-link` | new | a claim the page makes about its own links, and an ask that names a role nobody fills | 6 pages, 1 with dated rows (3 rows), 0 findings |
@@ -81,6 +81,35 @@ markup into the mutated copy (**D173**), which is what keeps `check:render:selft
 `check:row-groups` (MS53, **S133**, **D517**) became `check:row-labels`: **S177** flattened `/dates` into one
 chronological list, so the gate that checked group membership now checks that each row carries the format
 word `publishedName()` gives it and that no series heading came back.
+
+## The defect in the round's own detector, found after the round closed
+
+**S190**, **D585**. `check:prose-join` shipped with one denominator — the pages painting `[data-topic-row]`,
+which is `/chat` alone — while its seventh rule, `prose-hyphen-dash`, is about body prose on *any* page. F14
+was quoted from `/` and `/dates`, neither of which paints a topic row, so the shipped gate scanned exactly the
+route that had no F14 and never read the two that did. The selftest planted its F14 case on `/` and the
+planting passed, because the selftest calls the verdict on the planted page directly while the live run
+filtered the routes first: **9 cases, 0 wrong** was measuring a page the gate never opened.
+
+Demonstrated @measured 2026-12-05 (Linux native), against a fixture copy of `dist/client` in
+`.design/tmp-prose-join-denominator`:
+
+```
+node scripts/check-prose-join.mjs --dist .design/tmp-prose-join-denominator   # before: ok, exit 0
+```
+
+With the dash written into `/`'s body copy the shipped gate printed `ok` and exited **0**; after the fix the
+same planting prints `FAIL 1 finding(s): prose-hyphen-dash: /: "…No membership needed - you just come…"`
+and exits **1** @measured 2026-12-05 by `node scripts/check-prose-join.mjs --dist .design/tmp-prose-join-denominator`.
+
+The fix is the denominator, not the rule: the seam rules keep the topic-row pages (a page with no row has no
+seam — **D269**), the dash rule reads every served route, and the selftest now carries a second F14 planting
+on `/dates` plus a guard that asserts the dash denominator equals the served-route list and contains at least
+one rowless route. Both denominators are printed on every live run, so a reader can see which pages a rule
+actually opened.
+
+Same class as **D265** (a planting that measures nothing) and **D443**'s lesson about numbers that describe a
+set the code does not have: a gate that reports a coverage it does not have is green prose, not a detector.
 
 ## What this round deliberately did not gate
 

@@ -35,6 +35,15 @@
  * its address, two paragraphs) are separated by the document flow and cannot run together, so they are not
  * this gate's question (D269: a gate's denominator is the defect class it can actually see). A tight hyphen
  * inside a compound ("real-time") has no spaces, so it is not a seam and never fires.
+ *
+ * Two denominators, because this gate holds two different rules (**S190**, **D585**).
+ *   the seam rules read the pages that paint a [data-topic-row] - `/chat` today. A page with no topic row
+ *   has no seam, so scanning it for one finds nothing and proves nothing.
+ *   the clause-joiner rule (`prose-hyphen-dash`) reads EVERY served route. F14 was quoted from `/`
+ *   ("Mathematical - a") and `/dates` ("needed - you") - neither of which paints a topic row - so a
+ *   denominator built from the rows would leave the rule in the file and out of the artifact: the copy is
+ *   fixed, the regression ships green. The selftest planted its F14 case on `/` while the live scan read
+ *   only `/chat` @measured 2026-12-05, which is exactly the silent-rule class D265 refuses.
  */
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -121,23 +130,29 @@ const verdict = (html, route) => {
 
 if (!existsSync(DIST)) { console.error(`check:prose-join: no artifact at ${DIST} - run npm run build first`); process.exit(2); }
 
-const routesWithRows = (dist) => servedRoutes(dist).filter((r) => {
-  const f = pageFile(r, dist);
-  return f && readFileSync(f, 'utf8').includes('data-topic-row');
-});
+/** Both denominators, in one place, so a run can print them and a selftest can prove them (D282). */
+const scan = (dist) => {
+  const pages = servedRoutes(dist).map((route) => {
+    const f = pageFile(route, dist);
+    return f ? { route, html: readFileSync(f, 'utf8') } : null;
+  }).filter(Boolean);
+  const rowPages = pages.filter((p) => p.html.includes('data-topic-row'));
+  const rows = rowPages.reduce((n, p) => n + (p.html.match(/data-topic-row/g) ?? []).length, 0);
+  return { pages, rowPages, rows, fails: pages.flatMap((p) => verdict(p.html, p.route)) };
+};
 
 if (!SELFTEST) {
-  const routes = routesWithRows(DIST);
-  if (!routes.length) { console.error('check:prose-join: no built page paints a [data-topic-row] - the topic archive is missing or the artifact is stale'); process.exit(1); }
-  const fails = routes.flatMap((r) => verdict(readFileSync(pageFile(r, DIST), 'utf8'), r));
-  const rows = routes.reduce((n, r) => n + (readFileSync(pageFile(r, DIST), 'utf8').match(/data-topic-row/g) ?? []).length, 0);
-  console.log(`check:prose-join - ${rows} topic row(s) across ${routes.length} page(s) (${routes.join(', ')}) @measured ${new Date().toISOString().slice(0, 10)} by this gate`);
-  if (fails.length) {
-    console.log(`FAIL ${fails.length} finding(s):`);
-    for (const f of fails) console.log(`  ${f.rule}: ${f.detail}`);
+  const s = scan(DIST);
+  if (!s.pages.length) { console.error(`check:prose-join: no built page found in ${DIST} - run npm run build first`); process.exit(2); }
+  if (!s.rowPages.length) { console.error('check:prose-join: no built page paints a [data-topic-row] - the topic archive is missing or the artifact is stale'); process.exit(1); }
+  const rowless = s.pages.filter((p) => !p.html.includes('data-topic-row')).map((p) => p.route);
+  console.log(`check:prose-join - ${s.rows} topic row(s) on ${s.rowPages.length} page(s) (${s.rowPages.map((p) => p.route).join(', ')}); the clause-joiner rule reads all ${s.pages.length} served route(s) (${s.pages.map((p) => p.route).join(', ')}), ${rowless.length} of which paint no topic row @measured ${new Date().toISOString().slice(0, 10)} by this gate`);
+  if (s.fails.length) {
+    console.log(`FAIL ${s.fails.length} finding(s):`);
+    for (const f of s.fails) console.log(`  ${f.rule}: ${f.detail}`);
     process.exit(1);
   }
-  console.log('ok - every topic/gloss seam carries a visible separator and the gloss is inside its row');
+  console.log('ok - every topic/gloss seam carries a visible separator and the gloss is inside its row, and no served route joins two clauses with " - "');
   process.exit(0);
 }
 
@@ -183,18 +198,20 @@ const CASES = [
     if (!m) throw new Error('planting gloss-orphan found no topic list to plant outside (D265)');
     return h.replace(m[0], `<span class="text-label" data-topic-gloss> — a gloss with no row</span></ul>`);
   }],
-  // 7. the em dash in a shipped paragraph replaced by the hyphen the round-6 read flagged (F14).
+  // 7. the em dash in a shipped paragraph replaced by the hyphen the round-6 read flagged (F14), on `/` - a
+  //    route that paints no topic row at all.
   ['prose-hyphen-dash', (h) => h.replace('buy a coffee if you want one — that is the rent', 'buy a coffee if you want one - that is the rent'), '/'],
-  // 8. guard: a tight hyphen inside a compound is furniture, not a seam, and must stay silent.
+  // 8. the same rule on the page of record: F14's second quote ("needed - you") came from a route the seam
+  //    rules can never see, so the dash rule's denominator has to reach it (**S190**, **D585**).
+  ['prose-hyphen-dash-on-a-route-with-no-topic-rows', (h) => h.replace('Dates can change — check here before you plan around one', 'Dates can change - check here before you plan around one'), '/dates', 'prose-hyphen-dash'],
+  // 9. guard: a tight hyphen inside a compound is furniture, not a seam, and must stay silent.
   ['control-tight-hyphen', (h) => h.replace('Walk in, find a table,', 'Walk in, find a table, sign up in real-time,'), '/'],
 ];
 
 // The clean control is the WHOLE artifact, not only the pages with topic rows: the dash rule reads body prose
 // on every built route, so a control that only reads /chat would let a hyphen-dash on / through the selftest.
-const control = servedRoutes(DIST).flatMap((r) => {
-  const f = pageFile(r, DIST);
-  return f ? verdict(readFileSync(f, 'utf8'), r) : [];
-});
+const shipped = scan(DIST);
+const control = shipped.fails;
 if (control.length) {
   console.error(`check:prose-join:selftest: the shipped artifact is not clean (${control[0].rule}) - fix the page before planting defects in it (D265).`);
   process.exit(1);
@@ -202,18 +219,26 @@ if (control.length) {
 
 let wrong = 0;
 console.log(`check:prose-join selftest - ${CASES.length} cases planted in copies of ${DIST}`);
-for (const [expected, mutator, route] of CASES) {
+for (const [label, mutator, route, rule] of CASES) {
+  const expected = rule ?? label; // the label names the case; the rule is what the verdict must print
   let got;
-  try { got = plant(expected, mutator, route); } catch (e) { console.log(`  ERROR  ${expected}: ${e.message}`); wrong++; continue; }
-  if (expected.startsWith('control-')) {
+  try { got = plant(label, mutator, route); } catch (e) { console.log(`  ERROR  ${label}: ${e.message}`); wrong++; continue; }
+  if (label.startsWith('control-')) {
     const ok = got.length === 0;
-    console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected}: expected clean, got ${got.join(', ') || 'none'}`);
+    console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${label}: expected clean, got ${got.join(', ') || 'none'}`);
     if (!ok) wrong++;
     continue;
   }
   const ok = got.includes(expected);
-  console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected}: expected ${expected}, got ${got.join(', ') || 'nothing'}`);
+  console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${label}: expected ${expected}, got ${got.join(', ') || 'nothing'}`);
   if (!ok) wrong++;
 }
-console.log(wrong ? `FAIL ${wrong} case(s) wrong` : `ok - ${CASES.length} cases, 0 wrong`);
+// Derivation guard (D265): prove the dash rule's denominator is every served route, and that at least one of
+// them has no topic row - otherwise "all routes" is a claim the code does not have to honour.
+const dashRoutes = shipped.pages.map((p) => p.route);
+const rowless = shipped.pages.filter((p) => !p.html.includes('data-topic-row')).map((p) => p.route);
+const guardOk = dashRoutes.length === servedRoutes(DIST).length && rowless.length > 0;
+console.log(`  ${guardOk ? 'ok   ' : 'WRONG'} guard-dash-denominator: expected every served route (${servedRoutes(DIST).length}), got ${dashRoutes.length} (${dashRoutes.join(', ')}), of which ${rowless.length} paint no topic row (${rowless.join(', ') || 'none'})`);
+if (!guardOk) wrong++;
+console.log(wrong ? `FAIL ${wrong} case(s) wrong` : `ok - ${CASES.length} cases + the denominator guard, 0 wrong`);
 process.exit(wrong ? 1 : 0);
