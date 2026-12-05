@@ -10,7 +10,7 @@ import { publishableRows, publishedName } from '../lib/event-groups.mjs';
 // rows use (src/lib/event-item.mjs), not from a page-local parse. Two ways to read one row's hour is two ways
 // for it to drift (D264), and `timeSpan` is the one implementation that already says "time not set" for an
 // unsettled row rather than defaulting (D169/D172).
-import { displayTime, displayEndTime, venueName } from '../lib/event-item.mjs';
+import { displayTime, displayEndTime, venueName, CLOCK_ZONE } from '../lib/event-item.mjs';
 import { timeSpan } from '../lib/content.ts';
 // The window rules live outside this page so the gate that reads the built bytes (`scripts/check-rsvp-page.mjs`,
 // rule 10) can compare them against the same rule rather than a copy of it (D238's lesson, applied to the
@@ -129,6 +129,10 @@ const olderText = win.hiddenCap > 0
           const when = timeSpan({ time: displayTime(row), endTime: displayEndTime(row) });
           const where = venueName(row);
           const whenWhere = [where, when === 'time not set' ? null : when].filter(Boolean).join(', ');
+          // MS76 (round 6 F6, S178, D574): the zone word rides on the hour wherever an hour is printed, not once
+          // per page. A finished date already gone from the window still has to be placeable on the reader's own
+          // clock; `scripts/check-time-zone.mjs` reads these bytes and fails an hour with no zone beside it.
+          const zone = when === 'time not set' ? '' : ` ${CLOCK_ZONE}`;
           // The destination is the date's own page on the club's own calendar, which the snapshot already carries
           // (`row.url`). No url means no link, and a row with no link is not a call to action, so the block
           // declaration rides on the same condition rather than being painted empty.
@@ -148,7 +152,7 @@ const olderText = win.hiddenCap > 0
                   class="underline text-ink-2 hover:text-accent"
                 >{publishedName(row)}<span class="sr-only">{newTabQualifier(publishedName(row), 'the club calendar')}</span></a>
               ) : publishedName(row)}
-              {whenWhere && <p class="mt-1 text-label text-ink-3">{`It met at ${whenWhere}.`}</p>}
+              {whenWhere && <p class="mt-1 text-label text-ink-3">{`It met at ${whenWhere}${zone}.`}</p>}
             </li>
           );
         })}

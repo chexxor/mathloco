@@ -49,7 +49,7 @@ import { resolve } from 'node:path';
 import {
   HORIZON_WEEKS, MAX_ROWS, addDays, dateOf, scheduleWindow, startDate, todayInZone, feedWindow, heroStackCount,
 } from '../src/lib/event-window.mjs';
-import { publishableRows, seriesGroups } from '../src/lib/event-groups.mjs';
+import { publishableRows } from '../src/lib/event-groups.mjs';
 import { windowSentence } from '../src/lib/event-description.mjs';
 
 const args = process.argv.slice(2);
@@ -107,11 +107,9 @@ const planFor = (rows, today) => {
   // D371: the reach of the **file**, not of the page (D238 keeps those apart). Derived from the rows the grouping
   // publishes, which is what the subscriber and the lede both have to agree with.
   plan.reach = feedWindow(publishableRows(Array.isArray(rows) ? rows : []).rows);
-  // MS53 (S133): `/dates` prints the shown rows **grouped by series**, so the document order of the rows is no
-  // longer the window's date order. The expected order is re-derived from `seriesGroups()` - the function the
-  // component calls - rather than hardcoded here, because a gate that asserts the old flat order would be a
-  // second source of truth about the grouping (D479: re-derive, never bypass).
-  plan.groupOrder = seriesGroups(plan.shown).flatMap((g) => g.rows.map((m) => dateOf(m.row)));
+  // MS76 (S177) moved the ORDER rule to `scripts/check-date-order.mjs`: the flattened list prints the window's
+  // own date order, and one rule has one home (D269). This gate keeps the set and the counts; deriving a second
+  // order here would give the rule two memories of the same fact.
   return plan;
 };
 
@@ -146,11 +144,9 @@ const verdict = (html, plan, today) => {
   for (const d of printed) {
     if (!want.includes(d)) fails.push(`${d} is printed but the window rule does not list it`);
   }
-  // The set is the window's set; the ORDER is the window grouped by series (MS53). A page that prints the right
-  // dates in an order no resolver produces is still a page whose rows were placed by hand.
-  if (printed.join(',') !== plan.groupOrder.join(',')) {
-    fails.push(`the printed order (${printed.join(',')}) is not the window's order grouped by series (${plan.groupOrder.join(',')}) - the groups come from seriesGroups() in src/lib/event-groups.mjs, the function the page calls (S133, D479)`);
-  }
+  // The gate checks the SET the page prints. Which sequence the rows come in is `check:date-order`'s rule
+  // (MS76, S177), so there is no order assertion here - a page with the right dates in the wrong order is caught
+  // by the gate whose whole job is order, not twice.
   for (const d of plan.cancelledOnly) {
     if (printed.includes(d)) fails.push(`${d} is cancelled and has no open row, but the page prints it (D223)`);
   }
@@ -270,14 +266,12 @@ if (selftest) {
       note: (p) => `total=${p.total}`,
     },
     {
-      // MS53 (S133): the page's order is the window **grouped by series**, so two rows of the same series sit
-      // together even when the other series' date falls between them. The gate gets this from the resolver, not
-      // from a list typed into this file (D479).
-      name: 'two series interleaved in the file print grouped, in first-appearance order',
+  // MS76 (S177): the window's own order is ascending by date and the page prints it flat. The expectation is
+  // derived from the resolver the component calls rather than typed here (D479).
+      name: 'two series interleaved in the file come out of the window in date order',
       rows: [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')],
-      want: (p) => p.shown.map(dateOf).join(',') === '2026-11-11,2026-11-18,2026-12-02'
-        && p.groupOrder.join(',') === '2026-11-11,2026-12-02,2026-11-18',
-      note: (p) => `shown=${p.shown.map(dateOf).join(',')} groupOrder=${p.groupOrder.join(',')}`,
+      want: (p) => p.shown.map(dateOf).join(',') === '2026-11-11,2026-11-18,2026-12-02',
+      note: (p) => `shown=${p.shown.map(dateOf).join(',')}`,
     },
   ];
 
@@ -322,24 +316,18 @@ if (selftest) {
       expect: ['past the horizon'],
     },
     {
-      name: 'rows are printed out of order',
+      // The boundary MS76 drew (S177): order belongs to `check:date-order`. A hand-sorted page is clean **here**,
+      // and this case is what goes red if an order assertion is put back into this gate (D269).
+      name: "order is another gate's rule: a hand-sorted page is clean here",
       snap: [row('2026-11-11'), row('2026-12-05')],
       html: () => pageOf(['2026-12-05', '2026-11-11'], [row('2026-11-11'), row('2026-12-05')]),
-      expect: ['is not the window'],
+      expect: [],
     },
     {
-      // MS53 (S133): the grouping is a rule, so the flat date order is now the defect. Same dates, same set,
-      // hand-placed - exactly what a page returns if someone re-sorts the rows in the component.
-      name: 'the series groups are flattened back into date order',
+      // The same fixture in the window's own order: the clean control for the boundary case above.
+      name: "clean page: rows in the window's own date order",
       snap: [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')],
       html: () => pageOf(['2026-11-11', '2026-11-18', '2026-12-02'], [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')]),
-      expect: ['is not the window'],
-    },
-    {
-      // The clean control for the same fixture: the order the resolver actually produces.
-      name: 'clean page: rows grouped by series in the order the resolver gives',
-      snap: [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')],
-      html: () => pageOf(['2026-11-11', '2026-12-02', '2026-11-18'], [row('2026-11-11'), study('2026-11-18'), row('2026-12-02')]),
       expect: [],
     },
     {

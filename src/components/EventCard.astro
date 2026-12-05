@@ -48,16 +48,17 @@
  *     and a card of buttons would out-shout the date it is about.
  */
 import type { UpcomingItem } from '../lib/content.ts';
-import { formatDate, timeSpan } from '../lib/content.ts';
+import { formatDate, filled, timeSpan } from '../lib/content.ts';
 import EventLeaf from './EventLeaf.astro';
-import { geoHref } from '../lib/venue-geo.mjs';
+import { mapHref } from '../lib/venue-geo.mjs';
+import { newTabQualifier } from '../lib/links.mjs';
+import { zoneWord } from '../lib/event-item.mjs';
 
 type Props = {
   item: UpcomingItem;
-  /** The card's h2. A row uses its event name; the hero card uses its role. */
-  title: string;
-  /** Whether this card opens a venue group, so its hour carries the zone word (D397). */
-  zone?: boolean;
+  /** The card's h2. A row uses the format word the feed names (`Social`, `Study session`); the hero card uses
+     its role (`Next meeting`). Omit it and the card titles itself by that same format word (MS76, F2). */
+  title?: string;
   /** The ways out, in resolver order: { href, label, srOnly, cta, platform }. */
   exits?: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }>;
   /** Paint the venue address under the venue name. Both surfaces do (MS49 ask 7). */
@@ -69,14 +70,23 @@ type Props = {
   note?: string | null;
 };
 
-const { item, title, zone = false, exits = [], address = true, note = null } = Astro.props;
+const { item, title, exits = [], address = true, note = null } = Astro.props;
+// The card's own heading. A surface that has a role to name passes it (the hero passes "Next meeting"); a
+// row passes nothing and the card titles itself with the format word the feed names. `filled()` is what turns
+// an empty or whitespace-only title into no heading at all, so a row whose feed carries no name paints a card
+// with a date and an hour and nothing else rather than an empty <h2> (DESIGN.md "States").
+const heading = title ?? (filled(item.title) ? item.title : '');
 
 // The zone word is a fact about the clock, not a decoration: every row in data/events.json carries
 // `DTSTART;TZID=America/Chicago`, the publisher confirms that hour before writing the row, and
 // `check:ics`'s tzid rule (D188) keeps it true in the feed. It rides only when there is an hour to zone —
 // `timeSpan()` answers "time not set" for an unsettled row (D169/D172) and "time not set Central" says
 // nothing about a clock.
-const zoneWord = zone && item.time ? ' Central' : '';
+// **MS76 (round 6, F6; ruling S178, decision D574)** supersedes D397's "the word opens each venue group": the
+// round-6 read found a row printing "12:00 pm – 1:00 pm" with nothing beside it, because the word rode on a
+// flag about row position instead of on the hour. The word itself is `zoneWord()` in `src/lib/event-item.mjs`
+// — the same function `scripts/check-time-zone.mjs` reads, so the card and the gate cannot disagree (D238).
+const zone = zoneWord(item);
 // The venue name and the address are two different facts with two different jobs: the name is what the
 // meeting is *called* by place, the address is what you navigate to. `venueAddress()` in
 // src/lib/event-item.mjs strips the trailing "Minnesota" because every venue the club has ever posted is
@@ -106,13 +116,15 @@ const venueAddress = address ? item.venueAddress ?? null : null;
       <p class="tabular-nums">
         <time datetime={item.date}>
           <span class="sr-only">{formatDate(item.date, 'wide')} at </span>
-          <span class="text-label text-ink-3">{timeSpan(item)}{zoneWord}</span>
+          <span class="text-label text-ink-3">{timeSpan(item)}{zone}</span>
         </time>
       </p>
       {/* h2, not h3 (S040 §7 D8): a card is a direct child of the page's one heading, so an h3 would skip a
           level, and `check:outline` fails the build on that. The title carries no date (MS49 ask 5) — the
           leaf above already says which day, and printing it twice is the defect the operator named. */}
-      {title && <h2 class="mt-1 text-lede font-bold text-ink font-body">{title}</h2>}
+      {/* `data-row-label` is a handle, not decoration (D173): `scripts/check-row-labels.mjs` reads the format word
+          a row carries off it and compares it with `publishedName()` of the snapshot row that produced the row. */}
+      {heading && <h2 class="mt-1 text-lede font-bold text-ink font-body" data-row-label={heading}>{heading}</h2>}
     </div>
 
     {/* `max-w-measure` (32em) is the MS04 copy-lane fix; `data-copy-prose` is the handle
@@ -130,11 +142,6 @@ const venueAddress = address ? item.venueAddress ?? null : null;
           `check:venue-map` group venue bands on the element the list controls (D301). */}
       {venueName && <p class="mt-2 text-label font-semibold text-ink" data-venue-name={venueName}>{venueName}</p>}
       {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body" data-venue-address={venueAddress}>{venueAddress}</p>}
-      {/* MS48 (S126, D509): ONE map exit per printed date, in the vendor-neutral `geo:` form the operator
-          named — no Google, no Apple, no brand. The coordinates are the organizer's own field in the feed
-          (src/lib/venue-geo.mjs holds the source and the cross-check); a card whose feed carries no `geo`
-          prints no map link rather than a guessed one. The sr-only tail names WHICH venue, so five rows on
-          one page are not five identical link names (SC 2.4.4). */}
       {/* MS51 (S131, D515): the notification line, in the card's own prose zone, immediately above the exits it
          explains. It is a sourced slot (`src/content.json` `schedule.notifyLine`), so the operator can re-word it
          without touching a component (D381), and `design/section-scope.json` registers it as a fact of the card's
@@ -145,17 +152,35 @@ const venueAddress = address ? item.venueAddress ?? null : null;
          `data-notify-line` is a handle, not decoration (D173): it is what a future probe can point at without
          re-deriving the sentence from the copy. */}
       {note && <p class="mt-1 text-label text-ink-3" data-notify-line={note}>{note}</p>}
+      {/* MS48 (S126, D509) put ONE map exit on every printed date; MS76 (round 6, F9, S180, D576) changed its
+          form from `geo:` to the maps URL, because a scheme the rig does not count is a link no gate watches.
+          The count rule is unchanged: one exit, the coordinates the feed carries, no second provider. Because the
+          anchor now leaves the site, it carries the same disclosure every other outbound link carries
+          (`check:ext-links`, S041) and the sr-only tail names WHICH venue, so five rows on one page are not five
+          identical link names (SC 2.4.4).
+          It stays in the copy zone, beside the address it is a pointer to, rather than joining the exit line:
+          planting it there at the 320 floor wraps the line and takes the card 428.3 -> 468.3 px, which puts the
+          meeting block 152.7px past the fold against R4's 141px bound and the primary control 177px below it
+          against R5's, both FAIL @measured 2026-12-05 by `npm run check:card-size`. A map link is a "where",
+          not a "how do I get in", and the line below is the ways in. */}
       {item.geo && (
-        <a href={geoHref(item.geo)} data-cta="venue-map" data-venue-geo={`${item.geo.lat},${item.geo.lon}`} class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">View location on a map{venueName && <span class="sr-only"> — {venueName}</span>}</a>
+        <a href={mapHref(item.geo)} target="_blank" rel="noopener noreferrer" data-cta="venue-map" data-venue-geo={`${item.geo.lat},${item.geo.lon}`} class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">View location on a map{venueName && <span class="sr-only"> — {venueName}{newTabQualifier('View location on a map', 'map')}</span>}</a>
       )}
     </div>
 
-    {/* The exits. Quiet labels at one weight (D139): a card is already one boundary, and `data-control`
-        belongs to a page's primary ask. Every destination here comes from `signUpPaths()` through
-        `splitPaths()`, so the card and the gate that compares painted bytes against the resolver are
-        reading the same call (D264). */}
+    {/* The exits, on ONE line with a handle. Quiet labels at one weight (D139): a card is already one boundary,
+        and `data-control` belongs to a page's primary ask. Every destination here comes from `signUpPaths()`
+        through `splitPaths()`, so the card and the gate that compares painted bytes against the resolver are
+        reading the same call (D264).
+        MS76 (round 6, F12, ruling S186, decision D581) gave the line the `data-exit-line` handle so the fold is
+        checkable rather than asserted: `scripts/check-primary-action.mjs` now fails a card whose ways out are
+        split across two lines, and a meeting region carrying more than one shout or more than one pointer.
+        The fold itself is measured by `check:card-size`: the hero card+stack block crosses the 844 fold by
+        112.7px at the 320 floor against the 141px bound R4 allows, 28px of slack
+        @measured 2026-12-05 by that gate (the 76.7px this comment carried was the 2026-11-29 block, before the
+        row-label and per-row exit changes). */}
     {exits.length && (
-      <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+      <div data-exit-line class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {exits.map((e) => (
           <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
         ))}

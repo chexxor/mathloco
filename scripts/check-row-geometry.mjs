@@ -23,13 +23,14 @@
 //                               (a screen reader, a calendar importer, the next gate) can read the date as a date
 //   row-date-time-disagrees     the `<time datetime>` value is not the row's own `data-date` handle (D173: a
 //                               handle is part of the interface, so two copies of one date must agree)
-//   zone-not-stated / zone-missing / zone-repeated  the zone word opens **each venue group** (D397, supersedes
-//                               D327's once-per-page): a page that prints times and names no zone anywhere, a
-//                               group start that loses the word, a row inside a group that repeats it
-//   venue-handle-missing / venue-handle-ungrounded  the grouping the above runs on comes from each row's
-//                               `data-venue-key` handle, so the handle is load-bearing: a dated row that loses
+//   venue-handle-missing / venue-handle-ungrounded  every dated row that has a venue writes the venue's name into
+//                               its `data-venue-key` handle, so the handle is load-bearing: a dated row that loses
 //                               it, or carries one naming a room the row does not print, is the D301 class
 //                               wearing the interface D173 already calls a handle
+//   (MS76, round 6 F6/S178/D574: the zone-word rules `zone-not-stated`, `zone-missing` and `zone-repeated` are
+//    gone from this gate. D397 made the word a property of the venue grouping; MS76 put it on every printed clock,
+//    so the rule is now "a clock that says an hour says the zone", which is `scripts/check-time-zone.mjs`'s
+//    question. Two gates holding one rule is the drift AGENTS.md's "one home per rule" exists to prevent.)
 //   row-zone-order              leaf, copy — the order `design/schedule-geometry.mjs` measures against
 //   row-art-painted             a row that paints a plate or an `<img>` again (D-D, round-4 §7.1 — the rows are
 //                               typographic. What made the old plate a false claim was its NAME: `event-2026-11-07-club-social.webp`
@@ -174,13 +175,12 @@ export const rowFindings = (rows, css) => {
   return fails;
 };
 
-/** Zone naming is a property of the VENUE grouping, not of row position (D397, supersedes D327).
- * Round-6 communication review, `/dates`/Revise, asked for the zone word on every row; what it actually wants
- * is the word wherever a new room begins, since an hour with no zone reads as "the clock of the room above".
- * Rows are grouped by the venue key each one carries, and the word is required on the first row of each run
- * and forbidden on the rest. The gate re-derives the runs from the handle, and checks the handle is grounded
- * in the row's own printed copy, so neither half of the invariant is an assertion about a component. */
-export const zoneFindings = (pages) => {
+/** Every dated row that has a venue must carry the venue handle, and the handle must be a true one.
+ * MS76 (round 6, F6, S178, D574) moved the zone-word rules out of this gate: the word is no longer the opening
+ * of a venue run, it rides on every printed clock, and `scripts/check-time-zone.mjs` is the gate that reads the
+ * clock. What stays here is the handle the calendar's venue record is traceable to - the same reason
+ * `check:venue-map` refuses a map link whose venue is not the row's own (D509). */
+export const venueHandleFindings = (pages) => {
   const out = [];
   for (const page of pages) {
     const rows = page.rows.filter((r) => DATE_SENTENCE.test(r));
@@ -193,7 +193,7 @@ export const zoneFindings = (pages) => {
     if (keyed.length && keyed.length !== keys.length) {
       out.push({
         rule: 'venue-handle-missing',
-        detail: `${page.route} prints ${rows.length} dated row(s) and ${keys.length - keyed.length} of them carry no data-venue-key while others do. The zone word now opens each venue group (D397), and a row with no key cannot be placed in a group — so the gate guesses, and a page that lost the handle silently lost the zone rule. Every row that has a venue writes its name into the handle; the component derives it from the same split as the venue line.`,
+        detail: `${page.route} prints ${rows.length} dated row(s) and ${keys.length - keyed.length} of them carry no data-venue-key while others do. A row that has a venue writes its name into the handle; a page that lost the handle has a venue fact nothing else can trace to a calendar row (D173, D301).`,
       });
       continue;
     }
@@ -211,38 +211,7 @@ export const zoneFindings = (pages) => {
       if (!printed.includes(k)) {
         out.push({
           rule: 'venue-handle-ungrounded',
-          detail: `row ${i + 1} on ${page.route} carries data-venue-key="${k}" and prints no such text. The handle is what the zone rule groups on, so a handle naming an unprinted room moves the word without moving a sentence (D173, D301).`,
-        });
-      }
-    }
-    let prev = null;
-    const starts = keys.map((k) => {
-      const s = k !== prev;
-      prev = k;
-      return s;
-    });
-    const hits = keys.map(() => false);
-    rows.forEach((r, i) => {
-      hits[i] = ZONE_WORD.test(r);
-    });
-    if (!hits.some(Boolean)) {
-      out.push({
-        rule: 'zone-not-stated',
-        detail: `${page.route} prints ${rows.length} time(s) and names no zone. Every row carries DTSTART;TZID=America/Chicago, so "12:00 – 1:00" is a fact a visitor in another zone cannot place on a clock (D327, D397).`,
-      });
-      continue;
-    }
-    for (let i = 0; i < rows.length; i += 1) {
-      if (starts[i] && !hits[i]) {
-        out.push({
-          rule: 'zone-missing',
-          detail: `${page.route} row ${i + 1} opens ${keys[i] ? `the ${keys[i]} group` : 'a group'} and prints no zone word. Under D397 the word opens every venue group, because an hour with no zone reads as the clock of the room above (D327 was once per page; the read's objection was to an hour the visitor could not place, not to the word's repetition).`,
-        });
-      }
-      if (!starts[i] && hits[i]) {
-        out.push({
-          rule: 'zone-repeated',
-          detail: `${page.route} row ${i + 1} repeats the zone word inside the ${keys[i]} group. The word is the group's opening; repeating it on every date at the same room is the noise D327 was trading (D397).`,
+          detail: `row ${i + 1} on ${page.route} carries data-venue-key="${k}" and prints no such text. A handle is part of the interface (D173), so one naming a room the visitor never reads is a claim the artifact does not support (D301).`,
         });
       }
     }
@@ -267,7 +236,7 @@ if (selftest) {
       <a href="https://www.meetup.com/g/events/1/" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup" data-rsvp-date="2026-11-21" class="text-label">Sign up on Meetup</a>
     </div>`, '2026-11-21', 'Angel Food Bakery');
   const CSS = '--container-measure:32em';
-  const verdict = (rows, css, pages) => rowFindings(rows, css).concat(zoneFindings(pages ?? [{ route: '/fixture', rows }]));
+  const verdict = (rows, css, pages) => rowFindings(rows, css).concat(venueHandleFindings(pages ?? [{ route: '/fixture', rows }]));
   const cases = [
     { name: 'clean control: the shipped row, two zones and a capped lane', rows: [row(`
       <div data-leaf></div>
@@ -276,9 +245,9 @@ if (selftest) {
       <div data-copy-prose class="max-w-measure"><p class="mt-2 text-body leading-prose">Angel Food Bakery</p></div>
       <a href="https://www.meetup.com/g/events/1/" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup" data-rsvp-date="2026-11-21" class="text-label">Sign up on Meetup</a>
     </div>`, '2026-11-21', 'Angel Food Bakery')], css: CSS, want: [] },
-    { name: 'the head div is deleted, and the zone word with it', rows: [row(`
+    { name: 'the head div is deleted', rows: [row(`
       <div data-leaf></div>
-      <div data-copy><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Saturday, Nov 21 · 12:00 – 1:00</span></time></p><h2>Title</h2><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-head-missing', 'zone-not-stated'] },
+      <div data-copy><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Saturday, Nov 21 · 12:00 – 1:00 Central</span></time></p><h2>Title</h2><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-head-missing'] },
     { name: 'the prose wrapper loses max-w-measure', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><span class="text-label text-ink-3">Nov 21 Central</span><h2>Title</h2></div><div data-copy-prose><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-prose-uncapped', 'row-date-not-time'] },
@@ -304,29 +273,11 @@ if (selftest) {
     { name: 'the <time> value disagrees with the data-date handle', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-28"><span class="text-label text-ink-3">Saturday, November 21 Central</span></time></p><h2>Title</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-date-time-disagrees'] },
-    { name: 'the zone word is dropped from the first row', rows: [row(`
-      <div data-leaf></div>
-      <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Saturday, November 21 · 12:00 – 1:00</span></time></p><h2>Title</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['zone-not-stated'] },
-    { name: 'every row repeats the zone word', rows: [row(`
-      <div data-leaf></div>
-      <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Sat 21 · 12:00 Central</span></time></p><h2>A</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`, '2026-11-21'), row(`
-      <div data-leaf></div>
-      <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-12-05"><span class="text-label text-ink-3">Sat 5 · 12:00 Central</span></time></p><h2>B</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`, '2026-12-05')], css: CSS, want: ['zone-repeated'] },
-    { name: 'the zone word sits on the second row only', rows: [row(`
-      <div data-leaf></div>
-      <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Sat 21 · 12:00</span></time></p><h2>A</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`, '2026-11-21'), row(`
-      <div data-leaf></div>
-      <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-12-05"><span class="text-label text-ink-3">Sat 5 · 12:00 Central</span></time></p><h2>B</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`, '2026-12-05')], css: CSS, want: ['zone-missing', 'zone-repeated'] },
-    { name: 'clean control: two venue groups, the zone word opening each (D397)', rows: [row(`
+    { name: 'clean control: two venue groups, each with its own handle (MS76 moved the zone rule out)', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Sat 21 · 12:00 Central</span></time></p><h2>A</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Angel Food Bakery</p></div></div>`, '2026-11-21', 'Angel Food Bakery'), row(`
       <div data-leaf></div>
       <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-25"><span class="text-label text-ink-3">Wed 25 · 18:00 Central</span></time></p><h2>B</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Kowalski&#39;s Market</p></div></div>`, '2026-11-25', "Kowalski's Market")], css: CSS, want: [] },
-    { name: 'the second venue group starts without the zone word', rows: [row(`
-      <div data-leaf></div>
-      <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Sat 21 · 12:00 Central</span></time></p><h2>A</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Angel Food Bakery</p></div></div>`, '2026-11-21', 'Angel Food Bakery'), row(`
-      <div data-leaf></div>
-      <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-25"><span class="text-label text-ink-3">Wed 25 · 18:00</span></time></p><h2>B</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Kowalski&#39;s Market</p></div></div>`, '2026-11-25', "Kowalski's Market")], css: CSS, want: ['zone-missing'] },
     { name: 'a dated row loses its venue handle while the page carries one', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Sat 21 · 12:00 Central</span></time></p><h2>A</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Angel Food Bakery</p></div></div>`, '2026-11-21', 'Angel Food Bakery'), row(`
@@ -335,7 +286,7 @@ if (selftest) {
     { name: 'the handle names a room the row never prints', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Sat 21 · 12:00 Central</span></time></p><h2>A</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Angel Food Bakery</p></div></div>`, '2026-11-21', 'Blue Bottle Coffee')], css: CSS, want: ['venue-handle-ungrounded'] },
-    { name: 'clean control: two rows at one venue, the zone opening the group', rows: [row(`
+    { name: 'clean control: two rows at one venue, both handles grounded', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-11-21"><span class="text-label text-ink-3">Sat 21 · 12:00 Central</span></time></p><h2>A</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Angel Food Bakery</p></div></div>`, '2026-11-21', 'Angel Food Bakery'), row(`
       <div data-leaf></div>
@@ -375,27 +326,19 @@ const rows = pagesWithRows.flatMap((p) => p.rows);
 const cssFiles = readdirSync(DIST, { recursive: true }).map((f) => String(f)).filter((f) => f.endsWith('.css'));
 const css = cssFiles.map((f) => readFileSync(resolve(DIST, f), 'utf8')).join('\n');
 
-const fails = rowFindings(rows, css).concat(zoneFindings(pagesWithRows));
+const fails = rowFindings(rows, css).concat(venueHandleFindings(pagesWithRows));
 const tokens = [...new Set([...css.matchAll(MEASURE_TOKEN)].map((m) => `${m[1]}${m[2]}`))];
-const zoneSummary = pagesWithRows
+const venueLines = pagesWithRows
   .map((p) => {
     const dated = p.rows.filter((r) => DATE_SENTENCE.test(r));
     if (!dated.length) return '';
-    let prev = null;
-    let groups = 0;
-    for (const r of dated) {
-      const m = VENUE_KEY.exec(r);
-      const k = m ? m[1] : '';
-      if (k !== prev) groups += 1;
-      prev = k;
-    }
-    const named = dated.filter((r) => ZONE_WORD.test(r)).length;
-    return `${p.route}: word on ${named}/${dated.length} row(s), ${groups} venue group(s)`;
+    const keys = new Set(dated.map((r) => (VENUE_KEY.exec(r) ? VENUE_KEY.exec(r)[1] : '')));
+    return `${p.route}: ${dated.length} dated row(s), ${keys.size} venue handle(s)`;
   })
   .filter((s) => s);
-console.log(`check:row-geometry — ${rows.length} row(s) across ${pages.filter((p) => ROW.test(p.html)).length} page(s); measure ${tokens.join(', ') || 'MISSING'} = ~${Math.round(parseFloat(tokens[0]) / EM_PER_CHAR)} characters of serif prose at 0.455 em/char; zone opened on ${zoneSummary.length} page(s), once per venue group (${zoneSummary.join('; ') || 'none'})`);
+console.log(`check:row-geometry — ${rows.length} row(s) across ${pages.filter((p) => ROW.test(p.html)).length} page(s); measure ${tokens.join(', ') || 'MISSING'} = ~${Math.round(parseFloat(tokens[0]) / EM_PER_CHAR)} characters of serif prose at 0.455 em/char; venue handles ${venueLines.join('; ') || 'none'} (the zone word belongs to check:time-zone since MS76, S178)`);
 for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
-console.log(fails.length ? `\n${fails.length} finding(s).` : '\nEvery row is a rail and a capped copy zone, in that order, with no art painted and its date a <time>, and its zone word opening each venue group.');
+console.log(fails.length ? `\n${fails.length} finding(s).` : '\nEvery row is a rail and a capped copy zone, in that order, with no art painted, its date a <time>, and its venue handle grounded in the row\'s own printed copy.');
 process.exit(fails.length ? 1 : 0);
 
 // (the page-file resolver lives in design/emitted-routes.mjs - see servedRoutes/pageFile above)

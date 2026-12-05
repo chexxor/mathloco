@@ -68,6 +68,17 @@ import { countWord } from '../lib/content.ts';
  *  operator signed through copy-index row I48. The privacy rule is unchanged - nothing else in the archive
  *  reaches this page. */
 const topics = publishedThreads(archive);
+/** Round 6 (MS76, F1): the separator between a topic and its gloss.
+ *
+ * The archive stores two fields, `topic` and `gloss`, and the component used to paint them back to back: the
+ * gloss is a `block` span, so the eye saw two lines while the text a reader hears, a crawler reads and a gate
+ * audits was one run — "Gambler's ruin with drawshow long a random walk lasts..." @measured 2026-12-05 by
+ * `node scripts/check-prose-join.mjs` (31 findings on `/chat`). A line break is not a separator, and the fix
+ * belongs here rather than in `data/discord-threads.json`: the gap is created by the drawing, so the drawing
+ * is what closes it, and 31 signed lines are not re-signed to add punctuation (D461).
+ * Written once, in the component that prints both halves, because a rule typed in two places is a rule that
+ * drifts (D264). `scripts/check-prose-join.mjs` reads the same handle this markup writes. */
+const TOPIC_GLOSS_SEPARATOR = ' — ';
 /** The grouping, derived by one module from `data/thread-groups.json` (**MS54**, **D465**, **D522**). This component
  *  does not decide the buckets; it prints what `threadGroups()` returns. */
 const { groups, ungrouped } = threadGroups(archive, grouping);
@@ -124,9 +135,9 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
               node the gate can find (D173), and the price is measured on rows that carry it. */}
           <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
             {g.topics.map((t) => (
-              <li class="py-2 text-body leading-prose font-body text-ink">
+              <li class="py-2 text-body leading-prose font-body text-ink" data-topic-row>
                 {t.topic}
-                {t.gloss && <span class="block text-label text-ink-3 mt-1" data-topic-gloss>{t.gloss}</span>}
+                {t.gloss && <span class="block text-label text-ink-3 mt-1" data-topic-gloss>{TOPIC_GLOSS_SEPARATOR}{t.gloss}</span>}
               </li>
             ))}
           </ul>
@@ -138,9 +149,9 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
         <div class="mt-8" data-thread-group="ungrouped" data-thread-count={ungrouped.length}>
           <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
             {ungrouped.map((t) => (
-              <li class="py-2 text-body leading-prose font-body text-ink">
+              <li class="py-2 text-body leading-prose font-body text-ink" data-topic-row>
                 {t.topic}
-                {t.gloss && <span class="block text-label text-ink-3 mt-1" data-topic-gloss>{t.gloss}</span>}
+                {t.gloss && <span class="block text-label text-ink-3 mt-1" data-topic-gloss>{TOPIC_GLOSS_SEPARATOR}{t.gloss}</span>}
               </li>
             ))}
           </ul>

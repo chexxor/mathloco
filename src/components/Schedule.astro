@@ -3,8 +3,9 @@ import config from '../config.json';
 import EventRow from './EventRow.astro';
 import PhotoSlot from './PhotoSlot.astro';
 import {
-  content, value, answers, upcoming, copiedOn, formatDate, provenanceStamp,
+  content, value, answers, upcoming, formatDate, provenanceStamp,
 } from '../lib/content.ts';
+import { buildStamp } from '../lib/provenance.mjs';
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
 // can compare it against the same rule rather than a copy of it (D238).
 import { todayIn, snapshot } from '../lib/events.mjs';
@@ -15,6 +16,9 @@ import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow } from '../lib/event-window.mjs
 // does not know (D264).
 import CalendarAnswer from './CalendarAnswer.astro';
 import type { UpcomingItem } from '../lib/content.ts';
+// (Round 6, MS76: the `seriesGroups` import is gone. `check:row-labels` re-derives the label a row must carry
+// from `publishedName()` in `src/lib/event-groups.mjs` — the module still owns the vocabulary, it just no longer
+// owns a grouping, because the page no longer groups.)
 // Round-7 review (2026-11-18), `/dates`/Remove: the reach sentence leaves the page (D431), so the page no longer
 // computes a file window. `feedWindow`, `publishableRows` and `windowSentence` keep exactly one consumer each -
 // `scripts/check-schedule-window.mjs` (which still checks that a reach sentence the page *does* print is the
@@ -23,10 +27,10 @@ import type { UpcomingItem } from '../lib/content.ts';
 // The rhythm is generated from the rows this build publishes (D383), by the same module the home hero calls,
 // so `/dates`'s opening line and the hero's clause cannot be edited apart.
 import { rhythmSentence } from '../lib/rhythm.mjs';
-// MS53 (S133, D517): the series a row belongs to, and the groups those series make. The rule lives in
-// `src/lib/event-groups.mjs` — the module that already decides when two snapshot rows are one meeting — so the
-// page and `scripts/check-row-groups.mjs` cannot invent two different groupings (AGENTS.md: one home per rule).
-import { seriesGroups } from '../lib/event-groups.mjs';
+// MS53 (S133, D517) imported the series groups from `src/lib/event-groups.mjs`; MS76 (round 6, F2; ruling
+// S177, decision D573) deleted that import, because the page no longer groups. The vocabulary a row's label
+// comes from still lives in that module, and `scripts/check-row-labels.mjs` is the gate that reads it (AGENTS.md:
+// one home per rule).
 import SignUpLinks from './SignUpLinks.astro';
 import { PLATFORMS } from '../lib/rsvp.mjs';
 import { newTabQualifier, ctaSays } from '../lib/links.mjs';
@@ -173,30 +177,14 @@ if (win.hiddenCap > 0) {
   omitted.push(`It lists at most ${MAX_ROWS} dates, and ${win.hiddenCap} more ${win.hiddenCap === 1 ? 'is' : 'are'} inside that window.`);
 }
 const omittedText = omitted.join(' ');
-// D397: where the zone word goes is a property of the venue grouping, not of row position. The group key is
-// the venue's own name — the text before the first comma, which `src/lib/content.ts` documents as "name,
-// street, city" — and the same split is what `EventRow.astro` writes into its `data-venue-key` handle, so
-// the page and `scripts/check-row-geometry.mjs` agree on the grouping instead of each inventing one.
-const venueKey = (it: UpcomingItem) => String(it.venue ?? '').split(',')[0].trim();
-// MS53: the rows are grouped by series, which changes the ORDER they are painted (a series' dates sit together
-// instead of interleaving with the other series). The zone word (D397) opens each VENUE run, so it has to be
-// computed over the painted order rather than over the raw window order, or the first row of the second group
-// would carry a zone word the row above it already said.
-// `seriesGroups` lives in a plain .mjs module, so its return type is inferred from unannotated params and
-// arrives here as `any` - `astro check` (strict) then calls every destructure an implicit any. The shape is
-// stated once here so the page's own typing, not the module's looseness, decides what a row is (D173).
-const groups: { label: string; slug: string; rows: { row: UpcomingItem; i: number }[] }[] = seriesGroups(items);
-const painted: UpcomingItem[] = groups.flatMap((g) => g.rows.map((r) => r.row));
-const zoneStarts = (() => {
-  const out: boolean[] = [];
-  let prev: string | null = null;
-  for (const it of painted) {
-    const k = venueKey(it);
-    out.push(k !== prev);
-    prev = k;
-  }
-  return out;
-})();
+// MS76 (round 6, F6): the venue-run flag is gone. D397 put the zone word on the first row of each venue run,
+// which made the zone a property of grouping; the round-6 read found the Dec 19 row printed as "12:00 pm –
+// 1:00 pm" with nothing beside it. Every printed clock carries the zone, so `EventCard.astro`
+// derives it from the row's own hour and no surface passes a "is this the start of a run" prop — a prop that
+// only re-encodes a rule the row already knows is a second source of truth (D264).
+// MS53 (S133, D517) grouped the rows by series and painted them in group order; MS76 (round 6, F2) supersedes
+// that: the rows are printed in the order the window produces them — ascending by date — and each row carries
+// its own format label. `UpcomingItem` is still the shape a row is, so the type is used by the call sites below.
 // q25 ("How do I get to the venue?"), D375. `node design/visitor-questions.mjs` says the question belongs on
 // `/` and `/dates`; D372 answered it on `/join`, the page a visitor reaches after they have already decided
 // to come, which the probe prices as ANSWERED-ELSEWHERE - a placement defect, kept apart from a missing fact
@@ -259,7 +247,16 @@ const scheduleHref = '/dates';
 // When the copy was taken. This is the same stamp every published `DTSTAMP` derives from (`check:ics`'s
 // dtstamp rule asserts it), so the sentence under a date and the calendar file a subscriber holds cannot
 // disagree about when the club's calendar was last read.
-const copied = copiedOn();
+// MS76 (round 6, F5; ruling S178, decision D574): the stamp is **computed from the build**, never read out of
+// the record. `copiedOn()` returned `data/events.json`'s `source.fetchedAt` — a value written by whoever last
+// ran the harvest — so a page built on Dec 5 printed "Last checked Nov 13" @measured 2026-12-05 by
+// `node scripts/render-snapshot.mjs --out .design/rendered --quiet` and a grep of `.design/rendered/dates.html`.
+// The only read this site performs is the build itself (every route is prerendered, D73), so the date a page
+// can honestly say it checked its record is the date it was built. The harvest stamp is not lost: it lives in
+// the feed, where `check:ics`'s `dtstamp` and staleness rules already rule it (D188, D471), and it is one
+// `data-events`-adjacent fact a reader can still reach. `scripts/check-freshness.mjs` compares every
+// "Last checked <date>" with the footer's `data-generated-on` so the two cannot drift.
+const copied = buildStamp();
 // The heading is the page's own h1 on /dates and a section h2 on the homepage, where the hero owns the h1.
 // The id stays `when-we-meet` on both surfaces even where the heading beside it now reads "Dates": it is a
 // probe handle (design/grill/round14-options.mjs selects the section by this exact attribute), and the rule
@@ -367,9 +364,15 @@ const lede = compact
     // notice: the page talks about what it lacks instead of answering. The answer in that state is the
     // `CalendarAnswer` block below, and its platform line already says, in the same voice as `notifyLine`, that
     // joining either group is how a date change reaches you (MS50, S130, D514) - so the lede does not repeat it.
+    // MS76 (round 6, F4/F5/F7; rulings S178, S182; decision D578): the lede carries what a reader can act on
+    // about these rows - each row's own page, the two platforms that announce a change, and the caveat that a
+    // date on this page is a date as of the last build. "These dates are copied from the club's own calendar"
+    // is deleted, not reworded: the closing band states the same fact on every route (I38, D527) and the
+    // "Last checked <build date>" line under the rows carries the freshness, so the lede line was the second
+    // memory of one fact (D264). The change note moves here from the "How it works" card, which `/dates` no
+    // longer paints (S182), so the caveat still reaches the reader who is picking a date.
     [rhythm, kindDefinitions, ...(items.length > 0
-      ? ['These dates are copied from the club\u2019s own calendar.',
-         'Each one links to the page the club posts its sign-up on.', notifyLine]
+      ? ['Each one links to the page the club posts its sign-up on.', notifyLine, changeNote]
       : [])]
       .filter((s) => s)
       .join(' ');
@@ -448,40 +451,20 @@ const lede = compact
 
       {!compact && items.length > 0 && (
         <>
-          {/* MS53 (S133, D517): one headed group per series. Before this the page printed one flat list and every
-              row repeated its own series name as its heading - "Social", "Study session", "Social" - so a reader
-              had to read three headings to work out that two of them were the same thing (the operator's MS52-era
-              note about the date surfaces). The series name is now said ONCE, at the head of the group, and each
-              row carries the date, the hour, the place and its exits. `check:row-groups` re-derives these groups
-              from `seriesGroups()` and fails a row painted outside one, a heading naming a series the site does
-              not own, or a group whose membership disagrees with the window. */}
-          <div data-series-groups>
-            {groups.map((g) => (
-              <div class="mt-8" data-series-group={g.slug} data-series-count={g.rows.length} aria-labelledby={`series-${g.slug}`}>
-                {/* h2, not h3: `check:outline` refuses a heading that skips a level, and this page's only
-                    heading above the rows is the h1 "Dates" (the section is labelled by it), so a series head
-                    sits at the same level as "How it works". The count is deliberately OUTSIDE the heading: a
-                    heading whose text carries a number is a section name that changes every time the window
-                    moves, and `design/copy-contract.json` keys its row on that text (check:copy-contract R4). */}
-                {/* MS71 (the operator, 2026-12-03): the two groups' labels were `text-label` (13.3px) — smaller
-                    than the row text under them, so the head of a group read as a caption of its own content.
-                    A group head now takes the same tier as a `/chat` bucket head: `text-lede font-bold` (21.1/28),
-                    and the groups get the `mt-8` air `/chat` already uses. One rule for both grouped surfaces
-                    instead of two tiers that had to be explained. The count label stays `text-label text-ink-3`,
-                    outside the heading, for the reason check:copy-contract R4 gives. */}
-                <div class="flex flex-wrap items-baseline gap-4">
-                  <h2 id={`series-${g.slug}`} class="text-lede font-bold text-ink" data-series-heading={g.label}>
-                    {g.label}
-                  </h2>
-                  <span class="text-label text-ink-3 tabular-nums" data-series-count-label>{g.rows.length} {g.rows.length === 1 ? 'date' : 'dates'}</span>
-                </div>
-                <ul class="space-y-4 mt-2" data-art-cap="323">
-                  {/* D397 (was `first={i === 0}`, D327): the zone word opens each venue group, not each page. */}
-                  {g.rows.map(({ row }) => <EventRow item={row} zone={zoneStarts[painted.indexOf(row)]} title="" />)}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {/* MS76 (round 6, F2; ruling S177, decision D573): ONE list, in date order, and the format word lives
+              in the row. MS53 (S133, D517) put a heading above each series and emptied every row's own heading
+              (`title=""`) so the word was said once per group. The round-6 read of the artifact found what that
+              costs: the rows came out 12-05, 12-19, 12-09 - a reader scanning for "when can I come" met a list
+              that is not a calendar. `scheduleWindow()` already sorts the rows ascending (src/lib/event-window.mjs),
+              so the order the page paints is the order the rule computes, and `scripts/check-date-order.mjs` is what
+              proves it (D238: the gate reads the resolver, not the page).
+              The label `check:row-labels` now checks is `publishedName(row)`, the same lookup `EventCard.astro` prints,
+              so the row cannot be labelled by a word the vocabulary does not own (D339) and cannot drift from the
+              snapshot it came from. The `<ul>` keeps `data-art-cap="323"` because it is a probe handle
+              (design/schedule-geometry.mjs selects the list by it), not because a row paints a plate (D-D). */}
+          <ul class="space-y-4 mt-2" data-art-cap="323" data-row-list>
+            {items.map((row) => <EventRow item={row} />)}
+          </ul>
           {/* MS71 (2026-12-03): the copy that explains the rows now comes after them. See the note on the heading
               above: at 1240x900 the first row sat at y=735 with the lede and the venue band above it, so the
               page's own answer was under the fold. The sentences are unchanged — only their place moved — so
@@ -501,18 +484,21 @@ const lede = compact
             />
           </div>
           {/* D218's dated line, once for the list rather than once per row: "is this current?" is asked of the
-              calendar, not of a row. The stamp is the feed's own `source.fetchedAt` (`copiedOn()`), which is
-              what every published `DTSTAMP` in `/events.ics` derives from \u2014 so the page and the file a
-              subscriber holds cannot disagree about when the club was last read.
-              MS47 ask 2 (the operator, 2026-11-28: "we should consider using fewer words to communicate 'Copied
-              from the club's own calendar on Nov 13, 2026'"). Four words carry what the reader needs: Last
-              checked <date>. The source is not lost — the section lede names it two lines above, and `copiedOn()`
-              is the feed this page and `/events.ics` both read. "Last checked 13 days ago" is refused by the
-              ruling already in the tree (D431, `AGE_HONEST = 1` in src/lib/provenance.mjs): an age "ages into an
-              apology" and a calendar date ages honestly. "Last checked X hours ago" is refused on evidence —
-              every route is prerendered (D73), so an hour would claim a read no run performed, the same ground
-              D115 used to refuse a live pulse chip. `scripts/check-provenance.mjs` reads the phrase and the bare
-              date, so the shortening does not blind the gate. */}
+          calendar, not of a row.
+          MS47 ask 2 (the operator, 2026-11-28: "we should consider using fewer words to communicate 'Copied
+          from the club's own calendar on Nov 13, 2026'"). Four words carry what the reader needs: Last
+          checked <date>. The source is not lost — the section lede names it two lines above.
+          MS76 (round 6, F5, ruling S178, decision D574) changed WHICH date that line prints: it is the build
+          date, computed, never a value stored in `data/events.json`. A prerendered page (D73) that prints a
+          stamp nobody ran cannot be corrected by a reader, and the harvest stamp it used to print kept being
+          older than the page that carried it — the exact mismatch the round-6 read named. "Last checked 13
+          days ago" is still refused by the ruling already in the tree (D431, `AGE_HONEST = 1` in
+          src/lib/provenance.mjs): an age "ages into an apology" and a calendar date ages honestly. "Last
+          checked X hours ago" is refused on evidence — every route is prerendered (D73), so an hour would
+          claim a read no run performed, the same ground D115 used to refuse a live pulse chip.
+          `scripts/check-provenance.mjs` reads the phrase and the bare date, so the shortening does not blind
+          the gate, and `scripts/check-freshness.mjs` (extended in MS76) is the detector that fails a stamp
+          that disagrees with the page's own `data-generated-on`. */}
           {copied && (
             <p class="mt-2 tabular-nums"><span class="text-label text-ink-3">Last checked {copied}</span></p>
           )}
@@ -549,19 +535,26 @@ const lede = compact
           (3.85) @measured 2026-11-14 by node design/grill/palette-remap.mjs — two grounds, which D149-3c
           forbids whatever the numbers say. The 2.88 design/records/0018 measured was the pre-D316 `rule`; the
           straddle is the half of that record that still applies. */}
-          {/* MS47 (S125, D508): this card used to be `{compact && …}`, so the club's policy for anyone who turns
-              up - free, no membership, bring a question - existed on the homepage and nowhere else. The operator
-              asked where that policy lives and answered it themselves: "Probably on the events/dates page, right?"
-              The card is therefore painted on both surfaces. What stays compact-only is the join machinery around
-              it: the media column (PS-3 is a homepage slot, `check:space` ranks it by `data-slot`), the two
-              secondary controls and the paths row - `/dates` already owns the standing row (`SignUpLinks.astro`)
-              and its own primary paths in every row, and a page with two sets of join controls has no primary.
-              `data-role="how-it-works"` is what lets `check:section-scope` register the card as its own region on
-              both pages: `/dates`'s section subject is "the club's dates", and a paragraph about how a meeting
-              works inside it is R1-off-subject unless the card is a region with its own subject.
-              The heading keeps the probe id `when-we-meet` only where it is the section's own heading (the compact
-              band, which has no h1); on `/dates` the section's heading is the page h1 and this one takes its own
-              id, because a document with two `id="when-we-meet"` elements is a broken anchor, not a handle. */}
+          {/* MS47 (S125, D508) put this card on both surfaces: the operator asked where the club's policy for
+              anyone who turns up lives and answered it themselves - "Probably on the events/dates page, right?"
+              MS76 (round 6, **F7**; ruling **S182**, decision **D578**) takes it back off `/dates`. The round-6
+              read of the artifact found what MS47's answer cost: eight sentences sat verbatim on both `/` and
+              `/dates`, in the same order - "Walk in, find a table…", the policy pair, "Bring nothing…", the
+              syllabus line, the chat line, the change note, the turnout figure @measured 2026-12-05 by
+              `node .design/tmp-repeat.mjs`. A policy paragraph is a second page of prose on the page whose
+              purpose is picking a date; `/` is where a first visitor reads how the club works, and the dates
+              page owes its reader the dates. `scripts/check-prose-repeat.mjs` is the detector: a run of two or
+              more consecutive body sentences may not ship verbatim on two routes, and any exact sentence on two
+              routes must be declared by an intent row naming every route it appears on.
+              What stays compact-only, and now is: the join machinery around the card (PS-3, the two secondary
+              controls, the paths row) - `/dates` already owns the standing row (`SignUpLinks.astro`) and its own
+              primary paths in every row, and a page with two sets of join controls has no primary.
+              `data-role="how-it-works"` is what lets `check:section-scope` register the card as its own region;
+              on `/` only now, so the region's subject is the section it sits in.
+              The heading keeps the probe id `when-we-meet` (S090, D467): on `/` it is the section's only heading,
+              because the compact band has no h1, so `aria-labelledby` on the section points at it. `/dates` has
+              its own h1 with that id, and it does not print this card, so there is no second element to name. */}
+          {compact && (
           <div data-role="how-it-works">
           <div class="mt-2 bg-panel rounded-card p-6 sm:p-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
@@ -570,7 +563,7 @@ const lede = compact
                     heading the compact section opens under, so it takes the section's probe id and the level
                     the ladder needs (an h3 with no h2 above it would skip a level, which `check:outline`
                     fails). Its classes are unchanged: this is a level and an id, not a restyle. */}
-                <h2 id={compact ? headingId : 'how-it-works'} class="text-subhead font-semibold text-ink">How it works</h2>
+                <h2 id={headingId} class="text-subhead font-semibold text-ink">How it works</h2>
                 {/* Round-6 review (2026-11-16), Home/Revise + "what to do this week" item 4 (D388): this heading
                     spent itself on the website's data policy - 15 venues, the roster's age, no map pin - which is
                     the material the reviewer called "written for an auditor, not for a visitor". What ships here is
@@ -645,6 +638,7 @@ const lede = compact
             </div>
           </div>
           </div>
+          )}
 
           {compact && (
             <>

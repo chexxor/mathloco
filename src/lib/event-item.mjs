@@ -59,6 +59,25 @@ export const venueAddress = (row) => {
 export const venueGeo = (row) => parseGeo(row?.geo);
 
 /**
+ * The zone word beside a printed clock — the one place the word is decided.
+ *
+ * **MS76 (round 6, F6, ruling S178, decision D574).** The round-6 read of the artifact found a row painting
+ * "12:00 pm – 1:00 pm" with nothing beside it, because the word rode on a flag about *row position* (D327 put it
+ * once per page, D397 moved it to the start of each venue run) rather than on the hour itself. An hour the
+ * reader cannot place on their own clock is a fact the page did not finish stating.
+ *
+ * The word is not a style choice: every published row in `data/events.json` carries `DTSTART;TZID=America/Chicago`,
+ * and `scripts/check-ics.mjs`'s tzid rule (**D188**) is what keeps that true in the feed a subscriber gets.
+ * It rides only when there is an hour to zone: an organizer who has not settled the hour prints "time not set"
+ * (**D169**, **D172**), and "time not set Central" says nothing about a clock.
+ *
+ * `scripts/check-time-zone.mjs` imports this function rather than restating the word, so the gate and the
+ * component answer to one source (**D238**, **D264**).
+ */
+export const CLOCK_ZONE = 'Central';
+export const zoneWord = (item) => (item && item.time ? ` ${CLOCK_ZONE}` : '');
+
+/**
  * `content.ts`'s `upcoming()` shape, so the hero label and the schedule section read events exactly as they
  * read any other club fact: a missing piece is a named hole, and `time: null` renders "time not set".
  *
