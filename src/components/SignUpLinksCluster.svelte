@@ -47,9 +47,10 @@
 
   // `null` is the server's value and the first-visit value: no preference, canonical order.
   let preferred = $state<string | null>(null);
-  // A probe handle, not styling: `scripts/check-rsvp-preference.mjs` waits for this to appear before it
-  // reads the order, so the gate knows the difference between "the island has not hydrated yet" and
-  // "the island hydrated and did not reorder".
+  // A probe handle, not styling: the browser gate `check:rsvp-preference` (retired in MS76, **S189**, **D584**)
+  // waited for this to appear before it read the order, so the gate knew the difference between "the island has
+  // not hydrated yet" and "the island hydrated and did not reorder"; `design/grill/rsvp-card-geometry.mjs`
+  // still polls it.
   let hydrated = $state(false);
 
   // localStorage throws in private-mode Firefox and in some in-app browsers. A preference is a nicety: if

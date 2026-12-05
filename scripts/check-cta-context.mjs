@@ -194,27 +194,41 @@ if (selftest) {
       html: shell(`<p data-cta-block="discord-server">Our Discord server is busy on weeknights and quiet on Sundays. ${ext('discord-server', DISCORD, 'Discord')}</p>`),
       want: ['block-names-no-ask'],
     },
+    // MS76 (round 6, F12, S186, D581): `CALL_TO_ACTION['calendar-event'].asks` now carries `sign up` and `rsvp`
+    // because the hero's primary control IS that page. This planting is the guard on that extension: the row's
+    // asks list is not a free pass - a calendar control whose label and block name the destination but never the
+    // action still fails, which is what proves the extension named a real ask rather than silencing the rule.
+    {
+      name: 'a calendar control that names the calendar and never the ask',
+      html: shell(`<div data-cta-block="calendar-event dates-page"><p>Sat, Dec 5, 12:00 pm Central, Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park.</p><a href="https://mobilizon.labradorius.com/events/ad58ce62-65e3-47c1-9806-74166b7c6808" target="_blank" rel="noopener noreferrer" data-cta="calendar-event">The club calendar<span class="sr-only">, opens in a new tab</span></a></div>`),
+      want: ['block-names-no-ask'],
+    },
     {
       name: 'an invite that hides that it enrolls you in a server',
       html: shell(`<p data-cta-block="discord-server">Join the club on Discord and read what people said this week. ${ext('discord-server', DISCORD, 'Join the chat')}</p>`),
       want: ['block-hides-what-it-asks'],
     },
-    // MS48 (S126, D509): the venue-map anchor. These three cases are the reason `hrefMatches` in
-    // design/cta-rules.mjs now reads a row's `scheme` before its http test: without them the gate would
-    // call a `geo:` href "not an exit" and every row that ships one would be unchecked.
+    // MS48 (S126, D509) set the venue-map destination; MS76 (F9, S180, D576) moved its href from `geo:` to
+    // the maps URL. These cases are the reason `hrefMatches` in design/cta-rules.mjs reads a row's `host`,
+    // and they are what stops a row shipping an anchor its registry row does not describe.
     {
-      name: 'clean control: a geo: map anchor in a block that names the venue',
-      html: shell(`<li data-cta-block="venue-map"><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a></li>`),
+      name: 'clean control: the ruled maps anchor in a block that names the venue',
+      html: shell(`<li data-cta-block="venue-map"><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="https://maps.google.com/?q=44.9498412,-93.3824443" target="_blank" rel="noopener noreferrer" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery, opens in a new tab</span></a></li>`),
       want: [],
     },
     {
-      name: 'a venue-map anchor that opens a provider instead of geo:',
-      html: shell(`<li data-cta-block="venue-map"><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="https://www.google.com/maps/search/?api=1&query=44.9498412,-93.3824443" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a></li>`),
+      name: 'a venue-map anchor still on the retired geo: scheme',
+      html: shell(`<li data-cta-block="venue-map"><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a></li>`),
       want: ['cta-href-mismatch'],
     },
     {
-      name: 'a geo: anchor with no block declaring it',
-      html: shell(`<li><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a></li>`),
+      name: 'a venue-map anchor pointing somewhere else entirely',
+      html: shell(`<li data-cta-block="venue-map"><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="https://maps.apple.com/?ll=44.9498412,-93.3824443" target="_blank" rel="noopener noreferrer" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery, opens in a new tab</span></a></li>`),
+      want: ['cta-href-mismatch'],
+    },
+    {
+      name: 'a map anchor with no block declaring it',
+      html: shell(`<li><p>Angel Food Bakery, 8100 Minnetonka Boulevard, Saint Louis Park, Minnesota</p><a href="https://maps.google.com/?q=44.9498412,-93.3824443" target="_blank" rel="noopener noreferrer" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery, opens in a new tab</span></a></li>`),
       want: ['block-missing'],
     },
   ];

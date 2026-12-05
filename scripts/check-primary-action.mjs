@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// check:primary-action — one page gets one primary call to action.
+// check:primary-action — one page gets one primary call to action, and the meeting block gets one line.
 //
 //   npm run check:primary-action             # over the built dist/client
-//   npm run check:primary-action:selftest    # plant a doubled primary, require each to FAIL
+//   npm run check:primary-action:selftest    # plant each defect, require each to FAIL
 //
 // The rule this detector enforces is DESIGN.md's paragraph "**One page, one primary** (MS35, S068)": a built
 // page carries **at most one** `data-control="primary"`. The rule is written in DESIGN.md before this gate
@@ -17,6 +17,20 @@
 // What it enforces:
 //   FAIL  primary-doubled — a built page carries more than one `data-control="primary"`. Named with the words
 //                          each primary paints and where it points, so the fix is the demotion.
+//   FAIL  meeting-block-overloaded — the block that answers "when is the next meeting" (the element declaring
+//                          `data-cta-block` with `calendar-event` in it — the hero's block, not the card inside it,
+//                          because the card's own controls sit beside the card) paints more than
+//                          one primary or more than one secondary control. MS76 (round 6, **F12**, **S186**,
+//                          **D581**): the round-6 read counted **five** control-weighted elements stacked on the
+//                          fold of `/` @measured 2026-12-05 by `grep -oE 'data-control="[a-z]+"' .design/rendered/index.html | wc -l`; the block that is supposed to answer one question was holding five asks. The fold's geometry is `check:card-size`'s (R4, R5); this rule is about how many asks the block *declares*, which no browser measurement can name.
+//   FAIL  meeting-block-asks-twice — one destination painted twice inside the block that declares it: once as
+//                          a control, once as a quiet anchor. The shout and the line under it are the same ask
+//                          wearing two weights (D229, "said once").
+//   FAIL  exit-line-split — a card paints more than one `data-exit-line` element: the ways in are two lines, so
+//                          the fold cannot be counted as one (MS76 F12, S186).
+//   FAIL  exit-not-on-the-line — a sign-up anchor inside a card that sits outside that card's `data-exit-line`
+//                          element, or a card that paints more than one exit line. The ways in are one line
+//                          or the fold cannot be counted (MS76 F12, S186).
 //   INFO  the role census — per page: primaries, secondaries, and each primary's words. The secondary count
 //                          is PRINTED, NOT BOUNDED: the corpus that proposes "at most two secondary" is
 //                          contradicted by our own shipped tree (three secondary roles on `/` and three on
@@ -33,7 +47,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { emittedRoutes, servedRoutes, pageFile } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -71,26 +85,116 @@ const hrefOf = (attrs) => {
   return m ? m[0].replace(/^href=(["'])/, '').replace(/["']$/, '') : '';
 };
 
-/** Pure verdict over `[{route, html}]` so the selftest plants a promoted label in memory: no build, no disk,
- *  and the defect is caught on the branch that promoted it (D118). */
-export const primaryFindings = (pages) => {
+/* ---------------------------------------------------------------- MS76 (round 6, F12): the meeting block
+ * MS76 S186 / D581. Three things the fold can only be held by reading the bytes:
+ *   1. the block that answers "when is the next meeting" carries ONE shout and ONE pointer;
+ *   2. one destination is not painted twice inside the block that declares it;
+ *   3. a card's ways in are one line, not two.
+ * Each is stated here as a region read off the artifact, because the region is what the visitor sees:
+ * `data-surface="next-meeting"` is the handle `check:card-size` measures and `check:dated-surfaces` reads,
+ * so this gate and those gates key on the same element (D264, one home per rule).
+ */
+/** The block that answers "when is the next meeting": a declared context naming `calendar-event` - the id the
+ *  resolver gives the date's own page - or the element carrying the no-date state. `check:cta-context` reads the
+ *  same declaration, so the block this gate bounds and the block that gate checks are the same element (D264). */
+const MEETING_BLOCK = /<(div|section|li|ul|figure)\b[^>]*data-cta-block="([^"]*calendar-event[^"]*)"[^>]*>/g;
+const CARD_SURFACE = /<(div|li)\b[^>]*data-event-card[^>]*>/g;
+const EXIT_LINE = /<(div|ul|p)\b[^>]*data-exit-line[^>]*>/g;
+const CTA_BLOCK = /<(div|section|li|ul|figure)\b[^>]*data-cta-block="([^"]*)"[^>]*>/g;
+const SIGN_UP_ANCHOR = /<a\b[^>]*data-rsvp-platform="([^"]*)"[^>]*>/g;
+
+/** The verbatim source of one element, counted by tag depth: nested elements of the same tag included, so a
+ *  card inside a block is inside the block. `elementRegion` is what the render gates mean by "the region";
+ *  a regex that stops at the first `</div>` reads a hero card as empty (check-rsvp-page.mjs hit exactly that,
+ *  its `HERO_RE` comment), and an empty region is a clean region to a naive gate. */
+function elementRegion(html, start) {
+  const tag = /<([a-z][a-z0-9-]*)/.exec(html.slice(start))?.[1];
+  if (!tag) return '';
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g');
+  re.lastIndex = start;
+  let depth = 0, end = html.length;
+  for (;;) {
+    const m = re.exec(html);
+    if (!m) break;
+    if (m[1] === '/') { if (--depth === 0) { end = m.index; break; } } else depth++;
+  }
+  return html.slice(start, end);
+}
+
+/** Two hrefs are the same destination when neither has a fragment and the trailing slash is not a different
+ *  page. A query string IS part of the destination: `maps.google.com/?q=a` and `maps.google.com/?q=b` are two
+ *  places, so they are not one ask painted twice. */
+const destination = (href) => (href || '').split('#')[0].replace(/\/$/, '');
+
+/** Controls and quiet anchors inside one region, as `{href, role, words}`. */
+function anchorsIn(region) {
+  return [...region.matchAll(/<a\b([^>]*)>/g)].map((m) => ({
+    href: hrefOf(m[1]),
+    role: /data-control="(primary|secondary)"/.exec(m[1])?.[1] ?? null,
+    platform: /data-rsvp-platform="([^"]*)"/.exec(m[1])?.[1] ?? null,
+  }));
+}
+
+/** One page carries one shout (DESIGN.md "One page, one primary", MS35 S068). */
+function pageRoleFindings(route, html) {
+  const primary = [...html.matchAll(CONTROL)].filter((m) => m[3] === 'primary');
+  if (primary.length < 2) return [];
+  const named = primary.map((m) => `"${controlText(html, m.index + m[0].length, m[1]) || `${m[1]} (paints no words)`}" points at ${hrefOf(m[2]) || 'no href'}`);
+  return [{ rule: 'primary-doubled', detail: `${route} carries ${primary.length} primary controls: ${named.join(' and ')}. A second primary on one page is two answers to one question — the page already owns its shout, so the extra one is a secondary or a quiet label (DESIGN.md "One page, one primary"; inside a notice, no control role at all).` }];
+}
+
+/** MS76 F12, S186: the block that answers "when is the next meeting" carries one shout and one pointer, and
+ *  does not paint one destination at two weights inside the block that declares it. */
+function blockFindings(route, html) {
   const fails = [];
-  for (const p of pages) {
-    const html = markup(p.html);
-    const roles = [...html.matchAll(CONTROL)].map((m) => ({
-      role: m[3],
-      tag: m[1],
-      href: hrefOf(m[2]),
-      label: controlText(html, m.index + m[0].length, m[1]),
-    }));
-    const primary = roles.filter((r) => r.role === 'primary');
-    if (primary.length > 1) {
-      const named = primary.map((r) => `"${r.label || `${r.tag} (paints no words)`}" points at ${r.href || 'no href'}`);
-      fails.push({ rule: 'primary-doubled', detail: `${p.route} carries ${primary.length} primary controls: ${named.join(' and ')}. A second primary on one page is two answers to one question — the page already owns its shout, so the extra one is a secondary or a quiet label (DESIGN.md "One page, one primary"; inside a notice, no control role at all).` });
+  for (const m of html.matchAll(MEETING_BLOCK)) {
+    const roles = anchorsIn(elementRegion(html, m.index)).filter((a) => a.role);
+    const nPrimary = roles.filter((a) => a.role === 'primary').length;
+    const nSecondary = roles.filter((a) => a.role === 'secondary').length;
+    if (nPrimary > 1 || nSecondary > 1) {
+      fails.push({ rule: 'meeting-block-overloaded', detail: `${route}'s ${m[2]} block paints ${nPrimary} primary and ${nSecondary} secondary control(s); the block that answers "when is the next meeting" is allowed one of each. Everything else the fold offers is a quiet label (D139) or belongs to a band below it (MS76 F12, S186).` });
+    }
+  }
+  for (const m of html.matchAll(CTA_BLOCK)) {
+    const seen = {};
+    for (const a of anchorsIn(elementRegion(html, m.index))) {
+      if (a.href) (seen[destination(a.href)] ||= []).push(a.role ? `${a.role} control` : 'quiet anchor');
+    }
+    for (const [d, weights] of Object.entries(seen)) {
+      if (weights.length > 1 && weights.some((w) => w !== 'quiet anchor')) {
+        fails.push({ rule: 'meeting-block-asks-twice', detail: `${route}'s block declaring "${m[2]}" paints ${d} ${weights.length} times (${weights.join(' + ')}). One ask on one surface carries one weight; the shout and the line under it are the same destination wearing two (MS76 F12, S186, D229).` });
+      }
     }
   }
   return fails;
-};
+}
+
+/** MS76 F12, S186: a card's ways in are ONE line. A sign-up anchor outside the card's `data-exit-line` is a
+ *  way in the fold cannot count; two exit lines in one card is two stacks where one was meant. */
+function cardExitFindings(route, html) {
+  const fails = [];
+  for (const m of html.matchAll(CARD_SURFACE)) {
+    const region = elementRegion(html, m.index);
+    const lines = [...region.matchAll(EXIT_LINE)];
+    if (lines.length > 1) {
+      fails.push({ rule: 'exit-line-split', detail: `${route}'s card opening at byte ${m.index} paints ${lines.length} data-exit-line elements. The ways in are one line; two lines is the fold carrying two stacks (MS76 F12, S186).` });
+    }
+    const spans = lines.map((l) => [l.index, l.index + elementRegion(region, l.index).length]);
+    for (const a of [...region.matchAll(SIGN_UP_ANCHOR)]) {
+      if (!spans.some(([from, to]) => a.index >= from && a.index < to)) {
+        fails.push({ rule: 'exit-not-on-the-line', detail: `${route}'s card carries a sign-up exit for ${a[1]} outside its data-exit-line element. A card whose ways in are not one line is a card the fold cannot count (MS76 F12, S186).` });
+      }
+    }
+  }
+  return fails;
+}
+
+/** Pure verdict over `[{route, html}]` so the selftest plants a promoted label in memory: no build, no disk,
+ *  and the defect is caught on the branch that promoted it (D118). */
+export const primaryFindings = (pages) => pages.flatMap((p) => {
+  const html = markup(p.html);
+  return [...pageRoleFindings(p.route, html), ...blockFindings(p.route, html), ...cardExitFindings(p.route, html)];
+});
 
 /** The census the report prints, secondaries included because no rule bounds them. */
 export const roleCensus = (pages) => pages.map((p) => {
@@ -113,6 +217,26 @@ const JOIN_SECONDARIES = `<a href="https://discord.com/invite/wx5S7YJSkU" data-c
 /** The `/past` empty-calendar notice as it ships, plus its quiet label: one boundary, no control role
  *  (D108's state grammar). */
 const PAST_NOTICE = `<div role="status" class="inset-shadow-rule rounded-control px-4 py-6"><p class="text-label font-medium text-ink-3">Nothing listed yet</p><h2 class="text-lede">No finished date on our calendar</h2><button class="inline-flex min-h-8 text-label font-medium text-ink underline decoration-rule">Try again</button></div>`;
+
+/** The meeting block as MS76 (F12, S186) shapes it: a declared context, the card (venue, one exit line),
+ *  the page's one shout beside it, the stack as the block's one pointer. Class lists elided for the same
+ *  reason as above — paint is `check:render`'s, the role and the line are this gate's. */
+const CAL_URL = 'https://mobilizon.labradorius.com/events/ad58ce62-65e3-47c1-9806-74166b7c6808';
+const MEETING_CARD = (inner) => `<div data-surface="next-meeting" data-date="2026-12-05" data-event-card data-cta-block="meetup-group facebook-group venue-map"><div data-copy-prose><p data-venue-name="Angel Food Bakery">Angel Food Bakery</p><a href="https://maps.google.com/?q=44.9498412,-93.3824443" data-cta="venue-map">View location on a map</a></div>${inner}</div>`;
+const ONE_LINE = `<div data-exit-line><a href="https://www.meetup.com/minneapolis-mathematics-book-club/join" data-rsvp-platform="Meetup">Join the Meetup group</a><a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a></div>`;
+const SHOUT = `<a href="${CAL_URL}" data-cta="calendar-event" data-control="primary">Sign up for Sat, Dec 5</a>`;
+const POINTER = `<a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack>2 more dates</a>`;
+const SHIPPED_MEETING_BLOCK = `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE)}${SHOUT}${POINTER}</div>`;
+
+/** The six built pages as they actually ship — the control every planting is measured against (D282).
+ *  A selftest whose clean control is a hand-written fragment proves the gate is green on a page nobody built. */
+const shippedControl = () => {
+  if (!existsSync(DIST)) return null;
+  return servedRoutes(DIST).map((route) => {
+    const file = pageFile(route, DIST);
+    return file ? { route, html: readFileSync(file, 'utf8') } : null;
+  }).filter(Boolean);
+};
 
 const runSelftest = () => {
   const cases = [
@@ -156,9 +280,58 @@ const runSelftest = () => {
       pages: [{ route: '/', html: HOME_PRIMARY }, { route: '/join', html: JOIN_PRIMARY }],
       want: [],
     },
+    // --- MS76 (round 6, F12, ruling S186, decision D581): the meeting block ---
+    {
+      name: 'clean control: the meeting block MS76 ships — one shout, one pointer, one exit line',
+      pages: [{ route: '/', html: SHIPPED_MEETING_BLOCK }],
+      want: [],
+    },
+    {
+      name: 'clean control: the same destination painted twice in two DIFFERENT blocks is two asks, not one ask twice',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event">${SHOUT}</div><div data-cta-block="dates-page"><a href="${CAL_URL}">Read the date</a></div>` }],
+      want: [],
+    },
+    {
+      name: 'the shout painted a second time as a quiet exit inside the card (the defect MS76 F12 named)',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<a href="${CAL_URL}" data-cta="calendar-event">See this date on the club calendar</a>${ONE_LINE}`)}${SHOUT}${POINTER}</div>` }],
+      want: ['meeting-block-asks-twice'],
+    },
+    {
+      name: 'the meeting block gains a second pointer',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE)}<a href="/past" data-cta="archive-page" data-control="secondary">See past dates</a>${SHOUT}${POINTER}</div>` }],
+      want: ['meeting-block-overloaded'],
+    },
+    {
+      name: 'the meeting block gains a second shout',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE)}${SHOUT}<a href="/join" data-cta="join-page" data-control="primary">Join the club</a>${POINTER}</div>` }],
+      want: ['meeting-block-overloaded', 'primary-doubled'],
+    },
+    {
+      name: 'the card splits its ways in across two lines',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<div data-exit-line><a href="https://www.meetup.com/minneapolis-mathematics-book-club/join" data-rsvp-platform="Meetup">Join the Meetup group</a></div><div data-exit-line><a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a></div>`)}${SHOUT}${POINTER}</div>` }],
+      want: ['exit-line-split'],
+    },
+    {
+      name: 'one way in walks out of the exit line and back into the copy zone',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a>${ONE_LINE}`)}${SHOUT}${POINTER}</div>` }],
+      want: ['exit-not-on-the-line'],
+    },
+    // The mutation that proves the rule reads the DECLARED block rather than "any two anchors on a page":
+    // strip the data-cta-block declaration and the duplicated ask is invisible to the gate (D471).
+    {
+      name: 'mutation: the same duplicated ask with its block declaration removed stays silent (the rule is the declaration)',
+      pages: [{ route: '/', html: `<div>${MEETING_CARD(`<a href="${CAL_URL}" data-cta="calendar-event">See this date on the club calendar</a>${ONE_LINE}`)}${SHOUT}${POINTER}</div>` }],
+      want: [],
+    },
   ];
 
   let bad = 0;
+  const shipped = shippedControl();
+  if (!shipped) {
+    console.error('check:primary-action:selftest: the clean control is the shipped artifact — build first (npm run build).');
+    process.exit(1);
+  }
+  cases.unshift({ name: 'clean control: the shipped artifact, all built pages, byte for byte', pages: shipped, want: [] });
   for (const c of cases) {
     const found = primaryFindings(c.pages);
     const got = found.map((f) => f.rule);

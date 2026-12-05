@@ -61,7 +61,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import {
   LINK_KEYS, PLATFORMS, PREF_KEY, EVENT_PAGES, hourOf, signUpPaths, newTabQualifier,
-  ROW_PRIMARY_PLATFORM, RSVP_PLATFORMS, splitPaths, EXIT_BAND_PLATFORMS, exitBandUrls,
+  ROW_PRIMARY_PLATFORM, RSVP_PLATFORMS, splitPaths, EXIT_BAND_PLATFORMS, exitBandUrls, sourceEventPage,
 } from '../src/lib/rsvp.mjs';
 import { MARKS, MARK_COUNT, markId } from '../src/lib/platform-marks.mjs';
 import { dateOf, scheduleWindow, todayInZone, isPast } from '../src/lib/event-window.mjs';
@@ -148,6 +148,11 @@ const BAND_RE = /<footer\b[\s\S]*?<\/footer>/;
  *  Counted cross-site, which is the class `check:ext-links` already draws around an exit (S041: an internal
  *  route is not an exit), so the club's own `/events.ics` is not one of the six. */
 const OUTSIDE_BAND_LIMIT = 6;
+/** MS76 (round 6, ruling S181, decision D577): the ceiling's denominator is the **host**, not the URL. Three
+ *  Mobilizon event pages for one club calendar are not three places a visitor can go; counting URLs made
+ *  `/dates` fail for pointing nowhere new @measured 2026-12-05 by `npm run check:rsvp-page` (12 anchors,
+ *  7 URLs, 4 hosts). Both numbers are printed so a reader can see which one the rule used. */
+const hostOf = (href) => { try { return new URL(href).host.toLowerCase(); } catch { return href.toLowerCase(); } };
 /** An Astro island wrapper. `SignUpLinksCluster` is one (S022, D281): Astro server-renders it, so the bytes
  *  above come out of the component, and the same wrapper is what lets the browser reorder them. */
 const ISLAND_RE = /<astro-island[^>]*>/g;
@@ -310,6 +315,12 @@ const surfacesOf = (html) => {
 const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetchedAt, age, discordFetchedAt, discordAge, today, pageName, dates = true, past = false, chunks = {} }) => {
   const fails = [];
   const surfaces = surfacesOf(html);
+  // MS76 (round 6, F3; ruling S179, decision D575): every painted row now carries its own date's page on the
+  // club's own calendar, and `signUpPaths()` suppresses the "no page for this date" note when the record holds
+  // one. A gate that re-derives the resolver from `{date, hour}` alone would compute a note the component never
+  // painted and call the shipped artifact a defect (D311: two surfaces of one fact must agree), so the
+  // record's own url is carried into every re-derivation here.
+  const recordPage = (date) => sourceEventPage(eventRows.find((r) => dateOf(r) === date));
   const bandMatch = BAND_RE.exec(html);
   const band = bandMatch ? bandMatch[0] : null;
   const bandLinks = band ? linksOf(band) : [];
@@ -325,8 +336,12 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
   //    cluster of its own the next time the markup moves.
   if (!surfaces.length && clusters.length) {
     fails.push(`${pageName} paints a sign-up cluster with no printed date to attach it to`);
-  } else if (surfaces.length && clusters.length !== 1) {
-    fails.push(`${pageName} prints ${surfaces.length} row(s) and ${clusters.length} standing cluster(s) — the standing cluster renders once per page (D-B, round-4 §6), not once per row and not twice`);
+  } else if (surfaces.length && clusters.length > 1) {
+    // MS76 (round 6, F10; ruling S184, decision D579): the ceiling is *at most one*, not exactly one. Since
+    // S179 every printed row carries its own date's page, `splitPaths` dedups every club-wide exit the band
+    // already owns, and on today's artifact that leaves the standing half empty on every route — so a page of
+    // rows with no standing cluster is the shape the resolver produces, not a page missing a row.
+    fails.push(`${pageName} prints ${surfaces.length} row(s) and ${clusters.length} standing clusters — at most one standing cluster renders per page (D-B, round-4 §6; MS76 S184, D579), and a page whose rows each own their date page paints none`);
   }
   // A ruled page printing neither a row nor a cluster is legitimate on both surfaces now: an upcoming calendar
   // is empty some weeks (record 0010's designed state), and `/past` prints nothing today because every date
@@ -368,7 +383,7 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
     // the gate never picks whichever hour it happened to try first (D169: an unsettled hour is not a guess).
     const hoursOnDate = [...new Set(eventRows.filter((r) => dateOf(r) === s.date).map(hourOf).filter(Boolean))];
     const tries = (hoursOnDate.length ? hoursOnDate : [null]).map((h) => {
-      const p = signUpPaths({ date: s.date, time: h }, meetupEvents, urls, discordEvents);
+      const p = signUpPaths({ date: s.date, time: h, url: recordPage(s.date) }, meetupEvents, urls, discordEvents);
       return { state: p.state, want: splitPaths(p, urls).row };
     });
     const t = tries.find((x) => x.want.length === primary.length && x.want.map((d) => d.href).join('|') === primary.map((l) => l.attrs.href).join('|')) ?? tries[0];
@@ -402,7 +417,7 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
       continue;
     }
     const hoursOnDate = [...new Set(eventRows.filter((r) => dateOf(r) === date).map(hourOf).filter(Boolean))];
-    const wants = (hoursOnDate.length ? hoursOnDate : [null]).map((h) => splitPaths(signUpPaths({ date, time: h }, meetupEvents, urls, discordEvents), urls).row);
+    const wants = (hoursOnDate.length ? hoursOnDate : [null]).map((h) => splitPaths(signUpPaths({ date, time: h, url: recordPage(date) }, meetupEvents, urls, discordEvents), urls).row);
     const want = wants.find((w) => w.map((d) => d.href).join('|') === anchors.map((l) => l.attrs.href).join('|')) ?? wants[0];
     if (want.length !== anchors.length) {
       fails.push(`${pageName}'s hero card for ${date} paints ${anchors.length} sign-up link(s); the resolver's per-date half returns ${want.length} (${want.map((d) => d.platform).join(', ') || 'none'}) — the hero card and a /dates row are the same component (MS49, S128)`);
@@ -468,7 +483,7 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
 
     // 3d. The destinations, recomputed from the resolver — the STANDING half (D-B). Meetup is not in this
     //     row any more; it is in every row above, and rule 2 is what proves it there.
-    const paths = signUpPaths({ date: at['data-rsvp-date'], time: paintedHour === 'unsettled' ? null : paintedHour }, meetupEvents, urls, discordEvents);
+    const paths = signUpPaths({ date: at['data-rsvp-date'], time: paintedHour === 'unsettled' ? null : paintedHour, url: recordPage(at['data-rsvp-date']) }, meetupEvents, urls, discordEvents);
     const want = splitPaths(paths, urls).standing;
     if (at['data-rsvp-state'] !== paths.state) {
       fails.push(`${pageName} cluster on ${date} is stamped state "${at['data-rsvp-state']}" but signUpPaths() returns "${paths.state}"`);
@@ -575,7 +590,17 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
   //     against rather than a number somebody read off one screenshot, and it is what prices the split: five
   //     row primaries plus one standing exit is the six, a seventh cross-site anchor fails the build here.
   const bandUrls = exitBandUrls(urls);
+  // MS76 (round 6, S189, D584): the ORDER the band paints its exits. `check:rsvp-preference` (browser set)
+  // held this in a browser because the standing row was the surface the preference island reordered;
+  // S184/D579 removed that row, so the browser step retired with the surface it measured and the rule moved
+  // to the byte gate that already owns the band. A band that paints Discord before Meetup is the page
+  // disagreeing with the one list that declares the exits (D264).
+  const bandOrder = bandLinks.map((l) => l.attrs['data-rsvp-platform']).filter(Boolean);
+  if (bandOrder.join(', ') !== EXIT_BAND_PLATFORMS.join(', ')) {
+    fails.push(`${pageName}'s exit band paints ${bandOrder.join(', ')} in that order; EXIT_BAND_PLATFORMS in src/lib/rsvp.mjs declares ${EXIT_BAND_PLATFORMS.join(', ')} — the order a visitor reads is the order the club declared (D264, S189)`);
+  }
   let outsideBand = 0;
+  let outsideUrls = 0;
   let outsideAnchors = 0;
   if (band) {
     for (const [platformKey, urlKey] of Object.entries(LINK_KEYS)) {
@@ -603,9 +628,11 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
     // see which one the rule is enforcing.
     const outside = [...html.replace(band, '').matchAll(CROSS_ANCHOR)];
     outsideAnchors = outside.length;
-    outsideBand = new Set(outside.map((m) => (m[0].match(/href=["']([^"']+)/i) || ['',''])[1])).size;
+    const hrefs = outside.map((m) => (m[0].match(/href=["']([^"']+)/i) || ['',''])[1]);
+    outsideUrls = new Set(hrefs).size;
+    outsideBand = new Set(hrefs.map(hostOf)).size;
     if (outsideBand > OUTSIDE_BAND_LIMIT) {
-      fails.push(`${pageName} paints ${outside.length} outbound link(s) outside the exit band to ${outsideBand} different destinations; round-4 §10 caps a page at ${OUTSIDE_BAND_LIMIT} destinations outside the footer. Measured on the shipped artifact @measured 2026-11-29 by npm run check:rsvp-page: / 4 anchors / 4 destinations, /dates 6 / 2, /join 4 / 3, /chat 1 / 1, /past 1 / 1, /404 1 / 1 — a date's RSVP pair is one destination repeated, and the fix for a page that reaches somewhere new is the split in src/lib/rsvp.mjs, not a copy edit.`);
+      fails.push(`${pageName} paints ${outside.length} outbound link(s) outside the exit band reaching ${outsideBand} different host(s) (${outsideUrls} URL(s)); round-4 §10 caps a page at ${OUTSIDE_BAND_LIMIT} destinations outside the footer, and MS76 (S181, D577) reads a destination as a host. Measured on the shipped artifact @measured 2026-12-05 by npm run check:rsvp-page: / 7 anchors / 6 URLs / 5 hosts, /dates 12 / 7 / 4, /past 3 / 3 / 2 — a date's calendar page and its platform pair are one club calendar, and the fix for a page that reaches somewhere genuinely new is the split in src/lib/rsvp.mjs, not a copy edit.`);
     }
   } else {
     fails.push(`${pageName} paints no exit band, so ${EXIT_BAND_PLATFORMS.join(', ')} has no owner and the ceiling has no inside/outside boundary (scripts/check-page-exit.mjs is what requires the band itself)`);
@@ -726,7 +753,7 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
     }
   }
 
-  return { surfaces, clusters, fails, outsideBand, outsideAnchors };
+  return { surfaces, clusters, fails, outsideBand, outsideUrls, outsideAnchors };
 };
 
 // ------------------------------------------------------------------------ selftest (D118)
@@ -833,8 +860,8 @@ if (selftest) {
   // `Schedule.astro` builds by handing `SignUpLinks` the first item. The band is the fixture's own, byte-shaped
   // to `src/components/Footer.astro`: the ceiling in rule 6c has to have an inside and an outside, so a page
   // fixture without a band would be a fixture the rule cannot judge.
-  const bandHtml = (us = urls) =>
-    `<footer class="bg-ink text-band-text"><nav aria-label="Where to next">${EXIT_BAND_PLATFORMS.map((platform) => {
+  const bandHtml = (us = urls, order = EXIT_BAND_PLATFORMS) =>
+    `<footer class="bg-ink text-band-text"><nav aria-label="Where to next">${order.map((platform) => {
       const key = Object.keys(LINK_KEYS).find((k) => PLATFORMS[k] === platform);
       const href = us[LINK_KEYS[key]];
       return href ? `<a href="${href}" target="_blank" rel="noopener noreferrer" data-rsvp-platform="${platform}">Exit to ${platform}<span class="sr-only">, opens in a new tab</span></a>` : '';
@@ -870,7 +897,11 @@ if (selftest) {
     { name: 'a printed row with no sign-up action at all', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), ''), ctx, want: ['carries no sign-up action'] },
     { name: 'the standing cluster stamped with the LAST printed date instead of the first', html: clean.replace(clusterHtml({ date: '2026-11-11', time: '18:00' }), clusterHtml({ date: '2026-11-21', time: '12:00' })), ctx, want: ["other than the page's first printed date"] },
     { name: 'a row that carries the standing cluster inside it (the shape before D-B)', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), island(clusterHtml({ date: '2026-11-21', time: '12:00' }))), ctx, want: ['not inside a row (D-B, round-4 §6)'] },
-    { name: 'two standing clusters on one page', html: `${clean}${island(clusterHtml({ date: '2026-11-21', time: '12:00' }))}`, ctx, want: ['standing cluster(s)', 'renders once per page'] },
+    { name: 'two standing clusters on one page', html: `${clean}${island(clusterHtml({ date: '2026-11-21', time: '12:00' }))}`, ctx, want: ['standing clusters', 'at most one standing cluster renders per page'] },
+    // MS76 (S184, D579): the ceiling is "at most one", so the zero-cluster page — the shape the resolver
+    // produces once every row owns its date page — is a control, not a defect. Without this row the rule
+    // would still be satisfied by a gate that fails every page the build can actually emit (D265).
+    { name: 'clean control: rows that each own their date page, no standing row', html: clean.replace(island(clusterHtml({ date: '2026-11-11', time: '18:00' })), '').replace(/<svg class="hidden" aria-hidden="true">[\s\S]*?<\/symbol>\s*<\/svg>/, ''), ctx, want: [] },
     { name: 'a row that keeps a club-wide exit inside it as well as its per-date pair', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), `${rowAnchor({ date: '2026-11-21', time: '12:00' })}<a href="https://discord.com/invite/wx5S7YJSkU" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Discord" data-rsvp-date="2026-11-21">Join the Discord chat</a>`), ctx, want: ['carries 1 link(s) for a standing platform', 'standing resources render once per page'] },
     { name: 'a row whose sign-up link sprouts a platform glyph', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), rowAnchor({ date: '2026-11-21', time: '12:00' }).replace('>Sign up on Meetup', '><svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#pm-meetup"></use></svg>Sign up on Meetup')), ctx, want: ['platform mark(s) on its sign-up link'] },
     { name: 'a cluster whose hour the feed never confirmed', html: clean.replace(clusterHtml({ date: '2026-11-11', time: '18:00' }), clusterHtml({ date: '2026-11-11', time: '18:00' }, { hour: '20:00' })), ctx, want: ['claims hour 20:00'] },
@@ -898,6 +929,13 @@ if (selftest) {
     // MS47 moved the Facebook group into the band, so the URL-equality half of this rule now lives in rule 6c
     // (the band path must equal config.URLs.facebookGroup) rather than in the standing row. Same defect, one home.
     { name: 'the band Facebook exit sent to a group events page instead of the group', html: page([['2026-11-11', '18:00']]).replace('<a href="https://www.facebook.com/groups/planted" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Facebook">Exit to Facebook', '<a href="https://www.facebook.com/groups/planted/events/999/" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Facebook">Exit to Facebook'), ctx, want: ['Facebook band path goes to https://www.facebook.com/groups/planted/events/999/; config.URLs.facebookGroup says https://www.facebook.com/groups/planted']},
+    // MS76 (round 6, S189, D584): the band's ORDER. `check:rsvp-preference` (browser set) used to hold this in a
+    // real browser, because the standing row was the surface the preference island reordered; S184/D579 removed
+    // that row, so the browser gate retired with the surface it measured and the rule moved to the byte gate that
+    // already owns the band. Two mutations of one class, because a rule that fails only on a reversal would pass
+    // a rotation.
+    { name: 'the exit band painted in the reverse of the declared order', html: clean.replace(bandHtml(urls), bandHtml(urls, [...EXIT_BAND_PLATFORMS].reverse())), ctx, want: ['exit band paints Facebook, Discord, Meetup in that order; EXIT_BAND_PLATFORMS'] },
+    { name: 'the exit band rotated so Discord leads', html: page([['2026-11-11', '18:00']]).replace(bandHtml(urls), bandHtml(urls, [PLATFORMS.discord, PLATFORMS.meetup, PLATFORMS.facebook])), ctx, want: ['exit band paints Discord, Meetup, Facebook in that order; EXIT_BAND_PLATFORMS'] },
     // The order class needs two standing exits to have anything to swap, and since MS47 the band owns every
     // club-wide exit, so the only thing the standing row can carry is a guild **event page**. Two of them for one
     // hour (fixture entry d6) is therefore both the shape the order rule can still be exercised on and the proof
@@ -951,16 +989,17 @@ if (selftest) {
     // The number in the message is derived from the fixture, so the want is the rule's own wording plus the cap,
     // not a hard-coded count — a count hard-coded here drifts the moment the standing row changes (this case
     // already drifted once, from 9 to 8, when MS47 moved the Facebook group to the band).
-    { name: 'four more outlets than the ceiling allows', html: `${clean.replace('</main>', '<a href="https://example.com/a">One more</a><a href="https://example.com/b">Two more</a><a href="https://example.com/c">Three more</a><a href="https://example.com/d">Four more</a></main>')}`, ctx, want: ['outbound link(s) outside the exit band', 'caps a page at 6'] },
-    // The MS49 re-derivation of the same ceiling: it counts **destinations**, so ten anchors to two
-    // destinations is legal and ten anchors to ten destinations is not. The two plantings below are the pair
-    // The MS49 re-derivation of the same ceiling: it counts **destinations**, so a page whose three date cards
-    // each point at the same two groups is legal and a page that reaches seven different places is not. The
-    // pair below proves the rule counts destinations and not anchors: the control paints nine anchors to the
-    // destinations the fixture already paints (so the anchor count crosses the old raw bar while the
-    // destination count does not), and the planting paints seven anchors to seven new destinations.
-    { name: 'nine anchors to destinations the page already reaches: under the ceiling', html: clean.replace('</main>', (() => { const row = splitPaths(signUpPaths({ date: '2026-11-11', time: '18:00' }, meetup, urls, discord), urls).row.map((d) => d.href); return `${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<a href="${row[i % row.length]}">out ${i}</a>`).join('')}</main>`; })()), ctx, want: [] },
-    { name: 'seven anchors to seven destinations: over the ceiling', html: clean.replace(`</main>`, `${[1, 2, 3, 4, 5, 6, 7].map((i) => `<a href="https://example.com/new${i}">out ${i}</a>`).join('')}</main>`), ctx, want: ['different destinations; round-4 §10 caps a page at 6'] },
+    // MS76 (S181, D577): the cap counts hosts, so these four anchors reach four hosts the page has never
+    // reached before - four more than the ceiling, on top of the fixture's own.
+    { name: 'four more hosts than the ceiling allows', html: `${clean.replace('</main>', '<a href="https://a.example.com/">One more</a><a href="https://b.example.com/">Two more</a><a href="https://c.example.com/">Three more</a><a href="https://d.example.com/">Four more</a></main>')}`, ctx, want: ['outbound link(s) outside the exit band', 'caps a page at 6'] },
+    // The MS49 re-derivation of the same ceiling, re-denominated by MS76: it counts **hosts**, so a page whose
+    // three date cards each point at the same club calendar is legal and a page that reaches seven different
+    // places is not. The pair below proves the rule counts hosts and not anchors: the control paints nine
+    // anchors to hosts the fixture already paints, the planting paints seven anchors to seven hosts nobody
+    // has reached yet, and the third case is the one a URL counter alone could not see - three URLs, one host.
+    { name: 'nine anchors to hosts the page already reaches: under the ceiling', html: clean.replace('</main>', (() => { const row = splitPaths(signUpPaths({ date: '2026-11-11', time: '18:00' }, meetup, urls, discord), urls).row.map((d) => d.href); return `${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<a href="${row[i % row.length]}">out ${i}</a>`).join('')}</main>`; })()), ctx, want: [] },
+    { name: 'seven anchors to seven hosts: over the ceiling', html: clean.replace(`</main>`, `${[1, 2, 3, 4, 5, 6, 7].map((i) => `<a href="https://host${i}.example.com/">out ${i}</a>`).join('')}</main>`), ctx, want: ['different host(s)', 'caps a page at 6'] },
+    { name: 'three URLs to one host: one destination under the ceiling', html: clean.replace('</main>', `<a href="https://mobilizon.labradorius.com/events/1">date one</a><a href="https://mobilizon.labradorius.com/events/2">date two</a><a href="https://mobilizon.labradorius.com/events/3">date three</a></main>`), ctx, want: [] },
     { name: 'a cluster stamped with a Discord snapshot the build did not read', html: page([['2026-11-11', '18:00']]).replace('data-rsvp-discord-snapshot="none"', 'data-rsvp-discord-snapshot="2026-10-01T00:00:00.000Z"'), ctx, want: ['Discord snapshot is 2026-10-01T00:00:00.000Z']},
     { name: 'a Discord age painted for a snapshot this build has no source for', html: page([['2026-11-11', '18:00']]).replace('data-rsvp-discord-age="unknown"', 'data-rsvp-discord-age="0.2"'), ctx, want: ['no Discord snapshot to be that old']},
     // (retired with MS42: the Discord freshness planting; its replacement is
@@ -1045,7 +1084,7 @@ for (const page of PAGES) {
     const file = resolve(DIST, url.replace(/^\/+/, ''));
     chunks[url] = existsSync(file) ? readFileSync(file, 'utf8') : undefined;
   }
-  const { surfaces, clusters, fails, outsideBand, outsideAnchors } = pageFindings(html, {
+  const { surfaces, clusters, fails, outsideBand, outsideUrls, outsideAnchors } = pageFindings(html, {
     meetupEvents: EVENT_PAGES.meetup, discordEvents: EVENT_PAGES.discord, eventRows: events.events ?? [], urls,
     fetchedAt, age, discordFetchedAt, discordAge, today, pageName: page.name, dates: page.dates, past: page.past, chunks,
   });
@@ -1059,7 +1098,7 @@ for (const page of PAGES) {
   const links = clusters.flatMap((c) => c.links).concat(surfaces.flatMap((s) => s.anchors)).map((l) => l.attrs['data-rsvp-platform']);
   const window = scheduleWindow(events.events ?? [], today);
   const inWindow = surfaces.filter((s) => window.shown.map(dateOf).includes(s.date)).length;
-  console.log(`ok    ${page.name}: ${surfaces.length} printed date(s), ${clusters.length} standing cluster(s), ${links.length} sign-up link(s) [${links.join(', ') || 'none'}], states ${states.join('/')}; ${inWindow} of them inside the schedule window; ${outsideAnchors} outbound anchor(s) outside the exit band reaching ${outsideBand} destination(s) (limit ${OUTSIDE_BAND_LIMIT} destinations)`);
+  console.log(`ok    ${page.name}: ${surfaces.length} printed date(s), ${clusters.length} standing cluster(s), ${links.length} sign-up link(s) [${links.join(', ') || 'none'}], states ${states.join('/')}; ${inWindow} of them inside the schedule window; ${outsideAnchors} outbound anchor(s) outside the exit band reaching ${outsideBand} host(s) from ${outsideUrls} URL(s) (limit ${OUTSIDE_BAND_LIMIT} hosts)`);
 }
 
 // (D294) Every other emitted page: the sprite is path data, and path data is only worth shipping on a page that

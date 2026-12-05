@@ -10,7 +10,9 @@
  * The same split `event-window.mjs` and `ics-data.mjs` make (D238): a rule implemented in two places is a
  * rule that drifts. This file is imported by `src/components/SignUpLinks.astro` (used by `EventRow.astro`
  * and `HeroSection.astro`), by `src/lib/ics.mjs`, by `scripts/check-rsvp.mjs`, by `scripts/check-rsvp-page.mjs`
- * and by `scripts/check-rsvp-preference.mjs`. A component that stops calling
+ * and by `scripts/check-rsvp-page.mjs`. Its remembered-platform reorder was policed in the browser by
+ * `check:rsvp-preference`, retired in MS76 (**S189**, **D584**) when the standing row it measured stopped
+ * being painted. A component that stops calling
  * it, or a gate that hard-codes its own regex, is caught by the page gate comparing the built bytes against
  * this code.
  *
@@ -39,7 +41,7 @@
  * same thing from the other end, on the painted bytes.
  */
 import { dateOf } from './event-window.mjs';
-import { newTabQualifier, ctaIdFor } from './links.mjs';
+import { newTabQualifier, ctaIdFor, CALL_TO_ACTION } from './links.mjs';
 // The wording of the outbound-link qualifier lives in `src/lib/links.mjs` (S041); it is re-exported here so
 // the gates that already read this module read the same string the components paint.
 export { NEW_TAB_QUALIFIER, newTabQualifier } from './links.mjs';
@@ -394,6 +396,30 @@ export const feedUrl = (row, meetupEvents = []) => {
   return matching.length === 1 ? matching[0].url : null;
 };
 
+/** The page **this build's own record** holds for one printed date: the `url` field every published row of
+ *  `data/events.json` carries, which is the date's own page on the club's own calendar instance.
+ *
+ *  MS76 (round 6, F3, ruling S179, decision D575). The round-6 read of the artifact found every `/dates` row
+ *  pointing at the same two club-wide group pages, while the page's own lede claimed "Each one links to the page
+ *  the club posts its sign-up on" — a claim the artifact contradicted three rows deep. The URL was already in the
+ *  record (`/past` has painted it per row since MS64, **S148**, **D540**); what was missing was a reader on the
+ *  row.
+ *
+ *  It is a lookup, not a template: the host and the path shape come from `CALL_TO_ACTION['calendar-event']` in
+ *  `src/lib/links.mjs`, the same registry `check:cta-context` and `check:ext-links` read, so the resolver, the
+ *  markup and the gate agree on what a calendar page is instead of each holding its own regex (**D264**). A row
+ *  whose record carries no usable url gets null and paints nothing — an absent page is not a link to invent.
+ */
+export const sourceEventPage = (item) => {
+  const reg = CALL_TO_ACTION['calendar-event'];
+  const url = String(item?.url ?? '').trim();
+  if (!reg || !/^https:\/\/[^\s]+$/.test(url)) return null;
+  let host;
+  try { host = new URL(url).host; } catch { return null; }
+  if (host !== reg.host || !url.includes(reg.pathContains)) return null;
+  return url;
+};
+
 /** How many of the open pages printed on this date the record's own clock settles. The same function serves
  *  both calendars, because the contract's key is the same for both: date + wall-clock hour. A settled hour
  *  matches exactly; an unsettled one may only match when the date has exactly one page, so a link is never
@@ -415,10 +441,14 @@ const stateFor = (matching, discordMatching) => {
 /** The row's own sentence for the hole, written from what the snapshots prove rather than from an assumption.
  *  DESIGN.md's "States" rule: an absence is a named state, never a blank. A date with a Discord event page and
  *  no Meetup page has no hole to name, so it gets no sentence (D274). */
-const noteFor = (matching, onDate, discordMatching) => {
+const noteFor = (matching, onDate, discordMatching, ownPage) => {
   if (matching.length > 1) return 'Meetup has more than one page for this date.';
   if (matching.length === 1) return null;
   if (discordMatching.length) return null;
+  // MS76 (round 6, F10): the sentence names a hole, and the row above the standing row already fills it — the
+  // date's own page on the club's own calendar is painted on the row itself. A page that prints the date and
+  // its page and then says "no page for this date" contradicts itself in eight words.
+  if (ownPage) return null;
   if (onDate.length) return 'Meetup has a page for this date at a different time.';
   return 'No sign-up page for this date yet — ask in the chat and the club will tell you when it is posted.';
 };
@@ -463,6 +493,7 @@ export const signUpPaths = (item, meetupEvents = [], urls = {}, discordEvents = 
   const matching = matchPages(onDate, hour);
   const discordOnDate = openDiscordEvents(discordEvents).filter((e) => e.date === date);
   const discordMatching = matchPages(discordOnDate, hour);
+  const ownPage = sourceEventPage(item);
 
   const destinations = [];
   // A label that already names the platform needs only the mode of opening; a label that is an event title
@@ -510,9 +541,49 @@ export const signUpPaths = (item, meetupEvents = [], urls = {}, discordEvents = 
     discord: discordMatching,
     otherOnDate: onDate.length - matching.length,
     destinations,
-    note: noteFor(matching, onDate, discordMatching),
+    eventPage: ownPage,
+    note: noteFor(matching, onDate, discordMatching, ownPage),
   };
 };
+
+/** Every way out of one printed date, in the order the row paints it.
+ *
+ *  MS76 (round 6, F3, ruling S179, decision D575): a row's first exit is **the date's own page on the club's own
+ *  calendar**, taken from the record the row came from (`sourceEventPage`), and the resolver's per-date platform
+ *  half follows it. Before this round every row on `/dates` pointed at the same two club-wide group pages, so the
+ *  page's claim that each date links to its sign-up page was false on the artifact and no gate could see it.
+ *
+ *  This is a function and not a line in `EventRow.astro` for the same reason `splitPaths` is one: the row, the
+ *  hero card and `scripts/check-rsvp-page.mjs` all read one call, so a component cannot invent an exit the
+ *  resolver never produced (**D264**). The calendar page is deliberately **not** pushed into `destinations`:
+ *  `destinations` is the list of *platform* sign-up paths, and the club's own calendar is not a platform a visitor
+ *  joins — `check:rsvp-page`'s cluster rules count `data-rsvp-platform` anchors, and folding this one in would
+ *  make a club route look like a standing platform link.
+ */
+export const rowExits = (paths, urls = {}) => {
+  const page = paths.eventPage ?? sourceEventPage({ url: paths.eventPage });
+  const exits = [];
+  if (page) {
+    // MS76 (round 6, F12/F4; ruling S179, decision D575): the label carries the ask word. `check:cta-context`
+    // `block-names-no-ask` needs one of CALL_TO_ACTION['calendar-event'].asks in the label or its block, and
+    // "This date on the club calendar" names a destination without saying what the visitor does there.
+    const label = 'See this date on the club calendar';
+    exits.push({ href: page, label, srOnly: newTabQualifier(label, 'the club calendar'), cta: 'calendar-event', perDate: true });
+  }
+  return [...exits, ...splitPaths(paths, urls).row];
+};
+
+/** The ways out a **card** paints when the page already carries a control to that date's own page.
+ *
+ *  MS76 (round 6, F12; ruling **S186**, decision **D581**): the hero card and the hero's primary control sit in
+ *  one declared block and both point at the same Mobilizon page - the shout and the quiet line under it are one
+ *  ask wearing two weights, which is what `check:primary-action` now names `meeting-block-asks-twice`
+ *  @measured 2026-12-05 by `node scripts/check-primary-action.mjs` (1 finding, on `/`). A `/dates` row has no
+ *  shout of its own, so a row keeps the calendar exit; the hero does not, because its primary IS that page. The
+ *  filter lives here and not in `HeroSection.astro` for the same reason `rowExits` does: the resolver is the only
+ *  place that knows which exits are per-date (**D264**).
+ */
+export const cardExits = (paths, urls = {}) => rowExits(paths, urls).filter((e) => !e.perDate);
 
 /**
  * The platform this visitor last signed up on, remembered in `localStorage` (D281).

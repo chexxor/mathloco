@@ -23,6 +23,12 @@
 //                            so it is not an exit and needs no new-tab qualifier, and forcing it into a second
 //                            window strands the reader in a page that is not the club's)
 //   FAIL external-no-blank   an outbound link that navigates the reader away in the same window
+//   FAIL scheme-not-https    a link whose scheme is not https (MS76 F9, S180, D576): the round-6 read found
+//                            the site's `geo:` map exits sitting outside this gate's denominator, because the
+//                            gate counted only `https?://`. A scheme the rig cannot count is a link no rule
+//                            reaches, so the denominator now takes every absolute scheme and refuses the ones
+//                            that are not https (mailto: and tel: are the two named exceptions - they are not
+//                            web pages and the reader's own client answers them).
 //   FAIL qualifier-visible   the words "opens in a new tab" painted where a sighted reader sees them
 //   FAIL no-qualifier        an anchor that leaves the site with nothing in its accessible name saying so
 //   FAIL name-repeats        the same platform word in the visible label AND in the sr-only suffix
@@ -71,6 +77,10 @@ const accessibleName = (inner, attrs) => {
   return inner.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
 };
 const isExternal = (href) => /^https?:\/\//i.test(href);
+// MS76 (F9, S180, D576): the denominator is every absolute scheme, not just http(s). `mailto:` and `tel:` are
+// the exceptions named in the header, and a relative path is not a scheme at all.
+const schemeOf = (href) => /^([a-z][a-z0-9+.-]*):/i.exec(href)?.[1].toLowerCase() ?? null;
+const SCHEME_EXEMPT = ['mailto', 'tel'];
 
 /**
  * Pure verdict over one page's HTML, so the selftest can plant without a build.
@@ -86,7 +96,15 @@ export const extLinkFindings = (html, pageName = 'page') => {
     const target = attr(attrs, 'target');
     const rel = attr(attrs, 'rel') ?? '';
     const external = isExternal(href);
-    if (!external && !target) continue; // an internal link (or a `geo:` map exit) is not this gate's business
+    const scheme = schemeOf(href);
+    if (scheme && !SCHEME_EXEMPT.includes(scheme) && scheme !== 'https') {
+      // Counted in the denominator BEFORE the https rules run: a `geo:` anchor is a link the reader follows,
+      // and the defect round 6 named was precisely that it was not counted at all (MS76 F9, S180, D576).
+      checked++;
+      fails.push({ rule: 'scheme-not-https', detail: `${pageName} paints href="${href}" - scheme "${scheme}:" is not https, so this link sits outside every rule this gate runs on outbound anchors (MS76 F9, S180, D576).` });
+      continue;
+    }
+    if (!external && !target) continue; // an internal club route is not this gate's business
     checked++;
 
     // 1. A new tab must not be reachable through the opener's window.
@@ -152,7 +170,7 @@ if (selftest) {
     { name: 'clean control: a labelled link with its qualifier', html: ext('Sign up on Meetup', NEW_TAB_QUALIFIER), want: [] },
     { name: 'clean control: internal path, no target', html: '<a href="/schedule">Our schedule page</a>', want: [] },
     { name: 'clean control: aria-label carries the qualifier', html: '<a href="https://example.com/y" target="_blank" rel="noopener" aria-label="Discord, opens in a new tab">Chat</a>', want: [] },
-    { name: 'clean control: the shipped geo: map exit, byte for byte', html: '<a href="geo:40.7172269,-73.9583933?q=40.7172269,-73.9583933" data-cta="venue-map" data-venue-geo="40.7172269,-73.9583933" class="min-h-8 inline-flex items-center text-label">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a>', want: [] },
+    { name: 'clean control: the shipped map exit, byte for byte', html: '<a href="https://maps.google.com/?q=40.7172269,-73.9583933" target="_blank" rel="noopener noreferrer" data-cta="venue-map" data-venue-geo="40.7172269,-73.9583933" class="min-h-8 inline-flex items-center text-label">View location on a map<span class="sr-only"> — Angel Food Bakery, opens in a new tab</span></a>', want: [] },
     { name: 'clean control: the shipped cluster anchor, byte for byte', html: ext('Sign up on Meetup', newTabQualifier('Sign up on Meetup', PLATFORMS.meetup)), want: [] },
     { name: 'blank with no rel at all', html: '<a href="https://example.com/z" target="_blank">Meetup</a>', want: ['blank-no-rel', 'no-qualifier'] },
     { name: 'rel noreferrer without noopener', html: '<a href="https://example.com/z" target="_blank" rel="noreferrer">Meetup<span class="sr-only">, opens in a new tab</span></a>', want: ['blank-no-rel'] },
@@ -163,9 +181,11 @@ if (selftest) {
     { name: 'a doubled word with no platform involved', html: ext('Join the the group on Discord', ', opens in a new tab'), want: ['label-repeats-word'] },
     { name: 'clean control: a hyphenated name is not a repeat', html: ext('Common Denominator - Study Session', ' on Meetup, opens in a new tab'), want: [] },
     { name: 'an internal route opening a new tab', html: '<a href="/join" target="_blank" rel="noopener">Ways in</a>', want: ['internal-blank'] },
-    { name: 'the geo: map exit forced into a new tab', html: '<a href="geo:40.7172269,-73.9583933?q=40.7172269,-73.9583933" target="_blank" rel="noopener noreferrer">View location on a map<span class="sr-only">, opens in a new tab</span></a>', want: ['internal-blank'] },
+    { name: 'the retired geo: map exit, painted back on a row', html: '<a href="geo:40.7172269,-73.9583933?q=40.7172269,-73.9583933" data-cta="venue-map">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a>', want: ['scheme-not-https'] },
+    { name: 'an outbound link on http instead of https', html: '<a href="http://example.com/x" target="_blank" rel="noopener noreferrer">Meetup<span class="sr-only">, opens in a new tab</span></a>', want: ['scheme-not-https'] },
+    { name: 'a map-style scheme with no host at all', html: '<a href="ftp://maps.example.com/x">Map file</a>', want: ['scheme-not-https'] },
     { name: 'an outbound link that keeps the reader in the same tab', html: '<a href="https://example.com/x" rel="noopener">Meetup</a>', want: ['external-no-blank'] },
-    { name: 'a mailto link with no rel', html: '<a href="mailto:club@example.com">Write to us</a>', want: [] },
+    { name: 'clean control: a mailto link - the named scheme exception', html: '<a href="mailto:club@example.com">Write to us</a>', want: [] },
     { name: 'a link that says new window instead of new tab', html: ext('Join the chat on Discord', ', opens in a new window'), want: ['no-qualifier'] },
     { name: 'every defect at once on one page', html: `${ext('Join the Facebook group', 'Facebook, opens in a new tab')}<a href="https://example.com/q" target="_blank">Meetup</a>`, want: ['name-repeats', 'blank-no-rel', 'no-qualifier'] },
   ];

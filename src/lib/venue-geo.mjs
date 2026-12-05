@@ -3,10 +3,12 @@
  *
  * MS48 (S126, D509), the operator's tick on item 1 of `docs/nycresistor-comparison-2026-11-28.md` §9:
  * "one map link, not four. Their address carries four providers; ours carries none. A single 'open in a map'
- * on `/dates` answers Q4 and Q76." The operator named the form: the vendor-neutral `geo:` anchor,
- * `geo:<lat>,<long>?q=<lat>,<long>`, labelled "View location on a map". Google and Apple are permitted only
- * as a fallback if `geo:` proves unusable — it did not (see the test quoted in the session report and in
- * D509), so no provider is named here and no provider's hue or brand is borrowed.
+ * on `/dates` answers Q4 and Q76." The form the operator named then was the vendor-neutral `geo:` anchor,
+ * `geo:<lat>,<long>?q=<lat>,<long>`, labelled "View location on a map", with Google and Apple permitted only as
+ * a fallback. **That form is no longer what ships**: MS76 (round 6, F9, ruling **S180**, decision **D576**)
+ * moved the map exit to `https://maps.google.com/?q=<lat>,<long>` - see `mapHref` below for why, and for the
+ * alternative that was written down and not taken. The "one link, not four" half of MS48 still holds, and
+ * `scripts/check-venue-map.mjs` is the gate that holds it.
  *
  * WHERE THE COORDINATES COME FROM — stated so a reader can re-take it, because a number typed from memory
  * is a number nobody can check (D92's defect class, `measure-a-claim`'s rule):
@@ -40,10 +42,23 @@ export const parseGeo = (value) => {
   return { lat: a, lon: b };
 };
 
-/** The vendor-neutral anchor the operator named. Both the point and the query are the same pair: `q` is what
- *  a map app shows as the searched place, so a client that ignores the coordinate still lands on the venue
- *  rather than on an empty map centred on nowhere. */
-export const geoHref = (geo) => {
+/** The one map exit a printed date gets.
+ *
+ * MS76 (round 6, F9, ruling **S180**, decision **D576**) replaced MS48's vendor-neutral `geo:` anchor with
+ * `https://maps.google.com/?q=<lat>,<lon>`, on the operator's own instruction. The reason is not taste - it is
+ * visibility: `scripts/check-ext-links.mjs` counts a link by its scheme, and a `geo:` href sat outside its
+ * denominator entirely, so the site's most-used exit on a date row was governed by no gate at all. The round-6
+ * read counted it as a defect precisely because the rig could not see it ("invisible in `src/`, visible in the
+ * rendered text"). The same href is now a plain outbound link, so it inherits every rule the rig already
+ * enforces on one: `rel="noopener"`, `target="_blank"`, the sr-only new-tab disclosure, one link per row.
+ *
+ * The pair is still `lat,lon` and still comes from the feed (see the header of this file): only the wrapper
+ * changed. The alternative that was considered and not taken is keeping `geo:` and adding a scheme rule to
+ * `check:ext-links` - that makes the invisible link visible to the rig but leaves the reader with an anchor
+ * whose behaviour depends on their device, and the operator's brief named the maps URL. The decision is
+ * recorded as D576 with both alternatives written down.
+ */
+export const mapHref = (geo) => {
   if (!geo) return null;
-  return `geo:${geo.lat},${geo.lon}?q=${geo.lat},${geo.lon}`;
+  return `https://maps.google.com/?q=${geo.lat},${geo.lon}`;
 };

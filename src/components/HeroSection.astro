@@ -10,7 +10,7 @@ import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // MS42 (S092, D471): the per-date page lists come from `EVENT_PAGES` in the resolver, and it is empty until the
 // handoff carries a per-platform link set — so today this control falls back to the group's join page, and the
 // label below says what it is.
-import { EVENT_PAGES, signUpPaths, splitPaths } from '../lib/rsvp.mjs';
+import { EVENT_PAGES, signUpPaths, rowExits, cardExits } from '../lib/rsvp.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
 import CalendarAnswer from './CalendarAnswer.astro';
 
@@ -132,7 +132,7 @@ const stackCount = heroStackCount(upcoming(), todayIn());
 // sign-up page exists for it, the control falls back to `/join`, the club's own route, and the label says
 // what it is: a way in, not a sign-up for a date that does not exist.
 const signUpFor = nextMeeting
-  ? splitPaths(signUpPaths(nextMeeting, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord), config.URLs).row[0] ?? null
+  ? rowExits(signUpPaths(nextMeeting, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord), config.URLs)[0] ?? null
   : null;
 // The hero's own words for the destination the resolver chose. The accessible-name suffix is derived from THESE
 // words rather than copied off the row: `newTabQualifier` adds the platform only when the label does not already
@@ -165,16 +165,29 @@ const signUpFor = nextMeeting
 // Meetup page for this date (or the standing group when there is none) and the club's Facebook group - the
 // exact list every `/dates` row paints, from `splitPaths()` in src/lib/rsvp.mjs. One call, one split, so the
 // hero card and a row cannot disagree about how many ways out a date has (D264).
-const heroExits: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }> = nextMeeting ? splitPaths(signUpPaths(nextMeeting, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord), config.URLs).row : [];
+// MS76 (round 6, F12; ruling S186, decision D581) narrows that list for the CARD only: the hero's primary
+// control already points at this date's calendar page, so the card painting the same page as a quiet line under
+// it is one ask wearing two weights - `check:primary-action`'s `meeting-block-asks-twice` fails the artifact for
+// it @measured 2026-12-05. `cardExits()` is the resolver's own answer to "which of these exits does a card need,
+// given the page already shouts this one", so the hero cannot decide that by hand.
+const heroExits: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }> = nextMeeting ? cardExits(signUpPaths(nextMeeting, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord), config.URLs) : [];
 // The card declares its own context block, exactly as `EventRow.astro` declares one for a row (D301): every
 // anchor the card paints - the map exit and each sign-up link - has to sit in an element that names its
 // destination, and `check:cta-context` reads the nearest such element off the built bytes. Without it the
 // card's links sit inside the hero's `join-page + dates-page` block and the gate reports a block declared
 // for a destination the card never points at.
 const heroCardBlock = [...heroExits.map((e) => e.cta), nextMeeting?.geo ? 'venue-map' : null].filter(Boolean).join(' ') || undefined;
+/* MS76 (round 6, F12; ruling S186, decision D581): the shout is now the only way in to this date's page - the
+   card's quiet calendar exit is gone (cardExits above) - so the block has to say in words where the shout leads.
+   `check:cta-context`'s block-names-no-destination rule (S090, D467) failed the artifact the moment the exit
+   left, because the only word "calendar" in the region was on the anchor we removed @measured 2026-12-05.
+   The destination rides in the sr-only name rather than the visible label: the visible label is 22 characters
+   and the card+stack block has 28px of fold headroom at the 320 floor @measured 2026-12-05 by
+   `npm run check:card-size`, so the words a visitor sees stay as they are and the accessible name - what
+   SC 2.4.4 actually requires - carries the destination. */
 const heroPrimary = signUpFor?.perDate
-  ? { href: signUpFor.href, cta: signUpFor.cta, label: `Sign up for ${formatDate(nextMeeting.date, 'short')}`, external: true }
-  : { href: '/join', cta: 'join-page', label: 'Join the club', external: false };
+  ? { href: signUpFor.href, cta: signUpFor.cta, label: `Sign up for ${formatDate(nextMeeting.date, 'short')}`, destination: 'the club calendar', external: true }
+  : { href: '/join', cta: 'join-page', label: 'Join the club', destination: null, external: false };
 /* MS50 (S130, D514, docs/adr/0012-request-time-date-window.md): the state the window can be IN, and the one
    this page used to paint nothing for.
    Before MS50 the hero painted `{nextMeeting && …}`, so a calendar with nothing ahead of today rendered an empty
@@ -350,7 +363,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             no page paints. */}
       {nextMeeting && (
                 <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-measure">
-          <EventCard item={nextMeeting} title="Next meeting" zone={true} exits={heroExits} note={notifyLine} />
+          <EventCard item={nextMeeting} title="Next meeting" exits={heroExits} note={notifyLine} />
           {/* MS52 (S132, D516): the stack IS the pointer. Before this round the pile was three things: two
               keylined plates plus a button beside them — a decoration under a control, and the operator's
               MS49 ask 2 was exactly that ("there are two button links right next to each other on the root
@@ -451,7 +464,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
               data-cta={heroPrimary.cta}
               data-control="primary"
               class='w-full flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
-              >{heroPrimary.label}{heroPrimary.external && <span class="sr-only">{newTabQualifier(heroPrimary.label, signUpFor.platform)}</span>}</a
+              >{heroPrimary.label}{heroPrimary.external && <span class="sr-only">{newTabQualifier(heroPrimary.label, heroPrimary.destination ?? signUpFor?.platform)}</span>}</a
             >
           </div>
           {/* The secondary used to be `target=_blank` at Meetup's own events page, which made the site's own

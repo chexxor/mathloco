@@ -170,7 +170,14 @@ export const CALL_TO_ACTION = {
   'calendar-event': {
     where: 'that date’s own page on the club’s own calendar',
     names: ['calendar', 'page'],
-    asks: ['met', 'held', 'happened', 'see', 'list', 'read', 'record'],
+    // MS76 (round 6, F12, ruling **S186**, decision **D581**): the hero's primary control is this destination
+    // (`Sign up for Sat, Dec 5`), so the ask word for this row is the one the label already carries. The row was
+    // written for `/past`, where the reader only *reads* a finished date; the same page is also where a visitor
+    // signs up for a date that has not happened yet, which is what the `/dates` lede claims of every printed row
+    // (I21, **S179**, **D575**) @measured 2026-12-05 by `node scripts/check-claim-link.mjs` (3 rows, 3 distinct
+    // record pages). A vocabulary that names only the reading half makes `check:cta-context` fail a control whose
+    // own words do name the ask @measured 2026-12-05 by `node scripts/check-cta-context.mjs` (1 finding).
+    asks: ['met', 'held', 'happened', 'see', 'list', 'read', 'record', 'sign up', 'rsvp'],
     host: 'mobilizon.labradorius.com',
     pathContains: '/events/',
     says: '',
@@ -186,16 +193,16 @@ export const CALL_TO_ACTION = {
     configKey: 'facebookGroup',
     says: 'The club\'s own public Facebook group.',
   },
-  // The venue's location, opened in the visitor's own map app. MS48 (S126, D509), the operator's tick on item 1
-  // of docs/nycresistor-comparison-2026-11-28.md §9: "one map link, not four". The form is the operator's — the
-  // vendor-neutral `geo:` anchor, not a provider's URL — so no third party's host is named, no API is called and
-  // no brand hue is borrowed. `scheme` is the shape rule: a control claiming this destination must print a
-  // `geo:` href, and `check:cta-context`'s href check reads it from here rather than from a comment.
+  // The venue's location, opened in a map. MS48 (S126, D509), the operator's tick on item 1 of
+  // docs/nycresistor-comparison-2026-11-28.md §9, set the rule "one map link, not four" in the vendor-neutral
+  // `geo:` form; MS76 (round 6, F9, **S180**, **D576**) moved the anchor to one named host so the link sits
+  // inside `check:ext-links`'s denominator instead of outside it. One destination, one host, one link - the
+  // four-provider shape the comparison measured is still the thing being refused.
   'venue-map': {
-    where: 'the venue’s location, opened in the map app the visitor already has',
+    where: 'the venue’s location, opened in a map',
     names: ['map', 'location'],
     asks: ['view', 'open', 'find', 'see'],
-    scheme: 'geo:',
+    host: 'maps.google.com',
     says: 'Every date here carries one link that opens that venue in a map.',
   },
   // The club's own calendar file — same-origin, so no `noun` and no new-tab disclosure, but the sentence that
