@@ -1637,14 +1637,14 @@ finding that reported a missing nav was an instrument's blindness rather than an
 saying "position: fixed elements are excluded and the count is printed" is the same trap from the other side.
 
 **These pixel gates are the ones CI does not run, and they are no longer cheap — the cost is now stated, not
-assumed.** @measured 2026-12-05 by `npm run verify:browser` (Linux native, 16 CPU, Firefox 159.0, jobs=4, load
-4.8 → 2.3/16cpu; re-run it to refresh these): `check:render:dist` over its **30 cells** (5 widths — 1240, 640, 420,
-390, 320 — × 6 routes: `/`, `/dates`, `/join`, `/chat`, `/past`, `/404`) **16.56s**, `check:logo` **1.58s** with its
-selftest **4.21s**, `check:space` **7.83s**, `check:ground` **8.24s** and `check:ground:selftest` **14.89s**,
-`check:card-size` **71.90s** and its selftest **279.31s** — the single most expensive step in any set, 62% of the
+assumed.** @measured 2026-12-06 by `npm run verify:browser` (Linux native, 16 CPU, Firefox 159.0, jobs=4, load
+1.5 → 5.5/16cpu; re-run it to refresh these): `check:render:dist` over its **30 cells** (5 widths — 1240, 640, 420,
+390, 320 — × 6 routes: `/`, `/dates`, `/join`, `/chat`, `/past`, `/404`) **16.71s**, `check:logo` **1.82s** with its
+selftest **4.42s**, `check:space` **7.49s**, `check:ground` **8.94s** and `check:ground:selftest` **16.30s**,
+`check:card-size` **60.55s** and its selftest **261.49s** — the single most expensive step in any set, 62% of the
 browser ritual (17 cases + 37 pins, 0 wrong; the pins-only path costs 0.03s and is what CI runs, D518) — the render
-selftest **41.61s** (35 mutations, the unmutated page as clean control) and `check:social:live` **1.51s**:
-`npm run verify:browser` end to end is **447.7s of work** across **10 steps** (it was 122.4s on 2026-11-14 before
+selftest **42.50s** (35 mutations, the unmutated page as clean control) and `check:social:live` **1.45s**:
+`npm run verify:browser` end to end is **421.7s of work** across **10 steps** (it was 122.4s on 2026-11-14 before
 MS56 and MS66 put their plantings and pins on the card gate; **12** steps and 472.7s of work before MS76 retired
 `check:rsvp-preference` and its selftest, **S189**/**D584**; D146; the browser `workSecs` baseline in
 `design/gate-cost.json` is what the 2x cost guard compares against, D269). Every step's full output is written
