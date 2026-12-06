@@ -74,11 +74,11 @@ const locator = 'Minneapolis math club';
 // sourced slot says, and an empty slot renders no line — the section below (What we take up) is what carries
 // a subject on the page now, undated by design (src/content.json `threads._rule`).
 const focus = value(content.focus);
-// MS51 (S131, D515): the sentence that says where a date change is announced, painted inside the meeting card,
-// beside the date it is about. One slot, two surfaces - `/dates`' lede reads the same value (`Schedule.astro`),
-// so the two surfaces cannot be edited apart (D247's defect class inverted). `value()` returns null for an
-// unfilled slot, and a null note paints no line: the card prints its date and its exits rather than a bracket.
-const notifyLine = value(content.schedule?.notifyLine);
+// MS51 (S131, D515) put the notification sentence inside the meeting card; MS78 (S194, D589) took it out, so
+// this file no longer reads `schedule.notifyLine` at all. The slot still feeds `/dates`'s lede
+// (`src/components/Schedule.astro`), which is where the fact about how a date change reaches a reader lives -
+// one surface, one sentence, one home (D247, D381). A const computed here and painted nowhere is a claim this
+// page no longer makes.
 // MS47 (S125, D508, the operator's walk of 2026-11-28): the two sentences answering cost and belonging, and
 // the club's cadence sentence, are no longer painted here. Both are about **how a meeting works**, which is
 // the subject of the schedule band's "How it works" card (`Schedule.astro`), not of the answer block: `check:section-scope`
@@ -200,9 +200,15 @@ const heroCardBlock = [...heroExits.map((e) => e.cta), nextMeeting?.geo ? 'venue
    and the card+stack block has 28px of fold headroom at the 320 floor @measured 2026-12-05 by
    `npm run check:card-size`, so the words a visitor sees stay as they are and the accessible name - what
    SC 2.4.4 actually requires - carries the destination. */
+/* MS78 (S194, D589) moved the shout inside the card, and the card paints its ask from this object, so every
+   field the control needs has to travel with it. `srOnly` is derived by `newTabQualifier()` (S041, D317), never
+   typed: `check:ext-links` refuses an outbound anchor whose accessible name does not say the tab it opens, and
+   `check:cta-context`'s block-names-no-destination rule (S090, D467) is satisfied here by the word "calendar"
+   in that same name - the two gates read one derivation. */
+const heroPrimaryLabel = signUpFor?.perDate ? `Sign up for ${formatDate(nextMeeting.date, 'short')}` : 'Join the club';
 const heroPrimary = signUpFor?.perDate
-  ? { href: signUpFor.href, cta: signUpFor.cta, label: `Sign up for ${formatDate(nextMeeting.date, 'short')}`, destination: 'the club calendar', external: true }
-  : { href: '/join', cta: 'join-page', label: 'Join the club', destination: null, external: false };
+  ? { href: signUpFor.href, cta: signUpFor.cta, label: heroPrimaryLabel, destination: 'the club calendar', external: true, srOnly: newTabQualifier(heroPrimaryLabel, 'the club calendar') }
+  : { href: '/join', cta: 'join-page', label: heroPrimaryLabel, destination: null, external: false, srOnly: null };
 /* MS50 (S130, D514, docs/adr/0012-request-time-date-window.md): the state the window can be IN, and the one
    this page used to paint nothing for.
    Before MS50 the hero painted `{nextMeeting && …}`, so a calendar with nothing ahead of today rendered an empty
@@ -378,7 +384,13 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             no page paints. */}
       {nextMeeting && (
                 <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-measure">
-          <EventCard item={nextMeeting} title={heroWord ? `Today's meeting` : 'Next meeting'} exits={heroExits} note={notifyLine} />
+          {/* MS78 (S194, D589): the card carries its own ask. `ask.primary` is the SAME object the block above
+              declares a context for (`heroPrimary`), so the shout the page makes and the shout the card holds are
+              one object, not two copies that can drift (D264); `ask.pointer.count` is `heroStackCount()`, never a
+              typed digit, which is what `check:schedule-window` re-derives from the built hero. Both controls now
+              live inside the card, so the standalone control row below the card is gone (see the note where it
+              used to sit). */}
+          <EventCard item={nextMeeting} title={heroWord ? `Today's meeting` : 'Next meeting'} exits={heroExits} ask={{ primary: heroPrimary, pointer: stackCount > 0 ? { count: stackCount } : null }} />
           {/* MS52 (S132, D516): the stack IS the pointer. Before this round the pile was three things: two
               keylined plates plus a button beside them — a decoration under a control, and the operator's
               MS49 ask 2 was exactly that ("there are two button links right next to each other on the root
@@ -397,22 +409,12 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
               twice. `data-event-stack` stays the handle `check:card-size` measures the block through (D173),
               and the anchor is the LAST child of the card region, which is R2's requirement for an affordance
               that says "there is more behind this"; its href and id are the registry's `dates-page`, the pair
-              `check:cta-context` reads, inside the block this page already declares for that destination. */}
-          {stackCount > 0 && (
-            <a
-              href="/dates"
-              data-cta="dates-page"
-              data-control="secondary"
-              data-event-stack
-              class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
-            >
-              <span class="event-stack__deck" aria-hidden="true">
-                <span class="event-stack__plate"></span>
-                {Math.min(stackCount, 2) >= 2 && <span class="event-stack__plate event-stack__plate-2"></span>}
-              </span>
-              {stackCount} more {stackCount === 1 ? 'date' : 'dates'} <span aria-hidden="true">→</span>
-            </a>
-          )}
+              `check:cta-context` reads, inside the block this page already declares for that destination.
+              MS78 (S194, D589) moved that anchor inside the card, in the same row as the shout, so the pile and
+              its count are drawn by `EventCard.astro` and this file passes only the number. Everything MS52 ruled
+              still holds: one anchor carries the plates and the count, the plates are `aria-hidden`, the count
+              comes from `heroStackCount()`, and `data-event-stack` is still the handle `check:card-size` measures
+              the block's bottom through (D173). */}
         </div>
       )}
       {/* MS50 (S130, D514) made the hero's "no date ahead" state visible; MS69 (S156, D550) made it answer.
@@ -461,48 +463,30 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           Deleted, not reworded — the two sentences still ship from `answers()`, so `check:content`'s slot ledger
           and `/join`'s copy still resolve to the same strings (D381, D415). */}
 
-      <div>
-        <div class='mt-6 sm:mt-8 sm:flex sm:justify-center lg:justify-start'>
-          <div>
-            {/* Round-6 review, Home/Revise and "this week" item 3 (D384): one click to conversion instead of
-                three. The destination is `signUpPaths()`'s answer for the date the hero prints — the same call
-                `EventRow.astro` makes for that row — and `scripts/check-rsvp-page.mjs` compares the painted
-                bytes with that call, so the button cannot drift from the row. The label names the date, so the
-                control says the outcome rather than the group (the review's note that "Join Our Group" is the
-                only Title Case string on the site is true, and the fix is to stop capitalising a verb phrase).
-                When no sign-up page exists for a printed date, `signUpFor` is null and the control falls back
-                to `/join`, the club's own route (S033, D303), with a label that says what it is. */}
-            <a
-              href={heroPrimary.href}
-              target={heroPrimary.external ? '_blank' : undefined}
-              rel={heroPrimary.external ? 'noopener noreferrer' : undefined}
-              data-cta={heroPrimary.cta}
-              data-control="primary"
-              class='w-full flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
-              >{heroPrimary.label}{heroPrimary.external && <span class="sr-only">{newTabQualifier(heroPrimary.label, heroPrimary.destination ?? signUpFor?.platform)}</span>}</a
-            >
-          </div>
-          {/* The secondary used to be `target=_blank` at Meetup's own events page, which made the site's own
-              schedule page a dead end one click away from a third-party page. `/schedule` is an emitted route
-              now (`dist/client/schedule/index.html`), so the label stays honest and `check:content`'s dead-path
-              rule can see the target; Meetup stays one step further on, where the sign-up actually is.
-              No `target`: an internal navigation that a visitor can go back from.
-              2026-11-16 (D373): that route is now `/dates` — `dist/client/dates/index.html` — so the href below
-              and the words the visitor reads name one page. The path in this note above is the artifact as it was
-              measured on 2026-11-14. */}
-          {/* MS49 ask 2 (the operator, 2026-11-28): "there are two button links right next to each other on the
-             root page: '2 more dates' and 'All dates'. We should have only one." The overflow affordance on the
-             card wins and this control is deleted, for three reasons that are facts about the artifact rather
-             than taste: the stack control says **how many** dates are behind the card, which "All dates" does
-             not; `check:section-scope` R2 requires a truncated region to END with a control-weighted affordance,
-             so deleting the stack anchor would leave the card's copy zone ending on two decorative plates; and
-             `/dates` is already in the page's own nav at every width, so a second body control for one route is
-             the same redundancy `check:page-exit`'s `exit-band-nav-repeat` rule (D407) refuses in the band.
-             `scripts/check-cta-duplicates.mjs` is the detector: two control-weighted anchors, one destination,
-             a finding on every built page. The `data-cta-block` above still declares `dates-page`, because the
-             stack anchor inside the card is the control that destination belongs to. */}
-        </div>
-      </div>
+      {/* MS78 (S194, D589): the page's one primary control and the "N more dates" pointer are painted by the
+          card now (`EventCard.astro`'s `data-ask` row), not by a control row standing under it. Every rule that
+          row enforced is unchanged, and each detector still reads the same handles:
+          Round-6 review, Home/Revise and "this week" item 3 (D384): one click to conversion instead of three -
+          the destination is `signUpPaths()`'s answer for the date the hero prints, the same call `EventRow.astro`
+          makes for that row, and `scripts/check-rsvp-page.mjs` compares the painted bytes with that call, so the
+          control cannot drift from the row. When no sign-up page exists for a printed date, `signUpFor` is null
+          and the control falls back to `/join`, the club's own route (S033, D303), with a label that says what it
+          is. (It used to sit beside a `target=_blank` secondary aimed at Meetup's own events page, which made the
+          site's schedule a dead end one click from a third-party page; that control is gone, and the route it
+          aimed at is `/dates` since D373.)
+          MS49 ask 2 (the operator, 2026-11-28): "there are two button links right next to each other on the root
+          page: '2 more dates' and 'All dates'. We should have only one." The overflow affordance wins and the
+          second body control for `/dates` stays deleted, for three reasons that are facts about the artifact
+          rather than taste: the stack control says **how many** dates are behind the card, which "All dates" does
+          not; `check:section-scope` R2 requires a truncated region to END with a control-weighted affordance, so
+          deleting the stack anchor would leave the card's copy zone ending on two decorative plates; and `/dates`
+          is already in the page's own nav at every width, so a second body control for one route is the same
+          redundancy `check:page-exit`'s `exit-band-nav-repeat` rule (D407) refuses in the band.
+          `scripts/check-cta-duplicates.mjs` is the detector: two control-weighted anchors, one destination, a
+          finding on every built page. The `data-cta-block` above still declares `dates-page`, because the pointer
+          inside the card is the control that destination belongs to, and `check:primary-action` counts one shout
+          and one pointer in the block that declares `calendar-event` - the card's own declaration does not add a
+          second of either. */}
       </div>
 
       {/* R9 (D357, 2026-11-16): this paragraph used to open with the sentence now sitting above the meeting

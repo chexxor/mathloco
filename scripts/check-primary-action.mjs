@@ -222,11 +222,17 @@ const PAST_NOTICE = `<div role="status" class="inset-shadow-rule rounded-control
  *  the page's one shout beside it, the stack as the block's one pointer. Class lists elided for the same
  *  reason as above — paint is `check:render`'s, the role and the line are this gate's. */
 const CAL_URL = 'https://mobilizon.labradorius.com/events/ad58ce62-65e3-47c1-9806-74166b7c6808';
-const MEETING_CARD = (inner) => `<div data-surface="next-meeting" data-date="2026-12-05" data-event-card data-cta-block="meetup-group facebook-group venue-map"><div data-copy-prose><p data-venue-name="Angel Food Bakery">Angel Food Bakery</p><a href="https://maps.google.com/?q=44.9498412,-93.3824443" data-cta="venue-map">View location on a map</a></div>${inner}</div>`;
-const ONE_LINE = `<div data-exit-line><a href="https://www.meetup.com/minneapolis-mathematics-book-club/join" data-rsvp-platform="Meetup">Join the Meetup group</a><a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a></div>`;
-const SHOUT = `<a href="${CAL_URL}" data-cta="calendar-event" data-control="primary">Sign up for Sat, Dec 5</a>`;
-const POINTER = `<a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack>2 more dates</a>`;
-const SHIPPED_MEETING_BLOCK = `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE)}${SHOUT}${POINTER}</div>`;
+/** MS78 (S194, D589) moved the shout and the pointer INSIDE the card: the ask row is a child of the card, not a
+ *  sibling of it, and the venue map exit is the venue name itself rather than a line of its own. A fixture that
+ *  still mirrors the MS76 shape tests markup the site no longer paints (D265), so this is the shipped nesting,
+ *  class lists elided for the same reason as the controls above. */
+const MEETING_CARD = (inner, ask = '') => `<div data-surface="next-meeting" data-date="2026-12-09" data-event-card data-venue-key="Kowalski's Market" data-cta-block="meetup-group facebook-group venue-map"><div data-when><div data-leaf data-event-rail>Dec 9</div><div data-head><p>6:00 pm – 8:00 pm Central</p></div></div><div data-copy data-event-copy><h2 data-row-label="Next meeting">Next meeting</h2><div data-copy-prose><p data-venue-name="Kowalski's Market"><a href="https://maps.google.com/?q=44.9057455,-93.2878163" data-cta="venue-map">Kowalski's Market</a></p><p data-venue-address="5327 Lyndale Avenue South, Minneapolis">5327 Lyndale Avenue South, Minneapolis</p></div>${inner}</div>${ask}</div>`;
+const ONE_LINE = `<div data-exit-line><span class="text-label">RSVP on:</span><a href="https://www.meetup.com/minneapolis-mathematics-book-club/join" data-rsvp-platform="Meetup">Join the Meetup group</a><a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a></div>`;
+const SHOUT = `<a href="${CAL_URL}" data-cta="calendar-event" data-control="primary">Sign up for Wed, Dec 9</a>`;
+const POINTER = `<a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack>1 more date</a>`;
+/** The row MS78 ships: the block's one shout and one pointer, inside the card's own boundary. */
+const ASK_ROW = `<div data-ask>${SHOUT}${POINTER}</div>`;
+const SHIPPED_MEETING_BLOCK = `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE, ASK_ROW)}</div>`;
 
 /** The six built pages as they actually ship — the control every planting is measured against (D282).
  *  A selftest whose clean control is a hand-written fragment proves the gate is green on a page nobody built. */
@@ -280,9 +286,9 @@ const runSelftest = () => {
       pages: [{ route: '/', html: HOME_PRIMARY }, { route: '/join', html: JOIN_PRIMARY }],
       want: [],
     },
-    // --- MS76 (round 6, F12, ruling S186, decision D581): the meeting block ---
+    // --- MS76 (round 6, F12, ruling S186, decision D581), re-shaped by MS78 (S194, D589): the meeting block ---
     {
-      name: 'clean control: the meeting block MS76 ships — one shout, one pointer, one exit line',
+      name: 'clean control: the meeting block MS78 ships — one shout, one pointer, one exit line, ask row inside the card',
       pages: [{ route: '/', html: SHIPPED_MEETING_BLOCK }],
       want: [],
     },
@@ -293,34 +299,36 @@ const runSelftest = () => {
     },
     {
       name: 'the shout painted a second time as a quiet exit inside the card (the defect MS76 F12 named)',
-      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<a href="${CAL_URL}" data-cta="calendar-event">See this date on the club calendar</a>${ONE_LINE}`)}${SHOUT}${POINTER}</div>` }],
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<a href="${CAL_URL}" data-cta="calendar-event">See this date on the club calendar</a>${ONE_LINE}`, ASK_ROW)}</div>` }],
       want: ['meeting-block-asks-twice'],
     },
     {
-      name: 'the meeting block gains a second pointer',
-      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE)}<a href="/past" data-cta="archive-page" data-control="secondary">See past dates</a>${SHOUT}${POINTER}</div>` }],
+      name: 'the ask row gains a second pointer (MS78: the pointer lives in the card, so the planting puts it there)',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE, `<div data-ask>${SHOUT}${POINTER}<a href="/past" data-cta="archive-page" data-control="secondary">See past dates</a></div>`)}</div>` }],
       want: ['meeting-block-overloaded'],
     },
     {
-      name: 'the meeting block gains a second shout',
-      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE)}${SHOUT}<a href="/join" data-cta="join-page" data-control="primary">Join the club</a>${POINTER}</div>` }],
+      name: 'the ask row gains a second shout, inside the card that already owns the block’s one',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(ONE_LINE, `<div data-ask>${SHOUT}<a href="/join" data-cta="join-page" data-control="primary">Join the club</a>${POINTER}</div>`)}</div>` }],
       want: ['meeting-block-overloaded', 'primary-doubled'],
     },
     {
       name: 'the card splits its ways in across two lines',
-      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<div data-exit-line><a href="https://www.meetup.com/minneapolis-mathematics-book-club/join" data-rsvp-platform="Meetup">Join the Meetup group</a></div><div data-exit-line><a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a></div>`)}${SHOUT}${POINTER}</div>` }],
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<div data-exit-line><a href="https://www.meetup.com/minneapolis-mathematics-book-club/join" data-rsvp-platform="Meetup">Join the Meetup group</a></div><div data-exit-line><a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a></div>`, ASK_ROW)}</div>` }],
       want: ['exit-line-split'],
     },
     {
       name: 'one way in walks out of the exit line and back into the copy zone',
-      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a>${ONE_LINE}`)}${SHOUT}${POINTER}</div>` }],
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a>${ONE_LINE}`, ASK_ROW)}</div>` }],
       want: ['exit-not-on-the-line'],
     },
     // The mutation that proves the rule reads the DECLARED block rather than "any two anchors on a page":
-    // strip the data-cta-block declaration and the duplicated ask is invisible to the gate (D471).
+    // strip the declaration and the duplicated ask is invisible to the gate (D471). MS78 put the ask row INSIDE
+    // the card, so the declaration that has to go is the card's own - a fixture where the shout sits outside the
+    // card would prove the mutation on nesting the site no longer paints.
     {
       name: 'mutation: the same duplicated ask with its block declaration removed stays silent (the rule is the declaration)',
-      pages: [{ route: '/', html: `<div>${MEETING_CARD(`<a href="${CAL_URL}" data-cta="calendar-event">See this date on the club calendar</a>${ONE_LINE}`)}${SHOUT}${POINTER}</div>` }],
+      pages: [{ route: '/', html: `<div>${MEETING_CARD(`<a href="${CAL_URL}" data-cta="calendar-event">See this date on the club calendar</a>${ONE_LINE}`, ASK_ROW).replace(/ data-cta-block="[^"]*"/, '')}</div>` }],
       want: [],
     },
   ];

@@ -236,7 +236,11 @@ const shipped = shippedFile ? readFileSync(shippedFile, 'utf8') : '';
 const heroAt = shipped.match(/<div[^>]*data-surface="next-meeting"[^>]*>/)?.index ?? 0;
 const heroSub = shipped.slice(heroAt);
 const HERO_HOUR = /<span class="text-label text-ink-3">([^<]*)<\/span>/.exec(heroSub)?.[0] ?? '';
-const VENUE_NAME_LIT = /<p class="mt-2 text-label font-semibold text-ink" data-venue-name="([^"]*)">[^<]*<\/p>/.exec(heroSub)?.[0] ?? '';
+/* MS78 (S194, D589) put the map pin inside the venue-name line, so the line is no longer `>text</p>`: the whole
+   element is the unit the plantings replace, and the class string is whatever EventCard.astro writes today. Both
+   are read off the artifact rather than typed, so a markup change shows up as "the literal is not in the page"
+   instead of a planting that edits nothing (D265). */
+const VENUE_NAME_LIT = /<p\b[^>]*data-venue-name="[^"]*"[^>]*>[\s\S]*?<\/p>/.exec(heroSub)?.[0] ?? '';
 const VENUE_ADDRESS_ATTR = /data-venue-address="[^"]*"/.exec(heroSub)?.[0] ?? '';
 const HERO_WEEKDAY_LIT = /<div[^>]*data-event-rail[^>]*>.*?<p class="text-label text-ink-3">([A-Za-z]{1,3})<\/p>/.exec(heroSub)?.[0] ?? '';
 const HERO_DATE = /data-surface="next-meeting"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/.exec(shipped)?.[1] ?? '';

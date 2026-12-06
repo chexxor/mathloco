@@ -169,8 +169,10 @@ const standingSay = standing.map((d: any) => ctaSays(d.cta)).filter(Boolean);
   server, so a JavaScript-off visitor, a crawler and a screen reader all get the order the gate asserts.
   MS47 (S125, D508): the sprite is emitted only when this render actually paints a mark. `standing` is empty on
   every page whose exits the band already owns, and the row primaries carry no glyph (D341), so an unconditioned
-  emit ships 3 unused glyphs to a page that draws nothing — the exact defect `check:rsvp-page` rule 9c prices at
-  +2,197 gzip (D294). `spriteFor` is not called when there is nothing to draw, so the render is not claimed and a
+  emit ships 3 unused glyphs to a page that draws nothing — the defect `check:rsvp-page` rule 9c prices at
+  **+2,232 gzip** on `/chat` @measured 2026-12-06 by `node design/platform-mark-cost.mjs` (Linux native, Node
+  24.22.1, gzip of the served page; 16.4% of that page's 13,575 gzip bytes). The +2,197 figure of 2026-11-13
+  (D294) measured a different artifact and is superseded, not restated. `spriteFor` is not called when there is nothing to draw, so the render is not claimed and a
   later cluster on the same page can still claim it. -->
 {standing.length > 0 && spriteFor(Astro.locals) && <PlatformMarks />}
 {standing.length > 0 && (

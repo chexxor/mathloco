@@ -23,16 +23,22 @@ import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
 import { MARKS, markId } from '../src/lib/platform-marks.mjs';
+import { servedRoutes, pageFile } from './emitted-routes.mjs';
 
 const argv = process.argv.slice(2);
 const json = argv.includes('--json');
 const sweepOnly = argv.includes('--sweep-only');
 const dist = resolve(argv.find((a) => !a.startsWith('--')) || 'dist/client');
 
-// Every route that paints a cluster, and every route that paints none (`/chat` was the markless case until
-// `/join`, which is markless by decision - D304 - and is measured here so the "a markless page pays for glyph
-// bytes it never paints" claim keeps a number for the newest page rather than the oldest one).
-const PAGES = ['index.html', 'dates/index.html', 'chat/index.html', 'join/index.html'];
+// Routes, not file paths (D586, the denominator rule). A literal list of paths is the bug this probe had:
+// since ADR-0012 `/` and `/dates` are rendered at request time, the build emits no `index.html` for them, so
+// a hand-written page list read nothing on the two pages that actually paint marks -
+// @measured 2026-12-06 it printed "no sprite element found" and "sprite cheaper than inlining on: none yet"
+// for an artifact whose home page does carry a sprite. `servedRoutes()` is every page a visitor can reach and
+// `pageFile()` is the file a probe can open for it (the render snapshot for a Worker-rendered route).
+// Routes with no cluster are still measured, so "a markless page pays for glyph bytes it never paints" keeps a
+// number for the newest page rather than the oldest one - and the answer for `/chat`, `/join`, `/past` and
+// `/404` is now zero, because the sprite is emitted by the component that draws it (D294), not by the layout.
 const gz = (s) => gzipSync(Buffer.from(s, 'utf8')).length;
 
 // The sprite element, matched by the attribute the render gate already keys on rather than by a class list
@@ -44,8 +50,10 @@ const SPRITE = /<svg class="hidden" aria-hidden="true">[\s\S]*?<\/symbol>\s*<\/s
 // pays for glyph bytes it never paints" is a number the probe produces, not a remembered figure.
 const BODY_OPEN = /<body class="bg-paper text-ink">/;
 
-// One sign-up cluster as the build emits it: three platform links in one container.
-const CLUSTER = /<div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1" data-rsvp-cluster="[\s\S]*?<\/div>/g;
+// One sign-up cluster as the build emits it: the exit line's own handle, not its Tailwind class list (D190).
+// MS78/S194 moved the cluster inside the meeting card and changed its classes, so a class-list match stopped
+// finding a cluster at all; the handle is what every other gate keys on.
+const CLUSTER = /<div data-exit-line[^>]*>[\s\S]*?<\/div>/g;
 const MARK_USE = /<svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#(pm-[a-z]+)"><\/use><\/svg>/g;
 
 const pathOf = (id) => (MARKS.find((x) => markId(x.platform) === id) || {}).d || '';
@@ -79,8 +87,9 @@ function clusterSweep(html, sprite) {
 
 const rows = [];
 let spriteText = null;   // the sprite as the build actually emits it, taken from a page that ships one
-for (const page of PAGES) {
-  const file = `${dist}/${page}`;
+for (const page of servedRoutes(dist)) {
+  const file = pageFile(page, dist);
+  if (!file) continue;
   let html;
   try { html = readFileSync(file, 'utf8'); } catch { continue; }
 
@@ -100,6 +109,14 @@ for (const page of PAGES) {
   spriteText = sprite;
 
   const links = [...html.matchAll(/<use href="#(pm-[a-z]+)"/g)];
+  // The second counterfactual, and the one that decides whether the sprite is worth its fixed cost on a page
+  // that paints two marks: what the sprite would cost if it carried only the symbols THIS render references.
+  // @measured 2026-12-06 the shipped sprite declares three glyphs (Meetup 2,356 chars, Discord 1,263, Facebook
+  // 430) while `/` and `/dates` reference two - the Discord drawing is shipped to every page that paints a card
+  // and painted on none of them.
+  const usedIds = [...new Set(links.map((l) => l[1]))];
+  const trimmedSprite = `<svg class="hidden" aria-hidden="true">${usedIds.map((id) => `<symbol id="${id}" viewBox="0 0 24 24"><path d="${pathOf(id)}" /></symbol>`).join('')}</svg>`;
+  const trimmedDelta = gz(html.replace(SPRITE, trimmedSprite)) - gz(html.replace(SPRITE, ''));
 
   // The counterfactual: same page, no sprite, each <use> replaced by its own inline <path>.
   const inlined = html.replace(SPRITE, '').replace(
@@ -119,6 +136,10 @@ for (const page of PAGES) {
     inlineGzip: gz(inlined),
     inlineDelta: gz(inlined) - gz(html.replace(SPRITE, '')),
     spriteCheaperBy: gz(inlined) - gz(html),
+    trimmedSpriteGzip: gz(trimmedSprite),
+    trimmedDelta: trimmedDelta,
+    savedByTrimming: gz(sprite) - gz(trimmedSprite),
+    used: usedIds,
     // The sprite's cost is fixed; inlining costs one copy of the path per link, and gzip dedupes those copies.
     // The number that decides which is smaller is the crossover cluster count, so it is measured (see
     // clusterSweep) rather than left to a reader's division.
@@ -153,6 +174,9 @@ if (json) {
   }
   const carriers = withClusters.filter((r) => r.spriteCheaperBy > 0).map((r) => r.page);
   const lose = withClusters.filter((r) => r.spriteCheaperBy <= 0).map((r) => `${r.page} (${r.spriteCheaperBy} gzip)`);
+  for (const r of withClusters) {
+    console.log(`  ${r.page.padEnd(22)} paints ${r.marks} mark(s) (${r.used.join(', ')}): a sprite carrying only those symbols costs +${r.trimmedDelta} gzip instead of +${r.spriteDelta} — ${r.savedByTrimming} gzip the artifact ships for a glyph this page never draws`);
+  }
   const idle = rows.filter((r) => r.spriteRaw && r.marks === 0).map((r) => `${r.page} (+${r.spriteDelta} gzip, 0 marks)`);
   console.log(`  sprite cheaper than inlining on: ${carriers.length ? carriers.join(', ') : 'none yet'}`);
   if (lose.length) console.log(`  sprite costs more than inlining on: ${lose.join(', ')}`);

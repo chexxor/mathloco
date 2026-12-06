@@ -267,11 +267,21 @@ const anchorFindings = (link, d, pageName, date, where) => {
     out.push(`${pageName} ${d.platform} link on ${date} paints "${link.text}" rather than the resolver's label "${d.label}"`);
   }
   if (/data-control/.test(link.tag)) out.push(`${pageName} ${d.platform} link on ${date} carries data-control — the sign-up link is DESIGN.md's quiet label, not a control`);
-  // The way out is typographic (D-B §6, D-D §7.1): the underline and the words carry it. A glyph on every
-  // card would paint one mark per date for a fact the band already marks once (D294).
+  // MS78 (S194, D589) INVERTS the rule this function used to enforce. Round-4 §6/§7.1 (D-B, D-D) said "a card is
+  // typographic": the marks belonged to the standing row and the band, and a glyph on every card would paint one
+  // mark per date for a fact the band marks once (D294). The operator's letter of 2026-12-06 asked for the marks
+  // on the card's own ways in, after the words "RSVP on:", and the sprite cost that D294 priced is now paid on
+  // the pages that already paint a card. So a mark is not merely allowed here, it is REQUIRED - and the two
+  // failures it can still be are the two that make a glyph worse than none: a link with more than one glyph, and a
+  // glyph that does not name the platform the anchor points at. A mark whose symbol the page never ships is caught
+  // by rule 9b, which compares every painted `#pm-` against the sprite and the lib.
   const uses = [...link.raw.matchAll(/<use href="#([a-z0-9-]+)"/g)];
-  if (uses.length) {
-    out.push(`${pageName} ${where} for ${date} paints ${uses.length} platform mark(s) on its sign-up link — the marks belong to the standing row and the band; a card is typographic (D-B, D-D, round-4 §6/§7.1)`);
+  if (uses.length === 0) {
+    out.push(`${pageName} ${where} for ${date}: its ${d.platform} link carries no platform mark — every way in on a printed date names its platform in a glyph as well as in words (MS78, S194, D589)`);
+  } else if (uses.length > 1) {
+    out.push(`${pageName} ${where} for ${date} paints ${uses.length} platform mark(s) on one sign-up link — MS78 (S194) allows exactly one, the platform the link points at (D294)`);
+  } else if (uses[0][1] !== markId(d.platform)) {
+    out.push(`${pageName} ${where} for ${date}: its ${d.platform} link is marked #${uses[0][1]} — a mark must name the platform it points to (MS78, S194, D294)`);
   }
   return out;
 };
@@ -843,8 +853,11 @@ if (selftest) {
   };
   // The sprite SignUpLinks.astro ships: the same lib, the same ids, the same path data (D294).
   const sprite = () => `<svg class="hidden" aria-hidden="true">${MARKS.map((m) => `<symbol id="${markId(m.platform)}" viewBox="0 0 24 24"><path d="${m.d}"/></symbol>`).join('')}</svg>`;
-  // Byte-faithful to `EventRow.astro` after D-B: the row's ONE way out, drawn from the resolver's per-date
-  // half, label and qualifier adjacent (D341), and carrying neither a platform glyph nor an arrow.
+  // Byte-faithful to `EventCard.astro` after MS78 (S194, D589): each way in a printed date carries its platform
+  // mark, drawn from the sprite, before the label. The comment used to say "carrying neither a platform glyph nor
+  // an arrow" - that was the round-4 rule this gate enforced, and MS78 replaced it, so the fixture moved with the
+  // markup in the same commit (D282: a fixture that describes the shape it no longer mirrors is a silent planting).
+  const mark = (platform) => `<svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#${markId(platform)}"></use></svg>`;
   const rowAnchor = (item, mut = {}, us = urls) => {
     const p = signUpPaths(item, meetup, us, discord);
     return (mut.links ?? splitPaths(p, us).row).map((d) => {
@@ -853,7 +866,7 @@ if (selftest) {
       const rel = d.rel ?? 'noopener noreferrer';
       const target = d.target ?? '_blank';
       const sr = d.srOnly === undefined ? newTabQualifier(d.label ?? '', platform) : d.srOnly;
-      return `<a href="${href}" target="${target}" rel="${rel}" data-rsvp-platform="${platform}" data-rsvp-date="${p.date}" class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2">${d.label ?? 'Sign up on Meetup'}${sr ? `<span class="sr-only">${sr}</span>` : ''}</a>`;
+      return `<a href="${href}" target="${target}" rel="${rel}" data-rsvp-platform="${platform}" data-rsvp-date="${p.date}" class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2">${platform ? mark(platform) : ''}${d.label ?? 'Sign up on Meetup'}${sr ? `<span class="sr-only">${sr}</span>` : ''}</a>`;
     }).join('');
   };
   // One standing cluster per page, after the last row, stamped with the FIRST date the page prints — the shape
@@ -880,7 +893,7 @@ if (selftest) {
   // detector).
   const heroCard = (item, mut = {}, us = urls) => {
     const links = mut.links ?? splitPaths(signUpPaths(item, meetup, us, discord), us).row;
-    const exits = links.map((d) => `<a href="${d.href}" target="${d.target ?? '_blank'}" rel="${d.rel ?? 'noopener noreferrer'}" data-rsvp-platform="${d.platform}" data-rsvp-date="${mut.stamp ?? item.date}" class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2">${d.label}${d.srOnly ? `<span class="sr-only">${d.srOnly}</span>` : ''}</a>`).join('');
+    const exits = links.map((d) => `<a href="${d.href}" target="${d.target ?? '_blank'}" rel="${d.rel ?? 'noopener noreferrer'}" data-rsvp-platform="${d.platform}" data-rsvp-date="${mut.stamp ?? item.date}" class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2">${d.platform ? mark(d.platform) : ''}${d.label}${d.srOnly ? `<span class="sr-only">${d.srOnly}</span>` : ''}</a>`).join('');
     return `<div data-surface="next-meeting" data-date="${item.date}" data-event-card class="mt-6 max-w-measure">${mut.nested ? `<div class="rounded-card">${exits}</div>` : exits}</div>`;
   };
   const clean = page([['2026-11-11', '18:00'], ['2026-11-21', '12:00']]);
@@ -901,9 +914,18 @@ if (selftest) {
     // MS76 (S184, D579): the ceiling is "at most one", so the zero-cluster page — the shape the resolver
     // produces once every row owns its date page — is a control, not a defect. Without this row the rule
     // would still be satisfied by a gate that fails every page the build can actually emit (D265).
-    { name: 'clean control: rows that each own their date page, no standing row', html: clean.replace(island(clusterHtml({ date: '2026-11-11', time: '18:00' })), '').replace(/<svg class="hidden" aria-hidden="true">[\s\S]*?<\/symbol>\s*<\/svg>/, ''), ctx, want: [] },
+    // MS78 (S194, D589) changed this control's shape: it used to delete the sprite along with the cluster, which
+    // was safe while a card was typographic. Now every row's way in carries a mark, so deleting the sprite here
+    // would be a real finding (rule 9b: a glyph that resolves to nothing), not a control. The sprite stays.
+    { name: 'clean control: rows that each own their date page, no standing row', html: clean.replace(island(clusterHtml({ date: '2026-11-11', time: '18:00' })), ''), ctx, want: [] },
     { name: 'a row that keeps a club-wide exit inside it as well as its per-date pair', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), `${rowAnchor({ date: '2026-11-21', time: '12:00' })}<a href="https://discord.com/invite/wx5S7YJSkU" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Discord" data-rsvp-date="2026-11-21">Join the Discord chat</a>`), ctx, want: ['carries 1 link(s) for a standing platform', 'standing resources render once per page'] },
-    { name: 'a row whose sign-up link sprouts a platform glyph', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), rowAnchor({ date: '2026-11-21', time: '12:00' }).replace('>Sign up on Meetup', '><svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#pm-meetup"></use></svg>Sign up on Meetup')), ctx, want: ['platform mark(s) on its sign-up link'] },
+    // MS78 (S194, D589): a card's way in now carries its platform mark, so the rule this planting used to prove
+    // (round-4 §6/§7.1: "a card is typographic") is inverted. Three defects are planted, one per way the mark can
+    // be wrong: missing, wrong platform, doubled. `clean` is the control - every way in on it carries its mark.
+    { name: 'a row whose way in lost its platform mark', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), rowAnchor({ date: '2026-11-21', time: '12:00' }).replace(mark('Meetup'), '')), ctx, want: ['carries no platform mark'] },
+    { name: 'a Meetup row marked with the Facebook glyph', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), rowAnchor({ date: '2026-11-21', time: '12:00' }).replace('<use href="#pm-meetup">', '<use href="#pm-facebook">')), ctx, want: ['is marked #pm-facebook — a mark must name the platform it points to'] },
+    { name: 'a way in painted with two platform marks', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), rowAnchor({ date: '2026-11-21', time: '12:00' }).replace(mark('Meetup'), `${mark('Discord')}${mark('Meetup')}`)), ctx, want: ['paints 2 platform mark(s) on one sign-up link'] },
+    { name: 'a row marked with a glyph its sprite never ships', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), rowAnchor({ date: '2026-11-21', time: '12:00' }).replace('<use href="#pm-meetup">', '<use href="#pm-github">')), ctx, want: ['paints #pm-github but ships no <symbol id="pm-github">'] },
     { name: 'a cluster whose hour the feed never confirmed', html: clean.replace(clusterHtml({ date: '2026-11-11', time: '18:00' }), clusterHtml({ date: '2026-11-11', time: '18:00' }, { hour: '20:00' })), ctx, want: ['claims hour 20:00'] },
     { name: 'an unsettled hour painted as a settled one', html: page([['2026-11-25', '18:00']]), ctx, want: ['no row on that date has a confirmed time'] },
     { name: 'the note a missing page must state, stated nowhere', html: page([['2026-11-28', '18:00']]).replace(`<p class="text-label text-ink-3">${signUpPaths({ date: '2026-11-28', time: '18:00' }, meetup, urls, discord).note}</p>`, ''), ctx, want: ['never says']},
@@ -920,7 +942,8 @@ if (selftest) {
     { name: 'the hero card carrying no sign-up link at all', html: `${clean}${heroCard({ date: '2026-11-11', time: '18:00' }, { links: [] })}`, ctx, want: ['hero card for 2026-11-11 paints no sign-up link']},
     { name: 'the hero card keeping only the Meetup page', html: `${clean}${heroCard({ date: '2026-11-21', time: '12:00' }, { links: splitPaths(signUpPaths({ date: '2026-11-21', time: '12:00' }, meetup, urls, discord), urls).row.slice(0, 1) })}`, ctx, want: ["the resolver's per-date half returns 2"]},
     { name: "the hero card's Meetup link stamped with another date", html: `${clean}${heroCard({ date: '2026-11-21', time: '12:00' }, { stamp: '2026-10-04' })}`, ctx, want: ['is stamped 2026-10-04']},
-    { name: "the hero card's sign-up link carrying a platform glyph", html: `${clean}${heroCard({ date: '2026-11-21', time: '12:00' }).replace('>Sign up on Meetup', '><svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#pm-meetup"></use></svg>Sign up on Meetup')}`, ctx, want: ['platform mark(s) on its sign-up link']},
+    { name: "the hero card's way in painted without its mark", html: `${clean}${heroCard({ date: '2026-11-21', time: '12:00' }).replace(mark('Meetup'), '')}`, ctx, want: ['carries no platform mark']},
+    { name: "the hero card marked with the Discord glyph on a Meetup link", html: `${clean}${heroCard({ date: '2026-11-21', time: '12:00' }).replace('<use href="#pm-meetup">', '<use href="#pm-discord">')}`, ctx, want: ['is marked #pm-discord — a mark must name the platform it points to']},
     // MS47 (S125, D508): the Facebook group moved from the standing row to the band, so "a declared platform is
     // a choice a visitor can make" (D280) is now enforced at the band for Facebook. This planting drops the band's
     // Facebook anchor; rule 6c is what names it. Deleting this case would have left the rule with no planted

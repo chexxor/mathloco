@@ -658,25 +658,18 @@ const lede = compact
               with content rather than with navigation. D139's one-primary rule is untouched: these are inline
               links, not controls. The empty-state branch keeps its links where they were, because there the notice
               IS the content. */}
-          {/* MS44 (S119, R1) — this sentence lived in the threads band until 2026-11-27. It is about where
-              dates are posted, and the band that prints dates is the one that should say it; `check:section-scope`
-              registers every paragraph against its section's subject, so a dates sentence in a section about
-              threads is now a build failure rather than a style note. The words are the ones the site has printed
-              since round 6 (D273 took the sign-up claim out of it, D386 took the page name out of it) and the
-              label MS41 gave it (the standing **group**) is unchanged, so `check:cta-context`, `check:rsvp-page`
-              and `check:naming` read the same map as before. It paints on the compact band and the full band
-              alike: `/dates` prints this same card, so one sentence states one fact on both surfaces instead of
-              the homepage carrying a claim the calendar page does not. */}
-          <p class="mt-2 max-w-measure text-body leading-prose text-ink-2 font-body" data-cta-block="meetup-group">
-            Dates and places go up on{' '}
-            <a
-              class="underline hover:text-accent"
-              href={config.URLs.meetupGroup}
-              data-cta="meetup-group"
-              target="_blank"
-              rel="noopener noreferrer"
-            >the club’s Meetup group<span class="sr-only">{newTabQualifier('the club’s Meetup group', PLATFORMS.meetup)}</span></a>, and every date we list links to the page the club posts its sign-up on.
-          </p>
+          {/* Deleted on 2026-12-06 by the operator's letter (**S194**, **D589**): "remove from `/` the sentence
+              'Dates and places go up on the club's Meetup group, and every date we list links to the page the
+              club posts its sign-up on.'" Two facts in one sentence, and the second one is already said better by
+              the page that prints the dates - `/dates`'s own lede states "Each one links to the page the club
+              posts its sign-up on" and `check:claim-link` holds that claim to the rows it can prove (**S179**,
+              **D575**). MS44 (S119, R1) had moved this sentence here out of the threads band; the operator has now
+              removed it outright. Census row **H7** flips to `want: 'absent'` in the same commit, so the instrument
+              that demanded the sentence now refuses its return, and `design/section-scope.json` carries the deletion
+              in the threads band's `movedOut` record instead of a row the build no longer paints. The Meetup group
+              is still reachable from the page: the exit band every route ends with paints it at the same weight as
+              Discord and Facebook (**S125**, **D508**), and `check:rsvp-page` rule 6c is the detector that proves
+              it is there. */}
           {items.length > 0 && (
             <div class="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
               {hidden > 0 && (

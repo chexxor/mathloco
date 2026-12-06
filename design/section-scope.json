@@ -61,8 +61,8 @@
       "subject": "the next meeting",
       "truncates": true,
       "overflow": {
-        "needle": "more dates",
-        "control": "the stack line ends the card; its count is heroStackCount() from src/lib/event-window.mjs, never a typed number"
+        "needle": "more date",
+        "control": "MS78 (S194, D589): the card's last child is its own ask row (`data-ask`), and the pointer that says how many dates the card is NOT printing is inside it. The needle is the singular-tolerant stem `more date`, not the phrase `more dates`: a calendar hiding exactly one date paints `1 more date`, and a needle that only matches the plural is a live rule that goes silent on the artifact it is meant to police (D265). The count is `heroStackCount()` from src/lib/event-window.mjs, never a typed number - `check:schedule-window` re-derives the digits from that function."
       },
       "rows": [
         {
@@ -82,12 +82,6 @@
           "about": "the next meeting",
           "source": "venueAddress() in src/lib/event-item.mjs, over the venue field of data/events.json (MS49 ask 7: the address sits under the venue name, on its own line)",
           "note": "Minnesota is dropped because every venue the club has posted is in the state (@measured 2026-11-29); the feed and /events.ics keep the organizer's verbatim string (D189)."
-        },
-        {
-          "needle": "join and rsvp on meetup or facebook",
-          "about": "the next meeting",
-          "source": "src/content.json schedule.notifyLine, passed to EventCard.astro as `note` by HeroSection.astro (MS51, S131, D515)",
-          "note": "The operator's ask of 2026-11-29 (Operator ToDo 43): a visitor should learn that joining and RSVPing on a platform is how a date change reaches them. It is registered to the card's subject because it is a fact about THIS date - the one the card prints - not about meetings in general; the 'how a meeting works' sentences stay in the 'How it works' card (R4). Both platforms are named together, never one alone (MS49 ask 1, S128). The wording is bounded by the fold, not by taste: check:card-size R4 allows the card+stack block to cross the 844px fold by 141px, and the shipped block crosses it by 76.7px at 320 @measured 2026-11-29 by that probe, so this row's sentence has to stay one wrapped paragraph."
         }
       ],
       "state": "the window holds a date (scheduleWindow().shown is non-empty)",
@@ -182,9 +176,9 @@
         },
         {
           "needle": "dates and places go up on the club’s meetup group",
-          "was": "the foot of this band",
-          "now": "the schedule band",
-          "why": "the band that prints dates is the band that should say where dates are posted."
+          "was": "the foot of this band, then the schedule band's compact width (`/` only)",
+          "now": "nothing - deleted 2026-12-06 (**S194**, **D589**)",
+          "why": "MS44 R1 moved it from the threads band to the band that prints dates (R1: a band that prints dates should say where dates are posted). The operator's letter of 2026-12-06 deleted the sentence outright: its second half - every date links to the page the club posts its sign-up on - is already stated on `/dates`, where `check:claim-link` holds it to the rows it can prove (**S179**, **D575**). Census row H7 flipped to `want: 'absent'` in the same commit. check:section-scope fails the build if the sentence comes back to either band."
         }
       ]
     },
@@ -245,12 +239,6 @@
           "about": "how a meeting works",
           "source": "src/content.json schedule.changeNote",
           "note": "MS48 (S126, D509): the sentence that a printed date is the date as of the last read. It is painted here rather than inside the hero meeting card because check:card-size R3 now measures a 40px headroom bar at both 320x844 and 390x844 and a line costs 24px @measured 2026-11-28 by `npm run check:card-size`. **MS76 (S182, D578)**: the em dash in the needle is the artifact's character, not a stylistic choice - the slot printed a hyphen until F14 fixed it @measured 2026-12-05 by `grep -oE '[A-Za-z] - [A-Za-z]' .design/rendered/index.html`, and a needle typed on the old character is a needle for a sentence the build no longer prints. The card is painted on `/` only: `/dates` lost it, so the caveat no longer travels with the rows."
-        },
-        {
-          "needle": "dates and places go up on the club’s meetup group",
-          "about": "how a meeting works",
-          "source": "Schedule.astro",
-          "note": "Re-homed from the threads band by MS44 R1."
         },
         {
           "needle": "the club keeps its own discord server",

@@ -44,18 +44,21 @@
  *                          bypassed (D479), so the TARGET moved and the BOUND stayed.
  *   R4 fold-overrun      the same two viewports: the card plus its stack line may run past the fold, but by no
  *                          more than a sixth of the fold viewport (141px at 844 - about four of the card's
- *                          min-h-8 exit lines). Measured detail below the fold at the floor is 112.7px, 80% of
- *                          that budget @measured 2026-12-06 by this probe (Linux native, Node 24.22.1). R3 protects what is visible; R4 is
+ *                          min-h-8 exit lines). Measured detail below the fold at the floor is 116.7px - the
+ *                          block ends at y=960.7, 83% of that budget - @measured 2026-12-06 by this probe
+ *                          (Linux native, Node 24.22.1, Firefox). R3 protects what is visible; R4 is
  *                          what stops a card growing off the first screen unnoticed.
  *   R5 control-past-fold  MS66 (S149, D542), the operator's option (e): the same two viewports, and the page's
  *                          ONE primary control - the element carrying [data-control="primary"] - may start no
  *                          further below the fold line than a sixth of the viewport, 141px at 844. R3 and R4
  *                          measure the answers and the block and never the call to action, so before this rule a
  *                          hero change that pushed the Join button further down cost a note, not a red gate.
- *                          @measured 2026-12-02 by `FOLD_WIDTHS=320,390 node design/fold-answers.mjs
- *                          --no-build` (Linux native, Node 24.22.1, Firefox headless) the shipped control starts
- *                          at y=981 at 320x844 (137px past the line, 4px of headroom under the bound) and at
- *                          y=911 at 390x844 (67px past, 74px of headroom). A page with an answer block that
+ *                          @measured 2026-12-06 by `node design/grill/dist-measure.mjs dist/client /
+ *                          design/grill/card-size-measure.js 320 844` (Linux native, Node 24.22.1, Firefox) the
+ *                          shipped control starts at y=852.7 at 320x844 (8.7px past the line, 132.3px of headroom
+ *                          under the bound) and at y=818.9 at 390x844 (25.1px ABOVE the line). MS78 (S194, D589)
+ *                          moved the shout inside the card and pulled it 128px higher: the same probe read y=981
+ *                          and y=911 @measured 2026-12-02 (137px and 67px past). A page with an answer block that
  *                          declares no primary control is itself a finding: the rule cannot be off because the
  *                          handle went away (D173).
  * It is a BROWSER gate and deliberately NOT in `npm run verify`: the runner has no Firefox (D123). It runs in
@@ -230,7 +233,10 @@ const LEAF_RE = /data-leaf data-event-rail class="[^"]*"/;
 // `<div data-exit-line class="mt-2 flex flex-wrap gap-x-4 gap-y-1">`. Anchoring on the handle the page declares
 // rather than on the class string is what keeps these three plantings alive when the utility order changes
 // (D173: a handle is part of the interface; D190: never anchor on a whole tag).
-const EXITS_RE = /<div data-exit-line class="mt-2 flex flex-wrap gap-x-4 gap-y-1">/;
+// MS78 (S194, D589) changed the line's utility list - `items-center` and `gap-x-3` joined it, and the "RSVP on:"
+// label came with them - which is exactly the rot this comment warns about. The anchor is now the handle alone,
+// so the class list can change again without taking four plantings with it (D173, D265).
+const EXITS_RE = /<div data-exit-line[^>]*>/;
 const WRAPPER_RE = /<div data-surface="next-meeting"[^>]*max-w-measure/;
 const COPY_RE = /<div data-copy data-event-copy class="min-w-0 flex-1"/;
 // The venue-address paragraph, found by its handle rather than by its words. Every planting below that
@@ -291,7 +297,7 @@ CASES.push({ id: 'copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
 
 // 3. a card inflated past its own width by adding lines (R2, independent of R1's text).
 CASES.push({ id: 'card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
-  plant('card-tall', (h) => h.replace(EXITS_RE, '<div style="height:420px"></div><div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">'), PLANT_WIDTHS, NO_FOLDS) });
+  plant('card-tall', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:420px"></div>${tag}`), PLANT_WIDTHS, NO_FOLDS) });
 
 // 4. the whole block shoved down, so the ANSWERS themselves sit past the fold - and it must fire at BOTH
 // folds, because the two widths wrap the copy differently and a rule that only checks one of them misses the
@@ -315,8 +321,7 @@ CASES.push({ id: 'answers-inside-headroom-bar', expect: ['answer-zone-past-fold'
 // "somebody adds a paragraph and nobody notices the card left the screen". It must fire fold-overrun at both
 // folds and stay silent on R3.
 CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun', 'primary-control-past-bound'], run: () => {
-  const findings = plant('detail-grow', (h) => h.replace(EXITS_RE,
-    '<div style="height:160px"></div><div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">'), WIDTHS, FOLDS);
+  const findings = plant('detail-grow', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:160px"></div>${tag}`), WIDTHS, FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
   const fired = new Set(findings.filter((f) => f.rule === 'fold-overrun').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
   if (fired.size < FOLDS.length) throw new Error(`R4 fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
@@ -328,7 +333,13 @@ CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun', 'primary-
 // card's R4 budget is the only thing that keeps the new deck from growing the block off the first screen. The
 // planting inflates the deck inside the stack anchor (height:160px) - a taller pile nobody typed a number for -
 // and R4 must fire at BOTH folds while R3 stays silent, because the answers never moved.
-CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun', 'primary-control-past-bound'], run: () => {
+// MS78 (S194, D589) moved the pointer into the card's ask row beside the shout, so the deck no longer sits
+// below the control: at the fold viewports the ask row wraps and the deck lands under the primary, at 640 and
+// 1240 beside it. Inflating it therefore grows the block without moving the control's top, which is why this
+// planting expects R4 alone - R5's separation is planted by the 64px spacer above. The expectation carried
+// `primary-control-past-bound` until the ask row moved inside the card, and this run is what proved it wrong
+// @measured 2026-12-06 by this selftest.
+CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun'], run: () => {
   const findings = plant('deck-inflate', (h) => h.replace(
     /<a\b[^>]*data-event-stack/, '<a data-event-stack style="height:160px"'), WIDTHS, FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('the deck planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
@@ -337,21 +348,33 @@ CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun', 'primary-
   return findings;
 } });
 
-// 4e. R5 on its own (MS66, S149, D542). A spacer between the block and the control moves the control and
-// nothing else: the answers and the card never move, so R3 and R4 stay silent and only the control's distance
-// from the fold changes. That is the planting that proves R5 measures the control and not the card - a rule
-// that fires whenever R4 fires would be R4 wearing a second name.
-const PRIMARY_RE = /<a\b[^>]*data-control="primary"[^>]*>/;
-CASES.push({ id: 'primary-control-pushed-past-bound', expect: ['primary-control-past-bound'], run: () => {
-  const findings = plant('control-push', (h) => h.replace(PRIMARY_RE, '<div style="height:64px"></div>$&'), [], FOLDS);
-  if (findings.some((f) => f.rule === 'fold-overrun' || f.rule === 'answer-zone-past-fold')) throw new Error('the control planting moved the block or the answers - R5 is not separable in this fixture');
+// 4e. R5 (MS66, S149, D542) planted in the real browser. MS78 (S194, D589) put the page's one shout INSIDE
+// the card, which changes what this planting can prove: the control's top now sits below the block's answers
+// and above the block's bottom, so any space added above it also lengthens the block - R4 must fire whenever
+// R5 does, and a rule that fires whenever another fires would be that rule wearing a second name. What the
+// planting still proves, and the only thing it can prove now, is that R5 measures the CONTROL rather than the
+// card: the answers never move (R3 silent) while the control crosses its own bound. Where the 141px line
+// itself sits is pinned from both sides by the pins below, without firefox (D471).
+const ASK_RE = /<div data-ask[^>]*>/;
+CASES.push({ id: 'primary-control-pushed-past-bound', expect: ['primary-control-past-bound', 'fold-overrun'], run: () => {
+  // The spacer goes ABOVE the ask row, not inside it. @measured 2026-12-06 by this selftest (Linux native,
+  // Firefox): a spacer inserted INSIDE `data-ask` - a `flex flex-wrap items-center` row - is a 0-wide flex
+  // item, so the row grows to 160px tall and `items-center` lifts the shout to its middle: the control's top
+  // moves 64px, not 160, and R5 stays silent while R4 fires. A planting that cannot reach the bound is a
+  // planting that tests nothing (D173), so the space is added as a block before the row instead.
+  const findings = plant('control-push', (h) => h.replace(ASK_RE, (tag) => `<div style="height:160px"></div>${tag}`), [], FOLDS);
+  if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('the control planting moved the answers - R5 is not separable from R3 in this fixture');
   return findings;
 } });
-// 4f. the bound's other side, measured in the real browser: 2px of extra space puts the control 139px past the
-// fold at 320, inside the 141px budget, and the page must stay clean. Without this the planted failure could
-// be "any movement at all goes red".
+// 4f. the bound's other side, measured in the real browser: 2px of extra space leaves the control inside the
+// 141px budget and the page clean. Without this the planted failure could be "any movement at all goes red".
+// @measured 2026-12-06 by `node design/grill/dist-measure.mjs dist/client / design/grill/card-size-measure.js
+// 320 844` (Linux native, Node 24.22.1, Firefox) the shipped control starts at y=852.7 at 320x844 - 8.7px
+// past the fold line, 132.3px of headroom under the 141px bound - and at y=818.9 at 390x844, 25.1px ABOVE the
+// line, since MS78 folded the shout into the card (it read 981 and 911 @measured 2026-12-02 when the shout sat
+// below the card).
 CASES.push({ id: 'primary-control-inside-bound', expect: 'clean', run: () => {
-  const findings = plant('control-under-bound', (h) => h.replace(PRIMARY_RE, '<div style="height:2px"></div>$&'), [], FOLDS);
+  const findings = plant('control-under-bound', (h) => h.replace(ASK_RE, (tag) => `<div style="height:2px"></div>${tag}`), [], FOLDS);
   return findings;
 } });
 // 5. the two controls that must stay silent.
@@ -361,7 +384,7 @@ CASES.push({ id: 'primary-control-inside-bound', expect: 'clean', run: () => {
 CASES.push({ id: 'row-copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
   plant('row-copy-narrow', (h) => h.replace(COPY_RE, '<div data-copy data-event-copy class="min-w-0 flex-1" style="width:88px"'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
 CASES.push({ id: 'row-card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
-  plant('row-card-tall', (h) => h.replace(EXITS_RE, '<div style="height:420px"></div><div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
+  plant('row-card-tall', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:420px"></div>${tag}`), PLANT_WIDTHS, NO_FOLDS, '/dates') });
 // R1b: a row that drops its copy-zone handle. Nothing else on the page changes, the row still paints its
 // sentences, and the gate goes red - the only way to prove R1 is measuring the row and not merely finding
 // text on it.
@@ -459,8 +482,10 @@ for (const fold of FOLDS) {
   // the third row of a list is legitimately below 844px.
   PINS.push([`R3/R4 @${fold.w}: a page of rows has no fold block to measure`, mkReport([mkCard({ surface: 'row', date: '2026-12-19', box: { w: 276, h: 312.5 } })], null, fold.h, fold.w), '/dates', fold.w, []]);
   PINS.push([`R3/R4 @${fold.w}: a row page still gets R2 - a 401px-tall row card fires`, mkReport([mkCard({ surface: 'row', date: '2026-12-19', box: { w: 400, h: 401 } })], null, fold.h, fold.w), '/dates', fold.w, ['card-taller-than-wide']]);
-  // R5 pinned from both sides of the bound (D471). The shipped artifact sits 137px past at 320 and 67px at 390,
-  // so the pin pair below is the only place the 141px line itself is tested.
+  // R5 pinned from both sides of the bound (D471). The shipped artifact sits 8.7px past at 320 and 25.1px ABOVE
+  // the line at 390 @measured 2026-12-06 by `node design/grill/dist-measure.mjs dist/client /
+  // design/grill/card-size-measure.js 320 844` (Linux native, Node 24.22.1, Firefox), so the pin pair below is the
+  // only place the 141px line itself is tested.
   const controlBudget = Math.round(fold.h / OVERRUN_DIVISOR);
   PINS.push([`R5 @${fold.w}: control starting exactly on the bound`, mkReport([hero], mkBlock(hero, { answerBottom: bar, blockBottom: ceiling, primary: mkControl(fold.h + controlBudget) }), fold.h, fold.w), '/', fold.w, []]);
   PINS.push([`R5 @${fold.w}: one pixel past it`, mkReport([hero], mkBlock(hero, { answerBottom: bar, blockBottom: ceiling, primary: mkControl(fold.h + controlBudget + 1) }), fold.h, fold.w), '/', fold.w, ['primary-control-past-bound']]);

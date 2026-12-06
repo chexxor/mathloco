@@ -251,20 +251,45 @@ export function scopeFindings(pages, scope) {
       const last = kids[kids.length - 1];
       const lastText = norm(clean.slice(last.open, last.close));
       const needle = norm(region.overflow.needle);
+      // Re-parse the last child so its own parent chain is local to it: `last` from the outer walk is a
+      // different object than the same element parsed in isolation. MS78 (S194, D589) makes this necessary
+      // rather than cosmetic: the hero card's last child is now the card itself, and the pointer that names the
+      // hidden dates sits two levels inside it.
+      const innerDoc = elements(clean.slice(last.open, last.close));
+      // `innerDoc.els` indexes are relative to the SLICE, not to `clean`. Reading an inner element's body with
+      // `clean.slice(e.open, e.close)` returns bytes from the top of the page @measured 2026-12-06 by
+      // `node scripts/check-section-scope.mjs --selftest`: the nested-shape planting "the ask row pointer demoted
+      // to a quiet link" printed no finding, because every element in the ask row read as the same handful of
+      // characters from the document's opening. The needle is therefore matched against `innerClean`.
+      const innerClean = innerDoc.clean;
+      const lastEl = innerDoc.els[0] ?? last;
+      const anyControl = innerDoc.els.some((e) => controlWeight(e.attrs));
       if (!lastText.includes(needle)) {
         const where = kids.findIndex((k) => norm(clean.slice(k.open, k.close)).includes(needle));
+        // A region can legitimately paint no overflow affordance: a calendar with nothing behind the printed
+        // date has nothing to point at, and the card still ends with its ask row. That state is excused only
+        // when the region demonstrably ends on a control - otherwise "last" is meaningless and the rule has
+        // quietly stopped testing anything (D265). Whether a pointer SHOULD be painted is `check:schedule-window`'s
+        // question (it re-derives the count from heroStackCount()); this gate's question is whether the region
+        // ends with the affordance it says it has.
+        if (where < 0 && anyControl) {
+          info.push({ page, note: `"${region.region}" paints no overflow affordance and ends on a control - the nothing-hidden state (${region.state ?? 'declared state'})` });
+          continue;
+        }
         fails.push({
           rule: 'R2-overflow-not-last', page, region: region.region,
           msg: `the overflow affordance "${region.overflow.needle}" is child ${where + 1} of ${kids.length} in "${region.region}"; R2 requires it to be the last`,
         });
         continue;
       }
-      // Re-parse the last child so its own parent chain is local to it: `last` from the outer walk is a
-      // different object than the same element parsed in isolation.
-      const inner = elements(clean.slice(last.open, last.close));
-      const lastEl = inner.els[0] ?? last;
-      const carrier = inner.els.find((e) => hasAttr(e.attrs, 'href')) ?? lastEl;
-      const weighted = controlWeight(carrier.attrs) || inner.els.some((e) => e.parent === lastEl && controlWeight(e.attrs));
+      // The carrier is the DEEPEST element that paints the needle, not the first anchor in the subtree: with the
+      // ask row nested inside the card, the first anchor the walk meets is the shout, and a pointer demoted to a
+      // quiet link would pass a rule that only looked at the first anchor (D265 again, in a new costume).
+      const carrier = [...innerDoc.els].reverse().find((e) => norm(innerClean.slice(e.open, e.close)).includes(needle)) ?? lastEl;
+      // The affordance itself has to carry the weight. `anyControl` is kept as the fallback for the flat shape
+      // (MS52's card, where the last child IS the anchor), so a rule rewritten for the nested card does not
+      // silently retire the test the flat fixture still proves.
+      const weighted = controlWeight(carrier.attrs) || (carrier === lastEl && anyControl);
       if (!weighted) {
         fails.push({
           rule: 'R2-overflow-not-control', page, region: region.region,
@@ -512,6 +537,39 @@ function runSelftest() {
   cases.push({ name: 'MS52: the stack control is no longer the last thing in the card', rule: 'R2-overflow-not-last',
     html: STACK_PAGE.replace('</a>\n  </div>', '</a>\n    <p class="text-label text-ink-3">Bring a notebook.</p>\n  </div>'),
     expect: ['R2-overflow-not-last'], scope: STACK_SCOPE });
+
+  /* MS78 (S194, D589): the pointer is no longer a sibling of the card - it sits inside the card's own ask row,
+   * two levels below the region the record names. These four cases are the shipped shape, the two ways it rots
+   * (the pointer demoted to a quiet link; the count moved out of the ask row into a trailing line), and the one
+   * state where nothing is hidden so no pointer is painted. Without the nested clean control, R2 keeps passing on
+   * a shape it can no longer see (D265). */
+  const ASK_PAGE = `
+<main id="main">
+  <div data-surface="next-meeting" data-event-card>
+    <div class="rounded-card">
+      <div aria-hidden="true" data-leaf data-event-rail><p>Dec</p><p>5</p><p>Sat</p></div>
+      <div data-head><p>12:00 pm - 1:00 pm Central</p></div>
+      <div data-copy data-event-copy><p>Proofs and puzzles</p></div>
+      <div data-ask>
+        <a href="https://cal.example/1" data-cta="calendar-event" data-control="primary">Sign up for Sat, Dec 5</a>
+        <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="rounded-control inset-shadow-rule">1 more date <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</main>`;
+  const ASK_SCOPE = {
+    regions: [{ page: '/', tag: 'div', attrs: [['data-event-card', null]], region: 'hero meeting card', subject: 'the next meeting',
+      truncates: true, overflow: { needle: 'more date', control: "the ask row is the card's last child and carries the pointer" },
+      rows: [{ needle: 'central', about: 'the next meeting' }, { needle: 'proofs and puzzles', about: 'the next meeting' }] }],
+    exemptions: [],
+  };
+  cases.push({ name: 'MS78 clean control: the pointer nested inside the card ask row', rule: '', html: ASK_PAGE, expect: [], scope: ASK_SCOPE });
+  cases.push({ name: 'MS78: the ask row pointer demoted to a quiet link', rule: 'R2-overflow-not-control',
+    html: ASK_PAGE.replace(' data-control="secondary" data-event-stack class="rounded-control inset-shadow-rule"', ' data-event-stack class="text-label text-ink-3"'), expect: ['R2-overflow-not-control'], scope: ASK_SCOPE });
+  cases.push({ name: 'MS78: the count moves out of the ask row into a trailing line', rule: 'R2-overflow-not-control',
+    html: ASK_PAGE.replace('      </div>\n    </div>', '      </div>\n      <p class="text-label text-ink-3">1 more date on the dates page</p>\n    </div>'), expect: ['R2-overflow-not-control'], scope: ASK_SCOPE });
+  cases.push({ name: 'MS78 clean control: nothing hidden, so no pointer - the card still ends on the shout', rule: '',
+    html: ASK_PAGE.replace('\n        <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="rounded-control inset-shadow-rule">1 more date <span aria-hidden="true">→</span></a>', ''), expect: [], scope: ASK_SCOPE });
   cases.push({
     name: 'R3 rail after copy', rule: 'R3-rail-after-copy',
     html: FIXTURE_PAGE.replace(

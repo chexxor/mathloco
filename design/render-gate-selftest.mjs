@@ -24,7 +24,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { LOGO, NAV_MARK_WIDE } from '../src/lib/logo.mjs';
-import { MARKS } from '../src/lib/platform-marks.mjs';
+import { MARKS, markId } from '../src/lib/platform-marks.mjs';
 import { pageFile } from './emitted-routes.mjs';
 
 // pageFile(), not a hardcoded dist path. Since ADR-0012 `/` and `/dates` are server-rendered, the artifact
@@ -57,8 +57,8 @@ const target = (name) => (name === 'schedule' ? { file: SCHEDULE, html: schedule
 // all, taken from `src/lib/platform-marks.mjs` rather than typed out (D190: build the string from the table).
 // Each case then breaks exactly one number of that anchor. Trigger that un-parks the real surface: the day
 // docs/spec/event-data-handoff.md carries per-platform page links.
-const SPRITE = `<svg class="hidden" aria-hidden="true">${MARKS.map((m) => `<symbol id="pm-${String(m.platform).toLowerCase()}" viewBox="0 0 24 24"><path d="${m.d}"/></symbol>`).join('')}</svg>`;
-const MARK_16 = '<svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#pm-Meetup"/></svg>';
+const SPRITE = `<svg class="hidden" aria-hidden="true">${MARKS.map((m) => `<symbol id="${markId(m.platform)}" viewBox="0 0 24 24"><path d="${m.d}"/></symbol>`).join('')}</svg>`;
+const MARK_16 = `<svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href="#${markId('Meetup')}"/></svg>`;
 const CLUSTER_OPEN = /<div class="[^"]*" data-rsvp-cluster[^>]*>/;
 const CLUSTER_NOTE = /<p class="text-label text-ink-3">No sign-up page for this date yet[^<]*<\/p>/;
 // MS76 (round 6, ruling S189, decision D584): S184/D579 made the standing row render only when it has exits to
@@ -70,14 +70,26 @@ const CLUSTER_NOTE = /<p class="text-label text-ink-3">No sign-up page for this 
 // than remembered. Trigger that makes the seed unnecessary: the day `splitPaths(...).standing` is non-empty for
 // a printed date.
 const CLUSTER_ROOT = 'class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1" data-rsvp-cluster data-rsvp-state="none" data-rsvp-date="2026-12-05" data-rsvp-hour="12:00" data-rsvp-snapshot="none" data-rsvp-age="unknown" data-rsvp-discord-snapshot="none" data-rsvp-discord-age="unknown"';
-// Where the island's cluster sat on the page of record: directly above the row's exit line.
-const SEED_POINT = /<div data-exit-line class="mt-2 flex flex-wrap gap-x-4 gap-y-1">/;
+// Where the island's cluster sat on the page of record: directly above the row's exit line. MS78 (S194, D589)
+// put the exit line inside the card and changed its classes, so the seed is anchored on the HANDLE alone and not
+// on a class list (D190): @measured 2026-12-06 the artifact prints
+// `<div data-exit-line class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">` on every card, and the typed
+// class list matched nothing, which is how eight cases went from plantings to no-ops.
+const SEED_POINT = /<div data-exit-line[^>]*>/;
 // The anchor `SignUpLinksCluster.svelte` renders for one destination, byte for byte in its class list and
 // its attributes; only the href is a stand-in (a per-date Meetup event page, the shape `signUpPaths()`
 // returns when EVENT_PAGES is filled). `mark: null` paints the cluster with its note and NO anchor, which is
 // the shape the "no link and no note" case needs.
-const seedExit = (h, mark = MARK_16) => {
-  const anchor = mark === null ? '' : `<a href="https://www.meetup.com/minneapolis-mathematics-book-club/events/123456789/" target="_blank" rel="noopener noreferrer" data-cta="meetup-group" data-rsvp-platform="Meetup" data-rsvp-date="2026-12-05" class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">${mark}Sign up on Meetup<span class="sr-only">, opens in a new tab</span></a>`;
+const seedAnchor = (mark) => mark === null ? '' : `<a href="https://www.meetup.com/minneapolis-mathematics-book-club/events/123456789/" target="_blank" rel="noopener noreferrer" data-cta="meetup-group" data-rsvp-platform="Meetup" data-rsvp-date="2026-12-05" class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">${mark}Sign up on Meetup<span class="sr-only">, opens in a new tab</span></a>`;
+/** Put a sign-up cluster into the fixture page, and mutate ONLY the markup this function inserted.
+ *
+ * The scoping is not cosmetic. MS78 (S194, D589) painted a `w-4 h-4 shrink-0 fill-current` map pin on every
+ * venue line @measured 2026-12-06, so a page-wide `.replace('class="w-4 h-4 shrink-0 fill-current"', …)` edits
+ * the pin and leaves the sign-up mark untouched: the gate reads clean, the selftest prints a PASS, and the rule
+ * has quietly stopped measuring anything (D173). Every mark/label planting below therefore edits the seed's own
+ * bytes. */
+function seedExit(h, mark = MARK_16, mutate = (s) => s) {
+  const anchor = mutate(seedAnchor(mark));
   if (CLUSTER_OPEN.test(h)) {
     if (!CLUSTER_NOTE.test(h)) throw new Error('the standing cluster on /dates no longer looks like what the island renders - re-read .design/rendered/dates.html');
     return h.replace(CLUSTER_OPEN, (open) => SPRITE + open).replace(CLUSTER_NOTE, (p) => p + anchor);
@@ -299,7 +311,7 @@ const cases = [
   // an attribute is what the component owns.
   ['sign-up cluster given a fill', (h) => seedExit(h, null).replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1bg-panel $2$3 data-rsvp-cluster'), /sign-up cluster on .* paints a fill/, 'schedule'],
   ['sign-up cluster given its own ring', (h) => seedExit(h, null).replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1inset-shadow-rule $2$3 data-rsvp-cluster'), /sign-up cluster on .* carries its own inset ring/, 'schedule'],
-  ['sign-up label loses its 32px box', (h) => seedExit(h).replace('min-h-8 inline-flex items-center gap-1 text-label', 'inline-flex items-center gap-1 text-label'), /sign-up link .* is [\d.]+px tall — the quiet label reserves min-h-8/, 'schedule'],
+  ['sign-up label loses its 32px box', (h) => seedExit(h, MARK_16, (a) => a.replace('min-h-8 inline-flex items-center gap-1 text-label', 'inline-flex items-center gap-1 text-label')), /sign-up link .* is [\d.]+px tall — the quiet label reserves min-h-8/, 'schedule'],
   // 8a. the EMPTY standing cluster (D272), re-derived 2026-11-28 by S125 / D508. MS47 moved every club-wide
   //  exit into the band, so the standing cluster now paints no platform link at all and stands on the
   //  resolver's note. The rule used to fire on "no links" alone, which called that designed state a blank.
@@ -324,15 +336,15 @@ const cases = [
   // add). The sprite still defines three symbols (`pm-meetup`, `pm-discord`, `pm-facebook`), so the case that plants a
   // mark pointing at a symbol the sprite does NOT have still anchors on a definition rather than on a painted use.
   ['sign-up mark deleted', (h) => seedExit(h, ''), /paints no platform mark/, 'schedule'],
-  ['sign-up mark grown to 24px', (h) => seedExit(h).replace('class="w-4 h-4 shrink-0 fill-current"', 'class="shrink-0 fill-current" width="24" height="24"'), /mark is 24x24px, want the 16px mark/, 'schedule'],
+  ['sign-up mark grown to 24px', (h) => seedExit(h, MARK_16, (a) => a.replace('<svg class="w-4 h-4 shrink-0 fill-current"', '<svg class="shrink-0 fill-current" width="24" height="24"')), /mark is 24x24px, want the 16px mark/, 'schedule'],
   // The case plants a **painted** mark that names a symbol the sprite does not have, not a symbol definition nothing
   // uses: since D349's URL dedup the standing row paints one mark (`#pm-facebook`), so renaming an unused `pm-discord`
   // definition plants a page whose defect is invisible to the gate — a planting the gate passes is a planting that proves
   // nothing, and this file's whole contract is that every case must FAIL the gate.
-  ['sign-up mark pointing at a symbol the sprite does not have', (h) => seedExit(h).replace('<use href="#pm-Meetup"/>', '<use href="#pm-myspace"/>'), /sprite has no such symbol/, 'schedule'],
+  ['sign-up mark pointing at a symbol the sprite does not have', (h) => seedExit(h, MARK_16, (a) => a.replace(`<use href="#${markId('Meetup')}"/>`, '<use href="#pm-myspace"/>')), /sprite has no such symbol/, 'schedule'],
   // The expected string names only the planted mark colour: the label's own rgb moved with the palette round
   // (D316), so a case that pinned `rgb(32,57,39)` went red on a page whose only defect was the mark.
-  ['sign-up mark painted a colour of its own', (h) => seedExit(h).replace('class="w-4 h-4 shrink-0 fill-current"', 'class="w-4 h-4 shrink-0" fill="#111111"'), /mark painted rgb\(17,17,17\)/, 'schedule'],
+  ['sign-up mark painted a colour of its own', (h) => seedExit(h, MARK_16, (a) => a.replace('class="w-4 h-4 shrink-0 fill-current"', 'class="w-4 h-4 shrink-0" fill="#111111"')), /mark painted rgb\(17,17,17\)/, 'schedule'],
 ];
 
 const selected = only.length ? cases.filter(([name]) => only.some((o) => name.includes(o))) : cases;
