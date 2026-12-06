@@ -40,7 +40,15 @@
           "audience": "first-visitor",
           "goal": "they know which date, which hour and which place the next meeting is, how current that listing is, that a change to that date is announced on the two platforms the club registers a meeting on, and they can act on it in one click — sign up for that date, or see the dates behind it",
           "style": "data-voice",
-          "settledBy": "delegate draft 2026-11-19 for reader/goal/register; the card's shape is MS46 (S124, D507) and its head line is MS47 (S125, D508), both from the operator's walk of 2026-11-28",
+          "variants": [
+            {
+              "section": "Today's meeting",
+              "state": "the render clock's own day is that meeting's day and its settled end has not passed",
+              "ruling": "D588",
+              "why": "MS77 (S193, D588): the same card, the same reader and the same register, titled by the meeting's role at the instant the page is rendered. On the meeting's own day 'Next meeting' is the wrong role - the reader is not looking at a future date, they are looking at the one that is on - and `check:dated-surfaces`'s relative-word rules fail the artifact when the title and the printed hour disagree with the render clock. The variant is declared here rather than as its own row so the gate cannot license two contracts for one section (R3/R4 read `section` plus `variants[].section`); a variant with no ruling is `section-variant-unruled` @measured 2026-12-06 by `npm run check:copy-contract:selftest`."
+            }
+          ],
+
           "ms44": "MS47 (S125, D508): this heading exists because the card is a row, not a paragraph. The leaf speaks the date (`EventLeaf.astro`, aria-hidden) and the head line speaks the hour; the date is said once out loud through the `<time>`'s sr-only span, so the card has one visible date and one spoken date. The cadence sentence and the attendee policy are not here — R4 rules explanation out of the answer block, and MS47 moved both to the 'How it works' card. `design/section-scope.json` is the record `check:section-scope` reads for what may be painted inside the card."
         },
         {

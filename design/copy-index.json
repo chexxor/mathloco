@@ -29,11 +29,11 @@
   "metadataPainted": 0,
   "bodySentences": 48,
   "claimed": 48,
-  "intents": 60,
-  "shipped": 56,
+  "intents": 61,
+  "shipped": 57,
   "drafted": 0,
   "missing": 4,
-  "duplicateIntentIds": 13,
+  "duplicateIntentIds": 12,
   "sentencesOnWrongPage": 0,
   "labelLines": 18,
   "labelLinesUnclaimed": 0,
@@ -87,13 +87,13 @@
      {
       "surface": "next-meeting",
       "kind": "leaf",
-      "text": "Dec 5 Sat",
+      "text": "Dec 9 Wed",
       "claimed": true
      },
      {
       "surface": "next-meeting",
       "kind": "time",
-      "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central",
+      "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
       "claimed": true
      },
      {
@@ -105,7 +105,7 @@
      {
       "surface": "row",
       "kind": "time",
-      "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central",
+      "text": "Earlier today, Saturday, Dec 5 at Earlier today, 12:00 pm – 1:00 pm Central",
       "claimed": true
      },
      {
@@ -151,13 +151,13 @@
      {
       "surface": "next-meeting",
       "kind": "name",
-      "text": "Angel Food Bakery",
+      "text": "Kowalski's Market",
       "claimed": true
      },
      {
       "surface": "next-meeting",
       "kind": "address",
-      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+      "text": "5327 Lyndale Avenue South, Minneapolis",
       "claimed": true
      },
      {
@@ -232,37 +232,37 @@
     "surface": "next-meeting",
     "family": "date",
     "kind": "leaf",
-    "text": "Dec 5 Sat",
-    "date": "2026-12-05",
-    "venueKey": "Angel Food Bakery"
+    "text": "Dec 9 Wed",
+    "date": "2026-12-09",
+    "venueKey": "Kowalski's Market"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "date",
     "kind": "time",
-    "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central",
-    "date": "2026-12-05",
-    "venueKey": "Angel Food Bakery",
-    "timeIso": "2026-12-05"
+    "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+    "date": "2026-12-09",
+    "venueKey": "Kowalski's Market",
+    "timeIso": "2026-12-09"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "venue",
     "kind": "name",
-    "text": "Angel Food Bakery",
-    "date": "2026-12-05",
-    "venueKey": "Angel Food Bakery"
+    "text": "Kowalski's Market",
+    "date": "2026-12-09",
+    "venueKey": "Kowalski's Market"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "venue",
     "kind": "address",
-    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-    "date": "2026-12-05",
-    "venueKey": "Angel Food Bakery"
+    "text": "5327 Lyndale Avenue South, Minneapolis",
+    "date": "2026-12-09",
+    "venueKey": "Kowalski's Market"
    },
    {
     "route": "/dates",
@@ -278,7 +278,7 @@
     "surface": "row",
     "family": "date",
     "kind": "time",
-    "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central",
+    "text": "Earlier today, Saturday, Dec 5 at Earlier today, 12:00 pm – 1:00 pm Central",
     "date": "2026-12-05",
     "venueKey": "Angel Food Bakery",
     "timeIso": "2026-12-05"
@@ -1585,13 +1585,13 @@
      "family": "date",
      "surface": "next-meeting",
      "kind": "leaf",
-     "text": "Dec 5 Sat"
+     "text": "Dec 9 Wed"
     },
     {
      "family": "date",
      "surface": "next-meeting",
      "kind": "time",
-     "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central"
+     "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
     },
     {
      "family": "date",
@@ -1603,7 +1603,7 @@
      "family": "date",
      "surface": "row",
      "kind": "time",
-     "text": "Saturday, Dec 5 at 12:00 pm – 1:00 pm Central"
+     "text": "Earlier today, Saturday, Dec 5 at Earlier today, 12:00 pm – 1:00 pm Central"
     },
     {
      "family": "date",
@@ -1653,13 +1653,13 @@
      "family": "venue",
      "surface": "next-meeting",
      "kind": "name",
-     "text": "Angel Food Bakery"
+     "text": "Kowalski's Market"
     },
     {
      "family": "venue",
      "surface": "next-meeting",
      "kind": "address",
-     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
+     "text": "5327 Lyndale Avenue South, Minneapolis"
     },
     {
      "family": "venue",
@@ -2093,7 +2093,6 @@
      "id": "I46",
      "fragment": "angel food bakery 8100 minnetonka boulevard",
      "on": [
-      "/",
       "/dates"
      ]
     },
@@ -2101,13 +2100,11 @@
      "id": "I46",
      "fragment": "8100 minnetonka boulevard, saint louis park",
      "on": [
-      "/",
       "/dates"
      ]
     }
    ],
    "on": [
-    "/",
     "/dates"
    ],
    "undeclared": []
@@ -2545,6 +2542,35 @@
    "painted": [],
    "evidence": [],
    "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I62",
+   "intent": "a meeting on the day the page is read is today's meeting, and the moment its hour has passed the surface names the next date instead",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D588",
+   "note": "MS77 (S193, D588): the word in front of the hour and the hero card's title are one decision, not two decorations - a card that prints '12:00 pm - 1:00 pm' under the heading 'Next meeting' four hours after the meeting ended states a fact the artifact contradicts. The needles are SHAPES, like I56's: norm() folds 'today' to <age> (design/copy-reading.mjs), so the row survives the harvest that moves the date. They match nothing in an artifact rendered on a non-meeting day, which is the state this file was regenerated in, so the evidence is a pinned render: `node scripts/render-snapshot.mjs --at 2026-12-05T17:00:00Z` prints 'Today, Saturday, Dec 5 at' / 'Today, 12:00 pm – 1:00 pm Central' and titles the hero 'Today's meeting', while `--at 2026-12-05T19:00:00Z` prints 'Earlier today, ...' on the Dec 5 row and 'Next meeting' on the Dec 9 hero @measured 2026-12-06 (Linux native, Node 24.22.1) by that command; `scripts/check-dated-surfaces.mjs`'s relative-word rules are the live detector, keyed on the render clock the snapshot records.",
+   "needles": [
+    "<age>, <weekday>, <month> <n> at",
+    "<age>, <n>:<n> pm – <n>:<n> pm"
+   ],
+   "fragments": [
+    "today's meeting"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I62",
+     "fragment": "today's meeting",
+     "on": []
+    }
+   ],
    "on": [],
    "undeclared": []
   },
