@@ -37,6 +37,16 @@
 // - it does not read the nav or the exit band. Both are standing chrome on every page (D307, D407), so their copy
 //   belongs to the band's own rule, not to five page contracts.
 //
+// ONE SECTION, TWO HEADINGS (MS77, S193, D588). A section can be titled differently depending on the state the
+// page is in - the hero card says "Next meeting" and, on the day the meeting is on, "Today's meeting" - and a
+// contract keyed to one literal heading makes the other state an uncontracted section, which would force an agent
+// to write a second row for one section (two memories of one reader). A row may therefore carry `variants: [{section,
+// state, ruling, why}]`: R3 counts a heading contracted when it matches the row's section OR one of its variants;
+// R4 calls a row stale only when NEITHER its section nor any variant is printed; and a variant with no ruling or
+// no named state is `section-variant-unruled` / `section-variant-state-unstated`, because a heading that appears
+// only in one state is a decision, not a typo. The reader, the goal and the register stay the row's: the variant
+// changes the role the heading names, not who the section is written for.
+//
 // The page read is design/dist-pages.mjs, the one reading every probe that asks what a page SAYS shares, so a
 // section count and a sentence count cannot describe two different pages.
 
@@ -190,20 +200,39 @@ function verdict({ record, pages, letter }) {
     }
   }
 
+  // A row's headings: its own section plus every variant the ruling licenses for another state of the page
+  // (MS77, D588). One helper so R3 and R4 cannot disagree about what a row covers.
+  const headingsOf = (r) => [r.section, ...(r.variants ?? []).map((v) => v.section)].filter((s) => String(s ?? '').trim());
   for (const page of pages) {
     const have = rows.filter((r) => r.route === page.route);
     const want = page.sections.filter((s) => !s.row);
     // R3 - a section nobody decided a reader or a goal for.
     for (const s of want) {
-      if (!have.some((r) => r.section === s.heading)) {
-        findings.push(`section-uncontracted - ${page.route} carries the section "${s.heading}" and ${CONTRACT} has no row for it, so the copy under that heading is a line edit with no reader and no goal (write a row: audience, goal, style)`);
+      if (!have.some((r) => headingsOf(r).includes(s.heading))) {
+        findings.push(`section-uncontracted - ${page.route} carries the section "${s.heading}" and ${CONTRACT} has no row for it, so the copy under that heading is a line edit with no reader and no goal (write a row: audience, goal, style - or a variant on the row that owns the section, with its ruling)`);
       }
     }
-    // R4 - a row whose section the build no longer makes.
+    // R4 - a row whose section the build no longer makes. A variant counts: a section printed only in one state
+    // is not a section the build stopped making (MS77, D588).
     for (const r of have) {
-      if (!want.some((s) => s.heading === r.section)) {
+      if (!want.some((s) => headingsOf(r).includes(s.heading))) {
         findings.push(`contract-stale - ${page.route} carries no section "${r.section}" and ${CONTRACT} still has a row for it, so the contract names a page the build does not make (move or delete the row with the section)`);
       }
+    }
+  }
+
+  // R5b - a state-conditional heading is a decision, so it has to say which state and which ruling (MS77, S193,
+  // D588). A variant with no ruling is a heading an agent invented for a state nobody approved.
+  for (const r of rows) {
+    for (const v of r.variants ?? []) {
+      const name = String(v.section ?? '').trim();
+      if (!name) findings.push(`section-variant-unnamed - the row ${r.route} / "${r.section}" declares a variant with no heading, so the variant licenses nothing: name the heading it covers or delete the entry`);
+      if (!String(v.ruling ?? '').trim()) findings.push(`section-variant-unruled - the variant "${name || '(unnamed)'}" on ${r.route} / "${r.section}" names no ruling, so a heading that prints only in one state of the page is a delegate's unrecorded guess (name the D### that decided it, D461)`);
+      if (!String(v.state ?? '').trim()) findings.push(`section-variant-state-unstated - the variant "${name || '(unnamed)'}" on ${r.route} / "${r.section}" names no state, so neither a reader nor a gate can tell when the heading is supposed to appear (say the state: which clock, which row, which emptiness)`);
+    }
+    for (const v of r.variants ?? []) {
+      const twin = rows.find((o) => o !== r && o.route === r.route && (o.variants ?? []).some((w) => w.section === v.section));
+      if (twin) findings.push(`section-variant-duplicated - the heading "${v.section}" is licensed as a variant by two rows on ${r.route} ("${r.section}" and "${twin.section}"), so one heading has two contracts and no rule says which one the page is answering to (D264: one home per rule)`);
     }
   }
 
@@ -269,7 +298,7 @@ const letter = record?.vision?.letter && existsSync(join(ROOT, record.vision.let
 
 if (LIST) {
   console.log('check-copy-contract rules:');
-  for (const n of ['vision-letter-missing', 'vision-letter-unset', 'vision-letter-shipped-while-unfilled', 'section-uncontracted', 'contract-stale', 'contract-field-missing', 'contract-audience-unknown', 'contract-style-unknown', 'audience-shift-undeclared', 'hollow-count-worse', 'hollow-rule-stale']) console.log(`  ${n}`);
+  for (const n of ['vision-letter-missing', 'vision-letter-unset', 'vision-letter-shipped-while-unfilled', 'section-uncontracted', 'contract-stale', 'section-variant-unnamed', 'section-variant-unruled', 'section-variant-state-unstated', 'section-variant-duplicated', 'contract-field-missing', 'contract-audience-unknown', 'contract-style-unknown', 'audience-shift-undeclared', 'hollow-count-worse', 'hollow-rule-stale']) console.log(`  ${n}`);
   process.exit(0);
 }
 
@@ -394,6 +423,63 @@ function runSelftest(base) {
     const rec = clone(base.record);
     rec.hollowRuled = [...(rec.hollowRuled ?? []), { signature: 'a signature for a sentence that is on no page', ruled: 'the planted exemption, not a real ruling', why: 'planted by the selftest' }];
     plant('an exemption whose needle matches no sentence (hollow-rule-stale)', rec, base.pages, base.letter, ['hollow-rule-stale']);
+  }
+  // 11-15 - R5b, the state-conditional heading (MS77, S193, D588). The shipped `/` hero row carries the variant
+  // "Today's meeting"; the artifact printed here is a non-meeting day, so the variant is DECLARED and NOT printed,
+  // which is the control the rule must not mistake for a stale row.
+  const heroRow = (rec) => rec.pages.find((p) => p.route === '/')?.sections.find((s) => s.section === 'Next meeting');
+  {
+    const rec = clone(base.record);
+    const row = heroRow(rec);
+    if (row?.variants?.length) row.variants[0].ruling = '';
+    plant('a state-conditional heading with no ruling behind it (section-variant-unruled)', rec, base.pages, base.letter, ['section-variant-unruled']);
+  }
+  {
+    const rec = clone(base.record);
+    const row = heroRow(rec);
+    if (row?.variants?.length) row.variants[0].state = '';
+    plant('a variant that never says which state prints it (section-variant-state-unstated)', rec, base.pages, base.letter, ['section-variant-state-unstated']);
+  }
+  {
+    const rec = clone(base.record);
+    const row = heroRow(rec);
+    if (row?.variants?.length) row.variants[0].section = '';
+    plant('a variant with no heading at all (section-variant-unnamed)', rec, base.pages, base.letter, ['section-variant-unnamed']);
+  }
+  {
+    // The defect MS77 would have shipped: the meeting-day heading reaches the page while the row still licenses
+    // only the ordinary one. The heading is planted as an artifact section, not typed into the contract - the
+    // gate reads the page, so the planting has to be in the shape a page has.
+    const rec = clone(base.record);
+    const row = heroRow(rec);
+    const pgs = clone(base.pages);
+    const home = pgs.find((p) => p.route === '/');
+    home.sections.push({ heading: "Today's meeting", row: false, spans: [], sentences: [], anchors: [] });
+    if (row) delete row.variants;
+    plant('the meeting-day heading painted with no variant licensed (section-uncontracted)', rec, pgs, base.letter, ['section-uncontracted']);
+  }
+  {
+    // A variant does not make a row immortal: if the section AND every variant stop being printed, R4 still fires.
+    const rec = clone(base.record);
+    const row = heroRow(rec);
+    if (row) {
+      row.section = 'A Heading The Build Never Prints';
+      if (row.variants?.length) row.variants[0].section = 'Also Never Printed';
+    }
+    plant('a row whose section and every variant the build stopped printing (contract-stale)', rec, base.pages, base.letter, ['contract-stale']);
+  }
+  {
+    const rec = clone(base.record);
+    const row = heroRow(rec);
+    if (row) rec.pages.find((p) => p.route === '/').sections.push({ ...clone(row), section: 'How it works' });
+    plant('the same variant licensed by two rows on one page (section-variant-duplicated)', rec, base.pages, base.letter, ['section-variant-duplicated']);
+  }
+  {
+    const rec = clone(base.record);
+    const row = heroRow(rec);
+    if (row?.variants?.length) row.variants.push({ section: "Today's meeting", state: 'planted twin', ruling: 'D588', why: 'planted by the selftest' });
+    const got = verdict({ record: rec, pages: base.pages, letter: base.letter });
+    cases.push({ name: 'control - a variant the shipped artifact does not print stays clean', fired: [...new Set(got.map((f) => f.split(' - ')[0]))], caught: got.length === 0, want: 'none', sample: 'the meeting-day heading is declared but not painted on a non-meeting day; a gate that treated an unprinted variant as a stale row would fail this case' });
   }
   // 10 - the year control: the lexicon must not refuse a fact the author supplied.
   //      Planted as a sentence the shape of the shipped one, so a lexicon that drops the year alternation
