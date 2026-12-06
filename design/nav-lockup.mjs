@@ -4,6 +4,12 @@
 //   node design/nav-lockup.mjs                              # build, then measure at 320,390,640,1240
 //   node design/nav-lockup.mjs --no-build                   # the dist that is already there
 //   node design/nav-lockup.mjs --specimen                   # rebuild the specimen HTML from the record, no browser
+//   node design/nav-lockup.mjs --no-build --out <path>      # write the record somewhere other than report.json
+//
+// Why --out exists (MS77, S193, D588): the nav chip's text is a function of the clock - `Dates 9 Dec` on a
+// render made after the meeting ended, `Dates Today` on a render made before it started. One record file can
+// only hold one clock, so the meeting-day run is written beside the shipped run rather than over it, and the
+// chip's clock-word price is a number two records can both show.
 //
 // WHY THIS EXISTS. On 2026-11-26 the operator approved "the sphere BESIDE the name" in the nav and refused
 // "the sphere instead of the name" while `check:naming` stands (D503 §c, recorded in
@@ -29,7 +35,8 @@ import { LOGO, LOGO_COLOURS, MARK_SLOTS, NAV_MARK, NAV_MARK_WIDE, markStrokes } 
 
 const args = process.argv.slice(2);
 const MARK_SIZES = [16, 20, 24, 28, 32];
-const REPORT = resolve('design/grill/nav-lockup/report.json');
+const OUT = args.indexOf('--out');
+const REPORT = OUT >= 0 ? resolve(args[OUT + 1]) : resolve('design/grill/nav-lockup/report.json');
 const SPECIMEN = resolve('design/grill/nav-lockup.html');
 const TMP = resolve('.design/tmp-nav-lockup');
 // 420 joined the set with the nav's scale step (MS70, S157, D551): it is the narrowest width at which the

@@ -586,12 +586,20 @@ it freshness.
   `sm` to `--breakpoint-xs: 380px`) because the row carrying it does not fit at the floor: at 320 the chip is hidden and
   the row needs **266 of 276**, and the chip is measured as a delta, not as arithmetic: the probe's **N0** variant is
   the shipped row with the `data-nav-date` span hidden, so the chip costs **0px** at the 320 floor (it is already
-  hidden there — the probe proves the assertion instead of restating it), **40px** at 390 (`Dates` 36 → `Dates 5 Dec` 76),
-  **48px** at the scale rung (43 → 91) and **57px** at the wide rung (52 → 109) @measured 2026-12-03 by
-  `node design/nav-lockup.mjs --no-build`. At 390 the row with the chip needs **306 of 346**, so the
+  hidden there — the probe proves the assertion instead of restating it), **40px** at 390 (`Dates` 36 → `Dates 9 Dec` 76),
+  **48px** at the scale rung (43 → 91) and **57px** at the wide rung (52 → 109) @measured 2026-12-06 by
+  `node design/nav-lockup.mjs --no-build` (Linux native, Node 24.22.1, Firefox), record
+  `design/grill/nav-lockup/report.json`. MS77's clock word is the same price: `Dates Today` measures **76px** at 390
+  — identical in width to `Dates 9 Dec` — **91px** at the scale rung and **110px** at the wide rung, so the chip costs
+  **58px** there, 1px dearer than a numeric date @measured 2026-12-06 by
+  `node scripts/render-snapshot.mjs --at 2026-12-05T17:00:00Z && node design/nav-lockup.mjs --no-build --out design/grill/nav-lockup/report-meeting-day.json` —
+  the two records sit side by side because the chip's text is a function of the render clock and one file cannot hold both. The word is computed at request time
+  and only on routes the server renders (**D588**): a prerendered page prints a date, never a "Today" that goes stale
+  in the artifact.
+  At 390 the row with the chip needs **306 of 346**, so the
   chip paints from 380 up and the round-3 read's criterion 5 ("visible at 390px") is met @measured 2026-12-03 by
   `npm run check:render:dist`. A date in the
-  nav is chrome, not a dated surface: `check:dated-surfaces` fails a chip whose date is not the first date
+  nav is chrome, not a dated surface: `check:dated-surfaces` fails a chip whose date is not **a** date
   `/dates` prints (the route moved from `/schedule` on 2026-11-16 under **D373**), and a chip when the page prints no date.
 - **One name per page** (D309, 2026-11-14): the nav label is the page's name, and the `<title>` stem, the exit-band
   label and the page's own opening block must carry that word. `npm run check:naming` is the detector; aliases in
@@ -614,8 +622,8 @@ band and drew it with the same three parts; that card (and the sign-up cluster i
 operator's `/join` objective — "`/schedule` stays the only surface that prints dates" — recorded as **D306** and
 enforced by `check:dated-surfaces`, which fails any built page that prints a date without a ruling. The homepage now
 prints the next meeting's own when-line and, beside it, the register line naming which read it came from (**MS38**,
-**D447**); `npm run check:dated-surfaces` reads **2 of 5 built page(s) printing a date** — `/` and `/dates` — @measured
-2026-11-19. The row below is what `/dates` prints, in this order:
+**D447**); `npm run check:dated-surfaces` reads **3 of 6 built page(s) printing a date** — `/`, `/dates` and `/past` —
+@measured 2026-12-06 by `npm run check:dated-surfaces` (Linux native, Node 24.22.1). The row below is what `/dates` prints, in this order:
 
 > **The route moved on 2026-11-16 (**D373**): `/schedule` → `/dates`, and the round-5 read's Batch D gave the page of
 > record a sibling `/past` for the finished half of the same calendar.** Two rules, both enforced in `check:dated-surfaces`'s
@@ -779,14 +787,29 @@ wide; **R3 the fold keeps 40px of clear space under the ANSWERS** — the leaf, 
 address must all end at or above `844 - 40 = 804px`, measured at **both** folds this rig owns, **320x844** and
 **390x844** (D340); **R4** the card plus its stack line may cross the fold by no more than a sixth of the viewport
 (**141px** at 844, about four of the card's `min-h-8` exit lines). Today the answers end at **740.7px at 320**
-(**103.3px** of headroom) and **706.9px at 390** (**137.1px**), while the whole block ends at **920.7px** and
-**850.9px** — **76.7px** and **6.9px** past the fold, against a **141px** budget @measured 2026-11-29 by the same
-probe (the detail below the answers is **108px** at 320, **72px** at 390). One viewport was not enough: with the
+(**103.3px** of headroom) and **706.9px at 390** (**137.1px**), while the whole block ends at **956.7px** and
+**886.9px** — **112.7px** and **42.9px** past the fold, against a **141px** budget @measured 2026-12-06 by the same
+probe (Linux native, Node 24.22.1; the detail below the answers is **216px** at 320, **180px** at 390). The
+**920.7 / 850.9** pair this paragraph carried was the card before MS52: the stack anchor MS52 put under the card is
+part of the block R4 measures, and **112.7 / 42.9** is what every run since has printed (**S132**, **D516**).
+MS77's clock word costs the hero head line **7 characters and 0 pixels**: it reads **1 line / 33ch** at 320 on the
+meeting's own day against **1 line / 25ch** on a future date, and the block ends at the same **956.7px** in both
+pinned renders @measured 2026-12-06 by `npm run check:card-size` against the pages
+`node scripts/render-snapshot.mjs --at 2026-12-05T17:00:00Z` and `--at 2026-12-05T19:00:00Z` render (**10 measurements,
+18 cards, 0 findings** each, Linux native, Node 24.22.1, Firefox). One viewport was not enough: with the
 address still in the card the identical artifact ended at **840.9px at 320** against **807.1px at 390** — **3.1px** of
 slack at the floor, so a fold rule measured only at 390 called a block sitting on the fold a pass
-@measured 2026-11-28 by `node scripts/check-card-size.mjs`. The head line is the hour and the zone word only; the
-day is spoken once through an `sr-only` span inside the same `<time>`, because the leaf is `aria-hidden` — one
-visible date, one spoken date, never two of either.
+@measured 2026-11-28 by `node scripts/check-card-size.mjs`. The head line is the **clock word**, the hour and the
+zone word: `Today, 12:00 pm – 1:00 pm Central` on the meeting's own day, `Earlier today, 12:00 pm – 1:00 pm Central`
+once its settled end has passed, the bare hour otherwise (**MS77**, **S193**, **D588**). The word is printed
+**once**, in the visible span; the `sr-only` half of the same `<time>` keeps `{wide} at ` and not the relative word,
+so a screen reader does not hear "Earlier today, Saturday, Dec 5 at Earlier today, 12:00 pm" @measured 2026-12-06
+by `grep -o '<time datetime="2026-12-05"><span class="sr-only">[^<]*</span><span class="text-label text-ink-3">[^<]*' .design/rendered/dates.html`.
+The day is spoken once through that `sr-only` span, because the leaf is `aria-hidden` — one visible date, one spoken
+date, never two of either. At the floor the word makes the hero head line **33 characters on one line**; on a
+`/dates` row whose hour has finished it wraps to **2 lines / 33ch** and that row measures **276x452.3** against
+**276x428.3** for every other row — **+24px on one row, 0px at 390, 640 and 1240** @measured 2026-12-06 by
+`npm run check:card-size` on the two pinned snapshots (Linux native, Node 24.22.1, Firefox).
 
 What the sign-up cluster costs, measured by running the same probe against a copy of the built page with every
 cluster stripped @measured 2026-11-13 by `node design/grill/strip-clusters.mjs` then

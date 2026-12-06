@@ -1,6 +1,6 @@
 {
   "instrument": "design/nav-lockup.mjs",
-  "measuredAt": "2026-12-04T07:14:36.568Z",
+  "measuredAt": "2026-12-06T04:18:26.203Z",
   "os": "Linux native (D131: the OS is named in every measurement)",
   "node": "v24.22.1",
   "browser": "Firefox (design/grill/dist-measure.mjs), faces settled before the row is measured",
@@ -92,7 +92,7 @@
       },
       "labels": [
         {
-          "text": "Dates 5 Dec",
+          "text": "Dates 9 Dec",
           "width": 36
         },
         {
@@ -255,7 +255,7 @@
       },
       "labels": [
         {
-          "text": "Dates 5 Dec",
+          "text": "Dates 9 Dec",
           "width": 76
         },
         {
@@ -418,7 +418,7 @@
       },
       "labels": [
         {
-          "text": "Dates 5 Dec",
+          "text": "Dates 9 Dec",
           "width": 91
         },
         {
@@ -581,7 +581,7 @@
       },
       "labels": [
         {
-          "text": "Dates 5 Dec",
+          "text": "Dates 9 Dec",
           "width": 109
         },
         {
@@ -744,7 +744,7 @@
       },
       "labels": [
         {
-          "text": "Dates 5 Dec",
+          "text": "Dates 9 Dec",
           "width": 109
         },
         {
