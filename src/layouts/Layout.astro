@@ -69,11 +69,13 @@ import Navigation from '../components/Navigation.astro';
 
   </head>
   <body class="bg-paper text-ink">
-    <!-- No sprite here. The glyph data behind every sign-up platform glyph (S026, D294) is printed by
-         src/components/SignUpLinks.astro in front of the first cluster on the page, so a page that paints no
-         platform glyph ships no glyph bytes: inserting the sprite here would cost +2,232 gzip @measured 2026-12-06 by
-         `node design/platform-mark-cost.mjs` - 16.4% of /chat's 13,575 gzip bytes - for drawings that page never
-         paints (the same probe prices /404 +2,177, /join +2,184 and /past +2,158). src/components/PlatformMarks.astro holds the arithmetic that decides sprite vs inline, and
+    <!-- No sprite here. The glyph data behind every sign-up platform glyph (S026, D294) is printed by the
+         component that paints the marks: src/components/EventCard.astro since **MS78** (**S194**, **D589**) in
+         front of the card's own exit line, and src/components/SignUpLinks.astro for a render claiming a standing
+         cluster (no route paints one today, **S189**, **D584**). A page that paints no glyph ships no glyph bytes:
+         inserting the sprite here would cost +2,231 gzip @measured 2026-12-06 by
+         `node design/platform-mark-cost.mjs` - 16.4% of /chat's 13,609 gzip bytes - for drawings that page never
+         paints (the same probe prices /404 +2,174, /join +2,181 and /past +2,157). src/components/PlatformMarks.astro holds the arithmetic that decides sprite vs inline, and
          scripts/check-sprite-claim.mjs is the gate that keeps the sprite out of this shell (D297). -->
     <!-- The skip link. A keyboard reader lands on the header on every page and has to cross the wordmark, three
          labels and the date chip before reaching the page's own words — WCAG 2.4.1 (Bypass Blocks) asks for one

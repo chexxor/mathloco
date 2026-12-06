@@ -9,24 +9,25 @@
  *
  * **Read the trade as it measures today, not as it measured in November** (`node design/platform-mark-cost.mjs`,
  * @measured 2026-12-06, Linux native, Node 24.22.1, gzip of the served page, `/` and `/dates` read through
- * `servedRoutes()`/`pageFile()` per **D586**): the sprite is 4,307 raw / **1,892 gzip** and costs **+2,135 gzip**
- * on `/` (2 marks) and **+2,139** on `/dates` (4 marks), while writing the same glyphs into those same pages costs
- * **+1,482** and **+1,529**. On the artifact as it ships the sprite is **653** and **610 gzip dearer than
- * inlining**, and the probe's 1-8-cluster sweep never crosses on either page's shape (2,207/1,570 at one cluster,
- * 2,323/1,912 at eight). The **3-cluster** crossover **D300** measured belongs to `/schedule` when it printed five
+ * `servedRoutes()`/`pageFile()` per **D586**): the sprite is 4,307 raw / **1,892 gzip** and costs **+2,147 gzip**
+ * on `/` (2 marks) and **+2,133** on `/dates` (4 marks), while writing the same glyphs into those same pages costs
+ * **+1,484** and **+1,524**. On the artifact as it ships the sprite is **663** and **609 gzip dearer than
+ * inlining**, and the probe's 1-8-cluster sweep never crosses on either page's shape (2,206/1,569 at one cluster,
+ * 2,321/1,911 at eight). The **3-cluster** crossover **D300** measured belongs to `/schedule` when it printed five
  * clusters; the cluster moved into the card (**MS78**, **S194**, **D589**) and no route paints more than one exit
  * line of two marks, so D300's arithmetic stands but its trigger has not fired. What the sprite still pays for is
  * single-sourcing: one file of path data (`src/lib/platform-marks.mjs`) that `check:sprite-claim` and
  * `check:render` can both read, and one definition per page rather than one copy per link. What it also ships is
  * measured: this component prints all three glyphs on every page that paints a card, and every such page paints
- * only Meetup and Facebook — a sprite carrying only the symbols the render references costs **+1,542** on `/` and
- * **+1,553** on `/dates`, so **526 gzip** per page goes out for a drawing no page paints @measured 2026-12-06 by
- * the same probe. Trimming it is an open operator decision.
+ * only Meetup and Facebook — a sprite carrying only the symbols the render references costs **+1,541** on `/` and
+ * **+1,550** on `/dates`, so **606** and **583 gzip** per page go out for a drawing no page paints (the sprite's own
+ * gzip falls from 1,892 to 1,366) @measured 2026-12-06 by the same probe. Trimming it is an open operator
+ * decision.
  * Two consequences the gates enforce: the sprite is emitted by the component that draws the marks —
  * `EventCard.astro` since **MS78**, `SignUpLinks.astro` for a standing cluster — never by the layout, so a page
  * painting no mark ships no glyph bytes (`check:rsvp-page` prints "0 mark(s) painted, sprite not needed" for
  * `/404`, `/chat`, `/join` and `/past` @measured 2026-12-06; the counterfactual, inserting the sprite where Layout
- * used to put it, would cost `/chat` **+2,232 gzip**, 16.4% of its 13,575 gzip bytes); and the sprite is printed
+ * used to put it, would cost `/chat` **+2,231 gzip**, 16.4% of its 13,609 gzip bytes); and the sprite is printed
  * once per page render, because two sprites on one page is two sets of the same ids.
  *
  * `class="hidden"` is load-bearing in the boring sense: a sprite with no symbols painted is still a document

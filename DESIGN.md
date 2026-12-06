@@ -711,26 +711,28 @@ which must go red.
   per process, so the second request for `/` would paint three `<use>` refs and no symbols (D297). A page that
   paints no mark ships no glyph bytes: `npm run check:rsvp-page` reports `/404`, `/chat`, `/join` and `/past` at
   **0 marks, sprite not needed** @measured 2026-12-06; inserting the sprite where Layout used to put it would cost
-  those pages **+2,177 / +2,232 / +2,184 / +2,158 gzip** respectively, `/chat`'s share being 16.4% of its 13,575
+  those pages **+2,174 / +2,231 / +2,181 / +2,157 gzip** respectively, `/chat`'s share being 16.4% of its 13,609
   gzip bytes @measured 2026-12-06 by `node design/platform-mark-cost.mjs` (Linux native, Node 24.22.1, gzip of the
   served page — `/` and `/dates` are Worker-rendered (ADR-0012), so the probe reads `servedRoutes()`/`pageFile()`,
   not a walk of `dist/client` (**D586**)).
   **The sprite's cost is now measured against the pages that actually carry it, and it is the dearer option.** The
-  sprite is 4,307 raw / **1,892 gzip**; `/` pays **+2,135 gzip** for two marks and `/dates` **+2,139** for four,
-  while writing the same glyphs inline into the same pages costs **+1,482** and **+1,529** — the sprite is **653**
-  and **610 gzip dearer** @measured 2026-12-06 by `node design/platform-mark-cost.mjs`. The **3-cluster** crossover
+  sprite is 4,307 raw / **1,892 gzip**; `/` pays **+2,147 gzip** for two marks and `/dates` **+2,133** for four,
+  while writing the same glyphs inline into the same pages costs **+1,484** and **+1,524** — the sprite is **663**
+  and **609 gzip dearer** @measured 2026-12-06 by `node design/platform-mark-cost.mjs`. The **3-cluster** crossover
   **D300** measured belongs to `/schedule`, a page that printed five clusters; no route here paints more than one
   exit line of **two** marks, and the probe's 1-8-cluster sweep on today's page shapes never crosses (sprite vs
-  inline gzip on `/`: 2,207/1,570 at 1 cluster, 2,323/1,912 at 8) @measured 2026-12-06. D294's "breaks even at two
+  inline gzip on `/`: 2,206/1,569 at 1 cluster, 2,321/1,911 at 8) @measured 2026-12-06. D294's "breaks even at two
   clusters" divided a gzip-deduplicated total by the cluster count and is superseded by **D300**; that ruling still
   holds as arithmetic, but its trigger — a page reaching three clusters — has not fired since the cluster moved
   into the card. The sprite buys two things the inline form does not: one file of path data (`src/lib/platform-marks.mjs`,
   which `check:sprite-claim` and `check:render` both read) and one definition per page rather than one copy per
   link. Its remaining waste is measured: the sprite declares three glyphs (Meetup 2,356 characters, Discord 1,263,
   Facebook 430) and every page that carries it paints only Meetup and Facebook, so a sprite trimmed to the symbols
-  the render references costs **+1,542** on `/` and **+1,553** on `/dates` instead of **+2,135** / **+2,139** —
-  **526 gzip** per page for a drawing no page paints @measured 2026-12-06 by the same probe. Trimming it is an open
-  operator decision, priced here rather than argued.
+  the render references costs **+1,541** on `/` and **+1,550** on `/dates` instead of **+2,147** / **+2,133** —
+  **606** and **583 gzip** per page @measured 2026-12-06 by the same probe. The sprite's own compressed size falls
+  from **1,892** to **1,366 gzip**, so **526 gzip** of the shipped element is a drawing no page paints; the page
+  delta is slightly larger because gzip deduplicates the path data against the page around it. Trimming it is an
+  open operator decision, priced here rather than argued.
   The one-sprite-per-render rule was measured on a fixture that renders
   the cluster twice: 3 `<symbol>` defs, 6 `<use>` refs, three requests in a row @measured 2026-11-13 by
   `node design/sprite-claim.mjs` (fixture deleted after the run; D297).
