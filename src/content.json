@@ -165,11 +165,11 @@
     "_note": "true draws measured shot-cards in the reserved photo places (PS-1, PS-3) so a preview shows the geometry a real photograph will take. It is only ever true in src/content.local.json: check:content fails a build whose HTML carries a placeholder fill."
   },
   "hostLine": {
-    "value": "Ask anyone at the table — the host is usually the one with the laptop open.",
+    "value": "Ask anyone at the table — the host is usually the one with a math book.",
     "source": "round-8 review, 2026-11-18, Home/Add 'one sentence naming a human' + copy line 'Ask for [host name]; they're usually the one with the laptop open.' The standing grant S052/D381 is what lets reviewer-drafted copy ship marked, same as studySessionShape (D432). This tree holds no roster of hosts and no name for one, so the shipped sentence says 'the host' rather than inventing one (D415 forbids shipping a literal bracket).",
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "correction": "docs/reply-to-the-communication-review-round-8-2026-11-18.md §4 ledger C7 — the operator supplies a host name here; the sentence then names them. Keep the sentence in this slot: a name in markup is a claim no source can follow.",
-    "note": "MS76 (F11, **S187**/**D582**) reworded the sentence on 2026-12-05: `check:claim-link`'s `band-ask-names-no-one` rule fails a closing-band instruction that tells the reader to ask for a role nobody names. This tree still holds no roster of hosts, so the ask moved from an unnameable role ('ask for the host') to something a reader can actually do at the meeting (ask anyone seated), with the laptop as how to spot the host. Naming a person here is the operator's letter (**D558** supplies the name for the calendar states; the band is a different surface) and stays unshipped until they write it."
+    "note": "The operator's letter of 2026-12-06 changed the identifying detail from 'the laptop open' to 'a math book' (**S194**/**D589**): the club is a math book club, and the object a stranger can see on the table is the book, not a screen. MS76 (F11, **S187**/**D582**) reworded the sentence on 2026-12-05: `check:claim-link`'s `band-ask-names-no-one` rule fails a closing-band instruction that tells the reader to ask for a role nobody names. This tree still holds no roster of hosts, so the ask moved from an unnameable role ('ask for the host') to something a reader can actually do at the meeting (ask anyone seated), with the laptop as how to spot the host. Naming a person here is the operator's letter (**D558** supplies the name for the calendar states; the band is a different surface) and stays unshipped until they write it."
   },
   "pastLine": {
     "value": "The club's first year was 2019.",

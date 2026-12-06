@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-05",
+ "measuredAt": "2026-12-06",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -33,14 +33,23 @@
   "shipped": 57,
   "drafted": 0,
   "missing": 4,
-  "duplicateIntentIds": 12,
+  "duplicateIntentIds": 11,
   "sentencesOnWrongPage": 0,
-  "labelLines": 18,
+  "labelLines": 15,
   "labelLinesUnclaimed": 0,
   "labelClaims": 3
  },
  "unclaimed": [],
  "doubleClaimed": [
+  {
+   "page": "/past",
+   "section": "Past meetings",
+   "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm Central.",
+   "intents": [
+    "I49",
+    "I50"
+   ]
+  },
   {
    "page": "/past",
    "section": "Past meetings",
@@ -82,7 +91,7 @@
     ],
     "ruling": "D541",
     "why": "the hero card and every /dates row are the same EventCard (D515), so the when-line cannot be edited on one surface alone; the fact is stated once and owned by the page whose purpose is picking a date.",
-    "lineCount": 8,
+    "lineCount": 6,
     "lines": [
      {
       "surface": "next-meeting",
@@ -94,18 +103,6 @@
       "surface": "next-meeting",
       "kind": "time",
       "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "leaf",
-      "text": "Dec 5 Sat",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "time",
-      "text": "Earlier today, Saturday, Dec 5 at Earlier today, 12:00 pm – 1:00 pm Central",
       "claimed": true
      },
      {
@@ -146,12 +143,12 @@
     ],
     "ruling": "D541",
     "why": "I46 is one venue, the next meeting's; the pattern 'every listed date prints where it is held' is a separate idea, and it is the one the row's handles actually paint.",
-    "lineCount": 8,
+    "lineCount": 6,
     "lines": [
      {
       "surface": "next-meeting",
       "kind": "name",
-      "text": "Kowalski's Market",
+      "text": "Kowalski's Market venue location on a map, opens in a new tab",
       "claimed": true
      },
      {
@@ -163,19 +160,7 @@
      {
       "surface": "row",
       "kind": "name",
-      "text": "Angel Food Bakery",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "address",
-      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "name",
-      "text": "Kowalski's Market",
+      "text": "Kowalski's Market venue location on a map, opens in a new tab",
       "claimed": true
      },
      {
@@ -187,7 +172,7 @@
      {
       "surface": "row",
       "kind": "name",
-      "text": "Angel Food Bakery",
+      "text": "Angel Food Bakery venue location on a map, opens in a new tab",
       "claimed": true
      },
      {
@@ -209,8 +194,14 @@
     ],
     "ruling": "D541",
     "why": "a past row's only printed fact before MS64 was its date; the row that says /past lists every finished date owns that line.",
-    "lineCount": 2,
+    "lineCount": 3,
     "lines": [
+     {
+      "surface": "past-row",
+      "kind": "time",
+      "text": "Dec 5, 2026",
+      "claimed": true
+     },
      {
       "surface": "past-row",
       "kind": "time",
@@ -251,7 +242,7 @@
     "surface": "next-meeting",
     "family": "venue",
     "kind": "name",
-    "text": "Kowalski's Market",
+    "text": "Kowalski's Market venue location on a map, opens in a new tab",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market"
    },
@@ -263,43 +254,6 @@
     "text": "5327 Lyndale Avenue South, Minneapolis",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "leaf",
-    "text": "Dec 5 Sat",
-    "date": "2026-12-05",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "time",
-    "text": "Earlier today, Saturday, Dec 5 at Earlier today, 12:00 pm – 1:00 pm Central",
-    "date": "2026-12-05",
-    "venueKey": "Angel Food Bakery",
-    "timeIso": "2026-12-05"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "name",
-    "text": "Angel Food Bakery",
-    "date": "2026-12-05",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "address",
-    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-    "date": "2026-12-05",
-    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/dates",
@@ -325,7 +279,7 @@
     "surface": "row",
     "family": "venue",
     "kind": "name",
-    "text": "Kowalski's Market",
+    "text": "Kowalski's Market venue location on a map, opens in a new tab",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market"
    },
@@ -362,7 +316,7 @@
     "surface": "row",
     "family": "venue",
     "kind": "name",
-    "text": "Angel Food Bakery",
+    "text": "Angel Food Bakery venue location on a map, opens in a new tab",
     "date": "2026-12-19",
     "venueKey": "Angel Food Bakery"
    },
@@ -374,6 +328,16 @@
     "text": "8100 Minnetonka Boulevard, Saint Louis Park",
     "date": "2026-12-19",
     "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/past",
+    "surface": "past-row",
+    "family": "date",
+    "kind": "time",
+    "text": "Dec 5, 2026",
+    "date": "2026-12-05",
+    "venueKey": null,
+    "timeIso": "2026-12-05"
    },
    {
     "route": "/past",
@@ -1027,19 +991,15 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D515",
+   "note": "MS78 (S194, D589) deleted the sentence from the hero card on /, so the row is no longer a shared string across two surfaces: the slot feeds the /dates lede only. MS51 (D515) ruled that one slot cannot be split; MS78 moved it to one surface. A row that declares an alsoOn the artifact no longer paints is `sole-surface-carried`/`page-carries-unowned-intent` in check:copy-index, so the deletion had to move this row in the same commit as the markup.",
    "needles": [
     "rsvp on meetup or facebook to hear when a date changes"
    ],
-   "soleSurface": false,
+   "soleSurface": true,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
-    {
-     "page": "/",
-     "section": "Next meeting",
-     "text": "Join and RSVP on Meetup or Facebook to hear when a date changes."
-    },
     {
      "page": "/dates",
      "section": "Social",
@@ -1048,7 +1008,6 @@
    ],
    "fragmentsFound": [],
    "on": [
-    "/",
     "/dates"
    ],
    "undeclared": []
@@ -1543,6 +1502,12 @@
      "family": "date",
      "surface": "past-row",
      "kind": "time",
+     "text": "Dec 5, 2026"
+    },
+    {
+     "family": "date",
+     "surface": "past-row",
+     "kind": "time",
      "text": "Nov 25, 2026"
     },
     {
@@ -1597,18 +1562,6 @@
      "family": "date",
      "surface": "row",
      "kind": "leaf",
-     "text": "Dec 5 Sat"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "time",
-     "text": "Earlier today, Saturday, Dec 5 at Earlier today, 12:00 pm – 1:00 pm Central"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "leaf",
      "text": "Dec 9 Wed"
     },
     {
@@ -1653,7 +1606,7 @@
      "family": "venue",
      "surface": "next-meeting",
      "kind": "name",
-     "text": "Kowalski's Market"
+     "text": "Kowalski's Market venue location on a map, opens in a new tab"
     },
     {
      "family": "venue",
@@ -1665,19 +1618,7 @@
      "family": "venue",
      "surface": "row",
      "kind": "name",
-     "text": "Angel Food Bakery"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "address",
-     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "name",
-     "text": "Kowalski's Market"
+     "text": "Kowalski's Market venue location on a map, opens in a new tab"
     },
     {
      "family": "venue",
@@ -1689,7 +1630,7 @@
      "family": "venue",
      "surface": "row",
      "kind": "name",
-     "text": "Angel Food Bakery"
+     "text": "Angel Food Bakery venue location on a map, opens in a new tab"
     },
     {
      "family": "venue",
@@ -1770,14 +1711,14 @@
   },
   {
    "id": "I39",
-   "intent": "the person to ask at a meeting is the host, usually the one with the laptop open",
+   "intent": "the person to ask at a meeting is anyone seated, and the host is the one with a math book",
    "owner": "site-band",
    "status": "shipped",
    "ruling": "D523",
-   "note": "MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558).",
+   "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558).",
    "needles": [
     "ask anyone at the table",
-    "the host is usually the one with the laptop open"
+    "the host is usually the one with a math book"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1787,7 +1728,7 @@
     {
      "page": "site-band",
      "section": "exit band",
-     "text": "Ask anyone at the table — the host is usually the one with the laptop open.",
+     "text": "Ask anyone at the table — the host is usually the one with a math book.",
      "onPages": 6
     }
    ],
@@ -2092,9 +2033,7 @@
     {
      "id": "I46",
      "fragment": "angel food bakery 8100 minnetonka boulevard",
-     "on": [
-      "/dates"
-     ]
+     "on": []
     },
     {
      "id": "I46",
@@ -2421,6 +2360,11 @@
     {
      "page": "/past",
      "section": "Past meetings",
+     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm Central."
+    },
+    {
+     "page": "/past",
+     "section": "Past meetings",
      "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central."
     },
     {
@@ -2454,6 +2398,11 @@
    "draftedFrom": null,
    "painted": [],
    "evidence": [
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm Central."
+    },
     {
      "page": "/past",
      "section": "Past meetings",
