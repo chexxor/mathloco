@@ -227,12 +227,22 @@ if (!SELFTEST) {
 const SCRATCH = resolve('.design/tmp-card-parity-selftest');
 // The literals below are read out of the built artifact, not typed from the component: a literal that stops
 // existing makes the selftest say so (D265) rather than silently planting nothing.
-const HERO_HOUR = '<span class="text-label text-ink-3">12:00 pm \u2013 1:00 pm Central</span>';
-const VENUE_NAME_LIT = '<p class="mt-2 text-label font-semibold text-ink" data-venue-name="Angel Food Bakery">Angel Food Bakery</p>';
 const shippedFile = pageFile('/', DIST);
 const shipped = shippedFile ? readFileSync(shippedFile, 'utf8') : '';
-for (const [name, lit] of [['the hour sentence', HERO_HOUR], ['the venue-name line', VENUE_NAME_LIT]]) {
-  if (!shipped.includes(lit)) {
+// Both literals are READ out of the artifact rather than typed here. The hero's hour and venue change with the
+// calendar (MS77 makes the hero name the first meeting that has not ended), so a literal hard-coded to one
+// meeting stops matching the day after it ends and the selftest silently plants nothing (D265) - which is
+// exactly what `12:00 pm – 1:00 pm Central` did on a render whose hero was 9 Dec @measured 2026-12-06.
+const heroAt = shipped.match(/<div[^>]*data-surface="next-meeting"[^>]*>/)?.index ?? 0;
+const heroSub = shipped.slice(heroAt);
+const HERO_HOUR = /<span class="text-label text-ink-3">([^<]*)<\/span>/.exec(heroSub)?.[0] ?? '';
+const VENUE_NAME_LIT = /<p class="mt-2 text-label font-semibold text-ink" data-venue-name="([^"]*)">[^<]*<\/p>/.exec(heroSub)?.[0] ?? '';
+const VENUE_ADDRESS_ATTR = /data-venue-address="[^"]*"/.exec(heroSub)?.[0] ?? '';
+const HERO_WEEKDAY_LIT = /<div[^>]*data-event-rail[^>]*>.*?<p class="text-label text-ink-3">([A-Za-z]{1,3})<\/p>/.exec(heroSub)?.[0] ?? '';
+const HERO_DATE = /data-surface="next-meeting"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/.exec(shipped)?.[1] ?? '';
+const HERO_LABEL = /<h2[^>]*data-row-label="([^"]*)"/.exec(heroSub)?.[1] ?? '';
+for (const [name, lit] of [['the hour sentence', HERO_HOUR], ['the venue-name line', VENUE_NAME_LIT], ['the venue-address handle', VENUE_ADDRESS_ATTR], ['the leaf weekday line', HERO_WEEKDAY_LIT], ['the card date handle', ` data-date="${HERO_DATE}"`], ['the card heading', `>${HERO_LABEL}</h2>`]]) {
+  if (!lit || !shipped.includes(lit)) {
     console.error(`check:card-parity:selftest: ${name} this selftest edits is not in dist/client/index.html - re-read EventCard.astro rather than trusting this literal (D265: a silent planting is a rule that stopped being tested).`);
     process.exit(1);
   }
@@ -268,13 +278,14 @@ const CASES = [
   // The hero names a venue the row does not - one of them invented it.
   ['fact-disagrees', (h) => inHero(h, (s) => s.replace(VENUE_NAME_LIT, '<p class="mt-2 text-label font-semibold text-ink" data-venue-name="Baker Street Cafe">Baker Street Cafe</p>'))],
   // The hero prints a different street for the same room.
-  ['fact-disagrees', (h) => inHero(h, (s) => s.replace('data-venue-address="8100 Minnetonka Boulevard, Saint Louis Park"', 'data-venue-address="12 Baker Street"'))],
+  ['fact-disagrees', (h) => inHero(h, (s) => s.replace(VENUE_ADDRESS_ATTR, 'data-venue-address="12 Baker Street"'))],
   // The hero loses the Facebook exit the rows carry: same date, two answers from one resolver.
   ['exits-disagree', (h) => inHero(h, (s) => s.replace(/<a href="https:\/\/www\.facebook\.com\/groups\/matheapolis"[^>]*data-rsvp-platform="Facebook"[\s\S]*?<\/a>/, ''))],
-  // A leaf whose weekday disagrees with its own ISO date.
-  ['leaf-weekday-wrong', (h) => inHero(h, (s) => s.replace('<p class="text-label text-ink-3">Sat</p>', '<p class="text-label text-ink-3">Sun</p>'))],
+  // A leaf whose weekday disagrees with its own ISO date. The weekday line is read off the shipped card, so a
+  // hero that moved to another date still has a planting to edit (D265) @measured 2026-12-06.
+  ['leaf-weekday-wrong', (h) => inHero(h, (s) => s.replace(HERO_WEEKDAY_LIT, HERO_WEEKDAY_LIT.replace(/>([A-Za-z]{1,3})<\/p>$/, '>Sun</p>')))],
   // The date written as prose only, with no handle: the comparison cannot run, so the rule must say so.
-  ['card-date-unhandled', (h) => inHero(h, (s) => s.replace(' data-date="2026-12-05"', '').replace('<time datetime="2026-12-05">', '<time>').replace('>Next meeting</h2>', '>Dec 5, next meeting</h2>'))],
+  ['card-date-unhandled', (h) => inHero(h, (s) => s.replace(` data-date="${HERO_DATE}"`, '').replace(`<time datetime="${HERO_DATE}">`, '<time>').replace(`>${HERO_LABEL}</h2>`, `>${HERO_LABEL}: ${HERO_DATE}</h2>`))],
   // An empty calendar state is not a parity surface: a card that prints no date must not fire.
   ['no-date-clean', (h) => inHero(h, () => '<div data-event-card class="max-w-measure"><p>Nothing scheduled yet.</p></div>')],
   // The same date printed twice on one page, with the same facts, is a duplicate the census reads - not a failure.

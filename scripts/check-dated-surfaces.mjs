@@ -33,9 +33,39 @@
 //   next-meeting-mismatch    the home hero's computed next meeting disagrees with the nav chip, or with the
 //                            page of record (D340, round-4 §5: "if they disagree, the build fails" — D311's
 //                            rule extended to a second surface, which is the brief's wording, not a new gate)
+//
+// MS77 (S193, D588) added the INSTANT. Every rule above is a rule about dates, and a meeting ends at an hour:
+// on the day a meeting is on the page of record keeps that row (D374 keeps a finished-today date so it does not
+// vanish mid-day) while the hero and the nav name the NEXT one. Equality with the record's first line is
+// therefore no longer the invariant - membership is - and the relative words have to be checked against the
+// clock the render used, which scripts/render-snapshot.mjs records as `renderClock` in the snapshot manifest.
+//   nav-date-mismatch        (widened 2026-12-06) the chip names a date the page of record does not print at all
+//   hero-names-ended-meeting  the hero's own card names a meeting whose settled end has passed while the record
+//                             prints a date whose meeting has not - "Next meeting" over a meeting that is over
+//   nav-names-ended-meeting   the same lie in the chip
+//   hero-title-clock-mismatch  the hero's h2 says "Today's meeting" when its hour has passed, or "Next meeting"
+//                             while its hour is still ahead of the render clock
+//   relative-word-missing     a card whose meeting is today per the render clock prints no relative word
+//   relative-word-stale       the word it prints ("Today" / "Earlier today") disagrees with that relation
+//   relative-word-baked       a relative word on a route the manifest says is prerendered: the word is frozen at
+//                             build time and outlives the day it describes
+//   nav-chip-name-role        the chip's accessible name calls a meeting that is today or over "next meeting"
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
+import { servedRoutes, pageFile, snapshotManifest, manifestPageRoutes } from '../design/emitted-routes.mjs';
 import { resolve } from 'node:path';
+// MS77 (S193, D588): the gate and the component import the SAME relation and the SAME zone, so the word a card
+// prints and the word a gate expects are computed by one function rather than two (D264).
+import { timeRelation, relativeWord, zoneWall } from '../src/lib/event-window.mjs';
+// The zone is read with readFileSync, not imported: `src/lib/events.mjs` imports `data/events.json`, and a plain
+// `node` process cannot import JSON (MS42, D264). The fallback is the zone `check:ics`'s tzid rule (D188) keeps
+// true in the published feed.
+const clubZone = () => {
+  try {
+    return JSON.parse(readFileSync(resolve('data/events.json'), 'utf8')).calendar?.timezone ?? 'America/Chicago';
+  } catch {
+    return 'America/Chicago';
+  }
+};
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -82,6 +112,37 @@ const ISO_DATE = /\d{4}-\d{2}-\d{2}/;
  *  a bare number with no sentence around it. */
 const NAV_ANCHOR = /<a\b([^>]*)>([\s\S]*?)<\/a>/g;
 const WEEKDAY = /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i;
+
+/** ---------- MS77: the instant, read off the artifact (S193, D588) ---------- */
+// The hour a card paints, in the shape the reader sees it: `12:00 pm – 1:00 pm Central`. An en dash, a hyphen
+// and Astro's `&ndash;` all occur in real artifacts, so all three are accepted rather than one remembered.
+const HOUR_SPAN = /(\d{1,2}):(\d{2})\s*(am|pm)\s*(?:\u2013|\u2014|-|&ndash;|&#8211;)\s*(\d{1,2}):(\d{2})\s*(am|pm)/i;
+const RELATIVE_WORD = /\b(Today|Earlier today|Yesterday|Tomorrow),/i;
+const to24 = (h, m, ap) => `${String(Number(h) % 12 + (String(ap).toLowerCase() === 'pm' ? 12 : 0)).padStart(2, '0')}:${m}`;
+const decodeEntities = (s) => String(s)
+  .replace(/&#39;|&apos;|&#x27;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&amp;/g, '&')
+  .replace(/&ndash;|&#8211;/g, '\u2013').replace(/&mdash;|&#8212;/g, '\u2014').replace(/&rsquo;|&#8217;/g, '\u2019');
+
+/** Every `<time>` a page paints: the date it names, the hour it prints, the relative word in front of it. The
+ *  gate reads the hour the card SAYS rather than data/events.json, so the check is the reader's check (D173). */
+const clockSurfaces = (html) => [...html.matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time>/g)].map((m) => {
+  const date = (m[1].match(/datetime="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? null;
+  const text = decodeEntities(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const hour = HOUR_SPAN.exec(text);
+  return {
+    date,
+    text,
+    start: hour ? to24(hour[1], hour[2], hour[3]) : null,
+    end: hour ? to24(hour[4], hour[5], hour[6]) : null,
+    word: (RELATIVE_WORD.exec(text) ?? [])[1] ?? null,
+    at: m.index,
+  };
+});
+/** The relation a painted surface has to the render clock, by the one function `EventCard.astro` uses. */
+const relationOf = (s, wall) => timeRelation({ date: s.date, time: s.start, endTime: s.end }, wall);
+/** The hero's own heading: `/` carries exactly one `data-surface="next-meeting"` (check:card-parity counts it),
+ *  so the first labelled h2 after the hero's opening tag is the card's title, not a row's. */
+const heroTitle = (html, heroTag) => /<h2[^>]*data-row-label="([^"]*)"/.exec(html.slice(heroTag.index))?.[1] ?? null;
 const MONTH_DAY = /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\b/i;
 const attrOf = (attrs, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(attrs)?.[1] ?? '';
 
@@ -108,14 +169,136 @@ const routesUnder = (dir, prefix = '') => {
 };
 
 /** Pure verdict over `[{route, html}]`, so the selftest plants pages without a build or a disk. */
-export const datedSurfaceFindings = (pages, ruled = RULED) => {
+/** MS77's clock rules (S193, D588): what the surfaces say about the instant the page was rendered.
+ *  `wall` is a `YYYY-MM-DDTHH:MM` string in the club's zone, taken from the snapshot manifest's `renderClock`;
+ *  `null` means there is no snapshot to key on, and then these rules stay silent rather than guess - a gate that
+ *  compares the artifact with the wall clock of the machine running it fails on Friday evening and passes on
+ *  Monday morning over the same bytes. `recordRows` is the page of record's own painted clocks: the only place
+ *  the site is allowed to say what a meeting's hour is (D218). */
+/** The chip's accessible name gives its date a ROLE. "next meeting" beside a meeting the render clock says is
+ *  today - or over - is the same lie as a card titled "Next meeting" four hours after the hour ended, and the
+ *  name is what a screen-reader user is actually told, so it is checked on every route, baked or not
+ *  (MS77, S193, D588). */
+const chipRoleFindings = (html, route, wall, recordRows) => {
+  const fails = [];
+  for (const a of html.matchAll(NAV_ANCHOR)) {
+    if (!/data-nav-date="\d{4}-\d{2}-\d{2}"/.test(a[2])) continue;
+    const iso = attrOf(a[2], 'data-nav-date');
+    const label = attrOf(a[1], 'aria-label');
+    if (!/\bnext meeting\b/i.test(label)) continue;
+    const row = recordRows.find((s) => s.date === iso);
+    if (!row) continue;   // a chip date the record does not print is nav-date-mismatch's job
+    const rel = relationOf(row, wall);
+    if (rel === 'before' || rel === 'running' || rel === 'ended') {
+      fails.push({
+        rule: 'nav-chip-name-role',
+        detail: `${route}'s nav chip names ${iso} and its accessible name calls it "next meeting", but at the render clock (${wall} in the club's zone) the hour the record prints for that date (${JSON.stringify(row.text)}) is ${rel}. On the meeting's own day the name has to say "meeting", not "next meeting" - the word is the claim (MS77, S193, D588).`,
+      });
+    }
+  }
+  return fails;
+};
+
+/** A baked route writes its words once, at build time, so a relative word on one outlives its day (S193). */
+const bakedWordFindings = (route, surfaces) => {
+  const frozen = surfaces.filter((s) => s.word);
+  if (!frozen.length) return [];
+  return [{
+    rule: 'relative-word-baked',
+    detail: `${route} is prerendered and paints ${JSON.stringify(frozen[0].word)} in front of ${frozen[0].date}. A baked page writes its words once, at build time: "Today" on a page rendered last Tuesday is the artifact advertising a meeting that is over, with no request left to recompute it. Only a request-rendered route may carry the relative word (MS77, S193, D588).`,
+  }];
+};
+
+/** Every painted `<time>`: the word in front of its hour has to match the relation that hour has to the clock. */
+const wordFindings = (route, surfaces, wall) => {
+  const fails = [];
+  for (const s of surfaces) {
+    if (!s.date) continue;
+    const rel = relationOf(s, wall);
+    if (!rel) continue;
+    const want = relativeWord({ date: s.date, time: s.start, endTime: s.end }, wall);
+    if (want && !s.word) {
+      fails.push({
+        rule: 'relative-word-missing',
+        detail: `${route} paints ${JSON.stringify(s.text)} for ${s.date}, and at the render clock (${wall} in the club's zone) that meeting is ${rel}, so the reader gets an hour with no answer to "is it today?". ${rel === 'ended' ? 'The honest label is "Earlier today"' : 'The honest label is "Today"'} - ` + 'relativeWord() in src/lib/event-window.mjs (MS77, S193, D588).',
+      });
+    } else if (s.word && s.word !== want) {
+      fails.push({
+        rule: 'relative-word-stale',
+        detail: `${route} paints ${JSON.stringify(s.word)} beside ${s.date}, but at the render clock (${wall} in the club's zone) that meeting is ${rel}: ${want ? `the word that fits is ${JSON.stringify(want)}` : 'the date is not today, so no relative word belongs there'}. A card saying "Today" after its hour has passed is the defect MS77 (S193, D588) was opened for.`,
+      });
+    }
+  }
+  return fails;
+};
+
+/** The hero names a date, paints an hour and claims a role. All three are one fact about one instant. */
+const heroClockFindings = (html, route, wall, surfaces, recordRows) => {
+  const fails = [];
+  const heroTag = NEXT_MEETING_TAG.exec(html);
+  if (!heroTag) return fails;
+  const heroDate = ISO_DATE.exec(heroTag[0])?.[0] ?? null;
+  const heroClock = heroDate ? surfaces.find((s) => s.date === heroDate) ?? null : null;
+  if (!heroClock) return fails;
+  const rel = relationOf(heroClock, wall);
+  const title = heroTitle(html, heroTag);
+  const isToday = rel === 'before' || rel === 'running';
+  if (title && ((title === "Today's meeting" && !isToday) || (title === 'Next meeting' && isToday))) {
+    fails.push({
+      rule: 'hero-title-clock-mismatch',
+      detail: `${route}'s hero card is titled ${JSON.stringify(title)} while its own printed hour (${JSON.stringify(heroClock.text)}) is ${rel} at the render clock (${wall}). On the meeting's own day the role is "Today's meeting"; once its settled end has passed the hero names the next date (MS77, S193, D588).`,
+    });
+  }
+  if (rel === 'ended') {
+    const later = recordRows.filter((s) => s.date && s.date !== heroDate && relationOf(s, wall) !== 'ended');
+    if (later.length) {
+      fails.push({
+        rule: 'hero-names-ended-meeting',
+        detail: `${route}'s hero names ${heroDate}, whose printed hour (${JSON.stringify(heroClock.text)}) has passed at the render clock (${wall}), while the page of record prints ${later.map((s) => s.date).join(', ')} whose meetings have not ended. "Next meeting" over a meeting that is over is a second calendar wearing a bolder hat (D340) and the exact lie MS77 (S193, D588) is about.`,
+      });
+    }
+  }
+  return fails;
+};
+
+/** The chip carries no hour of its own, so its meeting is the one the record paints for that date. */
+const chipClockFindings = (html, route, wall, recordRows) => {
+  const fails = [];
+  for (const chip of [...html.matchAll(NAV_CHIP)].map((m) => m[1])) {
+    const row = recordRows.find((s) => s.date === chip);
+    if (!row) continue;
+    const rel = relationOf(row, wall);
+    if (rel !== 'ended') continue;
+    const later = recordRows.filter((s) => s.date && s.date !== chip && relationOf(s, wall) !== 'ended');
+    if (later.length) {
+      fails.push({
+        rule: 'nav-names-ended-meeting',
+        detail: `${route}'s nav chip names ${chip}, whose printed hour on the page of record (${JSON.stringify(row.text)}) has passed at the render clock (${wall}), while that page prints ${later.map((s) => s.date).join(', ')} still to come. The chip is chrome read by visitors who never open /dates (D311), so a chip pointing at a finished meeting is a date the nav cannot back up (MS77, S193, D588).`,
+      });
+    }
+  }
+  return fails;
+};
+
+const clockFindings = (html, route, wall, baked, recordRows) => {
+  if (!wall) return [];
+  const surfaces = clockSurfaces(html);
+  const fails = chipRoleFindings(html, route, wall, recordRows);
+  if (baked) return fails.concat(bakedWordFindings(route, surfaces));
+  return fails.concat(wordFindings(route, surfaces, wall), heroClockFindings(html, route, wall, surfaces, recordRows), chipClockFindings(html, route, wall, recordRows));
+};
+
+export const datedSurfaceFindings = (pages, ruled = RULED, clock = {}) => {
   const fails = [];
   const dated = [];
+  const wall = clock.wall ?? (clock.instant ? zoneWall(new Date(clock.instant), clubZone()) : null);
+  const baked = new Set(clock.baked ?? []);
   // What the page of record actually prints, in document order. The nav chip is judged against this, not
-  // against a clock: a gate that re-derives "today" would disagree with the build on the other side of
+  // against a clock: a gate that re-derived "today" would disagree with the build on the other side of
   // midnight, and the rule we can prove is that the two surfaces agree.
   const record = pages.find((p) => p.route === '/dates');
   const recordDates = record ? [...record.html.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]) : [];
+  const recordRows = record ? clockSurfaces(record.html) : [];
   for (const { route, html } of pages) {
     const chips = [...html.matchAll(NAV_CHIP)].map((m) => m[1]);
     const chromeStripped = html.replace(NAV_CHIP, ' ');
@@ -125,10 +308,10 @@ export const datedSurfaceFindings = (pages, ruled = RULED) => {
           rule: 'nav-date-with-no-dates',
           detail: `${route}'s nav carries data-nav-date="${chips[0]}" but /dates prints no date at all (an empty calendar is a designed state, D311). Drop the chip in the frontmatter — it is derived from the same window call, so an empty page means an empty chip.`,
         });
-      } else if (chips[0] !== recordDates[0]) {
+      } else if (!recordDates.includes(chips[0])) {
         fails.push({
           rule: 'nav-date-mismatch',
-          detail: `${route}'s nav says the next date is ${chips[0]} while the page of record prints ${recordDates[0]} first. The chip must come from the same scheduleWindow() call the rows do (D311).`,
+          detail: `${route}'s nav says the next date is ${chips[0]} and the page of record prints none of ${recordDates.join(', ')}. The chip has to be one of the dates the record actually paints (D311); MS77 (S193, D588) widened "equals the first line" to "is a line of the record" precisely because a finished-today row stays on /dates while the headline moves on to the next date.`,
         });
       }
     } else if (/data-nav-date="[^"]*"/.test(html)) {
@@ -165,10 +348,10 @@ export const datedSurfaceFindings = (pages, ruled = RULED) => {
           rule: 'next-meeting-mismatch',
           detail: `${route}'s hero says the next meeting is ${heroDate} while the same page's nav chip says ${chips[0]}. The brief's rule for this pair is that disagreeing fails the build (D340, extending D311): both come from the one scheduleWindow(upcoming(), todayIn()) call, so one of them is not coming from it.`,
         });
-      } else if (!recordDates.length || recordDates[0] !== heroDate) {
+      } else if (!recordDates.includes(heroDate)) {
         fails.push({
           rule: 'next-meeting-mismatch',
-          detail: `${route}'s hero says the next meeting is ${heroDate} while the page of record prints ${recordDates[0] ?? 'no date at all'} first. The hero must be the same computed fact the rows are (D340); a hero restating an old date is a second calendar wearing a bolder hat than the first.`,
+          detail: `${route}'s hero says the next meeting is ${heroDate} and the page of record prints none of ${recordDates.join(', ') || 'no date at all'}. The hero must be one of the dates the record paints (D340); MS77 (S193, D588) widened "the first line" to "a line of the record" because the headline is the first date whose meeting has not ended, and a finished-today row stays on /dates (D374).`,
         });
       }
     }
@@ -185,6 +368,8 @@ export const datedSurfaceFindings = (pages, ruled = RULED) => {
     } else if (REBUILT_PHRASE.test(visibleText(html))) {
       fails.push({ rule: 'generated-date-unhandled', detail: `${route}'s footer says the page was rebuilt or generated on a date, and no element carries data-generated-on. The prose is the reader's answer and the handle is the gate's (D173): a date with no handle is one no detector can check.` });
     }
+    // MS77's clock rules, read from the same bytes the prose scan reads (S193, D588).
+    fails.push(...clockFindings(html, route, wall, baked.has(route), recordRows));
     const text = visibleText(chromeStripped.replace(GENERATED_CHIP, ' '));
     const m = DATE_TEXT.exec(text);
     if (!m) continue;
@@ -229,6 +414,22 @@ if (selftest) {
   // paint a hero pass this map instead of the unruled one, which is what the real RULED row says.
   const heroRuled = new Map([['/dates', 'fixture: the page of record'], ['/', 'fixture: D340 puts one computed date on home']]);
   const page = (body) => `<html><body>${body}</body></html>`;
+  // MS77's plantings (S193, D588) need a clock and a card, so they are written in the shape the artifact has:
+  // a surface with data-date, a <time> printing the hour, and the relative word in front of it.
+  const HOUR = '12:00 pm \u2013 1:00 pm Central';
+  const HOUR9 = '6:00 pm \u2013 8:00 pm Central';
+  const rowCard = (date, hour, word = null) => `<li data-surface="row" data-date="${date}"><time datetime="${date}">${word ? `${word}, ` : ''}${hour}</time></li>`;
+  const heroCard = (date, hour, word = null, title = 'Next meeting') => `<div data-surface="next-meeting" data-date="${date}"><p><time datetime="${date}">${word ? `${word}, ` : ''}${hour}</time></p><h2 data-row-label="${title}">${title}</h2></div>`;
+  const WIDE = (iso) => { const d = new Date(iso + 'T12:00:00Z'); return `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getUTCDay()]}, ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()]} ${d.getUTCDate()}`; };
+  const chip = (iso, text, role = 'next meeting') => `<a href="/dates" aria-label="Dates ${text}, ${role} ${WIDE(iso)}">Dates <span data-nav-date="${iso}"> ${text}</span></a>`;
+  // MS77's plantings name the clock state the objective asks for. `instant` is what the render manifest
+  // records (UTC); the gate converts it into the club's zone with the same `zoneWall()` the page uses, so a
+  // fixture that reads correctly on the wall clock but wrongly on UTC is caught by the DST case.
+  const beforeStart = { instant: '2026-12-05T17:00:00Z' };  // 11:00 Central: the hour has not arrived
+  const running = { instant: '2026-12-05T18:30:00Z' };      // 12:30 Central: the meeting is in progress
+  const afterEnd = { instant: '2026-12-05T19:00:00Z' };     // 13:00 Central: the settled end has passed
+  const pastMidnight = { instant: '2026-12-06T06:00:00Z' }; // 00:00 Central on 6 Dec: 5 Dec is yesterday
+  const recordOf = () => [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Earlier today')}${rowCard('2026-12-09', HOUR9)}</ul>`) }];
   const home = page('<p class="italic">Nov 21</p><div data-date="2026-11-21">MPLS Math Club Social</div>');
   const schedule = page('<ul><li data-date="2026-11-21">Saturday, Nov 21 — MPLS Math Club Social</li></ul>');
   const cases = [
@@ -267,10 +468,35 @@ if (selftest) {
     { name: 'a footer that says "rebuilt on" with no handle', pages: [{ route: '/dates', html: schedule }, { route: '/chat', html: page('<p>This page was rebuilt on Nov 28, 2026.</p>') }], want: ['generated-date-unhandled', 'dated-surface-unruled'] },
     { name: 'a regeneration date that is not an ISO calendar date', pages: [{ route: '/dates', html: schedule }, { route: '/join', html: page('<p>Ways in</p><p id="data-note">This page was rebuilt on <span data-generated-on="28 Nov 2026">28 Nov 2026</span>.</p>') }], want: ['generated-date-invalid'] },
     { name: 'a regeneration date in the future', pages: [{ route: '/dates', html: schedule }, { route: '/join', html: page('<p>Ways in</p><p id="data-note">This page was rebuilt on <span data-generated-on="2030-01-01">Jan 1, 2030</span>.</p>') }], want: ['generated-date-future'] },
+    // ---------- MS77 (S193, D588): the instant, not just the date ----------
+    { name: 'clean control: the meeting-day render says exactly what the clock says', clock: afterEnd, pages: [{ route: '/', html: page(heroCard('2026-12-09', HOUR9) + chip('2026-12-09', '9 Dec')) }, ...recordOf()], want: [] },
+    { name: 'clean control: before the hour, the word is "Today"', clock: beforeStart, pages: [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Today')}</ul>`) }], want: [] },
+    { name: 'the meeting is on today and the card says nothing (relative-word-missing)', clock: beforeStart, pages: [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR)}</ul>`) }], want: ['relative-word-missing'] },
+    { name: 'the meeting is running and the card already says "Earlier today" (relative-word-stale)', clock: running, pages: [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Earlier today')}</ul>`) }], want: ['relative-word-stale'] },
+    { name: 'the hour has passed and the card still says "Today" (relative-word-stale)', clock: afterEnd, pages: [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Today')}</ul>`) }], want: ['relative-word-stale'] },
+    { name: "the midnight edge: yesterday's meeting is not 'earlier today' (relative-word-stale)", clock: pastMidnight, pages: [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Earlier today')}</ul>`) }], want: ['relative-word-stale'] },
+    { name: 'clean control: at midnight nothing claims today', clock: pastMidnight, pages: [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR)}</ul>`) }], want: [] },
+    { name: "the DST edge: 04:30Z on 8 March is 22:30 on 7 March in the club's zone (relative-word-stale)", clock: { instant: '2026-03-08T04:30:00Z' }, pages: [{ route: '/dates', html: page('<ul>' + rowCard('2026-03-08', '7:00 pm \u2013 9:00 pm Central', 'Today') + '</ul>') }], want: ['relative-word-stale'] },
+    { name: 'clean control: the DST row says nothing on the evening before', clock: { instant: '2026-03-08T04:30:00Z' }, pages: [{ route: '/dates', html: page('<ul>' + rowCard('2026-03-08', '7:00 pm \u2013 9:00 pm Central') + '</ul>') }], want: [] },
+    { name: 'the hero names a meeting whose hour has passed while a later one is open (hero-names-ended-meeting)', clock: afterEnd, pages: [{ route: '/', html: page(heroCard('2026-12-05', HOUR, 'Earlier today')) }, ...recordOf()], want: ['hero-names-ended-meeting'] },
+    { name: 'clean control: the hero moved to the date that has not ended', clock: afterEnd, pages: [{ route: '/', html: page(heroCard('2026-12-09', HOUR9) + chip('2026-12-09', '9 Dec')) }, ...recordOf()], want: [] },
+    { name: 'the nav chip points at the meeting that finished today (nav-names-ended-meeting)', clock: afterEnd, pages: [{ route: '/chat', html: page(chip('2026-12-05', 'Today', 'meeting')) }, ...recordOf()], want: ['nav-names-ended-meeting'] },
+    { name: 'the chip calls a meeting that is TODAY "next meeting" (nav-chip-name-role)', clock: beforeStart, pages: [{ route: '/', html: page(chip('2026-12-05', 'Today', 'next meeting')) }, { route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Today')}</ul>`) }], want: ['nav-chip-name-role'] },
+    { name: 'the chip calls a meeting that is over "next meeting" (nav-chip-name-role)', clock: afterEnd, pages: [{ route: '/', html: page(chip('2026-12-05', 'Earlier today', 'next meeting')) }, ...recordOf()], want: ['nav-chip-name-role', 'nav-names-ended-meeting'] },
+    { name: 'clean control: the chip says "meeting" on the meeting\u2019s own day', clock: beforeStart, pages: [{ route: '/', html: page(chip('2026-12-05', 'Today', 'meeting')) }, { route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Today')}</ul>`) }], want: [] },
+    { name: "the hero card is titled 'Next meeting' on the meeting's own day (hero-title-clock-mismatch)", clock: beforeStart, pages: [{ route: '/', html: page(heroCard('2026-12-05', HOUR, 'Today')) }, { route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Today')}</ul>`) }], want: ['hero-title-clock-mismatch'] },
+    { name: 'a relative word on a prerendered route (relative-word-baked)', clock: afterEnd, baked: ['/chat'], pages: [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-09', HOUR9)}</ul>`) }, { route: '/chat', html: page('<p>What people said this week</p>' + rowCard('2026-12-05', HOUR, 'Today')) }], want: ['relative-word-baked'] },
+    { name: 'clean control: a baked route carries no relative word', clock: afterEnd, baked: ['/chat'], pages: [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-09', HOUR9)}</ul>`) }, { route: '/chat', html: page('<p>What people said this week</p>') }], want: [] },
+    { name: "the no-upcoming-rows fallback: the page still calls a finished date today's meeting", clock: { instant: '2027-01-01T17:00:00Z' }, pages: [{ route: '/', html: page(heroCard('2026-12-05', HOUR, 'Earlier today', "Today's meeting")) }, { route: '/dates', html: page('<p>The club keeps its dates in its own groups.</p>') }], want: ['hero-title-clock-mismatch', 'relative-word-stale', 'next-meeting-mismatch'] },
+    { name: 'clean control: the empty window with no card and no chip', clock: { instant: '2027-01-01T17:00:00Z' }, pages: [{ route: '/', html: page('<div data-surface="no-next-meeting"><p>The club keeps its dates in its own groups.</p></div>') }, { route: '/dates', html: page('<p>The club keeps its dates in its own groups.</p>') }], want: [] },
+    { name: 'a chip naming a date the record does not print at all (nav-date-mismatch)', clock: afterEnd, pages: [{ route: '/join', html: page(chip('2026-12-12', '12 Dec')) }, ...recordOf()], want: ['nav-date-mismatch'] },
+    { name: "clean control: a chip naming a later date while today's finished row is still on the page", clock: afterEnd, pages: [{ route: '/dates', html: page(chip('2026-12-09', '9 Dec') + `<ul>${rowCard('2026-12-05', HOUR, 'Earlier today')}${rowCard('2026-12-09', HOUR9)}</ul>`) }], want: [] },
+    // The shipped artifact, as it stands, is the control that proves the new rules are not always red.
+    { name: 'clean control: the shipped artifact with its own render clock', ruled: RULED, clock: { instant: snapshotManifest()?.renderClock }, baked: manifestPageRoutes(resolve('dist/server/entry.mjs')).filter((r) => r.prerender).map((r) => r.route), pages: servedRoutes(resolve('dist/client')).map((route) => { const f = pageFile(route, resolve('dist/client')); return f && existsSync(f) ? { route, html: readFileSync(f, 'utf8') } : null; }).filter(Boolean), want: [] },
   ];
   let bad = 0;
   for (const c of cases) {
-    const got = datedSurfaceFindings(c.pages, c.ruled ?? ruled).fails.map((f) => f.rule);
+    const got = datedSurfaceFindings(c.pages, c.ruled ?? ruled, { instant: c.clock?.instant, baked: c.baked ?? [] }).fails.map((f) => f.rule);
     const miss = c.want.filter((w) => !got.includes(w));
     const extra = got.filter((g) => !c.want.includes(g));
     const ok = miss.length === 0 && extra.length === 0;
@@ -295,8 +521,13 @@ if (selftest) {
 
 if (!existsSync(DIST)) {
   console.error(`check:dated-surfaces: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
-  process.exit(1);
+  process.exit(2);
 }
+// MS77 (S193, D588): the clock the artifact was rendered with, and which routes were baked. The gate never
+// uses its own wall clock: "Today" is a claim about the render, and the render's instant is in the manifest.
+const manifest = snapshotManifest();
+const wall = manifest?.renderClock ? zoneWall(new Date(manifest.renderClock), clubZone()) : null;
+const baked = manifestPageRoutes(resolve('dist/server/entry.mjs')).filter((r) => r.prerender).map((r) => r.route);
 // ADR-0012 (D512): `/` and `/dates` are server-rendered, so walking dist/client finds neither; servedRoutes
 // unions the emitted routes with the render snapshot, and pageFile resolves either to a real file.
 const pages = [];
@@ -304,8 +535,8 @@ for (const route of servedRoutes(DIST)) {
   const file = pageFile(route, DIST);
   if (file && statSync(file).isFile()) pages.push({ route, html: readFileSync(file, 'utf8') });
 }
-const { fails, dated } = datedSurfaceFindings(pages);
-console.log(`check:dated-surfaces — ${pages.length} built page(s), ${dated.length} printing a date`);
+const { fails, dated } = datedSurfaceFindings(pages, RULED, { instant: manifest?.renderClock, baked });
+console.log(`check:dated-surfaces — ${pages.length} built page(s), ${dated.length} printing a date${wall ? `, judged against the render clock ${wall} (Central)` : ', clock rules silent: no render snapshot to take the clock from'}`);
 for (const d of dated) console.log(`  ${d.route.padEnd(12)} ${d.sample}${RULED.has(d.route) ? `   (${RULED.get(d.route)})` : ''}`);
 for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
 console.log(fails.length ? `\n${fails.length} finding(s).` : `\nDates are printed only where a ruling put them: ${[...RULED.keys()].join(', ')}.`);

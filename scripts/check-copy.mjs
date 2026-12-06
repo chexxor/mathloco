@@ -66,7 +66,10 @@ const SLOTS = [
     file: 'src/pages/index.astro',
     marker: '<Layout',
     strip: (text) => {
-      const m = text.match(/<Layout\s*\n?\s*title=('|\")([^'\"]*)\1/);
+      // MS77 (S193, D588) puts a prop in front of the title: `<Layout liveClock={!prerender} title=...>`. A
+      // reader that only matches a title sitting immediately after `<Layout` reads null and the gate calls a
+      // correct page a missing descriptor - a green light turned red by an unrelated prop (D265).
+      const m = text.match(/<Layout[^>]*?\btitle=('|\")([^'\"]*)\1/);
       return m ? m[2] : null;
     },
   },
@@ -322,7 +325,16 @@ if (process.argv.includes('--selftest')) {
       if (missed.length) console.log(`        MISSED ${missed.join(', ')}`);
     }
   }
-  console.log(`\n${rows.length - bad}/${rows.length} plantings caught.`);
+  // The reader is itself a rule (D265): MS77 (S193, D588) passes `liveClock={!prerender}` before `title`, so a
+  // strip that only matches a title glued to `<Layout` reads null and calls a correct page a missing descriptor
+  // @measured 2026-12-06 by `npm run check:copy:selftest`.
+  const slot = SLOTS.find((s) => s.key === 'page <title>');
+  const probe = slot.strip("<Layout liveClock={!prerender} title='Matheapolis - a Minneapolis math club'>");
+  const probeOk = probe === 'Matheapolis - a Minneapolis math club';
+  if (!probeOk) bad++;
+  console.log(`  ${probeOk ? 'ok  ' : 'FAIL'} assertion: the title slot is read when another prop sits before it (got ${JSON.stringify(probe)})`);
+
+  console.log(`\n${rows.length - bad + (probeOk ? 1 : 0)}/${rows.length + 1} plantings and assertions caught.`);
   process.exit(bad ? 1 : 0);
 }
 

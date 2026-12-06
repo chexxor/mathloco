@@ -118,17 +118,35 @@ const norm = (s) => decode(String(s ?? ''))
   .toLowerCase();
 
 /** DESIGN.md's control treatment: a rounded control, an inset ring, or an element declaring itself a control. */
+const rowAnchored = (row) => Boolean(row.needle) || Boolean(row.handle);
+/** A row can be anchored by a typed needle or by the HANDLE its element carries (MS77, S193, D588). The hero card
+ *  now names the first meeting whose hour has not ended, so the venue and address it prints are whatever the feed
+ *  holds on the day the page is rendered: a needle typed as one venue's name goes stale the moment the headline
+ *  moves, and a gate that goes red because the calendar advanced teaches the next session to defeat the gate.
+ *  `handle: "data-venue-name"` registers the line by its provenance - the same D509 rule the copy index uses for
+ *  a venue fact - which survives every harvest. */
+const rowMatches = (row, el, text) =>
+  (Boolean(row.needle) && text.includes(norm(row.needle))) ||
+  (Boolean(row.handle) && hasAttr(el.attrs, row.handle));
+
 /** A recorded row is stale when the region it belongs to no longer paints its needle anywhere. The check is on
  * the region's text, not on the paragraph loop above: the card writes a venue NAME as a two-word label
  * (`<p class="text-label">Kowalski's Market</p>`), and the paragraph floor ("a label is not a paragraph") hides
  * such a line from paragraph matching @measured 2026-11-29 by `npm run check:section-scope`, which reported a
  * registered row as stale while the build painted it in plain sight. A row that can never match is a row the
- * next session deletes, and the fact it carried goes with it. */
+ * next session deletes, and the fact it carried goes with it. A handle row is read off the raw markup for the
+ * same reason: the handle is on the element, and the text of a two-word label is not a paragraph. */
 function staleRows(region, clean, page) {
-  const text = norm(clean.slice(region.el.open, region.el.close));
+  const raw = clean.slice(region.el.open, region.el.close);
+  const text = norm(raw);
   return (region.rows ?? [])
-    .filter((row) => !text.includes(norm(row.needle)))
-    .map((row) => ({ rule: 'R1-row-stale', page, region: region.region, msg: `the record registers "${row.needle}" in "${region.region}", and the build no longer paints it` }));
+    .filter((row) => row.handle ? !new RegExp('\\b' + row.handle + '\\b', 'i').test(raw) : !text.includes(norm(row.needle)))
+    .map((row) => ({
+      rule: 'R1-row-stale', page, region: region.region,
+      msg: row.handle
+        ? `the record registers the ${row.handle} line in "${region.region}", and the build paints no element carrying that handle`
+        : `the record registers "${row.needle}" in "${region.region}", and the build no longer paints it`,
+    }));
 }
 
 const controlWeight = (attrs) =>
@@ -200,7 +218,7 @@ export function scopeFindings(pages, scope) {
         fails.push({ rule: 'R1-paragraph-unlanded', page, msg: `"${text.slice(0, 60)}" is painted inside no recorded region` });
         continue;
       }
-      const rows = (region.rows ?? []).filter((row) => text.includes(norm(row.needle)));
+      const rows = (region.rows ?? []).filter((row) => rowMatches(row, e, text));
       if (rows.length === 0) {
         fails.push({ rule: 'R1-paragraph-unregistered', page, region: region.region, msg: `"${text.slice(0, 70)}" is painted inside "${region.region}" and the record has no row for it` });
         continue;
@@ -216,6 +234,13 @@ export function scopeFindings(pages, scope) {
     }
 
     for (const region of declared) {
+      // A row anchored by neither a typed needle nor a handle can never be painted: a hole in the record rather
+      // than a fact waiting for its markup (D265's silent-planting class).
+      for (const row of region.rows ?? []) {
+        if (!rowAnchored(row)) {
+          fails.push({ rule: 'R1-row-unanchored', page, region: region.region, msg: `the record has a row in "${region.region}" with no needle and no handle, so nothing on the page can ever satisfy it - type the phrase or name the data- handle` });
+        }
+      }
       fails.push(...staleRows(region, clean, page));
       if (!region.truncates) continue;
       const kids = childrenOf(els, region.el).filter((k) => k.tag !== 'script' && k.tag !== 'style');
@@ -321,6 +346,18 @@ const LABEL_SCOPE = {
   exemptions: [],
 };
 
+/* MS77 (S193, D588): the hero card names the first meeting whose hour has not ended, so WHICH venue the card
+ * prints is a function of the render clock. A row registered by a typed venue name goes stale the moment the
+ * headline moves; a row registered by the handle the component puts on the line does not. These four cases are
+ * the pair that proves both halves: the handle row survives a calendar change (control), and it still fires when
+ * the line is deleted (planting). @measured 2026-12-06 by `npm run check:section-scope:selftest`. */
+const venuePair = (name, address) => `<p class="text-label font-semibold" data-venue-name="${name}">${name}</p><p class="text-body" data-venue-address="${address}">${address}</p>`;
+const HANDLE_PAGE = FIXTURE_PAGE.replace('<div data-event-copy><p>Walk in, find a table.</p></div>', `<div data-event-copy>${venuePair("Kowalski's Market", '5327 Lyndale Avenue South, Minneapolis')}<p>Walk in, find a table.</p></div>`);
+const HANDLE_SCOPE = {
+  regions: FIXTURE_SCOPE.regions.map((r) => r.region === 'How it works' ? { ...r, rows: [{ handle: 'data-venue-name', about: 'dates' }, { handle: 'data-venue-address', about: 'dates' }, ...r.rows] } : r),
+  exemptions: [],
+};
+
 /* MS50 (S130, D514): the state pair. One page paints the dated card or the "no date ahead" notice, never both,
  * and the record declares BOTH with `swapWith` so neither state is a hole in the coverage. These three fixtures
  * are what prove the mechanism works in both directions and cannot be used to retire a section quietly. */
@@ -402,6 +439,31 @@ function runSelftest() {
     html: LABEL_PAGE, expect: [], scope: LABEL_SCOPE,
   });
   cases.push({
+    name: 'handle control: the card prints a venue the record never typed, and the row still matches', rule: '',
+    html: HANDLE_PAGE, expect: [], scope: HANDLE_SCOPE,
+  });
+  cases.push({
+    name: 'handle control: the calendar moved to another venue and the row did not go stale', rule: '',
+    html: HANDLE_PAGE.replace(venuePair("Kowalski's Market", '5327 Lyndale Avenue South, Minneapolis'), venuePair('Angel Food Bakery', '8100 Minnetonka Boulevard, Saint Louis Park')),
+    expect: [], scope: HANDLE_SCOPE,
+  });
+  cases.push({
+    name: 'handle row goes stale: the card stops printing the venue line (R1-row-stale)', rule: 'R1-row-stale',
+    html: HANDLE_PAGE.replace(venuePair("Kowalski's Market", '5327 Lyndale Avenue South, Minneapolis'), ''),
+    expect: ['R1-row-stale'], scope: HANDLE_SCOPE, base: HANDLE_PAGE,
+  });
+  cases.push({
+    name: 'a line inside a handle-registered region with no handle and no needle (R1-paragraph-unregistered)', rule: 'R1-paragraph-unregistered',
+    html: HANDLE_PAGE.replace('<p>Walk in, find a table.</p>', '<p>Walk in, find a table.</p><p>A sentence the record has no anchor for.</p>'),
+    expect: ['R1-paragraph-unregistered'], scope: HANDLE_SCOPE, base: HANDLE_PAGE,
+  });
+  cases.push({
+    name: 'a record row with neither a needle nor a handle (R1-row-unanchored)', rule: 'R1-row-unanchored',
+    html: HANDLE_PAGE,
+    scope: { regions: HANDLE_SCOPE.regions.map((r) => r.region === 'How it works' ? { ...r, rows: [...r.rows, { about: 'dates' }] } : r), exemptions: [] },
+    expect: ['R1-row-unanchored'],
+  });
+  cases.push({
     name: 'R1 off subject (club fact inside the topics band)', rule: 'R1-off-subject',
     html: FIXTURE_PAGE.replace('<ul><li>Proofs</li>', '<p>The club\u2019s first year was 2019.</p><ul><li>Proofs</li>'),
     expect: ['R1-off-subject'],
@@ -473,6 +535,12 @@ function runSelftest() {
   let bad = 0;
   for (const c of cases) {
     const scope = c.scope ?? c.extraScope ?? FIXTURE_SCOPE;
+    // A planting whose fixture is byte-identical to its base edits markup that is not there: the case would
+    // pass for the wrong reason, which is D265's silent-planting class.
+    if (c.base && c.expect.length && c.html === c.base) {
+      bad++; console.log(`FAIL ${c.name}: the planting changed nothing - the markup it edits is not in the fixture (D265)`);
+      continue;
+    }
     const { fails } = scopeFindings([{ page: '/', html: c.html }], scope);
     const got = fails.map((f) => f.rule);
     if (c.expect.length === 0) {

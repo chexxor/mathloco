@@ -222,11 +222,17 @@ const NOTE_LIT = 'This page was rebuilt on <span data-generated-on="';
 // Footer.astro stops the selftest instead of silently planting nothing (D265).
 const FOOTER_KEY_SENTENCE = "Every date on it was copied from the club's schedule when the build ran.";
 const DELETED_LEGEND = "The * beside a date means the club's own schedule is where it came from.";
-const ADDRESS_LIT = '<p class="mt-1 text-body leading-prose text-ink-2 font-body" data-venue-address="8100 Minnetonka Boulevard, Saint Louis Park">8100 Minnetonka Boulevard, Saint Louis Park</p>';
+const HOME_HTML = existsSync(pageFile('/', DIST)) ? readFileSync(pageFile('/', DIST), 'utf8') : '';
+// Read out of the shipped card, not typed from the component: MS77 (S193, D588) makes the hero name the first
+// meeting whose hour has not ended, so the venue - and therefore this line - changes with the calendar. A typed
+// address stops matching the day after the meeting it names ends, and the plantings that edit it become silent
+// (D265) @measured 2026-12-06 by `npm run check:freshness:selftest` on a hero whose card had moved to 9 Dec.
+const ADDRESS_LIT = /<p class="mt-1 text-body leading-prose text-ink-2 font-body" data-venue-address="[^"]*">[^<]*<\/p>/.exec(HOME_HTML)?.[0] ?? '';
 // The stamp line, read out of the shipped page rather than typed here, so a rewording stops the selftest
 // instead of planting nothing (D265).
 const STAMP_LIT = /Last checked [A-Za-z]{3} \d{1,2}, \d{4}/.exec(readFileSync(pageFile('/dates', DIST), 'utf8'))?.[0];
 if (!STAMP_LIT) { console.error('check:freshness:selftest: no "Last checked <date>" line in the built /dates page - the stamp rule has nothing to measure, so re-read Schedule.astro before planting against it (D265).'); process.exit(1); }
+if (!ADDRESS_LIT) { console.error('check:freshness:selftest: the hero card paints no venue-address line - the stamp plantings have nothing to edit, so re-read EventCard.astro before trusting this selftest (D265).'); process.exit(1); }
 
 function plant(name, mutator, target = 'index.html') {
   const dir = join(SCRATCH, name);
@@ -253,7 +259,7 @@ if (walked.length !== emitted.length) {
   process.exit(1);
 }
 
-if (!readFileSync(pageFile('/', DIST), 'utf8').includes(ADDRESS_LIT)) {
+if (!HOME_HTML.includes(ADDRESS_LIT)) {
   console.error('check:freshness:selftest: the shipped card line this selftest edits is not in dist/client/index.html - re-read EventCard.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }

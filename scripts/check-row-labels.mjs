@@ -232,8 +232,12 @@ const CASES = [
     const sub = subtree(h, i, 'div');
     const head = /<h\d\b[^>]*data-row-label="([^"]*)">([^<]*)<\/h\d>/.exec(sub);
     if (!head) throw new Error('planting hero-label-is-series-word found no hero heading (D265)');
-    if (!head[1].includes('Next meeting')) throw new Error('planting hero-label-is-series-word expected the shipped hero heading "Next meeting", found "' + head[1] + '" (D265)');
-    return h.replace(sub, sub.replace(head[0], head[0].replace('Next meeting', 'Social')));
+    // The hero's role word is clock-dependent (MS77: a meeting day heads it "Today's meeting"), so the
+    // planting reads it off the artifact instead of hard-coding "Next meeting" - a planting keyed to a
+    // literal the shipped build stops printing would pass forever and prove nothing (D265).
+    const role = head[1];
+    if (publishedSeriesNames().includes(role)) throw new Error('planting hero-label-is-series-word found a hero already headed with a series word ("' + role + '") - the shipped artifact is not clean, so this planting proves nothing (D265)');
+    return h.replace(sub, sub.replace(head[0], head[0].replace(role, 'Social')));
   }, '/'],
 ];
 
