@@ -61,6 +61,53 @@ export const frozenToday = () => {
 };
 
 /**
+ * The **instant** a render is allowed to be told to use, alongside `--today`'s bare date.
+ *
+ * `--today` answers "which dates are on the calendar on that day"; it cannot answer "has this meeting finished",
+ * because a meeting ends at an hour, not at a day. MS77's surfaces (the hero card, the nav chip, the first row
+ * of `/dates`) need the second answer, so a pinned *instant* exists for the same reason `--today` does
+ * (MS50, S130, D514): the state a meeting day has — before the hour, in it, after it — cannot be produced by
+ * waiting for the clock, and a gate that wants a selftest for it (D282) has to be able to plant it.
+ *
+ * The value must carry a timezone (`Z` or an explicit offset). A bare `2026-12-05T18:30` is read as local time
+ * by `new Date`, which is the exact D188 defect this module exists to remove: two hosts, two answers. So a bare
+ * string is ignored rather than trusted, and the render falls back to the real clock.
+ */
+export const FROZEN_NOW_FLAG = '__FROZEN_NOW';
+export const frozenNow = () => {
+  const v = globalThis[FROZEN_NOW_FLAG];
+  return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(v) ? v : null;
+};
+
+/**
+ * A moment, written as the wall clock in a named zone: `2026-12-05T12:30`.
+ *
+ * Every `start`/`end` in `data/events.json` is a bare wall-clock string in the snapshot's own zone
+ * (`DTSTART;TZID=America/Chicago`, which `check:ics`'s tzid rule, D188, keeps true in the feed), so the only
+ * comparison that needs no arithmetic is wall clock against wall clock. Converting the meeting to UTC instead
+ * would put the DST offset in the gate's hands; converting *now* to the meeting's zone puts it in the runtime's,
+ * which already owns it. That is why this function exists and `zoneInstant` does not.
+ */
+export const zoneWall = (instant, tz) => {
+  // `hour12: false` is load-bearing: Intl.DateTimeFormat defaults to hour12, so without it 13:00 answers `01`
+  // and every meeting looks like it ended at 1 am @measured 2026-12-06 by `node design/meeting-clock-states.mjs`
+  // (the first printout of this probe read 19:00Z as 01:00 Central).
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(instant instanceof Date ? instant : new Date(instant));
+  const get = (k) => parts.find((p) => p.type === k)?.value;
+  // `hour: '2-digit'` in en-CA returns 00-23; a runtime that answers `24` at the stroke of midnight would put
+  // the day one number off, so the fold is cheap insurance, not decoration.
+  const hour = String(Number(get('hour')) % 24).padStart(2, '0');
+  return `${get('year')}-${get('month')}-${get('day')}T${hour}:${get('minute')}`;
+};
+
+/** The clock a surface reads right now, as wall clock in the snapshot's zone. `--at` pins it; nothing else sets it. */
+export const nowInZone = (tz) => {
+  const frozen = frozenNow();
+  return zoneWall(frozen ? new Date(frozen) : new Date(), tz);
+};
+
+/**
  * Today in a named zone, as `YYYY-MM-DD`, from the runtime's tz database — never from the build host's clock
  * settings. The rule and the reason are `events.mjs`'s: the same commit built on a UTC CI runner and on a UTC-6
  * laptop must not disagree about whether tonight's event is still upcoming (D188).
@@ -211,6 +258,89 @@ export const pastWindow = (rows, today) => {
     hiddenCap: Math.max(0, closed.length - MAX_ROWS),
     total: closed.length,
   };
+};
+
+/**
+ * The two settled hours a row actually commits to, in the zone the row is written in.
+ *
+ * `null` means the hour is not settled: `check:render`'s empty state prints "time not set" for exactly that row
+ * (D169, D172), and a meeting whose hour nobody set cannot be said to have *ended*. Both shapes this repo
+ * carries are accepted — a snapshot row (`start`, `end`, `timeConfirmed`) and an item already shaped by
+ * `asUpcomingItems` (`time`, `endTime`) — so one function answers "has this meeting finished" for the page and
+ * for the gate (D264).
+ */
+export const meetingClock = (row) => {
+  const date = dateOf(row);
+  if (!date) return null;
+  let start = null, end = null;
+  if (row && (row.time !== undefined || row.endTime !== undefined)) {
+    start = row.time ?? null;
+    end = row.endTime ?? null;
+  } else if (row?.timeConfirmed === true) {
+    start = String(row.start ?? '').slice(11, 16) || null;
+    end = String(row.end ?? '').slice(11, 16) || null;
+  }
+  return { date, start, end };
+};
+
+/**
+ * Where a meeting sits relative to the clock it is being read on — the one place the site decides that.
+ *
+ * Returns `before` | `running` | `ended` | `future` | `past`, or `null` for a row with no usable date:
+ *   - `before`:  today, the hour has not arrived.
+ *   - `running`:  today, the hour has arrived and no settled end has passed. A row with no `end`, or one whose
+ *                 hour was never confirmed, lands here rather than at `ended`: the honest statement is "it is
+ *                 today", not "it is over" (D169).
+ *   - `ended`:   today, and its settled end instant has passed. This is the state the hero used to paint as
+ *                 "Next meeting" for hours after the meeting finished.
+ *   - `future`:  a later day. `past`: an earlier one.
+ * `now` is a wall-clock string in the row's own zone (`2026-12-05T13:01`), from `nowInZone`/`zoneWall`. The day
+ * is taken from `now`, never from a separately supplied `today`, so a surface cannot compare a card against one
+ * clock and its window against another (D188).
+ */
+export const timeRelation = (row, now) => {
+  const clock = meetingClock(row);
+  if (!clock) return null;
+  const today = String(now ?? '').slice(0, 10);
+  if (!today) return null;
+  if (clock.date > today) return 'future';
+  if (clock.date < today) return 'past';
+  if (clock.end && clock.end <= String(now).slice(11, 16)) return 'ended';
+  if (clock.start && clock.start > String(now).slice(11, 16)) return 'before';
+  return 'running';
+};
+
+/** A meeting that has finished *today* — finished in the clock sense, not the day sense `isPast` answers. */
+export const hasEnded = (row, now) => timeRelation(row, now) === 'ended';
+
+/**
+ * Which date a headline surface should call "the next meeting" (MS77).
+ *
+ * `scheduleWindow(...).shown[0]` was the answer, and it is wrong on the one day it matters most: a meeting that
+ * ended at 1 pm is still `isOpen` by the day rule (D374 keeps a finished-today date on `/dates` so the date does
+ * not vanish mid-day), so the hero advertised it until midnight. The headline is therefore **the first date the
+ * window prints whose meeting has not ended**. The window's order is the calendar's order (`check:date-order`,
+ * S177), so `find` is the earliest one; `null` means every date on the page is a meeting that has already
+ * finished, which is the same state the hero's `no-next-meeting` surface exists for (MS50, S130, D514).
+ *
+ * `scheduleWindow` itself is deliberately unchanged: the day rule is a page-length rule (D238) and the instant
+ * rule is a headline rule. Folding them together would delete today's date from the page of record at 1 pm.
+ */
+export const headlineMeeting = (rows, today, now) =>
+  scheduleWindow(rows, today).shown.find((r) => !hasEnded(r, now)) ?? null;
+
+/**
+ * The relative word a card puts in front of its hour, or `null` when the date is not today.
+ *
+ * `Today` before the hour and while it is running; `Earlier today` once the meeting's settled end has passed.
+ * Two words, not one, because "Today" beside a meeting that finished four hours ago is the exact lie MS77 was
+ * opened for, and "Earlier today" on a card that is the page's first row is true and says so.
+ */
+export const relativeWord = (row, now) => {
+  const rel = timeRelation(row, now);
+  if (rel === 'ended') return 'Earlier today';
+  if (rel === 'before' || rel === 'running') return 'Today';
+  return null;
 };
 
 /** Add whole days to a `YYYY-MM-DD` calendar date without going through an instant — same rule as `isUpcoming`. */

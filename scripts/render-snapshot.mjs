@@ -3,6 +3,7 @@
 //
 //   npm run render:snapshot                            # build first? No: it renders the dist that exists.
 //   node scripts/render-snapshot.mjs --today 2027-01-01   # freeze the clock (for the empty-window probe)
+//   node scripts/render-snapshot.mjs --at 2026-12-05T19:00:00Z   # freeze the INSTANT (the meeting-day states)
 //   node scripts/render-snapshot.mjs --routes /,/dates    # a subset
 //   node scripts/render-snapshot.mjs --out .design/rendered
 //
@@ -34,7 +35,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { distState, staleLine } from '../design/dist-fresh.mjs';
 import { manifestPageRoutes, emittedRoutes, artifactStamp } from '../design/emitted-routes.mjs';
-import { FROZEN_TODAY_FLAG } from '../src/lib/event-window.mjs';
+import { FROZEN_TODAY_FLAG, FROZEN_NOW_FLAG, frozenNow } from '../src/lib/event-window.mjs';
 
 register('./cf-workers-shim.mjs', import.meta.url);
 
@@ -47,6 +48,7 @@ const argOne = (flag, dflt) => {
 const DIST = resolve(argOne('--dist', 'dist/client'));
 const OUT = resolve(argOne('--out', '.design/rendered'));
 const TODAY = argOne('--today', null);
+const AT = argOne('--at', null);
 const ROUTES = argOne('--routes', null)?.split(',').map((r) => (r === '' ? '/' : r.startsWith('/') ? r : `/${r}`));
 const QUIET = argv.includes('--quiet');
 
@@ -91,6 +93,18 @@ async function main() {
   // `env` argument because the adapter hands `env` to `Astro.locals.cloudflare`, which `src/lib/` never reads;
   // the manifest records the value so a reader of the snapshot knows which clock painted it.
   if (TODAY) globalThis[FROZEN_TODAY_FLAG] = TODAY;
+  // The frozen INSTANT (MS77). `--today` can only freeze the date; a meeting ends at an hour, and the hero card,
+  // the nav chip and the first row of `/dates` now answer "has this meeting finished", which no bare date can
+  // produce. The value must carry a zone (D188) - `frozenNow()` refuses a bare one, so an unaccepted `--at` is
+  // reported here rather than silently rendering with the real clock and leaving a gate to audit a page that is
+  // not the one the operator asked for.
+  if (AT) {
+    globalThis[FROZEN_NOW_FLAG] = AT;
+    if (!frozenNow()) {
+      console.error(`render:snapshot: --at ${JSON.stringify(AT)} is not an instant with a timezone (use 2026-12-05T19:00:00Z); a bare time would be read as host-local, which is the D188 defect`);
+      return 2;
+    }
+  }
 
   const ctx = { waitUntil: (p) => Promise.resolve(p) };
   mkdirSync(OUT, { recursive: true });
@@ -127,6 +141,10 @@ async function main() {
     artifactStamp: artifactStamp(DIST),
     artifactBuilt: resolve('dist/server/entry.mjs'),
     today: TODAY,
+    // The instant every "today / earlier today" on these pages was computed from. A gate that runs an hour after
+    // a render must not call a correct "Today" stale (MS77): it reads this, not its own clock.
+    renderClock: frozenNow() ?? new Date().toISOString(),
+    clockFrozen: Boolean(frozenNow()),
     dist: DIST.replace(process.cwd() + '/', ''),
     out: OUT.replace(process.cwd() + '/', ''),
     routes: rows,
