@@ -53,6 +53,10 @@ import EventLeaf from './EventLeaf.astro';
 import { mapHref } from '../lib/venue-geo.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
 import { zoneWord } from '../lib/event-item.mjs';
+// MS77 (S193, D588): the card's own answer to "is this meeting today?". It is read from `src/lib/event-window.mjs`
+// through `events.mjs` - the same module the hero, the nav and `scripts/check-dated-surfaces.mjs` import - so the
+// word a card prints and the word a gate expects are computed by one function, not two (D264).
+import { relativeWord, clockNow } from '../lib/events.mjs';
 
 type Props = {
   item: UpcomingItem;
@@ -76,6 +80,13 @@ const { item, title, exits = [], address = true, note = null } = Astro.props;
 // an empty or whitespace-only title into no heading at all, so a row whose feed carries no name paints a card
 // with a date and an hour and nothing else rather than an empty <h2> (DESIGN.md "States").
 const heading = title ?? (filled(item.title) ? item.title : '');
+// The relative word in front of the hour: `Today` before the hour and while it is running, `Earlier today` once
+// the row's settled end has passed, nothing on any other date. It is computed from the same instant the
+// headline is computed from, in the snapshot's own zone (D188), so a card cannot say "Today" on a page whose
+// hero already moved on to the next date.
+// A row with no posted hour gets `Today`, never `Earlier today`: the honest statement about a meeting nobody
+// set a time for is that it is today, not that it is over (D169, D172).
+const word = relativeWord(item, clockNow());
 
 // The zone word is a fact about the clock, not a decoration: every row in data/events.json carries
 // `DTSTART;TZID=America/Chicago`, the publisher confirms that hour before writing the row, and
@@ -113,10 +124,15 @@ const venueAddress = address ? item.venueAddress ?? null : null;
           surface's `data-date` handle carries, so a screen reader, a calendar importer and a gate all read
           one date (D327). The `sr-only` wide date is why the leaf being aria-hidden does not make the card
           mute: the date is painted once and spoken once. */}
+      {/* MS77 (S193, D588): the relative word sits in front of the hour on both halves of the card, and the
+          comma is deliberate: the label-floor needle in design/copy-index/intents.json I56 reads
+          "<weekday>, <month> <n> at", and a parenthetical would break the line the floor is required to claim
+          (D541). `check:dated-surfaces` is the gate that checks the word against the render clock rather than
+          trusting it here. */}
       <p class="tabular-nums">
         <time datetime={item.date}>
-          <span class="sr-only">{formatDate(item.date, 'wide')} at </span>
-          <span class="text-label text-ink-3">{timeSpan(item)}{zone}</span>
+          <span class="sr-only">{word ? `${word}, ` : ''}{formatDate(item.date, 'wide')} at </span>
+          <span class="text-label text-ink-3">{word ? `${word}, ` : ''}{timeSpan(item)}{zone}</span>
         </time>
       </p>
       {/* h2, not h3 (S040 §7 D8): a card is a direct child of the page's one heading, so an h3 would skip a

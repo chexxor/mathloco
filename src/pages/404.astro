@@ -15,7 +15,7 @@ import { newTabQualifier } from '../lib/links.mjs';
 export const prerender = true;
 ---
 
-<Layout title="Page not found - Matheapolis" noindex>
+<Layout liveClock={!prerender} title="Page not found - Matheapolis" noindex>
   {/* `py-16` (64px) rather than `py-24` (96px): DESIGN.md puts 64px at a page's own top and bottom edges,
      and 96 is not on the eight-step ladder. `check:scale` (S042, D321) is what found it — the page has no
      band air to measure against, so a spacing value nobody ruled survived here. */}

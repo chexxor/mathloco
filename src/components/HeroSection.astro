@@ -3,7 +3,7 @@ import PhotoSlot from './PhotoSlot.astro';
 import EventCard from './EventCard.astro';
 import config from '../config.json';
 import { content, value, upcoming, formatDate } from '../lib/content.ts'; // timeSpan came out with the hero card's own drawing (MS49, S128): EventCard.astro renders the hour sentence, and an import nothing reads is a claim this file no longer makes
-import { todayIn, snapshot } from '../lib/events.mjs';
+import { todayIn, snapshot, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
 import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // The primary control's destination is the resolver's answer for the date the hero prints, so the hero cannot
 // point at a page the row under it disagrees with (D384). One call to the same `signUpPaths()` the rows use.
@@ -108,7 +108,22 @@ const notifyLine = value(content.schedule?.notifyLine);
 // schedule." — is deleted in `Schedule.astro`, not reworded: a page that says where the answer is, instead of
 // what the answer is, has not answered.
 const heroWindow = scheduleWindow(upcoming(), todayIn());
-const nextMeeting = heroWindow.shown[0] ?? null;
+/* MS77 (S193, D588): the hero names the meeting that has **not finished**, not the first date the window prints.
+   `shown[0]` was the answer since D340, and it is wrong on the one day it matters: `scheduleWindow` keeps a
+   finished-today date on the page of record (D374, D238 - the page does not lose a date at 1 pm), so the hero
+   advertised a meeting that had already ended until midnight. `headlineMeeting()` is the one place the site
+   decides which date a headline surface calls "next": the first row the window prints whose settled end instant
+   has not passed, in the snapshot's own zone (D188). The window itself is deliberately unchanged - a page-length
+   rule and a headline rule are two rules, and folding them together deletes today from the record at 1 pm.
+   `null` is the state the hero's `no-next-meeting` surface already answers for (MS50, S130, D514). */
+const heroClock = clockNow();
+const nextMeeting = headlineMeeting(upcoming(), todayIn(), heroClock);
+/* The heading is the state, in the reader's words rather than the component's. "Next meeting" beside a card
+   whose hour is an hour away is the lie MS77 was opened for; "Today's meeting" beside a card the nav and the
+   page of record also print is the same fact at the same weight. `check:copy-contract` holds this heading as a
+   clock-conditional variant of the "Next meeting" section, and `check:dated-surfaces` is the detector that
+   refuses the word when the render clock says the meeting has ended. */
+const heroWord = nextMeeting ? relativeWord(nextMeeting, heroClock) : null;
 // MS44 (S119, R3): how many dates the card is NOT printing. One call to `heroStackCount` — the same
 // `scheduleWindow` the nav chip and `/dates` use — so the pile under the card cannot disagree with the list
 // behind it, and `scripts/check-section-scope.mjs` re-computes it from `data/events.json` to prove the digits
@@ -363,7 +378,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             no page paints. */}
       {nextMeeting && (
                 <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-measure">
-          <EventCard item={nextMeeting} title="Next meeting" exits={heroExits} note={notifyLine} />
+          <EventCard item={nextMeeting} title={heroWord ? `Today's meeting` : 'Next meeting'} exits={heroExits} note={notifyLine} />
           {/* MS52 (S132, D516): the stack IS the pointer. Before this round the pile was three things: two
               keylined plates plus a button beside them — a decoration under a control, and the operator's
               MS49 ask 2 was exactly that ("there are two button links right next to each other on the root

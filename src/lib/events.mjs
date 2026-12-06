@@ -14,8 +14,14 @@ import tracked from '../../data/events.json';
 // The date/eligibility/window rules live in a JSON-free module so `scripts/` can check the built page against
 // them instead of against a copy of them (the same split `ics-data.mjs` makes for the feed). Re-exported here so
 // every existing importer keeps importing one module.
-import { isUpcoming, todayInZone } from './event-window.mjs';
-export { addDays, HORIZON_WEEKS, MAX_ROWS, scheduleWindow, heroStackCount } from './event-window.mjs';
+import { isUpcoming, todayInZone, nowInZone } from './event-window.mjs';
+// MS77 (S193, D588): the day-relative half of the calendar - which of the window's dates a headline surface
+// calls "next", and whether the one it calls next is happening *today*. Exported from here for the same reason
+// the window rules are: a component and a gate must import one module to get the same answer (D264).
+export {
+  addDays, HORIZON_WEEKS, MAX_ROWS, scheduleWindow, heroStackCount,
+  meetingClock, timeRelation, hasEnded, headlineMeeting, relativeWord, nowInZone, zoneWall,
+} from './event-window.mjs';
 // The published-name vocabulary lives with the grouping rules, so one module decides both which rows are
 // one meeting and what that meeting is called on the page (D339, round-4 read §3 D-C). It reaches the page
 // through `event-item.mjs`, which imports it directly.
@@ -55,6 +61,18 @@ export { snapshot };
  * `content.ts` parse `date` fields as calendar dates rather than instants).
  */
 export const todayIn = (tz = snapshot.calendar.timezone) => todayInZone(tz);
+
+/**
+ * The zone every hour on the site is written in, and the instant a surface is allowed to call "now".
+ *
+ * MS77 (S193, D588): a card that says "Today" is a claim about an instant, not a date, and the instant has to be
+ * read in the same zone the row's `DTSTART;TZID=America/Chicago` is written in (D188). `calendar.timezone` is the
+ * snapshot's own field, so the zone is data the club publishes rather than a string this repo remembers.
+ * `clockNow()` answers `--at` when a render is pinned (design/meeting-clock-states.mjs and a gate's selftest)
+ * and the real clock otherwise.
+ */
+export const clubZone = () => snapshot.calendar?.timezone ?? 'America/Chicago';
+export const clockNow = (tz = clubZone()) => nowInZone(tz);
 
 export const events = () =>
   [...(snapshot.events ?? [])].sort((a, b) => `${a.start} ${a.uid}`.localeCompare(`${b.start} ${b.uid}`));

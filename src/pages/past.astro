@@ -108,7 +108,7 @@ const olderText = win.hiddenCap > 0
     built (D117: a path the build does not emit is a 404, and the band, the sitemap and the dead-path rule all
     read the built routes); only the crawler is told not to index an empty shelf. `404.astro` is the precedent
     for this attribute in this repo. */}
-<Layout title="Past meetings - Matheapolis, a Minneapolis math club" noindex={forbidsIndexing('/past')} path="/past">
+<Layout liveClock={!prerender} title="Past meetings - Matheapolis, a Minneapolis math club" noindex={forbidsIndexing('/past')} path="/past">
   <main id="main" class="mx-auto max-w-4xl px-4 py-16 text-center">
     <h1 class="text-display-1 font-extrabold text-ink">Past meetings</h1>
     <p class="mt-2 text-lede leading-prose text-ink-2 mb-8 max-w-measure mx-auto">

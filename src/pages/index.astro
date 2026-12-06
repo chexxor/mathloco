@@ -19,7 +19,7 @@ import { sections } from '../config.json';
 export const prerender = false;
 ---
 
-<Layout title='Matheapolis - a Minneapolis math club'>
+<Layout liveClock={!prerender} title='Matheapolis - a Minneapolis math club'>
   <HeroSection />
   <WhyJoinUs />
   <HorizonBand />

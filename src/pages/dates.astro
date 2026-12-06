@@ -32,7 +32,7 @@ import Footer from '../components/Footer.astro';
 export const prerender = false;   // ADR-0012, D512 — the window is computed at request time, see MS50
 ---
 
-<Layout title="Dates - Matheapolis, a Minneapolis math club" path="/dates">
+<Layout liveClock={!prerender} title="Dates - Matheapolis, a Minneapolis math club" path="/dates">
   <main id="main">
     <Schedule />
     {/* The sibling the window names but does not hold (D374) — **unlinked by D404, and the route noindexed**.

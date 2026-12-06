@@ -9,9 +9,18 @@ export interface Props {
    * Unset means the apex, which is the homepage.
    */
   path?: string;
+  /**
+   * Is this page rendered on the request, so the clock it prints is the visitor's? MS77 (S193, D588): the nav
+   * chip may say "Today" only on a page computed per request. A prerendered page writes its nav once, at build
+   * time, and a baked "Today" is a word that stays true forever - the exact staleness `check:dated-surfaces`
+   * exists to refuse (D311). Pages pass `liveClock={!prerender}`; the default is **false**, so a page that never
+   * says which side it is on gets the safe answer, and the gate reports it if a relative word reaches a baked
+   * route anyway.
+   */
+  liveClock?: boolean;
 }
 
-const { title = seo.title, noindex = false, path = '' } = Astro.props;
+const { title = seo.title, noindex = false, path = '', liveClock = false } = Astro.props;
 const canonical = seo.canonical.replace(/\/$/, '') + path;
 const robots = noindex ? 'noindex,nofollow' : 'index,follow';
 // Round-6 review (2026-11-16), Site-wide/Add: "page titles with the category and the city". Only the home page's
@@ -94,7 +103,7 @@ import Navigation from '../components/Navigation.astro';
          `check:outline`'s `skip-link-target` both went red on 2026-11-23 because a note in this file quoted the
          main landmark's tag name, and the scan found the quote before it found the element. -->
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:inline-flex focus:min-h-8 focus:items-center focus:px-4 focus:py-2 focus:rounded-control focus:bg-ink focus:text-paper focus:text-label focus:outline-2 focus:outline-offset-2 focus:outline-accent">Skip to content</a>
-    <Navigation />
+    <Navigation liveClock={liveClock} />
     <slot />
     <style lang="scss" is:global>
       /* `::selection` is the one place this file paints, and the pair is measured: paper on ink =

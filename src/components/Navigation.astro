@@ -57,13 +57,28 @@
 // which is the defect the round-5 read priced as Batch D; the words and the path now match.
 import LogoMark from './LogoMark.astro';
 import { upcoming, dateParts, formatDate } from '../lib/content.ts';
-import { todayIn } from '../lib/events.mjs';
+import { todayIn, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
 import { scheduleWindow } from '../lib/event-window.mjs';
 
 const window = scheduleWindow(upcoming(), todayIn());
 // `null` when the calendar is empty or every open date is past the window: the nav then says nothing it cannot
 // back up, and no `data-nav-date` is emitted for check:dated-surfaces to audit.
-const nextDate = window.shown[0]?.date ?? null;
+/* MS77 (S193, D588): the chip names the meeting that has not **finished**, the same date the hero card names,
+   read from the same `headlineMeeting()` the hero calls. `shown[0]` is still the first row `/dates` prints
+   (D374 keeps a finished-today date on the page of record), so the chip's rule is membership in what the record
+   prints, not equality with its first line - and `check:dated-surfaces` enforces exactly that, so the nav, the
+   hero and the rows cannot name three different "next"s.
+   The instant is the render's own (`clockNow()`), in the snapshot's zone (D188): a meeting ends at an hour, and
+   a date-only rule (`todayIn()`) cannot see that hour pass. */
+const navClock = clockNow();
+const headline = headlineMeeting(upcoming(), todayIn(), navClock);
+const nextDate = headline?.date ?? null;
+/* Only a page rendered on the request can say "Today": a prerendered page writes its nav once, at build time,
+   and the word would outlive the day it describes (D311's staleness, in a new form). `Layout.astro` passes the
+   flag from the page's own `prerender` declaration, and `check:dated-surfaces`'s `relative-word-baked` rule is
+   the detector that fails the artifact if the word reaches a baked route. */
+const liveClock = Boolean(Astro.props.liveClock);
+const relative = liveClock && headline ? relativeWord(headline, navClock) : null;
 
 const navItems = [
   { href: '/dates', label: 'Dates', date: nextDate },
@@ -77,8 +92,12 @@ const navItems = [
 
 // The chip's own words, in the order the anchor paints them. `chipWords` is used twice on the date-bearing
 // item - in the anchor's `aria-label` and in the chip's text - so the name and the page cannot drift apart
-// the next time the short form changes (D333, 2026-11-15).
+// the next time the short form changes (D333, 2026-11-15). MS77 adds one case: when the meeting the chip names
+// is today, the visible chip says the word the reader actually needs (`Today`) and the ISO handle and the
+// accessible name still carry the date, so the width the word costs is the width of the word it replaces
+// ("Today" is five characters, "5 Dec" is five) @measured 2026-12-06 by `node design/nav-lockup.mjs --no-build`.
 const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${dateParts(iso).month}` : '');
+const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
 ---
 
 <!-- Round 17 (MS03), operator ruling 2026-11-09 (S017 B1): the bar is chrome by an edge, not by a ground.
@@ -141,7 +160,7 @@ const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${datePa
           <a
             href={item.href}
             class="whitespace-nowrap py-2 text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink font-medium hover:text-accent"
-            aria-label={item.date ? `${item.label} ${chipWords(item.date)}, next meeting ${formatDate(item.date, 'wide')}` : item.label}
+            aria-label={item.date ? `${item.label} ${chipText(item.date)}, next meeting ${formatDate(item.date, 'wide')}` : item.label}
           >
             {item.label}
             {/* The subordinate date, not a second nav item. `data-nav-date` is the handle
@@ -169,7 +188,7 @@ const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${datePa
                 sentence about a meeting that does not exist. */}
             {item.date && (
               <span data-nav-date={item.date} class="hidden xs:inline text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink-3 tabular-nums">
-                {' '}{chipWords(item.date)}
+                {' '}{chipText(item.date)}
               </span>
             )}
           </a>
