@@ -160,7 +160,7 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
           <a
             href={item.href}
             class="whitespace-nowrap py-2 text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink font-medium hover:text-accent"
-            aria-label={item.date ? `${item.label} ${chipText(item.date)}, next meeting ${formatDate(item.date, 'wide')}` : item.label}
+            aria-label={item.date ? `${item.label} ${chipText(item.date)}, ${relative ? 'meeting' : 'next meeting'} ${formatDate(item.date, 'wide')}` : item.label}
           >
             {item.label}
             {/* The subordinate date, not a second nav item. `data-nav-date` is the handle
@@ -176,6 +176,8 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
                 node design/axe-check.mjs).
 
                 The accessible name is a sentence, not the two visible words: `Dates 21 Nov, next meeting Saturday, Nov 21`.
+                MS77 (S193, D588) makes the middle word follow the clock: on the meeting's own day the chip says
+                `Dates Today, meeting Saturday, Dec 5`, because "next" is a word for a date that has not arrived.
                 It has to *begin* with the words a visitor sees: SC 2.5.7 ("label in name") asks that an element's
                 accessible name contain its visible text, and axe-core's `label-content-name-mismatch` - serious
                 impact, flagged on the nav chip of all four pages @measured 2026-11-15 by `node design/axe-check.mjs` -
