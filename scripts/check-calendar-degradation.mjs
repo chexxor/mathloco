@@ -432,6 +432,23 @@ if (selftest) {
   const beyond = pages['beyond-window']['/dates'];
   const pastPage = pages['real']['/past'];
 
+  /* Every date this selftest edits is read off the page it edits (D265). These plantings named the snapshot's
+   * rows by hand; when the harvest moved the rows they matched nothing and the gate printed "produced NO
+   * failure" - a detector reporting clean because it found nothing to touch @measured 2026-12-06 by
+   * `npm run check:calendar-degradation:selftest`. */
+  const datedHandles = (html, surface) => [...html.matchAll(new RegExp(`data-surface="${surface}"[^>]*data-date="(\\d{4}-\\d{2}-\\d{2})"`, 'g'))].map((m) => m[1]);
+  const PAST_ROW_DATE = datedHandles(pastPage.html, 'past-row')[0] ?? '';
+  const DATES_ROW_DATE = datedHandles(pages['real']['/dates'].html, 'row').pop() ?? '';
+  if (!PAST_ROW_DATE || !DATES_ROW_DATE) {
+    console.error('check:calendar-degradation:selftest: no dated surface handle is in the fixture artifact - re-derive the planting from the markup rather than trusting a literal in this file (D265).');
+    process.exit(1);
+  }
+  // A date the snapshot carries that the past window refuses to print: a CANCELLED row is the honest pick,
+  // because it sits behind the clock and so the "future date" rule alone cannot catch it.
+  const CANCELLED_DATE = (rows.filter((r) => String(r.status ?? '').toUpperCase() === 'CANCELLED')
+    .map((r) => String(r.start ?? '').slice(0, 10))
+    .find((d) => d && d !== PAST_ROW_DATE)) ?? '2026-11-11';
+
   // `/past` is prerendered, so the clock sweep can never put it in its empty state: the block MS69 paints there
   // only appears when the build's own past window is empty. The planting therefore takes the answer block the
   // shipped component paints (read off the real all-past `/dates` render), re-anchors it to the `/past` handle
@@ -463,12 +480,12 @@ if (selftest) {
     { name: 'the /dates empty state keeps its five blocks and deletes every sentence in them', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/<p class="mt-2 text-body leading-prose text-ink-2 font-body">[\s\S]*?<\/p>/g, ''), expect: 'notice-thin' },
     { name: 'the hero title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/', page: pages['beyond-window']['/'], mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
     { name: 'the /dates title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/dates', page: beyond, mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
-    { name: 'a date that has not happened printed on /past', route: '/past', page: pastPage, mutate: (h) => h.replace(/data-surface="past-row" data-date="2026-11-25"/, 'data-surface="past-row" data-date="2027-06-01"'), expect: 'past-surface-prints-a-future' },
-    { name: 'a CANCELLED snapshot date printed on /past (2026-11-11 - behind the clock, so the future rule alone cannot catch it)', route: '/past', page: pastPage, mutate: (h) => h.replace(/data-surface="past-row" data-date="2026-11-25"/, 'data-surface="past-row" data-date="2026-11-11"'), expect: 'date-not-in-window' },
-    { name: 'a /dates row dated past the 8-week horizon (2027-06-01)', route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace('data-date="2026-12-19"', 'data-date="2027-06-01"'), expect: 'date-not-in-window' },
+    { name: `a date that has not happened printed on /past (row dated ${PAST_ROW_DATE} re-dated 2027-06-01)`, route: '/past', page: pastPage, mutate: (h) => h.replace(`data-surface="past-row" data-date="${PAST_ROW_DATE}"`, 'data-surface="past-row" data-date="2027-06-01"'), expect: 'past-surface-prints-a-future' },
+    { name: `a CANCELLED snapshot date printed on /past (${CANCELLED_DATE} - behind the clock, so the future rule alone cannot catch it)`, route: '/past', page: pastPage, mutate: (h) => h.replace(`data-surface="past-row" data-date="${PAST_ROW_DATE}"`, `data-surface="past-row" data-date="${CANCELLED_DATE}"`), expect: 'date-not-in-window' },
+    { name: `a /dates row dated past the 8-week horizon (row dated ${DATES_ROW_DATE} re-dated 2027-06-01)`, route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2027-06-01"'), expect: 'date-not-in-window' },
     { name: 'the /past empty notice deleted (the state /past held on 2026-11-16)', route: '/past', page: { html: pages['real']['/past'].html.replace(/<li data-surface="past-row"[\s\S]*?<\/li>/g, ''), clock: pastPage.clock, plan: pastWindow(rows.filter((r) => String(r.status ?? '').toUpperCase() === 'CANCELLED'), pastPage.clock) }, mutate: (h) => h.replace(/<div class="mt-6 max-w-measure"[\s\S]*?<\/div>\s*<\/div>/, ''), expect: 'surface-silent' },
     // The D545 pair: the shape of a date that is not a date, on the artifact and in the data.
-    { name: 'a /dates row printed with data-date="2026-13-45"', route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace('data-date="2026-12-05"', 'data-date="2026-13-45"'), expect: 'painted-date-not-a-real-date' },
+    { name: `a /dates row printed with data-date="2026-13-45" (the row dated ${DATES_ROW_DATE})`, route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2026-13-45"'), expect: 'painted-date-not-a-real-date' },
     { name: 'the nav chip carrying a date that does not exist (2026-02-29 - not a leap year)', route: '/', page: pages['real']['/'], mutate: (h) => h.replace(/data-nav-date="([0-9-]{10})"/, 'data-nav-date="2026-02-29"'), expect: 'painted-date-not-a-real-date' },
     { name: 'a snapshot row whose start is month 13', rows: [...rows, { uid: 'planted-bad-date', slug: 'planted', series: 'Social', start: '2026-13-45T18:00', end: '2026-13-45T19:00', timeConfirmed: true, status: 'CONFIRMED', sequence: 1 }], expect: 'snapshot-row-date-unreadable' },
     { name: 'a snapshot row with no start at all (the state that used to crash the build)', rows: [...rows, { uid: 'planted-no-date', slug: 'planted', series: 'Social', start: null, status: 'CONFIRMED', sequence: 2 }], expect: 'snapshot-row-date-unreadable' },

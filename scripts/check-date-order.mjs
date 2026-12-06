@@ -123,10 +123,18 @@ function plant(name, mutator, route) {
   return verdict(readFileSync(file, 'utf8'), route, windowOrder()).map((f) => f.rule);
 }
 
-/** Move one row to a different position in the list without changing the set of dates. */
+/** Move one row to a different position in the list without changing the set of dates.
+ * The indices are CLAMPED to the rows the build actually paints. The absolute pair (1,2) below was written
+ * when the window held three rows; `scheduleWindow` prints two today, so `rows[2]` was undefined and the
+ * planting threw rather than planting @measured 2026-12-06 by `npm run check:date-order:selftest`. Clamping
+ * means the planting keeps meaning "swap two rows of the window" whatever the window holds, and a build with
+ * one row still refuses loudly instead of planting nothing. */
 const reorder = (h, route, surface, from, to) => {
   const rows = [...h.matchAll(new RegExp(`<li\\b[^>]*data-surface="${surface}"[\\s\\S]*?</li>`, 'g'))];
   if (rows.length < 2) throw new Error(`planting needs at least two ${surface} rows on ${route}; this build paints ${rows.length} (D265)`);
+  from = Math.min(from, rows.length - 2);
+  to = Math.min(to, rows.length - 1);
+  if (from === to) throw new Error(`planting reorder has nothing to swap on ${route}: the clamp landed both indices at ${from} (D265)`);
   const moved = rows[from][0];
   let out = h.replace(moved, '');
   const target = rows[to][0];
@@ -139,7 +147,7 @@ const CASES = [
   // The shipped artifact is the clean control, on both surfaces it has (D265).
   ['control-dates-page', null, '/dates'],
   ['control-past-page', null, '/past'],
-  // 1. the second and third rows swapped: the set is right, the order is not.
+  // 1. two rows of the window swapped: the set is right, the order is not.
   ['order-not-the-window', (h) => reorder(h, '/dates', 'row', 1, 2), '/dates'],
   // 2. the list reversed: ascending violated as well as the window's own order.
   ['rows-out-of-order', (h) => {

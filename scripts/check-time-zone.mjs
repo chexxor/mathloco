@@ -187,39 +187,49 @@ function plant(name, mutator, route) {
   return verdict(readFileSync(file, 'utf8'), route).map((f) => f.rule);
 }
 
-// The shipped strings the plantings edit, read off the artifact so a wording change stops the selftest
-// instead of silently planting nothing (D265).
-const CARD_TIME = '<span class="text-label text-ink-3">12:00 pm \u2013 1:00 pm Central</span>';
+/* The strings the plantings edit, read off the built artifact so a wording or harvest change stops the
+ * selftest instead of silently planting nothing (D265). Each was a typed literal here; when the snapshot moved
+ * the rows off 2026-12-05 the three `<time>` plantings matched nothing and printed ERROR @measured 2026-12-06
+ * by `npm run check:time-zone:selftest`. */
+const DATES_HTML = htmlOf(DIST, '/dates');
+const CARD_TIME = /<span class="text-label text-ink-3">[^<]+<\/span>/.exec(DATES_HTML)?.[0] ?? '';
+const TIME_OPEN = /<time datetime="[^"]*">/.exec(DATES_HTML)?.[0] ?? '';
+const HEAD_TIME = /<div data-head>[\s\S]*?<\/div>/.exec(DATES_HTML)?.[0] ?? '';
+/* The hour the shipped card actually paints, so the two datetime plantings below are priced against the page
+ * they edit rather than against a remembered 12:00. Hard-coding the hour made the clean control fire: the
+ * first row of this window opens at 6:00 pm @measured 2026-12-06 by `npm run check:time-zone:selftest`. */
+const SHIPPED_HOUR = Number((CLOCK.exec(CARD_TIME)?.[0] ?? '12').split(':')[0]);
+const pad2 = (n) => String(n).padStart(2, '0');
 const PAST_LINE = '<p class="mt-1 text-label text-ink-3">It met at Kowalski&#39;s Market, 6:00 pm \u2013 8:00 pm Central.</p>';
+if (!CARD_TIME || !TIME_OPEN || !HEAD_TIME) {
+  console.error('check:time-zone:selftest: the shipped hour, its <time> handle or its data-head zone is not in the built /dates page - re-read EventCard.astro and re-derive the planting rather than trusting a literal in this file (D265: a silent planting is a rule that stopped being tested).');
+  process.exit(1);
+}
 
 const CASES = [
   // The shipped artifact is the clean control (D265).
   ['control-dates-page', null, '/dates'],
   ['control-past-page', null, '/past'],
   // 1. the round-6 defect itself: the zone word deleted from a card's hour.
-  ['clock-without-zone', (h) => h.replace(CARD_TIME, '<span class="text-label text-ink-3">12:00 pm \u2013 1:00 pm</span>'), '/dates'],
+  ['clock-without-zone', (h) => h.replace(CARD_TIME, CARD_TIME.replace(' ' + CLOCK_ZONE, '')), '/dates'],
   // 2. the hour moved outside its <time>, zone word and all: the reader sees it, the machine does not.
-  ['time-handle-missing', (h) => h.replace(/<time datetime="2026-12-05">[\s\S]*?<\/time>/, '<div class="text-label text-ink-3">12:00 pm \u2013 1:00 pm Central</div>'), '/dates'],
+  ['time-handle-missing', (h) => h.replace(HEAD_TIME, HEAD_TIME.replace(/<time datetime="[^"]*">/, '').replace('</time>', '')), '/dates'],
   // 3. an hour in body text with no zone: the zone word deleted from the /past row line, the shape F6 named.
   ['prose-clock-without-zone', (h) => h.replace(PAST_LINE, '<p class="mt-1 text-label text-ink-3">It met at Kowalski&#39;s Market, 6:00 pm \u2013 8:00 pm.</p>'), '/past'],
   // 4. the zone glued to an unset hour.
   ['zone-without-clock', (h) => h.replace(CARD_TIME, '<span class="text-label text-ink-3">time not set Central</span>'), '/dates'],
   // 5. a zone from a different clock than the record's.
-  ['zone-not-the-feed', (h) => h.replace(CARD_TIME, '<span class="text-label text-ink-3">12:00 pm \u2013 1:00 pm Eastern</span>'), '/dates'],
+  ['zone-not-the-feed', (h) => h.replace(CARD_TIME, CARD_TIME.replace(CLOCK_ZONE, 'Eastern')), '/dates'],
   // 6. the attribute and the painted hour disagree.
-  ['clock-unreadable', (h) => h.replace('<time datetime="2026-12-05">', '<time datetime="2026-12-05T09:00">'), '/dates'],
+  ['clock-unreadable', (h) => h.replace(TIME_OPEN, TIME_OPEN.replace(/datetime="([^"]*)"/, `datetime="$1T${pad2((SHIPPED_HOUR + 3) % 24)}:00"`)), '/dates'],
   // Clean control: an attribute that names the SAME hour the text paints is fine - the rule is about
   // agreement, not about the presence of a T in datetime.
-  ['control-datetime-agrees', (h) => h.replace('<time datetime="2026-12-05">', '<time datetime="2026-12-05T12:00">'), '/dates'],
+  ['control-datetime-agrees', (h) => h.replace(TIME_OPEN, TIME_OPEN.replace(/datetime="([^"]*)"/, `datetime="$1T${pad2(SHIPPED_HOUR)}:00"`)), '/dates'],
 ];
 
 const controlFails = ['/dates', '/past', '/'].flatMap((r) => verdict(htmlOf(DIST, r), r));
 if (controlFails.length) {
   console.error(`check:time-zone:selftest: the shipped artifact is not clean (${controlFails[0].rule} on ${controlFails[0].route}) - fix the page before planting defects in it (D265).`);
-  process.exit(1);
-}
-if (!htmlOf(DIST, '/dates').includes(CARD_TIME)) {
-  console.error('check:time-zone:selftest: the shipped hour this selftest edits is not in the built /dates page - re-read EventCard.astro and re-derive the planting rather than trusting this literal (D265).');
   process.exit(1);
 }
 if (!htmlOf(DIST, '/past').includes(PAST_LINE)) {

@@ -261,6 +261,17 @@ const firstCalendarExit = (h) => {
   return m[0];
 };
 
+/* The band's own host sentence, read off the built `/` rather than typed into this file (D265). It was a
+ * literal here until 2026-12-06, when MS78 (S194, D589) reworded the slot in src/content.json and the three
+ * band plantings silently became no-ops: `npm run check:claim-link:selftest` printed three ERRORs, which is
+ * the gate saying "I am no longer testing anything". Every band planting below edits whatever the page
+ * actually prints, so a copy edit cannot turn the detector off by changing the sentence it edits. */
+const BAND_ASK = (readFileSync(pageFile('/', DIST), 'utf8').match(/Ask anyone at the table[^<]*/)?.[0]) ?? '';
+if (!BAND_ASK) {
+  console.error('check:claim-link:selftest: the band\u2019s host sentence is not in the built `/` page - re-read the slot rather than trusting a needle in this file (D265: a silent planting is a rule that stopped being tested).');
+  process.exit(1);
+}
+
 const CASES = [
   // The shipped artifact is the clean control (D265).
   ['control-shipped-page', null, '/dates'],
@@ -303,12 +314,12 @@ const CASES = [
   // 7. an anchor in the wrong row: the handle disagrees with the row it sits in.
   ['row-page-not-the-record (handle)', (h) => h.replace(/data-rsvp-date="(\d{4}-\d{2}-\d{2})"/, 'data-rsvp-date="2026-01-01"'), '/dates'],
   // 8. F11 as it shipped: the band sends the reader to a role nobody names.
-  ['ask-names-no-one', (h) => h.replace('Ask anyone at the table — the host is usually the one with the laptop open.', 'Ask for the host; they\'re usually the one with the laptop open.'), '/'],
+  ['ask-names-no-one', (h) => h.replace(BAND_ASK, 'Ask for the host; they\'re usually the one with the math book.'), '/'],
   // 9. the same defect in a different verb: contact a role, no name.
-  ['ask-names-no-one (contact phrasing)', (h) => h.replace('Ask anyone at the table — the host is usually the one with the laptop open.', 'Contact the coordinator before the meeting if you want a seat.'), '/'],
+  ['ask-names-no-one (contact phrasing)', (h) => h.replace(BAND_ASK, 'Contact the coordinator before the meeting if you want a seat.'), '/'],
   // 10. the exemption, guarded: the band names the published person, so the role-ask is actionable. Same
   //     shape as src/content.json's own correction field (D558): the operator supplies the name.
-  ['control-band-names-a-person', (h) => h.replace('Ask anyone at the table — the host is usually the one with the laptop open.', `Ask for the host; ${leadership ?? 'the named contact'} is usually the one with the laptop open.`), '/'],
+  ['control-band-names-a-person', (h) => h.replace(BAND_ASK, `Ask for the host; ${leadership ?? 'the named contact'} is usually the one with the math book.`), '/'],
   // 11. clean control for the band rule: the page that owns no rows, as it ships.
   ['control-shipped-band', null, '/'],
 ];

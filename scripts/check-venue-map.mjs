@@ -207,34 +207,54 @@ function plant(name, mutator) {
   return pages(dir).flatMap((p) => p.findings);
 }
 
-// The anchor, as the shipped artifact paints it, for the Dec 5 row at Angel Food Bakery - taken from the
-// built page, not from memory, so a class change stops the selftest instead of planting nothing (D265).
-const SHIPPED = '<a href="https://maps.google.com/?q=44.9498412,-93.3824443" target="_blank" rel="noopener noreferrer" data-cta="venue-map" data-venue-geo="44.9498412,-93.3824443" class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">View location on a map<span class="sr-only"> — Angel Food Bakery, opens in a new tab</span></a>';
-const RETIRED = '<a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443" data-cta="venue-map" data-venue-geo="44.9498412,-93.3824443" class="min-h-8 inline-flex items-center text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">View location on a map<span class="sr-only"> — Angel Food Bakery</span></a>';
-if (!readFileSync(pageFile('/dates', DIST), 'utf8').includes(SHIPPED)) {
-  console.error('check:venue-map:selftest: the shipped anchor literal this selftest edits is not in the rendered /dates page - re-read EventRow.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
+/* The anchor, as the shipped artifact paints it, read off the built /dates page rather than typed into this
+ * file (D265). It was a literal for the Dec 5 row at Angel Food Bakery; the harvest moved the window and the
+ * literal no longer matched ANY row, so every planting became a no-op and the provider mutation printed a
+ * verdict about nothing @measured 2026-12-06 by `npm run check:venue-map:selftest`. Reading it off the page is
+ * what makes a class change or a new venue stop the selftest instead of silencing it. */
+const SAMPLE = readFileSync(pageFile('/dates', DIST), 'utf8');
+const SHIPPED = (SAMPLE.match(/<a\b[^>]*href="https:\/\/maps\.google\.com\/\?q=[^"]*"[^>]*data-cta="venue-map"[\s\S]*?<\/a>/) ?? [])[0];
+if (!SHIPPED) {
+  console.error('check:venue-map:selftest: no ruled map anchor is in the rendered /dates page - re-read EventCard.astro and re-derive the planting rather than trusting this pattern (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }
+const SHIP_ROW = (SAMPLE.match(ROW) ?? []).find((r) => r.includes(SHIPPED)) ?? '';
+const SHIP_GEO = /data-venue-geo="([\d.,-]+)"/.exec(SHIPPED)?.[1] ?? '';
+const SHIP_KEY = /data-venue-key="([^"]*)"/.exec(SHIP_ROW)?.[1] ?? '';
+const SHIP_DATE = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(SHIP_ROW)?.[1] ?? '';
+if (!SHIP_ROW || !SHIP_GEO || !SHIP_KEY) {
+  console.error('check:venue-map:selftest: the map anchor is not inside a dated, venue-keyed row in the built /dates page - the row grammar changed and this selftest cannot anchor itself (D173, D265).');
+  process.exit(1);
+}
+// The retired MS48 `geo:` form, rebuilt from the shipped anchor so every class and handle stays the artifact's own.
+const RETIRED = SHIPPED
+  .replace(`href="https://maps.google.com/?q=${SHIP_GEO}"`, `href="geo:${SHIP_GEO}?q=${SHIP_GEO}"`)
+  .replace(' target="_blank" rel="noopener noreferrer"', '');
+// A venue the feed names but has no coordinates for on this row's date: a real name from the feed, so the
+// planting proves the keying is date AND venue rather than date alone.
+const FEED = feedGeoByDate();
+const OTHER_VENUE = (events.events ?? []).map((r) => String(r.venue?.name ?? '').trim()).find((n) => n && n.toLowerCase() !== SHIP_KEY.toLowerCase() && !FEED.has(`${SHIP_DATE}|${n.toLowerCase()}`)) ?? 'Baker Street Cafe';
 
 const CASES = [
-  // The artifact itself, unmutated, is the clean control: a no-op replace proves the anchor literal is
-  // present (the line above refuses to run if it is not) and that a shipped page reads clean.
+  // The artifact itself, unmutated, is the clean control: the pattern above proves the anchor is present
+  // (the guard refuses to run if it is not) and a shipped page reads clean.
   ['control-shipped-artifact', null],
   ['map-exit-missing', (h) => h.replace(SHIPPED, '')],
   ['map-exit-duplicate', (h) => h.replace(SHIPPED, SHIPPED + '\n' + SHIPPED)],
   // A second provider, in the two spellings one actually pastes.
-  ['map-provider-form', (h) => h.replace(SHIPPED, SHIPPED.replace('href="https://maps.google.com/?q=44.9498412,-93.3824443"', 'href="https://maps.apple.com/?ll=44.9498412,-93.3824443"'))],
-  ['map-provider-form', (h) => h.replace(SHIPPED, SHIPPED.replace('href="https://maps.google.com/?q=44.9498412,-93.3824443"', 'href="https://www.google.com/maps/search/?api=1&query=44.9498412,-93.3824443"'))],
+  ['map-provider-form', (h) => h.replace(SHIPPED, SHIPPED.replace(`href="https://maps.google.com/?q=${SHIP_GEO}"`, `href="https://maps.apple.com/?ll=${SHIP_GEO}"`))],
+  ['map-provider-form', (h) => h.replace(SHIPPED, SHIPPED.replace(`href="https://maps.google.com/?q=${SHIP_GEO}"`, `href="https://www.google.com/maps/search/?api=1&query=${SHIP_GEO}"`))],
   // MS76 F9: the `geo:` anchor MS48 chose and MS76 retired, planted back on a row.
   ['map-scheme-retired', (h) => h.replace(SHIPPED, RETIRED)],
-  ['map-handle-disagrees', (h) => h.replace(SHIPPED, SHIPPED.replace('data-venue-geo="44.9498412,-93.3824443"', 'data-venue-geo="44.9501,-93.3830"'))],
-  ['map-coords-unsourceable', (h) => h.replace(SHIPPED, SHIPPED.replace(/44\.9498412,-93\.3824443/g, '44.9800000,-93.2650000'))],
-  // The keying, not just the number: this row keeps its real Angel Food Bakery coordinates and only changes
-  // the venue it claims. Keyed by date alone the pair would still match the feed and the row would read
-  // clean; keyed by date AND venue the row is claiming a place the source has no coordinates for on that date.
-  ['map-coords-unsourceable', (h) => h.replace(SHIPPED, SHIPPED).replace(/data-venue-key="Angel Food Bakery"/, 'data-venue-key="Kowalski\u2019s Market"')],
-  ['map-href-shape', (h) => h.replace(SHIPPED, SHIPPED.replace('?q=44.9498412,-93.3824443', '?q=44.9498412'))],
-  ['map-label-silent', (h) => h.replace(SHIPPED, SHIPPED.replace('View location on a map', 'Click here'))],
+  ['map-handle-disagrees', (h) => h.replace(SHIPPED, SHIPPED.replace(`data-venue-geo="${SHIP_GEO}"`, 'data-venue-geo="44.9501,-93.3830"'))],
+  ['map-coords-unsourceable', (h) => h.replace(SHIPPED, SHIPPED.replaceAll(SHIP_GEO, '44.9800000,-93.2650000'))],
+  // The keying, not just the number: this row keeps its real coordinates and only changes the venue it claims.
+  // Keyed by date alone the pair would still match the feed and the row would read clean; keyed by date AND
+  // venue the row is claiming a place the source has no coordinates for on that date.
+  ['map-coords-unsourceable', (h) => h.replace(SHIP_ROW, SHIP_ROW.replace(`data-venue-key="${SHIP_KEY}"`, `data-venue-key="${OTHER_VENUE}"`))],
+  ['map-href-shape', (h) => h.replace(SHIPPED, SHIPPED.replace(`?q=${SHIP_GEO}`, `?q=${SHIP_GEO.split(',')[0]}`))],
+  // Every visible and spoken word of the anchor gone: the label rule reads text, so "Click here" is the defect.
+  ['map-label-silent', (h) => h.replace(SHIPPED, SHIPPED.replace(/^(<a[^>]*>)[\s\S]*?<\/a>/, '$1Click here</a>'))],
 ];
 
 let wrong = 0;
@@ -257,10 +277,8 @@ for (const [id, mutator] of CASES) {
 // planted Google URL must go silent. That proves the rule is the list of providers this rig refuses rather
 // than a generic "is the href external?" test, which would fire on every outbound link and get edited away
 // the first time it annoyed someone.
-const sample = readFileSync(pageFile('/dates', DIST), 'utf8');
-const oneRow = (sample.match(ROW) ?? [])[0];
-const secondProviderRow = oneRow.replace(SHIPPED, SHIPPED.replace('href="https://maps.google.com/?q=44.9498412,-93.3824443"', 'href="https://maps.apple.com/?ll=44.9498412,-93.3824443"'));
-const feed = feedGeoByDate();
+const secondProviderRow = SHIP_ROW.replace(SHIPPED, SHIPPED.replace(`href="https://maps.google.com/?q=${SHIP_GEO}"`, `href="https://maps.apple.com/?ll=${SHIP_GEO}"`));
+const feed = FEED;
 const strictFires = rowFindings([secondProviderRow], feed).some((f) => f.rule === 'map-provider-form');
 const narrowed = PROVIDER_HOSTS.filter((h) => !h.includes('apple'));
 const blindFires = rowFindings([secondProviderRow], feed, narrowed).some((f) => f.rule === 'map-provider-form');
