@@ -29,11 +29,11 @@
   "metadataPainted": 0,
   "bodySentences": 48,
   "claimed": 48,
-  "intents": 61,
-  "shipped": 57,
+  "intents": 62,
+  "shipped": 58,
   "drafted": 0,
   "missing": 4,
-  "duplicateIntentIds": 11,
+  "duplicateIntentIds": 12,
   "sentencesOnWrongPage": 0,
   "labelLines": 15,
   "labelLinesUnclaimed": 0,
@@ -1932,6 +1932,37 @@
     "/dates",
     "/join",
     "/past"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I63",
+   "intent": "a card's ways in are the platform's own name, under the line that says what the click is for",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "S195",
+   "note": "MS79 (S195, D590): the visible label is the platform's name and the verb belongs to the line that introduces it. The enrolment word the label gives up ('group', 'server') rides in the accessible name from `CALL_TO_ACTION`'s own `noun` field, read by `enrolmentNoun()` in `src/lib/links.mjs`, so `check:cta-context`'s `block-hides-what-it-asks` rule (S090, D467) still has the word it exists to find. Declared before the markup, in S141's index-first order; a row whose fragment the artifact stops painting trips `label-declaration-stale`/`intent-unsupported`, so this row has to move with any re-wording of the exit line.",
+   "fragments": [
+    "rsvp on:"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I63",
+     "fragment": "rsvp on:",
+     "on": [
+      "/",
+      "/dates"
+     ]
+    }
+   ],
+   "on": [
+    "/",
+    "/dates"
    ],
    "undeclared": []
   },

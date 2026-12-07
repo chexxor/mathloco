@@ -41,7 +41,7 @@
  * same thing from the other end, on the painted bytes.
  */
 import { dateOf } from './event-window.mjs';
-import { newTabQualifier, ctaIdFor, CALL_TO_ACTION } from './links.mjs';
+import { newTabQualifier, ctaIdFor, enrolmentNoun, CALL_TO_ACTION } from './links.mjs';
 // The wording of the outbound-link qualifier lives in `src/lib/links.mjs` (S041); it is re-exported here so
 // the gates that already read this module read the same string the components paint.
 export { NEW_TAB_QUALIFIER, newTabQualifier } from './links.mjs';
@@ -480,7 +480,15 @@ const noteFor = (matching, onDate, discordMatching, ownPage) => {
  *                      really is none, not when there is one at a different clock).
  *   destinations: ordered, primary first — Meetup, then Discord, then Facebook. Each is { platform, href,
  *                 label, srOnly, cta, perDate } — the strings the component paints plus the two facts it needs
- *                 to be honest about them. `perDate` is whether this destination is a page *for this date*
+ *                 to be honest about them. Since **MS79 (S195, D590)** the `label` on a destination with exactly
+ *                 one page for this date is the PLATFORM'S NAME ('Meetup'), not a verb phrase: the card's exit
+ *                 line says the doing in its own words ("RSVP on:") and the glyph next to the name already names
+ *                 the platform, so a label that repeats "Join the ... group" on every row says nothing the line
+ *                 has not said. `srOnly` carries the enrolment word the label gives up, from the registry's
+ *                 `noun` (`enrolmentNoun()` in src/lib/links.mjs). A destination whose label is an event title
+ *                 (more than one page for the date) is still the title, because a one-word label cannot tell two
+ *                 pages of the same platform apart (D273).
+ *                 `perDate` is whether this destination is a page *for this date*
  *                 (`…/events/317097578/`) or a standing club-wide link (`…/join`, the invite, the group): it is
  *                 the same boolean `ctaIdFor()` is called with, carried on the object so a surface cannot label a
  *                 standing link as a date's sign-up — which is what `scripts/check-cta-context.mjs` fails
@@ -499,38 +507,52 @@ export const signUpPaths = (item, meetupEvents = [], urls = {}, discordEvents = 
   // A label that already names the platform needs only the mode of opening; a label that is an event title
   // has to carry the platform too, or a screen reader hears two identical-looking links (D273). The
   // derivation lives in `newTabQualifier` so no page can re-word it by hand (S041).
-  const sr = (label, platform) => newTabQualifier(label, platform);
+  //
+  // **MS79 (S195, D590)** adds the third case the operator's letter of 2026-12-07 asked for: on a card the
+  // ways in are the platform's NAME, and the verb belongs to the line that introduces them ("RSVP on:").
+  // The label stops carrying the enrolment word, so the accessible name picks it up from the registry's own
+  // `noun` — `enrolmentNoun()` in src/lib/links.mjs — rather than from a string typed here. A screen reader
+  // therefore hears "Meetup group, opens in a new tab" and `check:cta-context`'s
+  // `block-hides-what-it-asks` (S090, D467) still has the word it exists to find.
+  const sr = (label, platform, cta) => newTabQualifier(label, platform, enrolmentNoun(cta));
 
   if (matching.length) {
-    // One page: the short label the row already carries. Several: the event's own title, so a visitor is
-    // not asked to trust a guess about which of the two is the meeting.
+    // One page: the platform's own name, because the line above it already says what the click is for.
+    // Several: the event's own title, so a visitor is not asked to trust a guess about which of the two is
+    // the meeting — a label that cannot name the date cannot afford to be one word.
     for (const e of matching) {
-      const label = matching.length === 1 ? 'Sign up on Meetup' : e.title || 'Sign up on Meetup';
+      const label = matching.length === 1 ? PLATFORMS.meetup : e.title || PLATFORMS.meetup;
       // `cta` names which destination this is in the registry (S090), on the same object that carries the label
       // and the qualifier — so the row, the hero and the island all paint the id from one call rather than each
       // keeping a mapping (D264), and a per-date page never gets labelled as the standing group.
-      destinations.push({ platform: PLATFORMS.meetup, href: e.url, label, srOnly: sr(label, PLATFORMS.meetup), cta: ctaIdFor(PLATFORMS.meetup, true), perDate: true });
+      const cta = ctaIdFor(PLATFORMS.meetup, true);
+      destinations.push({ platform: PLATFORMS.meetup, href: e.url, label, srOnly: sr(label, PLATFORMS.meetup, cta), cta, perDate: true });
     }
   } else if (urls?.meetupGroup) {
     // The hole is a named state, not a blank (DESIGN.md "States"): the date has no page yet, so the path is
-    // the group's join page, and the row says plainly which one it is.
-    const label = 'Join the Meetup group';
-    destinations.push({ platform: PLATFORMS.meetup, href: joinUrl(urls), label, srOnly: sr(label, PLATFORMS.meetup), cta: ctaIdFor(PLATFORMS.meetup), perDate: false });
+    // the group's join page. The visible label is the platform; the word "group" — the thing the click
+    // enrols you in — rides in the accessible name (S195, D590).
+    const label = PLATFORMS.meetup;
+    const cta = ctaIdFor(PLATFORMS.meetup);
+    destinations.push({ platform: PLATFORMS.meetup, href: joinUrl(urls), label, srOnly: sr(label, PLATFORMS.meetup, cta), cta, perDate: false });
   }
 
   if (discordMatching.length) {
     for (const e of discordMatching) {
-      const label = discordMatching.length === 1 ? 'Sign up on Discord' : e.title || 'Sign up on Discord';
-      destinations.push({ platform: PLATFORMS.discord, href: e.url, label, srOnly: sr(label, PLATFORMS.discord), cta: ctaIdFor(PLATFORMS.discord, true), perDate: true });
+      const label = discordMatching.length === 1 ? PLATFORMS.discord : e.title || PLATFORMS.discord;
+      const cta = ctaIdFor(PLATFORMS.discord, true);
+      destinations.push({ platform: PLATFORMS.discord, href: e.url, label, srOnly: sr(label, PLATFORMS.discord, cta), cta, perDate: true });
     }
   } else if (urls?.discordInvite) {
-    const label = 'Join the Discord chat';
-    destinations.push({ platform: PLATFORMS.discord, href: urls.discordInvite, label, srOnly: sr(label, PLATFORMS.discord), cta: ctaIdFor(PLATFORMS.discord), perDate: false });
+    const label = PLATFORMS.discord;
+    const cta = ctaIdFor(PLATFORMS.discord);
+    destinations.push({ platform: PLATFORMS.discord, href: urls.discordInvite, label, srOnly: sr(label, PLATFORMS.discord, cta), cta, perDate: false });
   }
 
   if (urls?.facebookGroup) {
-    const label = 'Join the Facebook group';
-    destinations.push({ platform: PLATFORMS.facebook, href: urls.facebookGroup, label, srOnly: sr(label, PLATFORMS.facebook), cta: ctaIdFor(PLATFORMS.facebook), perDate: false });
+    const label = PLATFORMS.facebook;
+    const cta = ctaIdFor(PLATFORMS.facebook);
+    destinations.push({ platform: PLATFORMS.facebook, href: urls.facebookGroup, label, srOnly: sr(label, PLATFORMS.facebook, cta), cta, perDate: false });
   }
 
   return {

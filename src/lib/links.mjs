@@ -23,11 +23,22 @@ export const NEW_TAB_QUALIFIER = ', opens in a new tab';
 
 /** Derive the suffix from the label rather than typing it per link. A label that already names the platform
  *  needs only the mode of opening; a label that is an event title needs the platform too, or two rows on the
- *  same date read alike to a screen reader (D273). */
-export const newTabQualifier = (label, platform) =>
-  String(label ?? '').toLowerCase().includes(String(platform ?? '').toLowerCase())
-    ? NEW_TAB_QUALIFIER
-    : ` on ${platform}, opens in a new tab`;
+ *  same date read alike to a screen reader (D273).
+ *
+ *  `enrolsIn` is the third case, and it is the reason the suffix is a function and not a constant: when the
+ *  visible label is the platform's name alone (**S195**, **D590**), nothing on the page says what the click
+ *  enrols the visitor in, and `check:cta-context`'s `block-hides-what-it-asks` rule (S090, D467) exists for
+ *  exactly that. The noun is not typed per link either — it is `CALL_TO_ACTION`'s own `noun` field, read by
+ *  `enrolmentNoun()` below, so the registry that decides what a destination IS also decides the word the
+ *  accessible name carries.
+ *
+ *  Order matters: "Meetup" + " group, opens in a new tab" reads as one name, "Meetup group, opens in a new tab";
+ *  a suffix that repeats the platform word is the defect `check:ext-links` calls `name-repeats` (S041). */
+export const newTabQualifier = (label, platform, enrolsIn = null) => {
+  const named = String(label ?? '').toLowerCase().includes(String(platform ?? '').toLowerCase());
+  const lead = enrolsIn ? ` ${enrolsIn}` : named ? '' : ` on ${platform}`;
+  return `${lead}${NEW_TAB_QUALIFIER}`;
+};
 
 /* ---------- the calls-to-action registry (S090, D467; MS41) ----------------------------------------------
 
@@ -117,7 +128,11 @@ export const CALL_TO_ACTION = {
   'meetup-group': {
     where: 'the club’s standing group on Meetup, where its dates are announced',
     names: ['meetup', 'group'],
-    asks: ['join', 'joining', 'sign up', 'announced', 'list'],
+    // **S195**/**D590**: the card's ways in are now the platform name alone under the words "RSVP on:". The
+    // ask word is in the line, not in the label, and the artifact is the evidence: `npm run check:cta-context`
+    // fails a control whose block names no ask. Same move **S179**/**D575** made for `calendar-event`, where
+    // 'rsvp' entered the vocabulary because the label named a destination without naming the doing.
+    asks: ['join', 'joining', 'sign up', 'announced', 'list', 'rsvp'],
     noun: 'group',
     host: 'meetup.com',
     configKey: 'meetupGroup',
@@ -187,7 +202,9 @@ export const CALL_TO_ACTION = {
   'facebook-group': {
     where: 'the club’s public group on Facebook',
     names: ['facebook', 'group'],
-    asks: ['join', 'joining', 'follow'],
+    // 'rsvp' joins 'join' for the same reason as meetup-group above (**S195**, **D590**): the card's exit line
+    // says the doing in its own words, "RSVP on:", and the label is the platform's name.
+    asks: ['join', 'joining', 'follow', 'rsvp'],
     noun: 'group',
     host: 'facebook.com',
     configKey: 'facebookGroup',
@@ -251,6 +268,13 @@ export const CALL_TO_ACTION = {
 
 /** The ids the registry defines, in one call, so a gate and a probe cannot keep their own lists (D264). */
 export const ctaIds = () => Object.keys(CALL_TO_ACTION);
+
+/** What a standing exit enrols the visitor in, straight out of the registry's own `noun` field: the word
+ *  `check:cta-context`'s `block-hides-what-it-asks` rule insists a control name (S090, D467). A destination
+ *  with no noun (a date's own page) returns null, and its link carries no noun because there is nothing to
+ *  enrol in. One home for the word: the row that says what the thing IS also says what the accessible name
+ *  must say (**S195**, **D590**). */
+export const enrolmentNoun = (ctaId) => CALL_TO_ACTION[ctaId]?.noun ?? null;
 
 /** The registry id for a destination the resolver produced. The resolver owns which **state** a date is in (a
  *  page exists, or the club has posted none yet); this owns which registry row that state names, so
