@@ -811,10 +811,18 @@ address must all end at or above `844 - 40 = 804px`, measured at **both** folds 
 **926.9px** — **116.7px** and **82.9px** past the fold, **83%** of the **141px** budget at the floor — and the page's
 one primary control starts at **852.7px** at 320x844 (**8.7px** past the line, 132.3px inside the bound) and
 **818.9px** at 390x844 (**25.1px above** it) @measured 2026-12-06 by the same probe (Linux native, Node 24.22.1,
-Firefox; the detail below the answers is **200px** at both folds). The **920.7 / 850.9** pair this paragraph carried
-was the card before MS52; the **956.7 / 886.9** pair (**112.7 / 42.9** past) was every run from MS52 to MS77, and
-MS78 — shout and pointer inside the card, the notify line gone — moved the pair to **960.7 / 926.9** and the shout
-**128px** higher (**981 / 911** when it sat under the card @measured 2026-12-02) (**S132**, **D516**, **S194**, **D589**).
+Firefox). The detail below the answers is **76px** at both folds — the exits band ends 76px under them, the card box
+itself runs **216px** under them @measured 2026-12-07 by the same probe; the **200px** this line quoted is the
+artifact it preceded. The **920.7 / 850.9** pair this paragraph carried was the card before MS52; the **956.7 /
+886.9** pair (**112.7 / 42.9** past) was every run from MS52 to MS77, and MS78 — shout and pointer inside the card,
+the notify line gone — moved that pair to **960.7 / 926.9** (**+4.0 / +40.0px**) and the shout up **128px at the
+floor, 92px at 390** (**980.7 / 910.9** read on the pre-MS78 tip, re-measured in a git worktree at the same pinned
+clock @measured 2026-12-07). The card grew **76px** at 320 (**428.3 → 504.3**) and **112px** at 390 (**392.3 → 504.3**)
+while the block it belongs to grew **4px** and **40px**: the shout and the pointer that now ride inside the card sat
+**24px** below its block before MS78, so the card got taller and the page got shorter — **5193 → 5020px** at
+320x844 (**−173**) and **4652 → 4516px** at 390x844 (**−136**) @measured 2026-12-07 (Linux native, Node 24.22.1,
+Firefox, both tips rendered through `node scripts/render-snapshot.mjs --today 2026-12-06`) (**S132**, **D516**,
+**S194**, **D589**).
 MS77's clock word costs the hero head line **7 characters**: `Today, 12:00 pm – 1:00 pm Central` is 32 characters
 against a future date's `6:00 pm – 8:00 pm Central` 25. Re-measured on MS78's markup it costs the hero **0px** at
 both folds — the meeting-day render and the after-end render print the same **276x504.3** and **346x504.3** card and
