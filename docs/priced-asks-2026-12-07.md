@@ -75,11 +75,14 @@ done, for a specific reason: stripping comments is a build change, and comments 
 select on (**D173**) — `check:join` and `check:naming` both carry clean controls that *assert a fact lives only
 in a comment*. A strip that silently removes those controls would make a gate quieter while looking the same.
 
-**b. The outbound ceiling has two denominators and they disagree.** @measured 2026-12-07,
-`node design/link-ceiling.mjs` reports `/dates` at **8 anchors outside the footer (6 distinct URLs)** and
-prints `OVER the limit`, while `npm run check:rsvp-page` reports the same page **ok**: **8 anchors → 6 URLs →
-4 hosts**, and **S181**/**D577** ruled the ceiling on **hosts** (limit **6**). Both instruments are reading the
-same bytes; only one of them is the rule.
+**b. The outbound ceiling had two denominators, and they disagreed.** @measured 2026-12-07,
+`node design/link-ceiling.mjs` reported `/dates` at **8 anchors outside the footer (6 distinct URLs)** and
+printed `OVER the limit`, while `npm run check:rsvp-page` reported the same page **ok**: **8 anchors → 6 URLs →
+4 hosts**, and **S181**/**D577** ruled the ceiling on **hosts** (limit **6**). Both instruments were reading the
+same bytes; only one of them was the rule. **Resolved the same round:** the operator ruled **hosts** (**S199**,
+**D594**), the probe now verdicts on hosts and prints anchors and URLs as context, and the re-taken ceiling is
+**5 destinations on `/` of 6 served pages** with `/dates` at **4 hosts** — nothing over **6** @measured 2026-12-07
+by `node design/link-ceiling.mjs` and `npm run check:rsvp-page`.
 
 **c. (Recorded, not new.) Two horizon leaves still ship unpainted.** `horizon-euclid1903.-C5zpbMq.png`
 (**234,773** raw / **234,790** gzip) and `horizon-radio1922.DF1DcIHr.png` (**305,489** / **305,053**) —
@@ -117,7 +120,12 @@ Four probes were wrong before they were right, and each fix is in this round's c
    (exit 1, with the command to run) rather than printing a number for an artifact it cannot see — the
    **S192**/**D587** rule, applied to a probe.
 
-## 5. What the operator owes, ranked
+## 5. What the operator owed, ranked — and what they ruled
+
+Four asks in §3 and §Parked needed a decision this seat is not allowed to make. The operator answered all four
+on 2026-12-07; each answer is recorded with the ruling that made it, and the parked rows in `PLAN.md` §Parked
+now carry the ruling and the trigger that would re-open it. The recommendations below are kept as written, so a
+reader can see what the letter asked before it was answered.
 
 **1. Which denominator the ceiling is counted on.** (a) hosts, as shipped; (b) anchors, which would make
 `/dates` over the limit today. **Recommendation: hosts** — a calendar page's outbound count is proportional to
@@ -126,6 +134,11 @@ the number of dates it prints, so an anchor ceiling turns the site working into 
 already agree; no code moves. Con: two instruments print two words for one rule, which is a trap for the next
 session. Access: none — it is a ruling. Measurement that would change the ranking: a route whose host count
 stays under 6 while its anchor count crosses the fold budget.
+
+**Ruled: hosts** (**S199**, **D594**). The rule was already the gate's; the change is to the instrument that
+disagreed with it. `design/link-ceiling.mjs` now reads hosts with the gate's own `hostOf()` and prints the
+anchor and URL counts as context only — re-taken @measured 2026-12-07: **ceiling 5 destinations on `/` of 6
+served pages**, `/dates` **4 hosts** from **8 anchors / 6 URLs**, nothing over **6**.
 
 **2. Whether the template comments ship.** (a) leave them; (b) strip them post-build; (c) shorten the
 longest ones. **Recommendation: (a) for now, and park (b) with the instrument it needs.** Pro of (a): the
@@ -136,13 +149,32 @@ Access: `astro.config.mjs` or a post-build step, no new binding. Measurement tha
 run the whole `verify` set against a comment-stripped fixture and diff the findings — that probe does not
 exist yet, and it is the trigger the parked row names.
 
+**Ruled: leave them; the strip stays parked with that instrument as its trigger** (**S200**, **D595**). The
+trigger is now written as a command-shaped thing rather than a phrase: a probe that runs **every step of
+`verify`** against a comment-stripped fixture and prints the findings per step, admitting the strip only when
+no step's verdict changes. `node .agents/skills/add-a-gate/scripts/gate-skeleton.mjs --audit` lists no such
+step @measured 2026-12-07, so the byte count stays in the row and the strip does not happen.
+
 **3. Whether the remembered-platform line ships.** It costs **24px per printed card** and the fold reserve can
 pay for one line on `/`. **Recommendation: no, until a visitor reports picking the wrong platform** — the row's
 original trigger — because the line is copy about a mechanism only a returning visitor with a saved platform
 can use, and `/dates` has no fold reserve left to give it twice.
 
+**Ruled: no** (**S201**, **D596**). MS79 already put the same fact where a first-time reader meets it — the exit
+label names the platform (**S195**, **D590**) — for zero extra height, and the copy contract is written for one
+reader per page (**D449**). The row's original trigger, a visitor reporting the wrong platform, is the only
+thing that can now un-park it.
+
 **4. The date chip.** Parked; the trigger cannot fire on the current labels. Recommendation: leave it parked
-and re-run `node design/nav-fit.mjs --no-build` the day any nav label changes.
+and re-run `node design/nav-fit.mjs --no-build` the day any nav label changes. **Ruled: stays parked** — no
+label in the current inventory frees the **54px** the trigger needs (**17px** is the best @measured 2026-12-07).
+
+**5. The cost baseline.** The rig's own guard refuses a freeze taken from a run that starts above **6/16cpu**
+(**D443**), and every run this round started above it (`verify` **8.9 → 8.8**, `verify:rig` **8.8 → 9.3**,
+`verify:browser` **6.9 → 9.6** @measured 2026-12-07 from `.design/tmp-gate-logs/<set>/manifest.txt`).
+**Ruled: wait for a quiet run rather than `--force`** — the baseline stays at the **2026-12-06** deploy/browser
+freeze and the **2026-12-07** rig freeze, and a `+25%`–`+34%` raw reading on a green set is a stale baseline, not
+a regression; read the free-CPU normalisation the guard prints before calling it one.
 
 ## 6. Re-run everything
 
@@ -160,3 +192,12 @@ node design/platform-mark-cost.mjs --sweep-only
 
 Every figure above names its probe and its date, which is the point of **S198**: the next session re-runs the
 command and finds out whether the number is still true, instead of trusting this file.
+
+**One correction to this letter, made in the same round it was written.** Rule 13's cost-verb filter was
+asserted in its code comment and never tested. Copying the gate with `COST_CLAIM` replaced by `/./` produces
+**0** rule-13 findings on the shipped table, the same as the shipped detector @measured 2026-12-07, so no
+planting on the live artifact proved the verb half does anything; raising `MAX_PRICE_AGE_DAYS` from 60 to 150
+does make a planted 90-day stamp go undetected, which proves the age half is load-bearing. The selftest now
+plants a design constant with a probe name and a fresh stamp into a live parked row and requires the detector
+**not** to flag it: **24 plantings detected, 1 negative control held** @measured 2026-12-07 by
+`npm run check:plan:selftest` (**S202**, **D597**).

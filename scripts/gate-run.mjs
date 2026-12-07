@@ -101,7 +101,7 @@ const DEPLOY = [
   // files claiming "what is next" drift, and the drift is invisible in a table cell (S015). Reads prose, so
   // it runs before build; the selftest plants each defect class and requires a named failure.
   { name: 'check:plan', desc: 'the plan, its tracked projection and NEXT.md agree; every milestone has an exit gate' },
-  { name: 'check:plan:selftest', desc: 'the plan gate can still fail (21 plantings @measured 2026-11-23, 11 of them runnable in a CI clone with no .notes/)' },
+  { name: 'check:plan:selftest', desc: 'the plan gate can still fail (24 plantings, each required to produce a named failure, plus 1 negative control the detector must NOT flag - a px constant with no cost verb - and the unmutated plan as clean control; 11 of the plantings are runnable in a CI clone with no .notes/) @measured 2026-12-07 by `node scripts/check-plan.mjs --selftest` (24 plantings all detected, 1 control held, 0 wrong)' },
   { name: 'check:decisions', desc: 'the tracked decision index matches the log, and no D-id citation dangles' },
   { name: 'check:figures', desc: 'a measured number in DESIGN.md carries a date, and that date is not stale' },
   // Tracked prose is a contract, and a markdown table row with the wrong cell count still renders: the extra or
@@ -551,6 +551,15 @@ const DEPLOY = [
 // @measured 2026-11-13 by this gate: 3.2s gate, 3.8s selftest, inside the rig set.
 const RIG = [
   { name: 'check:lsp', desc: 'the LSP config registers astro-ls for .astro, sets its tsdk, keeps format/autofix off, and the server answers a real handshake' },
+  // S202/D597: a gate whose class filter never fires is an assertion, not a detector. This mutates ONE
+  // constant of `check:plan` rule 13 at a time and requires the plan gate's own selftest to go red with the
+  // failure named AND the miss count that constant alone causes (a red run for another reason is not
+  // evidence). Rig code, not shipped bytes, so it rides in the rig set (S028, D291). Cost @measured
+  // 2026-12-07 by `npm run check:plan:mutation` (Linux native, Node 24.22.1): 5 `check:plan --selftest` runs
+  // (1 control + 4 mutations), 5.92s; the selftest adds one more run. The runner prints its own seconds on
+  // every run (D503).
+  { name: 'check:plan:mutation', desc: "rule 13's class filter, its probe requirement, its @measured requirement and its 60-day bar are each load-bearing: 4 mutations of one constant each, every one required to produce a NAMED selftest failure AND the miss count that constant alone causes, with the unmutated gate as clean control (S202, D597)" },
+  { name: 'check:plan:mutation:selftest', desc: "the mutation probe can still fail: it plants its own two blind spots - a rule-13 audit neutered so every mutation 'works', and a mutation anchor that no longer exists so the replace is a no-op - and requires the probe to report both (S202, D597)" },
   { name: 'check:lsp:selftest', desc: 'the LSP config gate can still fail (9 plantings: 7 config, 2 spawn)' },
   { name: 'cost:selftest', desc: 'the cost guard can still fail (12 planted baseline/load combinations, each with the verdict it must produce)' },
   // MS48 (S126, D509), the operator's ruling of 2026-11-28: the browser set stays out of CI, so the part of

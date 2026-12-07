@@ -134,6 +134,8 @@
     "check:indexable:selftest": "node scripts/check-indexable.mjs --selftest",
     "check:plan": "node scripts/check-plan.mjs",
     "check:plan:selftest": "node scripts/check-plan.mjs --selftest",
+    "check:plan:mutation": "node design/plan-gate-mutation.mjs",
+    "check:plan:mutation:selftest": "node design/plan-gate-mutation.mjs --selftest",
     "decisions:index": "node scripts/decision-index.mjs",
     "check:decisions": "node scripts/decision-index.mjs --check",
     "check:surface-options": "node scripts/check-surface-options.mjs",

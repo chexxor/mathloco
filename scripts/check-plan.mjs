@@ -369,6 +369,24 @@ function selftest(base) {
       return { plan: plan + '\n' + m[0].trim() + '\n' };
     }, ['defined twice', 'document is pasted twice'], false],
   ];
+  // NEGATIVE CONTROLS (G6 review, 2026-12-07, ruling S202). A detector that flags everything is a detector
+  // the next session silences, so rule 13's discriminator has to be a tested property, not an assumption.
+  // Rule 13 reads a row as a price only when it states a unit AND a cost verb: a design constant stated as a
+  // rule ("the border adds 2px") is not a price, and the verb is the only thing keeping it out of the class.
+  // The control plants exactly that - a px figure with no probe and no stamp - and the detector must ignore
+  // it. `node design/plan-gate-mutation.mjs` runs the same planting through a detector with COST_CLAIM
+  // removed and requires it to be FLAGGED, which is what makes this control prove the filter rather than a
+  // case that happens to pass.
+  const controls = [
+    ['a design constant with a px value, no probe and no date: rule 13 must stay silent', () => {
+      const live = parkedRows(plan).map((c) => ({ cells: c, row: c.join(' | ') }))
+        .find((r) => r.cells.length >= 2 && r.cells[1] && r.cells[0].length > 10
+          && !PRICE_UNIT.test(r.row) && !COST_CLAIM.test(r.row)
+          && !PROBE.test(r.row) && !/@measured \d{4}-\d{2}-\d{2}/.test(r.row));
+      if (!live) throw new Error('no parked row is free of both a unit and a cost verb - nothing to plant a constant into');
+      return { plan: plan.replace('| ' + live.row + ' |', '| ' + live.row + ' the card border adds 2px |') };
+    }],
+  ];
   const control = audit(plan, proj, next, cites);
   if (control.problems.length) {
     console.log('check:plan:selftest FAIL - control: the real plan is already red, so a planted failure proves nothing:');
@@ -393,9 +411,20 @@ function selftest(base) {
     if (hit) console.log(`  selftest ok   - ${name}${clone ? ' [clone mode]' : ''}: caught "${hit.slice(0, 92)}"`);
     else { bad++; console.log(`  selftest FAIL - ${name}: planted a defect the gate did not see (${problems.length} problems reported)`); }
   }
+  let held = 0;
+  for (const [name, mutate] of controls) {
+    const p = { plan, proj, next, cites };
+    let delta;
+    try { delta = mutate(); } catch (e) { bad++; console.log(`  selftest FAIL - ${name}: nothing to plant into (${e.message})`); continue; }
+    if (Object.entries(delta).every(([k, v]) => v === p[k])) { bad++; console.log(`  selftest FAIL - ${name}: the mutation is a no-op, so it proves nothing`); continue; }
+    Object.assign(p, delta);
+    const hit = audit(p.plan, p.proj, p.next, p.cites).problems.find((x) => /rule 13/i.test(x));
+    if (hit) { bad++; console.log(`  selftest FAIL - ${name}: the detector priced a design constant as an ask ("${hit.slice(0, 92)}")`); }
+    else { held++; console.log(`  selftest ok   - control: ${name}: not flagged - rule 13 prices asks, not constants`); }
+  }
   if (!inClone && skipped) { console.log('check:plan:selftest FAIL - ' + skipped + ' plantings were skipped outside a clone: a skipped planting proves nothing'); return 1; }
   if (inClone && plantings.length - skipped < 8) { console.log('check:plan:selftest FAIL - fewer than 8 clone-mode plantings: the projection is audited with no detector'); return 1; }
-  console.log(`check:plan:selftest - ${plantings.length - skipped} plantings${inClone ? ' [clone mode: ' + skipped + ' plan-side classes skipped, no ' + PLAN + ' in a clone; every projection-side class planted]' : ''}, ${bad ? bad + ' undetected' : 'all detected'}; control clean (${(inClone ? milestoneRows(proj) : milestoneRows(plan)).length} milestones).`);
+  console.log(`check:plan:selftest - ${plantings.length - skipped} plantings${inClone ? ' [clone mode: ' + skipped + ' plan-side classes skipped, no ' + PLAN + ' in a clone; every projection-side class planted]' : ''}, ${bad ? bad + ' undetected' : 'all detected'}; ${held} negative control(s) held (a px constant with no cost verb is not a price); control clean (${(inClone ? milestoneRows(proj) : milestoneRows(plan)).length} milestones).`);
   return bad ? 1 : 0;
 }
 const args = process.argv.slice(2);
