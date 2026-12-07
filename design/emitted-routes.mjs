@@ -28,7 +28,7 @@ import { execFileSync } from 'node:child_process';
 // - deliberately OUTSIDE the artifact, because @astrojs/cloudflare's handler matches a static asset before
 // Astro renders (fetch.js:61 @verified 2026-11-29 against the installed 14.x), so a rendered copy inside
 // dist/client would be served as a file and the photograph would wear a mask (D245).
-const SNAPSHOT_DIR = resolve('.design/rendered');
+export const SNAPSHOT_DIR = resolve('.design/rendered');
 
 /** The stamp of the artifact itself.
  *
@@ -109,7 +109,7 @@ export const emittedRoutes = (distDir = resolve('dist/client')) => {
  * five is a gate that passes by not looking (@measured 2026-11-29: `node scripts/check-freshness.mjs`
  * 5 pages vs `node scripts/check-provenance.mjs` 6 built pages). A route is a file: `check-content.mjs`
  * says so in its own comment, and this is the one place that says it for everyone. */
-export const pageFile = (route, distDir = resolve('dist/client')) => {
+export const pageFile = (route, distDir = resolve('dist/client'), out = SNAPSHOT_DIR) => {
   const bare = route.replace(/^\//, '');
   const candidates = route === '/'
     ? [resolve(distDir, 'index.html')]
@@ -117,7 +117,7 @@ export const pageFile = (route, distDir = resolve('dist/client')) => {
   for (const c of candidates) if (existsSync(c)) return c;
   // Not emitted -> the render snapshot, but only if it was rendered from THIS artifact.
   // A snapshot older than the build is a second calendar the gates audit and the Worker never serves.
-  return renderedPage(route, distDir);
+  return renderedPage(route, distDir, out);
 };
 
 /** The file a snapshot wrote for a route the build did not emit, or null.
@@ -142,10 +142,10 @@ export const snapshotManifest = (out = SNAPSHOT_DIR) => {
 /** Every route the site serves from this artifact: emitted files plus routes the build left to the Worker.
  *  `emittedRoutes` keeps its name for its callers; this is the list a probe should walk when its question
  *  is "every page a visitor can reach". */
-export const servedRoutes = (distDir = resolve('dist/client')) => {
-  const list = manifestPageRoutes(resolve('dist/server/entry.mjs')).map((r) => r.route);
+export const servedRoutes = (distDir = resolve('dist/client'), out = SNAPSHOT_DIR, serverEntry = resolve(join(dirname(distDir), 'server', 'entry.mjs'))) => {
+  const list = manifestPageRoutes(serverEntry).map((r) => r.route);
   for (const r of emittedRoutes(distDir)) if (!list.includes(r)) list.push(r);
-  const snap = snapshotManifest();
+  const snap = snapshotManifest(out);
   if (snap && snap.artifactStamp >= artifactStamp(distDir)) {
     for (const r of snap.routes ?? []) {
       if (!r.route || r.status !== 200) continue;

@@ -51,8 +51,9 @@
 //                             build time and outlives the day it describes
 //   nav-chip-name-role        the chip's accessible name calls a meeting that is today or over "next meeting"
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { servedRoutes, pageFile, snapshotManifest, manifestPageRoutes } from '../design/emitted-routes.mjs';
-import { resolve } from 'node:path';
+import { servedRoutes, pageFile, snapshotManifest, manifestPageRoutes, SNAPSHOT_DIR } from '../design/emitted-routes.mjs';
+import { resolve, join } from 'node:path';
+import { artifactStamp } from '../design/emitted-routes.mjs';
 // MS77 (S193, D588): the gate and the component import the SAME relation and the SAME zone, so the word a card
 // prints and the word a gate expects are computed by one function rather than two (D264).
 import { timeRelation, relativeWord, zoneWall } from '../src/lib/event-window.mjs';
@@ -82,6 +83,46 @@ export const RULED = new Map([
   ['/past', "D374 — the page of record for dates that have **finished** (round-5 read Batch D half 2, q24 'Can I look for a specific past meetup?', which was UNANSWERED on every surface the probe read). It is the other half of one calendar: `pastWindow` in src/lib/event-window.mjs keeps a row whose day has finished and that was not announced cancelled, so the cancellations D72 keeps in the data are not painted as meetings that happened. What owns that decision is `scripts/check-rsvp-page.mjs`'s rule 10, which reads the built bytes and refuses a date no row of data/events.json carries, a date still to come, and a cancelled one. Its entry here landed in the SAME commit that emitted the page: a RULED route the build does not emit is `dated-surface-missing`, and the day this page starts listing a date, that date needs a `data-date` handle like every other painted one (D173)."],
   ['/', "D340 — one computed next meeting in the home hero, from the same scheduleWindow(upcoming(), todayIn()) call the nav chip makes (round-4 §5, D-A). This reverses D306's blanket \"`/schedule` is the only surface that prints dates\": D306 removed a band that DUPLICATED the page of record's five dates; this is one date, stated as the answer to \"when is the next meeting?\", and gated against the page of record by `next-meeting-mismatch` so it cannot drift into a second calendar. (`/schedule` in that quote is the route as ruled on 2026-11-14; it is `/dates` now — D373.)"],
 ]);
+
+/** ---------- the instrument's own denominator ---------- */
+/** Every served route, with its HTML, plus the routes this gate could not read.
+ *
+ * `/` and `/dates` are Worker-rendered (ADR-0012, **D512**), so the only HTML for them is the render snapshot.
+ * When that snapshot is missing or stamped older than the build, `pageFile()` returns null for exactly those two
+ * routes: the ruled pages vanish and every other page's nav chip reads as a date with no calendar behind it, so a
+ * clean artifact reports six findings (@measured 2026-12-07 by `node scripts/check-dated-surfaces.mjs --selftest`
+ * on a tree whose `dist/server/entry.mjs` had been touched after the snapshot was written). A gate that audits six
+ * routes and reads four passes by not looking — the same class `check:freshness`'s 5-vs-6-pages reading found
+ * (D118, **D586**). So the instrument prints the denominator it searched and refuses a short one instead of
+ * printing a verdict. */
+const artifactRead = (distDir = DIST, serverEntry = resolve(join(distDir, '..', 'server', 'entry.mjs')), out = SNAPSHOT_DIR) => {
+  const pages = [];
+  const unreadable = [];
+  for (const route of servedRoutes(distDir, out, serverEntry)) {
+    const f = pageFile(route, distDir, out);
+    if (f && statSync(f).isFile()) pages.push({ route, html: readFileSync(f, 'utf8') });
+    else unreadable.push(route);
+  }
+  const man = snapshotManifest(out);
+  return {
+    pages,
+    unreadable,
+    baked: manifestPageRoutes(serverEntry).filter((r) => r.prerender).map((r) => r.route),
+    clock: man?.renderClock,
+    snapshot: man,
+  };
+};
+
+/** null when every served route has bytes to audit; otherwise the reason the gate must stop rather than judge. */
+const artifactBlocker = (read) => {
+  if (!read.unreadable.length) return null;
+  const ruledMissing = [...RULED.keys()].filter((r) => read.unreadable.includes(r));
+  const snap = read.snapshot;
+  const why = !snap
+    ? `no render snapshot in ${SNAPSHOT_DIR}`
+    : `the snapshot in ${SNAPSHOT_DIR} is stamped ${new Date(snap.artifactStamp).toISOString()} and the artifact's own entry is stamped ${new Date(artifactStamp(DIST)).toISOString()} — a snapshot older than the build is a page set the Worker never serves`;
+  return `${read.unreadable.length} served route(s) have no readable HTML (${read.unreadable.join(', ')}) because ${why}. ${ruledMissing.length ? `The ruled routes ${ruledMissing.join(', ')} are Worker-rendered (ADR-0012), so their only HTML is that snapshot. ` : ''}Run \`npm run build && npm run render:snapshot\` before this gate; a short denominator is not a clean artifact, it is a blind spot (S203, D598).`;
+};
 
 /** A month-and-day a visitor could read, with no year attached. The year is the discriminator: "Nov 21" is a
  *  date on a schedule, "Nov 13, 2026" is a stamp about a source (see the note at the top). */
@@ -432,6 +473,40 @@ if (selftest) {
   const recordOf = () => [{ route: '/dates', html: page(`<ul>${rowCard('2026-12-05', HOUR, 'Earlier today')}${rowCard('2026-12-09', HOUR9)}</ul>`) }];
   const home = page('<p class="italic">Nov 21</p><div data-date="2026-11-21">MPLS Math Club Social</div>');
   const schedule = page('<ul><li data-date="2026-11-21">Saturday, Nov 21 — MPLS Math Club Social</li></ul>');
+  // The denominator guard, planted rather than asserted (S203, D598). `/` and `/dates` are Worker-rendered
+  // (ADR-0012), so their only HTML is the render snapshot; when that snapshot is missing or stamped older than
+  // the build, the two ruled routes disappear and every other page's nav chip reads as a date with no calendar
+  // behind it. A fixture dist whose manifest names both routes proves both halves: with no snapshot the
+  // instrument must REFUSE and name the routes; with a snapshot stamped from its own entry it must read clean.
+  const plantArtifact = (stampDelta) => {
+    const ad = resolve(FIX, 'artifact');
+    const entry = resolve(ad, 'server', 'entry.mjs');
+    mkdirSync(resolve(ad, 'client', 'chat'), { recursive: true });
+    mkdirSync(resolve(ad, 'server'), { recursive: true });
+    mkdirSync(resolve(ad, 'snap'), { recursive: true });
+    writeFileSync(entry, 'const manifest = deserializeManifest({"routes":[{"route":"/","type":"page","prerender":false},{"route":"/dates","type":"page","prerender":false},{"route":"/chat","type":"page"}]});');
+    writeFileSync(resolve(ad, 'client', 'chat', 'index.html'), page('<p>What people said this week</p>'));
+    if (stampDelta !== null) {
+      writeFileSync(resolve(ad, 'snap', 'manifest.json'), JSON.stringify({
+        renderClock: '2026-12-07T12:00:00Z',
+        artifactStamp: statSync(entry).mtimeMs + stampDelta,
+        routes: [{ route: '/', status: 200 }, { route: '/dates', status: 200 }],
+      }));
+      writeFileSync(resolve(ad, 'snap', 'index.html'), page('<div data-surface="next-meeting" data-date="2026-12-09"><p><time datetime="2026-12-09">Next meeting: Wednesday, Dec 9</time></p></div>'));
+      writeFileSync(resolve(ad, 'snap', 'dates.html'), schedule);
+    }
+    return artifactRead(resolve(ad, 'client'), entry, resolve(ad, 'snap'));
+  };
+  const art = artifactRead();
+  const artBlock = artifactBlocker(art);
+  const gNoSnap = plantArtifact(null);
+  const gStale = plantArtifact(-60000);   // the snapshot predates the build: the exact condition that made this
+  const gFresh = plantArtifact(0);        // gate cry "ruled route missing" about a clean artifact (S203, D598)
+  const gBlock = artifactBlocker(gNoSnap);
+  const staleBlock = artifactBlocker(gStale);
+  const guardRefuse = !!gBlock && gNoSnap.unreadable.join(',') === '/,/dates' && /render snapshot/.test(gBlock);
+  const guardStale = !!staleBlock && gStale.unreadable.join(',') === '/,/dates' && /older than the build/.test(staleBlock);
+  const guardFresh = !artifactBlocker(gFresh) && gFresh.pages.length === 3 && gFresh.clock === '2026-12-07T12:00:00Z';
   const cases = [
     { name: 'clean control: the page of record prints dates with handles', pages: [{ route: '/', html: page('<p>See the schedule</p>') }, { route: '/dates', html: schedule }, { route: '/join', html: page('<p>Ways in</p>') }], want: [] },
     { name: 'a page that is not ruled starts printing a date', pages: [{ route: '/', html: page('<p>See the schedule</p>') }, { route: '/dates', html: schedule }, { route: '/chat', html: page('<p>Come on Nov 21</p><div data-date="2026-11-21"></div>') }], want: ['dated-surface-unruled'] },
@@ -491,8 +566,9 @@ if (selftest) {
     { name: 'clean control: the empty window with no card and no chip', clock: { instant: '2027-01-01T17:00:00Z' }, pages: [{ route: '/', html: page('<div data-surface="no-next-meeting"><p>The club keeps its dates in its own groups.</p></div>') }, { route: '/dates', html: page('<p>The club keeps its dates in its own groups.</p>') }], want: [] },
     { name: 'a chip naming a date the record does not print at all (nav-date-mismatch)', clock: afterEnd, pages: [{ route: '/join', html: page(chip('2026-12-12', '12 Dec')) }, ...recordOf()], want: ['nav-date-mismatch'] },
     { name: "clean control: a chip naming a later date while today's finished row is still on the page", clock: afterEnd, pages: [{ route: '/dates', html: page(chip('2026-12-09', '9 Dec') + `<ul>${rowCard('2026-12-05', HOUR, 'Earlier today')}${rowCard('2026-12-09', HOUR9)}</ul>`) }], want: [] },
-    // The shipped artifact, as it stands, is the control that proves the new rules are not always red.
-    { name: 'clean control: the shipped artifact with its own render clock', ruled: RULED, clock: { instant: snapshotManifest()?.renderClock }, baked: manifestPageRoutes(resolve('dist/server/entry.mjs')).filter((r) => r.prerender).map((r) => r.route), pages: servedRoutes(resolve('dist/client')).map((route) => { const f = pageFile(route, resolve('dist/client')); return f && existsSync(f) ? { route, html: readFileSync(f, 'utf8') } : null; }).filter(Boolean), want: [] },
+    // The shipped artifact, as it stands, is the control that proves the new rules are not always red — and it
+    // is read through the SAME helper the real run uses, so a short denominator cannot hide here (S203, D598).
+    ...(artBlock ? [] : [{ name: 'clean control: the shipped artifact with its own render clock', ruled: RULED, clock: { instant: art.clock }, baked: art.baked, pages: art.pages, want: [] }]),
   ];
   let bad = 0;
   for (const c of cases) {
@@ -512,9 +588,20 @@ if (selftest) {
   const walkOk = routes.join(',') === '/,/dates';
   console.log(`${walkOk ? 'ok   walked' : 'FAIL walked'}  the route walker reads index.html as "/" and a directory as its route   ${routes.join(',')}`);
   if (!walkOk) bad++;
+  console.log(`${guardRefuse ? 'ok   guard' : 'FAIL guard'}  a served route with no file and no snapshot is refused by name, not judged   ${guardRefuse ? 'refused: ' + gNoSnap.unreadable.join(', ') : gBlock ? 'refused the wrong routes' : 'no refusal at all'}`);
+  console.log(`${guardStale ? 'ok   guard' : 'FAIL guard'}  a snapshot stamped older than the build is refused by the same denominator   ${guardStale ? 'refused: ' + gStale.unreadable.join(', ') : staleBlock ? 'refused the wrong routes' : 'no refusal at all'}`);
+  console.log(`${guardFresh ? 'ok   guard' : 'FAIL guard'}  the same fixture with a snapshot stamped from its own entry reads clean   ${gFresh.pages.length} page(s), ${artifactBlocker(gFresh) ? 'refused' : 'audited'}`);
+  if (!guardRefuse || !guardStale || !guardFresh) bad++;
   rmSync(FIX, { recursive: true, force: true });
-  console.log(`\ncheck:dated-surfaces selftest — ${cases.length + 1} cases, ${bad} wrong`);
-  process.exit(bad ? 1 : 0);
+  console.log(`\ncheck:dated-surfaces selftest — ${cases.length + 4} cases, ${bad} wrong`);
+  if (bad) process.exit(1);
+  // The artifact control could not run: that is the instrument being blind, not the site being wrong, and it
+  // must not read as a green run (S203, D598).
+  if (artBlock) {
+    console.error(`\ncheck:dated-surfaces selftest: ${artBlock}`);
+    process.exit(2);
+  }
+  process.exit(0);
 }
 
 // ------------------------------------------------------------------ the real run
@@ -525,18 +612,18 @@ if (!existsSync(DIST)) {
 }
 // MS77 (S193, D588): the clock the artifact was rendered with, and which routes were baked. The gate never
 // uses its own wall clock: "Today" is a claim about the render, and the render's instant is in the manifest.
-const manifest = snapshotManifest();
-const wall = manifest?.renderClock ? zoneWall(new Date(manifest.renderClock), clubZone()) : null;
-const baked = manifestPageRoutes(resolve('dist/server/entry.mjs')).filter((r) => r.prerender).map((r) => r.route);
-// ADR-0012 (D512): `/` and `/dates` are server-rendered, so walking dist/client finds neither; servedRoutes
-// unions the emitted routes with the render snapshot, and pageFile resolves either to a real file.
-const pages = [];
-for (const route of servedRoutes(DIST)) {
-  const file = pageFile(route, DIST);
-  if (file && statSync(file).isFile()) pages.push({ route, html: readFileSync(file, 'utf8') });
+// ADR-0012 (D512): `/` and `/dates` are server-rendered, so walking dist/client finds neither; artifactRead()
+// unions the emitted routes with the render snapshot through pageFile(), prints the denominator it searched and
+// REFUSES a short one rather than judging a page set it cannot see (S203, D598).
+const read = artifactRead(DIST);
+const block = artifactBlocker(read);
+if (block) {
+  console.error(`check:dated-surfaces: ${block}`);
+  process.exit(2);
 }
-const { fails, dated } = datedSurfaceFindings(pages, RULED, { instant: manifest?.renderClock, baked });
-console.log(`check:dated-surfaces — ${pages.length} built page(s), ${dated.length} printing a date${wall ? `, judged against the render clock ${wall} (Central)` : ', clock rules silent: no render snapshot to take the clock from'}`);
+const wall = read.clock ? zoneWall(new Date(read.clock), clubZone()) : null;
+const { fails, dated } = datedSurfaceFindings(read.pages, RULED, { instant: read.clock, baked: read.baked });
+console.log(`check:dated-surfaces — ${read.pages.length} served page(s) read (${read.pages.map((p) => p.route).join(', ')}), ${dated.length} printing a date${wall ? `, judged against the render clock ${wall} (Central)` : ', clock rules silent: no render snapshot to take the clock from'}`);
 for (const d of dated) console.log(`  ${d.route.padEnd(12)} ${d.sample}${RULED.has(d.route) ? `   (${RULED.get(d.route)})` : ''}`);
 for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
 console.log(fails.length ? `\n${fails.length} finding(s).` : `\nDates are printed only where a ruling put them: ${[...RULED.keys()].join(', ')}.`);
