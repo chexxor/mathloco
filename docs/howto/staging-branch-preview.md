@@ -114,7 +114,9 @@ Pages form and does nothing for this Worker (`deploy-and-secrets.md`).
    that exact tip under Node 22.23.4 (the version CI pins, `~/.nvm/versions/node/v22.23.4`):
    **34 ok / 4 failed**, all four failures clone-mode artifacts, none of them product defects —
    `check:design` (it calls gitignored `.design/` scratch that a clone has not created yet),
-   `check:plan:selftest` (15 of its 18 plantings need `.notes/PLAN.md`, which a clone does not have),
+   `check:plan:selftest` (15 of its 18 plantings need `.notes/PLAN.md`, which a clone does not have — the gate
+   now carries **27** plantings, **11** of them runnable in a clone @measured 2026-12-07 by
+   `node scripts/check-plan.mjs --selftest`),
    `check:ics` (it audits `dist/client/events.ics` but sits **before** `build` in the DEPLOY set with no
    `needs: ['build']`), and `check:rsvp-promise:selftest` (2 plantings cannot be applied without
    `.notes/PLAN.md`). So "staging is green" locally and red in CI, and any clean-checkout path to

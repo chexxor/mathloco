@@ -13,7 +13,9 @@ and a stamp older than **60 days** — the same bar `check:figures` applies to m
 fails the row. Three plantings take a row that already satisfies the rule and strip one half of its provenance
 (probe removed, date removed, date moved 90 days back), so a green run proves the detector read a live row
 rather than a literal it was handed (**D268**). @measured 2026-12-07 by `npm run check:plan:selftest`:
-**24 plantings, all detected; control clean (79 milestones)**. Reasoning in **D593**, ruling **S198**.
+**27 plantings, all detected; 2 negative controls held; control clean (79 milestones)** @measured 2026-12-07.
+Three of those plantings arrived later the same day with rule **14** (**S206**, **D601**); the rule-13 count
+this letter introduced is **24**. Reasoning in **D593**, ruling **S198**.
 
 Nothing here ships a page, a route, a sentence or a byte. Nothing was pushed, merged or deployed (**D42**, **D124**).
 
@@ -199,5 +201,6 @@ asserted in its code comment and never tested. Copying the gate with `COST_CLAIM
 planting on the live artifact proved the verb half does anything; raising `MAX_PRICE_AGE_DAYS` from 60 to 150
 does make a planted 90-day stamp go undetected, which proves the age half is load-bearing. The selftest now
 plants a design constant with a probe name and a fresh stamp into a live parked row and requires the detector
-**not** to flag it: **24 plantings detected, 1 negative control held** @measured 2026-12-07 by
-`npm run check:plan:selftest` (**S202**, **D597**).
+**not** to flag it: **27 plantings detected, 2 negative controls held** @measured 2026-12-07 by
+`npm run check:plan:selftest` (**S202**, **D597**) — the second control belongs to rule **14**, which reads only
+the gate row's artifact column and must stay silent for a path written in its description column (**S206**).

@@ -113,7 +113,7 @@ const PENDING = [
   [/(NNNN|round-N\.|00[0-9]{2}$|-0009$)/, 'a skill template or shorthand for a set of records, not one path'],
   [/^\.design\//, "scratch by rule (design/README.md): `.design/` is gitignored, so a fresh clone - CI, or a first checkout - cannot have it. A literal here names a file a probe writes when it runs, not a tracked artifact"],
   [/^src\/content\.local$/, 'a gitignored directory that exists only while a REVIEW build is planted: scripts/review-render.mjs creates and removes it, and src/lib/content.ts globs the directory (never a filename) precisely because it may not exist'],
-  [/^docs\/(threat-model\.md|fixtures)/, 'the stage gates named by .notes/PLAN.md (G3, G5): the plan names the file that must exist before the stage is entered, and it is written by the milestone that owns the gate. Citing it before it exists is the fence, not a broken link - the rule is that no token and no live write lands before it. Narrowed 2026-11-19 (MS40 P1, D452): `docs/spec/source-contract.md` (G2) and `docs/adr/0001-*` (G4) are DELIVERED, so exempting them was a dead exemption waiting to rot (D268) - a literal naming them now has to resolve'],
+  [/^docs\/fixtures/, 'the §Gates row for **G5** named this directory for six weeks and it has never existed in the tree @measured 2026-12-07; the harness `verify` actually runs is `data/fixtures/` + `scripts/check-handoff.mjs`, and the dated records that name the wrong home are the finding, not a live pointer (S206, D601). G3 half retired 2026-12-07: `docs/threat-model.md` now exists, so an exemption for it could never fire (D268)'],
   // The two check-rsvp scripts and SignUpLinks.astro were listed here while MS12 was still unwritten.
   // They exist now, so an exemption would be a dead exemption: an entry that can never fire is how this
   // list rots (D268).
@@ -125,6 +125,7 @@ const PENDING = [
   // here, which is the friction that keeps the list from becoming a shrug.
   [/^design\/roundX\.mjs$/, 'in-memory selftest fixture in scripts/check-probe-paths.mjs (D496): the synthetic spawner the detector is planted in; the verdict is pure, so the fixture never lands on disk'],
   [/^design\/old\/[A-Za-z0-9._-]+\.mjs$/, 'in-memory selftest fixture in scripts/check-probe-paths.mjs (D496): the qualified-but-wrong-directory planting - a planting that resolves would prove nothing'],
+  [/^docs\/gate-artifact-nobody-wrote\.md$/, 'in-memory selftest fixture in scripts/check-plan.mjs (S206, D601): rule 14 plants a gate artifact that must NOT exist - a planted path that resolved would prove nothing. Same class as the check-probe-paths fixtures above (D496), and the reason this entry is named rather than generalised'],
 ];
 const pending = (p) => PENDING.find(([re]) => re.test(p));
 

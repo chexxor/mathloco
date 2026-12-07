@@ -39,6 +39,10 @@
 //     prose. This rule ran in prose for six weeks before it ran as code: MS28 found four parked rows
 //     whose figures were older than the artifact they describe, and one probe whose handle had been
 //     deleted under MS78, which made its numbers unreadable rather than merely old.
+//  14. a gate row whose named artifact does not exist -> MS07/S206: the gate table's whole point is "a
+//     stage is entered when the file proving it exists", and until this rule the table was never read.
+//     G3 named docs/threat-model.md, which was not in the tree at all @measured 2026-12-07, and G5 named
+//     docs/fixtures/ while the harness `verify` actually runs is data/fixtures/ + scripts/check-handoff.mjs.
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -117,6 +121,54 @@ const duplicateRulings = (plan) => {
     .map(([id, n]) => `S${String(id).padStart(3, '0')} is defined ${n === 2 ? 'twice' : n + ' times'} in ${PLAN} §Rulings - ids are append-only and never renumbered, so a second entry wearing a taken number is two rulings a reader cannot tell apart, and the Set that checks citations hides the collision`);
 };
 const openQuestions = (plan) => sectionText(plan, 'Open questions').split('\n').filter((l) => /^\d+\.\s/.test(l));
+
+// --- rule 14: a gate is a file, so the gate table must name a file that is there (MS07, S206) ---------
+// "A stage is entered when the file proving its gate exists" is AGENTS.md's own sentence, and the plan
+// has never checked it. The Gates table's second column names the artifact; this rule reads exactly that
+// column, requires a backticked path in it, and requires the path to be in the tree - tracked, unless it
+// is a host-local .notes/ file, which a clone cannot have by design (D151's two-mode rule).
+// A glob like `docs/adr/0001-*.md` is a prefix: at least one tracked file must start with it.
+const gateRows = (plan) => sectionText(plan, 'Gates').split('\n')
+  .filter((l) => /^\|\s*\*\*G\d\b/.test(l))
+  .map((l) => rowCells(l));
+
+function gateArtifactProblems(plan, tracked) {
+  const out = [];
+  const rows = gateRows(plan);
+  if (!rows.length) return [`the §Gates table has no parseable "| **G1** | ... |" rows - the gate list cannot be audited, so every stage's entry condition is unproven (rule 14, S206)`];
+  for (const cells of rows) {
+    const id = (cells[0] || '').replace(/\*+/g, '');
+    const cell = cells[1] || '';
+    const paths = [...cell.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((p) => /\//.test(p) || p.endsWith('.md'));
+    if (!paths.length) {
+      out.push(`${id}: its "the file that proves it" cell names no path - "${cell.slice(0, 60)}" is a description, and a description is not something a fresh clone can check (rule 14, S206)`);
+      continue;
+    }
+    for (const p of paths) {
+      const miss = artifactProblem(p, tracked);
+      if (miss) out.push(`${id}: ${miss} (rule 14, S206)`);
+    }
+  }
+  return out;
+}
+
+// One named artifact -> the reason it is not proof, or null when it is. A glob (`docs/adr/0001-*.md`) is a
+// prefix, a trailing slash a directory, a `.notes/` path host-local (it only has to be on this machine, D151).
+// Everything else must be tracked AND on disk: that is the half that catches the real failure mode - a gate
+// file written on one machine and never committed.
+function artifactProblem(p, tracked) {
+  if (p.includes(' ') || p.includes('$')) return null;   // a command, not a file: `npm run check:plan` also proves G1
+  if (p.startsWith('.notes/')) return existsSync(root + p.replace(/\*+/, '')) ? null : `${p} is not on this machine - a host-local gate file that does not exist cannot gate anything`;
+  // A glob is a PREFIX: the G4 row's star form is proved by any tracked file whose path starts with the text
+  // that precedes the star. Stripping the star instead of splitting at it leaves a star-free name with no file
+  // behind it, matched nothing, and made a gate that is demonstrably paid look unpaid @measured 2026-12-07.
+  const key = p.includes('*') ? p.split('*')[0] : p;
+  if (p.includes('*') || p.endsWith('/')) {
+    return [...tracked].some((f) => f.startsWith(key)) ? null : `${p} matches no tracked file - the document or harness the gate names was never written`;
+  }
+  if (!tracked.has(p)) return `${p} is not tracked - a gate file a clone cannot read is a gate only this machine can pass`;
+  return existsSync(root + p) ? null : `${p} is tracked but not on disk`;
+}
 
 // --- rule 13: a parked ask's price is a measurement, so it carries a measurement's provenance ---
 // A row is a "price row" when it states a number with a unit AND a cost verb or a signed delta: the
@@ -251,6 +303,9 @@ function audit(plan, proj, next, citations) {
   // 13. every parked price names its probe and its date (MS28, S198)
   problems.push(...parkedPriceProblems(plan));
 
+  // 14. every gate names an artifact that is actually in the tree (MS07, S206)
+  problems.push(...gateArtifactProblems(plan, new Set(execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean))));
+
   // the archive files exist and are not stubs
   for (const f of [QUESTIONS, SESSIONS]) {
     if (!existsSync(root + f)) problems.push(`${f} missing`);
@@ -359,6 +414,31 @@ function selftest(base) {
     // CI mode: the clone has no plan, so the projection alone is audited - and it must still catch a bad row.
     ['clone: projection row with no exit gate', () => ({ proj: rewriteRow(proj, 'MS02', 2, 'make production match the repo') }), ['no exit gate'], true],
     ['clone: plan and projection both gone', () => ({ plan: '', proj: '' }), ['no milestone rows'], true],
+    // Rule 14 (MS07, S206): a gate row names the file that proves it, and until this round the plan never
+    // read that column. Each planting edits a LIVE row rather than a literal, so the test survives the table
+    // being reworded (D268's dead-exemption rule).
+    // The row is rebuilt cell by cell WITH its id cell: a reconstruction that drops cells[0] makes the row
+    // stop matching the `| **G1** |` parser, rule 14 then reads five gate rows instead of six, and the
+    // planting plants nothing while still reporting a clean run - the defect this gate exists to catch,
+    // hidden inside its own test @measured 2026-12-07.
+    ['gate artifact renamed to a file nobody wrote', () => {
+      const live = gateRows(plan).find((c) => /`docs\/[^`]+\.(md|astro|mjs)`/.test(c[1] || ''));
+      if (!live) throw new Error('no gate row names a docs/ artifact - nothing to plant into');
+      const cell = (live[1] || '').replace(/`docs\/[^`]+\.(md|astro|mjs)`/, '`docs/gate-artifact-nobody-wrote.md`');
+      return { plan: plan.replace('| ' + live.join(' | ') + ' |', '| ' + [live[0], cell, ...live.slice(2)].join(' | ') + ' |') };
+    }, ['is not tracked', 'matches no tracked file'], false],
+    ['gate artifact renamed to a glob that matches nothing', () => {
+      const live = gateRows(plan).find((c) => /`[^`]*\*[^`]*`/.test(c[1] || ''));
+      if (!live) throw new Error('no gate row names a glob artifact - nothing to plant into');
+      const cell = (live[1] || '').replace(/`[^`]*\*[^`]*`/, '`docs/adr/0099-*.md`');
+      return { plan: plan.replace('| ' + live.join(' | ') + ' |', '| ' + [live[0], cell, ...live.slice(2)].join(' | ') + ' |') };
+    }, ['matches no tracked file'], false],
+    ['gate artifact described instead of named', () => {
+      const live = gateRows(plan).find((c) => /`[^`]+`/.test(c[1] || ''));
+      if (!live) throw new Error('no gate row names an artifact - nothing to plant into');
+      const cell = (live[1] || '').replace(/`[^`]+`/, 'a written review somewhere on the rig');
+      return { plan: plan.replace('| ' + live.join(' | ') + ' |', '| ' + [live[0], cell, ...live.slice(2)].join(' | ') + ' |') };
+    }, ['names no path'], false],
     // A section pasted a second time: the plan now has two of it, so a hand edit can match either copy
     // and a row scanner reads both. The Gates section is chosen because it carries no milestone rows -
     // duplicating Milestones would be caught by the duplicate-id rule instead, and the planting would
@@ -377,6 +457,8 @@ function selftest(base) {
   // it. `node design/plan-gate-mutation.mjs` runs the same planting through a detector with COST_CLAIM
   // removed and requires it to be FLAGGED, which is what makes this control prove the filter rather than a
   // case that happens to pass.
+  // Each control carries the rule it is a control FOR, so a silent detector for one rule cannot be
+  // counted as a held control while the other rule is the one firing.
   const controls = [
     ['a design constant with a px value, no probe and no date: rule 13 must stay silent', () => {
       const live = parkedRows(plan).map((c) => ({ cells: c, row: c.join(' | ') }))
@@ -385,7 +467,16 @@ function selftest(base) {
           && !PROBE.test(r.row) && !/@measured \d{4}-\d{2}-\d{2}/.test(r.row));
       if (!live) throw new Error('no parked row is free of both a unit and a cost verb - nothing to plant a constant into');
       return { plan: plan.replace('| ' + live.row + ' |', '| ' + live.row + ' the card border adds 2px |') };
-    }],
+    }, /rule 13/i],
+    // Rule 14 reads the artifact column only. A nonexistent path written in the "what it proves" column is
+    // prose, not an artifact: if the rule matched prose, every plan edit that mentions a deleted file would
+    // go red for the wrong reason.
+    ["a nonexistent path in a gate row's description column: rule 14 must stay silent", () => {
+      const live = gateRows(plan).find((c) => (c[2] || '').length > 20 && !c[2].includes('`'));
+      if (!live) throw new Error('no gate row has a backtick-free description - nothing to plant into');
+      const desc = (live[2] || '') + ' (`docs/gate-artifact-nobody-wrote.md` is not the artifact)';
+      return { plan: plan.replace('| ' + live.join(' | ') + ' |', '| ' + [live[0], live[1], desc, ...live.slice(3)].join(' | ') + ' |') };
+    }, /rule 14/i],
   ];
   const control = audit(plan, proj, next, cites);
   if (control.problems.length) {
@@ -412,15 +503,15 @@ function selftest(base) {
     else { bad++; console.log(`  selftest FAIL - ${name}: planted a defect the gate did not see (${problems.length} problems reported)`); }
   }
   let held = 0;
-  for (const [name, mutate] of controls) {
+  for (const [name, mutate, ruleRe] of controls) {
     const p = { plan, proj, next, cites };
     let delta;
     try { delta = mutate(); } catch (e) { bad++; console.log(`  selftest FAIL - ${name}: nothing to plant into (${e.message})`); continue; }
     if (Object.entries(delta).every(([k, v]) => v === p[k])) { bad++; console.log(`  selftest FAIL - ${name}: the mutation is a no-op, so it proves nothing`); continue; }
     Object.assign(p, delta);
-    const hit = audit(p.plan, p.proj, p.next, p.cites).problems.find((x) => /rule 13/i.test(x));
-    if (hit) { bad++; console.log(`  selftest FAIL - ${name}: the detector priced a design constant as an ask ("${hit.slice(0, 92)}")`); }
-    else { held++; console.log(`  selftest ok   - control: ${name}: not flagged - rule 13 prices asks, not constants`); }
+    const hit = audit(p.plan, p.proj, p.next, p.cites).problems.find((x) => ruleRe.test(x));
+    if (hit) { bad++; console.log(`  selftest FAIL - ${name}: the detector flagged a row outside its column ("${hit.slice(0, 92)}")`); }
+    else { held++; console.log(`  selftest ok   - control: ${name}: not flagged - each rule reads the column it is about`); }
   }
   if (!inClone && skipped) { console.log('check:plan:selftest FAIL - ' + skipped + ' plantings were skipped outside a clone: a skipped planting proves nothing'); return 1; }
   if (inClone && plantings.length - skipped < 8) { console.log('check:plan:selftest FAIL - fewer than 8 clone-mode plantings: the projection is audited with no detector'); return 1; }

@@ -101,7 +101,7 @@ const DEPLOY = [
   // files claiming "what is next" drift, and the drift is invisible in a table cell (S015). Reads prose, so
   // it runs before build; the selftest plants each defect class and requires a named failure.
   { name: 'check:plan', desc: 'the plan, its tracked projection and NEXT.md agree; every milestone has an exit gate' },
-  { name: 'check:plan:selftest', desc: 'the plan gate can still fail (24 plantings, each required to produce a named failure, plus 1 negative control the detector must NOT flag - a px constant with no cost verb - and the unmutated plan as clean control; 11 of the plantings are runnable in a CI clone with no .notes/) @measured 2026-12-07 by `node scripts/check-plan.mjs --selftest` (24 plantings all detected, 1 control held, 0 wrong)' },
+  { name: 'check:plan:selftest', desc: 'the plan gate can still fail (27 plantings, each required to produce a named failure, plus 2 negative controls the detector must NOT flag - a px constant with no cost verb, and a nonexistent path written in the description column of a gate row - and the unmutated plan as clean control; 11 of the plantings are runnable in a CI clone with no .notes/) @measured 2026-12-07 by `node scripts/check-plan.mjs --selftest` (27 plantings all detected, 2 controls held, 0 wrong)' },
   { name: 'check:decisions', desc: 'the tracked decision index matches the log, and no D-id citation dangles' },
   { name: 'check:figures', desc: 'a measured number in DESIGN.md carries a date, and that date is not stale' },
   // Tracked prose is a contract, and a markdown table row with the wrong cell count still renders: the extra or
@@ -564,6 +564,12 @@ const RIG = [
   { name: 'check:plan:mutation', desc: "rule 13's class filter, its probe requirement, its @measured requirement and its 60-day bar are each load-bearing: 4 mutations of one constant each, every one required to produce a NAMED selftest failure AND the miss count that constant alone causes, with the unmutated gate as clean control (S202, D597)" },
   { name: 'check:plan:mutation:selftest', desc: "the mutation probe can still fail: it plants its own two blind spots - a rule-13 audit neutered so every mutation 'works', and a mutation anchor that no longer exists so the replace is a no-op - and requires the probe to report both (S202, D597)" },
   { name: 'check:lsp:selftest', desc: 'the LSP config gate can still fail (9 plantings: 7 config, 2 spawn)' },
+  // S206/D601: gate G3 named a file the tree did not have, and `check:plan` reads milestone *statuses*, not
+  // gate artifacts - so a gate in the table that never ran looked fine. Rig-side, so it rides here (S028, D291).
+  // Cost @measured 2026-12-07 by `node scripts/check-threat-model.mjs` and `... --selftest` (Linux native, Node 24.22.1):
+  // 0.12s gate, 0.08s selftest - it reads ~120 tracked files and `stat`s three local ones.
+  { name: 'check:threat-model', desc: 'gate G3\u2019s file exists, every credential-shaped name this tree reads has a dated row in it, and every local file carrying credential values is mode 600' },
+  { name: 'check:threat-model:selftest', desc: 'the threat-model gate can still fail (10 cases: 7 plantings - deleted model, a removed credential row, an uninventoried credential name, a row stripped of its dates, a row past the 60-day bar, an inventory cut to 3 rows, a credential file at 644 - plus 3 clean controls) @measured 2026-12-07' },
   { name: 'cost:selftest', desc: 'the cost guard can still fail (18 cases @measured 2026-12-07 by `node scripts/cost-guard.mjs --selftest` (18 cases, 0 wrong): 12 planted baseline/load combinations, each with the verdict the guard must produce, and 6 freeze plantings - a run quiet at BOTH ends may be frozen, one over the bar at either end may not, `--force` moves the load bar but never the green rule (D271), and a run with no recorded load is frozen with that stated (D443, D599)' },
   // MS48 (S126, D509), the operator's ruling of 2026-11-28: the browser set stays out of CI, so the part of
   // the card gate that CI can run is its threshold pins - the mutation test the pitfall register demands

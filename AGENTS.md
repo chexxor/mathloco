@@ -103,7 +103,8 @@ each of those and requires a named failure. Both are in `verify`.
    **D503**); what this file states is the shape: the gate spawns `astro-ls` and **pays the embedded TypeScript
    service's warm-up once per run** instead of assuming it has already been paid. The `documentSymbol` latency quoted
    in D266 came from a **warm** server inside a session, which is exactly the number a cold gate may not borrow.
-   - **The rig gates ride in their own set (S028, D291).** `check:lsp` and `check:lsp:selftest` are **not** in
+   - **The rig gates ride in their own set (S028, D291).** `check:lsp`, `check:lsp:selftest`, `check:threat-model`
+     and `check:threat-model:selftest` are **not** in
      `verify`: a rig-config check proves nothing about what ships, and burying it in the deploy set makes a
      rig defect look like a product defect. `npm run verify:rig` runs them with `cost:selftest`; CI runs the
      rig set as its own step. Its cost per step lives in `design/gate-cost.json` (**33b**, **D503**).
