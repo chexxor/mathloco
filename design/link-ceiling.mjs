@@ -76,12 +76,19 @@ const rows = pages.map((p) => {
   const inside = page.anchors.filter((a) => /^https?:\/\//i.test(a.href) && a.zone === 'exit-band');
   const seen = new Map();
   for (const a of outside) seen.set(a.href, (seen.get(a.href) ?? 0) + 1);
+  // The arrow the parked ask is about. `page.text` is the reading `dist-pages.mjs` already makes:
+  // comments, <script> and <style> are blanked at the same length, so an arrow inside a component's
+  // design note does not count as a glyph a visitor sees (@measured 2026-12-07: the artifact carries
+  // 14 `→` characters in `dist/client/past/index.html`, exactly one of them painted). Counting the raw
+  // file would price a decision on bytes no reader meets.
+  const arrows = (page.text.match(/→/g) || []).length;
   return {
     route: p.route,
     anchors: outside.length,
     distinct: seen.size,
     inFooter: inside.length,
     sameOrigin: page.anchors.filter((a) => a.internal).length,
+    arrows,
     byHref: [...seen].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])),
   };
 });
@@ -98,6 +105,8 @@ if (json) {
     ceiling: max.anchors,
     definesIt: rows.filter((r) => r.anchors === max.anchors).map((r) => r.route),
     over,
+    arrowGlyphs: rows.reduce((a, r) => a + r.arrows, 0),
+    arrowRoutes: rows.filter((r) => r.arrows).map((r) => `${r.route} ${r.arrows}`),
     rows,
   }, null, 2));
   process.exit(0);
@@ -109,6 +118,9 @@ for (const r of rows) {
   console.log(`${r.route} — ${r.anchors} outbound anchor(s) outside the footer (${r.distinct} distinct URL(s)), ${r.inFooter} inside it, ${r.sameOrigin} same-origin anchor(s) on the page`);
   for (const [href, n] of r.byHref) console.log(`   ${n} × ${href}`);
 }
+const arrowTotal = rows.reduce((a, r) => a + r.arrows, 0);
+const arrowRoutes = rows.filter((r) => r.arrows);
+console.log(`arrow glyphs painted (outside comments): ${arrowTotal} across ${arrowRoutes.length} of ${rows.length} page(s) — ${arrowRoutes.map((r) => `${r.route} ${r.arrows}`).join(', ') || 'none'}`);
 console.log(`ceiling: ${max.anchors} on ${max.route} of ${rows.length} built page(s); the rule R1(a) accepts is ${LIMIT}`);
 if (over.length) console.log(`OVER the limit: ${over.map((r) => `${r.route} ${r.anchors}`).join(', ')}`);
 else console.log(`every page is at or under ${LIMIT}; ${max.route} is the page that defines it`);

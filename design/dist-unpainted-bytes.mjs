@@ -26,8 +26,15 @@
 // that checks only the hashed form reports every painted asset as an orphan, and a share quoted
 // against the asset folder rather than the artifact moves the number by half — which is how the same 540,262
 // bytes were once called 52.4% (of 1,031,421) and are now 51.6% of the artifact and 70.9% of its assets.
+// THE SECOND HALF (MS28, 2026-12-07): the same question asked of TEXT. An asset a component stopped
+// referencing ships; so does every `<!-- ... -->` an .astro template carries, because Astro emits template
+// comments into the page. A comment is a byte a visitor downloads and no reader can be shown, which is
+// exactly the shape this probe was written for. `design/dist-pages.mjs` supplies the page list so the
+// Worker-rendered routes (`/`, `/dates`, ADR-0012) are counted too — walking `dist/client` would read four
+// pages and call it six.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
+import { builtPageFiles } from './dist-pages.mjs';
 
 const DIST = (process.argv.find((a, i) => i > 0 && a === '--dist') ? process.argv[process.argv.indexOf('--dist') + 1] : 'dist/client');
 const json = process.argv.includes('--json');
@@ -41,7 +48,16 @@ const files = walk(DIST);
 const READABLE = /\.(html|css|js|mjs|json|xml|ics|txt|svg|webmanifest)$/i;
 const CARRIED = /\.(png|jpe?g|webp|avif|gif|svg|woff2?|ttf|ico)$/i;
 
-const haystack = files.filter((f) => READABLE.test(f)).reduce((a, f) => a + readFileSync(f, 'utf8'), '');
+// The haystack must contain every page a visitor is served, not every file `dist/client` holds.
+// `/` and `/dates` are `prerender = false` (ADR-0012, MS50), so their HTML is not in dist/client at all:
+// their asset references live only in `dist/server/entry.mjs`. A haystack built from dist/client alone
+// calls the join plate and the venue plate orphans while the home page paints both — @measured 2026-12-07
+// the file walk reported 4 orphaned assets (614,498 bytes) where the served pages paint all four. That is
+// the S191/D586 class in a second gate: the denominator was the build's file list, not the artifact the
+// Worker serves. `builtPageFiles` is the same page list `check:ext-links` and the ceiling probe use, so the
+// instruments read one set of pages (D264).
+const servedRaw = builtPageFiles(DIST).map((p) => readFileSync(p.file, 'utf8')).join('');
+const haystack = files.filter((f) => READABLE.test(f)).reduce((a, f) => a + readFileSync(f, 'utf8'), '') + servedRaw;
 const totalBytes = files.reduce((a, f) => a + statSync(f).size, 0);
 const carried = files.filter((f) => CARRIED.test(f));
 
@@ -58,13 +74,37 @@ const orphans = rows.filter((r) => !r.painted);
 const orphanBytes = orphans.reduce((a, r) => a + r.bytes, 0);
 const carriedBytes = carried.reduce((a, f) => a + statSync(f).size, 0);
 
+// ---- bytes that ship and never paint, counted in the HTML itself ----
+const COMMENT = /<!--[\s\S]*?-->/g;
+const pages = builtPageFiles(DIST).map((p) => {
+  const raw = readFileSync(p.file, 'utf8');
+  const comments = raw.match(COMMENT) || [];
+  const stripped = raw.replace(COMMENT, '');
+  return {
+    route: p.route,
+    count: comments.length,
+    raw: comments.reduce((a, c) => a + c.length, 0),
+    gzip: gzipSync(raw).length - gzipSync(stripped).length,
+    pageGzip: gzipSync(raw).length,
+    longest: (comments.sort((a, b) => b.length - a.length)[0] || '').slice(0, 60),
+  };
+});
+const commentRaw = pages.reduce((a, p) => a + p.raw, 0);
+const commentGzip = pages.reduce((a, p) => a + p.gzip, 0);
+const htmlGzip = pages.reduce((a, p) => a + p.pageGzip, 0);
+
 if (json) {
-  console.log(JSON.stringify({ dist: DIST, artifactBytes: totalBytes, carriedBytes, orphans }, null, 1));
+  console.log(JSON.stringify({ dist: DIST, artifactBytes: totalBytes, carriedBytes, orphans,
+    comments: { raw: commentRaw, gzip: commentGzip, htmlGzip, pages } }, null, 1));
 } else {
   console.log(`dist/client artifact: ${files.length} files, ${totalBytes} bytes (${(totalBytes / 1024).toFixed(0)} KB), ${carried.length} carried assets (${carriedBytes} bytes)`);
   console.log(`carried, painted:   ${rows.filter((r) => r.painted).map((r) => `${r.file.split('/').pop()} ${r.bytes}b`).join(', ') || 'none'}`);
   console.log(`carried, NEVER painted (${orphans.length}, ${orphanBytes} bytes = ${(orphanBytes / totalBytes * 100).toFixed(1)}% of the artifact, ${(orphanBytes / carriedBytes * 100).toFixed(1)}% of its assets):`);
   for (const r of orphans) console.log(`  ${r.file}  ${r.bytes} bytes raw / ${r.gzip} gzip`);
+  console.log(`HTML comments (Astro emits every template comment into the page): ${pages.length} served page(s), ${commentRaw} raw / ${commentGzip} gzip bytes = ${(commentGzip / htmlGzip * 100).toFixed(1)}% of the HTML a visitor downloads`);
+  for (const p of pages) console.log(`  ${p.route}: ${p.count} comment(s), ${p.raw} raw / ${p.gzip} gzip, page ${p.pageGzip} gzip (${(p.gzip / p.pageGzip * 100).toFixed(1)}%) — longest: ${p.longest}`);
+  const worst = pages.reduce((m, p) => (p.gzip / p.pageGzip > m.gzip / m.pageGzip ? p : m), pages[0]);
+  console.log(`the page paying most for it: ${worst.route} at ${(worst.gzip / worst.pageGzip * 100).toFixed(1)}% of its own gzip`);
 }
 // A probe that finds nothing has to say it found nothing, not print an empty table (D347's rule: a printed
 // "no finding" under exit 0 is a probe that stopped measuring). Here the empty table IS the finding of

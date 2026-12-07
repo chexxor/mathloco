@@ -1797,12 +1797,14 @@ accepted, each with the gate that keeps it true.
   > outside the `<footer>` element: 6. No page on the site exceeds 6 absolute URLs outside its own `<footer>`.
 
   The instrument is the built artifact, not a source read: count `<a href="http…">` anchors outside each page's
-  own `<footer>` in `dist/client` @measured 2026-11-16 by `node design/link-ceiling.mjs` over the **6** built pages
-  — `/dates` 6, `/join` 3, `/chat` 3, `/` 2, `/404` 1, `/past` 1, so the page's ceiling is met and `/dates` is the
-  page that defines it. The instrument counts `<a … href="http…">` anchors outside each page's own `<footer>`,
-  attribute order included; the 2026-11-16 run before D374 listed five pages and read `/chat` 2, which is the same
-  anchors counted with `href` required to be `<a>`'s first attribute — the ceiling never moved, only the count of
-  one page's anchors did, and the ceiling is a maximum, not a sum.
+  own `<footer>`, attribute order included. Re-measured @measured 2026-12-07 by `node design/link-ceiling.mjs`
+  over the **6** served pages — `/dates` **8 anchors / 6 URLs / 4 hosts**, `/join` 4, `/past` 4, `/` 5, `/chat` 1,
+  `/404` 1. **S181**/**D577** ruled the ceiling's denominator to be **hosts**, and `npm run check:rsvp-page` reads
+  the same pages on that denominator: `/dates` **4 hosts** against the limit of **6**, so the page meets the ceiling
+  while the probe's anchor line prints `ceiling: 8`. Which denominator the rule means is parked in `PLAN.md` §Parked
+  with the operator's letter as its trigger — it is not a number this file may settle. The ceiling is a maximum, not
+  a sum; the 2026-11-16 run before D374 listed five pages and read `/chat` 2, which is the same anchors counted with
+  `href` required to be `<a>`'s first attribute — the ceiling never moved, only the count of one page's anchors did.
 - **Spacing steps are audited, not remembered.** Tailwind v4's dynamic scale makes `mt-23` resolve, so
   "the class exists" was never "the value is on the ladder" — `/join` shipped `gap-5` under a green `check:classes`
   (S042). `check:scale`: **47 source files, 51 distinct spacing utilities, 0 off-ladder** @measured 2026-11-17 by

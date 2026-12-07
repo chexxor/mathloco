@@ -47,6 +47,7 @@ if (!args.includes('--no-build')) {
 }
 
 const out = [];
+const failed = [];
 for (const w of widths) {
   for (const h of heights) {
     let json = null;
@@ -60,7 +61,10 @@ for (const w of widths) {
         if (attempt < 2) console.error(`  no report at ${w}x${h} — retrying once`);
       }
     }
-    if (!json) { console.error(`fold-answers: no report at ${w}x${h} after 2 attempts`); process.exit(1); }
+    // One viewport failing must not swallow the others: before this, the first bad width exited the
+    // probe and the second phone was never measured, so a run could print nothing at all about a fold
+    // the gates do measure (the MS78 notify-line deletion made 320 throw while 390 was fine).
+    if (!json) { failed.push(`${w}x${h}`); continue; }
     out.push({ width: w, height: h, ...json });
   }
 }
@@ -76,6 +80,7 @@ for (const r of out) {
   console.log(`  above the fold: ${r.inFold.join(', ') || '(none)'} — past it: ${r.pastFold.join(', ') || '(none)'}`);
   if (r.hero && r.hero.primary) {
     console.log(`  card ends y=${r.hero.cardBottom}; primary control ${r.hero.primary.top}-${r.hero.primary.bottom} (${r.hero.primary.h}px tall) ${r.hero.primary.pastFold ? 'PAST the fold' : 'above it'}`);
+    if (r.hero.missing && r.hero.missing.length) console.log(`    handles the page no longer declares: ${r.hero.missing.join(', ')} (not measured, not guessed)`);
     for (const p of r.hero.parts) {
       console.log(`    ${p.name.padEnd(16)} ${String(p.top).padStart(5)}-${String(p.bottom).padStart(5)}  ${p.h}px  ${p.pastFold ? 'past' : 'above'}`);
     }
@@ -84,4 +89,5 @@ for (const r of out) {
   }
   if (!worst || r.pastFold.length > worst.pastFold.length) worst = r;
 }
-console.log(`\nworst viewport: ${worst.width}x${worst.height}, ${worst.pastFold.length} of ${worst.answers.length} answers past the fold`);
+if (worst) console.log(`\nworst viewport: ${worst.width}x${worst.height}, ${worst.pastFold.length} of ${worst.answers.length} answers past the fold`);
+if (failed.length) { console.error(`\nfold-answers: no report at ${failed.join(', ')} after 2 attempts each — the probe posts nothing when a handle it names is gone, so check the measure script before blaming firefox`); process.exit(1); }

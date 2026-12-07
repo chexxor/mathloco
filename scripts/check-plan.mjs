@@ -32,6 +32,13 @@
 //  11. a parked row with no trigger      -> the same class as 5, one row at a time
 //  12. a section or title defined twice  -> the plan carries a second copy of itself; row scanners read
 //     both tables, so the plan has two answers to "what's next" and a hand edit can match either copy
+//  13. a parked row that prints a price with no probe or no date -> MS28/S198: an ask priced in prose is
+//     decided on a number nobody can re-take. A row saying "costs 481px" or "frees 54px" is a measurement
+//     claim, and every measurement claim in this repo carries the probe that produced it and an
+//     @measured date (AGENTS.md); the 60-day bound is the same one `check:figures` applies to tracked
+//     prose. This rule ran in prose for six weeks before it ran as code: MS28 found four parked rows
+//     whose figures were older than the artifact they describe, and one probe whose handle had been
+//     deleted under MS78, which made its numbers unreadable rather than merely old.
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -110,6 +117,33 @@ const duplicateRulings = (plan) => {
     .map(([id, n]) => `S${String(id).padStart(3, '0')} is defined ${n === 2 ? 'twice' : n + ' times'} in ${PLAN} §Rulings - ids are append-only and never renumbered, so a second entry wearing a taken number is two rulings a reader cannot tell apart, and the Set that checks citations hides the collision`);
 };
 const openQuestions = (plan) => sectionText(plan, 'Open questions').split('\n').filter((l) => /^\d+\.\s/.test(l));
+
+// --- rule 13: a parked ask's price is a measurement, so it carries a measurement's provenance ---
+// A row is a "price row" when it states a number with a unit AND a cost verb or a signed delta: the
+// row's job is to say what an option costs. Design constants stated as rules ("a border adds 2px",
+// DESIGN.md's radius scale) are not prices, and the cost verb is what keeps them out of the class.
+const PRICE_UNIT = /\d[\d,.]*\s*(px|gzip|bytes|KB)\b/i;
+const COST_CLAIM = /[+-]\s*\d|frees|saves|costs?|headroom|fits by|overflow|needs \d|pric|delta|over by|short/i;
+// The instrument that produced the figure: a probe path, a gate step, or a bare probe file name.
+const PROBE = /(?:design|scripts|integrations)\/\S+\.(?:mjs|js|ts|astro)|\b[a-zA-Z0-9_-]+\.(?:mjs|js|ts|astro)\b|npm run (?:check|audit|probe):[a-z:]+|check:[a-z:]+/i;
+const STAMP = /@measured (\d{4}-\d{2}-\d{2})/g;
+const MAX_PRICE_AGE_DAYS = 60;   // the same bound check:figures applies to a measured claim in tracked prose
+
+function parkedPriceProblems(plan, today = new Date()) {
+  const out = [];
+  for (const cells of parkedRows(plan)) {
+    const row = cells.join(' | ');
+    if (!PRICE_UNIT.test(row) || !COST_CLAIM.test(row)) continue;
+    const head = (cells[0] || '').replace(/\*+/g, '').slice(0, 70);
+    if (!PROBE.test(row)) { out.push(`parked row priced without a probe: "${head}" states a px/gzip/bytes figure but names no instrument that measured it (rule 13, S198) - name the probe, e.g. \`node design/x.mjs\``); continue; }
+    const stamps = [...row.matchAll(STAMP)].map((m) => m[1]).sort();
+    if (!stamps.length) { out.push(`parked row priced without a date: "${head}" states a px/gzip/bytes figure and names a probe, but carries no @measured YYYY-MM-DD stamp (rule 13, S198)`); continue; }
+    const newest = stamps[stamps.length - 1];
+    const age = Math.floor((today - new Date(newest)) / 86400000);
+    if (age > MAX_PRICE_AGE_DAYS) out.push(`parked row's price is stale: "${head}" is stamped @measured ${newest}, ${age} days old - a parked price older than ${MAX_PRICE_AGE_DAYS} days is a number a decision may be made on (rule 13, S198)`);
+  }
+  return out;
+}
 
 // The rules every milestone row must satisfy, whoever is reading it - the plan or the projection.
 // The column count is fixed per file (plan: id | milestone | exit gate | who | status; projection:
@@ -214,6 +248,9 @@ function audit(plan, proj, next, citations) {
     if (cells.length < 2 || !cells[1]) problems.push('a parked row has no un-park trigger: ' + (cells[0] || '').slice(0, 60));
   }
 
+  // 13. every parked price names its probe and its date (MS28, S198)
+  problems.push(...parkedPriceProblems(plan));
+
   // the archive files exist and are not stubs
   for (const f of [QUESTIONS, SESSIONS]) {
     if (!existsSync(root + f)) problems.push(`${f} missing`);
@@ -244,6 +281,10 @@ function selftest(base) {
   const src = inClone ? 'proj' : 'plan';
   const statusCell = inClone ? 3 : 4;
   const drop = (text, id) => text.split('\n').filter((l) => !l.includes('**' + id + '**')).join('\n');
+  // A parked row that currently passes rule 13 - the row the plantings mutate. Picking a live row rather
+  // than a hardcoded string is what keeps the planting alive when the table is reworded (D268).
+  const pricedRow = (plan) => parkedRows(plan).map((c) => c.join(' | '))
+    .find((r) => PRICE_UNIT.test(r) && COST_CLAIM.test(r) && PROBE.test(r) && /@measured \d{4}-\d{2}-\d{2}/.test(r));
   // [name, mutation, acceptable wording, does this class of defect exist in a clone at all?]
   const plantings = [
     ['plan section deleted', () => ({ plan: plan.replace(/^## Gates[\s\S]*?(?=\n## )/m, '') }), ['plan section missing'], false],
@@ -274,6 +315,24 @@ function selftest(base) {
       if (!live) throw new Error('the Parked table has no row with a trigger - nothing to plant into');
       return { plan: plan.replace('| ' + live.join(' | ') + ' |', '| ' + live[0] + ' | |') };
     }, ['un-park trigger'], false],
+    // Rule 13's plantings take a row that ALREADY satisfies the rule and strips one half of its
+    // provenance, so each planting proves the detector reads the row rather than a literal (D268).
+    ['parked price with no probe named', () => {
+      const live = pricedRow(plan);
+      if (!live) throw new Error('no parked row carries a price, a probe and a stamp - nothing to plant into');
+      return { plan: plan.replace(live, live.replace(PROBE, 'the probe')) };
+    }, ['priced without a probe'], false],
+    ['parked price with no @measured date', () => {
+      const live = pricedRow(plan);
+      if (!live) throw new Error('no parked row carries a price, a probe and a stamp - nothing to plant into');
+      return { plan: plan.replace(live, live.replace(/@measured \d{4}-\d{2}-\d{2}/g, '')) };
+    }, ['priced without a date'], false],
+    ['parked price stamped 90 days ago', () => {
+      const live = pricedRow(plan);
+      if (!live) throw new Error('no parked row carries a price, a probe and a stamp - nothing to plant into');
+      const old = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
+      return { plan: plan.replace(live, live.replace(/@measured \d{4}-\d{2}-\d{2}/g, '@measured ' + old)) };
+    }, ['price is stale'], false],
     ['milestone row with no owner', () => ({ plan: rewriteRow(plan, 'MS11', 3, '') }), ['no named owner'], false],
     ['milestone row truncated to two columns', () => ({ plan: plan.split('\n').map((l) => /^\| \*\*MS11\*\* \|/.test(l) ? '| ' + rowCells(l).slice(0, 2).join(' | ') + ' |' : l).join('\n') }), ['columns'], false],
     // Extra column is inserted in the middle of a live projection row: the status cell stays parseable,
@@ -366,5 +425,5 @@ const rows = milestoneRows(plan || proj);
 if (clone) {
   console.log(`check:plan ok (clone mode - ${PLAN} is host-local, so the tracked projection is the roadmap) - ${rows.length} milestones (${rows.map((r) => statusOf(r)).join(', ')}), every row has an exit gate and an owner.`);
 } else {
-  console.log(`check:plan ok - ${rows.length} milestones (${rows.map((r) => statusOf(r)).join(', ')}), every row has an exit gate and an owner, open questions ${openQuestions(plan).length}/3, ${rulingEntries(plan).length} rulings, ${parkedRows(plan).length} parked items each with a trigger, projection matches, ${NEXT} carries no queue.`);
+  console.log(`check:plan ok - ${rows.length} milestones (${rows.map((r) => statusOf(r)).join(', ')}), every row has an exit gate and an owner, open questions ${openQuestions(plan).length}/3, ${rulingEntries(plan).length} rulings, ${parkedRows(plan).length} parked items each with a trigger and every priced one stamped within ${MAX_PRICE_AGE_DAYS} days, projection matches, ${NEXT} carries no queue.`);
 }
