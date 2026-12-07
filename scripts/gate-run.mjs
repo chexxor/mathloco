@@ -564,7 +564,7 @@ const RIG = [
   { name: 'check:plan:mutation', desc: "rule 13's class filter, its probe requirement, its @measured requirement and its 60-day bar are each load-bearing: 4 mutations of one constant each, every one required to produce a NAMED selftest failure AND the miss count that constant alone causes, with the unmutated gate as clean control (S202, D597)" },
   { name: 'check:plan:mutation:selftest', desc: "the mutation probe can still fail: it plants its own two blind spots - a rule-13 audit neutered so every mutation 'works', and a mutation anchor that no longer exists so the replace is a no-op - and requires the probe to report both (S202, D597)" },
   { name: 'check:lsp:selftest', desc: 'the LSP config gate can still fail (9 plantings: 7 config, 2 spawn)' },
-  { name: 'cost:selftest', desc: 'the cost guard can still fail (12 planted baseline/load combinations, each with the verdict it must produce)' },
+  { name: 'cost:selftest', desc: 'the cost guard can still fail (18 cases @measured 2026-12-07 by `node scripts/cost-guard.mjs --selftest` (18 cases, 0 wrong): 12 planted baseline/load combinations, each with the verdict the guard must produce, and 6 freeze plantings - a run quiet at BOTH ends may be frozen, one over the bar at either end may not, `--force` moves the load bar but never the green rule (D271), and a run with no recorded load is frozen with that stated (D443, D599)' },
   // MS48 (S126, D509), the operator's ruling of 2026-11-28: the browser set stays out of CI, so the part of
   // the card gate that CI can run is its threshold pins - the mutation test the pitfall register demands
   // (D471: a selftest that stays green when a threshold constant is mutated). No Firefox, no artifact, no

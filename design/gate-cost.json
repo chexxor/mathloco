@@ -146,38 +146,40 @@
     "stepCount": 136
   },
   "browser": {
-    "measuredAt": "2026-12-06",
-    "wallSecs": 421.7,
-    "workSecs": 421.7,
-    "load": "5.5/16cpu",
-    "loadStart": "1.5/16cpu",
+    "measuredAt": "2026-12-07",
+    "wallSecs": 541,
+    "workSecs": 541,
+    "load": "5.9/16cpu",
+    "loadStart": "5.5/16cpu",
     "steps": {
-      "check:render:dist": 16.71,
-      "check:logo": 1.82,
-      "check:logo:selftest": 4.42,
-      "check:social:live": 1.45,
-      "check:space": 7.49,
-      "check:card-size": 60.55,
-      "check:card-size:selftest": 261.49,
-      "check:ground": 8.94,
-      "check:ground:selftest": 16.3,
-      "check:render:selftest": 42.5
+      "check:render:dist": 15.06,
+      "check:logo": 1.69,
+      "check:logo:selftest": 4.71,
+      "check:social:live": 1.84,
+      "check:space": 8.14,
+      "check:card-size": 48.48,
+      "check:card-size:selftest": 392.02,
+      "check:ground": 8.26,
+      "check:ground:selftest": 14.67,
+      "check:render:selftest": 46.13
     },
     "stepCount": 10
   },
-  "note": "tracked baseline for the cost guard in scripts/gate-run.mjs. The comparison is on workSecs - the sum of the time each step took - not wallSecs: wall measures the box, work measures the set (D269). Re-baseline on purpose, in a commit that says why. The `load` and `loadStart` fields are the 1-minute load average / CPU count at the end of that run and before it started: a baseline taken under a high load is a bar the repo cannot clear, so check them before trusting a comparison, and gate-cost.mjs refuses to save above 6/16cpu without --force. A fully green run can still end above that bar on a quiet box, because the parallelism of the set itself lifts the 1-minute average (measured 2026-11-11, Linux, 16 CPU: 4.40 -> 7.72 across a 36.4s deploy run); --force is for that case and does not bypass the rule that a run with a failed or skipped step is never frozen (D271).",
+  "note": "tracked baseline for the cost guard in scripts/gate-run.mjs. The comparison is on workSecs - the sum of the time each step took - not wallSecs: wall measures the box, work measures the set (D269). Re-baseline on purpose, in a commit that says why. The `load` and `loadStart` fields are the 1-minute load average / CPU count at the end of that run and before it started: a baseline taken under a high load is a bar the repo cannot clear, so check them before trusting a comparison, and gate-cost.mjs refuses to save when EITHER end of that run is above 6/16cpu without --force - the same both-ends reading `compareCost` uses to decide whether a cost FAIL may bite (**D443**, **D599**). A fully green run can still end above that bar on a quiet box, because the parallelism of the set itself lifts the 1-minute average (measured 2026-11-11, Linux, 16 CPU: 4.40 -> 7.72 across a 36.4s deploy run); --force is for that case and does not bypass the rule that a run with a failed or skipped step is never frozen (D271).",
   "rig": {
     "measuredAt": "2026-12-07",
-    "wallSecs": 4.3,
-    "workSecs": 8.4,
+    "wallSecs": 4.6,
+    "workSecs": 13.7,
     "load": "5.7/16cpu",
     "loadStart": "5.7/16cpu",
     "steps": {
-      "check:lsp": 3.84,
-      "check:lsp:selftest": 4.34,
-      "cost:selftest": 0.12,
-      "check:card-size:pins": 0.13
+      "check:lsp": 3.73,
+      "check:plan:mutation": 4.33,
+      "check:plan:mutation:selftest": 0.98,
+      "check:lsp:selftest": 4.44,
+      "cost:selftest": 0.11,
+      "check:card-size:pins": 0.12
     },
-    "stepCount": 4
+    "stepCount": 6
   }
 }

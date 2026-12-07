@@ -131,6 +131,38 @@ export function compareCost(base, run, { costKey = 'deploy', loadLimit = 6 } = {
   return { lines, fail, ratio, normRatio };
 }
 
+/** May this run be frozen as the baseline? (**D443**, and **D599**: both ends, not just the end.)
+ *
+ * `compareCost` estimates free CPU from BOTH the start and the end load before deciding whether a cost FAIL
+ * may bite, so the freeze rule has to read the same two numbers. Reading only the end let the deploy set's
+ * last run - `7.0 -> 5.7/16cpu` @measured 2026-12-07 by `npm run cost:save` - write a baseline whose own
+ * `loadStart` field says it was not quiet. A baseline is the bar the next run has to clear; freezing a run
+ * that started on a contended box sets that bar from a machine somebody else was using.
+ *
+ * `--force` moves the LOAD bar only. It never freezes a run that was not green: a manifest with a failed or
+ * skipped step is a different step set (**D271**).
+ * Returns { ok, why }.
+ */
+export function freezeDecision(run, { loadLimit = 6, force = false } = {}) {
+  if ((run.failed ?? 0) + (run.skipped ?? 0) > 0) {
+    return { ok: false, why: `its last run was ${run.ok} ok, ${run.failed} failed, ${run.skipped} skipped - a run that was not green is a different step set (D271), and --force does not change that` };
+  }
+  const num = (s) => { const m = String(s ?? '').match(/^([\d.]+)\/\d+cpu$/); return m ? Number(m[1]) : null; };
+  const ends = [num(run.loadStart), num(run.load)].filter((x) => x !== null);
+  const loadText = `${run.loadStart ?? 'start unknown'} -> ${run.load ?? 'end unknown'}`;
+  if (!ends.length) return { ok: true, why: `no load recorded (${loadText}); frozen as written` };
+  const worst = Math.max(...ends);
+  if (worst > loadLimit) {
+    return {
+      ok: force,
+      why: force
+        ? `load ${loadText} is over the ${loadLimit}/16cpu bar, frozen anyway with --force - say why in the commit`
+        : `load ${loadText} is over the ${loadLimit}/16cpu bar at one or both ends`,
+    };
+  }
+  return { ok: true, why: `load ${loadText}, at or below ${loadLimit}/16cpu on both ends` };
+}
+
 // ---------------------------------------------------------------- selftest ----------------------------------------------------------------
 // Each planting names the verdict the guard must produce. A planting that does not produce it is a FAIL,
 // printed by name - the same shape every other selftest in this repo uses.
@@ -170,6 +202,22 @@ if (process.argv.includes('--selftest')) {
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${c.name}  [want ${c.want}, got ${got}]`);
     if (!process.argv.includes('--quiet')) for (const l of res.lines) console.log(`     | ${l}`);
   }
-  console.log(`cost:selftest - ${cases.length} cases, ${wrong} wrong`);
+  // The freeze rule (**D443**, **D599**): a baseline may be written only from a run that is green AND quiet at
+  // both ends. Each planting names the verdict the freeze decision must produce.
+  const freezeCases = [
+    { name: 'control: quiet at both ends, green - may freeze', run: { ok: 136, failed: 0, skipped: 0, loadStart: '5.4/16cpu', load: '5.7/16cpu' }, want: true },
+    { name: 'the run ENDS above the bar - cannot freeze', run: { ok: 136, failed: 0, skipped: 0, loadStart: '2.0/16cpu', load: '7.2/16cpu' }, want: false },
+    { name: 'the run STARTS above the bar and ends quiet - cannot freeze (the reading this replaces)', run: { ok: 136, failed: 0, skipped: 0, loadStart: '7.0/16cpu', load: '5.7/16cpu' }, want: false },
+    { name: '--force moves the load bar', run: { ok: 136, failed: 0, skipped: 0, loadStart: '9.0/16cpu', load: '9.5/16cpu' }, want: true, force: true },
+    { name: '--force cannot freeze a run with a failed step (D271)', run: { ok: 135, failed: 1, skipped: 0, loadStart: '2.0/16cpu', load: '3.0/16cpu' }, want: false, force: true },
+    { name: 'no load recorded is frozen as written, with that stated', run: { ok: 10, failed: 0, skipped: 0, loadStart: null, load: null }, want: true },
+  ];
+  for (const c of freezeCases) {
+    const d = freezeDecision(c.run, { force: !!c.force });
+    const ok = d.ok === c.want;
+    if (!ok) wrong++;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${c.name}  [want freeze ${c.want ? 'yes' : 'no'}, got ${d.ok ? 'yes' : 'no'}: ${d.why}]`);
+  }
+  console.log(`cost:selftest - ${cases.length + freezeCases.length} cases, ${wrong} wrong`);
   process.exit(wrong ? 1 : 0);
 }

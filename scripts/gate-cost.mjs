@@ -24,6 +24,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { freezeDecision } from './cost-guard.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const OUT = 'design/gate-cost.json';
@@ -92,22 +93,24 @@ for (const [s, v] of Object.entries(current)) {
 // A baseline frozen while the rig is busy is a bar the repo cannot clear: gate-run's own comment records a
 // +125% cost FAIL from `strata-host` holding 542% CPU (measured 2026-11-05, Linux, 16 CPU). The load that
 // produced the numbers is saved with them, so the next session can tell which half of a delta is the set.
+// The rule lives in ONE place - `freezeDecision` in scripts/cost-guard.mjs (**D443**, **D599**) - so the
+// guard that compares a run and the saver that freezes a baseline cannot disagree about what "quiet" means.
 const LOAD_LIMIT = 6;
 if (process.argv.includes('--save')) {
   const saving = {};
   for (const [s, v] of Object.entries(current)) {
-    const l = v.load ? Number(v.load.split('/')[0]) : null;
-    if (l !== null && l > LOAD_LIMIT && !process.argv.includes('--force')) {
-      console.error(`cost: skipped the ${s} set - its last run ended at load ${v.load} (limit ${LOAD_LIMIT}/16cpu).`);
-      console.error('      Stop whatever is busy (this rig: `strata-host`) and re-run that set, or pass --force and say why in the commit.');
+    const decision = freezeDecision(v, { loadLimit: LOAD_LIMIT, force: process.argv.includes('--force') });
+    if (!decision.ok) {
+      console.error(`cost: skipped the ${s} set - ${decision.why}.`);
+      if ((v.failed ?? 0) + (v.skipped ?? 0) > 0) {
+        const b = base[s];
+        console.error(`      Freezing it would write ${v.stepCount} steps${b ? ` over a baseline of ${b.stepCount}` : ''}, so the next run of that set has nothing to be compared against. Run the set green, then save.`);
+      } else {
+        console.error('      Stop whatever is busy (this rig: `strata-host`), re-run that set, or pass --force and say why in the commit.');
+      }
       continue;
     }
-    if ((v.failed ?? 0) + (v.skipped ?? 0) > 0) {
-      const b = base[s];
-      console.error(`cost: skipped the ${s} set - its last run was ${v.ok} ok, ${v.failed} failed, ${v.skipped} skipped (${v.measuredAt}).`);
-      console.error(`      Freezing it would write ${v.stepCount} steps${b ? ` over a baseline of ${b.stepCount}` : ''}, so the next run of that set has nothing to be compared against. Run the set green, then save.`);
-      continue;
-    }
+    if (process.argv.includes('--force')) console.log(`cost: ${s} frozen under --force: ${decision.why}`);
     saving[s] = {
       measuredAt: v.measuredAt,
       wallSecs: v.wallSecs,
@@ -125,7 +128,7 @@ if (process.argv.includes('--save')) {
   const out = {
     ...base,
     ...saving,
-    note: 'tracked baseline for the cost guard in scripts/gate-run.mjs. The comparison is on workSecs - the sum of the time each step took - not wallSecs: wall measures the box, work measures the set (D269). Re-baseline on purpose, in a commit that says why. The `load` and `loadStart` fields are the 1-minute load average / CPU count at the end of that run and before it started: a baseline taken under a high load is a bar the repo cannot clear, so check them before trusting a comparison, and gate-cost.mjs refuses to save above 6/16cpu without --force. A fully green run can still end above that bar on a quiet box, because the parallelism of the set itself lifts the 1-minute average (measured 2026-11-11, Linux, 16 CPU: 4.40 -> 7.72 across a 36.4s deploy run); --force is for that case and does not bypass the rule that a run with a failed or skipped step is never frozen (D271).',
+    note: 'tracked baseline for the cost guard in scripts/gate-run.mjs. The comparison is on workSecs - the sum of the time each step took - not wallSecs: wall measures the box, work measures the set (D269). Re-baseline on purpose, in a commit that says why. The `load` and `loadStart` fields are the 1-minute load average / CPU count at the end of that run and before it started: a baseline taken under a high load is a bar the repo cannot clear, so check them before trusting a comparison, and gate-cost.mjs refuses to save when EITHER end of that run is above 6/16cpu without --force - the same both-ends reading `compareCost` uses to decide whether a cost FAIL may bite (**D443**, **D599**). A fully green run can still end above that bar on a quiet box, because the parallelism of the set itself lifts the 1-minute average (measured 2026-11-11, Linux, 16 CPU: 4.40 -> 7.72 across a 36.4s deploy run); --force is for that case and does not bypass the rule that a run with a failed or skipped step is never frozen (D271).',
   };
   writeFileSync(root + OUT, JSON.stringify(out, null, 2) + '\n');
   console.log(`cost: wrote ${OUT} for: ${Object.keys(saving).join(', ')}` + (Object.keys(current).length !== Object.keys(saving) ? ` (skipped: ${Object.keys(current).filter((s) => !saving[s]).join(', ')})` : ''));
