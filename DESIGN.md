@@ -692,6 +692,14 @@ PASS, **5 routes × 4 widths**): `/schedule` 32x645, 32x544, 104x314, 104x244 fo
 half of this line (32x633, 68x532, 104x314, 104x244) is history with its card (D306). Its links render the label tier **13.3px** at **17.15** contrast on paper (D316), and the gate asserts all three,
 because `check:render:selftest` plants a fill, a ring, a lost `min-h-8` and a `data-control` promotion, each of
 which must go red.
+- **The label names the platform; the line above it names the doing** (MS79, S195, D590). What the visitor sees on a
+  card exit is the platform's own word — `Meetup`, `Discord`, `Facebook` — because the line that introduces the exits
+  already says what the click is for (`RSVP on:`) and the glyph beside the word names the platform. The enrolment word
+  the label gives up ("group", "server") is not lost: it rides in the accessible name, derived from the registry's own
+  `noun` field by `enrolmentNoun()` in `src/lib/links.mjs`, so a screen reader hears "Meetup group, opens in a new tab"
+  and `npm run check:cta-context`'s `block-hides-what-it-asks` rule (**S090**, **D467**) still has the word it exists to
+  find. A destination whose label is an event title (more than one page on the same date) keeps the title, because a
+  one-word label cannot tell two pages of one platform apart (**D273**).
 - **The order is a permutation, never a filter** (S022, D281). The server paints Meetup, Discord, Facebook; the
   browser leads with the platform this visitor last opened (`localStorage`, `PREF_KEY` in `src/lib/rsvp.mjs`), and
   every cluster on the page follows. Nothing is hidden, dimmed or removed, and a JavaScript-off visitor, a crawler
@@ -701,38 +709,41 @@ which must go red.
   **1235 gzip** on the two pages that carry a cluster; against an identical copy of the same build with the island
   mechanism removed the three pages weigh **+815 gzip** in total. The cluster markup a JS-off visitor sees is
   **2142 gzip** and is byte-identical either way.
-- **The platform mark is a glyph, drawn once per page** (S026, D294). Each link carries a 16px `<use>` into a
-  hidden `<symbol>` sprite whose path data lives in one place, `src/lib/platform-marks.mjs` — the only home of the
-  glyph shapes, so the render gate and the byte gate can compare the same ids. Since **MS78** (S194, D589) the
-  sprite is emitted by `src/components/EventCard.astro` — by the component that paints the marks, not by the
-  layout — for the render that paints an exit line; `src/components/SignUpLinks.astro` still emits it for a render
-  that claims a standing cluster, and none does today (**S189**, **D584**). `spriteFor(Astro.locals)` claims one
-  sprite per render, never per path, because a claim keyed on `Astro.url.pathname` lives in a module loaded once
-  per process, so the second request for `/` would paint three `<use>` refs and no symbols (D297). A page that
-  paints no mark ships no glyph bytes: `npm run check:rsvp-page` reports `/404`, `/chat`, `/join` and `/past` at
-  **0 marks, sprite not needed** @measured 2026-12-06; inserting the sprite where Layout used to put it would cost
-  those pages **+2,174 / +2,231 / +2,181 / +2,157 gzip** respectively, `/chat`'s share being 16.4% of its 13,609
-  gzip bytes @measured 2026-12-06 by `node design/platform-mark-cost.mjs` (Linux native, Node 24.22.1, gzip of the
-  served page — `/` and `/dates` are Worker-rendered (ADR-0012), so the probe reads `servedRoutes()`/`pageFile()`,
-  not a walk of `dist/client` (**D586**)).
-  **The sprite's cost is now measured against the pages that actually carry it, and it is the dearer option.** The
-  sprite is 4,307 raw / **1,892 gzip**; `/` pays **+2,147 gzip** for two marks and `/dates` **+2,133** for four,
-  while writing the same glyphs inline into the same pages costs **+1,484** and **+1,524** — the sprite is **663**
-  and **609 gzip dearer** @measured 2026-12-06 by `node design/platform-mark-cost.mjs`. The **3-cluster** crossover
-  **D300** measured belongs to `/schedule`, a page that printed five clusters; no route here paints more than one
-  exit line of **two** marks, and the probe's 1-8-cluster sweep on today's page shapes never crosses (sprite vs
-  inline gzip on `/`: 2,206/1,569 at 1 cluster, 2,321/1,911 at 8) @measured 2026-12-06. D294's "breaks even at two
-  clusters" divided a gzip-deduplicated total by the cluster count and is superseded by **D300**; that ruling still
-  holds as arithmetic, but its trigger — a page reaching three clusters — has not fired since the cluster moved
-  into the card. The sprite buys two things the inline form does not: one file of path data (`src/lib/platform-marks.mjs`,
-  which `check:sprite-claim` and `check:render` both read) and one definition per page rather than one copy per
-  link. Its remaining waste is measured: the sprite declares three glyphs (Meetup 2,356 characters, Discord 1,263,
-  Facebook 430) and every page that carries it paints only Meetup and Facebook, so a sprite trimmed to the symbols
-  the render references costs **+1,541** on `/` and **+1,550** on `/dates` instead of **+2,147** / **+2,133** —
-  **606** and **583 gzip** per page @measured 2026-12-06 by the same probe. The sprite's own compressed size falls
-  from **1,892** to **1,366 gzip**, so **526 gzip** of the shipped element is a drawing no page paints; the page
-  delta is slightly larger because gzip deduplicates the path data against the page around it. Trimming it is an
-  open operator decision, priced here rather than argued.
+- **The platform mark is a glyph, drawn once per render** (S026, D294; claimed per glyph since **MS79**, **S195**,
+  **D590**). Each link carries a 16px `<use>` into a hidden `<symbol>` sprite whose path data lives in one place,
+  `src/lib/platform-marks.mjs` — the only home of the glyph shapes, so the render gate and the byte gate can
+  compare the same ids. Since **MS78** (S194, D589) the sprite is emitted by `src/components/EventCard.astro` — by
+  the component that paints the marks, not by the layout — for the render that paints an exit line;
+  `src/components/SignUpLinks.astro` still emits it for a render that claims a standing cluster, and none does
+  today (**S189**, **D584**). `spriteFor(Astro.locals, platforms)` answers "which glyphs has THIS render not shipped
+  yet?", never keyed on `Astro.url.pathname`, because a claim keyed on the path lives in a module loaded once per
+  process, so the second request for `/` would paint `<use>` refs and no symbols (D297). A glyph a later component
+  needs and no one has shipped yet emits a second sprite carrying only that glyph; a duplicate `<symbol id>` is the
+  defect `check:rsvp-page` 9b catches from both sides — every referenced symbol must exist, and every emitted
+  symbol must be referenced.
+  A page that paints no mark ships no glyph bytes: `npm run check:rsvp-page` reports `/404`, `/chat`, `/join` and
+  `/past` at **0 marks, sprite not needed** @measured 2026-12-07; inserting the sprite this render ships where
+  Layout used to put it would cost those pages **+1,587 / +1,627 / +1,593 / +1,572 gzip** respectively, `/chat`'s
+  share being 11.8% of its 13,782 gzip bytes @measured 2026-12-07 by `node design/platform-mark-cost.mjs` (Linux
+  native, Node 24.22.1, gzip of the served page — `/` and `/dates` are Worker-rendered (ADR-0012), so the probe
+  reads `servedRoutes()`/`pageFile()`, not a walk of `dist/client` (**D586**)). Read every page-level figure here as
+  **±2 gzip**: the cluster's "last checked" stamp and the calendar-window sentence are clock-derived, so two builds
+  of identical markup compress two bytes apart. The sprite element's own bytes are markup and do not move.
+  **The trimmed sprite is cheaper than the whole table, and still dearer than inlining at today's shape — measured,
+  not assumed.** The sprite a card page ships is 2,973 raw / **1,370 gzip**: `/` pays **+1,544 gzip** for two marks
+  and `/dates` **+1,550** for four. Shipping the whole three-glyph table in its place would cost **+2,151** and
+  **+2,137**, so the trim keeps **607** and **587 gzip** on the page and **523 gzip** inside the element
+  (**1,893 → 1,370** gzip); the page delta is a little larger than the element's own bytes because gzip deduplicates
+  path data against the page around it @measured 2026-12-07 by `node design/platform-mark-cost.mjs`. Writing the
+  same glyphs inline into the same pages costs **+1,483** and **+1,526**, so at one exit line the sprite is **61**
+  and **24 gzip dearer than inlining**. The **3-cluster** crossover **D300** measured belongs to `/schedule`, a page
+  that printed five clusters; the sweep on today's shapes crosses at **3** on both (`/`: 1,635/1,577 at 1, 1,674/1,680
+  at 3, 1,751/1,908 at 8; `/dates`: 1,717/1,662 at 1, 1,768/1,776 at 3, 1,882/2,038 at 8) and `/dates` already paints
+  **two** exit lines @measured 2026-12-07, so the trigger **D300** named is one printed date away. D294's "breaks
+  even at two clusters" divided a gzip-deduplicated total by the cluster count and is superseded by **D300**. What
+  the sprite buys that the inline form does not is single-sourcing: one file of path data (`src/lib/platform-marks.mjs`,
+  which `check:sprite-claim` and `check:render` both read) and one definition per render rather than one copy per
+  link — which is the reason the sprite ships despite being 24–61 gzip dearer today.
   The one-sprite-per-render rule was measured on a fixture that renders
   the cluster twice: 3 `<symbol>` defs, 6 `<use>` refs, three requests in a row @measured 2026-11-13 by
   `node design/sprite-claim.mjs` (fixture deleted after the run; D297).
@@ -795,9 +806,12 @@ MS49's card measured **276x392.3** at 320, **346x356.3** at 390, **512x328.2** a
 the copy column **244 / 314 / 464 / 328px** @measured 2026-11-29 by `npm run check:card-size` (Linux native, Firefox,
 `dist/client`: 6 measurements, 0 findings). **MS78** (S194, D589) moved the hour beside the date in a `data-when`
 column, put the map pin on the venue line and folded the page's shout and the `N more dates` pointer into the card's
-own ask row, so the box now ends at the primary control: **276x504.3 / 346x504.3 / 512x380.2 / 512x308.3**, copy lane
-**244 / 314 / 464 / 277.1px**, and a `/dates` row **276x436.3 / 346x416.3 / 580x352.2 / 1164x172.2** @measured
-2026-12-06 by the same probe (Linux native, Node 24.22.1, Firefox, 10 measurements, 14 cards, 0 findings). One
+own ask row, so the box now ends at the primary control. **MS79** (S195, D590) then made every card exit the
+platform's name instead of a join phrase, and the exit line stopped wrapping: the card is **36px shorter at every
+viewport** — **276x468.3 / 346x468.3 / 512x380.2 / 512x272.3**, copy lane **244 / 314 / 464 / 277.1px**, and a
+`/dates` row **276x400.3 / 346x380.3 / 580x316.2 / 1164x172.2** @measured 2026-12-07 by the same probe (Linux native,
+Node 24.22.1, Firefox, 10 measurements, 14 cards, 0 findings); MS78's figures were **276x504.3 / 346x504.3 /
+512x380.2 / 512x308.3** and **276x436.3 / 346x416.3 / 580x352.2 / 1164x172.2** @measured 2026-12-06. One
 paragraph wraps at the floor — the address, **2** lines, **26** characters on its longest line, **32** at 390 — and
 the venue name is one line of **17**; the tightest *wrapped* paragraph is the number R1 checks, not the longest line
 in the column.
@@ -807,13 +821,14 @@ wide; **R3 the fold keeps 40px of clear space under the ANSWERS** — the leaf, 
 address must all end at or above `844 - 40 = 804px`, measured at **both** folds this rig owns, **320x844** and
 **390x844** (D340); **R4** the card plus its stack line may cross the fold by no more than a sixth of the viewport
 (**141px** at 844, about four of the card's `min-h-8` exit lines). Today the answers end at **760.7px at 320**
-(**83.3px** of headroom) and **726.9px at 390** (**117.1px**), while the whole block ends at **960.7px** and
-**926.9px** — **116.7px** and **82.9px** past the fold, **83%** of the **141px** budget at the floor — and the page's
-one primary control starts at **852.7px** at 320x844 (**8.7px** past the line, 132.3px inside the bound) and
-**818.9px** at 390x844 (**25.1px above** it) @measured 2026-12-06 by the same probe (Linux native, Node 24.22.1,
-Firefox). The detail below the answers is **76px** at both folds — the exits band ends 76px under them, the card box
-itself runs **216px** under them @measured 2026-12-07 by the same probe; the **200px** this line quoted is the
-artifact it preceded. The **920.7 / 850.9** pair this paragraph carried was the card before MS52; the **956.7 /
+(**83.3px** of headroom) and **726.9px at 390** (**117.1px**), while the whole block ends at **924.7px** and
+**890.9px** — **80.7px** and **46.9px** past the fold, **57%** of the **141px** budget at the floor — and the page's
+one primary control starts at **816.7px** at 320x844 (**27.3px ABOVE** the line) and **782.9px** at 390x844
+(**61.1px above** it) @measured 2026-12-07 by the same probe (Linux native, Node 24.22.1, Firefox). MS78's figures
+for the same two rules were **960.7 / 926.9** (**116.7 / 82.9** past) and a control top at **852.7 / 818.9** — the
+36px the platform-name labels took out of the card put the page's shout back on the first screen at the floor, which
+is the result the parked fold row (**§Parked**, Operator ToDo 44) was closed to watch. The **200px** "detail below the
+answers" this section used to quote is the artifact it preceded. The **920.7 / 850.9** pair this paragraph carried was the card before MS52; the **956.7 /
 886.9** pair (**112.7 / 42.9** past) was every run from MS52 to MS77, and MS78 — shout and pointer inside the card,
 the notify line gone — moved that pair to **960.7 / 926.9** (**+4.0 / +40.0px**) and the shout up **128px at the
 floor, 92px at 390** (**980.7 / 910.9** read on the pre-MS78 tip, re-measured in a git worktree at the same pinned
@@ -825,8 +840,8 @@ Firefox, both tips rendered through `node scripts/render-snapshot.mjs --today 20
 **S194**, **D589**).
 MS77's clock word costs the hero head line **7 characters**: `Today, 12:00 pm – 1:00 pm Central` is 32 characters
 against a future date's `6:00 pm – 8:00 pm Central` 25. Re-measured on MS78's markup it costs the hero **0px** at
-both folds — the meeting-day render and the after-end render print the same **276x504.3** and **346x504.3** card and
-end the block at the same **960.7px** and **926.9px** @measured 2026-12-06 by `npm run check:card-size` against the
+both folds — the meeting-day render and the after-end render print the same **276x468.3** and **346x468.3** card and
+end the block at the same **924.7px** and **890.9px** @measured 2026-12-07 by `npm run check:card-size` against the
 pages `node scripts/render-snapshot.mjs --today 2026-12-05 --at 2026-12-05T17:00:00Z` and `... --at 2026-12-05T19:00:00Z`
 render (**6 measurements, 6 cards** and **10 measurements, 18 cards**, 0 findings, Linux native, Node 24.22.1, Firefox).
 `--at` alone no longer produces the meeting-day state once that date has left the window: the row filter still calls
@@ -842,10 +857,11 @@ so a screen reader does not hear "Earlier today, Saturday, Dec 5 at Earlier toda
 by `grep -o '<time datetime="2026-12-05"><span class="sr-only">[^<]*</span><span class="text-label text-ink-3">[^<]*' .design/rendered/dates.html`.
 The day is spoken once through that `sr-only` span, because the leaf is `aria-hidden` — one visible date, one spoken
 date, never two of either. On MS78's markup the word rides in the `data-when` column beside the leaf, so its price is that column's: a
-`/dates` row whose hour has finished takes a second line there and measures **276x460.3** against **276x436.3** for
+`/dates` row whose hour has finished takes a second line there and measures **276x424.3** against **276x400.3** for
 every other row — **+24px on one row, 0px at 390, 640 and 1240** — and at 1240 that row's copy lane narrows from
-**929.1px** to **836.1px** because the when column claims the width @measured 2026-12-06 by `npm run check:card-size`
-on the pinned pair (Linux native, Node 24.22.1, Firefox).
+**929.1px** to **836.1px** because the when column claims the width @measured 2026-12-07 by `npm run check:card-size`
+on the pinned pair (`--today 2026-12-05 --at 2026-12-05T19:00:00Z`; Linux native, Node 24.22.1, Firefox, 10
+measurements, 18 cards, 0 findings).
 
 What the sign-up cluster costs, measured by running the same probe against a copy of the built page with every
 cluster stripped @measured 2026-11-13 by `node design/grill/strip-clusters.mjs` then

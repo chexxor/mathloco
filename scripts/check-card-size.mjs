@@ -44,8 +44,8 @@
  *                          bypassed (D479), so the TARGET moved and the BOUND stayed.
  *   R4 fold-overrun      the same two viewports: the card plus its stack line may run past the fold, but by no
  *                          more than a sixth of the fold viewport (141px at 844 - about four of the card's
- *                          min-h-8 exit lines). Measured detail below the fold at the floor is 116.7px - the
- *                          block ends at y=960.7, 83% of that budget - @measured 2026-12-06 by this probe
+ *                          min-h-8 exit lines). Measured detail below the fold at the floor is 80.7px - the
+ *                          block ends at y=924.7, 57% of that budget - @measured 2026-12-07 by this probe
  *                          (Linux native, Node 24.22.1, Firefox). R3 protects what is visible; R4 is
  *                          what stops a card growing off the first screen unnoticed.
  *   R5 control-past-fold  MS66 (S149, D542), the operator's option (e): the same two viewports, and the page's
@@ -55,8 +55,9 @@
  *                          hero change that pushed the Join button further down cost a note, not a red gate.
  *                          @measured 2026-12-06 by `node design/grill/dist-measure.mjs dist/client /
  *                          design/grill/card-size-measure.js 320 844` (Linux native, Node 24.22.1, Firefox) the
- *                          shipped control starts at y=852.7 at 320x844 (8.7px past the line, 132.3px of headroom
- *                          under the bound) and at y=818.9 at 390x844 (25.1px ABOVE the line). MS78 (S194, D589)
+ *                          shipped control starts at y=816.7 at 320x844 (27.3px ABOVE the line, 168.3px of headroom
+ *                          under the bound) and at y=782.9 at 390x844 (61.1px ABOVE the line) @measured 2026-12-07
+ *                          by this probe - MS79's platform-name labels took 36px out of the card. MS78 (S194, D589)
  *                          moved the shout inside the card and pulled it 128px higher: the same probe read y=981
  *                          and y=911 @measured 2026-12-02 (137px and 67px past). A page with an answer block that
  *                          declares no primary control is itself a finding: the rule cannot be off because the
@@ -205,7 +206,7 @@ if (!SELFTEST) {
       const lines = (c.paras ?? []).map((p) => `${p.lines}L/${p.maxChars}ch`).join(' ');
       console.log(`    ${c.surface}${c.date ? ' ' + c.date : ''}: ${c.box?.w ?? '?'}x${c.box?.h ?? '?'}  copy ${c.copy?.w ?? 'MISSING'}  lines ${lines}  rail ${c.rail?.w} (${c.rail?.chars} chars)`);
     }
-    if (r.report.block) console.log(`    block: answers end y=${r.report.block.answerBottom}  block ends y=${r.report.block.blockBottom}  stack ${r.report.block.stack?.h}`);
+    if (r.report.block) console.log(`    block: answers end y=${r.report.block.answerBottom}  block ends y=${r.report.block.blockBottom}  primary control top ${r.report.block.primary?.top ?? 'MISSING'}  stack ${r.report.block.stack?.h}`);
   }
   if (findings.length) {
     console.log(`FAIL ${findings.length} finding(s):`);
@@ -277,6 +278,23 @@ function plant(name, mutator, widths = PLANT_WIDTHS, folds = FOLDS, route = '/')
 
 const shipped = () => run(DIST, routesWithCards(DIST)).findings;
 
+/** How tall the detail planting has to be to breach R5 on the card the artifact actually ships.
+ *  DERIVED, not typed (D265): the bound is `fold.h + fold.h/6`, so a planted block has to be at least
+ *  (bound - shipped control top) tall before R5 can fire at all. MS79 (S195, D590) shortened the hero card
+ *  by 36px at the 320 floor - the exit labels now name the platform instead of the join phrase, so the exit
+ *  line no longer wraps - and the typed 160px block that overshot the bound by 19px @measured 2026-12-06 by
+ *  this selftest printed `fold-overrun` only @measured 2026-12-07: R5 was silently un-testable, which is the
+ *  D173 class (a planting that cannot fire is not a detector). +20px of slack keeps the case on the far side
+ *  of the bar whatever the card does next. */
+function detailPlantPx() {
+  const fold = FOLDS[0];
+  const row = run(DIST, ['/'], [fold.w], FOLDS).rows.find((r) => r.h === fold.h);
+  const top = row?.report?.block?.primary?.top;
+  if (!top) throw new Error('check:card-size selftest: the shipped hero card paints no [data-control="primary"], so R5 has nothing to derive a planting height from (D173)');
+  const bound = fold.h + Math.round(fold.h / OVERRUN_DIVISOR);
+  return Math.max(40, Math.ceil(bound - top + 20));
+}
+
 CASES.push({ id: 'control-shipped-artifact', expect: 'clean', run: () => shipped() });
 
 // 1. the shipped defect, put back: rail beside copy, rail refusing to shrink.
@@ -321,7 +339,8 @@ CASES.push({ id: 'answers-inside-headroom-bar', expect: ['answer-zone-past-fold'
 // "somebody adds a paragraph and nobody notices the card left the screen". It must fire fold-overrun at both
 // folds and stay silent on R3.
 CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun', 'primary-control-past-bound'], run: () => {
-  const findings = plant('detail-grow', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:160px"></div>${tag}`), WIDTHS, FOLDS);
+  const px = detailPlantPx();
+  const findings = plant('detail-grow', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:${px}px"></div>${tag}`), WIDTHS, FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
   const fired = new Set(findings.filter((f) => f.rule === 'fold-overrun').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
   if (fired.size < FOLDS.length) throw new Error(`R4 fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
