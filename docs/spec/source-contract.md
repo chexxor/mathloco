@@ -148,6 +148,12 @@ the line each `free` match came from so a human can see whom it is free to. A pr
 `a cash award of $25,000 for the single best activity`, the Rosenthal Prize, which is not an admission fee
 @measured 2026-12-07. So a `$` in a row is a reason to read the page, never a rejection by itself.
 
+**Fifteen rows: 2 AGGREGATE, 2 ASK, 11 REJECT** @measured 2026-12-07 by `node scripts/check-publisher-tally.mjs`,
+which counts this table's verdict column and then compares it against the tally quoted in `PLAN.md`,
+`MILESTONES.md` and the session reports — the first run of that gate found the prose saying **1 ASK and 12
+REJECT** while this table held **2 ASK and 11 REJECT**, because the Joint Mathematics Meetings row reads
+`ASK — bot-gated` and the copy remembered it as a rejection (**S207**, **D602**).
+
 **Four verdicts changed when the list was re-measured**, which is the reason this section carries a date
 rather than a memory:
 

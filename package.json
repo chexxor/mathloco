@@ -138,6 +138,8 @@
     "check:plan:selftest": "node scripts/check-plan.mjs --selftest",
     "check:plan:mutation": "node design/plan-gate-mutation.mjs",
     "check:plan:mutation:selftest": "node design/plan-gate-mutation.mjs --selftest",
+    "check:publisher-tally": "node scripts/check-publisher-tally.mjs",
+    "check:publisher-tally:selftest": "node scripts/check-publisher-tally.mjs --selftest",
     "decisions:index": "node scripts/decision-index.mjs",
     "check:decisions": "node scripts/decision-index.mjs --check",
     "check:surface-options": "node scripts/check-surface-options.mjs",

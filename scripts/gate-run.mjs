@@ -102,6 +102,14 @@ const DEPLOY = [
   // it runs before build; the selftest plants each defect class and requires a named failure.
   { name: 'check:plan', desc: 'the plan, its tracked projection and NEXT.md agree; every milestone has an exit gate' },
   { name: 'check:plan:selftest', desc: 'the plan gate can still fail (27 plantings, each required to produce a named failure, plus 2 negative controls the detector must NOT flag - a px constant with no cost verb, and a nonexistent path written in the description column of a gate row - and the unmutated plan as clean control; 11 of the plantings are runnable in a CI clone with no .notes/) @measured 2026-12-07 by `node scripts/check-plan.mjs --selftest` (27 plantings all detected, 2 controls held, 0 wrong)' },
+  // MS29 (S207, D602): a tally quoted in prose is a claim about a table, and nothing counted the table. The
+  // publisher list's verdict column said 2 AGGREGATE / 2 ASK / 11 REJECT while `MILESTONES.md`, `PLAN.md` and the
+  // session report said 1 ASK / 12 REJECT - the Joint Mathematics Meetings row reads `ASK`, and a reader
+  // re-trying a rejection the table never made would be acting on a number nobody counted @measured 2026-12-07.
+  // Prose-only, so before `build` (D118). Cost @measured 2026-12-07 by `node scripts/check-publisher-tally.mjs`
+  // (Linux native, Node 24.22.1): 0.033 s gate, 0.029 s selftest.
+  { name: 'check:publisher-tally', desc: 'every verdict tally quoted in the plan, the tracked projection and the session reports equals the verdict column of `docs/spec/source-contract.md` §4b, and every publisher row carries a verdict' },
+  { name: 'check:publisher-tally:selftest', desc: 'the tally gate can still fail (9 cases, 0 wrong @measured 2026-12-07: 5 plantings - an under-counted ASK, a REJECT row reclassified ASK, a verdict cell stripped, the table header deleted, §4b renamed - plus 3 clean controls and a host-local-plan planting; every contract mutation is asserted to change the file, so a no-op planting cannot print ok)' },
   { name: 'check:decisions', desc: 'the tracked decision index matches the log, and no D-id citation dangles' },
   { name: 'check:figures', desc: 'a measured number in DESIGN.md carries a date, and that date is not stale' },
   // Tracked prose is a contract, and a markdown table row with the wrong cell count still renders: the extra or
