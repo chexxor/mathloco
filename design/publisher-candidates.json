@@ -1,0 +1,2560 @@
+{
+  "generatedAt": "2026-12-07T21:37:12.496Z",
+  "instrument": "design/publisher-candidates.mjs",
+  "os": "linux",
+  "node": "v24.22.1",
+  "ua": "Mozilla/5.0 (X11; Linux; Firefox 149)",
+  "criteria": [
+    "upcoming dated rows",
+    "free",
+    "online",
+    "machine-readable feed",
+    "robots.txt terms"
+  ],
+  "dnsInstrument": "dns.google/resolve + cloudflare-dns.com/dns-query (public DoH, Status 3 = NXDOMAIN)",
+  "filter": null,
+  "candidates": [
+    {
+      "name": "MoMath calendar",
+      "url": "https://momath.org/calendar/",
+      "host": "momath.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "172.66.174.45",
+              "104.20.20.229"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.20.20.229",
+              "172.66.174.45"
+            ]
+          }
+        ],
+        "resolved": [
+          "172.66.174.45",
+          "104.20.20.229",
+          "104.20.20.229",
+          "172.66.174.45"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 98910,
+        "finalUrl": "https://momath.org/calendar/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 12,
+        "Free with general admission": 2,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 35,
+        "( in person )": 35,
+        "Eastern Time Zone": 1
+      },
+      "datedRows": 1,
+      "dateLines": [
+        ", the summer internship program at MoMath for undergraduate math (or STEM) majors (application deadline: May 7, 2027)",
+        "— call for proposals: “Playing with Precision” (August 8–10, New York City)",
+        "Mon, Dec 7",
+        "Tue, Dec 8",
+        "Wed, Dec 9",
+        "Wed, Dec 9"
+      ],
+      "free": 28,
+      "prices": [
+        "$25"
+      ],
+      "freeLines": [
+        "are available for free to members, and for a small fee to non-members.&nbsp; To learn more about the benefits of becoming a member, please visit:",
+        "program (free opportunities!)",
+        "— Sign up to be notified when free event tickets become available",
+        "— Discover free or discounted tickets each week",
+        "Free!",
+        "Free with general admission!",
+        "Free!",
+        "Free with general admission!"
+      ],
+      "online": 53,
+      "robots": {
+        "status": 200,
+        "bytes": 2870,
+        "disallowCount": 1,
+        "disallowed": [
+          "/wp-admin/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/calendar/ics/",
+          "status": 404,
+          "bytes": 43142,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/calendar/feed/",
+          "status": 200,
+          "bytes": 735,
+          "type": "application/rss+xml; charset=UTF-8",
+          "feed": true,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/feed/",
+          "status": 200,
+          "bytes": 54620,
+          "type": "application/rss+xml; charset=UTF-8",
+          "feed": true,
+          "eventRows": 10,
+          "error": null
+        },
+        {
+          "path": "/events/ics/",
+          "status": 404,
+          "bytes": 43142,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/calendar/?ical=1",
+          "status": 200,
+          "bytes": 98872,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "MoMath Volumes",
+      "url": "https://momath.org/volumes/",
+      "host": "momath.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "172.66.174.45",
+              "104.20.20.229"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "172.66.174.45",
+              "104.20.20.229"
+            ]
+          }
+        ],
+        "resolved": [
+          "172.66.174.45",
+          "104.20.20.229",
+          "172.66.174.45",
+          "104.20.20.229"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 49420,
+        "finalUrl": "https://momath.org/volumes/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 2,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [
+        "Monday, January 18",
+        "Monday, January 18"
+      ],
+      "free": 2,
+      "prices": [],
+      "freeLines": [
+        ", and help support the premier math museum in North America while also scoring free registration to the April",
+        "Includes free event registration"
+      ],
+      "online": 3,
+      "robots": {
+        "status": 200,
+        "bytes": 2870,
+        "disallowCount": 1,
+        "disallowed": [
+          "/wp-admin/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/volumes/feed/",
+          "status": 200,
+          "bytes": 716,
+          "type": "application/rss+xml; charset=UTF-8",
+          "feed": true,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/volumes/ics/",
+          "status": 404,
+          "bytes": 43142,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "NYAS events calendar",
+      "url": "https://nyas.org/events-calendar/",
+      "host": "nyas.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "20.51.218.44"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "20.51.218.44"
+            ]
+          }
+        ],
+        "resolved": [
+          "20.51.218.44",
+          "20.51.218.44"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 147660,
+        "finalUrl": "https://www.nyas.org/shaping-science/events-calendar/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 25,
+        "Free for Everyone": 1,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 22,
+      "dateLines": [
+        "Dec 07, 2026",
+        "Dec 09, 2026",
+        "Jan 19, 2027",
+        "Jan 25, 2027",
+        "Feb 08, 2027",
+        "Feb 17, 2027"
+      ],
+      "free": 27,
+      "prices": [],
+      "freeLines": [
+        "Become a member today and get free access to select events, discount to all other events, and exclusive access to select event recordings.",
+        "Free for Everyone",
+        "Free for Members",
+        "Free for Members",
+        "Free for Members",
+        "Free for Members",
+        "Free for Members",
+        "Free for Members"
+      ],
+      "online": 26,
+      "robots": {
+        "status": 200,
+        "bytes": 157,
+        "disallowCount": 1,
+        "disallowed": [
+          "/wp-admin/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/events/feed/",
+          "status": 200,
+          "bytes": 707,
+          "type": "application/rss+xml; charset=UTF-8",
+          "feed": true,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events-calendar/feed/",
+          "status": 200,
+          "bytes": 716,
+          "type": "application/rss+xml; charset=UTF-8",
+          "feed": true,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events/?feed=ics",
+          "status": 404,
+          "bytes": 134,
+          "type": "application/json; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/sitemap.rss",
+          "status": 200,
+          "bytes": 19417,
+          "type": "text/xml; charset=UTF-8",
+          "feed": true,
+          "eventRows": 50,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Julia Computing events",
+      "url": "https://juliacomputing.com/events/",
+      "host": "juliacomputing.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "172.67.166.122",
+              "104.21.75.16"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.21.75.16",
+              "172.67.166.122"
+            ]
+          }
+        ],
+        "resolved": [
+          "172.67.166.122",
+          "104.21.75.16",
+          "104.21.75.16",
+          "172.67.166.122"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 637355,
+        "finalUrl": "https://juliahub.com/events",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 31,
+      "dateLines": [
+        "Dec 9, 2026, 12:00 PM",
+        "Dec 16, 2026, 12:00 PM",
+        "Dec 9, 2026, 12:00 PM",
+        "Dec 16, 2026, 12:00 PM",
+        "Dec 9, 2026, 12:00 PM",
+        "Dec 16, 2026, 12:00 PM"
+      ],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 40,
+      "robots": {
+        "status": 200,
+        "bytes": 73,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/events/feed/",
+          "status": 404,
+          "bytes": 296076,
+          "type": "text/html",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events/rss/",
+          "status": 404,
+          "bytes": 296076,
+          "type": "text/html",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/feed/",
+          "status": 404,
+          "bytes": 737,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events.ics",
+          "status": 404,
+          "bytes": 732,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Eventbrite Minneapolis math",
+      "url": "https://www.eventbrite.com/d/united-states--minneapolis/math--events/",
+      "host": "www.eventbrite.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "d3o36vj0gwxqjp.cloudfront.net.",
+              "99.84.203.42",
+              "99.84.203.15",
+              "99.84.203.21",
+              "99.84.203.62"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "d3o36vj0gwxqjp.cloudfront.net.",
+              "13.249.141.13",
+              "13.249.141.105",
+              "13.249.141.31",
+              "13.249.141.50"
+            ]
+          }
+        ],
+        "resolved": [
+          "d3o36vj0gwxqjp.cloudfront.net.",
+          "99.84.203.42",
+          "99.84.203.15",
+          "99.84.203.21",
+          "99.84.203.62",
+          "d3o36vj0gwxqjp.cloudfront.net.",
+          "13.249.141.13",
+          "13.249.141.105",
+          "13.249.141.31",
+          "13.249.141.50"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 684710,
+        "finalUrl": "https://www.eventbrite.com/d/mn--minneapolis/math--events/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [
+        "Thu, Dec 31, 9:00 PM",
+        "Thu, Dec 31, 9:00 PM",
+        "Sun, Dec 13, 2:00 PM",
+        "Sun, Dec 13, 2:00 PM",
+        "Tue, Dec 15, 6:30 PM",
+        "Tue, Dec 15, 6:30 PM"
+      ],
+      "free": 2,
+      "prices": [],
+      "freeLines": [
+        "Free",
+        "Free turkey giveaway"
+      ],
+      "online": 9,
+      "robots": {
+        "status": 200,
+        "bytes": 7559,
+        "disallowCount": 51,
+        "disallowed": [
+          "/esi_cache/",
+          "/atom/",
+          "/tickets-external?*",
+          "/rss/",
+          "/events/rss/",
+          "/events/atom/",
+          "/upload/",
+          "*&calendar*",
+          "*?calendar*",
+          "*&x*",
+          "*?x*",
+          "*?orderid*",
+          "*&i*",
+          "*?i*",
+          "*&client_token*",
+          "*&ebtv*",
+          "*&id*",
+          "*&spellcheck*",
+          "/directory/",
+          "/checkout-external*"
+        ],
+        "eventPathBlocked": true
+      },
+      "feeds": [
+        {
+          "path": "/d/united-states--minneapolis/math--events/ics/",
+          "status": 200,
+          "bytes": 640834,
+          "type": "text/html",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/rss/",
+          "status": 404,
+          "bytes": 78933,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "AMS meetings",
+      "url": "https://www.ams.org/meetings/",
+      "host": "www.ams.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.28.217",
+              "104.18.29.217"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.28.217",
+              "104.18.29.217"
+            ]
+          }
+        ],
+        "resolved": [
+          "104.18.28.217",
+          "104.18.29.217",
+          "104.18.28.217",
+          "104.18.29.217"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 403,
+        "bytes": 28566,
+        "finalUrl": "https://www.ams.org/meetings/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 200,
+        "bytes": 3765,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/meetings/rss.xml",
+          "status": 403,
+          "bytes": 28597,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/rss.xml",
+          "status": 403,
+          "bytes": 28557,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Joint Mathematics Meetings",
+      "url": "https://jointmathematicsmeetings.org/",
+      "host": "jointmathematicsmeetings.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.4.62",
+              "104.18.5.62"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.4.62",
+              "104.18.5.62"
+            ]
+          }
+        ],
+        "resolved": [
+          "104.18.4.62",
+          "104.18.5.62",
+          "104.18.4.62",
+          "104.18.5.62"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 403,
+        "bytes": 5211,
+        "finalUrl": "http://jointmathematicsmeetings.org/jmm",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 200,
+        "bytes": 2676,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/jmm-api/meetings",
+          "status": 403,
+          "bytes": 28595,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/meetings/ics",
+          "status": 404,
+          "bytes": 1310,
+          "type": "text/html; charset=iso-8859-1",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Meetup Twin Cities Math Users",
+      "url": "https://www.meetup.com/twin-cities-math-users-group/events/",
+      "host": "www.meetup.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "bendingspoons.map.fastly.net.",
+              "199.232.211.52",
+              "199.232.215.52"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "bendingspoons.map.fastly.net.",
+              "199.232.211.52",
+              "199.232.215.52"
+            ]
+          }
+        ],
+        "resolved": [
+          "bendingspoons.map.fastly.net.",
+          "199.232.211.52",
+          "199.232.215.52",
+          "bendingspoons.map.fastly.net.",
+          "199.232.211.52",
+          "199.232.215.52"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 59739,
+        "finalUrl": "https://www.meetup.com/twin-cities-math-users-group/events/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 1,
+      "robots": {
+        "status": 200,
+        "bytes": 3770,
+        "disallowCount": 115,
+        "disallowed": [
+          "/files/",
+          "/fb/",
+          "/preview/",
+          "/n/*",
+          "*/calendar/*atom*",
+          "*/calendar/*rss*",
+          "*/calendar/*xml*",
+          "*/events/atom/*",
+          "*/events/rss/*",
+          "*/events/xml/*",
+          "*/rsvps/*atom*",
+          "*/rsvps/*rss*",
+          "*/rsvps/*xml*",
+          "*/newest/*atom*",
+          "*/newest/*rss*",
+          "*/newest/*xml*",
+          "/meetup_api/?",
+          "/meetup_api?",
+          "/*/meetup_api/",
+          "/*/meetup_api?"
+        ],
+        "eventPathBlocked": true
+      },
+      "feeds": [
+        {
+          "path": "/events/all/upcoming-ics/",
+          "status": 404,
+          "bytes": 49889,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events/ics/",
+          "status": 404,
+          "bytes": 49889,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events/rss/",
+          "status": 404,
+          "bytes": 49889,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Mathcamp",
+      "url": "https://www.mathcamp.org/2026/",
+      "host": "www.mathcamp.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.239.142.169"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.239.142.169"
+            ]
+          }
+        ],
+        "resolved": [
+          "104.239.142.169",
+          "104.239.142.169"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 13850,
+        "finalUrl": "https://www.mathcamp.org/2026/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [
+        "took place at Champlain College in Burlington, VT, from June 28 to August 2. See the menu bar"
+      ],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 404,
+        "bytes": 9358,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/feed/",
+          "status": 404,
+          "bytes": 9358,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events/ics/",
+          "status": 404,
+          "bytes": 9358,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "JuliaCon",
+      "url": "https://juliacon.org/2026/",
+      "host": "juliacon.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "185.199.109.153",
+              "185.199.108.153"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "185.199.108.153",
+              "185.199.109.153"
+            ]
+          }
+        ],
+        "resolved": [
+          "185.199.109.153",
+          "185.199.108.153",
+          "185.199.108.153",
+          "185.199.109.153"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 32055,
+        "finalUrl": "https://juliacon.org/2026/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [
+        "Johannes Gutenberg University Mainz (Germany, near Frankfurt). August 10-15, 2026.",
+        "&#40;August 9–15&#41;, covering travel from Frankfurt Airport to Mainz and around the city. We will distribute them before the conference digitally. &#40;No longer available for registrations after July 7.&#41;"
+      ],
+      "free": 1,
+      "prices": [],
+      "freeLines": [
+        "for free public transport within the"
+      ],
+      "online": 0,
+      "robots": {
+        "status": 200,
+        "bytes": 59,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/feed/",
+          "status": 404,
+          "bytes": 8049,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events.ics",
+          "status": 404,
+          "bytes": 8049,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "MTM-Akademie (name collision)",
+      "url": "https://www.mtm.org/events/",
+      "host": "www.mtm.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "193.32.64.141"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "193.32.64.141"
+            ]
+          }
+        ],
+        "resolved": [
+          "193.32.64.141",
+          "193.32.64.141"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 31797,
+        "finalUrl": "https://mtm.org/events/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 6,
+      "robots": {
+        "status": 200,
+        "bytes": 334,
+        "disallowCount": 7,
+        "disallowed": [
+          "/typo3/",
+          "/typo3conf/",
+          "/*?id=*               # non speaking URLs",
+          "/wartungsarbeiten/",
+          "/en/maintenance-work/",
+          "/mtm-newsletter/",
+          "/en/mtm-newsletter/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/events/ics/",
+          "status": 404,
+          "bytes": 46,
+          "type": "application/json; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/feed/",
+          "status": 404,
+          "bytes": 46,
+          "type": "application/json; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Symbolic Logic group",
+      "url": "https://symboliclogic.org/events/",
+      "host": "symboliclogic.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "74.208.236.82"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "74.208.236.82"
+            ]
+          }
+        ],
+        "resolved": [
+          "74.208.236.82",
+          "74.208.236.82"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 404,
+        "bytes": 1271,
+        "finalUrl": "https://symboliclogic.org/events/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 404,
+        "bytes": 1271,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/events/feed/",
+          "status": 404,
+          "bytes": 1271,
+          "type": "text/html",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/feed/",
+          "status": 404,
+          "bytes": 1271,
+          "type": "text/html",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Gresham lectures",
+      "url": "https://www.greshams.com/lectures/",
+      "host": "www.greshams.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.21.37.252",
+              "172.67.216.174"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "172.67.216.174",
+              "104.21.37.252"
+            ]
+          }
+        ],
+        "resolved": [
+          "104.21.37.252",
+          "172.67.216.174",
+          "172.67.216.174",
+          "104.21.37.252"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 404,
+        "bytes": 117912,
+        "finalUrl": "https://www.greshams.com/lectures/",
+        "soft404": true
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 200,
+        "bytes": 450,
+        "disallowCount": 6,
+        "disallowed": [
+          "/wp-content/uploads/wc-logs/",
+          "/wp-content/uploads/woocommerce_transient_files/",
+          "/wp-content/uploads/woocommerce_uploads/",
+          "/*?add-to-cart=",
+          "/*?*add-to-cart=",
+          "/wp/wp-admin/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/lectures/feed/",
+          "status": 404,
+          "bytes": 103177,
+          "type": "application/rss+xml; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/feed/",
+          "status": 200,
+          "bytes": 53807,
+          "type": "application/rss+xml; charset=UTF-8",
+          "feed": true,
+          "eventRows": 10,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "AMS (asl.org)",
+      "url": "https://www.asl.org/events",
+      "host": "www.asl.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "asl.finalsite.com.",
+              "clients.finalsitecdn.com.",
+              "104.17.162.123",
+              "104.17.165.123",
+              "104.17.163.123",
+              "104.17.166.123",
+              "104.17.164.123"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "asl.finalsite.com.",
+              "clients.finalsitecdn.com.",
+              "104.17.165.123",
+              "104.17.162.123",
+              "104.17.166.123",
+              "104.17.164.123",
+              "104.17.163.123"
+            ]
+          }
+        ],
+        "resolved": [
+          "asl.finalsite.com.",
+          "clients.finalsitecdn.com.",
+          "104.17.162.123",
+          "104.17.165.123",
+          "104.17.163.123",
+          "104.17.166.123",
+          "104.17.164.123",
+          "asl.finalsite.com.",
+          "clients.finalsitecdn.com.",
+          "104.17.165.123",
+          "104.17.162.123",
+          "104.17.166.123",
+          "104.17.164.123",
+          "104.17.163.123"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 403,
+        "bytes": 5315,
+        "finalUrl": "https://www.asl.org/events",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 200,
+        "bytes": 88226,
+        "disallowCount": 1472,
+        "disallowed": [
+          "/page.cfm",
+          "/cf_calendar/printpdf.cfm",
+          "/*?const_page=",
+          "/*&const_page=",
+          "/fs/",
+          "/cf_enotify/",
+          "/*?const_page=",
+          "/*&const_page=",
+          "/extracurricular/community-action/west-london-mun$",
+          "/extracurricular/community-action/west-london-mun?",
+          "/extracurricular/community-action/west-london-mun/~",
+          "/asl-families/eagles-photos/2022-23$",
+          "/asl-families/eagles-photos/2022-23?",
+          "/asl-families/eagles-photos/2022-23/~",
+          "/about/about-asl/accreditation-and-ofsted/ofsted-report-2021$",
+          "/about/about-asl/accreditation-and-ofsted/ofsted-report-2021?",
+          "/about/about-asl/accreditation-and-ofsted/ofsted-report-2021/~",
+          "/asl-families/eagles-photos$",
+          "/asl-families/eagles-photos?",
+          "/asl-families/eagles-photos/~"
+        ],
+        "eventPathBlocked": true
+      },
+      "feeds": [
+        {
+          "path": "/events/feed/",
+          "status": 403,
+          "bytes": 5341,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/rss.xml",
+          "status": 403,
+          "bytes": 5321,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "submap.cc",
+      "url": "https://submap.cc/",
+      "host": "submap.cc",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 3,
+            "error": null,
+            "answer": []
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 3,
+            "error": null,
+            "answer": []
+          }
+        ],
+        "resolved": null,
+        "nx": true
+      },
+      "page": {
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "markers": {},
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": null,
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "feeds": []
+    },
+    {
+      "name": "mathseminars.net",
+      "url": "https://mathseminars.net/",
+      "host": "mathseminars.net",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 3,
+            "error": null,
+            "answer": []
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 3,
+            "error": null,
+            "answer": []
+          }
+        ],
+        "resolved": null,
+        "nx": true
+      },
+      "page": {
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "markers": {},
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": null,
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "feeds": []
+    },
+    {
+      "name": "jointmathematics.com",
+      "url": "https://jointmathematics.com/",
+      "host": "jointmathematics.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 3,
+            "error": null,
+            "answer": []
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 3,
+            "error": null,
+            "answer": []
+          }
+        ],
+        "resolved": null,
+        "nx": true
+      },
+      "page": {
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "markers": {},
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": null,
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "feeds": []
+    },
+    {
+      "name": "mathgoverschool.org",
+      "url": "https://mathgoverschool.org/",
+      "host": "mathgoverschool.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 3,
+            "error": null,
+            "answer": []
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 3,
+            "error": null,
+            "answer": []
+          }
+        ],
+        "resolved": null,
+        "nx": true
+      },
+      "page": {
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "markers": {},
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": null,
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "feeds": []
+    },
+    {
+      "name": "mtcmath.org",
+      "url": "https://mtcmath.org/",
+      "host": "mtcmath.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 3,
+            "error": null,
+            "answer": []
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 3,
+            "error": null,
+            "answer": []
+          }
+        ],
+        "resolved": null,
+        "nx": true
+      },
+      "page": {
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "markers": {},
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": null,
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "feeds": []
+    },
+    {
+      "name": "mathematicalseminars.com",
+      "url": "https://mathematicalseminars.com/",
+      "host": "mathematicalseminars.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 3,
+            "error": null,
+            "answer": []
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 3,
+            "error": null,
+            "answer": []
+          }
+        ],
+        "resolved": null,
+        "nx": true
+      },
+      "page": {
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "markers": {},
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": null,
+        "error": "not fetched: no A record at the public resolver"
+      },
+      "feeds": []
+    },
+    {
+      "name": "UMN School of Math upcoming events",
+      "url": "https://cse.umn.edu/math/upcoming-events-0",
+      "host": "cse.umn.edu",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.21.11",
+              "104.18.20.11"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.20.11",
+              "104.18.21.11"
+            ]
+          }
+        ],
+        "resolved": [
+          "104.18.21.11",
+          "104.18.20.11",
+          "104.18.20.11",
+          "104.18.21.11"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 97232,
+        "finalUrl": "https://cse.umn.edu/math/upcoming-events-0",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 2,
+      "dateLines": [
+        "Wednesday, Dec. 9, 2026, 3:35 p.m.",
+        "Wednesday, Dec. 9, 2026, 4:35 p.m."
+      ],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 4,
+      "robots": {
+        "status": 200,
+        "bytes": 1710,
+        "disallowCount": 25,
+        "disallowed": [
+          "/core/",
+          "/profiles/",
+          "/README.txt",
+          "/web.config",
+          "/admin/",
+          "/comment/reply/",
+          "/filter/tips/",
+          "/node/add/",
+          "/search/",
+          "/user/register/",
+          "/user/password/",
+          "/user/login/",
+          "/user/logout/",
+          "/index.php/admin/",
+          "/index.php/comment/reply/",
+          "/index.php/filter/tips/",
+          "/index.php/node/add/",
+          "/index.php/search/",
+          "/index.php/user/password/",
+          "/index.php/user/register/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/math/upcoming-events-0/rss",
+          "status": 404,
+          "bytes": 89026,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/rss",
+          "status": 404,
+          "bytes": 108669,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/feed",
+          "status": 200,
+          "bytes": 121343,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "UMN IMA upcoming events",
+      "url": "https://cse.umn.edu/ima/upcoming-events",
+      "host": "cse.umn.edu",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.21.11",
+              "104.18.20.11"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.20.11",
+              "104.18.21.11"
+            ]
+          }
+        ],
+        "resolved": [
+          "104.18.21.11",
+          "104.18.20.11",
+          "104.18.20.11",
+          "104.18.21.11"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 78273,
+        "finalUrl": "https://cse.umn.edu/ima/upcoming-events",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 12,
+      "dateLines": [
+        "Tuesday, Dec. 8, 2026, 1:25 p.m.",
+        "Tuesday, Dec. 8, 2026, 2:25 p.m.",
+        "Tuesday, Jan. 19, 2027, 1:25 p.m.",
+        "Tuesday, Jan. 19, 2027, 2:25 p.m.",
+        "Friday, Feb. 5, 2027, 1:25 p.m.",
+        "Friday, Feb. 5, 2027, 2:25 p.m."
+      ],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 11,
+      "robots": {
+        "status": 200,
+        "bytes": 1710,
+        "disallowCount": 25,
+        "disallowed": [
+          "/core/",
+          "/profiles/",
+          "/README.txt",
+          "/web.config",
+          "/admin/",
+          "/comment/reply/",
+          "/filter/tips/",
+          "/node/add/",
+          "/search/",
+          "/user/register/",
+          "/user/password/",
+          "/user/login/",
+          "/user/logout/",
+          "/index.php/admin/",
+          "/index.php/comment/reply/",
+          "/index.php/filter/tips/",
+          "/index.php/node/add/",
+          "/index.php/search/",
+          "/index.php/user/password/",
+          "/index.php/user/register/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/ima/upcoming-events/rss",
+          "status": 404,
+          "bytes": 70352,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/rss",
+          "status": 404,
+          "bytes": 108669,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/feed",
+          "status": 200,
+          "bytes": 121343,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "UMN public lectures",
+      "url": "https://cse.umn.edu/math/public-lectures",
+      "host": "cse.umn.edu",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.21.11",
+              "104.18.20.11"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.20.11",
+              "104.18.21.11"
+            ]
+          }
+        ],
+        "resolved": [
+          "104.18.21.11",
+          "104.18.20.11",
+          "104.18.20.11",
+          "104.18.21.11"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 91752,
+        "finalUrl": "https://cse.umn.edu/math/public-lectures",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 2,
+      "prices": [],
+      "freeLines": [
+        "Public lectures are free and open to the public. They feature distinguished mathematicians and scientists who illuminate the role of mathematics in understanding our world and shaping our lives.&nbsp;"
+      ],
+      "online": 4,
+      "robots": {
+        "status": 200,
+        "bytes": 1710,
+        "disallowCount": 25,
+        "disallowed": [
+          "/core/",
+          "/profiles/",
+          "/README.txt",
+          "/web.config",
+          "/admin/",
+          "/comment/reply/",
+          "/filter/tips/",
+          "/node/add/",
+          "/search/",
+          "/user/register/",
+          "/user/password/",
+          "/user/login/",
+          "/user/logout/",
+          "/index.php/admin/",
+          "/index.php/comment/reply/",
+          "/index.php/filter/tips/",
+          "/index.php/node/add/",
+          "/index.php/search/",
+          "/index.php/user/password/",
+          "/index.php/user/register/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/math/public-lectures/rss",
+          "status": 404,
+          "bytes": 89024,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/rss",
+          "status": 429,
+          "bytes": 5232,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "UMN IMA data science seminar",
+      "url": "https://cse.umn.edu/ima/data-science-seminars",
+      "host": "cse.umn.edu",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.21.11",
+              "104.18.20.11"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.18.21.11",
+              "104.18.20.11"
+            ]
+          }
+        ],
+        "resolved": [
+          "104.18.21.11",
+          "104.18.20.11",
+          "104.18.21.11",
+          "104.18.20.11"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 429,
+        "bytes": 5302,
+        "finalUrl": "https://cse.umn.edu/ima/data-science-seminars",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 429,
+        "bytes": 5240,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/ima/data-science-seminars/rss",
+          "status": 429,
+          "bytes": 5318,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/rss",
+          "status": 429,
+          "bytes": 5233,
+          "type": "text/html; charset=UTF-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "MCTM events (Minnesota Council of Teachers of Mathematics)",
+      "url": "https://mctm.org/events/",
+      "host": "mctm.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "34.226.77.200"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "34.226.77.200"
+            ]
+          }
+        ],
+        "resolved": [
+          "34.226.77.200",
+          "34.226.77.200"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 989134,
+        "finalUrl": "https://mctm.org/events/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 34,
+      "dateLines": [
+        "April 24, 2025 Symposium &amp; April 25-26, 2025 Spring Conference",
+        "April 23, 2026 Symposium &amp; April 24-25, 2026 Spring Conference",
+        "April 22, 2027 Symposium &amp; April 23-24, 2027 Spring Conference",
+        "April 27, 2028 Symposium &amp; April 28-29, 2028 Spring Conference",
+        "April 26, 2029 Symposium &amp; April 27-28, 2029 Spring Conference&nbsp;",
+        "September 22, 2026"
+      ],
+      "free": 2,
+      "prices": [
+        "$240",
+        "$195"
+      ],
+      "freeLines": [
+        "5 or more participants are at $195. One free administrator registration for every four 4 registrations.",
+        "Option for one free speaker session on the regular floor"
+      ],
+      "online": 9,
+      "robots": {
+        "status": 200,
+        "bytes": 707,
+        "disallowCount": 19,
+        "disallowed": [
+          "/Captcha/",
+          "/Admin/",
+          "/Content/Pictures/PageThumb.ashx",
+          "/Content/Pictures/tempUserPicture.ashx",
+          "/Common/Editor/ExternalLink/",
+          "/Content/Members/MemberDirectoryWebService.asmx",
+          "/Content/Members/SubscriptionWebService.asmx",
+          "/Sys/MemberDirectory/LoadMembers",
+          "/ScriptResource.axd",
+          "/WebResource.axd",
+          "/CustomUrlHandler.ashx",
+          "/*CheckHttpsAuthentication",
+          "/Sys/FinDocument/",
+          "/widget/Sys/FinDocument/",
+          "/Sys/Login",
+          "/Sys/Search",
+          "/Sys/Token/Process",
+          "/Sys/Api/*",
+          "/*&SelectedDate=*"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/events/rss",
+          "status": 200,
+          "bytes": 1337330,
+          "type": "text/xml",
+          "feed": true,
+          "eventRows": 14,
+          "error": null
+        },
+        {
+          "path": "/rss.xml",
+          "status": 404,
+          "bytes": 48128,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events/feed",
+          "status": 200,
+          "bytes": 989138,
+          "type": "text/html; charset=utf-8",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "JuliaHub events (the host Julia Computing links to)",
+      "url": "https://juliahub.com/events",
+      "host": "juliahub.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "52.84.127.33",
+              "52.84.127.123",
+              "52.84.127.47",
+              "52.84.127.70"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "108.156.107.6",
+              "108.156.107.27",
+              "108.156.107.61",
+              "108.156.107.102"
+            ]
+          }
+        ],
+        "resolved": [
+          "52.84.127.33",
+          "52.84.127.123",
+          "52.84.127.47",
+          "52.84.127.70",
+          "108.156.107.6",
+          "108.156.107.27",
+          "108.156.107.61",
+          "108.156.107.102"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 637355,
+        "finalUrl": "https://juliahub.com/events",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 31,
+      "dateLines": [
+        "Dec 9, 2026, 12:00 PM",
+        "Dec 16, 2026, 12:00 PM",
+        "Dec 9, 2026, 12:00 PM",
+        "Dec 16, 2026, 12:00 PM",
+        "Dec 9, 2026, 12:00 PM",
+        "Dec 16, 2026, 12:00 PM"
+      ],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 40,
+      "robots": {
+        "status": 200,
+        "bytes": 65,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": [
+        {
+          "path": "/events/feed",
+          "status": 404,
+          "bytes": 296076,
+          "type": "text/html",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/feed",
+          "status": 404,
+          "bytes": 296076,
+          "type": "text/html",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        },
+        {
+          "path": "/events.ics",
+          "status": 404,
+          "bytes": 296076,
+          "type": "text/html",
+          "feed": false,
+          "eventRows": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "submap.com (near neighbour of submap.cc)",
+      "url": "https://submap.com/",
+      "host": "submap.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "76.76.21.21"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "76.76.21.21"
+            ]
+          }
+        ],
+        "resolved": [
+          "76.76.21.21",
+          "76.76.21.21"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 404,
+        "bytes": 85,
+        "finalUrl": "https://submap.com/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 404,
+        "bytes": 85,
+        "disallowCount": 0,
+        "disallowed": [],
+        "eventPathBlocked": false
+      },
+      "feeds": []
+    },
+    {
+      "name": "submap.net (near neighbour of submap.cc)",
+      "url": "https://submap.net/",
+      "host": "submap.net",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "172.67.173.115",
+              "104.21.55.220"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "104.21.55.220",
+              "172.67.173.115"
+            ]
+          }
+        ],
+        "resolved": [
+          "172.67.173.115",
+          "104.21.55.220",
+          "104.21.55.220",
+          "172.67.173.115"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 200,
+        "bytes": 200980,
+        "finalUrl": "https://submap.net/",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 7,
+      "prices": [],
+      "freeLines": [
+        "10 free credits",
+        "You've reached the free preview limit. Create a free account and get:",
+        "Create Free Account",
+        "You're seeing the first 300 results. Create a free account to get",
+        "Create Free Account"
+      ],
+      "online": 0,
+      "robots": {
+        "status": 200,
+        "bytes": 2982,
+        "disallowCount": 5,
+        "disallowed": [
+          "/login.html",
+          "/settings.html",
+          "/team.html",
+          "/api/",
+          "/data/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": []
+    },
+    {
+      "name": "mathseminars.org (near neighbour of mathseminars.net)",
+      "url": "https://mathseminars.org/",
+      "host": "mathseminars.org",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "18.1.37.31"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "18.1.37.31"
+            ]
+          }
+        ],
+        "resolved": [
+          "18.1.37.31",
+          "18.1.37.31"
+        ],
+        "nx": false
+      },
+      "page": {
+        "error": "ERR_TLS_CERT_ALTNAME_INVALID",
+        "message": "fetch failed"
+      },
+      "markers": {},
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": null,
+        "error": "ERR_TLS_CERT_ALTNAME_INVALID"
+      },
+      "feeds": []
+    },
+    {
+      "name": "mathseminars.com (near neighbour of mathseminars.net)",
+      "url": "https://mathseminars.com/",
+      "host": "mathseminars.com",
+      "dns": {
+        "instrument": "dns.google + cloudflare-dns",
+        "answers": [
+          {
+            "resolver": "dns.google",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "64.190.63.222"
+            ]
+          },
+          {
+            "resolver": "cloudflare-dns",
+            "status": 0,
+            "error": null,
+            "answer": [
+              "64.190.63.222"
+            ]
+          }
+        ],
+        "resolved": [
+          "64.190.63.222",
+          "64.190.63.222"
+        ],
+        "nx": false
+      },
+      "page": {
+        "status": 503,
+        "bytes": 489,
+        "finalUrl": "https://sedo.com/search/details/?partnerid=324561&language=us&domain=mathseminars.com&origin=sales_lander_15&utm_medium=Parking&utm_campaign=offerpage",
+        "soft404": false
+      },
+      "markers": {
+        "Free!": 0,
+        "Free with general admission": 0,
+        "Free for Members": 0,
+        "Free for Everyone": 0,
+        "( online )": 0,
+        "( in person )": 0,
+        "Eastern Time Zone": 0
+      },
+      "datedRows": 0,
+      "dateLines": [],
+      "free": 0,
+      "prices": [],
+      "freeLines": [],
+      "online": 0,
+      "robots": {
+        "status": 200,
+        "bytes": 596,
+        "disallowCount": 9,
+        "disallowed": [
+          "/info/",
+          "/search/",
+          "/info/",
+          "/search/",
+          "/parking.php4",
+          "/info/",
+          "/search/",
+          "/info/",
+          "/search/"
+        ],
+        "eventPathBlocked": false
+      },
+      "feeds": []
+    }
+  ]
+}
