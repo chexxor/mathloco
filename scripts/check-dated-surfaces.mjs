@@ -107,6 +107,10 @@ const artifactRead = (distDir = DIST, serverEntry = resolve(join(distDir, '..', 
   return {
     pages,
     unreadable,
+    // The refusal names the stamps it compared, so it must compare the ones it READ. Keeping `DIST` here
+    // would print the real artifact's stamps while judging a fixture - an instrument that exists to state its
+    // denominator cannot state it from a different artifact (**S203**, **D598**).
+    distDir, out, entryStamp: artifactStamp(distDir),
     baked: manifestPageRoutes(serverEntry).filter((r) => r.prerender).map((r) => r.route),
     clock: man?.renderClock,
     snapshot: man,
@@ -119,8 +123,8 @@ const artifactBlocker = (read) => {
   const ruledMissing = [...RULED.keys()].filter((r) => read.unreadable.includes(r));
   const snap = read.snapshot;
   const why = !snap
-    ? `no render snapshot in ${SNAPSHOT_DIR}`
-    : `the snapshot in ${SNAPSHOT_DIR} is stamped ${new Date(snap.artifactStamp).toISOString()} and the artifact's own entry is stamped ${new Date(artifactStamp(DIST)).toISOString()} — a snapshot older than the build is a page set the Worker never serves`;
+    ? `no render snapshot in ${read.out}`
+    : `the snapshot in ${read.out} is stamped ${new Date(snap.artifactStamp).toISOString()} and the artifact's own entry is stamped ${new Date(read.entryStamp).toISOString()} — a snapshot older than the build is a page set the Worker never serves`;
   return `${read.unreadable.length} served route(s) have no readable HTML (${read.unreadable.join(', ')}) because ${why}. ${ruledMissing.length ? `The ruled routes ${ruledMissing.join(', ')} are Worker-rendered (ADR-0012), so their only HTML is that snapshot. ` : ''}Run \`npm run build && npm run render:snapshot\` before this gate; a short denominator is not a clean artifact, it is a blind spot (S203, D598).`;
 };
 
@@ -504,8 +508,14 @@ if (selftest) {
   const gFresh = plantArtifact(0);        // gate cry "ruled route missing" about a clean artifact (S203, D598)
   const gBlock = artifactBlocker(gNoSnap);
   const staleBlock = artifactBlocker(gStale);
+  // The stale refusal must quote the FIXTURE's two stamps, not the real dist's: 60,000ms apart, exactly as
+  // planted, or the instrument is printing a denominator it never read.
+  // gStale.entryStamp is the fixture entry as artifactRead() saw it; taking the mtime here would read the
+  // entry gFresh re-wrote one line later.
+  const fixtureEntry = gStale.entryStamp;
   const guardRefuse = !!gBlock && gNoSnap.unreadable.join(',') === '/,/dates' && /render snapshot/.test(gBlock);
-  const guardStale = !!staleBlock && gStale.unreadable.join(',') === '/,/dates' && /older than the build/.test(staleBlock);
+  const guardStale = !!staleBlock && gStale.unreadable.join(',') === '/,/dates' && /older than the build/.test(staleBlock)
+    && staleBlock.includes(new Date(fixtureEntry - 60000).toISOString()) && staleBlock.includes(new Date(fixtureEntry).toISOString());
   const guardFresh = !artifactBlocker(gFresh) && gFresh.pages.length === 3 && gFresh.clock === '2026-12-07T12:00:00Z';
   const cases = [
     { name: 'clean control: the page of record prints dates with handles', pages: [{ route: '/', html: page('<p>See the schedule</p>') }, { route: '/dates', html: schedule }, { route: '/join', html: page('<p>Ways in</p>') }], want: [] },
@@ -589,7 +599,7 @@ if (selftest) {
   console.log(`${walkOk ? 'ok   walked' : 'FAIL walked'}  the route walker reads index.html as "/" and a directory as its route   ${routes.join(',')}`);
   if (!walkOk) bad++;
   console.log(`${guardRefuse ? 'ok   guard' : 'FAIL guard'}  a served route with no file and no snapshot is refused by name, not judged   ${guardRefuse ? 'refused: ' + gNoSnap.unreadable.join(', ') : gBlock ? 'refused the wrong routes' : 'no refusal at all'}`);
-  console.log(`${guardStale ? 'ok   guard' : 'FAIL guard'}  a snapshot stamped older than the build is refused by the same denominator   ${guardStale ? 'refused: ' + gStale.unreadable.join(', ') : staleBlock ? 'refused the wrong routes' : 'no refusal at all'}`);
+  console.log(`${guardStale ? 'ok   guard' : 'FAIL guard'}  a snapshot stamped older than the build is refused by the same denominator, quoting the stamps it compared   ${guardStale ? 'refused: ' + gStale.unreadable.join(', ') + ' - ' + new Date(fixtureEntry - 60000).toISOString() + ' vs ' + new Date(fixtureEntry).toISOString() : staleBlock ? 'refused, but not with the stamps it read' : 'no refusal at all'}`);
   console.log(`${guardFresh ? 'ok   guard' : 'FAIL guard'}  the same fixture with a snapshot stamped from its own entry reads clean   ${gFresh.pages.length} page(s), ${artifactBlocker(gFresh) ? 'refused' : 'audited'}`);
   if (!guardRefuse || !guardStale || !guardFresh) bad++;
   rmSync(FIX, { recursive: true, force: true });
