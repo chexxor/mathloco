@@ -32,13 +32,15 @@
 //                          element, or a card that paints more than one exit line. The ways in are one line
 //                          or the fold cannot be counted (MS76 F12, S186).
 //   INFO  the role census — per page: primaries, secondaries, and each primary's words. The secondary count
-//                          is PRINTED, NOT BOUNDED: the corpus that proposes "at most two secondary" is
-//                          contradicted by our own shipped tree (three secondary roles on `/` and three on
-//                          `/join`), so that budget is refused as `DRAFT·secondary-budget` — the same class as
-//                          §1's refusal of Carbon's carrier count. A gate that failed today's artifact for a
-//                          foreign number would be a bar nobody owns.
+//                          is PRINTED, NOT BOUNDED, and that is now a ruling rather than a draft marker
+//                          (**S196**, **D591**, ratified 2026-12-07): the corpus that proposes "at most two
+//                          secondary" is contradicted by our own shipped tree (four secondary roles on `/`, three
+//                          on `/join`), so the cap is refused outright — the same class as §1's refusal of
+//                          Carbon's carrier count. A gate that failed today's artifact for a foreign number would
+//                          be a bar nobody owns. The census is printed so the number is visible if the shape of
+//                          the page ever changes.
 //
-// Deliberately NOT enforced: a cap on secondaries (above); that every page HAVE a primary — `/chat`, `/dates`
+// Deliberately NOT enforced: a cap on secondaries (ruled out, **S196**, **D591**); that every page HAVE a primary — `/chat`, `/dates`
 // and `/past` ship none, and a page with no shout is a page, not a defect; that a role match its paint
 // (`check:render` reads the fill and the ring off the rendered box, which is where paint is knowable); and any
 // claim across pages — the exit band is chrome, so one page's primary being another page's secondary is the
@@ -376,7 +378,7 @@ const runReal = () => {
       .map((m) => `"${controlText(html, m.index + m[0].length, m[1])}" -> ${hrefOf(m[2]) || 'no href'}`);
     if (named.length) console.log(`  ${p.route} primary: ${named.join('  ')}`);
   }
-  console.log(`secondary roles: ${census.reduce((n, c) => n + c.secondary, 0)} across the artifact — printed, not bounded (DRAFT·secondary-budget).`);
+  console.log(`secondary roles: ${census.reduce((n, c) => n + c.secondary, 0)} across the artifact — printed, not bounded: no secondary cap is enforced (ruled S196, D591).`);
   const fails = primaryFindings(pages);
   for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
   console.log(fails.length
