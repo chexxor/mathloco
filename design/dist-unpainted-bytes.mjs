@@ -8,9 +8,11 @@
 // "what will ship" — none of them asks whether a byte that ships is ever **painted**. It found the class
 // twice: the seven `src/assets/photos/event-*.png` (D359's sweep, R7 of the round-4 rulings letter) and,
 // still standing, the two horizon leaves `HorizonBand.astro` keeps on the shelf because deleting artwork
-// no surface paints is "a different change with its own sweep" (D343): @measured 2026-11-16 by this probe,
-// **540,262 bytes = 51.6% of the 1,047,320-byte artifact and 70.9% of its 11 carried assets** — and PNG
-// does not gzip (234,773 raw → 234,790 gzipped), so the visitor pays essentially all of it on every visit. Astro copies every file under
+// no surface paints is "a different change with its own sweep" (D343): **540,262 bytes** — @measured 2026-11-16
+// **51.6% of the 1,047,320-byte artifact and 70.9% of its 11 carried assets**, @measured 2026-12-07 **29.0% of a
+// 1,861,100-byte artifact and 33.2% of its 13 carried assets**. The orphan bytes did not move; the artifact grew
+// around them, which is why every share this probe prints carries its own denominator. And PNG does not gzip
+// (234,773 raw → 234,790 gzipped), so the visitor pays essentially all of it on every visit. Astro copies every file under
 // `src/assets/` into `dist` with a content hash, so an asset a component stopped referencing still ships.
 // A byte that ships and never paints is the cheapest defect in the artifact: the visitor pays it on every
 // visit and no reader can be shown it.
@@ -25,7 +27,7 @@
 // reference is either the exact emitted basename, or the basename with its hash segment removed. A scan
 // that checks only the hashed form reports every painted asset as an orphan, and a share quoted
 // against the asset folder rather than the artifact moves the number by half — which is how the same 540,262
-// bytes were once called 52.4% (of 1,031,421) and are now 51.6% of the artifact and 70.9% of its assets.
+// bytes were once called 52.4% (of 1,031,421).
 // THE SECOND HALF (MS28, 2026-12-07): the same question asked of TEXT. An asset a component stopped
 // referencing ships; so does every `<!-- ... -->` an .astro template carries, because Astro emits template
 // comments into the page. A comment is a byte a visitor downloads and no reader can be shown, which is
@@ -35,6 +37,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { builtPageFiles } from './dist-pages.mjs';
+import { servedRoutes } from './emitted-routes.mjs';
 
 const DIST = (process.argv.find((a, i) => i > 0 && a === '--dist') ? process.argv[process.argv.indexOf('--dist') + 1] : 'dist/client');
 const json = process.argv.includes('--json');
@@ -56,7 +59,18 @@ const CARRIED = /\.(png|jpe?g|webp|avif|gif|svg|woff2?|ttf|ico)$/i;
 // the S191/D586 class in a second gate: the denominator was the build's file list, not the artifact the
 // Worker serves. `builtPageFiles` is the same page list `check:ext-links` and the ceiling probe use, so the
 // instruments read one set of pages (D264).
-const servedRaw = builtPageFiles(DIST).map((p) => readFileSync(p.file, 'utf8')).join('');
+// **The denominator guard (MS28, S198, and the S191/D586 class).** A probe that quietly drops a served route
+// from its haystack prints a confident wrong number: after `npm run build` alone the snapshot for `/` and
+// `/dates` does not exist yet, so the page list is four files and the probe calls **6** assets orphans —
+// **1,475,804 bytes, 79.3% of the artifact** — including the hero plate the home page paints @measured
+// 2026-12-07. It refuses instead: a page list shorter than the served-route list is not an artifact it can see.
+const pagesForScan = builtPageFiles(DIST);
+const missingSnapshot = servedRoutes(DIST).filter((r) => !pagesForScan.some((p) => p.route === r));
+if (missingSnapshot.length) {
+  console.error(`dist-unpainted-bytes: refusing. ${missingSnapshot.length} served route(s) (${missingSnapshot.join(', ')}) have no page to read, so their asset references are invisible. / and /dates are prerender = false (ADR-0012, MS50) and their HTML lives only in the render snapshot; run \`npm run render:snapshot\` before this probe. @measured 2026-12-07: with no snapshot the file walk called 6 assets orphans (1,475,804 bytes, 79.3% of the artifact), including the hero plate the home page paints.`);
+  process.exit(1);
+}
+const servedRaw = pagesForScan.map((p) => readFileSync(p.file, 'utf8')).join('');
 const haystack = files.filter((f) => READABLE.test(f)).reduce((a, f) => a + readFileSync(f, 'utf8'), '') + servedRaw;
 const totalBytes = files.reduce((a, f) => a + statSync(f).size, 0);
 const carried = files.filter((f) => CARRIED.test(f));
@@ -76,12 +90,13 @@ const carriedBytes = carried.reduce((a, f) => a + statSync(f).size, 0);
 
 // ---- bytes that ship and never paint, counted in the HTML itself ----
 const COMMENT = /<!--[\s\S]*?-->/g;
-const pages = builtPageFiles(DIST).map((p) => {
+const pages = pagesForScan.map((p) => {
   const raw = readFileSync(p.file, 'utf8');
   const comments = raw.match(COMMENT) || [];
   const stripped = raw.replace(COMMENT, '');
   return {
     route: p.route,
+    file: p.file,
     count: comments.length,
     raw: comments.reduce((a, c) => a + c.length, 0),
     gzip: gzipSync(raw).length - gzipSync(stripped).length,
@@ -98,6 +113,7 @@ if (json) {
     comments: { raw: commentRaw, gzip: commentGzip, htmlGzip, pages } }, null, 1));
 } else {
   console.log(`dist/client artifact: ${files.length} files, ${totalBytes} bytes (${(totalBytes / 1024).toFixed(0)} KB), ${carried.length} carried assets (${carriedBytes} bytes)`);
+  console.log(`pages searched (${pages.length} served routes): ${pages.map((p) => `${p.route} <- ${p.file}`).join(', ')}`);
   console.log(`carried, painted:   ${rows.filter((r) => r.painted).map((r) => `${r.file.split('/').pop()} ${r.bytes}b`).join(', ') || 'none'}`);
   console.log(`carried, NEVER painted (${orphans.length}, ${orphanBytes} bytes = ${(orphanBytes / totalBytes * 100).toFixed(1)}% of the artifact, ${(orphanBytes / carriedBytes * 100).toFixed(1)}% of its assets):`);
   for (const r of orphans) console.log(`  ${r.file}  ${r.bytes} bytes raw / ${r.gzip} gzip`);

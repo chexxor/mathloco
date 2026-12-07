@@ -83,10 +83,14 @@ same bytes; only one of them is the rule.
 
 **c. (Recorded, not new.) Two horizon leaves still ship unpainted.** `horizon-euclid1903.-C5zpbMq.png`
 (**234,773** raw / **234,790** gzip) and `horizon-radio1922.DF1DcIHr.png` (**305,489** / **305,053**) —
-**540,262 bytes**, **28.2%** of the **1,918,487**-byte artifact and **33.2%** of its 13 carried assets. The
+**540,262 bytes**, **29.0%** of the **1,861,100**-byte artifact (30 files, measured on a clean `npm run build`
+@measured 2026-12-07) and **33.2%** of its 13 carried assets. The
 share fell from **51.6%** because the artifact grew, not because the leaves shrank: the same 540,262 bytes
 against a 1,047,320-byte artifact @measured 2026-11-16. A percentage without its denominator is a claim about a
-byte count that moves every round.
+byte count that moves every round — and the denominator itself is not stable: a run of this probe taken while a
+browser gate had left measurement copies inside `dist/client` read 31 files and 1,918,487 bytes, 57,387 bytes of
+scratch that no visitor downloads @measured 2026-12-07. The artifact total is therefore quoted from a clean build,
+and the probe now prints the page list it searched so a reader can see what went into the number.
 
 ## 4. What the measurements said about the instruments
 
@@ -105,7 +109,13 @@ Four probes were wrong before they were right, and each fix is in this round's c
    `prerender = false`, so their asset references live only in `dist/server/entry.mjs`; the walk reported **4**
    orphaned assets — **614,498 bytes** — including `join.jpg` and `venue.jpg`, both painted by the home page.
    That is the **S191**/**D586** denominator class sitting in a probe rather than a gate: the instrument's page
-   list was the build's file list, not the artifact the Worker serves.
+   list was the build's file list, not the artifact the Worker serves. Fixing the haystack exposed a second
+   failure of the same class: the page list comes from `builtPageFiles()`, which **silently drops a served route
+   whose file is not on disk**, so running the probe after `npm run build` alone — before `npm run render:snapshot` —
+   searched four pages and called **6** assets orphans, **1,475,804 bytes, 79.3%** of the artifact, hero plate
+   included @measured 2026-12-07. The probe now compares its page list with `servedRoutes()` and **refuses**
+   (exit 1, with the command to run) rather than printing a number for an artifact it cannot see — the
+   **S192**/**D587** rule, applied to a probe.
 
 ## 5. What the operator owes, ranked
 
