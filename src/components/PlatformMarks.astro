@@ -1,6 +1,6 @@
 ---
 /**
- * The platform sprite (S026, D294): every sign-up mark's path data, painted once per page.
+ * The platform sprite (S026, D294): the path data for the sign-up marks this render actually paints, shipped once.
  *
  * Why a sprite and not three inline `<svg>`s: a page that prints several sign-up links prints the same drawing
  * several times. Inlining the glyphs would ship the Meetup path (2,356 characters @measured 2026-11-13 by
@@ -8,49 +8,68 @@
  * a `<use href="#pm-meetup">` in each link ships the path data once and the references cost ~22 bytes each.
  *
  * **Read the trade as it measures today, not as it measured in November** (`node design/platform-mark-cost.mjs`,
- * @measured 2026-12-06, Linux native, Node 24.22.1, gzip of the served page, `/` and `/dates` read through
- * `servedRoutes()`/`pageFile()` per **D586**): the sprite is 4,307 raw / **1,892 gzip** and costs **+2,147 gzip**
- * on `/` (2 marks) and **+2,133** on `/dates` (4 marks), while writing the same glyphs into those same pages costs
- * **+1,484** and **+1,524**. On the artifact as it ships the sprite is **663** and **609 gzip dearer than
- * inlining**, and the probe's 1-8-cluster sweep never crosses on either page's shape (2,206/1,569 at one cluster,
- * 2,321/1,911 at eight). The **3-cluster** crossover **D300** measured belongs to `/schedule` when it printed five
- * clusters; the cluster moved into the card (**MS78**, **S194**, **D589**) and no route paints more than one exit
- * line of two marks, so D300's arithmetic stands but its trigger has not fired. What the sprite still pays for is
- * single-sourcing: one file of path data (`src/lib/platform-marks.mjs`) that `check:sprite-claim` and
- * `check:render` can both read, and one definition per page rather than one copy per link. What it also ships is
- * measured: this component prints all three glyphs on every page that paints a card, and every such page paints
- * only Meetup and Facebook — a sprite carrying only the symbols the render references costs **+1,541** on `/` and
- * **+1,550** on `/dates`, so **606** and **583 gzip** per page go out for a drawing no page paints (the sprite's own
- * gzip falls from 1,892 to 1,366) @measured 2026-12-06 by the same probe. Trimming it is an open operator
- * decision.
- * Two consequences the gates enforce: the sprite is emitted by the component that draws the marks —
- * `EventCard.astro` since **MS78**, `SignUpLinks.astro` for a standing cluster — never by the layout, so a page
+ * @measured 2026-12-07, Linux native, Node 24.22.1, gzip of the served page, `/` and `/dates` read through
+ * `servedRoutes()`/`pageFile()` per **D586**): the sprite a render ships now is **2,973 raw / 1,370 gzip** and
+ * costs **+1,544 gzip** on `/` (2 marks) and **+1,551** on `/dates` (4 marks). Shipping the whole three-glyph table
+ * in its place would cost **+2,153** and **+2,137**, so the trim keeps **609** and **586 gzip** on the page and
+ * **523 gzip** inside the element (**1,893 -> 1,370** gzip). Writing the same glyphs inline into those same pages
+ * costs **+1,484** and **+1,528** - the sprite is still **60** and **23 gzip dearer than inlining** at today's
+ * one-exit-line shape. The probe's 1-8-cluster sweep crosses at **3 clusters on both shapes** (`/`: 1,635/1,577
+ * at one, 1,674/1,680 at three, 1,751/1,908 at eight; `/dates`: 1,719/1,663, 1,769/1,778, 1,884/2,040). The
+ * **3-cluster** crossover **D300** measured belongs to `/schedule` when it printed five clusters; the cluster moved
+ * into the card (**MS78**, **S194**, **D589**) and no route paints more than one exit line of two marks, so D300's
+ * arithmetic stands and its trigger is one more printed date away - `/dates` already paints two clusters
+ * @measured 2026-12-07 by the same probe.
+ *
+ * **MS79 (S195, D590) closed the gap this file used to report as an open operator decision.** The component printed
+ * all three glyphs on every page that paints a card, and every such page paints only Meetup and Facebook: **523
+ * gzip** of path data left the server on a page that never drew it. That is why the component takes a `platforms`
+ * prop: the caller that paints the marks says which glyphs it needs, and the claim in
+ * `src/lib/platform-marks.mjs` keeps each glyph defined once per render even when two components need it. A call
+ * site that passes nothing ships the whole table - the safe default for a page that paints marks without naming
+ * them, and the defect `check:sprite-claim` now refuses at the two call sites that do name them.
+ * Two consequences the gates enforce: the sprite is emitted by the component that draws the marks -
+ * `EventCard.astro` since **MS78**, `SignUpLinks.astro` for a standing cluster - never by the layout, so a page
  * painting no mark ships no glyph bytes (`check:rsvp-page` prints "0 mark(s) painted, sprite not needed" for
- * `/404`, `/chat`, `/join` and `/past` @measured 2026-12-06; the counterfactual, inserting the sprite where Layout
- * used to put it, would cost `/chat` **+2,231 gzip**, 16.4% of its 13,609 gzip bytes); and the sprite is printed
- * once per page render, because two sprites on one page is two sets of the same ids.
+ * `/404`, `/chat`, `/join` and `/past` @measured 2026-12-07; the counterfactual, inserting this render's sprite
+ * where Layout used to put it, would cost `/404` **+1,588** (17.3% of 9,198 gzip), `/chat` **+1,627** (11.8% of
+ * 13,782), `/join` **+1,594** (16.0% of 9,966) and `/past` **+1,573** (16.9% of 9,324) @measured 2026-12-07 by the
+ * same probe); and a glyph is defined once per render, because two symbols with the same id is two definitions of
+ * the same drawing.
  *
- * `class="hidden"` is load-bearing in the boring sense: a sprite with no symbols painted is still a document
- * node, and an `<svg>` with no width would add nothing to the layout anyway — but a *display:none* element is
- * the one thing that provably cannot overlap anything, which is why the sprite is not given a size. The
- * `<use>` references resolve regardless of the sprite's own visibility; that is how the technique works.
+ * `class="hidden"` is load-bearing in the boring sense: a sprite with no symbols painted is still a document node,
+ * and an `<svg>` with no width would add nothing to the layout anyway - but a *display:none* element is the one
+ * thing that provably cannot overlap anything, which is why the sprite is not given a size. The `<use>` references
+ * resolve regardless of the sprite's own visibility; that is how the technique works.
  *
- * `SignUpLinks.astro` renders it for the render that claims a cluster (`spriteFor` claims one sprite per
- * `Astro.locals`, the request-scoped object, and deliberately **not** on `Astro.url.pathname`: a claim keyed on
- * the path lives in a module loaded once per process, so the second request for `/` would have painted three
- * `<use>` refs with no symbols behind them (D297, caught by `node design/sprite-claim.mjs` against a running dev
- * server), so a page with no cluster never asks for it — and
- * `design/render-gate.mjs` (rule 4c) checks the symbol is really in the document for every mark a link
- * references, because a broken `href` paints an empty 16px box that looks, to a class scanner, exactly like a
- * mark.
+ * `SignUpLinks.astro` renders it for the render that claims a glyph (`spriteFor` claims per `Astro.locals`, the
+ * request-scoped object, and deliberately **not** on `Astro.url.pathname`: a claim keyed on the path lives in a
+ * module loaded once per process, so the second request for `/` would have painted `<use>` refs with no symbols
+ * behind them (D297, caught by `node design/sprite-claim.mjs` against a running dev server), so a page with
+ * nothing to draw never asks for it - and `design/render-gate.mjs` (rule 4c) checks the symbol is really in the
+ * document for every mark a link references, because a broken `href` paints an empty 16px box that looks, to a
+ * class scanner, exactly like a mark.
  */
 import { MARKS, markId } from '../lib/platform-marks.mjs';
+
+/** The platforms this component's marks reference. Omitted means "every glyph in the table" - the safe default
+ *  for a caller that paints marks without naming them, and the defect `check:sprite-claim` fails at the two call
+ *  sites that do name them (S195, D590). An EMPTY list means "this render has nothing to draw": it is not the
+ *  same as an absent prop, and it emits nothing rather than the whole table, because a caller that computed a
+ *  trimmed list and got nothing must not silently fall back to shipping three glyphs (S195).
+ *  Matching is case-insensitive because `spriteFor` answers with the lib's platform names while the prop is
+ *  written in prose elsewhere in the component. */
+const given = Astro.props.platforms;
+const wanted = Array.isArray(given) ? given.map((p) => String(p).toLowerCase()) : MARKS.map((m) => m.platform.toLowerCase());
+const marks = MARKS.filter((m) => wanted.includes(m.platform.toLowerCase()));
 ---
 
-<svg class="hidden" aria-hidden="true">
-  {MARKS.map((m) => (
-    <symbol id={markId(m.platform)} viewBox="0 0 24 24">
-      <path d={m.d} />
-    </symbol>
-  ))}
-</svg>
+{marks.length && (
+  <svg class="hidden" aria-hidden="true">
+    {marks.map((m) => (
+      <symbol id={markId(m.platform)} viewBox="0 0 24 24">
+        <path d={m.d} />
+      </symbol>
+    ))}
+  </svg>
+)}

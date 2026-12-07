@@ -108,7 +108,7 @@ import { EVENT_PAGES, signUpPaths, splitPaths, snapshotAgeDays } from '../lib/rs
 import { ctaSays } from '../lib/links.mjs';
 import SignUpLinksCluster from '../components/SignUpLinksCluster.svelte';
 import PlatformMarks from './PlatformMarks.astro';
-import { spriteFor } from '../lib/platform-marks.mjs';
+import { spriteFor, markPlatforms } from '../lib/platform-marks.mjs';
 import type { UpcomingItem } from '../lib/content.ts';
 
 type Props = {
@@ -149,6 +149,10 @@ const age = snapshotAgeDays(snapshot);
 // `standing`, so if the band ever stops painting one of these exits and this row picks it up, the sentence arrives
 // with it instead of being remembered by hand (D264).
 const standingSay = standing.map((d: any) => ctaSays(d.cta)).filter(Boolean);
+// MS79 (S195, D590): the row asks for only the glyphs it paints. `spriteFor` returns the platforms this render
+// has not shipped yet, so when the cards already emitted Meetup and Facebook this row emits nothing at all, and
+// a standing Discord row adds exactly one symbol rather than a whole second sprite.
+const standingSprite = standing.length ? spriteFor(Astro.locals, markPlatforms(standing)) : [];
 ---
 
 <!-- Round-4 brief §6 and §4, rulings D-B and D341 (2026-11-15): the standing row. Same island, same resolver,
@@ -174,7 +178,7 @@ const standingSay = standing.map((d: any) => ctaSays(d.cta)).filter(Boolean);
   24.22.1, gzip of the served page; 16.4% of that page's 13,575 gzip bytes). The +2,197 figure of 2026-11-13
   (D294) measured a different artifact and is superseded, not restated. `spriteFor` is not called when there is nothing to draw, so the render is not claimed and a
   later cluster on the same page can still claim it. -->
-{standing.length > 0 && spriteFor(Astro.locals) && <PlatformMarks />}
+{standingSprite.length && <PlatformMarks platforms={standingSprite} />}
 {standing.length > 0 && (
   <div class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2" data-cta-block={standing.map((d: any) => d.cta).filter(Boolean).join(' ')}
     data-standing-count={standing.length}>

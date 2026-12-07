@@ -63,7 +63,7 @@ import {
   LINK_KEYS, PLATFORMS, PREF_KEY, EVENT_PAGES, hourOf, signUpPaths, newTabQualifier,
   ROW_PRIMARY_PLATFORM, RSVP_PLATFORMS, splitPaths, EXIT_BAND_PLATFORMS, exitBandUrls, sourceEventPage,
 } from '../src/lib/rsvp.mjs';
-import { MARKS, MARK_COUNT, markId } from '../src/lib/platform-marks.mjs';
+import { MARKS, markId } from '../src/lib/platform-marks.mjs';
 import { dateOf, scheduleWindow, todayInZone, isPast } from '../src/lib/event-window.mjs';
 
 const args = process.argv.slice(2);
@@ -191,18 +191,24 @@ const sourcedSlotValues = (() => {
 })();
 const paintedFromSource = (hit) => sourcedSlotValues.some((v) => v.includes(String(hit).toLowerCase()));
 
-/** (F3(b), D294) A sprite is glyph bytes a page pays for whether or not it draws them. @measured 2026-11-13 by
- *  `node platform-mark-cost.mjs` (Linux native, Node 24.22.1, gzip of the built page): +2,197 gzip on `/` and
- *  +2,191 on `/schedule`, both of which paint a cluster; a page that paints none would still pay — the
- *  counterfactual measured on `/chat` is +2,202 gzip, 41.6% of that page's 5,289 gzip bytes.
- *  Inlining the three glyphs instead costs +2,119/+2,121 gzip on a one-cluster page, so the sprite is the right
- *  shape for a page with two or more clusters and the wrong shape for a page with none. */
+/** (F3(b), D294) A sprite is glyph bytes a page pays for whether or not it draws them.
+ *  History of the same question, measured three times: @measured 2026-11-13 by `node platform-mark-cost.mjs`
+ *  (Linux native, Node 24.22.1, gzip of the built page) the whole three-glyph sprite cost **+2,197 gzip** on `/`
+ *  and **+2,191** on `/schedule`, and a page painting none would still pay it (`/chat` counterfactual **+2,202**,
+ *  41.6% of its 5,289 gzip bytes). @measured 2026-12-06, with `/schedule` gone and `/dates` in its place, the same
+ *  probe read **+2,147** / **+2,133** on the two routes that paint marks, and inserting the sprite into a markless
+ *  page **+2,231** on `/chat` (16.4%). **MS79 (S195, D590)** trimmed the sprite to the glyphs the render paints, so
+ *  the shipped element is **1,370 gzip** and the same probe @measured 2026-12-07 prices the markless counterfactual
+ *  at **+/404 1,588 (17.3%) · /chat 1,627 (11.8%) · /join 1,594 (16.0%) · /past 1,573 (16.9%)** gzip. Inlining is
+ *  still cheaper than the sprite on a one-cluster page (+1,484 on `/`); the measured crossover is **3 clusters**
+ *  (D300), so the sprite is the right shape for a page with three or more exit lines and the dearer shape for one. */
 function spriteFindings(html, pageName) {
   const out = [];
   const ships = SPRITE_RE.test(html);
   const paints = /<use href="#(pm-[a-z0-9-]+)"/.test(html);
   if (ships && !paints) {
-    out.push(`${pageName} ships the platform sprite and paints none of it — ${MARK_COUNT} glyph(s) of path data the page never draws (D294: the sprite costs +2,197 gzip @measured 2026-11-13 by platform-mark-cost.mjs)`);
+    const shipped = (html.match(/<symbol id="pm-/g) || []).length;
+    out.push(`${pageName} ships the platform sprite and paints none of it — ${shipped} glyph(s) of path data the page never draws (D294, MS79, S195, D590: the sprite's byte cost is a probe reading of the artifact, not a figure typed in this gate - node design/platform-mark-cost.mjs is where it lives)`);
   }
   return out;
 }
@@ -698,20 +704,27 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
   const symbols = [...html.matchAll(/<symbol id="([a-z0-9-]+)"[^>]*>(?:\s*<path[^>]*d="([^"]*)"[^>]*>)?/g)];
   const declared = new Set(symbols.map((s) => s[1]));
   const paintedMarkIds = new Set([...html.matchAll(/<use href="#([a-z0-9-]+)"/g)].map((m) => m[1]));
+  // 9b(i). Every mark the page draws needs its symbol, and the symbol's path data must be the lib's. The loop
+  //     walks the marks the page DRAWS, not the whole glyph table: since MS79 (S195, D590) a render may ship a
+  //     sprite trimmed to the platforms it paints, so a platform the page never draws is not a missing symbol.
   for (const id of paintedMarkIds) {
-    if (!declared.has(id)) fails.push(`${pageName} paints #${id} but ships no <symbol id="${id}"> — the glyph resolves to nothing (F3(b), D294)`);
+    if (!declared.has(id)) { fails.push(`${pageName} paints #${id} but ships no <symbol id="${id}"> — the glyph resolves to nothing (F3(b), D294)`); continue; }
+    const m = MARKS.find((x) => markId(x.platform) === id);
+    if (!m) { fails.push(`${pageName} paints #${id}, a glyph src/lib/platform-marks.mjs does not declare — path data with no licence behind it (D294)`); continue; }
+    const symbol = symbols.find((s) => s[1] === id);
+    if (symbol[2] !== m.d) fails.push(`${pageName} sprite symbol #${id} carries path data the lib does not declare — the sprite and src/lib/platform-marks.mjs have drifted (D294)`);
   }
-  if (paintedMarkIds.size) {
-    for (const m of MARKS) {
-      const id = markId(m.platform);
-      if (!declared.has(id)) { fails.push(`${pageName} paints marks but ships no sprite symbol for ${m.platform} (#${id}) although src/lib/platform-marks.mjs declares it (D294)`); continue; }
-      const symbol = symbols.find((s) => s[1] === id);
-      if (symbol[2] !== m.d) fails.push(`${pageName} sprite symbol #${id} carries path data the lib does not declare — the sprite and src/lib/platform-marks.mjs have drifted (D294)`);
-    }
-    if (declared.size !== MARK_COUNT) {
-      fails.push(`${pageName} sprite declares ${declared.size} symbol(s); src/lib/platform-marks.mjs declares ${MARK_COUNT} platform marks (${[...declared].join(', ')})`);
+  // 9b(ii). (MS79, S195, D590) The sprite is trimmed to the glyphs this render paints, so the set it DEFINES and
+  //     the set it DRAWS are the same set. A symbol no <use> references is path data the visitor downloads and
+  //     never sees - 606 gzip on `/` and 583 on `/dates` @measured 2026-12-07 by node design/platform-mark-cost.mjs
+  //     - and a symbol defined twice is two definitions of one drawing in one document (D294, D297).
+  for (const id of declared) {
+    if (!paintedMarkIds.has(id)) {
+      fails.push(`${pageName} sprite defines #${id} that no <use> references — path data shipped for a glyph this page never paints (MS79, S195, D590)`);
     }
   }
+  const dupIds = symbols.map((s) => s[1]).filter((id, i, all) => all.indexOf(id) !== i);
+  for (const id of new Set(dupIds)) fails.push(`${pageName} sprite defines #${id} twice — one render defines the same glyph twice (D294, D297)`);
   // 9c. (D294) The sprite only rides pages that draw it. `SignUpLinks.astro` emits it in front of the first
   //     cluster on the page, so a page with no cluster carries no glyph bytes.
   fails.push(...spriteFindings(html, pageName));
@@ -851,8 +864,16 @@ if (selftest) {
     const note = (mut.note === null ? '' : p.note) ? `<p class="text-label text-ink-3">${mut.note ?? p.note}</p>` : '';
     return `<div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1" data-rsvp-cluster ${attrs}>${note}${links}</div>`;
   };
-  // The sprite SignUpLinks.astro ships: the same lib, the same ids, the same path data (D294).
-  const sprite = () => `<svg class="hidden" aria-hidden="true">${MARKS.map((m) => `<symbol id="${markId(m.platform)}" viewBox="0 0 24 24"><path d="${m.d}"/></symbol>`).join('')}</svg>`;
+  // The sprite a render ships: the same lib, the same ids, the same path data (D294), and - since MS79
+  // (S195, D590) - only the glyphs this page actually draws, because the component that paints the marks is the
+  // component that names them. A fixture that shipped a glyph its page never paints would be a fixture the trim
+  // rule (9b(ii)) correctly fails, so `page()` builds its body first and prepends the sprite that body needs.
+  const paintedIds = (html) => [...new Set([...html.matchAll(/<use href="#(pm-[a-z-]+)"/g)].map((m) => m[1]))];
+  const spriteFor = (ids) => `<svg class="hidden" aria-hidden="true">${ids.map((id) => `<symbol id="${id}" viewBox="0 0 24 24"><path d="${MARKS.find((m) => markId(m.platform) === id)?.d ?? ''}"/></symbol>`).join('')}</svg>`;
+  const sprite = () => spriteFor(MARKS.map((m) => markId(m.platform)));
+  // A planted page that loses a mark also loses the glyph behind it, exactly as the trimmed component would.
+  // Without this, a control that deletes an anchor would trip 9b(ii) for a reason the planting did not plant.
+  const trimSprite = (html) => html.replace(SPRITE_RE, spriteFor(paintedIds(html)));
   // Byte-faithful to `EventCard.astro` after MS78 (S194, D589): each way in a printed date carries its platform
   // mark, drawn from the sprite, before the label. The comment used to say "carrying neither a platform glyph nor
   // an arrow" - that was the round-4 rule this gate enforced, and MS78 replaced it, so the fixture moved with the
@@ -879,8 +900,10 @@ if (selftest) {
       const href = us[LINK_KEYS[key]];
       return href ? `<a href="${href}" target="_blank" rel="noopener noreferrer" data-rsvp-platform="${platform}">Exit to ${platform}<span class="sr-only">, opens in a new tab</span></a>` : '';
     }).join('')}</nav></footer>`;
-  const page = (rows, extra = '', us = urls) =>
-    `${sprite()}<main><ul class="space-y-4">${rows.map(([date, hour]) => `<li class="rounded-card" data-surface="row" data-date="${date}"><div data-copy><p>${date}</p>${rowAnchor({ date, time: hour }, {}, us)}</div></li>`).join('')}</ul>${rows.length ? island(clusterHtml({ date: rows[0][0], time: rows[0][1] }, {}, us)) : ''}${extra}</main>${bandHtml(us)}`;
+  const page = (rows, extra = '', us = urls) => {
+    const body = `<main><ul class="space-y-4">${rows.map(([date, hour]) => `<li class="rounded-card" data-surface="row" data-date="${date}"><div data-copy><p>${date}</p>${rowAnchor({ date, time: hour }, {}, us)}</div></li>`).join('')}</ul>${rows.length ? island(clusterHtml({ date: rows[0][0], time: rows[0][1] }, {}, us)) : ''}${extra}</main>`;
+    return `${spriteFor(paintedIds(body))}${body}${bandHtml(us)}`;
+  };
   // The past surface (D374): rows carry `data-surface="past-row"`, and the page owns no cluster and no
   // sprite, because a meeting that has finished offers nothing to sign up for. Same band, because rule 6c
   // needs an inside and an outside to judge at all.
@@ -917,7 +940,7 @@ if (selftest) {
     // MS78 (S194, D589) changed this control's shape: it used to delete the sprite along with the cluster, which
     // was safe while a card was typographic. Now every row's way in carries a mark, so deleting the sprite here
     // would be a real finding (rule 9b: a glyph that resolves to nothing), not a control. The sprite stays.
-    { name: 'clean control: rows that each own their date page, no standing row', html: clean.replace(island(clusterHtml({ date: '2026-11-11', time: '18:00' })), ''), ctx, want: [] },
+    { name: 'clean control: rows that each own their date page, no standing row', html: trimSprite(clean.replace(island(clusterHtml({ date: '2026-11-11', time: '18:00' })), '')), ctx, want: [] },
     { name: 'a row that keeps a club-wide exit inside it as well as its per-date pair', html: clean.replace(rowAnchor({ date: '2026-11-21', time: '12:00' }), `${rowAnchor({ date: '2026-11-21', time: '12:00' })}<a href="https://discord.com/invite/wx5S7YJSkU" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Discord" data-rsvp-date="2026-11-21">Join the Discord chat</a>`), ctx, want: ['carries 1 link(s) for a standing platform', 'standing resources render once per page'] },
     // MS78 (S194, D589): a card's way in now carries its platform mark, so the rule this planting used to prove
     // (round-4 §6/§7.1: "a card is typographic") is inverted. Three defects are planted, one per way the mark can
@@ -984,7 +1007,7 @@ if (selftest) {
     { name: 'a headcount painted in the cluster', html: page([['2026-11-11', '18:00']]).replace('data-rsvp-discord-age="unknown">', 'data-rsvp-discord-age="0.2"><p>12 going</p>'), ctx, want: ['paints a headcount']},
     { name: 'the roster tally the join band used to print, painted again', html: `${clean}<section class="mt-8"><p>280 on the Meetup list — counted Nov 3, 2026, and that is the list, not the room.</p></section>`, ctx, want: ['paints a headcount', '280 on the Meetup list']},
     { name: 'a member count painted as prose', html: `${clean}<section class="mt-8"><p>The club has 142 members.</p></section>`, ctx, want: ['paints a headcount', '142 members']},
-    { name: 'an RSVP tally painted where a Discord link is', html: page([['2026-11-11', '18:00']]).replace('Sign up on Discord', 'Sign up on Discord (14 RSVPs)'), ctx, want: ['paints a headcount', '14 RSVPs']},
+    { name: 'an RSVP tally painted where a Discord link is', html: page([['2026-11-11', '18:00']]).replace('>Discord<span class="sr-only">', '>Discord (14 RSVPs)<span class="sr-only">'), ctx, want: ['paints a headcount', '14 RSVPs']},
     { name: 'a headcount painted in an attribute', html: page([['2026-11-11', '18:00']]).replace('data-rsvp-cluster', 'data-rsvp-cluster data-going="12"'), ctx, want: ['headcount']},
     { name: 'a Discord user_count painted in an attribute', html: page([['2026-11-11', '18:00']]).replace('data-rsvp-discord-snapshot', 'data-user-count="7" data-rsvp-discord-snapshot'), ctx, want: ['headcount', 'user-count']},
     // D406: a tally IN WORDS is the same headcount as one in digits, so the two plantings below are the forms
@@ -1033,8 +1056,15 @@ if (selftest) {
     { name: 'the Discord link marked with the Facebook glyph', html: page([['2026-11-11', '18:00']]).replace('<use href="#pm-discord"></use>', '<use href="#pm-facebook"></use>'), ctx, want: ['is marked #pm-facebook — a mark must name the platform it points to'] },
     { name: 'a mark whose symbol the page never ships', html: page([['2026-11-11', '18:00']]).replace('<symbol id="pm-discord" viewBox="0 0 24 24"><path d="', '<symbol id="pm-unused" viewBox="0 0 24 24"><path d="'), ctx, want: ['paints #pm-discord but ships no <symbol id="pm-discord">'] },
     { name: 'sprite path data that drifted from the lib', html: page([['2026-11-11', '18:00']]).replace(/<symbol id="pm-meetup"[^>]*><path d="[^"]*"/, '<symbol id="pm-meetup" viewBox="0 0 24 24"><path d="M0 0h24v24H0z"'), ctx, want: ['path data the lib does not declare'] },
-    { name: 'a cluster painted with no sprite in the document at all', html: page([['2026-11-11', '18:00']]).replace(/<svg class="hidden" aria-hidden="true">[\s\S]*?<\/symbol>\s*<\/svg>/, ''), ctx, want: ['paints marks but ships no sprite symbol for Meetup'] },
+    { name: 'a cluster painted with no sprite in the document at all', html: page([['2026-11-11', '18:00']]).replace(/<svg class="hidden" aria-hidden="true">[\s\S]*?<\/symbol>\s*<\/svg>/, ''), ctx, want: ['paints #pm-meetup but ships no <symbol id="pm-meetup">'] },
     { name: 'a sprite shipped to a page that paints no mark', html: `${sprite()}<main><p>Nothing on the calendar yet.</p></main>`, ctx, want: ['ships the platform sprite and paints none of it'] },
+    // Rule 9b(ii) (MS79, S195, D590): the sprite is trimmed to the glyphs a render paints, so defining a symbol
+    // nothing draws is a byte finding, not a style preference. The fixture's `page()` now builds its sprite from the
+    // marks it actually paints, so the clean controls in this suite are the trimmed shape the live gate reads on `/`
+    // and `/dates` (2 symbols, 2 refs @measured 2026-12-07).
+    { name: 'a sprite carrying a glyph the page never draws', html: page([['2026-11-11', '18:00']]).replace('</symbol></svg>', '<symbol id="pm-github" viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></symbol></svg>'), ctx, want: ['defines #pm-github that no <use> references'] },
+    { name: 'the same glyph defined twice in one sprite', html: page([['2026-11-11', '18:00']]).replace('<symbol id="pm-meetup"', '<symbol id="pm-meetup" viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></symbol><symbol id="pm-meetup"'), ctx, want: ['defines #pm-meetup twice'] },
+    { name: 'a mark drawn from a symbol the lib does not declare', html: page([['2026-11-11', '18:00']]).replace('<use href="#pm-meetup">', '<use href="#pm-github">').replace('<symbol id="pm-meetup"', '<symbol id="pm-github"'), ctx, want: ['paints #pm-github, a glyph src/lib/platform-marks.mjs does not declare'] },
     { name: 'a cluster floating with no printed row', html: `<main>${island(clusterHtml({ date: '2026-11-11', time: '18:00' }))}</main>`, ctx, want: ['no printed date to attach it to'] },
     { name: 'a cluster on a date already past', html: page([['2026-11-01', '18:00']]).replace(/data-rsvp-state="none"/, 'data-rsvp-state="none"'), ctx, want: ['already passed'] },
     // Rule 9: the island that makes the remembered platform possible (S022, D281).

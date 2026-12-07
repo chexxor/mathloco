@@ -1,11 +1,18 @@
 #!/usr/bin/env node
-// check:sprite-claim - the platform sprite is claimed per RENDER, and only where a mark is painted.
+// check:sprite-claim - the platform sprite is claimed per RENDER and per GLYPH, and only where a mark is painted.
 //
 // Why (D297, @measured 2026-11-13 by `node design/sprite-claim.mjs --base http://localhost:4322` against a dev
 // server running the tree at a50656b): the claim in `src/lib/platform-marks.mjs` was a module-level `new Set()`
 // keyed on `Astro.url.pathname`. One process serves many requests, so request 1 for `/` printed the three
 // `<symbol>` defs and requests 2 and 3 printed three `<use href="#pm-...">` pointing at a sprite that was never
-// emitted - three empty 16px boxes, which to a class scanner is indistinguishable from a glyph. `/` request 2
+// emitted - three empty 16px boxes, which to a class scanner is indistinguishable from a glyph.
+//
+// MS79 (S195, D590) added the second half of the claim: a glyph is claimed per render AND per platform, so a
+// render that shipped Meetup and Facebook does not ship Discord's path data to a page that never draws it.
+// That is worth 606 gzip on `/` and 583 on `/dates` @measured 2026-12-07 by `node design/platform-mark-cost.mjs`
+// (Linux native, Node 24.22.1, gzip of the rendered page). The gate's rules follow: a call site must name the
+// glyphs it paints, the component must honour the list it is handed, and the claim must answer "which glyph is
+// still missing?" rather than "has this render emitted a sprite yet?". `/` request 2
 // was 5,270 bytes smaller than request 1; `/schedule` behaved the same.
 //
 // Why no other gate saw it: every route in src/pages is `prerender = true`, so `dist/` is rendered exactly once
@@ -23,6 +30,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const MODULE = 'src/lib/platform-marks.mjs';
+const COMPONENT = 'src/components/PlatformMarks.astro';
 const LAYOUT = 'src/layouts/Layout.astro';
 
 /** Every .astro under src/ that renders the sprite, found by walking rather than by a list: a new call site
@@ -55,7 +63,7 @@ async function importSource(src) {
 
 /** Pure verdict over the data the gate reads. The selftest plants by mutating this data, never the tree. */
 function verdict(data) {
-  const { moduleSrc, sites, layoutText } = data;
+  const { moduleSrc, sites, layoutText, componentSrc } = data;
   const fail = [];
 
   // 1. The claim must be keyed on an object that lives exactly as long as one render.
@@ -96,7 +104,39 @@ function verdict(data) {
     );
   }
 
-  // 4. Behaviour, not shape: make the claim answer, twice.
+  // 4. (MS79, S195, D590) A call site that emits the sprite names the glyphs it paints, and only emits when that
+  //    list is non-empty. An unguarded emit or a missing prop ships the whole table: 606 gzip on `/` and 583 on
+  //    `/dates` @measured 2026-12-07 by `node design/platform-mark-cost.mjs` for a glyph no page draws.
+  for (const site of sites) {
+    for (const call of site.text.match(/<PlatformMarks[^>]*>/g) || []) {
+      if (!/platforms=\{[^}]*\}/.test(call)) {
+        fail.push(
+          `${site.path}: ${call} emits the sprite with no platforms prop, so every glyph in the table ships on a ` +
+          `render that draws at most two of them (MS79, S195, D590). Pass the list spriteFor returned.`
+        );
+      }
+    }
+    if (!/\w+\.length\s*&&\s*<PlatformMarks/.test(site.text)) {
+      fail.push(
+        `${site.path}: <PlatformMarks> is emitted without guarding that the glyph list is non-empty - spriteFor ` +
+        `returns [] once a render has shipped every glyph it needs, and an unguarded emit ships an empty sprite ` +
+        `(or the whole table when the prop is missing) (D294, MS79).`
+      );
+    }
+  }
+
+  // 5. The component honours the list it is handed: it filters the table, and it emits nothing when the filter is
+  //    empty. Either half undone turns a trimmed call site back into a full sprite.
+  if (!/MARKS\.filter/.test(componentSrc)) {
+    fail.push(`${COMPONENT}: emits every glyph in MARKS regardless of the platforms prop, which makes every call ` +
+      `site's trim a comment rather than a byte fact (MS79, S195, D590).`);
+  }
+  if (!/marks\.length\s*&&/.test(componentSrc)) {
+    fail.push(`${COMPONENT}: emits the sprite element even when the filtered list is empty, so a render with nothing ` +
+      `to draw still ships an <svg> (D294).`);
+  }
+
+  // 6. Behaviour, not shape: make the claim answer, twice, and answer it per glyph.
   const mod = data.mod;
   if (!mod || typeof mod.spriteFor !== 'function') {
     fail.push(`${MODULE}: spriteFor is not exported, so no component can claim a sprite.`);
@@ -104,19 +144,25 @@ function verdict(data) {
   }
   const first = { url: { pathname: '/' } };
   const second = { url: { pathname: '/' } };
-  if (!mod.spriteFor(first)) {
-    fail.push(`${MODULE}: spriteFor says no to a render that has not emitted a sprite - the first mark on a page would render with no glyph.`);
+  if (!mod.spriteFor(first, ['Meetup', 'Facebook']).length) {
+    fail.push(`${MODULE}: spriteFor returns nothing for a render that has shipped nothing - the first mark on a page would paint a glyph with no symbol behind it (D297).`);
   }
-  if (mod.spriteFor(first)) {
-    fail.push(`${MODULE}: spriteFor says yes twice for the same render object - one render emits two sprites, i.e. two sets of the same ids.`);
+  if (mod.spriteFor(first, ['Meetup']).length) {
+    fail.push(`${MODULE}: spriteFor returns a glyph this render has already shipped - one render defines <symbol id="pm-meetup"> twice (D294).`);
   }
-  if (!mod.spriteFor(second)) {
+  if (!mod.spriteFor(first, ['Discord']).length) {
+    fail.push(`${MODULE}: spriteFor returns nothing for a glyph this render has not shipped - the second component needing a mark emits no sprite, so its <use> resolves to nothing (D297, MS79).`);
+  }
+  if (mod.spriteFor(first).length) {
+    fail.push(`${MODULE}: spriteFor returns the whole table for a render that has already emitted every glyph - one render emits two sprites, i.e. two sets of the same ids.`);
+  }
+  if (!mod.spriteFor(second).length) {
     fail.push(
       `${MODULE}: spriteFor says no to a different render object with the same pathname - the claim is keyed on the path, ` +
       `so the second request to a route paints marks with no sprite (D297).`
     );
   }
-  if (!mod.spriteFor(undefined)) {
+  if (!mod.spriteFor(undefined).length) {
     fail.push(`${MODULE}: spriteFor says no with nothing to key on - with no render object the safe answer is to emit the sprite, not to drop it.`);
   }
 
@@ -127,6 +173,7 @@ async function readData() {
   const moduleSrc = readFileSync(root + MODULE, 'utf8');
   return {
     moduleSrc,
+    componentSrc: readFileSync(root + COMPONENT, 'utf8'),
     sites: spriteCallSites(),
     layoutText: existsSync(root + LAYOUT) ? readFileSync(root + LAYOUT, 'utf8') : '',
     mod: await importSource(moduleSrc),
@@ -141,45 +188,68 @@ async function runGate() {
     return 1;
   }
   console.log(
-    'check:sprite-claim: ok - the sprite is claimed per render (WeakSet keyed on Astro.locals), emitted only by a ' +
-    'component that paints a mark, never by the layout; behaviour: one sprite per render, a fresh one for each ' +
-    'render, and no render skipped'
+    'check:sprite-claim: ok - the claim is a WeakMap keyed on Astro.locals holding the glyphs THIS render shipped; ' +
+    'every call site names its platforms and guards the emit; PlatformMarks filters the table and prints nothing ' +
+    'for an empty list; the layout never emits; behaviour: a glyph ships once per render, a render that has not ' +
+    'shipped it gets it, and a render with no object to key on errs toward emitting'
   );
   return 0;
 }
 
 // Each planting is a mutation of the data the gate reads, and the gate must NAME it.
+// Each planting is a mutation of the data the gate reads, and the gate must NAME it. The anchors are the bytes the
+// claim has right now: a planting whose anchor string no longer exists is a detector that quietly stopped
+// detecting (D265 - the MS47 guard change made the old `spriteFor(Astro.locals) && <PlatformMarks />` anchor dead
+// in exactly this file, and the selftest reported 6/6 while testing nothing).
 const PLANTINGS = [
   ['claim keyed on the path instead of the render', (d) => ({
     ...d,
     moduleSrc: d.moduleSrc
-      .replace('const spriteClaims = new WeakSet();', 'const spriteClaimed = new Set();')
-      .replace('if (spriteClaims.has(locals)) return false;\n  spriteClaims.add(locals);', 'const key = String(locals?.url?.pathname || "");\n  if (spriteClaimed.has(key)) return false;\n  spriteClaimed.add(key);'),
+      .replace('const spriteClaims = new WeakMap();', 'const spriteClaims = new Map();')
+      .replace('let shipped = spriteClaims.get(locals);', 'const key = String(locals?.url?.pathname || ""); let shipped = spriteClaims.get(key);')
+      .replace('spriteClaims.set(locals, shipped);', 'spriteClaims.set(key, shipped);'),
   })],
   ['claim is a process counter, so it never releases', (d) => ({
     ...d,
     moduleSrc: d.moduleSrc
-      .replace('const spriteClaims = new WeakSet();', 'let spriteCount = 0;')
-      .replace('if (spriteClaims.has(locals)) return false;\n  spriteClaims.add(locals);', 'if (spriteCount++) return false;'),
+      .replace('const spriteClaims = new WeakMap();', 'let spriteCount = 0;')
+      .replace('let shipped = spriteClaims.get(locals);\n  if (!shipped) {\n    shipped = new Set();\n    spriteClaims.set(locals, shipped);\n  }', 'let shipped = spriteCount++ ? new Set(MARKED_PLATFORMS) : new Set();'),
   })],
   ['claim never says no - one sprite per cluster', (d) => ({
     ...d,
     moduleSrc: d.moduleSrc
-      .replace('const spriteClaims = new WeakSet();', 'const spriteClaims = new WeakSet(); // never consulted')
-      .replace('if (spriteClaims.has(locals)) return false;\n  spriteClaims.add(locals);', 'spriteClaims.add(locals);'),
+      .replace('const missing = wanted.filter((p) => !shipped.has(p));', 'const missing = wanted; // the claim is never consulted'),
+  })],
+  ['claim keys on the render but not on the glyph: once a sprite ships, nothing else does', (d) => ({
+    ...d,
+    moduleSrc: d.moduleSrc
+      .replace('const missing = wanted.filter((p) => !shipped.has(p));', 'const missing = shipped.size ? [] : wanted;'),
   })],
   ['call site passes the path', (d) => ({
     ...d,
-    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/spriteFor\(Astro\.locals\)/, 'spriteFor(Astro.url.pathname)') })),
+    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/spriteFor\(Astro\.locals,/, 'spriteFor(Astro.url.pathname,') })),
   })],
-  // The anchor is the claim itself, not the whole conditional: MS47 wrapped the emit in a `standing.length > 0`
-  // guard, and a planting that matched the old byte-for-byte form went dead (D265). Removing `spriteFor(...) &&`
-  // leaves the guard standing and the sprite unclaimed, which is the defect this case exists to catch.
-  ['sprite emitted with no claim at all', (d) => ({
+  ['sprite emitted by a component that never asks for it', (d) => ({
     ...d,
-    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/spriteFor\(Astro\.locals\) && <PlatformMarks \/>/, '<PlatformMarks />') })),
+    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/spriteFor\(Astro\.locals, markPlatforms\((?:exits|standing)\)/g, '[]') })),
   })],
-  ['sprite moved into the layout', (d) => ({ ...d, layoutText: d.layoutText + '\n<PlatformMarks />\n' })],
+  ['emit unguarded - the glyph list is not checked before the sprite is printed', (d) => ({
+    ...d,
+    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/\w+\.length && <PlatformMarks/, '<PlatformMarks') })),
+  })],
+  ['call site emits the sprite without naming the glyphs it paints', (d) => ({
+    ...d,
+    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/ platforms=\{(?:sprite|standingSprite)\}/, '') })),
+  })],
+  ['component ignores the list it is handed', (d) => ({
+    ...d,
+    componentSrc: d.componentSrc.replace('MARKS.filter((m) => wanted.includes(m.platform.toLowerCase()))', 'MARKS'),
+  })],
+  ['component prints the sprite even when nothing needs a glyph', (d) => ({
+    ...d,
+    componentSrc: d.componentSrc.replace('marks.length && (\n  <svg class="hidden" aria-hidden="true">', '<svg class="hidden" aria-hidden="true">'),
+  })],
+  ['sprite moved into the layout', (d) => ({ ...d, layoutText: d.layoutText + '\n<PlatformMarks platforms={["Meetup"]} />\n' })],
 ];
 
 async function runSelftest() {

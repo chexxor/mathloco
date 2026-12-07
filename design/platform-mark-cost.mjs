@@ -109,14 +109,14 @@ for (const page of servedRoutes(dist)) {
   spriteText = sprite;
 
   const links = [...html.matchAll(/<use href="#(pm-[a-z]+)"/g)];
-  // The second counterfactual, and the one that decides whether the sprite is worth its fixed cost on a page
-  // that paints two marks: what the sprite would cost if it carried only the symbols THIS render references.
-  // @measured 2026-12-06 the shipped sprite declares three glyphs (Meetup 2,356 chars, Discord 1,263, Facebook
-  // 430) while `/` and `/dates` reference two - the Discord drawing is shipped to every page that paints a card
-  // and painted on none of them.
+  // MS79 (S195, D590) closed the counterfactual this probe used to report as an open question: the shipped
+  // sprite now carries ONLY the glyphs this render references, so the comparison is against the sprite the page
+  // WOULD have shipped - the whole glyph table, inserted in the same byte shape the component emits.
+  // `savedByTrimming` is the gzip the trim keeps off this page; 0 means nothing is being wasted here.
   const usedIds = [...new Set(links.map((l) => l[1]))];
-  const trimmedSprite = `<svg class="hidden" aria-hidden="true">${usedIds.map((id) => `<symbol id="${id}" viewBox="0 0 24 24"><path d="${pathOf(id)}" /></symbol>`).join('')}</svg>`;
-  const trimmedDelta = gz(html.replace(SPRITE, trimmedSprite)) - gz(html.replace(SPRITE, ''));
+  const missingIds = MARKS.map((m) => markId(m.platform)).filter((id) => !usedIds.includes(id));
+  const untrimmedSprite = sprite.replace('</svg>', missingIds.map((id) => `<symbol id="${id}" viewBox="0 0 24 24"><path d="${pathOf(id)}"/></symbol>`).join('') + '</svg>');
+  const untrimmedDelta = gz(html.replace(SPRITE, untrimmedSprite)) - gz(html.replace(SPRITE, ''));
 
   // The counterfactual: same page, no sprite, each <use> replaced by its own inline <path>.
   const inlined = html.replace(SPRITE, '').replace(
@@ -136,14 +136,15 @@ for (const page of servedRoutes(dist)) {
     inlineGzip: gz(inlined),
     inlineDelta: gz(inlined) - gz(html.replace(SPRITE, '')),
     spriteCheaperBy: gz(inlined) - gz(html),
-    trimmedSpriteGzip: gz(trimmedSprite),
-    trimmedDelta: trimmedDelta,
-    savedByTrimming: gz(sprite) - gz(trimmedSprite),
+    untrimmedSpriteGzip: gz(untrimmedSprite),
+    untrimmedDelta: untrimmedDelta,
+    savedByTrimming: gz(untrimmedSprite) - gz(sprite),
+    unreferencedGlyphs: missingIds,
     used: usedIds,
     // The sprite's cost is fixed; inlining costs one copy of the path per link, and gzip dedupes those copies.
     // The number that decides which is smaller is the crossover cluster count, so it is measured (see
     // clusterSweep) rather than left to a reader's division.
-    clusters: links.length / MARKS.length,
+    clusters: (html.match(CLUSTER) || []).length,
     sweep: clusterSweep(html, sprite),
   });
 }
@@ -175,7 +176,7 @@ if (json) {
   const carriers = withClusters.filter((r) => r.spriteCheaperBy > 0).map((r) => r.page);
   const lose = withClusters.filter((r) => r.spriteCheaperBy <= 0).map((r) => `${r.page} (${r.spriteCheaperBy} gzip)`);
   for (const r of withClusters) {
-    console.log(`  ${r.page.padEnd(22)} paints ${r.marks} mark(s) (${r.used.join(', ')}): a sprite carrying only those symbols costs +${r.trimmedDelta} gzip instead of +${r.spriteDelta} — ${r.savedByTrimming} gzip the artifact ships for a glyph this page never draws`);
+    console.log(`  ${r.page.padEnd(22)} paints ${r.marks} mark(s) (${r.used.join(', ')}): the shipped sprite defines ${r.used.length} symbol(s), exactly the ones drawn, at +${r.spriteDelta} gzip (the element itself: ${r.spriteRaw} raw / ${r.spriteGzip} gzip); the whole ${MARKS.length}-glyph table would cost +${r.untrimmedDelta} (element ${r.untrimmedSpriteGzip} gzip) — the trim keeps ${r.untrimmedDelta - r.spriteDelta} gzip on this page and ${r.savedByTrimming} gzip inside the element${r.unreferencedGlyphs.length ? ` (the symbols it drops: ${r.unreferencedGlyphs.join(', ')})` : ' (nothing unreferenced left)'}`);
   }
   const idle = rows.filter((r) => r.spriteRaw && r.marks === 0).map((r) => `${r.page} (+${r.spriteDelta} gzip, 0 marks)`);
   console.log(`  sprite cheaper than inlining on: ${carriers.length ? carriers.join(', ') : 'none yet'}`);

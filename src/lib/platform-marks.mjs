@@ -59,13 +59,11 @@ export const MARK_COUNT = MARKS.length;
  *  gets no mark — and `check:rsvp-page` fails a build that paints one anyway. */
 export const MARKED_PLATFORMS = MARKS.map((m) => m.platform);
 
-/** One sprite per page render, claimed by the first cluster that renders in it.
+/** The glyphs THIS render has already shipped, claimed per render and per platform.
  *
- *  Why a claim instead of a page list: the sprite is only ever read by a cluster, so the component that paints
- *  a cluster is the component that knows whether the glyph bytes are wanted. A list of "pages with clusters"
- *  would be a second home for that fact and would drift the day a page gains or loses its calendar row
- *  (D238). Astro renders a page's components in one synchronous pass, so the first cluster emits the sprite in
- *  front of itself and every later `<use>` on that page resolves to it.
+ *  Why a claim instead of a page list: the sprite is only ever read by a mark, so the component that paints a
+ *  mark is the component that knows whether the glyph bytes are wanted. A list of "pages with clusters" would
+ *  be a second home for that fact and would drift the day a page gains or loses its calendar row (D238).
  *
  *  The key is the render, never the path. This module is loaded once per process and `output: 'server'`
  *  (astro.config.mjs) means one process serves many requests: a claim keyed on `Astro.url.pathname` answered
@@ -79,18 +77,46 @@ export const MARKED_PLATFORMS = MARKS.map((m) => m.platform);
  *  3 `<symbol>` defs and 6 `<use>` refs, on three requests in a row - one sprite, never two. The fixture was
  *  deleted after the measurement; the rule it proved is held by `check:sprite-claim`.
  *
- *  The sprite is worth its bytes: @measured 2026-11-13 by `node platform-mark-cost.mjs` (Linux native, Node
- *  24.22.1) it adds +2,195 gzip to `/` and +2,190 to `/schedule` against +2,117 / +2,121 for inlining the same
- *  three glyphs, so it breaks even at two clusters on a page - which is what `/schedule` becomes as the
- *  calendar fills (D294). A page that paints no mark asks for no sprite: `/chat` would pay +2,201 gzip, 41.3%
- *  of its 5,327 gzip bytes, for drawings it never paints.
+ *  **MS79 (S195, D590)** moves the claim from "has this render emitted a sprite?" to "has this render emitted
+ *  THIS glyph?", because a sprite is now trimmed to the platforms the render actually paints. The measured
+ *  reason is 523 gzip of path data on every page that paints a card: the sprite shipped three glyphs and every
+ *  card paints two, so the element went 1,893 gzip -> 1,370 gzip @measured 2026-12-07 by
+ *  `node design/platform-mark-cost.mjs` (Linux native, Node 24.22.1).
+ *  A glyph is defined once per render, in the first component that needs it; a later component needing a glyph
+ *  no one has shipped yet emits a second sprite carrying only that glyph. Two sprites with disjoint ids is not
+ *  the defect D297 was about - duplicate ids is - and `check:rsvp-page` 9b is the detector for both halves:
+ *  a referenced symbol must exist, and an emitted symbol must be referenced.
+ *  A page that paints no mark asks for no sprite: inserting this render's trimmed sprite where Layout used to put
+ *  it would cost `/chat` +1,627 gzip, 11.8% of its 13,782 gzip bytes, for drawings it never paints @measured
+ *  2026-12-07 by `node design/platform-mark-cost.mjs` (the whole-table figure of +2,231 gzip / 16.4% belonged to
+ *  the sprite this repo no longer emits, 2026-12-06).
  */
-const spriteClaims = new WeakSet();
-export function spriteFor(locals) {
-  // No render object to key on means we cannot know whether this render already emitted a sprite; emitting is
+const spriteClaims = new WeakMap(); // locals -> the platforms whose glyph this render has already shipped
+/** Returns the platforms whose glyph this render still needs: the list to emit, empty if nothing is missing.
+ *  Called with no platforms it means "the whole table", which is what a page that paints marks but has not
+ *  worked out which ones should ship rather than ship nothing. */
+export function spriteFor(locals, platforms = MARKED_PLATFORMS) {
+  const wanted = (platforms ?? []).map(String).filter(Boolean);
+  // No render object to key on means we cannot know whether this render already emitted a glyph; emitting is
   // the safe answer, because a missing sprite is an invisible glyph and a duplicate one is only wasted bytes.
-  if (!locals || typeof locals !== 'object') return true;
-  if (spriteClaims.has(locals)) return false;
-  spriteClaims.add(locals);
-  return true;
+  if (!locals || typeof locals !== 'object') return wanted.length ? wanted : MARKED_PLATFORMS;
+  let shipped = spriteClaims.get(locals);
+  if (!shipped) {
+    shipped = new Set();
+    spriteClaims.set(locals, shipped);
+  }
+  const missing = wanted.filter((p) => !shipped.has(p));
+  for (const p of missing) shipped.add(p);
+  return missing;
 }
+
+/** The platforms a mark list needs, deduped and in the order the first mark carries them. A component that
+ *  paints marks and a gate that reads the same marks cannot disagree about this, because both call it. */
+export const markPlatforms = (destinations = []) => {
+  const seen = [];
+  for (const d of destinations) {
+    const p = String(d?.platform ?? '').trim();
+    if (p && !seen.includes(p)) seen.push(p);
+  }
+  return seen;
+};

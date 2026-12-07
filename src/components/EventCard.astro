@@ -62,7 +62,7 @@ import { relativeWord, clockNow } from '../lib/events.mjs';
 // what keeps a page with no mark from shipping glyph bytes). `markId()` is the only place the `pm-` spelling is
 // written (D238), so a mark and a platform cannot disagree by a typo.
 import PlatformMarks from './PlatformMarks.astro';
-import { markId, spriteFor } from '../lib/platform-marks.mjs';
+import { markId, spriteFor, markPlatforms } from '../lib/platform-marks.mjs';
 
 type Props = {
   item: UpcomingItem;
@@ -116,9 +116,13 @@ const zone = zoneWord(item);
 // feed and /events.ics keep the organizer's verbatim string (D189).
 const venueName = item.venueName ?? null;
 const venueAddress = address ? item.venueAddress ?? null : null;
+// MS79 (S195, D590): the sprite carries only the glyphs the card actually paints. `spriteFor` returns the
+// platforms this render has not shipped a glyph for yet, so a card whose exits are Meetup and Facebook emits two
+// symbols, not three, and the Discord glyph never leaves the server on a page that never draws it.
+const sprite = spriteFor(Astro.locals, markPlatforms(exits));
 ---
 
-{exits.length && spriteFor(Astro.locals) && <PlatformMarks />}
+{sprite.length && <PlatformMarks platforms={sprite} />}
 <div class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[auto_1fr] lg:gap-6">
   {/* MS78 (S194, D589): the when column. The leaf is the date as a block and the hour sentence is the date as a
       sentence, and the operator's ask was to put them in the same column: "the hour beside the date". `data-when`
@@ -228,9 +232,9 @@ const venueAddress = address ? item.venueAddress ?? null : null;
         checkable rather than asserted: `scripts/check-primary-action.mjs` now fails a card whose ways out are
         split across two lines, and a meeting region carrying more than one shout or more than one pointer.
         The fold itself is measured by `check:card-size`: the hero card+stack block crosses the 844 fold by
-        112.7px at the 320 floor against the 141px bound R4 allows, 28px of slack
-        @measured 2026-12-05 by that gate (the 76.7px this comment carried was the 2026-11-29 block, before the
-        row-label and per-row exit changes). */}
+        80.7px at the 320 floor against the 141px bound R4 allows, 60.3px of slack
+        @measured 2026-12-07 by that probe - the 112.7px this comment carried was the MS77 card, and the 76.7px
+        before that the 2026-11-29 block; MS79 (S195, D590)'s platform-name labels took 36px out of the card. */}
     {exits.length && (
       <div data-exit-line class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         {/* MS78 (S194, D589): the ways in are introduced by the words that say what they are, then the platform
