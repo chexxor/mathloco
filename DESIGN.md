@@ -633,9 +633,13 @@ prints the next meeting's own when-line and, beside it, the register line naming
 
 - **leaf** — month, day number, weekday, stacked, `bg-tint` **fill**, `EventLeaf.astro`. It is `aria-hidden`:
   the same date is spelled out in prose beside it, and a screen reader should hear a date once.
-- **copy lane** — `min-w-0 flex-1`, and inside it three groups (D313, 2026-11-14): `data-head` is the date said as a
-  sentence and the title; `data-copy-prose` is the series and venue lines, capped at `max-w-measure`; the sign-up
-  cluster is the way out. `min-w-0` is load-bearing: without it a long venue string sets the lane's minimum width
+- **when column** — `data-when` holds the leaf and, directly under it, `data-head`: the date as a block and the same
+  date said as a sentence (**MS78**, **S194**, **D589**). Before MS78 the sentence and the title shared `data-head`,
+  and that move silently retired `check:row-geometry`'s "the date before the title" comparison — it searched a div
+  that ships no heading any more — until the rule was re-derived against the shipped bytes (**S211**, **D606**).
+- **copy lane** — `min-w-0 flex-1`, and inside it, in order (D313, 2026-11-14; the order itself is **MS78**'s): the
+  row's `h2` heading carrying `data-row-label`, then `data-copy-prose` (the series and venue lines, capped at
+  `max-w-measure`), then the sign-up cluster as the way out. `min-w-0` is load-bearing: without it a long venue string sets the lane's minimum width
   and the plate is pushed out of the row instead of the text wrapping.
 - **plate** — the event's own art, right-aligned on `lg:` and up, capped at **323px** by the single
   `.event-slot` rule in `EventArt.astro` (D173). One image per band, and never a placeholder beside real art
@@ -654,6 +658,13 @@ prints the next meeting's own when-line and, beside it, the register line naming
 
 Rules that are not decoration:
 
+- **A card names itself before it dates itself; a row dates itself before it names itself.** Two surfaces, two
+  orders, two gates, because they are different objects. The hero card answers "what is this?" before "when?", so
+  its `h2` sits in a band above the date column it labels (**MS81**, **A2**, **S210**, **D605** —
+  `check:card-parity`'s `card-title-after-date`). A `/dates` row belongs to a column the reader scans by date, so
+  its leaf and hour sentence come before its format word (**A11**, **S211**, **D606** — `check:row-geometry`'s
+  `row-heading-before-date`, which prints the three byte offsets it compared for every row it audits). A row that
+  borrows the hero's shape, or a hero that borrows the row's, is the defect each gate exists to catch.
 - **One boundary per component.** The row/card's one edge is the `inset-shadow-rule` inset ring; the leaf inside
   it is a **fill**, never a second keyline. A keylined leaf inside a keylined row puts two boundaries in one
   component, and `check:render` measures both sides of every ring and fails a keyline that straddles two grounds
@@ -777,10 +788,12 @@ wraps to a second line inside a 244px lane @measured 2026-11-14 by `node design/
 pays it.
 
 The homepage card this table used to carry a column for (1164x228 at 1240, 276x626 at 320) is history with the card
-(D306). The shape is gated, not remembered: `npm run check:row-geometry` (23-case selftest, 0 wrong @measured 2026-12-02 by `node scripts/check-row-geometry.mjs --selftest`, both steps in
-`verify`) reads every emitted row's `data-head`, its `max-w-measure` prose wrapper, the plate after the copy zone,
-the row's `<time datetime>` against its `data-date` handle, and the emitted `--container-measure` against the 40-75 band, and it failed on the audit's question — before it
-existed, deleting the head or the cap changed nothing any gate could see (D314, S038). The desktop rows did not move when the row became three zones (D313); **900 and 768 are 28px taller** than
+(D306). The shape is gated, not remembered: `npm run check:row-geometry` (21 cases, 0 wrong @measured 2026-12-08 by
+`node scripts/check-row-geometry.mjs --selftest`, both steps in `verify`) reads every emitted row's `data-when`
+column against its heading — the leaf and the hour sentence must both precede the `h2` (**A11**, **S211**) — its
+`max-w-measure` prose wrapper, the plate kept out of the row, the row's `<time datetime>` against its `data-date`
+handle, and the emitted `--container-measure` against the 40-75 band, and it prints the byte order it compared for
+every row it audits. It failed on the audit's question — before it existed, deleting the head or the cap changed nothing any gate could see (D314, S038). The desktop rows did not move when the row became three zones (D313); **900 and 768 are 28px taller** than
 the 2026-11-13 table recorded (452→480, 481→509) because the row's prose now wraps inside `max-w-measure` instead of
 running the full 792px column.
 
@@ -1647,7 +1660,8 @@ npm run check:time-zone        # MS76 (F6, S178): every painted clock, in a `<ti
                                 # zone `src/lib/event-item.mjs` declares — 3 pages, 3 clocks in `<time>`, 6 in body
                                 # text @measured 2026-12-06 by `node scripts/check-time-zone.mjs` (selftest **9 cases
                                 # + the `zoneWord()` mutation, 0 wrong`). `check:row-geometry` used to hold the zone
-                                # word; it now checks the rail and the copy zone only, one home per rule (**D264**).
+                                # word; it now checks the rail, the copy zone and the row's heading order, one home
+                                # per rule (**D264**, **S211**).
 npm run check:claim-link       # MS76 (F3, F4, F11, S179, S187): a claim a page makes about its own links has to be
                                 # true of the anchors beside it — every `[data-surface="row"]` with a calendar exit
                                 # links to the URL `data/events.json` carries for that date, no two rows share one
@@ -1872,11 +1886,18 @@ accepted, each with the gate that keeps it true.
   `currentColor`, no fill, under 1200 bytes, `role="img"` with a ≤ 12-word label and a caption. `/chat
   "undoable-steps"`: **622 bytes, 9 strokes** @measured 2026-11-14 by `node scripts/check-line-art.mjs`.
 - **A date is an element, and the zone is named once** (D327, the read §5.1). Every row's date sentence sits
-  inside `<time datetime="YYYY-MM-DD">` carrying exactly the value the row's `data-date` handle carries, and the
-  **first** row `/schedule` prints appends ` Central` — the feed's own `DTSTART;TZID=America/Chicago` is where the
-  word comes from (D188), and one word on one row is the whole cost. `check:row-geometry` (17 cases) fails a loose
-  date, a `<time>` whose value disagrees with `data-date`, a page that names no zone, a zone named on the second
-  row, and a zone repeated **5 page(s) → 1, 5 rows → 1** @measured 2026-11-14 by `node scripts/check-row-geometry.mjs`.
+  inside `<time datetime="YYYY-MM-DD">` carrying exactly the value the row's `data-date` handle carries. Two gates,
+  one fact each, since **MS76** (**S178**, **D574**): `check:row-geometry` (21 cases, 0 wrong @measured 2026-12-08 by
+  `node scripts/check-row-geometry.mjs --selftest`) fails a loose date and a `<time>` whose value disagrees with
+  `data-date`, while the zone word — the ` Central` the **first** row prints, whose source is the feed's own
+  `DTSTART;TZID=America/Chicago` (D188), one word on one row being the whole cost — is `check:time-zone`'s rule
+  (**9 cases + the `zoneWord()` mutation, 0 wrong** @measured 2026-12-08 by `node scripts/check-time-zone.mjs --selftest`;
+  **3 pages with `<time>`, 3 clocks in `<time>`, 6 clocks in body text** @measured 2026-12-08 by
+  `node scripts/check-time-zone.mjs`). What this bullet used to claim — that `check:row-geometry` (17 cases) failed a
+  page that names no zone, a zone named on the second row and a zone repeated, **5 page(s) → 1, 5 rows → 1**
+  @measured 2026-11-14 — describes the gate as it was before MS76 moved those three plantings out of it, and is
+  corrected here rather than left for the next session to trust (AGENTS.md: a line a run contradicts is fixed in the
+  commit that contradicts it).
 - **Source syntax never reaches a reader as prose.** Astro templates have no `//` comment and do not render a
   brace-comment, so a `//` line between tags is page text and an attribute written after a closed element is page
   text too. `check:escapes` catches both in the artifact and at the source (D325): nine comment lines painted on

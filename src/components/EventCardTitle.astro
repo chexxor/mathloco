@@ -10,8 +10,10 @@
  * when it is.
  *
  * A `/dates` row is the opposite object, and the operator's own ruling owns that order: in a list the date
- * leads, so `check:row-geometry`'s `row-date-out-of-head` rule fails a row whose title sits above its date
- * sentence (D313), and MS49's ask 5 (S128, D511) keeps the day out of the title itself. So the two surfaces
+ * leads, so `check:row-geometry`'s `row-heading-before-date` rule fails a row whose heading is painted before the
+ * leaf or before the hour sentence (**A11**, **S211**, **D606**) — the rule that replaces `row-date-out-of-head`
+ * (D313), which compared the two only inside `data-head` and stopped seeing the title once MS78 moved it into the
+ * copy lane — and MS49's ask 5 (S128, D511) keeps the day out of the title itself. So the two surfaces
  * want two orders — and the heading's WORDS and its handle must not drift between them. That is why the heading
  * is a component rather than two copies of an `<h2>`: the class list and the `data-row-label` handle have one
  * home, and the surface chooses only where it is painted. `check:row-labels` reads the handle and the words off

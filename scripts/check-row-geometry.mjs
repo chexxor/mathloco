@@ -17,8 +17,22 @@
 // What is checkable without a browser is the STRUCTURE, and structure is exactly what regresses:
 //   row-head-missing            the row's date sentence and title are not grouped
 //   row-prose-uncapped          prose paragraphs sit in the copy lane with no `max-w-measure` wrapper
-//   row-date-out-of-head        the date sentence is not inside the head, or comes after the title (the row then
-//                               shows the date twice with the title between, which is the stack the read flagged)
+//   row-date-out-of-head        the date sentence is not inside the head, or comes after the title **inside the
+//                               head** (the row then shows the date twice with the title between, which is the
+//                               stack the read flagged). MS78 (S194, D589) moved the row's title out of `data-head`
+//                               and into the copy lane, which silently retired this rule's "before the title" half:
+//                               it searched for an `<h2>` inside a div that ships none, so a row whose heading sat
+//                               above its entire date column printed 0 findings @measured 2026-12-08 by
+//                               `node .design/tmp-row-order.mjs` over the shipped `/dates` rows.
+//   row-heading-before-date     (MS81, A11) the row paints its heading before its date — before the leaf, or
+//                               before the hour sentence in `data-head`. In a column of dates the date is what the
+//                               reader scans for, so a ROW dates itself before it names itself; the hero card is a
+//                               different object and its opposite order is owned by `check:card-parity`'s
+//                               `card-title-after-date` (**S210**, **D605**). One rule, one home (**S015**): this
+//                               one is the heading against the date; `row-zone-order` stays the rail against the
+//                               lane. Whether the day is also typed into the heading's WORDS is not decided here —
+//                               that reading collides with MS49 ask 5 (**S128**, **D511**) and is parked in
+//                               `.notes/PLAN.md` §Parked with its trigger.
 //   row-date-not-time           the date sentence is loose text rather than `<time datetime="…">`, so no tool
 //                               (a screen reader, a calendar importer, the next gate) can read the date as a date
 //   row-date-time-disagrees     the `<time datetime>` value is not the row's own `data-date` handle (D173: a
@@ -49,7 +63,14 @@
 // browser set's job — it refuses a cap that cannot land in the band.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
+
+// Is this file being RUN, or imported for its rules? The run at the bottom reads every built page and calls
+// process.exit, so importing `rowFindings` used to print a deploy verdict instead of the number the importer
+// wanted (`scripts/check-ext-links.mjs` states the same rule, D282). `npm run check:row-geometry`, its
+// `:selftest` and the runner all still execute the block: in each of those `process.argv[1]` IS this file.
+const isMain = import.meta.url === pathToFileURL(process.argv[1] ?? '').href;
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -70,7 +91,8 @@ const PROSE = /<div data-copy-prose([^>]*)>([\s\S]*?)<\/div>/;
 const DATE_SENTENCE = /<span class="text-label text-ink-3">/;
 const TIME_EL = /<time\b[^>]*datetime="(\d{4}-\d{2}-\d{2})"/;
 const DATA_DATE = /data-date="(\d{4}-\d{2}-\d{2})"/;
-const ZONE_WORD = /\bCentral\b/;
+// (no ZONE_WORD here any more: MS76 moved `zone-not-stated`, `zone-missing` and `zone-repeated` to
+// `scripts/check-time-zone.mjs` - S178, D574 - so the word has one gate that reads it.)
 /** D397: the handle each row carries for its venue group. It is the venue's own name — `UpcomingItem.venue`
  *  is "name, street, city", so the group key is the text before the first comma, and `EventRow.astro` writes
  *  the same split into the artifact. The gate re-derives groups from the handle rather than from the component's
@@ -143,6 +165,18 @@ export const rowFindings = (rows, css) => {
           detail: `row ${i + 1} says data-date="${dataDate[1]}" but the <time> element says "${timeMatch[1]}". Two copies of one date that disagree is the same defect class as a nav chip disagreeing with the schedule (D311).`,
         });
       }
+    }
+    // MS81 (A11): the row's NAME has to come after the row's DATE, wherever the name sits. The shipped row
+    // paints the heading in the copy lane (MS78, S194), so this compares against the whole row rather than the
+    // head — which is exactly the half `row-date-out-of-head` stopped covering when the title moved (see the
+    // header). Both the leaf (the date drawn) and the hour sentence (the date said) have to precede it.
+    const headingIdx = row.search(/<h[23]\b/);
+    const sentenceIdx = row.search(DATE_SENTENCE);
+    if (headingIdx >= 0 && ((sentenceIdx >= 0 && headingIdx < sentenceIdx) || (leaf >= 0 && headingIdx < leaf))) {
+      fails.push({
+        rule: 'row-heading-before-date',
+        detail: `row ${i + 1} paints its heading at byte ${headingIdx} before its date — leaf at ${leaf}, hour sentence at ${sentenceIdx}. A schedule row is scanned by date (A11): the leaf and the hour lead, then the format word. A card that names itself first is the hero's shape and belongs to check:card-parity (S210); a list row that copies it loses the thing the list is for.`,
+      });
     }
     if (leaf >= 0 && copy >= 0 && !(leaf < copy)) {
       fails.push({
@@ -236,6 +270,35 @@ if (selftest) {
       <a href="https://www.meetup.com/g/events/1/" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup" data-rsvp-date="2026-11-21" class="text-label">Sign up on Meetup</a>
     </div>`, '2026-11-21', 'Angel Food Bakery');
   const CSS = '--container-measure:32em';
+  // MS81 (A11): the two cases at the end of this list plant in the SHIPPED bytes, not in a fixture. The `head()`
+  // helper above still writes the title inside `data-head`, which is the shape the build stopped emitting at MS78
+  // (S194), and a planting keyed to markup the artifact no longer paints is the silent-planting trap (D265).
+  if (!existsSync(DIST)) {
+    console.error(`check:row-geometry:selftest: no artifact at ${DIST} - the two shipped-bytes cases need a real row to move (D265). Run npm run build first.`);
+    process.exit(2);
+  }
+  const artifactRows = servedRoutes(DIST).flatMap((route) => {
+    const f = pageFile(route, DIST);
+    return f ? [...readFileSync(f, 'utf8').matchAll(ROW)].map((m) => m[0]) : [];
+  });
+  if (artifactRows.length < 2) {
+    console.error(`check:row-geometry:selftest: the artifact paints ${artifactRows.length} row(s); the shipped-bytes plantings need at least one real row with a heading and a date column (D265).`);
+    process.exit(2);
+  }
+  if (artifactRows.some((r) => !/<h[23]\b[^>]*data-row-label="[^"]*"/.test(r))) {
+    console.error('check:row-geometry:selftest: a shipped row carries no data-row-label heading, so the heading-order planting has nothing to move (D265).');
+    process.exit(2);
+  }
+  /** Move a shipped row's heading above its whole `data-when` column - the hero card's band shape, applied to a
+   *  list row. This is the regression A11 is about, planted in the bytes the build actually ships. */
+  const moveRowHeading = (r) => {
+    const m = /<h[23]\b[^>]*data-row-label="[^"]*">[\s\S]*?<\/h[23]>/.exec(r);
+    if (!m) throw new Error('a shipped row carries no heading to move (D265)');
+    const cut = r.replace(m[0], '');
+    const at = cut.indexOf('<div data-when');
+    if (at < 0) throw new Error('the shipped row has no data-when column to plant above - the row grammar changed (D265)');
+    return cut.slice(0, at) + m[0] + cut.slice(at);
+  };
   const verdict = (rows, css, pages) => rowFindings(rows, css).concat(venueHandleFindings(pages ?? [{ route: '/fixture', rows }]));
   const cases = [
     { name: 'clean control: the shipped row, two zones and a capped lane', rows: [row(`
@@ -253,10 +316,10 @@ if (selftest) {
       <div data-copy><div data-head><span class="text-label text-ink-3">Nov 21 Central</span><h2>Title</h2></div><div data-copy-prose><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-prose-uncapped', 'row-date-not-time'] },
     { name: 'the date sentence moves below the title', rows: [row(`
       <div data-leaf></div>
-      <div data-copy><div data-head><h2>Title</h2><time datetime="2026-11-21"><span class="text-label text-ink-3">Nov 21 Central</span></time></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-date-out-of-head'] },
+      <div data-copy><div data-head><h2>Title</h2><time datetime="2026-11-21"><span class="text-label text-ink-3">Nov 21 Central</span></time></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-date-out-of-head', 'row-heading-before-date'] },
     { name: 'the copy zone is pulled above the date rail', rows: [row(`
       <div data-copy><div data-head><time datetime="2026-11-21"><span class="text-label text-ink-3">Nov 21 Central</span></time><h2>Title</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>
-      <div data-leaf></div>`) ], css: CSS, want: ['row-zone-order'] },
+      <div data-leaf></div>`) ], css: CSS, want: ['row-zone-order', 'row-heading-before-date'] },
     { name: 'the plate is painted back into a row (D-D deleted it)', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><time datetime="2026-11-21"><span class="text-label text-ink-3">Nov 21 Central</span></time><h2>Title</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>
@@ -293,6 +356,11 @@ if (selftest) {
       <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-12-05"><span class="text-label text-ink-3">Sat 5 · 12:00</span></time></p><h2>B</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Angel Food Bakery</p></div></div>`, '2026-12-05', 'Angel Food Bakery')], css: CSS, want: [] },
     { name: 'clean control: the widest cap still inside the band (34em ~ 75)', rows: [shipped], css: '--container-measure:34em', want: [] },
     { name: 'clean control: an empty calendar paints no rows', rows: [], css: CSS, want: [] },
+    // The two shipped-bytes cases (MS81, A11): the clean control is the row the build ships today — leaf, then
+    // the hour sentence, then the format word in the copy lane — and the planting is the regression A11 names,
+    // made by moving that row's real heading above its real date column.
+    { name: 'clean control: every row the shipped artifact paints', rows: artifactRows, css: CSS, want: [] },
+    { name: 'a shipped row heading moved above its whole date column', rows: artifactRows.map(moveRowHeading), css: CSS, want: ['row-heading-before-date'] },
   ];
 
   let bad = 0;
@@ -316,29 +384,39 @@ if (selftest) {
 
 // ------------------------------------------------------------------ the real run
 
-if (!existsSync(DIST)) {
-  console.error(`check:row-geometry: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
-  process.exit(1);
-}
-const pages = servedRoutes(DIST).map((route) => ({ route, html: readFileSync(pageFile(route, DIST), 'utf8') }));
-const pagesWithRows = pages.map((p) => ({ route: p.route, rows: [...p.html.matchAll(ROW)].map((m) => m[0]) }));
-const rows = pagesWithRows.flatMap((p) => p.rows);
-const cssFiles = readdirSync(DIST, { recursive: true }).map((f) => String(f)).filter((f) => f.endsWith('.css'));
-const css = cssFiles.map((f) => readFileSync(resolve(DIST, f), 'utf8')).join('\n');
+if (isMain) {
+  if (!existsSync(DIST)) {
+    console.error(`check:row-geometry: ${DIST} missing — this gate reads the artifact, so build first (npm run build).`);
+    process.exit(1);
+  }
+  const pages = servedRoutes(DIST).map((route) => ({ route, html: readFileSync(pageFile(route, DIST), 'utf8') }));
+  const pagesWithRows = pages.map((p) => ({ route: p.route, rows: [...p.html.matchAll(ROW)].map((m) => m[0]) }));
+  const rows = pagesWithRows.flatMap((p) => p.rows);
+  const cssFiles = readdirSync(DIST, { recursive: true }).map((f) => String(f)).filter((f) => f.endsWith('.css'));
+  const css = cssFiles.map((f) => readFileSync(resolve(DIST, f), 'utf8')).join('\n');
 
-const fails = rowFindings(rows, css).concat(venueHandleFindings(pagesWithRows));
-const tokens = [...new Set([...css.matchAll(MEASURE_TOKEN)].map((m) => `${m[1]}${m[2]}`))];
-const venueLines = pagesWithRows
-  .map((p) => {
-    const dated = p.rows.filter((r) => DATE_SENTENCE.test(r));
-    if (!dated.length) return '';
-    const keys = new Set(dated.map((r) => (VENUE_KEY.exec(r) ? VENUE_KEY.exec(r)[1] : '')));
-    return `${p.route}: ${dated.length} dated row(s), ${keys.size} venue handle(s)`;
-  })
-  .filter((s) => s);
-console.log(`check:row-geometry — ${rows.length} row(s) across ${pages.filter((p) => ROW.test(p.html)).length} page(s); measure ${tokens.join(', ') || 'MISSING'} = ~${Math.round(parseFloat(tokens[0]) / EM_PER_CHAR)} characters of serif prose at 0.455 em/char; venue handles ${venueLines.join('; ') || 'none'} (the zone word belongs to check:time-zone since MS76, S178)`);
-for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
-console.log(fails.length ? `\n${fails.length} finding(s).` : '\nEvery row is a rail and a capped copy zone, in that order, with no art painted, its date a <time>, and its venue handle grounded in the row\'s own printed copy.');
-process.exit(fails.length ? 1 : 0);
+  const fails = rowFindings(rows, css).concat(venueHandleFindings(pagesWithRows));
+  const tokens = [...new Set([...css.matchAll(MEASURE_TOKEN)].map((m) => `${m[1]}${m[2]}`))];
+  const venueLines = pagesWithRows
+    .map((p) => {
+      const dated = p.rows.filter((r) => DATE_SENTENCE.test(r));
+      if (!dated.length) return '';
+      const keys = new Set(dated.map((r) => (VENUE_KEY.exec(r) ? VENUE_KEY.exec(r)[1] : '')));
+      return `${p.route}: ${dated.length} dated row(s), ${keys.size} venue handle(s)`;
+    })
+    .filter((s) => s);
+  // MS81 (A11): the order is printed, not asserted. "The date leads the row" is the claim the round-7 brief
+  // asked for, so the gate prints the byte offsets it compared - the leaf (the date drawn), the hour sentence
+  // (the date said) and the heading (the name) - for every row on every served route.
+  const orderLines = pagesWithRows
+    .filter((p) => p.rows.length)
+    .map((p) => `${p.route} ${p.rows.map((r, i) => `row ${i + 1}: leaf@${r.indexOf(LEAF)} hour@${r.search(DATE_SENTENCE)} name@${r.search(/<h[23]\b/)}`).join(', ')}`)
+    .join(' | ');
+  console.log(`check:row-geometry — ${rows.length} row(s) across ${pages.filter((p) => ROW.test(p.html)).length} page(s); measure ${tokens.join(', ') || 'MISSING'} = ~${Math.round(parseFloat(tokens[0]) / EM_PER_CHAR)} characters of serif prose at 0.455 em/char; venue handles ${venueLines.join('; ') || 'none'} (the zone word belongs to check:time-zone since MS76, S178)`);
+  console.log(`  painted order (A11, **S211**): ${orderLines || 'no rows'}`);
+  for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
+  console.log(fails.length ? `\n${fails.length} finding(s).` : '\nEvery row is a rail and a capped copy zone, in that order, its date painted and said before its name, with no art painted, its date a <time>, and its venue handle grounded in the row\'s own printed copy.');
+  process.exit(fails.length ? 1 : 0);
+}
 
 // (the page-file resolver lives in design/emitted-routes.mjs - see servedRoutes/pageFile above)

@@ -38,7 +38,8 @@
 //                              reader meets "Dec 9 · 6:00 pm – 8:00 pm Central · Next meeting" and learns what
 //                              the card is only after the date it labels (MS81, A2, the round-7 read). The rule
 //                              is on the CARD only: a /dates row leads with its date on purpose, and that order
-//                              is check:row-geometry's `row-date-out-of-head` (D313), not this gate's — one
+//                              is check:row-geometry's `row-heading-before-date` (D313, re-derived from
+//                              `row-date-out-of-head` under **S211**/**D606**), not this gate's — one
 //                              rule, one home (S015).
 //   INFO  detail census        per surface, which of the six fields it paints — date, hour, heading, venue
 //                              name, venue address, map exit, sign-up exits — printed so the difference between

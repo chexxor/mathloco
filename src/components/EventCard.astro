@@ -26,10 +26,12 @@
  *   names it first. `scripts/check-card-parity.mjs` is the detector: `card-title-after-date` fails the hero
  *   card whose h2 is painted after its `data-head`.
  *   LIST ROW (`/dates`, the default): 1. the date rail; 2. the hour; 3. the name; 4. the prose; 5. the exits.
- *   In a column of dates the date leads, which is what `check:row-geometry`'s `row-date-out-of-head` enforces
- *   (D313) and what the round-7 ask A11 is about; the round-7 letter's alternative — the day typed into the
- *   row's heading — is refused by MS49 ask 5 (S128, D511: one visible date per card) and is parked for the
- *   operator in `.notes/PLAN.md` §Parked.
+ *   In a column of dates the date leads, which is what `check:row-geometry`'s `row-heading-before-date` enforces
+ *   (**A11**, **S211**, **D606**) and what the round-7 ask A11 is about. Its predecessor `row-date-out-of-head`
+ *   (D313) compared the date with the title **inside `data-head`**, so when MS78 moved the title into the copy lane
+ *   its "before the title" half went dead — a row whose heading sat above its whole date column printed 0 findings
+ *   @measured 2026-12-08. The round-7 letter's alternative — the day typed into the row's heading — is refused by
+ *   MS49 ask 5 (S128, D511: one visible date per card) and is parked for the operator in `.notes/PLAN.md` §Parked.
  *   In both orders: the date is painted **once** — in the leaf, never in the heading (the operator, 2026-11-29:
  *   "We should only have it in one place, so remove it from the event title"). It is not deleted from the page:
  *   the leaf is aria-hidden, so the head carries an `sr-only` wide date so a screen reader still hears
@@ -188,8 +190,10 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
         card is a direct child of the page's one heading, so an h3 would skip a level, and `check:outline` fails
         the build on that. The title carries no date (MS49 ask 5) - the leaf in the when column already says which
         day, and printing it twice is the defect the operator named. MS78 (S194) moved it out of `data-head` with
-        the copy it belongs to; `check:row-geometry`'s `row-date-out-of-head` rule still sees the date sentence
-        inside `data-head`, ahead of any heading in the card.
+        the copy it belongs to, and that is why the rule that keeps this order is `check:row-geometry`'s
+        `row-heading-before-date`, not `row-date-out-of-head`: the live rule compares this heading's byte with the
+        leaf's and the hour sentence's across the whole row (**A11**, **S211**, **D606**), where the older rule
+        compared them only inside `data-head` and stopped seeing a heading the day the title moved out of it.
         `data-row-label` is a handle, not decoration (D173): `scripts/check-row-labels.mjs` reads the format word
         a row carries off it and compares it with `publishedName()` of the snapshot row that produced the row. */}
     {!titleFirst && heading && <EventCardTitle heading={heading} />}
