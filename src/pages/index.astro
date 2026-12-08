@@ -6,6 +6,12 @@ import Schedule from '../components/Schedule.astro';
 import WhyJoinUs from '../components/WhyJoinUs.astro';
 import Footer from '../components/Footer.astro';
 import { sections } from '../config.json';
+// MS81 A13 (S212, D607): this page decides whether the exit band may say where its dates came from. The three
+// calls are the hero's own - `HeroSection.astro` paints `/`'s only body date from
+// `headlineMeeting(upcoming(), todayIn(), clockNow())` (MS77, S193, D588) - so the clause is decided by the same
+// rule that puts the date on the page, not by a second window this file invents (D238, D264).
+import { upcoming } from '../lib/content.ts';
+import { headlineMeeting, clockNow, todayIn } from '../lib/events.mjs';
 
 // ADR-0012 (D512): this page is rendered at REQUEST time, not built. That is the whole point of MS50 - a
 // prerendered page freezes its date window at build time, so a visitor arriving two weeks after a build is
@@ -17,6 +23,12 @@ import { sections } from '../config.json';
 // 10 ms Free-plan ceiling. The probes keep auditing this page because `npm run render:snapshot` renders it
 // into .design/rendered (resolver: design/emitted-routes.mjs).
 export const prerender = false;
+// True exactly when the hero card below paints a `data-date` handle. With an empty calendar the hero answers with
+// the `no-next-meeting` block instead (MS50, S130, D514) and the homepage stops claiming provenance for dates it
+// does not show - the state the 2026-11-14 audit found (D306) and `check:empty-window` keeps answered. If this
+// line and the card ever disagree, `scripts/check-freshness.mjs` (`date-claim-without-dates`,
+// `date-claim-missing-where-dated`) fails the built page rather than the source.
+const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 ---
 
 <Layout liveClock={!prerender} title='Matheapolis - a Minneapolis math club'>
@@ -31,5 +43,5 @@ export const prerender = false;
       `sections.showSchedule` gates this band only: turning it off hides the join mechanics and the pointer, and
       does not un-publish `/schedule`. */}
   {sections.showSchedule && <Schedule variant="compact" limit={1} />}
-  <Footer />
+  <Footer datesPainted={datesPainted} />
 </Layout>

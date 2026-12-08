@@ -1,7 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Schedule from '../components/Schedule.astro';
+import { upcoming } from '../lib/content.ts';
+import { todayIn } from '../lib/events.mjs';
+import { scheduleWindow } from '../lib/event-window.mjs';
 import Footer from '../components/Footer.astro';
+// MS81 A13 (S212, D607): the band's date clause is decided from the window `<Schedule />` below actually prints.
+// `Schedule.astro`'s rows are `scheduleWindow(upcoming(), todayIn()).shown` (D238 - the window rule lives in
+// `src/lib/event-window.mjs` so the page and `scripts/check-schedule-window.mjs` read one rule), and the rows are
+// the only body dates this page paints. When the window holds nothing the page answers with `CalendarAnswer.astro`
+// and no `data-date` handle, so the clause leaves with them.
 
 /**
  * The dates page — the page of record for the club's dates (D218, built by D227's split; the only surface that
@@ -30,6 +38,8 @@ import Footer from '../components/Footer.astro';
  * what it left out rather than letting the calendar look short.
  */
 export const prerender = false;   // ADR-0012, D512 — the window is computed at request time, see MS50
+
+const datesPainted = scheduleWindow(upcoming(), todayIn()).shown.length > 0;
 ---
 
 <Layout liveClock={!prerender} title="Dates - Matheapolis, a Minneapolis math club" path="/dates">
@@ -52,5 +62,5 @@ export const prerender = false;   // ADR-0012, D512 — the window is computed a
         "looking for a date that has already passed?" is a pointer to a disappointment, and a question the
         page cannot answer with content is not a question to ask. */}
   </main>
-  <Footer />
+  <Footer datesPainted={datesPainted} />
 </Layout>

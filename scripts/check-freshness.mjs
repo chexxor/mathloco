@@ -39,9 +39,28 @@
 //                                  a legend that names a glyph the artifact never paints is a sentence about a
 //                                  symbol the reader cannot find — the same vacuous-exemption class D118 learned
 //                                  to treat as a green light.
+//   FAIL date-claim-without-dates  (MS81 A13, S212, D607) the band's second freshness clause — "Every date on it
+//                                  was copied from the club's schedule when the build ran" — is painted on a
+//                                  page that paints no date. The clause is a claim about the dates on the page,
+//                                  so on `/chat`, `/join` and `/404` it promised dates the page does not print:
+//                                  @measured 2026-12-08 the clause was on all 6 served routes while body
+//                                  `data-date` handles were / 1, /dates 2, /past 3, /chat 0, /join 0, /404 0.
+//   FAIL date-claim-missing-where-dated  the same pair from the other side: a page paints a date and the band
+//                                  stopped saying where it came from. A fix that only deletes cannot be allowed
+//                                  to quietly un-key the surfaces that DO carry dates.
 //   INFO  the census               every page's build date and how many days old the artifact is at the time
-//                                  the gate runs — reported, never failed: a prerendered artifact ages by
-//                                  design (D73), and "rebuild it" is a deploy decision, not a defect here.
+//                                  the gate runs, plus the pair each route is held to — how many body
+//                                  `data-date` handles it paints and whether the clause is painted. Reported,
+//                                  never failed as a count: a prerendered artifact ages by design (D73), and
+//                                  "rebuild it" is a deploy decision, not a defect here.
+//
+// What the date pair counts as a date, and why that is a handle and not a keyword: a **`data-date="YYYY-MM-DD"`
+// handle outside a `<footer>`** (D173 — the same handle `check:dated-surfaces`, `check:date-order` and
+// `check:rsvp-page` already key their date rules on). The band's own dates — the key's build date, the
+// colophon's year, the nav chip — are chrome about the artifact, not dates on the calendar, and are stripped
+// for the same reason `check:dated-surfaces` strips `NAV_CHIP` and `GENERATED_CHIP` before its prose scan
+// (D218, D311). Date-shaped *text* is not a date here: the claim is about rows the build publishes, and a
+// keyword would make the gate fire on a sentence instead of on a calendar.
 //
 // Deliberately NOT enforced: that every date on the site is dynamic (`/dates`'s list stamp is a stamp on a
 // list, and `check:dated-surfaces` owns which pages may print a date at all, D218/D306); that the build is
@@ -49,7 +68,7 @@
 // Cost @measured 2026-11-29 by `node scripts/gate-run.mjs build check:freshness check:freshness:selftest`
 // (Linux native, Node 24.22.1, no browser): gate 0.11s, selftest 0.14s.
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { resolve, join, relative } from 'node:path';
 import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 import { PHRASES } from './check-provenance.mjs';
 import { formatSince } from '../src/lib/provenance.mjs';
@@ -64,6 +83,28 @@ const GENERATED = /\bdata-generated-on="([^"]*)"/;
 const BARE_DATE = /\b([A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2})\b/;
 // The stamp line itself, in whichever order the surface writes it: "Last checked Dec 5, 2026" on /dates.
 const LAST_CHECKED = /Last checked\s+([A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2})/gi;
+// The band's second freshness clause (I38, D527), read out of the component's own words. Both halves of the
+// pair below are about this string, so D265's guard (the selftest refuses to plant against markup the artifact
+// no longer carries) is what stops a re-wording from turning the rules into no-ops.
+const DATE_CLAUSE = "Every date on it was copied from the club's schedule when the build ran.";
+/** The machine-readable handle every painted calendar date carries (D173). Global on purpose: `match` with a
+ *  `g` pattern counts all of them rather than the first. */
+const DATE_HANDLE = /data-date="\d{4}-\d{2}-\d{2}"/g;
+
+/** Everything outside a `<footer>`. The band's dates are chrome about the artifact (its own build date, its
+ *  colophon year), not dates on the calendar, and the clause this rule pairs them against lives inside that
+ *  band — so the band is cut out before its dates are counted. Depth-counted on the tag, like `subtree()`. */
+const outsideFooter = (html) => {
+  let out = '', at = 0;
+  for (const m of html.matchAll(/<footer\b[^>]*>/g)) {
+    if (m.index < at) continue;
+    out += html.slice(at, m.index);
+    const close = html.slice(m.index).match(/<\/footer>/);
+    at = close ? m.index + close.index + close[0].length : html.length;
+  }
+  return out + html.slice(at);
+};
+const bodyDates = (html) => (outsideFooter(html).match(DATE_HANDLE) ?? []).length;
 
 /** The subtree of an element: everything up to its matching close tag, depth counted on that tag alone.
  *  `check-cta-duplicates.mjs` walks regions the same way; a region is a region. */
@@ -186,6 +227,20 @@ export const freshnessFindings = (pages, now = new Date()) => {
         }
       }
     }
+
+    // R9-R10 (MS81 A13, S212, D607) - the band's second freshness clause is a claim about the dates ON this page,
+    // so it is held to the handles this page paints. It sits OUTSIDE the note branch on purpose: the pair is about
+    // a page and its band, and a page that has lost the key entirely must still be caught claiming dates it has
+    // none of. The census prints the pair for every route, so the figure a session quotes comes out of the gate
+    // rather than out of a grep somebody ran once.
+    const painted = bodyDates(html);
+    const claims = html.includes(DATE_CLAUSE);
+    census.push(`${route}: ${painted} body date handle(s) outside the band, date clause ${claims ? 'painted' : 'absent'}`);
+    if (claims && painted === 0) {
+      fails.push({ rule: 'date-claim-without-dates', detail: `${route}: the band says "${DATE_CLAUSE}" while this page paints 0 data-date handle outside its own footer - the clause promises dates the reader cannot find on the page (MS81 A13, S212, D607). A route the build gives no calendar date does not get a sentence about where its dates came from.` });
+    } else if (!claims && painted > 0) {
+      fails.push({ rule: 'date-claim-missing-where-dated', detail: `${route}: this page paints ${painted} data-date handle(s) outside its footer while the band no longer says where those dates were copied from - the freshness key is now half a key (MS81 A13, S212, D607). A page that lists dates owes the reader the provenance of the list.` });
+    }
   }
   return { fails, census };
 };
@@ -218,9 +273,8 @@ if (!SELFTEST) {
 // ---------------- selftest: plant each defect in a copy of dist, require the named FAIL
 const SCRATCH = resolve('.design/tmp-freshness-selftest');
 const NOTE_LIT = 'This page was rebuilt on <span data-generated-on="';
-// Both literals are read out of the shipped artifact by the guard above, so a wording change in
-// Footer.astro stops the selftest instead of silently planting nothing (D265).
-const FOOTER_KEY_SENTENCE = "Every date on it was copied from the club's schedule when the build ran.";
+// Read out of the component's own words via DATE_CLAUSE above (one home for the literal), so a wording change
+// in Footer.astro stops the selftest instead of silently planting nothing (D265).
 const DELETED_LEGEND = "The * beside a date means the club's own schedule is where it came from.";
 const HOME_HTML = existsSync(pageFile('/', DIST)) ? readFileSync(pageFile('/', DIST), 'utf8') : '';
 // Read out of the shipped card, not typed from the component: MS77 (S193, D588) makes the hero name the first
@@ -263,14 +317,47 @@ if (!HOME_HTML.includes(ADDRESS_LIT)) {
   console.error('check:freshness:selftest: the shipped card line this selftest edits is not in dist/client/index.html - re-read EventCard.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }
-if (!readFileSync(pageFile('/', DIST), 'utf8').includes(FOOTER_KEY_SENTENCE)) {
-  console.error(`check:freshness:selftest: the footer sentence the legend plantings edit is not in dist/client/index.html - re-read Footer.astro rather than trusting this literal (D265).`);
-  process.exit(1);
-}
 if (!readFileSync(pageFile('/', DIST), 'utf8').includes(NOTE_LIT)) {
   console.error('check:freshness:selftest: the shipped footer key this selftest edits is not in dist/client/index.html - re-read Footer.astro rather than trusting this line (D265).');
   process.exit(1);
 }
+
+// The two MS81 plantings need two different KINDS of page, and both are read off the artifact rather than typed:
+// a route that paints a body date AND carries the clause (the deletion target), and a route that paints no body
+// date (the insertion target). A typed route name goes stale the way a typed date does - the clause left `/chat`,
+// `/join` and `/404` in this very change, so a selftest that assumed they carried it would have been editing
+// markup that was no longer there (D265).
+const targetFor = (route) => {
+  const f = pageFile(route, DIST);
+  if (f && f.startsWith(DIST)) return relative(DIST, f);
+  const bare = route.replace(/^\//, '');
+  return route === '/' ? 'index.html' : `${bare}/index.html`;
+};
+const datedClaim = walked.find((p) => bodyDates(p.html) > 0 && p.html.includes(DATE_CLAUSE));
+if (!datedClaim) {
+  console.error(`check:freshness:selftest: no served route both paints a data-date handle outside its footer and carries "${DATE_CLAUSE}" - the pair has nothing to measure. Either this build's calendar holds no date any page can show, or Footer.astro stopped printing the clause; re-read Footer.astro and Schedule.astro before trusting this selftest (D265).`);
+  process.exit(1);
+}
+const undated = walked.filter((p) => bodyDates(p.html) === 0);
+if (undated.length === 0) {
+  console.error('check:freshness:selftest: every served route paints a data-date handle outside its footer, so the "a date clause with no dates behind it" planting has no target - re-read check-dated-surfaces.mjs (its RULED map) before trusting this selftest (D265).');
+  process.exit(1);
+}
+const DATE_TARGET = targetFor(datedClaim.route);
+const BARE_TARGETS = undated.map((p) => targetFor(p.route));
+// The same defect on both shapes of route the build emits: a nested one (`chat/index.html`) and the flat one the
+// walker exists to catch (`404.html`, not `404/index.html` - see design/emitted-routes.mjs).
+const NESTED_BARE = BARE_TARGETS.find((t) => t.endsWith('/index.html'));
+const FLAT_BARE = BARE_TARGETS.find((t) => !t.endsWith('/index.html'));
+if (!NESTED_BARE || !FLAT_BARE) {
+  console.error(`check:freshness:selftest: the routes that paint no body date are ${BARE_TARGETS.join(', ')} - the two date-claim plantings need one nested and one flat target, and this artifact gives only one shape. Re-read design/emitted-routes.mjs before trusting the walker half of this selftest (D265).`);
+  process.exit(1);
+}
+
+// Append a sentence to the page's own freshness key, whichever route carries it. Used instead of editing the
+// date clause in place, because MS81 made that clause conditional (S212, D607) and a mutator keyed on the clause
+// would go silent the day a route stops painting a date.
+const inNote = (sentence) => (h) => h.replace(/(<p id="data-note"[^>]*>)([\s\S]*?)(<\/p>)/, (_m, open, body, close) => `${open}${body} ${sentence}${close}`);
 
 const CASES = [
   ['control-shipped-artifact', null],
@@ -280,10 +367,13 @@ const CASES = [
   ['generated-date-unhandled', (h) => h.replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, 'Nov 29, 2026')],
   ['generated-date-invalid', (h) => h.replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2026-02-30"')],
   ['generated-date-future', (h) => h.replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2099-01-01"')],
-  // The legend the operator deleted, put back while no card carries the glyph it names.
-  ['legend-names-a-glyph', (h) => h.replace(FOOTER_KEY_SENTENCE, DELETED_LEGEND)],
+  // The legend the operator deleted, put back while no card carries the glyph it names. It is APPENDED to the key
+  // rather than swapped for the date clause: since MS81 the clause is conditional, and a planting that deleted it
+  // would quietly also be planting the new `date-claim-missing-where-dated` defect on a dated page - two rules in
+  // one mutation is how a selftest starts proving nothing.
+  ['legend-names-a-glyph', inNote(DELETED_LEGEND)],
   // The control that proves the rule is about the pair: a legend WITH a marker painted on the page is clean.
-  ['legend-with-marker-clean', (h) => h.replace(FOOTER_KEY_SENTENCE, DELETED_LEGEND).replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3"><a href="#data-note" data-freshness-marker aria-label="How current is this date?">*</a></p>`)],
+  ['legend-with-marker-clean', (h) => inNote(DELETED_LEGEND)(h).replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3"><a href="#data-note" data-freshness-marker aria-label="How current is this date?">*</a></p>`)],
   // A marker pointing at an id that does not exist on the page is a pointer into a wall (D205).
   ['marker-destination-dead', (h) => h.replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3"><a href="#not-here" data-freshness-marker aria-label="How current is this date?">*</a></p>`)],
   // The key is on every page, including the one the build emits flat as `404.html`.
@@ -295,6 +385,14 @@ const CASES = [
   ['stamp-date-moved-but-handle-moved-too-clean', (h) => h.replace(STAMP_LIT, 'Last checked Jan 9, 2026').replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2026-01-09"'), 'dates/index.html'],
   // The stamp with no handle anywhere on the page: nothing proves what it is a stamp of.
   ['stamp-no-handle', (h) => h.replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, ''), 'dates/index.html'],
+  // MS81 A13 (S212, D607), the defect this milestone exists to close: the band's date clause painted on a route
+  // the build gives no calendar date. Planted on a route that paints NO body date today - read off the artifact,
+  // not typed, because this very change is what took the clause off `/chat`, `/join` and `/404`.
+  ['date-claim-without-dates', inNote(DATE_CLAUSE), NESTED_BARE],
+  // The same defect on the flat-emitted route, so the walker's coverage is tested by the new rule as well.
+  ['date-claim-without-dates', inNote(DATE_CLAUSE), FLAT_BARE],
+  // ...and the pair from the other side: a page that DOES paint dates loses the clause.
+  ['date-claim-missing-where-dated', (h) => h.replace(DATE_CLAUSE, ''), DATE_TARGET],
 ];
 
 let wrong = 0;
@@ -304,11 +402,11 @@ for (const [expected, mutator, target = 'index.html'] of CASES) {
   try { got = plant(expected, mutator, target); } catch (e) { console.log(`  ERROR  ${expected}: ${e.message}`); wrong++; continue; }
   if (expected === 'control-shipped-artifact' || expected.endsWith('-clean')) {
     const ok = got.length === 0;
-    console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected}: expected clean, got ${got.join(', ') || 'none'}`);
+    console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected} [${target}]: expected clean, got ${got.join(', ') || 'none'}`);
     if (!ok) wrong++;
   } else {
     const ok = got.includes(expected);
-    console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected}: expected ${expected}, got ${got.join(', ') || 'nothing'}`);
+    console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected} [${target}]: expected ${expected}, got ${got.join(', ') || 'nothing'}`);
     if (!ok) wrong++;
   }
 }
@@ -339,6 +437,26 @@ const ageOk = aged.some((l) => l.includes(' 3 day(s) old')) && fresh.some((l) =>
 console.log(`  ${ageOk ? 'ok   ' : 'WRONG'} age arithmetic: a ${threeDays} key reads "${aged[0] ?? 'nothing'}", a key dated ${today} reads "${fresh[0] ?? 'nothing'}"`);
 if (!ageOk) wrong++;
 
+// MS81 A13 (S212, D607) mutation: the pair must be about the HANDLES OUTSIDE THE BAND, not about date-shaped
+// words and not about the dates the band itself prints (its build key, its colophon year, its own chrome).
+// Four states, asserted on the date-claim rules only so no other rule can carry the verdict:
+//   a clause over a handle inside the footer  -> fires (a band date is not a calendar date)
+//   the same page with no clause              -> silent
+//   a handle outside the footer, no clause    -> fires the other rule
+//   date-shaped prose, no handle, no clause   -> silent (the gate reads the handle, not a keyword, D173)
+const KEY = (clause) => `<p id="data-note" data-freshness-note>This page was rebuilt on <span data-generated-on="${today}">a date</span>.${clause ? ` ${DATE_CLAUSE}` : ''}</p>`;
+const claimRules = (html) => freshnessFindings([{ route: '/fixture', html }]).fails.map((f) => f.rule).filter((r) => r.startsWith('date-claim'));
+const chromeOnlyClaim = claimRules(`<footer>${KEY(true)}<span data-date="2026-12-09">Dec 9</span></footer>`);
+const chromeOnlyQuiet = claimRules(`<footer>${KEY(false)}<span data-date="2026-12-09">Dec 9</span></footer>`);
+const bodyDateQuiet = claimRules(`<main><li data-surface="row" data-event-card data-date="2026-12-09">Dec 9</li></main><footer>${KEY(false)}</footer>`);
+const bodyDateClaim = claimRules(`<main><li data-surface="row" data-event-card data-date="2026-12-09">Dec 9</li></main><footer>${KEY(true)}</footer>`);
+const proseOnly = claimRules(`<main><p>The club met 9 Dec 2026.</p></main><footer>${KEY(false)}</footer>`);
+const pairOk = chromeOnlyClaim.includes('date-claim-without-dates') && chromeOnlyQuiet.length === 0
+  && bodyDateQuiet.includes('date-claim-missing-where-dated') && bodyDateClaim.length === 0
+  && proseOnly.length === 0;
+console.log(`  ${pairOk ? 'ok   ' : 'WRONG'} date-claim mutation: the clause over a handle inside the band fires (${chromeOnlyClaim.join(',') || 'nothing'}), the same page without it is silent (${chromeOnlyQuiet.join(',') || 'nothing'}), a row handle outside the band with no clause fires (${bodyDateQuiet.join(',') || 'nothing'}), the pair together is silent (${bodyDateClaim.join(',') || 'nothing'}), and date-shaped prose with no handle is silent (${proseOnly.join(',') || 'nothing'})`);
+if (!pairOk) wrong++;
+
 rmSync(SCRATCH, { recursive: true, force: true });
-console.log(wrong ? `FAIL ${wrong} of ${CASES.length + 2} checks wrong` : `ok - ${CASES.length} cases + the card-handle mutation + the age arithmetic, ${wrong} wrong`);
+console.log(wrong ? `FAIL ${wrong} of ${CASES.length + 3} checks wrong` : `ok - ${CASES.length} cases + the card-handle mutation + the date-claim mutation + the age arithmetic, ${wrong} wrong`);
 process.exit(wrong ? 1 : 0);

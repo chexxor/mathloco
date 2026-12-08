@@ -115,5 +115,8 @@ const DISCORD_URL = config.URLs.discordInvite;
   {/* Every page the build emits closes with the exit band (D115, enforced by check:page-exit). This page has
      one island and one CTA; without the band a visitor who arrives here from a shared link has the nav above
      and nothing below. */}
+  {/* This route paints no calendar date, so the band's date clause stays off it (MS81 A13, S212, D607) -
+     `Footer.astro`'s `datesPainted` is false unless a page says otherwise, and
+     `scripts/check-dated-surfaces.mjs` is the gate that keeps this page date-free. */}
   <Footer />
 </Layout>

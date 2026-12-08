@@ -92,5 +92,7 @@ export const prerender = true;
   {/* The exit band on the not-found page too (D115, check:page-exit): the page already lists paths out, but a
      visitor who typed a wrong address is the one who most needs the band's schedule / chat / ways-in links and
      the identity line that says whose site they are on. */}
+  {/* This route paints no calendar date, so the band's date clause stays off it (MS81 A13, S212, D607) -
+     `Footer.astro`'s `datesPainted` is false unless a page says otherwise. */}
   <Footer />
 </Layout>

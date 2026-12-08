@@ -320,5 +320,9 @@ const turnout = value(content.turnout);
   {/* The exit band on the join page: the ways in are the whole subject of the page, so the band repeats the
      paths a reader reached by scrolling past them, and it is the same band every other emitted page carries
      (D115, check:page-exit). */}
+  {/* This route paints no calendar date, so the band's date clause stays off it (MS81 A13, S212, D607) -
+     `Footer.astro`'s `datesPainted` is false unless a page says otherwise, and
+     `scripts/check-dated-surfaces.mjs` plus `scripts/check-join-page.mjs`'s `join-date-painted` rule are the gates
+     that keep this page date-free. */}
   <Footer />
 </Layout>

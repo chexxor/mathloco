@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-06",
+ "measuredAt": "2026-12-08",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -1680,7 +1680,7 @@
    "owner": "site-band",
    "status": "shipped",
    "ruling": "D527",
-   "note": "D527: the provenance line is the band's, not each page's. I20 duplicates it on /dates.",
+   "note": "D527: the provenance line is the band's, not each page's. I20 duplicates it on /dates. MS81 (S212, D607) splits the two needles by what each one is a claim about, and changes no wording: 'this page was rebuilt on' is a fact about the artifact, so it stands on every route; 'every date on it was copied from the club's schedule when the build ran' is a claim about the dates on the page, so the band paints it only where the build paints a data-date handle. The detector is scripts/check-freshness.mjs (date-claim-without-dates, date-claim-missing-where-dated), which reads the clause and the handles off the built bytes, so a page cannot claim dates it does not print and cannot go silent where it prints them.",
    "needles": [
     "this page was rebuilt on",
     "every date on it was copied from the club's schedule when the build ran"
@@ -1700,7 +1700,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Every date on it was copied from the club's schedule when the build ran.",
-     "onPages": 6
+     "onPages": 3
     }
    ],
    "fragmentsFound": [],

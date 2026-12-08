@@ -198,5 +198,8 @@ const olderText = win.hiddenCap > 0
       > are the page of record.
     </p>
   </main>
-  <Footer />
+  {/* MS81 A13 (S212, D607): the same count the list above tests (`win.total > 0`, from `pastWindow` in
+     src/lib/event-window.mjs) decides whether the band may say where this page's dates came from. Rows painted,
+     clause painted; an empty shelf and no clause. */}
+  <Footer datesPainted={win.total > 0} />
 </Layout>
