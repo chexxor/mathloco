@@ -188,7 +188,7 @@ const DEPLOY = [
   // Reads committed JSON only, so it runs before `build` (D118). `check:rsvp:links` — the probe that produces
   // the stamps — is NOT here: it reaches the network, the same exclusion class as check:discord and check:ai.
   { name: 'check:rsvp', desc: 'every printed platform URL carries a stamp under 60 days that answered 2xx/3xx (or a named human\u2019s dated confirmation, D280), every link matches its platform\u2019s shape, and every platform the resolver knows is declared (D272, MS42)' },
-  { name: 'check:rsvp:selftest', desc: 'the link-map gate can still fail (48 cases: 19 link-map cases — 14 plantings, 5 clean controls — plus 14 resolver match-rule cases, 10 preference-reorder cases and 5 join-channel cases @measured 2026-11-23 by `node scripts/check-rsvp.mjs --selftest`; the snapshot plantings left with the fetchers)' },
+  { name: 'check:rsvp:selftest', desc: 'the link-map gate can still fail (49 cases: 19 link-map cases — 14 plantings, 5 clean controls — plus 15 resolver match-rule cases, 10 preference-reorder cases and 5 join-channel cases @measured 2026-12-08 by `node scripts/check-rsvp.mjs --selftest`; the snapshot plantings left with the fetchers)' },
   // The page gate's own defect catalog runs on in-memory fixture pages, not on dist/, so it can fire on a
   // branch nobody has built yet (D118). 43 cases = 42 plantings plus one clean control page: missing cluster,
   // wrong date, invented hour, an unsettled hour painted as settled, missing note, a note claiming an absence
