@@ -58,6 +58,40 @@ The corollary for anyone designing a fix: `GET /` on the Worker-rendered routes 
 cache policy (grep for `cacheControl`/`no-store` in those files returns nothing @measured 2026-12-08). Any claim
 that "the Worker already sets `no-store`" is not true of this tree.
 
+### The headers every apex route is actually served with
+
+A read-only live run of this gate over the hosts `wrangler.toml` declares @measured 2026-12-08T17:13Z by
+`node scripts/check-deploy-parity.mjs` (full output `.ai-work/ms81-copy/parity-live.txt`), identical on
+`minneapolismathbookclub.com` and `matheapolis.com`:
+
+| what | value |
+|---|---|
+| `cache-control` | `public, max-age=0, must-revalidate` on **every** route, 200s and 404s alike |
+| `age` | **no age header** on any route |
+| `cf-cache-status` | `HIT` on every route except the one redirect hop — `/chat` on `minneapolismathbookclub.com` answered `307 -> /chat/` with `MISS` |
+| the four 404s per apex | `/dates`, `/join`, `/past`, `/events.ics` — each 404, each a `HIT`, each the **same 3,729 b** body |
+
+`dist/client/_headers` from the same tree holds exactly one rule: `/_astro/*` with
+`Cache-Control: public, max-age=31536000, immutable` @measured 2026-12-08. Hold the two rows together before
+changing any cache setting: **the `max-age=0` on the HTML is the platform's, not this tree's** — there is no HTML
+cache policy in this repo to edit, so adding one is a new surface, not a config change.
+
+**What the platform documents** (markdown twins, 2026-12-08): `fundamentals/cache/configuration/` — the cache
+*"does not use the file extension of a resource to determine whether or not it should be cached"*, it *will not*
+cache a response carrying `private`, `no-store`, `no-cache` or **`max-age=0`**, and *will* cache `public` with
+`max-age` > 0; its default Edge TTLs include **404/410 at 3 minutes** (200/206/301 at 120 minutes, 302/303 at 20,
+405 at 15). `cache/reference/default-cache-behavior/` — **Origin Cache Control** is **on by default** for Free,
+Pro and Business, and those default TTLs apply at the CDN cache even where a Cache Rule applies.
+`cache/how-to/cache-rules/` — Cache Rules are **free-plan with a 10-rule limit** and need proxied DNS records.
+
+**The mechanism is not settled here, and that is deliberate.** A `HIT` on a body the documentation says the cache
+does not hold (`max-age=0`, no extension rule) is not explained by what was read, so this runbook names the two
+candidates — the Workers/static-assets layer in front of the rendered HTML, or the CDN layer applying a default TTL
+without consulting the origin policy — and chooses neither. Which one it is decides what a purge would have to
+target, and a guess sends a future session to the wrong layer. The gate's claim does not depend on the answer: it
+compares bytes, and these bytes disagree. The `Cache-Control`-on-HTML fix this table prices is measured, priced and
+declined for now in **D609**; **S208**/**D603** is the ruling.
+
 ## 3. The stamp is not a deploy stamp, and that is how staleness stayed invisible
 
 `src/components/Footer.astro:13` computes `const buildDate = new Date()`. So `data-generated-on` means:
@@ -111,10 +145,24 @@ finding, each naming one rule:
 | `bust-disagrees` | plain and cache-busted bodies differ — *that* is an edge-cache defect | **no**, and that negative is the finding |
 | `feed-disagrees` | the served `/events.ics` is not the file this build wrote | no — byte-identical on staging, 404 (→ `route-not-served`) at the apex |
 
+**A 404 at the edge is a cached object for 3 minutes.** A 404 carries a 3-minute default Edge TTL, and the four
+broken apex routes in §1 are already `HIT`s of one shared 3,729-byte body @measured 2026-12-08 by
+`node scripts/check-deploy-parity.mjs`. A purge does not clear one any faster, and a fix deployed while a visitor
+is inside that window stays invisible to them. Wait 3 minutes before reading an edge 404 as "the deploy did not
+take" — or use `bundle-disagrees`, which names a stale build in a single request without waiting (**D609**).
+
 Exit codes: `0` parity, `1` disagreement. `--selftest` runs plantings plus controls —
 `node scripts/check-deploy-parity.mjs --selftest` **@measured 2026-12-08: 19 cases, 0 wrong** offline,
 **20 cases, 0 wrong** with the live control — including the measured apex shape planted whole, a foreign asset
 name, the feed 404, and a row heading 3,904 characters inside its own card.
+
+**What has never been shown, stated plainly.** Every live run of this gate has gone **red**, which proves it
+*detects*; no run has yet come back **0**, because no host in this estate has ever carried a build of this tree
+(§1). A green end-to-end run is therefore an un-demonstrated path, not a passing one, and the trigger that closes
+it is the operator's next `npm run preview:deploy` or `npm run deploy` — the gate runs *after* `wrangler` in both,
+so that one command settles it (**D42**/**D124**, **D609**). Until then, read `20 cases, 0 wrong` as the gate's
+ability to go red on planted defects, and the live exit `1` as the finding about the hosts, and do not quote
+either as parity.
 
 **Why the gate is not in `verify`** (**D269**): `verify` runs offline, on a fresh clone, with no credentials and
 no deploy; this gate needs an edge that has already been shipped to. It is not a rig-config check either, so it
