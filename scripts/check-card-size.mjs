@@ -44,9 +44,10 @@
  *                          bypassed (D479), so the TARGET moved and the BOUND stayed.
  *   R4 fold-overrun      the same two viewports: the card plus its stack line may run past the fold, but by no
  *                          more than a sixth of the fold viewport (141px at 844 - about four of the card's
- *                          min-h-8 exit lines). Measured detail below the fold at the floor is 80.7px - the
- *                          block ends at y=924.7, 57% of that budget - @measured 2026-12-07 by this probe
- *                          (Linux native, Node 24.22.1, Firefox). R3 protects what is visible; R4 is
+ *                          min-h-8 exit lines). Measured detail below the fold at the floor is 96.7px - the
+ *                          block ends at y=940.7, 69% of that budget - @measured 2026-12-08 by this probe
+ *                          (MS81's title band, A2, is what moved it from MS79's 80.7px / y=924.7 / 57%
+ *                          @measured 2026-12-07) (Linux native, Node 24.22.1, Firefox). R3 protects what is visible; R4 is
  *                          what stops a card growing off the first screen unnoticed.
  *   R5 control-past-fold  MS66 (S149, D542), the operator's option (e): the same two viewports, and the page's
  *                          ONE primary control - the element carrying [data-control="primary"] - may start no

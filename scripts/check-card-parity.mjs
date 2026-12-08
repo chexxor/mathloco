@@ -34,6 +34,12 @@
 //   FAIL venue-handle-disagrees the wrapper's `data-venue-key` and the card's `data-venue-name` name two
 //                              different rooms (D471: the rule reads the handles, so a handle must not lie)
 //   FAIL venue-handle-unprinted  a venue handle names a room whose name is not painted in the card's prose
+//   FAIL card-title-after-date   the standalone card's h2 is painted AFTER its data-head hour line, so a stacked
+//                              reader meets "Dec 9 · 6:00 pm – 8:00 pm Central · Next meeting" and learns what
+//                              the card is only after the date it labels (MS81, A2, the round-7 read). The rule
+//                              is on the CARD only: a /dates row leads with its date on purpose, and that order
+//                              is check:row-geometry's `row-date-out-of-head` (D313), not this gate's — one
+//                              rule, one home (S015).
 //   INFO  detail census        per surface, which of the six fields it paints — date, hour, heading, venue
 //                              name, venue address, map exit, sign-up exits — printed so the difference between
 //                              the hero card and a row is a reading, not an impression
@@ -97,6 +103,10 @@ function readSurface(html, tag) {
     address: VENUE_ADDRESS.exec(body)?.[1] ?? null,
     prose,
     map: /data-cta="venue-map"/.test(body),
+    // Where the card's own name sits relative to the hour line it labels. Both indexes are inside the card's
+    // own subtree, so a heading on the page above the card cannot satisfy the rule (MS81, A2).
+    titleAt: body.search(/<h2\b/),
+    headAt: body.indexOf('<div data-head'),
     exits: [...body.matchAll(/\bdata-rsvp-platform="([^"]*)"/g)].map((m) => m[1]).sort(),
   };
 }
@@ -165,6 +175,11 @@ function surfaceFindings(s) {
   }
   if (s.venue && !s.prose.includes(s.venue)) {
     fails.push({ rule: 'venue-handle-unprinted', detail: `${s.route} (${s.kind}): the card carries venue "${s.venue}" in its handle but does not print that name in its prose. A handle nobody can see is a fact the visitor never gets (D173).` });
+  }
+  // A card that names itself paints the name before the date it is the name of. A ROW is not judged here: its
+  // order is `check:row-geometry`'s rule, and duplicating it here would put one rule in two homes (S015).
+  if (s.kind === 'card' && s.titleAt >= 0 && s.headAt >= 0 && s.titleAt > s.headAt) {
+    fails.push({ rule: 'card-title-after-date', detail: `${s.route} (${s.kind}): the card's h2 "${s.head}" is painted after its data-head hour line, so a reader meets ${s.date} and its hour before they learn the card is the next meeting. Draw the title in the band above the when column (EventCardTitle.astro with band, via the titleFirst prop) - the round-7 read's A2 (MS81).` });
   }
   return fails;
 }
@@ -299,6 +314,20 @@ const CASES = [
     const sub = subtree(h, i);
     return h.slice(0, i + sub.length) + sub + h.slice(i + sub.length);
   }, 'dates/index.html'],
+  // A row is allowed to lead with its date: the same byte order that fails the card must stay clean on a row,
+  // or this gate is `check:row-geometry`'s rule wearing another name (S015).
+  ['row-date-first-clean', null, 'dates/index.html'],
+  // MS81 (A2) restored: the hero's name pushed back below its hour line, which is the order the round-7 read
+  // named as the defect. The band h2 is moved into the copy lane, class list aside.
+  ['card-title-after-date', (h) => inHero(h, (s) => {
+    const m = /<h2\b[^>]*data-row-label="[^"]*"[^>]*>[\s\S]*?<\/h2>/.exec(s);
+    if (!m) throw Error('the hero card paints no h2 with a data-row-label handle - EventCardTitle.astro is not drawing it (D265)');
+    const h2 = m[0].replace(' lg:col-span-2', '');
+    const rest = s.replace(m[0], '');
+    const at = rest.indexOf('<div data-copy');
+    if (at === -1) throw Error('the hero card has no copy lane to plant the title back into');
+    return rest.slice(0, at) + h2 + rest.slice(at);
+  })],
 ];
 
 let wrong = 0;

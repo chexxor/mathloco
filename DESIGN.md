@@ -811,7 +811,12 @@ platform's name instead of a join phrase, and the exit line stopped wrapping: th
 viewport** — **276x468.3 / 346x468.3 / 512x380.2 / 512x272.3**, copy lane **244 / 314 / 464 / 277.1px**, and a
 `/dates` row **276x400.3 / 346x380.3 / 580x316.2 / 1164x172.2** @measured 2026-12-07 by the same probe (Linux native,
 Node 24.22.1, Firefox, 10 measurements, 14 cards, 0 findings); MS78's figures were **276x504.3 / 346x504.3 /
-512x380.2 / 512x308.3** and **276x436.3 / 346x416.3 / 580x352.2 / 1164x172.2** @measured 2026-12-06. One
+512x380.2 / 512x308.3** and **276x436.3 / 346x416.3 / 580x352.2 / 1164x172.2** @measured 2026-12-06. **MS81**
+(**A2**, the round-7 read) moved the hero's title into a band above the date column, which costs the hero card one
+more `gap-4` band at the stacked widths — **+16.0px on the hero at every viewport** (**276x484.3 / 346x484.3 /
+512x396.2 / 512x296.3**) and **0px on a `/dates` row**, whose title stays at the head of its copy lane by the same
+ruling @measured 2026-12-08 by the same probe. A row is **276x400.3 / 346x380.3 / 580x316.2 / 1164x172.2** today,
+unchanged from MS79. One
 paragraph wraps at the floor — the address, **2** lines, **26** characters on its longest line, **32** at 390 — and
 the venue name is one line of **17**; the tightest *wrapped* paragraph is the number R1 checks, not the longest line
 in the column.
@@ -820,12 +825,14 @@ not drop below **20 characters** on its longest line; **R2** a card **400px or w
 wide; **R3 the fold keeps 40px of clear space under the ANSWERS** — the leaf, the head, the venue name and the
 address must all end at or above `844 - 40 = 804px`, measured at **both** folds this rig owns, **320x844** and
 **390x844** (D340); **R4** the card plus its stack line may cross the fold by no more than a sixth of the viewport
-(**141px** at 844, about four of the card's `min-h-8` exit lines). Today the answers end at **760.7px at 320**
-(**83.3px** of headroom) and **726.9px at 390** (**117.1px**), while the whole block ends at **924.7px** and
-**890.9px** — **80.7px** and **46.9px** past the fold, **57%** of the **141px** budget at the floor — and the page's
-one primary control starts at **816.7px** at 320x844 (**27.3px ABOVE** the line) and **782.9px** at 390x844
-(**61.1px above** it) @measured 2026-12-07 by the same probe (Linux native, Node 24.22.1, Firefox). MS78's figures
-for the same two rules were **960.7 / 926.9** (**116.7 / 82.9** past) and a control top at **852.7 / 818.9** — the
+(**141px** at 844, about four of the card's `min-h-8` exit lines). Today the answers end at **776.7px at 320**
+(**27.3px** above the 804px bar) and **742.9px at 390** (**61.1px**), while the whole block ends at **940.7px** and
+**906.9px** — **96.7px** and **62.9px** past the fold, **69%** of the **141px** budget at the floor — and the page's
+one primary control starts at **832.7px** at 320x844 (**11.3px ABOVE** the line) and **798.9px** at 390x844
+(**45.1px above** it) @measured 2026-12-08 by the same probe (Linux native, Node 24.22.1, Firefox, 10 measurements,
+14 cards, 0 findings). MS79's figures for the same two rules were **760.7 / 726.9** answers and **924.7 / 890.9**
+block ends (**80.7 / 46.9** past, 57% of the budget) with the control at **816.7 / 782.9** @measured 2026-12-07;
+MS78's before those were **960.7 / 926.9** (**116.7 / 82.9** past) and a control top at **852.7 / 818.9** — the
 36px the platform-name labels took out of the card put the page's shout back on the first screen at the floor, which
 is the result the parked fold row (**§Parked**, Operator ToDo 44) was closed to watch. The **200px** "detail below the
 answers" this section used to quote is the artifact it preceded. The **920.7 / 850.9** pair this paragraph carried was the card before MS52; the **956.7 /

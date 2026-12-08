@@ -1,0 +1,34 @@
+---
+/**
+ * EventCardTitle.astro — the card's h2, in ONE home, paintable in either band (MS81, A2).
+ *
+ * WHY THIS FILE EXISTS. The round-7 read named the defect on the hero card: the card's name — "Next meeting" —
+ * painted **after** the date it labels, because `src/components/EventCard.astro` drew the date column first and
+ * the title second, inside the copy lane. On a phone, where the card stacks, that is the order a visitor
+ * actually gets: "Dec 9 · 6:00 pm – 8:00 pm Central · Next meeting" (the reading order read out of
+ * `.design/rendered/index.html` @measured 2026-12-08). A standalone card should say what it is before it says
+ * when it is.
+ *
+ * A `/dates` row is the opposite object, and the operator's own ruling owns that order: in a list the date
+ * leads, so `check:row-geometry`'s `row-date-out-of-head` rule fails a row whose title sits above its date
+ * sentence (D313), and MS49's ask 5 (S128, D511) keeps the day out of the title itself. So the two surfaces
+ * want two orders — and the heading's WORDS and its handle must not drift between them. That is why the heading
+ * is a component rather than two copies of an `<h2>`: the class list and the `data-row-label` handle have one
+ * home, and the surface chooses only where it is painted. `check:row-labels` reads the handle and the words off
+ * the same element (D173), and it does not care which band that element sits in.
+ *
+ * The class strings are written out in both branches rather than assembled with `class:list`: `check:classes`
+ * reads the literal word list out of the source (Schedule.astro states the same rule).
+ */
+type Props = {
+  /** The heading text. The card's own name: the hero's role ("Next meeting", "Today's meeting") or a row's format word. */
+  heading: string;
+  /** Paint it as a band across the card's columns (the standalone card) rather than at the head of the copy lane (a row). */
+  band?: boolean;
+};
+
+const { heading, band = false } = Astro.props;
+---
+{band
+  ? <h2 class="text-lede font-bold text-ink font-body lg:col-span-2" data-row-label={heading}>{heading}</h2>
+  : <h2 class="text-lede font-bold text-ink font-body" data-row-label={heading}>{heading}</h2>}
