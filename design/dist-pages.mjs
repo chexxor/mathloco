@@ -99,7 +99,15 @@ export function zoneAt(ranges, at) {
 
 /** One built page, read once: its headings, anchors, and its sentences with the zone and section each sits in. */
 export function onePage(file, route) {
-  const raw = readFileSync(file, 'utf8');
+  return pageFromText(readFileSync(file, 'utf8'), route);
+}
+
+/** The same reading from HTML bytes instead of a file, for a caller that must PLANT a defect in a page it
+ *  has already read (a gate's `--selftest`). Split out rather than copied: a selftest that carries its own
+ *  anchor regex is a second memory of the markup, and the day the two disagree the planted defect and the
+ *  live verdict describe different pages - the class `design/link-ceiling.mjs`'s header exists to keep
+ *  someone from repeating (attribute-order-free `href` matching). */
+export function pageFromText(raw, route) {
   const text = pageText(raw);
   const ranges = zoneRanges(text);
 

@@ -13,6 +13,8 @@
     "preview:deploy": "npm run verify && wrangler preview --json > .design/preview-deploy.json && node scripts/check-deploy-parity.mjs --preview .design/preview-deploy.json",
     "check:deploy-parity": "node scripts/check-deploy-parity.mjs",
     "check:deploy-parity:selftest": "node scripts/check-deploy-parity.mjs --selftest",
+    "check:link-ceiling": "node scripts/check-link-ceiling.mjs",
+    "check:link-ceiling:selftest": "node scripts/check-link-ceiling.mjs --selftest",
     "build": "astro build",
     "verify": "node scripts/gate-run.mjs",
     "verify:browser": "node scripts/gate-run.mjs --browser",

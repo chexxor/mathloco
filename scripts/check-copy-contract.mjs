@@ -12,7 +12,7 @@
 // each line became a census row priced by an instrument, then CLOSED (re-word it) or DECLINED (a ruling holds it).
 // Every detector in that loop measures the SHAPE of a sentence - its word count, whether it repeats another
 // section's words (check:content's near-duplicate rule and design/copy-duplicates.json), how many anchors it
-// spends (design/link-ceiling.mjs), whether it has a source (check:content), whether it paints a date
+// spends (check:link-ceiling, rendered by design/link-ceiling.mjs), whether it has a source (check:content), whether it paints a date
 // (check:dated-surfaces), whether an escape reaches the reader (check:escapes). None of them asks who the
 // sentence is written FOR, or what a reader can DO once they have read it. So a sentence can pass every rule in
 // verify while changing nothing a reader can do or believe - "Whether the room is your kind of room is not

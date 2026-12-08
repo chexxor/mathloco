@@ -8,8 +8,9 @@
  * for the absence): `design/cta-inventory.mjs` prices a rule, `scripts/check-cta-context.mjs` enforces it, and
  * the operator argues with the numbers in a review letter. If the verb list, the nav exclusion, or the block
  * walk lives twice, a letter can be answered with a number from one copy and a red gate from the other — which
- * is the exact failure `link-ceiling.mjs`/`check:rsvp-page` and `dist-pages.mjs` exist to prevent. This file
- * holds the vocabulary; the probe prints what it says and the gate fails what it says.
+ * is the exact failure `dist-pages.mjs` and the ceiling's one page reading (`design/link-ceiling.mjs` imports
+ * `scripts/check-link-ceiling.mjs`'s counters since MS81 (**S209** and **D604**), rather than keeping its own) exist
+ * to prevent. This file holds the vocabulary; the probe prints what it says and the gate fails what it says.
  *
  * WHAT COUNTS AS AN ACTION. The operator widened the question on 2026-11-20, verbatim: "don't restrict
  * calls-to-action to only off-site actions, it should be any call-to-action button/action/link." That is a set

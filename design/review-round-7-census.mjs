@@ -21,8 +21,8 @@
 // The record lands in design/review-round-7/report.json (tracked: the reply doc cites it, D282's rule —
 // a number in prose names its instrument).
 //
-// NOT a gate: it prints and exits 0 like the other instruments whose verdict is a decision (link-ceiling,
-// communication-census). What executes the letter is a session with a diff; what decides is the operator.
+// NOT a gate: it prints and exits 0 like the other instruments whose verdict is a decision (the link-ceiling
+// report, communication-census). What executes the letter is a session with a diff; what decides is the operator.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

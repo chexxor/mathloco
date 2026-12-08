@@ -1796,15 +1796,29 @@ accepted, each with the gate that keeps it true.
   > platform whose URL the footer does not already paint, and one same-origin calendar route. Absolute URLs
   > outside the `<footer>` element: 6. No page on the site exceeds 6 absolute URLs outside its own `<footer>`.
 
-  The instrument is the built artifact, not a source read: count `<a href="http…">` anchors outside each page's
-  own `<footer>`, attribute order included. Re-measured @measured 2026-12-07 by `node design/link-ceiling.mjs`
-  over the **6** served pages — `/dates` **8 anchors / 6 URLs / 4 hosts**, `/join` 4, `/past` 4, `/` 5, `/chat` 1,
-  `/404` 1. **S181**/**D577** ruled the ceiling's denominator to be **hosts**, and `npm run check:rsvp-page` reads
-  the same pages on that denominator: `/dates` **4 hosts** against the limit of **6**, so the page meets the ceiling
-  while the probe's anchor line prints `ceiling: 8`. Which denominator the rule means is parked in `PLAN.md` §Parked
-  with the operator's letter as its trigger — it is not a number this file may settle. The ceiling is a maximum, not
+  The instrument is the built artifact, not a source read, and it is a **gate**: `npm run check:link-ceiling`
+  (`scripts/check-link-ceiling.mjs`) fails the build on a page over the ceiling and is in the deploy set;
+  `node design/link-ceiling.mjs` **renders** the same numbers for a design round and imports the gate's own
+  counter rather than keeping a second one (**MS81**, **S209**, **D604**). It was the other way round until
+  this round — the rule enforced from inside `check:rsvp-page`, which opens three pages, and a probe that
+  counted all six and exited 0 whatever it read — which is the two-homes defect this repo's rules forbid.
+  **The denominator is hosts**: **S181**/**D577** ruled it and the operator closed it as the rule on 2026-12-07
+  (**S199**/**D594**), so the question this file used to park is settled and no longer parked here.
+  Re-measured @measured 2026-12-08 by `node scripts/check-link-ceiling.mjs` over the **6** served pages, on
+  hosts with anchors in brackets: `/` **5** (5 anchors), `/dates` **4** (8 anchors / 6 URLs), `/join` **3**
+  (4 anchors), `/past` **2** (4 anchors), `/chat` **1**, `/404` **1** — no page over **6**, `/` the closest to
+  it. Anchors and URLs are **context, never a verdict**: a date's calendar page and its platform pair are one
+  club calendar, so `/dates` printing its own calendar is the page doing its job, not a page reaching somewhere
+  new. The gate exits **2** — instrument blind, not site wrong — when its denominator is short or a page ships
+  no exit band to delimit the count (**S191**/**D586**, **S203**/**D598**), and its selftest plants a 7th host,
+  a host whose `href` is not the first attribute, a page with no band, a short denominator and an empty one,
+  with five clean controls: **10 cases, 0 wrong** @measured 2026-12-08. The ceiling is a maximum, not
   a sum; the 2026-11-16 run before D374 listed five pages and read `/chat` 2, which is the same anchors counted with
   `href` required to be `<a>`'s first attribute — the ceiling never moved, only the count of one page's anchors did.
+  What the ceiling does **not** decide is recorded by the gate on every run: a club-wide URL painted both in a
+  card and in the same page's exit band (`/dates` paints `facebook.com/groups/matheapolis` twice @measured
+  2026-12-08) is printed as context, because **S194**/**D589** and **S195**/**D590** ruled that a card names its
+  platforms, and cutting that budget is a call-to-action policy the operator holds.
 - **Spacing steps are audited, not remembered.** Tailwind v4's dynamic scale makes `mt-23` resolve, so
   "the class exists" was never "the value is on the ladder" — `/join` shipped `gap-5` under a green `check:classes`
   (S042). `check:scale`: **47 source files, 51 distinct spacing utilities, 0 off-ladder** @measured 2026-11-17 by
