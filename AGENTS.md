@@ -155,8 +155,15 @@ each of those and requires a named failure. Both are in `verify`.
    `.design/tmp-gate-logs/<set>/<step>.txt`: every step's full output is kept from the last run, pass or
    fail (D144). `npm run check:discord` and
    `npm run check:ai` need real credentials (`check:ai` also spends one model call) and are deliberately
-   not in `verify`. Eleven scripts sit outside `verify` on purpose, and each now has its reason written
-   down rather than left to inference (D269): `check:rsvp:links` is the network probe that *writes* the dated
+   not in `verify`. Thirteen scripts sit outside `verify` on purpose, and each now has its reason written
+   down rather than left to inference (D269): `check:deploy-parity` and `check:deploy-parity:selftest` read the
+   **live edge** against `dist/`, so they can only run where a ship just happened - they ride **after** `wrangler`
+   in `npm run deploy` and `npm run preview:deploy`, which still run `verify` first, and they stay out of every set
+   because `verify` must run offline on a fresh clone with no credentials and no deploy, and a live-host check that
+   cannot reach a host would skip itself into a permanent green (**ADR-0013**, **D603**, **D245**); the reason the
+   audit reads is this sentence - `gate-skeleton.mjs --audit` looks for the script name in `scripts/gate-run.mjs` or
+   `AGENTS.md` and nowhere else @measured 2026-12-08 - so a reason written only in a runbook or an ADR is drift to
+   that tool; `check:rsvp:links` is the network probe that *writes* the dated
    `_verified` stamps `check:rsvp` reads - a deploy gate cannot depend on a live third-party page answering
    (D73's topology, same class as `check:discord`), so it is run by hand before a milestone review and the
    stamp is what the gate sees; `review:render` plants placeholder states, builds, measures them

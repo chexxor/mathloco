@@ -28,9 +28,12 @@ this afternoon, not for somebody deciding what is true.
 
 | File | Dated | What it answers | Superseded by | Cited by (tracked, outside `docs/`) |
 |---|---|---|---|---|
-| `docs/howto/README.md` | 2026-11-20 | The symptom → file index for the **14** operating runbooks (deploy and secrets, the Worker build pipeline, the Pages→Worker migration, D1 target and migrations, staging previews, the event feed and its ICS, the harvest cron, the domain cutover, Email Routing, research asks, design-round specimen measurement, rendered numbers, the handoff/compaction budgets). Its own table holds every runbook row; the two n8n scheduler runbooks left this tree with the scheduler on 2026-12-03 (**S158**, **D552**) and their row in the index now points at that workspace | — | 2 — `AGENTS.md` clock-in step 5, `scripts/check-tables.mjs` |
+| `docs/howto/README.md` | 2026-11-20 | The symptom → file index for the **16** operating runbooks (deploy and secrets, the Worker build pipeline, the edge-vs-artifact parity split, the Pages→Worker migration, D1 target and migrations, staging previews, the event feed and its ICS, the harvest cron, the domain cutover, Email Routing, research asks, design-round specimen measurement, rendered numbers, the handoff/compaction budgets). Its own table holds every runbook row; the two n8n scheduler runbooks left this tree with the scheduler on 2026-12-03 (**S158**, **D552**) and their row in the index now points at that workspace | — | 2 — `AGENTS.md` clock-in step 5, `scripts/check-tables.mjs` |
 
-The **14** runbooks sit beside that index in `docs/howto/`. They were host-local until **S083**/**D456**; the page
+The **16** runbooks sit beside that index in `docs/howto/` — 17 tracked files with the index, counted from
+`git ls-files docs/howto/` @measured 2026-12-08; the count this page carried until now (**14**, then **15**) was stale
+down to the two scheduler runbooks that left with the n8n host on 2026-12-03 (**S158**, **D552**) and is corrected in
+the same commit that adds `edge-vs-artifact-parity.md`. They were host-local until **S083**/**D456**; the page
 that used to hold them no longer exists, so anything citing the old home is a stale pointer, not a file you
 have not found yet.
 
