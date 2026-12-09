@@ -57,6 +57,6 @@
   ].join(';');
   banner.textContent = `LAYOUT PROBE  viewport ${vw}x${window.innerHeight}  defects ${unique.length}\n` +
     unique.slice(0, 25).map((o, i) => `${i + 1}. ${o}`).join('\n');
-  document.documentElement.appendChild(banner);
+  document.documentElement.append(banner);
   document.title = `PROBE defects=${unique.length} vw=${vw}`;
 })();

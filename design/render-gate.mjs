@@ -40,7 +40,9 @@
 //     --breakpoint-nav-narrow is retired (D117); MS70 (S157, D551) adds --breakpoint-nav-scale (420px) with
 //     --text-nav-label and --text-nav-wordmark above it, so the nav now holds two rungs and the gate reads
 //     both from the block — and refuses a width matrix that does not measure the step.
-//   - one display step per screen
+//   - one display step per screen among the LOCATOR elements; the numeral surfaces (§1 retains the display
+//     steps for "the date numeral and card titles"; §6 pins them to display-2) are read apart by their own
+//     handles, and must share one step among themselves (round 9 §1/§6 — see rule 5 below)
 //   - no horizontal overflow at any measured width, and tap targets that clear 44px at 390
 //
 // Default widths are 1240, 390 and 320 — the floor, and the two widths the design was grilled at.
@@ -371,12 +373,21 @@ for (const route of routes) {
 
     // 3. one dark band per screen — and the band has to be an EXIT, not a poster. A band with no link
     //    in it is what the old footer was: a slogan with a pulsing glyph and nowhere to go (D115).
-    if (j.bands.length > 1) fails.push(`${at}: ${j.bands.length} dark bands (want 1): ${j.bands.map((b) => b.tag + ':' + b.cls.slice(0, 28)).join(' | ')}`);
+    //    Round 9 §4 (composition brief 2026-12-09) re-read the rule: the page's tonal mass is a CONTENT
+    //    band — D89's band as the anchor it was reserved to be, carrying the next date, the venue and
+    //    one accent-on-ink control — while the footer stays the site's EXIT (D115, check:page-exit) and
+    //    counts as chrome, not mass. So the count reads "at most one content band + the exit band", and
+    //    the content band is held to the same exit rule the footer is. What keeps the old book-theme
+    //    ribbon dead (a dark slogan block with nothing to press) is `check:tonal-mass` (G4): the content
+    //    band must contain the next date, and a ribbon carries no date — the two gates divide the rule
+    //    the way D115 divided it between the exit's purpose and its paint.
+    const contentBands = j.bands.filter((b) => b.tag !== 'footer');
+    if (contentBands.length > 1) fails.push(`${at}: ${contentBands.length} dark content bands (want 1, round 9 §4; the footer is chrome): ${contentBands.map((b) => b.tag + ':' + b.cls.slice(0, 28)).join(' | ')}`);
     for (const b of j.bands) {
       const links = b.links || [];
       if (!links.length) fails.push(`${at}: the dark band (${b.tag}) paints no path out — the band is the site's exit, it must offer the paths (D115)`);
       for (const l of links) {
-        if (l.contrast !== null && l.contrast < 4.5) fails.push(`${at}: band link ${JSON.stringify(l.t)} is ${l.contrast} on the band (bar 4.5) — ${l.color}`);
+        if (l.contrast !== null && l.contrast < 4.5) fails.push(`${at}: band link ${JSON.stringify(l.t)} is ${l.contrast} on its ground (bar 4.5) — ${l.color}`);
         if (l.h < 24) fails.push(`${at}: band link ${JSON.stringify(l.t)} is ${l.h}px tall — 24px is the floor for a target a pointer must hit`);
       }
     }
@@ -536,12 +547,29 @@ for (const route of routes) {
       fails.push(`${at}: no <nav> in the page at all — the D100 width probe cannot run`);
     }
 
-    // 5. one display step per screen. The threshold is the smallest display step as shipped, so a ramp move
+    // 5. display steps per screen. The threshold is the smallest display step as shipped, so a ramp move
     //    moves the check with it; D112's rule is about the locator role, and this is its measurable shadow.
+    //    Round 9 §1 (composition brief 2026-12-09) split the display steps in two: the masthead step (the
+    //    H1 claim, once per page) and the NUMERAL step — "subhead, display-1, display-2 — retained for the
+    //    date numeral and card titles, never for a heading", and §6 pins the /dates row numeral and the
+    //    /chat thread counts to display-2. A screen carrying a display headline over a display numeral is
+    //    the page the brief designs, so the one-step rule reads the two roles apart. A numeral surface is
+    //    an element that declares itself with a numeral handle (D173: `data-leaf-day`,
+    //    `data-thread-count-label`); a display-size element that carries no handle is still a locator and
+    //    still spends the one step. The ≤3 budget stays on the locator set: the brief's own /chat carries
+    //    one headline plus three counted columns, and the counts are data, not locators. The numerals get
+    //    their own rule instead of none: one step among them, because §6 pins every numeral surface to the
+    //    same step and a second numeral step is a numeral wearing a heading's register.
+    const NUMERAL_HANDLES = new Set(['data-leaf-day', 'data-thread-count-label']);
+    const isNumeral = (t) => (t.dh || []).some((d) => NUMERAL_HANDLES.has(d));
     const display = j.text.filter((t) => parseFloat(t.fs) >= DISPLAY_FLOOR);
-    const steps = new Set(display.map((t) => t.fs));
-    if (steps.size > 1) fails.push(`${at}: ${steps.size} display steps on one screen (${[...steps].join(', ')}): ${display.map((t) => t.tag + '“' + t.t.slice(0, 18) + '”').join(' | ')}`);
-    if (display.length > 3) fails.push(`${at}: ${display.length} display-size elements on one screen (want at most 3)`);
+    const numerals = display.filter(isNumeral);
+    const locator = display.filter((t) => !isNumeral(t));
+    const steps = new Set(locator.map((t) => t.fs));
+    if (steps.size > 1) fails.push(`${at}: ${steps.size} display steps on one screen (${[...steps].join(', ')}): ${locator.map((t) => t.tag + '“' + t.t.slice(0, 18) + '”').join(' | ')}`);
+    if (locator.length > 3) fails.push(`${at}: ${locator.length} display-size elements on one screen (want at most 3)`);
+    const numeralSteps = new Set(numerals.map((t) => t.fs));
+    if (numeralSteps.size > 1) fails.push(`${at}: ${numeralSteps.size} numeral display steps on one screen (${[...numeralSteps].join(', ')}): ${numerals.map((t) => t.tag + '“' + t.t.slice(0, 18) + '”').join(' | ')} — round 9 §6 pins every numeral surface to display-2; a second numeral step is a numeral wearing a heading's register`);
 
     // 6. fonts
     const unloaded = (j.fonts || []).filter((f) => !/\bloaded\b/.test(f));

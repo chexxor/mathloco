@@ -323,23 +323,29 @@ const headingText = 'Dates';
 // the subscriber holds it. What the page states instead is what its own rows support: the omission paragraph
 // below, which is generated only when the window rule actually hides a row.
 const rhythm = rhythmSentence(snapshot.events);
+// Round 9 §1 (D614, the operator's composition brief 2026-12-09): the masthead headline carries a CLAIM,
+// not the page's category word — the nav's word moves up into the kicker. The brief's example count
+// ("Two dates left this year") is derived, never typed: a typed count is stale with the next harvest, the
+// class rhythmSentence (D383) and heroStackCount (S119) exist to refuse. The count reads the same
+// `upcoming()` call the rows below read (`all`), filtered to the snapshot zone's current year — upcoming()
+// is future-only, so "left this year" is exactly those rows. The n=0 fallback is a delegate frame phrase
+// for the state the brief did not name, registered as intent I65 so the operator can strike it.
+const yearPrefix = todayIn().slice(0, 4);
+const datesLeftThisYear = all.filter((e) => String(e.date ?? '').startsWith(yearPrefix)).length;
+const headline = datesLeftThisYear > 0
+  ? `${datesLeftThisYear} ${datesLeftThisYear === 1 ? 'date' : 'dates'} left this year, and what happens at each`
+  : 'The next dates, and what happens at each';
 // Round-6 review, `/dates`/Revise (D405): "the format words are never defined on this page. A visitor arriving
 // from search learns what a 'Study session' is only by going to `/join`. Add five words at first use." The
 // first use on this page **is** the rhythm sentence above - it is what says "for a social", "for a study
-// session" - so the definition goes in the lede immediately after it, and not in a row. The words are the two
-// `SERIES_VOCABULARY` names `src/lib/event-groups.mjs` owns, and the clauses are the same two definitions
-// `src/pages/join.astro` writes under "What we do", shortened; `check:content`'s near-duplicate rule is per
-// built file, so one definition on each of two pages is not a defect the gate has to be talked into accepting.
-// No cadence word here (`src/lib/cadence.mjs`), and no claim past what the row titles and the feed's own
-// DESCRIPTIONs already carry (D92).
-// Round-8 review (2026-11-18), `/dates` copy line: the lede's one long paragraph becomes three short ones,
-// and the two formats get their own sentences — "A social is an afternoon around a table, nothing to prepare.
-// A study session is an evening working side by side." The semicolon that chained them into one 22-word
-// sentence is the thing being deleted; the words are `src/lib/event-groups.mjs`'s two series names kept as
-// they are, and the two clauses are `join.astro`'s own definitions shortened (D405), so neither page invents
-// a format. `check:content`'s near-duplicate rule is per built file, so the definition living on each of two
-// pages is not a defect the gate has to be talked into accepting.
-const kindDefinitions = 'A social is an afternoon around a table, nothing to prepare. A study session is an evening working side by side.';
+// session" - so the definition went in the lede immediately after it, and not in a row. Round-8 (2026-11-18)
+// gave the two formats their own sentences there. Round 9 §6 (composition brief 2026-12-09) moves them OFF
+// this page ("the definitions moved to /join"): the pair this page painted is DELETED from the lede, not
+// reworded, because /join already carries both definitions under "What we do" and the index priced that
+// ownership before this round did — intents I18/I19 carry /join in `alsoOn` under D526 ("the definition
+// belongs on the page where the reader chooses between the two kinds"). The words were `event-groups.mjs`'s
+// two series names and `join.astro`'s own clauses shortened (D405); neither page invents a format, and the
+// page that keeps the definitions is the one the index says keeps them.
 const lede = compact
   // 2026-11-15 (D340, round-4 §5): the sentence that used to live here — "The next date, where the club meets,
   // and where to sign up for it are all on the schedule." — is DELETED, not reworded. A page that says where the
@@ -371,7 +377,11 @@ const lede = compact
     // "Last checked <build date>" line under the rows carries the freshness, so the lede line was the second
     // memory of one fact (D264). The change note moves here from the "How it works" card, which `/dates` no
     // longer paints (S182), so the caveat still reaches the reader who is picking a date.
-    [rhythm, kindDefinitions, ...(items.length > 0
+    // Round 9 §6 (D614): the rhythm sentence moved UP into the masthead as the lede — the brief puts the
+    // cadence above the rows, and MS71 had put the whole lede below them. What stays below is what the rows
+    // need: the actionable sentences. The two format definitions moved to /join (§6), where the index already
+    // prices them (intents I18/I19, D526's alsoOn) — see the deletion note above.
+    [...(items.length > 0
       ? ['Each one links to the page the club posts its sign-up on.', notifyLine, changeNote]
       : [])]
       .filter((s) => s)
@@ -385,7 +395,13 @@ const lede = compact
     its cost was the reader meeting 8px above 11 blocks instead of 48. See DESIGN.md §Spacing and
     docs/reply-to-the-composition-review-round-18-2026-11-16.md. The inner `mt-6` keeps its step: the row named the
     bands' air, the card margins and the copy margins, not this divider. */}
-<section class="bg-paper py-8" aria-labelledby={headingId}>
+{/* Round 9 §2 (composition brief 2026-12-09): the compact band — `/`'s last section — breaks to the plate
+    above it on the macro step, so `check:macro-space` (G2) reads {96, 128, 160} at every section break.
+    The full variant's root keeps its step: `/dates` owns that break's page, and a top margin there would
+    move every row past the fold budgets `check:card-size` measures. Written as a conditional template
+    string so every token stays literal in the source the gates read (the note below the heading says the
+    same for `check:classes`). */}
+<section class={`bg-paper py-8${compact ? ' mt-(--space-section)' : ''}`} aria-labelledby={headingId}>
   <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center">
       {/* Written out rather than assembled with `class:list={[...]}`: `check:classes` reads the literal word
@@ -395,8 +411,19 @@ const lede = compact
       {/* Full width only: `/dates` is the page that prints dates, so it opens with its own name. The compact
           width's heading is deleted (see the note on `Heading` above); the compact card below carries the
           `when-we-meet` id so the section still names itself. */}
+      {/* Round 9 §1 (D614): the masthead — kicker (the nav's word, micro caps) / headline (the claim, at
+          the masthead step) / lede (the cadence, generated by rhythmSentence and impossible to stale).
+          The h1 steps up one rung at `sm` because the claim is long and the 320 floor (D114) owns the
+          base step; DESIGN.md's fit table keeps display-4 off phone viewports. `data-kicker` is the one
+          element check:naming admits above an h1 (D614 amends S040 for exactly this). */}
       {!compact && (
-        <Heading id={headingId} class="font-extrabold text-ink text-display-1">{headingText}</Heading>
+        <div data-surface="masthead">
+          <p class="kicker mb-2" data-kicker>{headingText}</p>
+          <Heading id={headingId} class="font-extrabold text-ink text-display-2 sm:text-display-4">{headline}</Heading>
+          {rhythm && (
+            <p class="mt-4 text-lede leading-prose text-ink-2 font-body">{rhythm}</p>
+          )}
+        </div>
       )}
       {/* D340 (2026-11-15): the compact band has no lede while it has rows, so the paragraph is conditional —
           an empty <p> under a heading is a hole the reader pays for and `check:render` would measure.
@@ -433,7 +460,7 @@ const lede = compact
               days, the calendar date beyond it. `allowDate: !compact` is not a second format; it is D306's
               rule expressed as an argument, because `check:dated-surfaces` refuses any date-shaped string on
               `/` and lists `/schedule` as the one surface that may carry one. */}
-          <p class="mt-2 text-label text-ink-3 tabular-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
+          <p class="mt-2 text-label text-ink-3 tabular-nums lining-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
         </div>
       )}
 
@@ -463,7 +490,12 @@ const lede = compact
               snapshot it came from. The `<ul>` keeps `data-art-cap="323"` because it is a probe handle
               (design/schedule-geometry.mjs selects the list by it), not because a row paints a plate (D-D). */}
           <ul class="space-y-4 mt-2" data-art-cap="323" data-row-list>
-            {items.map((row) => <EventRow item={row} />)}
+            {/* Round 9 §4 (composition brief 2026-12-09): the band is the first row's stamp — the page's one
+                tonal mass sits where the eye lands first, and the rows below it are paper, hairline and ink.
+                The index is the surface's decision (which row); the card's prop is the drawing (how). Nothing
+                else in the list changes, because the band is a colour scope over the one row component, not a
+                second drawing (D264: two copies of what a date looks like is two calendars). */}
+            {items.map((row, i) => <EventRow item={row} band={i === 0} />)}
           </ul>
           {/* MS71 (2026-12-03): the copy that explains the rows now comes after them. See the note on the heading
               above: at 1240x900 the first row sat at y=735 with the lede and the venue band above it, so the
@@ -500,7 +532,7 @@ const lede = compact
           the gate, and `scripts/check-freshness.mjs` (extended in MS76) is the detector that fails a stamp
           that disagrees with the page's own `data-generated-on`. */}
           {copied && (
-            <p class="mt-2 tabular-nums"><span class="text-label text-ink-3">Last checked {copied}</span></p>
+            <p class="mt-2 tabular-nums lining-nums"><span class="text-label text-ink-3">Last checked {copied}</span></p>
           )}
           {/* What the window hid, as its own paragraph now that the standing row owns the calendar path. */}
           {omittedText && (
@@ -562,8 +594,11 @@ const lede = compact
                 {/* Round-8 review (2026-11-18), Home: with the band's "When we meet" deleted, this is the
                     heading the compact section opens under, so it takes the section's probe id and the level
                     the ladder needs (an h3 with no h2 above it would skip a level, which `check:outline`
-                    fails). Its classes are unchanged: this is a level and an id, not a restyle. */}
-                <h2 id={headingId} class="text-subhead font-semibold text-ink">How it works</h2>
+                    fails). Round 9 §1 (D614's role rule) moves the step: an h2 is a section opening, R2 puts
+                    section openings on `heading` (30.4), and `subhead` is retained for date numerals and
+                    card titles, never for a heading — with the subhead here `/` spent a fifth step on this
+                    card @measured 2026-12-09 by `npm run check:registers`. The id and the level are unchanged. */}
+                <h2 id={headingId} class="text-heading font-semibold text-ink">How it works</h2>
                 {/* Round-6 review (2026-11-16), Home/Revise + "what to do this week" item 4 (D388): this heading
                     spent itself on the website's data policy - 15 venues, the roster's age, no map pin - which is
                     the material the reviewer called "written for an auditor, not for a visitor". What ships here is
@@ -575,27 +610,55 @@ const lede = compact
                     ledger in docs/reply-to-the-communication-review-round-6-2026-11-16.md names both and the
                     command that corrects them. The one number is data, not markup, so the operator's corrected
                     figure is a one-line edit to `src/content.json`. */}
-                <div class="mt-2 space-y-3 text-body leading-prose text-ink-2 font-body">
+                {/* Round 9 §6 (composition brief 2026-12-09): "How it works" as a particulars list with
+                    hanging labels. Every sentence below is the one that shipped before this round — the
+                    restructuring adds the label, not a word of copy, and the index's sentence shape (five
+                    words or more, ending in . ! ?) does not count a one-word label, so no intent row moves
+                    (S141's order is for sentences, and a label is the chrome register R4 already prices).
+                    The lane is the hanging-label idiom in the card's own measure: micro caps at the label
+                    register, right-aligned at `md` and up above a 72px lane, stacked over the fact below it
+                    — the posture `main > .label` holds at the page's measure. 72px is the ladder's own step
+                    (18 x 4), not a macro token: the card is not one of the three section breaks. */}
+                <dl class="mt-2 space-y-3 text-body leading-prose text-ink-2 font-body">
                   {/* MS47 ask 3 (the operator, 2026-11-28) moved the cadence sentence out of the hero meeting card
                       to sit beside it; S164 (the operator's letter of 2026-12-03, D559) deleted it from this card
                       outright: "this idea is still communicated in multiple places on the site, so whatever gate is
                       protecting from that is not properly implemented", and the ruling is strictly one surface per
-                      idea. The idea now lives on `/dates` alone - the lede when the page has rows
-                      (`rhythmSentence`, D383) and the answer ring's title when it does not (`CalendarAnswer.astro`).
-                      `rhythm` is still computed above because the `/dates` lede uses it; the compact band's copy is
-                      the first-ten-minutes paragraph below. Placing it above the card **inside the hero** was
-                      measured and refused: at 390x844 the hero block starts at y=438.6 against a 405.4px budget and
-                      the paragraph costs 87px @measured 2026-11-28 by `node design/fold-answers.mjs --no-build` and
-                      `node scripts/check-card-size.mjs` - `check:card-size` R3 is the gate that would go red the day
-                      anyone tried it. */}
-                  <p>Walk in, find a table, buy a coffee if you want one — that is the rent.</p>
+                      idea. The idea lived on `/dates` alone until round 9: **S218/D616 (the operator's composition
+                      brief 2026-12-09, §9 A1) reverses the sole-surface clause for this idea** - the critique names
+                      "cadence absent from `/`" as a live item, the goal lists A6 as page-fixable, and the sentence
+                      returns here as the particulars list's opening row. It is the generated sentence (D383), not a
+                      typed frequency word, so the claim is the published rows' own; it renders only when `rhythm`
+                      names a gap the rows show, and in the empty state the row is absent rather than a notice of
+                      absence (record 0010). The measured refusal of 2026-11-28 stands: the sentence above the card
+                      **inside the hero** costs 87px against `check:card-size` R3's fold budget @measured 2026-11-28
+                      by `node design/fold-answers.mjs --no-build` - this row is below the fold, where that budget
+                      does not apply. I07 carries the declaration (`alsoOn: /`, D616). */}
+                  {rhythm && (
+                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                      <dt class="kicker md:text-right">Rhythm</dt>
+                      <dd>{rhythm}</dd>
+                    </div>
+                  )}
+                  <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                    <dt class="kicker md:text-right">Arrive</dt>
+                    <dd>Walk in, find a table, buy a coffee if you want one — that is the rent.</dd>
+                  </div>
                   {/* MS47 ask 5: the attendee policy, in the club's own words, on the page a visitor is looking at
                       when they are deciding whether to come. `answers()` is the one home for both sentences
                       (src/content.json `cost` and `membershipRule`, operator-granted claims with correction paths,
                       D381), and `/join` paints the same pair from the same call - so the two surfaces cannot be
                       edited apart (D247 inverted). */}
-                  {policy.length > 0 && <p>{policy.join(' ')}</p>}
-                  <p>Bring nothing, prepare nothing, and bring a question if you have one.</p>
+                  {policy.length > 0 && (
+                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                      <dt class="kicker md:text-right">Cost</dt>
+                      <dd>{policy.join(' ')}</dd>
+                    </div>
+                  )}
+                  <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                    <dt class="kicker md:text-right">Bring</dt>
+                    <dd>Bring nothing, prepare nothing, and bring a question if you have one.</dd>
+                  </div>
                   {/* MS44 (R1, R4): the card's subject is what a meeting is, and the two sentences above say
                       what you bring and what it costs. The paragraph below says what a meeting is *not* — no
                       syllabus, no agenda — which is the same subject told from the other side. It came here from
@@ -605,7 +668,12 @@ const lede = compact
                       It is painted on both surfaces, not only the compact band: `/dates`'s "Dates" section carries
                       this same card, so one card states one thing on both pages rather than the homepage
                       carrying a claim the calendar page does not. */}
-                  {noSyllabus && <p>{noSyllabus}</p>}
+                  {noSyllabus && (
+                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                      <dt class="kicker md:text-right">Format</dt>
+                      <dd>{noSyllabus}</dd>
+                    </div>
+                  )}
                   {/* MS48 (S126, D509): the sentence that a printed date is the date as of the last read, not a
                       promise. It goes here rather than inside the hero meeting card because the card's measured
                       bottom sits at 784.6 of 844 at 320 wide after the venue change (D509) and a line costs
@@ -613,28 +681,29 @@ const lede = compact
                       on a second sentence inside the card would give it back. This card is painted on both
                       surfaces (`/` and `/dates`), so the caveat travels with the dates rather than sitting
                       beside one date. */}
-                  {changeNote && <p>{changeNote}</p>}
-                  {turnout && <p>{turnout}</p>}
-                </div>
+                  {changeNote && (
+                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                      <dt class="kicker md:text-right">Changes</dt>
+                      <dd>{changeNote}</dd>
+                    </div>
+                  )}
+                  {turnout && (
+                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                      <dt class="kicker md:text-right">People</dt>
+                      <dd>{turnout}</dd>
+                    </div>
+                  )}
+                </dl>
               </div>
-              {/* PS-3, the join media column (round 10 ruling: reserve it now). Its box measured **532x56 at
-                  1240** (one paragraph) inside a grid row **326** tall, and **310x85 at 390**, **240x113 at
-                  320**, where the grid is one column. @measured 2026-11-03 by check:space — the paragraph that
-                  used to be inside this column moved into the copy beside it, so this box needs re-measuring
-                  before any round quotes it again.
-                  The join path stays whether or not the plate does: art may add to the join path here, never
-                  replace it (D149-1b, D94). */}
-              {compact && (
-                <div data-slot="PS-3">
-                  <PhotoSlot
-                    slot="join"
-                    ratio="532 / 128"
-                    caption="the club mid-session, wide crop (532x128)"
-                    alt="A member writes in a notebook propped on a laptop"
-                    provenance="the club’s own photograph, taken at Angel Food Bakery"
-                  />
-                </div>
-              )}
+              {/* PS-3, the join media column — **REMOVED 2026-12-09** on round 9 §9 A1 / §6 (composition
+                  brief 2026-12-09, D616): "the 4.16:1 photo recut to 3:2 or removed". The shipped file is
+                  1064x256 (src/assets/photos/join.jpg), a 4.16:1 sliver no recut can reach 3:2 without
+                  discarding two thirds of the frame, and D583 parked the recut with the operator as a
+                  one-way asset decision; removal is the reversible half the critique sanctions. The file and
+                  the PhotoSlot stay in the tree: the trigger that brings the plate back is an operator-supplied
+                  source at 3:2 (D583's recut path), and the join path is untouched — art may add to the join
+                  path here, never replace it (D149-1b, D94). The compact band keeps its box measurements as
+                  history in src/assets/photos/README.md. */}
             </div>
           </div>
           </div>
@@ -686,13 +755,14 @@ const lede = compact
                   {win.hiddenHorizon + win.hiddenCap > 0 ? `Next ${win.shown.length} dates` : `All dates`} <span aria-hidden="true">→</span>
                 </a>
               )}
-              {/* MS36 (D444): the calendar path's own hue, as on `SignUpLinks.astro`'s anchor — `text-path-calendar`
-                  replaces `text-ink` here so the two "Add to a calendar" anchors on this page carry the one
-                  reserved hue for the one route it was reserved for (`/events.ics`, global.css:102). On `paper`, on
-                  both anchors: this row stands below the tinted card, on the page's own ground, which is also why
-                  D149-3c's straddle never applies to it. Hover stays the stated `hover:text-accent`. */}
-              <a href="/events.ics" data-cta="calendar-feed" class="text-label font-medium text-path-calendar underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-                Add to a calendar <span aria-hidden="true">→</span>
+              {/* MS36 (D444) had these anchors wear the calendar path's hue as their TEXT colour; round 9 §5
+                  (composition brief 2026-12-09) moved the hue off the words — ink carries the words, an 8px dot
+                  to the left of the label carries the hue (the same treatment `SignUpLinks.astro`'s anchor gets in
+                  the same round). On `paper`, on both anchors: this row stands below the tinted card, on the
+                  page's own ground, which is also why D149-3c's straddle never applies to it. Hover stays the
+                  stated `hover:text-accent`. */}
+              <a href="/events.ics" data-cta="calendar-feed" class="inline-flex items-center gap-2 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="w-2 h-2 rounded-full bg-path-calendar shrink-0" aria-hidden="true"></span>Add to a calendar <span aria-hidden="true">→</span>
               </a>
             </div>
           )}

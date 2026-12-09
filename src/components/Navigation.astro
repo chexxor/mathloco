@@ -58,7 +58,7 @@
 // which is the defect the round-5 read priced as Batch D; the words and the path now match.
 import LogoMark from './LogoMark.astro';
 import { upcoming, dateParts, formatDate } from '../lib/content.ts';
-import { todayIn, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
+import { todayIn, headlineMeeting, relativeWord, clockNow, timeRelation } from '../lib/events.mjs';
 
 // `null` when the calendar is empty or every open date is past the window: the nav then says nothing it cannot
 // back up, and no `data-nav-date` is emitted for check:dated-surfaces to audit.
@@ -78,6 +78,18 @@ const nextDate = headline?.date ?? null;
    the detector that fails the artifact if the word reaches a baked route. */
 const liveClock = Boolean(Astro.props.liveClock);
 const relative = liveClock && headline ? relativeWord(headline, navClock) : null;
+/* MS77 (S193, D588) left a gap the gate was built to close: `relative` is the painted WORD ("Today"), which a
+   baked route may not carry, so on a baked route it is null - and the chip's ROLE word fell back to "next
+   meeting" even when the meeting the chip names is TODAY. `check:dated-surfaces`'s `nav-chip-name-role` rule
+   checks the name on every route, baked or not, and fails "next meeting" beside a meeting whose relation is
+   before/running/ended. The role word is therefore computed from the same clock the gate judges against
+   (`timeRelation`), not from `relative`: "meeting" when the headline is today in any live phase, "next
+   meeting" only when it is a future date. The painted chip text is untouched - a baked route still prints
+   `9 Dec`, never the word "Today" (that is `relative`'s job, and `relative-word-baked` is its detector). */
+const headlineRel = headline ? timeRelation(headline, navClock) : null;
+const roleWord = (headlineRel === 'before' || headlineRel === 'running' || headlineRel === 'ended')
+  ? 'meeting'
+  : 'next meeting';
 
 const navItems = [
   { href: '/dates', label: 'Dates', date: nextDate },
@@ -159,7 +171,7 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
           <a
             href={item.href}
             class="whitespace-nowrap py-2 text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink font-medium hover:text-accent"
-            aria-label={item.date ? `${item.label} ${chipText(item.date)}, ${relative ? 'meeting' : 'next meeting'} ${formatDate(item.date, 'wide')}` : item.label}
+            aria-label={item.date ? `${item.label} ${chipText(item.date)}, ${roleWord} ${formatDate(item.date, 'wide')}` : item.label}
           >
             {item.label}
             {/* The subordinate date, not a second nav item. `data-nav-date` is the handle
@@ -188,7 +200,7 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
                 rule nav-chip-name-thin. With no date on the calendar the anchor falls back to the plain label: no
                 sentence about a meeting that does not exist. */}
             {item.date && (
-              <span data-nav-date={item.date} class="hidden xs:inline text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink-3 tabular-nums">
+              <span data-nav-date={item.date} class="hidden xs:inline text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink-3 tabular-nums lining-nums">
                 {' '}{chipText(item.date)}
               </span>
             )}

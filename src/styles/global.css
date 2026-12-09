@@ -37,6 +37,17 @@ button:focus-visible {
      design-enforce then flags any 20px write. ---- */
   --spacing: 0.25rem;
 
+  /* ---- Round 9 (composition brief 2026-12-09, §2): MACRO spacing, outside the ladder on purpose.
+     The 4px ladder above is a COMPONENT constraint and stays; page rhythm is a different job. The
+     rule these three names exist to serve: between-section gap >= 3 x the max within-section gap.
+     A group whose internal max gap is 24 breaks to the next section at >= 72, hence the 96 step;
+     chapter breaks at 160. `check:scale` whitelists exactly these three token names (written as
+     `p-(--space-section)` and friends) and still refuses every other off-ladder value — a fourth
+     macro name is a plan decision, not a utility. ---- */
+  --space-section: 96px;
+  --space-chapter: 160px;
+  --space-group: 24px;
+
   /* A breakpoint the site actually needs, defined here so the gate that measures widths sees it too.
      `xs` = 380px. It exists for one thing: the nav's subordinate date chip. The row carrying the chip needs
      314px and the 320 floor offers 276 - 38px over - so it cannot paint there @measured 2026-11-15 by
@@ -138,7 +149,11 @@ button:focus-visible {
      (round 3b). The new ink sits at hue 81.4 and the new accent at 35.7, so two paths had to move:
      mobilizon's olive (105) is now 24 degrees from the ink — a tint of the ink, not a channel — and
      discord's orange (35) is the accent's hue exactly. Discord takes its own brand's blue (262), which
-     is 134 degrees from the accent and 57 from the calendar. `check:contrast` prints every gap. ---- */
+     is 134 degrees from the accent and 57 from the calendar. `check:contrast` prints every gap.
+     S219/D619 (2026-12-09): the round-9 goal's `--color-path-facebook`-or-removal disjunction is
+     withdrawn by ruling — no brand-true hue clears the 40° bar (brand blue sits ~3° from Discord's
+     262) and S217/D613 keeps the club-wide marks; every nearby social position is verified
+     hue-less, so no platform reads as the deactivated one. The palette keeps four hues. ---- */
   --color-path-calendar: oklch(51% 0.11 205);  /* #007784 — 4.90 on paper — OUR OWN /events.ics: painted by
       `text-path-calendar` on both "Add to a calendar" anchors (src/components/Schedule.astro, src/components/SignUpLinks.astro,
       MS36 D444), so the hue round 2 reserved for this route now marks the route it was reserved for. */
@@ -162,6 +177,12 @@ button:focus-visible {
      control-height arithmetic (D98). `rule` is the only boundary on paper and on the band; `accent`
      is the caution variant of a notice (D102) — the system has NO signal hue. ---- */
   --inset-shadow-rule: inset 0 0 0 1px var(--color-rule);
+  /* Round 9 §6 (composition brief 2026-12-09): "/chat — group names micro caps with a rule." A column's
+     opening rule is a BOTTOM EDGE, not a ring: the hairline mechanism is the same (1px of `rule`, an inset
+     shadow, never a border — check:render's keyline rule refuses a border at this contrast), but a full ring
+     around a heading would draw a box where the brief asks for a line. The only surface is the thread
+     group head (ThreadArchive.astro); every other boundary stays `inset-shadow-rule`. */
+  --inset-shadow-rule-b: inset 0 -1px 0 0 var(--color-rule);
   --inset-shadow-accent: inset 0 0 0 1px var(--color-accent);
   --inset-shadow-path-calendar: inset 0 0 0 1px var(--color-path-calendar);
   --inset-shadow-path-meetup: inset 0 0 0 1px var(--color-path-meetup);
@@ -231,6 +252,16 @@ button:focus-visible {
   --text-display-3--line-height: 56px;
   --text-display-4: 62.9px;
   --text-display-4--line-height: 68px;
+  /* Round 9 (composition brief 2026-12-09, §1): two masthead steps ABOVE display-4, added and never
+     replacing — the 20 records that depend on the existing numbers keep them. display-5 is 1.5x
+     display-4 and display-6 is 2x; the leading lands on the 4px grid (96, 128). ROLE RULE (the rule,
+     not a suggestion): display-5/6 paint the masthead slot only — once per page, H1 only — and
+     display-6 is the /dates numeral alone. A step added for a slot it never fills is the defect the
+     round was opened for; `check:registers` is the detector. */
+  --text-display-5: 94.4px;                /* 1.5 x display-4 — masthead only */
+  --text-display-5--line-height: 96px;
+  --text-display-6: 125.8px;              /* 2 x display-4 — /dates numeral only */
+  --text-display-6--line-height: 128px;
   --leading-prose: 1.6;            /* serif body copy; a rule, not a size step */
 
   /* ---- Measure (round 8, operator ruling): a prose block never runs wider than 70 characters of its
@@ -284,6 +315,151 @@ button:focus-visible {
   --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-body: "PT Serif", ui-serif, Georgia, serif;
+}
+
+/* ---- Round 9 (composition brief 2026-12-09, §3): the hanging-label column. Three axes, nothing
+   floats: labels at 0, prose at 120 (96 + 24), margin notes at 683 (120 + 563 + ... the third column).
+   The 96px label column is what turns the vacancy right of the measure into structure. Below 800 the
+   page is one column and the label lane is hidden — the grid is a desktop composition, not a phone
+   one. `main > .label`, `main > .in-margin` and `main > .bleed` are the three contracts a page opts
+   into; a child with none of them lives in the prose column. `check:axis` (G5) is the detector: it
+   measures the rendered edges and refuses more than two distinct inline-start or inline-end edges
+   per route. The spacing inside the columns stays on the 4px ladder; only `column-gap` here is the
+   macro `--space-group` (24px), which is the same number the ladder's step 6 already is. ---- */
+main {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 563px) minmax(0, 1fr);
+  column-gap: var(--space-group);
+  max-inline-size: 1164px;
+  margin-inline: auto;
+}
+main > * {
+  grid-column: 2 / 3;
+}
+/* Round 9 §1 (D614): the masthead kicker — micro, caps, 0.08em, ink-3. It carries the nav's word above
+   the h1 while the h1 carries the claim; `check:naming` admits exactly one `data-kicker` element between
+   <main> and the h1 (S040's ban on undeclared eyebrows stands). The styling is the label lane's, on
+   purpose: the kicker and the hanging label are the same register (R4, chrome), in two places. */
+.kicker {
+  font: 600 var(--text-micro)/16px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+main > .label {
+  grid-column: 1 / 2;
+  justify-self: end;
+  text-align: right;
+  font: 600 var(--text-micro)/16px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+  padding-top: 4px;
+}
+main > .in-margin {
+  grid-column: 3 / 4;
+}
+main > .bleed {
+  grid-column: 1 / -1;
+}
+@media (max-width: 799px) {
+  main {
+    display: block;
+  }
+  main > .label {
+    display: none;
+  }
+}
+
+/* ---- Round 9 (composition brief 2026-12-09, §4): ONE tonal mass. Exactly one element per route
+   carries `background: var(--color-ink)` — D89's band, used as the anchor it was reserved to be — and it
+   contains the next date, the venue, and one `--color-accent-on-ink` control. Everything else on the page
+   is paper, hairline and ink. The footer keeps its ink fill as the site's EXIT (D115, check:page-exit); the
+   rule this block serves is about the page's composition, so `check:tonal-mass` (G4) counts the content
+   bands and `design/render-gate.mjs` counts the footer as chrome. The band is a colour scope, not a new
+   component: the markup keeps the class lists every gate anchors on (`text-label text-ink-3`, the venue
+   name, the exits — D173), and this block re-scopes the ink family onto the band ground, so the gates that
+   read class bytes keep reading them and the gates that measure painted bytes see the band's real pairs.
+   Every pair below is measured by `npm run check:contrast`'s arithmetic (design/grill/okcolor.mjs) and the
+   file's own token comments: band-text on ink 16.43; ink on the accent-on-ink fill 5.69 (bar 4.5);
+   accent-on-ink on ink 5.69; band-text on ink-2 6.56; ink-3 on ink 3.15 (graphic bar 3.0 — the stack plates
+   stay visible); tint on ink 14.53 (the leaf's fill is the stamp ON the band, and the leaf keeps its own
+   ink text — the exclusion below is what keeps 1.13 from painting). ---- */
+.tonal-band {
+  background-color: var(--color-ink);
+  color: var(--color-band-text);
+}
+/* The ink family re-scopes to the band text. Specificity (0,2,0) beats every Tailwind colour utility
+   (0,1,0), and the leaf's own colours are restored inside `[data-leaf]` at (0,3,0) — the leaf is a tinted
+   stamp standing on the band, not part of the band's ground. */
+.tonal-band .text-ink,
+.tonal-band .text-ink-2,
+.tonal-band .text-ink-3 {
+  color: var(--color-band-text);
+}
+/* Round 9 §6: the row's hanging labels ("When"/"Where", EventCard.astro) wear the kicker class, whose ink-3
+   is a class-free declaration the three utilities above cannot reach. On the band the label stands on the ink
+   ground, so it re-scopes to the band text like the ink family does — the label is part of the mass's words,
+   not a stamp on it (the leaf's own colours are restored below for exactly this distinction). */
+.tonal-band .kicker {
+  color: var(--color-band-text);
+}
+.tonal-band [data-leaf] .text-ink {
+  color: var(--color-ink);
+}
+.tonal-band [data-leaf] .text-ink-2 {
+  color: var(--color-ink-2);
+}
+.tonal-band [data-leaf] .text-ink-3 {
+  color: var(--color-ink-3);
+}
+/* Links on the band: band-text carries the words, the band's own hairline underlines them, and the hover
+   step is the accent-on-ink (5.69 on the band) — the accent itself measures 2.97 there and is banned from
+   the ground (D116, the same read that put the footer's focus ring on band-text). */
+.tonal-band a {
+  color: var(--color-band-text);
+  text-decoration-color: var(--color-band-text);
+}
+.tonal-band a:hover {
+  color: var(--color-accent-on-ink);
+  text-decoration-color: var(--color-accent-on-ink);
+}
+/* The band's ONE accent-on-ink control keeps its accent at rest — the scope's exception, at the
+   scope's own specificity — and takes band-text on hover, so the control still reads as pressed
+   (the 150ms colour tier; a hover that paints the same hue it rests on is no hover at all). */
+.tonal-band a.text-accent-on-ink {
+  color: var(--color-accent-on-ink);
+  text-decoration-color: var(--color-accent-on-ink);
+}
+.tonal-band a.text-accent-on-ink:hover {
+  color: var(--color-band-text);
+  text-decoration-color: var(--color-band-text);
+}
+.tonal-band a:focus-visible {
+  outline-color: var(--color-band-text);
+}
+/* The band's ONE accent-on-ink control: the page's primary fill, restated on the dark ground. Rest fill
+   accent-on-ink with an ink label (5.69); hover fill accent-strong with band-text (7.83, the site's own
+   primary hover pair); the two fills sit 2.71 apart (layer bar 1.35). band-text on the resting fill reads
+   2.89 and is refused, which is why the label inverts between the two states rather than staying one
+color. */
+.tonal-band [data-control="primary"] {
+  background-color: var(--color-accent-on-ink);
+  color: var(--color-ink);
+}
+.tonal-band [data-control="primary"]:hover {
+  background-color: var(--color-accent-strong);
+  color: var(--color-band-text);
+}
+/* The pointer beside it: a keylined control on the band. The tint hover is refused here — band-text on
+   tint reads 1.13 — so the hover fill is ink-2 under band-text (6.56, and 2.51 over the band: layer bar). */
+.tonal-band [data-control="secondary"]:hover {
+  background-color: var(--color-ink-2);
+  color: var(--color-band-text);
+}
+/* The band's kicker: the same register as the page kicker (R4, chrome) on the dark ground. */
+.tonal-band .kicker {
+  color: var(--color-band-text);
 }
 
 /* ---- MS52 (S132, D516): the hero stack is ONE anchor, so the pile lives inside the pointer.

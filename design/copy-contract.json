@@ -28,12 +28,12 @@
       "audience": "first-visitor",
       "sections": [
         {
-          "section": "Matheapolis",
+          "section": "We work through math together",
           "audience": "first-visitor",
           "goal": "they can name the club, place it in a city, see the next date and the place it is at, and start by signing up for that date or reading the chat",
           "ms44": "MS44 R4 (S119, the operator's walk of 2026-11-26): this block answers and does not explain. As of 2026-11-27 the meeting block is a two-zone card (`data-event-rail` before `data-event-copy`, the grammar /dates rows already carry) and the 'There is no syllabus...' paragraph sits under 'How it works' instead; design/section-scope.json is the record check:section-scope reads.",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; section renamed with the h1 under S221/D621 (2026-12-09): the masthead now carries the claim, the wordmark stays in the header nav and footer, and the lede's first sentence names the club"
         },
         {
           "section": "Next meeting",
@@ -48,7 +48,6 @@
               "why": "MS77 (S193, D588): the same card, the same reader and the same register, titled by the meeting's role at the instant the page is rendered. On the meeting's own day 'Next meeting' is the wrong role - the reader is not looking at a future date, they are looking at the one that is on - and `check:dated-surfaces`'s relative-word rules fail the artifact when the title and the printed hour disagree with the render clock. The variant is declared here rather than as its own row so the gate cannot license two contracts for one section (R3/R4 read `section` plus `variants[].section`); a variant with no ruling is `section-variant-unruled` @measured 2026-12-06 by `npm run check:copy-contract:selftest`."
             }
           ],
-
           "ms44": "MS47 (S125, D508): this heading exists because the card is a row, not a paragraph. The leaf speaks the date (`EventLeaf.astro`, aria-hidden) and the head line speaks the hour; the date is said once out loud through the `<time>`'s sr-only span, so the card has one visible date and one spoken date. The cadence sentence and the attendee policy are not here — R4 rules explanation out of the answer block, and MS47 moved both to the 'How it works' card. `design/section-scope.json` is the record `check:section-scope` reads for what may be painted inside the card."
         },
         {
@@ -62,7 +61,7 @@
         {
           "section": "How it works",
           "audience": "first-visitor",
-          "goal": "they can decide whether to come: what to carry, what it costs, how many people sit around the table, that nobody sets an agenda, where the dates are posted, and that a date on this page is the date as of the last read rather than a promise they can plan around",
+          "goal": "they can decide whether to come: when the club meets (the Rhythm row, round 9 §9 A1 / S218 / D616), what to carry, what it costs, how many people sit around the table, that nobody sets an agenda, where the dates are posted, and that a date on this page is the date as of the last read rather than a promise they can plan around",
           "style": "invitation",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         }
@@ -73,12 +72,26 @@
       "audience": "first-visitor",
       "sections": [
         {
-          "section": "Dates",
+          "section": "2 dates left this year, and what happens at each",
           "audience": "first-visitor",
-          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences",
+          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences. Round 9 §1 (**D614**) restructured the masthead: the heading is the count claim (derived from the calendar, never typed), the nav's word moved to the kicker, and the cadence sentence is the lede. The heading text carries the count, so a harvest that changes it makes this row stale on purpose - the contract's job is to force the decision each time the heading changes.",
           "style": "data-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19",
-          "ms76": "MS76 (S177, S182, D573, D578): the series headings are gone, so the page has one section - the list itself. `scripts/check-date-order.mjs` holds the chronological order, `scripts/check-row-labels.mjs` holds the label each row carries, and the 'How it works' card is deleted from this route (the same eight sentences shipped verbatim on `/` @measured 2026-12-05 by `node .design/tmp-repeat.mjs`)."
+          "ms76": "MS76 (S177, S182, D573, D578): the series headings are gone, so the page has one section - the list itself. `scripts/check-date-order.mjs` holds the chronological order, `scripts/check-row-labels.mjs` holds the label each row carries, and the 'How it works' card is deleted from this route (the same eight sentences shipped verbatim on `/` @measured 2026-12-05 by `node .design/tmp-repeat.mjs`). Round 9 (D614): the section's heading is now the derived count claim; the row moved with it in the same commit (a row that names a heading the build stopped making is contract-stale by design).",
+          "variants": [
+            {
+              "section": "1 date left this year, and what happens at each",
+              "state": "the calendar holds exactly one publishable date whose year is the snapshot zone's current year",
+              "ruling": "D614",
+              "why": "the count is derived (upcoming() filtered to the current year), so the singular form is a state of the same heading, not a second idea"
+            },
+            {
+              "section": "The next dates, and what happens at each",
+              "state": "no publishable date is left in the current year (the fallback the round-9 brief did not name; a delegate frame phrase, intent I65)",
+              "ruling": "D614",
+              "why": "the brief's count sentence has no true form at n=0, and the empty-calendar answer is CalendarAnswer's; the headline falls back to the page's purpose without a count"
+            }
+          ]
         }
       ]
     },
@@ -87,18 +100,18 @@
       "audience": "first-visitor",
       "sections": [
         {
-          "section": "Join the club",
+          "section": "You only need one to start",
           "audience": "first-visitor",
           "goal": "the author, 2026-11-19: 'they should have a path from this page to a page that is dedicated towards persuading the visitor that joining is a good choice for them' - ruled the same day (S076, D450): this section carries that persuasion in place, rather than linking to a route the build does not emit. So it opens the page with the author's own granted claims - `cost`, `membershipRule`, `turnout`, each painted from its src/content.json slot - and what a first-visitor can believe before choosing a door is that it costs nothing, that no membership comes first, that an RSVP with a name is all the club asks, and that it is three to seven people at a table",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal ruled by their ruling the same day (S076, D450: the pitch is carried by this page, not by a new route); style still a delegate draft, 2026-11-19"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal ruled by their ruling the same day (S076, D450: the pitch is carried by this page, not by a new route); style still a delegate draft, 2026-11-19; section renamed with the h1 under S221/D621 (2026-12-09): the claim sits at the masthead, the kicker carries the nav word, the enumeration stays in the lede"
         },
         {
           "section": "What we do",
           "audience": "first-visitor",
-          "goal": "they can tell which kind of gathering is the one they want, and what a person brings into a study session. The word 'room' is gone from this goal on the operator's ruling of 2026-11-19 - 'The focus is the social group, rather than the room' (**D451**); the section asks a reader to choose a kind of gathering, never a room",
+          "goal": "they can tell which kind of gathering is the one they want, and what a person brings into a study session. The word 'room' is gone from this goal on the operator's ruling of 2026-11-19 - 'The focus is the social group, rather than the room' (**D451**); the section asks a reader to choose a kind of gathering, never a room. Round 9 §6 (**D614**, 2026-12-09) dissolved the 'Your first one' section into this cluster and the doors cluster: this section now also carries the room rules the dissolved section owned ('Walk in, find a table...', 'Nothing is expected of you...') and the pointer to when ('When you're ready to come, see the dates.', S214/**D610**), so the goal covers both what a person brings and where the next date is found",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal extended by the round-9 composition brief §6 of 2026-12-09 (**D614**), which moved the 'Your first one' sentences here; the pointer's own ruling stays S214/**D610**"
         },
         {
           "section": "Come to a meeting",
@@ -122,11 +135,11 @@
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         },
         {
-          "section": "Your first one",
+          "section": "Three ways in",
           "audience": "first-visitor",
-          "goal": "they can walk into a meeting with nothing prepared, they know where to ask if they are unsure, and they know where to see when the next one is (the pointer added 2026-12-08 on the operator's ruling S214/D610, Q016 item 3 option (c): the section was the one on /join with no route to when)",
+          "goal": "they can pick one of the club's three doors - come to a meeting, talk with us now, follow the club - and take the first step through it. The cluster is the round-9 brief's own composition (§6, **D614**, 2026-12-09): 'two clusters, not five' and 'the three doors as three equal cards'. The doors are the resolver's own kinds (`CHANNEL_KINDS`, D304), in ascending-commitment order, and the ask-before-you-come paragraph is the chat door's answer to 'what if I have a question first' (D432 travels with it)",
           "style": "invitation",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal extended by the operator's approval of 2026-12-08 (S214); the pointer's frame words are a delegate draft, replaceable in one line (D247, D461), and its label is the ratified dates-page CTA label"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); section created by the round-9 composition brief §6 of 2026-12-09 (**D614**) - the operator's instruction that restructured /join into two clusters; style a delegate draft on the same day, in the invitation register the door rows already carried"
         }
       ]
     },

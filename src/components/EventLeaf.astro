@@ -35,14 +35,24 @@ type Props = {
   date: string;
   /** Leaf width. Kept as one class token so `check:classes` sees a literal. */
   widthClass?: string;
+  /** Round 9 §6 (composition brief 2026-12-09): the day numeral's type step. The default is the heading
+      step (`/`'s hero card); the `/dates` row surface passes `text-display-2`, which the brief names for
+      the row's numeral — "date numeral display-2 (43.7) as the largest element in the row". The step is a
+      prop because the hero is not the surface the brief prices: `/` holds four steps in headings+body and
+      a fifth one there would fail `check:registers` (G1), while `/dates` holds four with it. Kept as one
+      class token per surface so `check:classes` sees a literal on both sides. */
+  dayClass?: string;
 };
 
-const { date, widthClass = 'w-28' } = Astro.props;
+const { date, widthClass = 'w-28', dayClass = 'text-heading' } = Astro.props;
 const parts = dateParts(date);
 ---
 
 <div aria-hidden="true" data-leaf data-event-rail class={`bg-tint rounded-control ${widthClass} self-start lg:self-auto flex-shrink-0 px-4 py-3 text-center`}>
   <p class="text-label font-semibold uppercase tracking-wide text-ink-2">{parts.month}</p>
-  <p class="text-heading font-extrabold tabular-nums text-ink">{parts.day}</p>
+  {/* `data-leaf-day` is the numeral's own handle (D173): the render gate's display-step rule reads it to
+      tell the §6 numeral surface from a display-size paragraph that is really a second headline. The handle
+      sits on the element that PAINTS the numeral, because the probe measures painters. */}
+  <p data-leaf-day class={`${dayClass} font-extrabold tabular-nums lining-nums text-ink`}>{parts.day}</p>
   <p class="text-label text-ink-3">{parts.weekday}</p>
 </div>

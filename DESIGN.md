@@ -235,6 +235,7 @@ thing to enforce. **Never** use `rounded-lg`/`rounded-md` (Tailwind's ramp) on a
 | Token | Value | Use |
 |---|---|---|
 | `inset-shadow-rule` | `inset 0 0 0 1px` `rule` | every boundary, on paper, on a panel, on a tint and on the band |
+| `inset-shadow-rule-b` | `inset 0 -1px 0 0` `rule` | the ONE bottom-edge hairline: a column's opening rule under a micro-caps group name (round 9 §6, "/chat: group names micro caps with a rule"). A ring around the name would draw a box where the brief asks for a line; every other boundary stays the full ring |
 | `inset-shadow-accent` | `inset 0 0 0 1px` `accent` | the caution variant of a notice, and the only edge that is legal on a tint |
 | `inset-shadow-path-*` | 1px of the path hue | chip and tag keylines |
 | `shadow-e1` | `0 1px 2px rgba(23,19,12,.165)` | something that floats: a menu |

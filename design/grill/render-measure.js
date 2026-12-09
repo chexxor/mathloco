@@ -172,7 +172,7 @@
       pad: cs.padding, radius: cs.borderRadius,
       bg: cs.backgroundColor, fg: cs.color, contrast: opaque(bg) ? ratio(fg, bg) : null,
       shadow: cs.boxShadow === 'none' ? '' : cs.boxShadow.slice(0, 60),
-      outline: cs.outlineStyle + ' ' + cs.outlineWidth,
+      outline: `${cs.outlineStyle} ${cs.outlineWidth}`,
       // The control's own name, published in its markup (D140): the gate asserts height per role instead of
       // guessing the role from a class substring.
       role: el.getAttribute('data-control') || null,
@@ -194,12 +194,17 @@
     const fg = parse(cs.color);
     // a band is the site's exit, so what matters is what you can press inside it: the harness reports
     // the links with their painted colour, contrast against the band, and target height.
+    // Round 9 §4: the ground a link's text actually sits on is its NEAREST opaque ancestor's fill, which
+    // is the link's own when it carries one (the band's accent-on-ink control paints an ink label on an
+    // accent fill) and the band's when it does not. `painted(a)` is exactly that walk. Measuring the ink
+    // label against the band's ink instead would read 1.0 for a pair that measures 5.69 where it is
+    // painted — D116's rule is contrast on the painted bytes, and the byte under these glyphs is the fill.
     const links = [...el.querySelectorAll('a')].map((a) => {
       const ar = a.getBoundingClientRect(), ac = parse(getComputedStyle(a).color);
       return {
         t: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 28),
         fs: getComputedStyle(a).fontSize, h: +ar.height.toFixed(1), color: getComputedStyle(a).color,
-        contrast: ac && opaque(c) ? ratio(ac, c) : null,
+        contrast: ac ? ratio(ac, painted(a)) : null,
       };
     });
     return {
@@ -539,6 +544,10 @@
       contrast: ratio(parse(cs.color) || { r: 0, g: 0, b: 0, a: 1, lin: false }, painted(el)),
       measure: el.getBoundingClientRect().width > 0 ? Math.round(el.textContent.replace(/\s+/g, ' ').length / (el.getBoundingClientRect().width / (parseFloat(cs.fontSize) * 0.5))) : 0,
       cls: (el.getAttribute('class') || '').slice(0, 90),
+      // The element's own data-* handles, names only (D173: a handle is part of the interface). The gate's
+      // display-step rule needs them to tell a §6 numeral surface (a date leaf's day, a thread count) from
+      // a display-size paragraph that is really a second headline; class text cannot carry that distinction.
+      dh: [...el.attributes].filter((a) => a.name.startsWith('data-')).map((a) => a.name),
     };
   }).filter(Boolean);
 
@@ -564,7 +573,7 @@
     overflowX: document.documentElement.scrollWidth > innerWidth + 1
       ? document.documentElement.scrollWidth - innerWidth : 0,
     controls, bands, keylines, rings, shadows, text,
-    fonts: (() => { const a = []; document.fonts.forEach((f) => a.push(`${f.family} ${f.weight} ${f.style} ${f.status}`)); return a; })(),
+    fonts: Array.from(document.fonts, (f) => `${f.family} ${f.weight} ${f.style} ${f.status}`),
     notices,
     clusters,
     nav,

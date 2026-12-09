@@ -43,6 +43,7 @@ const NUMBER_HANDLES = [
   ['data-leaf', 'the date leaf - the day as a block, not a sentence (MS78, S194, D589)'],
   ['data-event-rail', 'the rail the leaf sits in (MS78, S194, D589)'],
   ['data-status-code', 'the HTTP status a not-found page prints as its own subtitle (S216, D612)'],
+  ['data-thread-count-label', 'the thread group count on /chat — the display-2 numeral the column’s own word labels ("13 threads"), round 9 §6 (composition brief 2026-12-09, D614); the word is a sibling span, so the numeral’s own text is the number alone'],
 ];
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);

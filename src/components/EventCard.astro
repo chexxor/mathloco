@@ -100,9 +100,31 @@ type Props = {
     primary?: { href: string; label: string; cta?: string; srOnly?: string | null; external?: boolean } | null;
     pointer?: { count: number } | null;
   } | null;
+  /** Round 9 §4 (composition brief 2026-12-09): draw the card as the page's ONE tonal mass — the D89 band,
+   * `background: var(--color-ink)` via `.tonal-band` — instead of the paper card's keylined box. The band
+   * contains the next date, the venue and the ask's primary control, which the scope restates as the page's
+   * one accent-on-ink control. The surface decides (the hero on `/`, the first row on `/dates`); the card
+   * keeps its class-list handles either way, because `global.css`'s `.tonal-band` scope re-colors the ink
+   * family rather than the markup changing (D173: a handle is part of the interface). The keyline leaves
+   * with the fill: a band's edge is tonal, and D220's one-boundary rule counts the mass as the edge. */
+  band?: boolean;
+  /** Round 9 §6 (composition brief 2026-12-09): the leaf's day numeral step, owned by the SURFACE. The
+      `/dates` row surface passes `text-display-2` ("date numeral display-2 (43.7) as the largest element in
+      the row"); the hero passes nothing and keeps the heading step, because `/` holds its four steps with the
+      hero's numeral at `heading` and `check:registers` (G1) refuses a fifth. The prop travels row -> card ->
+      leaf so the one drawing of a date stays one drawing (D511); the class literal lives on the surface that
+      decides it, which is what `check:classes` reads. */
+  dayClass?: string;
+  /** Round 9 §6 (composition brief 2026-12-09): the `When`/`Where` hanging labels belong to the ROW
+      surface's composition ("`When`/`Where` hanging labels" is a `/dates` target), and only the row passes
+      it. The hero card on `/` does not: the brief gives `/` no label target, and the labels cost the hero
+      card the answer-zone fold `check:card-size` holds at the 320 floor (@measured 2026-12-09: with the
+      labels the hero's address zone ends 16.7px past the 804px answer bar). The facts stay parity-true —
+      `check:card-parity` reads the name/address handles, which neither surface's labels touch. */
+  labels?: boolean;
 };
 
-const { item, title, exits = [], address = true, ask = null, titleFirst = false } = Astro.props;
+const { item, title, exits = [], address = true, ask = null, titleFirst = false, band = false, dayClass, labels = false } = Astro.props;
 // The card's own heading. A surface that has a role to name passes it (the hero passes "Next meeting"); a
 // row passes nothing and the card titles itself with the format word the feed names. `filled()` is what turns
 // an empty or whitespace-only title into no heading at all, so a row whose feed carries no name paints a card
@@ -140,7 +162,22 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
 ---
 
 {sprite.length > 0 && <PlatformMarks platforms={sprite} />}
-<div class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[auto_1fr] lg:gap-6">
+{/* Round 9 §4: the band variant trades the paper card's ONE keyline (`inset-shadow-rule`) for the tonal
+   mass — `background: var(--color-ink)` is the edge, and the leaf inside it stays a `bg-tint` fill, so the
+   two-boundaries-in-one-object rule (D149-3c) still holds: a filled stamp on an unfilled mass. Both class
+   lists are written whole in the ternary — the pattern `join.astro`'s lead control already uses, and
+   `check:classes` lists a dynamic class attribute as unchecked rather than failing it, so both literals
+   stay readable in the source (D173's rule is about handles; the resolver's blind spot is reported).
+   The rail column is the leaf's width (`7rem` = `w-28` = 112px), not `auto`: §5's tabular/lining numerals
+   (round 9, the brief's numeral rule) widened the hour sentence's max-content, and an `auto` column sizes
+   to it — measured 206px against a 112px leaf @measured 2026-12-09 by the tmp card-geometry probe — which
+   squeezed the copy zone to 233.7px and wrapped the venue address at 19 characters a line, one under
+   check:card-size's R1 bar of 20. The fixed rail is the gate's own first remedy ("shorten the rail to the
+   leaf's width"); the hour sentence wraps inside the rail instead of eating the copy lane. */}
+<div class={band
+  ? 'rounded-card tonal-band px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_1fr] lg:gap-6'
+  : 'rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_1fr] lg:gap-6'
+}>
   {/* MS78 (S194, D589): the when column. The leaf is the date as a block and the hour sentence is the date as a
       sentence, and the operator's ask was to put them in the same column: "the hour beside the date". `data-when`
       is the handle `design/grill/card-size-measure.js` measures the column through - a handle is part of the
@@ -156,7 +193,15 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
       first thing painted there too — the order the round-7 read asked for is the order a phone gets. */}
   {titleFirst && heading && <EventCardTitle heading={heading} band />}
   <div data-when class="flex flex-col gap-2">
-    <EventLeaf date={item.date} />
+    {/* Round 9 §6 (composition brief 2026-12-09): the row's facts carry hanging labels — "`When`/`Where`
+        hanging labels". The label is the masthead kicker's own register (R4, chrome): `.kicker` is micro caps,
+        and global.css already says the kicker and the hanging label are the same register in two places. One
+        word, no sentence: the copy index counts prose of five words or more, so a label is outside it (the
+        same class the label floor keeps link labels and bucket counts in). On the band variant the kicker's
+        ink-3 would stand on the ink ground, so `.tonal-band .kicker` re-scopes it to the band text — the same
+        move the three ink utilities already get. */}
+    {labels && <p class="kicker">When</p>}
+    <EventLeaf date={item.date} dayClass={dayClass} />
     {/* The hour, beside the date it belongs to. `check:row-geometry`'s HEAD regex is non-greedy, so `data-head`
       holds no nested div - the sentence is its own `<p>` and nothing else (D173, D313). */}
     <div data-head>
@@ -172,7 +217,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
             needle in design/copy-index/intents.json I56 reads "<weekday>, <month> <n> at", and a parenthetical would
             break the line the floor is required to claim (D541). `check:dated-surfaces` is the gate that checks the
             word against the render clock rather than trusting it here. */}
-        <p class="tabular-nums">
+        <p class="tabular-nums lining-nums">
           <time datetime={item.date}>
             <span class="sr-only">{formatDate(item.date, 'wide')} at </span>
             <span class="text-label text-ink-3">{word ? `${word}, ` : ''}{timeSpan(item)}{zone}</span>
@@ -219,6 +264,11 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
           The visible label is the venue name; the destination and the new tab are in the sr-only tail, which is
           what `check:venue-map`'s `map-label-silent` test reads (it strips tags, so the tail counts) and what
           SC 2.4.4 requires of a link whose visible words name a place rather than a purpose. */}
+      {/* Round 9 §6 (composition brief 2026-12-09): the venue fact's hanging label, the register's other
+          half. It sits directly above the name the label names: the name is what the room is CALLED, the
+          label is what the fact IS. Both surfaces draw it (the card is one drawing, D511), and
+          `check:card-parity` reads the name and address handles, which the label does not touch. */}
+      {labels && venueName && <p class="kicker mt-3">Where</p>}
       {venueName && (
         <p class="mt-2 text-label font-semibold text-ink" data-venue-name={venueName}>
           {item.geo ? (
@@ -226,7 +276,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
           ) : venueName}
         </p>
       )}
-      {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body" data-venue-address={venueAddress}>{venueAddress}</p>}
+      {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body tabular-nums lining-nums" data-venue-address={venueAddress}>{venueAddress}</p>}
       {/* MS51 (S131, D515): the notification line, in the card's own prose zone, immediately above the exits it
          explains. It is a sourced slot (`src/content.json` `schedule.notifyLine`), so the operator can re-word it
          without touching a component (D381), and `design/section-scope.json` registers it as a fact of the card's
@@ -270,8 +320,18 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
             platform the anchor points at and resolves to a symbol the page ships. The selftest plants both
             failures. */}
         <span class="text-label text-ink-3">RSVP on:</span>
-        {exits.map((e) => (
-          <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
+        {/* Round 9 §4 (composition brief 2026-12-09): on the BAND variant the first exit is the band's
+            one accent-on-ink control — the D89 band carries the next date, the venue, and one control in
+            the band's accent (5.69 on the ink, @measured 2026-12-09 by design/grill/okcolor.mjs). It
+            stays a quiet label by D139's rule — no `data-control`, which `check:rsvp-page` fails on a
+            sign-up link — and the accent is the colour, not the weight: the resolver's order, the
+            platform's mark and the accessible name are byte-identical to the quiet variant. On the paper
+            variant every exit keeps the class list MS78 shipped, because the band is a placement the
+            surface chooses, not a second exit rule. */}
+        {exits.map((e, i) => (
+          <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class={band && i === 0
+            ? 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+            : 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'}>{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
         ))}
       </div>
     )}
@@ -293,12 +353,18 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
         <a href={ask.primary.href} target={ask.primary.external ? '_blank' : undefined} rel={ask.primary.external ? 'noopener noreferrer' : undefined} data-cta={ask.primary.cta} data-control="primary" class="flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">{ask.primary.label}{ask.primary.srOnly && <span class="sr-only">{ask.primary.srOnly}</span>}</a>
       )}
       {ask?.pointer && ask.pointer.count > 0 && (
-        <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">
+        <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink tabular-nums lining-nums hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">
           <span class="event-stack__deck" aria-hidden="true">
             <span class="event-stack__plate"></span>
             {Math.min(ask.pointer.count, 2) >= 2 && <span class="event-stack__plate event-stack__plate-2"></span>}
           </span>
-          {ask.pointer.count} more {ask.pointer.count === 1 ? 'date' : 'dates'} <span aria-hidden="true">→</span>
+          {/* check:cta-context block-names-no-ask: the pointer's block is the hero card, and on every day but
+              one the card's title is "Next meeting" - the word "next" is what says what the visitor does at
+              /dates. On the meeting's own day the title is "Today's meeting" (MS77, S193, D588), so the block
+              loses that word. The sr-only carries the ask where the gate and a screen reader read it; the
+              visible D589 pointer wording, the count and the aria-hidden plate are untouched, and the sr-only
+              is stripped from the gate's `visible`, so the painted label is byte-identical to before. */}
+          {ask.pointer.count} more {ask.pointer.count === 1 ? 'date' : 'dates'} <span class="sr-only">See the dates</span> <span aria-hidden="true">→</span>
         </a>
       )}
     </div>

@@ -345,6 +345,17 @@ const cases = [
   // The expected string names only the planted mark colour: the label's own rgb moved with the palette round
   // (D316), so a case that pinned `rgb(32,57,39)` went red on a page whose only defect was the mark.
   ['sign-up mark painted a colour of its own', (h) => seedExit(h, MARK_16, (a) => a.replace('class="w-4 h-4 shrink-0 fill-current"', 'class="w-4 h-4 shrink-0" fill="#111111"')), /mark painted rgb\(17,17,17\)/, 'schedule'],
+  // 8. Round 9 §1/§6 (composition brief 2026-12-09) split the display steps into the masthead step and the
+  //    numeral step, and rule 5 now reads them apart by handle — so the rule that has to stay able to fail is
+  //    the LOCATOR half: a display-size element with no numeral handle is a second headline, and a screen
+  //    with two of them has no locator. The planted step is display-2 (the numeral's own step, generated
+  //    because the /dates rows use it) with no handle: if the exemption were keyed on size instead of on the
+  //    handle, this planting would slip through — which is exactly what it proves cannot happen.
+  ['a second display step with no numeral handle', (h) => h.replace('</main>', '<p class="text-display-2 font-extrabold text-ink">Two</p></main>'), /display steps on one screen/],
+  //    The numeral exemption must not become a hole in the keyline grammar either: the ratified hairline is
+  //    an inset shadow, and round 9 §6's column-opening rule is drawn as one (`inset-shadow-rule-b`). A
+  //    border at ink contrast is still a finding — the rule predates the token and keeps its teeth.
+  ['a keyline drawn as a border', (h) => h.replace('</main>', '<p style="border-bottom: 1px solid #17130c">A border where the system draws a ring</p></main>'), /is a border\/outline, not the 1px inset ring/],
 ];
 
 const selected = only.length ? cases.filter(([name]) => only.some((o) => name.includes(o))) : cases;

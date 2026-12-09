@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-08",
+ "measuredAt": "2026-12-09",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -27,13 +27,13 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 48,
-  "claimed": 48,
-  "intents": 63,
+  "bodySentences": 45,
+  "claimed": 45,
+  "intents": 64,
   "shipped": 59,
   "drafted": 0,
-  "missing": 4,
-  "duplicateIntentIds": 12,
+  "missing": 5,
+  "duplicateIntentIds": 11,
   "sentencesOnWrongPage": 0,
   "labelLines": 15,
   "labelLinesUnclaimed": 0,
@@ -102,7 +102,7 @@
      {
       "surface": "next-meeting",
       "kind": "time",
-      "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+      "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
       "claimed": true
      },
      {
@@ -114,7 +114,7 @@
      {
       "surface": "row",
       "kind": "time",
-      "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+      "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
       "claimed": true
      },
      {
@@ -232,7 +232,7 @@
     "surface": "next-meeting",
     "family": "date",
     "kind": "time",
-    "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+    "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market",
     "timeIso": "2026-12-09"
@@ -269,7 +269,7 @@
     "surface": "row",
     "family": "date",
     "kind": "time",
-    "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+    "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market",
     "timeIso": "2026-12-09"
@@ -456,8 +456,8 @@
    "evidence": [
     {
      "page": "/",
-     "section": "Matheapolis",
-     "text": "We meet around a table in a coffee shop or a brewery in the Twin Cities."
+     "section": "We work through math together",
+     "text": "Matheapolis meets around a table in a coffee shop or a brewery in the Twin Cities."
     }
    ],
    "fragmentsFound": [],
@@ -468,54 +468,38 @@
   },
   {
    "id": "I02",
-   "intent": "the club works through something together",
+   "intent": "the club's masthead claim: it works through math together",
    "owner": "/",
    "status": "shipped",
-   "ruling": "D523",
+   "ruling": "S221",
+   "note": "S221/D621 (2026-12-09): the idea left the lede for the masthead h1 under the operator's ruling that the research critique is the H1-claim ruling. 'Something' re-names 'math' because 'something' is empty as a headline and the kicker already says the club is a math club; the lede's first sentence now names the club so check:naming's opening window still holds with the wordmark out of the h1. D523 owned the earlier shipped sentence 'we work through something together'; the promotion supersedes it.",
    "needles": [
-    "we work through something together"
+    "we work through math together"
    ],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "Matheapolis",
-     "text": "We work through something together."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
    "id": "I03",
    "intent": "what the club works through is a paper, a proof, a proof assistant or a puzzle",
    "owner": "/",
-   "status": "shipped",
+   "status": "missing",
    "ruling": "D523",
-   "needles": [
-    "a paper, a proof, a proof assistant, a puzzle with a strange answer"
-   ],
+   "note": "S221/D621 (2026-12-09): the sentence \"A paper, a proof, a proof assistant, a puzzle with a strange answer.\" left the hero lede when the fold budget refused the masthead restructure — check:card-size read the answers ending 822.9px against R3's 804px bar at 320x844, and the lede's second sentence measured three lines of the excess @measured 2026-12-09 by npm run check:card-size (Linux native). The idea is not lost from the page: 'What we take up' carries the subject with the live thread list, and src/lib/event-description.mjs still ships the phrase in the feed's DESCRIPTION. Status missing, not deleted, and the sentence is quoted here so a letter can ask it back verbatim; the trigger to re-price it is the next round that touches the hero fold or an operator letter.",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "Matheapolis",
-     "text": "A paper, a proof, a proof assistant, a puzzle with a strange answer."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -604,7 +588,7 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D524",
-   "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`.",
+   "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`. Round 9 §9 A1 (S218, D616, 2026-12-09) reverses the sole-surface clause for this idea: the goal the operator confirmed lists A6 ('cadence absent from /') as page-fixable, so the sentence returns to `/` as a particulars row beside Arrive/Cost/Bring. `soleSurface` comes off the row and `alsoOn` names `/`; R7's detector now watches the declaration rather than refusing a second route. The measured refusal of 2026-11-28 (the sentence inside the HERO, 87px against check:card-size R3's fold budget) is untouched — the row goes in the card below the fold, where no fold budget applies.",
    "needles": [
     "every other saturday at noon for a social",
     "every other wednesday at 6 pm for a study session"
@@ -612,14 +596,19 @@
    "fragments": [
     "the club meets twice monthly in the twin cities"
    ],
-   "soleSurface": true,
+   "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
     {
+     "page": "/",
+     "section": "How it works",
+     "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
+    },
+    {
      "page": "/dates",
-     "section": "Social",
+     "section": "2 dates left this year, and what happens at each",
      "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
     }
    ],
@@ -631,6 +620,7 @@
     }
    ],
    "on": [
+    "/",
     "/dates"
    ],
    "undeclared": []
@@ -716,7 +706,7 @@
     },
     {
      "page": "/join",
-     "section": "Your first one",
+     "section": "What we do",
      "text": "Walk in, find a table, buy a coffee if you want one — that is the rent."
     }
    ],
@@ -752,7 +742,7 @@
     },
     {
      "page": "/join",
-     "section": "Join the club",
+     "section": "What we do",
      "text": "It's nice to buy a drink or a snack for yourself at the venue."
     }
    ],
@@ -795,7 +785,7 @@
     },
     {
      "page": "/join",
-     "section": "Join the club",
+     "section": "What we do",
      "text": "No membership needed — you just come; an RSVP with your name is all the club asks."
     }
    ],
@@ -942,7 +932,7 @@
     },
     {
      "page": "/join",
-     "section": "Join the club",
+     "section": "What we do",
      "text": "Usually three to seven people at a table."
     }
    ],
@@ -1028,11 +1018,6 @@
    "painted": [],
    "evidence": [
     {
-     "page": "/dates",
-     "section": "Social",
-     "text": "A social is an afternoon around a table, nothing to prepare."
-    },
-    {
      "page": "/join",
      "section": "What we do",
      "text": "A social: an afternoon around a table at a bakery or a coffee shop, with no agenda to prepare for."
@@ -1040,7 +1025,6 @@
    ],
    "fragmentsFound": [],
    "on": [
-    "/dates",
     "/join"
    ],
    "undeclared": []
@@ -1061,11 +1045,6 @@
    "painted": [],
    "evidence": [
     {
-     "page": "/dates",
-     "section": "Social",
-     "text": "A study session is an evening working side by side."
-    },
-    {
      "page": "/join",
      "section": "What we do",
      "text": "A study session: an evening working side by side on whatever each person is learning, with help when someone asks for it."
@@ -1073,7 +1052,6 @@
    ],
    "fragmentsFound": [],
    "on": [
-    "/dates",
     "/join"
    ],
    "undeclared": []
@@ -1260,9 +1238,11 @@
    "intent": "there are three ways in and you only need one",
    "owner": "/join",
    "status": "shipped",
-   "ruling": "D523",
+   "ruling": "S221",
+   "note": "S221/D621 (2026-12-09): the idea's claim half ('you only need one to start') is promoted to the masthead h1 and the lede keeps the enumeration; the earlier single-sentence needle ('three ways in, and you only need one to start', D523) is split across the two surfaces. The kicker 'Join' carries the nav word, the critique's /dates pattern.",
    "needles": [
-    "three ways in, and you only need one to start"
+    "you only need one to start",
+    "three ways in: come to a meeting"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1271,8 +1251,8 @@
    "evidence": [
     {
      "page": "/join",
-     "section": "Join the club",
-     "text": "Three ways in, and you only need one to start: come to a meeting, read the chat, or follow the club's feeds."
+     "section": "You only need one to start",
+     "text": "Three ways in: come to a meeting, read the chat, or follow the club's feeds."
     }
    ],
    "fragmentsFound": [],
@@ -1304,7 +1284,7 @@
     },
     {
      "page": "/join",
-     "section": "Your first one",
+     "section": "What we do",
      "text": "People work on what they brought, and nobody sets an agenda."
     }
    ],
@@ -1450,7 +1430,7 @@
    "evidence": [
     {
      "page": "/join",
-     "section": "Your first one",
+     "section": "What we do",
      "text": "Nothing is expected of you."
     }
    ],
@@ -1476,7 +1456,7 @@
    "evidence": [
     {
      "page": "/join",
-     "section": "Your first one",
+     "section": "Follow the club",
      "text": "Want to ask something before you turn up?"
     }
    ],
@@ -1556,7 +1536,7 @@
      "family": "date",
      "surface": "next-meeting",
      "kind": "time",
-     "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
+     "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central"
     },
     {
      "family": "date",
@@ -1568,7 +1548,7 @@
      "family": "date",
      "surface": "row",
      "kind": "time",
-     "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
+     "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central"
     },
     {
      "family": "date",
@@ -1700,7 +1680,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Every date on it was copied from the club's schedule when the build ran.",
-     "onPages": 3
+     "onPages": 5
     }
    ],
    "fragmentsFound": [],
@@ -1715,10 +1695,11 @@
    "owner": "site-band",
    "status": "shipped",
    "ruling": "D523",
-   "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558).",
+   "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558). Round 9 §9 A1 (**S218**/**D616**, 2026-12-09): the critique names \"'ask the host' with no name\" as live, and this row's own trigger (\"the name stays unshipped until the operator writes it, D558\") fired — the operator's letter of 2026-12-03 wrote the name into the `leadership` slot, signed the same day. The closing block now paints one further line, \"Or <name>, the club's named contact, on the club's chat.\", composed in `Footer.astro` from the `leadership` slot so one home holds one name (D415); the needle is the stable phrase, not the name, so a corrected name does not orphan the row. The line claims the slot's own fact — the person a visitor can ask — and does not claim the person hosts the meeting.",
    "needles": [
     "ask anyone at the table",
-    "the host is usually the one with a math book"
+    "the host is usually the one with a math book",
+    "the club's named contact"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1729,6 +1710,12 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Ask anyone at the table — the host is usually the one with a math book.",
+     "onPages": 6
+    },
+    {
+     "page": "site-band",
+     "section": "exit band",
+     "text": "Or Alex Berg, the club’s named contact, on the club’s chat.",
      "onPages": 6
     }
    ],
@@ -2548,10 +2535,14 @@
     {
      "id": "I62",
      "fragment": "today's meeting",
-     "on": []
+     "on": [
+      "/"
+     ]
     }
    ],
-   "on": [],
+   "on": [
+    "/"
+   ],
    "undeclared": []
   },
   {
@@ -2618,6 +2609,25 @@
    "on": [
     "/join"
    ],
+   "undeclared": []
+  },
+  {
+   "id": "I65",
+   "intent": "the dates page opens with the claim of how many dates the year still holds, and the cadence as its lede",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D614",
+   "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is rhythmSentence's generated cadence (I07 owns the cadence idea; this row owns the masthead that carries it).",
+   "needles": [
+    "left this year"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
    "undeclared": []
   }
  ]

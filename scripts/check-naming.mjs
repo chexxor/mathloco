@@ -145,18 +145,29 @@ export const namingFindings = (input) => {
   }
 
   // S040 (2026-11-14), two rules the second design read stated and this gate can check in the artifact.
-  //   1. Nothing sits between <main> and the first heading. The old shape — a small uppercase locator line
-  //      above every h1 — is the eyebrow the read asks for, and every page now puts its name first.
+  //   1. Nothing sits between <main> and the first heading — AMENDED by round 9 §1 (D614, the operator's
+  //      composition brief 2026-12-09): the masthead structure is kicker / headline / lede, and the kicker is
+  //      the ONE declared exception — a single element carrying `data-kicker`, micro/caps/0.08em, that
+  //      carries the nav's word while the h1 carries the claim. The ban on UNDECLARED eyebrows is unchanged:
+  //      any other text between <main> and the h1 still fails, and a second kicker fails too (the strip below
+  //      removes the first `data-kicker` element and whatever text the second leaves behind is still text).
   //   2. A page may not wear another page's name as a section heading. `/schedule`'s h1 is "When We Meet";
   //      the homepage band that used to be an h2 with those exact words is now "Dates", the word the nav uses.
+  const KICKER = /<[a-z][a-z0-9]*\b[^>]*\bdata-kicker\b[^>]*>[\s\S]*?<\/[a-z][a-z0-9]*>/i;
   for (const p of pages) {
     const mainStart = p.html.indexOf('<main');
     if (mainStart < 0) continue;
     const firstH1 = /<h1\b/.exec(p.html.slice(mainStart));
     if (!firstH1) continue;
-    const above = visible(p.html.slice(mainStart, mainStart + firstH1.index));
-    if (above) {
-      fails.push({ rule: 'eyebrow-above-heading', detail: `${p.route} prints "${above.slice(0, 80)}" between <main> and its h1. A heading is the first thing a page says; anything above it is an eyebrow, and the site's rule (S040) is that the meaning it carried goes under the heading instead.` });
+    const rawAbove = p.html.slice(mainStart, mainStart + firstH1.index);
+    const above = visible(rawAbove);
+    if (!above) continue;
+    // D614: one declared kicker is the masthead, not an eyebrow. Strip the first data-kicker element; if no
+    // visible text survives, the only thing above the h1 was the kicker. An undeclared eyebrow (no attribute)
+    // leaves its text behind and still fails.
+    const withoutKicker = visible(rawAbove.replace(KICKER, ' '));
+    if (withoutKicker) {
+      fails.push({ rule: 'eyebrow-above-heading', detail: `${p.route} prints "${above.slice(0, 80)}" between <main> and its h1. A heading is the first thing a page says; anything above it is an eyebrow, and the site's rule (S040) is that the meaning it carried goes under the heading instead. The one exception (round 9 §1, D614) is a single element carrying data-kicker.` });
     }
   }
   const h1ByPage = new Map();   // normalised h1 text -> the route that owns it
@@ -244,6 +255,8 @@ const runSelftest = () => {
     { name: 'a date glued to the label with no chip fails every surface at once', pages: clean.map((p) => ({ route: p.route, html: p.html.replace('<a href="/schedule">Dates</a>', '<a href="/schedule">Dates 21 Nov</a>') })), want: ['nav-title-mismatch', 'band-name-drift', 'name-not-on-page'] },
     // S040, the two rules the second design read added: no eyebrow above a heading, and no borrowed heading.
     { name: 'an eyebrow above the h1', pages: mutate((h) => h.replace('<h1>When We Meet</h1>', '<p class="text-label">The calendar</p><h1>When We Meet</h1>')), want: ['eyebrow-above-heading'] },
+    { name: 'the round-9 kicker is the declared exception (D614)', pages: mutate((h) => h.replace('<h1>When We Meet</h1>', '<p data-kicker class="kicker">The calendar</p><h1>When We Meet</h1>')), want: [] },
+    { name: 'a SECOND kicker above the h1 still fails', pages: mutate((h) => h.replace('<h1>When We Meet</h1>', '<p data-kicker class="kicker">One</p><p data-kicker class="kicker">Two</p><h1>When We Meet</h1>')), want: ['eyebrow-above-heading'] },
     { name: 'clean control: the line under the h1 is a subtitle, not an eyebrow', pages: mutate((h) => h.replace('<h1>When We Meet</h1>', '<h1>When We Meet</h1><p class="text-label">Dates, where, and where to sign up</p>')), want: [] },
     // The comment strip is a scan-order fact, so it needs its own control: a note that QUOTES the main landmark
     // and a heading sits before the real ones, and the gate must find the elements, not the quote (2026-11-23).

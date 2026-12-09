@@ -2,9 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import config from '../config.json';
 import Footer from '../components/Footer.astro';
+import NextMeetingBand from '../components/NextMeetingBand.astro';
 import { JOIN_KIND_COPY, joinChannels, paintedKinds, PLATFORMS } from '../lib/rsvp.mjs';
 import { answers, content, value } from '../lib/content.ts';
 import { newTabQualifier } from '../lib/links.mjs';
+// Round 9 §4 (composition brief 2026-12-09): the page's tonal mass is a ruled band carrying the next
+// date, its venue and one accent-on-ink control. The band's own component owns the window call
+// (`headlineMeeting`); this file reads the SAME call for the footer's date clause, so the claim and
+// the band can never disagree (MS81 A13's rule, S212/D607, extended to this route by round 9: the
+// clause is painted exactly when the band paints a date, and `check:freshness` is the detector).
+import { upcoming } from '../lib/content.ts';
+import { headlineMeeting, clockNow, todayIn } from '../lib/events.mjs';
 
 // One action on the homepage lands here (S033, D303): the page's job is the commitment decision — which
 // KIND of relationship the visitor wants — so the rows are grouped by kind and the platforms are values
@@ -44,6 +52,8 @@ const studyShape = value(content.studySessionShape);
 // tree cannot source, and the operator corrects any of it by editing a value rather than this page.
 // Nothing new is typed here: the move is the round, not new copy.
 const turnout = value(content.turnout);
+// Round 9 §4: true exactly when the band below paints a date. Same call, same window, one fact.
+const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 ---
 
 <Layout liveClock={!prerender} title="Join the club - Matheapolis, a Minneapolis math club" path="/join">
@@ -57,43 +67,46 @@ const turnout = value(content.turnout);
         block. The heading is now the word the nav carries - `Join` - and the phrase the site was best at moves
         into the lede, where it still does its work. Nav label, `<title>` and this h1 change in the same commit
         for the same reason: one name, four surfaces. */}
-    <h1 class="text-display-1 font-extrabold text-ink">Join the club</h1>
+    {/* Round 9 §1 (D614): the masthead — kicker carries the nav's word, the h1 carries the claim, and
+        the h1 steps to the masthead rung at `sm`; the phone floor keeps display-1 (D114).
+        S221/D621 (2026-12-09, the operator's letter: "Respect the research agent's critique as the
+        ruling which improves our website"): "Join the club" was the nav word plus a generic noun, and
+        the critique's test is "a claim, not a category word". The claim is I28's idea at the masthead;
+        the kicker keeps the nav word — the critique's own /dates pattern — and check:naming's
+        opening window holds on it. */}
+    <p class="kicker mb-2" data-kicker>Join</p>
+    <h1 class="text-display-1 sm:text-display-4 font-extrabold text-ink">You only need one to start</h1>
 
-    <p class="mt-4 max-w-measure text-lede leading-prose text-ink-2 font-body">
-      Three ways in, and you only need one to start: come to a meeting, read the chat, or follow the club's feeds.
+    {/* No `max-w-measure` on the lede or the band: the §3 grid's prose column (563px) IS the measure now,
+        and on a route with a `.bleed` block (the card cluster below) a 512px cap inside the column is a
+        THIRD inline-end edge — check:axis (G5) allows two (prose column + box). The masthead's own comment
+        above says the same for the h1: the column is the composition, the cap is a memory of the
+        pre-grid page. */}
+    <p class="mt-4 text-lede leading-prose text-ink-2 font-body">
+      Three ways in: come to a meeting, read the chat, or follow the club's feeds.
     </p>
 
-    {/* The pitch, promoted (2026-11-19, **S076**, **D450**). The vision letter's answer for `/join` asked for a
-        page that persuades the visitor joining is a good choice for them; the operator ruled the same day that
-        this page carries that job instead of a sixth route. The answers below used to sit in "Your first one",
-        which is where a reader who has already decided asks what they still have to do — the reasoning recorded
-        in the note at that section, and it still holds for the room rules. It does not hold for these three
-        claims: cost, who may come, and how many people are at the table are the questions a reader asks BEFORE
-        choosing a door, and on this page they were 2/3 of the way down. They are painted from the same slots `/`
-        paints them from (`answers()` is one call, `content.turnout` one value), so the two surfaces cannot be
-        edited apart (D247's defect class, inverted), and the operator's own words are the wording (D381, D385).
-        No sentence here is new copy.
+    {/* Round 9 §4 (composition brief 2026-12-09): the tonal mass — the D89 band as the anchor it was
+        reserved to be. It carries the next date, the venue and one accent-on-ink control (the page of
+        record). The control's label is the band's own prop because this page already carries a
+        "see the dates" pointer in "Your first one" (S214/D610), and the same three words on one page
+        are the near-duplicate `check:content` exists for (D273). The band's date RULES this route onto
+        `check:dated-surfaces`' list (round 9 supersedes the date-free half of round 8's D409 for this
+        one band), and `check:join-page`'s `join-date-painted` exempts the band's element for the same
+        ruling — both citations live in those files. */}
+    <NextMeetingBand label="all the dates" />
 
-        C1+C2 · q05 and q10 (round-5 communication read, 2026-11-16, D376/D377): these are the two club-claim gaps,
-        and their history is the reason they are data. The read's own recommendation was the operator's word for
-        each — a price, a membership rule — and both are claims about the club rather than about the page, which is
-        why they are one-way and why the operator's letter of 2026-11-16 ruled instead that the gap is DECLINED
-        here: no seat writes a fee, and no seat writes who may arrive. What shipped was therefore the page naming
-        what it has never been told, and the only place it could say that from is the slot file: the two sentences
-        come from `cost` and `membershipRule` in `src/content.json` through `answers()` (that name replaced
-        `refusals()` on 2026-11-16, D381), which is the same call `/` paints them from, so the pair cannot be
-        edited apart on one surface and left stale on the other (D247's defect class, inverted). Round-6 review,
-        `/join`/Add (week item 1, D381) granted the answers, and both are corrected by editing `src/content.json`.
-        They are NOT inside a channel row: the row's clause is the resolver's (`JOIN_KIND_COPY`, `joinChannels()`),
-        it is text-pinned by `check:join`'s `join-gives-mismatch` rule, and a refusal inside a row would compete
-        with D342's one way out. 0 boxes, no link, no URL, so `check:join`, `check:ext-links` and the sprite's
-        platform set stay as measured. */}
-    {answers().length > 0 && (
-      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">{answers().join(' ')}</p>
-    )}
-    {turnout && (
-      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">{turnout}</p>
-    )}
+    {/* The pitch, promoted (2026-11-19, **S076**, **D450**) — and round 9 §6 (composition brief 2026-12-09)
+        re-presents it: "cost/people/bring as one particulars list". The three claims the promotion carried
+        (cost + membership from `answers()`, turnout from its slot) and the room's bring rule are now ONE list
+        with hanging labels inside "What we do", below — the same sentences, the same slots, the same calls
+        (`answers()` is one call, `content.turnout` one value), so `/` and `/join` still cannot be edited apart
+        (D247's defect class, inverted). The promotion's reasoning still holds: cost, who may come, and how many
+        people are at the table are the questions a reader asks BEFORE choosing a door. What changed is the
+        drawing — a labelled list answers "what do I need to know" faster than two paragraphs standing beside
+        the masthead. The C1+C2 history (q05/q10, D376/D377) travels with the `cost` and `membershipRule` slots
+        it was bought for; the labels are chrome (R4), not sentences — the index prices sentences of five words
+        or more, and a one-word label is not one (S141's order is for sentences, and none of these moves). */}
 
     {/* Round-6 review, `/join`/Revise (D391): "What we do" moved from fourth to first. A visitor cannot choose a
         door into something they have not yet been told the thing is; the reviewer's peak-end point is the same
@@ -107,7 +120,9 @@ const turnout = value(content.turnout);
         alone measures 5 words beside the label - under `CTA_BLOCK_MIN_WORDS` (6), which is the rule doing its work:
         a pointer that names nothing is the defect this milestone deletes, not a smaller version of the fix. No copy
         changes, so `check:content`'s near-duplicate rule and `check:join-page`'s byte comparisons stay as measured. */}
-    <section class="mt-12" aria-labelledby="join-what-we-do" data-cta-block="dates-page">
+    {/* Round 9 §2: the section break is a macro step, not a ladder number — `check:macro-space` (G2) reads
+        the breaks off the painted page and requires {96, 128, 160} at >= 3x the within-section rhythm. */}
+    <section class="mt-(--space-section)" aria-labelledby="join-what-we-do" data-cta-block="dates-page">
       <h2 id="join-what-we-do" class="text-heading font-bold text-ink">What we do</h2>
       {/* The two things the club actually runs, in the organizer's own terms from the calendar feed, and
           without a frequency word: "we gather … to work in parallel" and "study independently, side by
@@ -128,6 +143,40 @@ const turnout = value(content.turnout);
       {studyShape && (
         <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">{studyShape}</p>
       )}
+      {/* Round 9 §6 (composition brief 2026-12-09): "cost/people/bring as one particulars list" — the pitch's
+          claims and the room's bring rule, one list with hanging labels. Every sentence is one that shipped
+          before this round, from the same slots and the same calls the pitch above painted them from, so the
+          index moves no row (S141 prices sentences; a one-word label is the chrome register R4 already prices).
+          The lane is the particulars idiom `/`'s "How it works" card takes in the same round: micro caps in a
+          72px lane at `md` and up, stacked over the fact below it. */}
+      <dl class="mt-6 space-y-3 text-body leading-prose text-ink-2 font-body">
+        {answers().length > 0 && (
+          <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+            <dt class="kicker md:text-right">Cost</dt>
+            <dd>{answers().join(' ')}</dd>
+          </div>
+        )}
+        {turnout && (
+          <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+            <dt class="kicker md:text-right">People</dt>
+            <dd>{turnout}</dd>
+          </div>
+        )}
+        <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+          <dt class="kicker md:text-right">Bring</dt>
+          <dd>Bring nothing.</dd>
+        </div>
+      </dl>
+      {/* The first-ten-minutes rules, moved here from "Your first one" (§6 dissolves that section into this
+          cluster): what happens when you arrive, and what is expected of you. The sentences are the ones
+          round 6 wrote (D392, D388) and round 8 reworded (the "Nothing is expected of you" clause); they move
+          section to section on the same page, which no index row reads — ownership is a page, not a section. */}
+      <p class="mt-6 max-w-measure text-body leading-prose text-ink-2 font-body">
+        Walk in, find a table, buy a coffee if you want one — that is the rent.
+      </p>
+      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
+        Nothing is expected of you. People work on what they brought, and nobody sets an agenda.
+      </p>
       {/* The operator deleted this sentence on 2026-11-19 (**D451**): "Just remove "Whether the room is your kind
         of room is not something a page can tell you.", then. I don't like that sentence." It had run since
         2026-11-16, when **D389** moved it off the closing line of `/` onto this page, and before that it closed the
@@ -150,7 +199,15 @@ const turnout = value(content.turnout);
           gate script is outside this item's `src/` fence. So the vague phrase — "the next ones", which makes a
           reader leave to find out what it names — is what dies, and the sentence now says what the page it points
           at does. The date the reader wants is on that page, one click away, stated from the same window call.
-          The decline and the ask that would ship it are rows J3 and J4 in the reply doc, and its §8 item 5. */}
+          The decline and the ask that would ship it are rows J3 and J4 in the reply doc, and its §8 item 5.
+          CORRECTED (round 9, composition brief 2026-12-09 §4, operator-confirmed): the two gates above no
+          longer stand between this page and a date. The brief rules one tonal band per route carrying the
+          next date, its venue and one accent-on-ink control; `/join` and `/chat` joined
+          `check:dated-surfaces`' RULED map for that one band, and `check:join-page`'s `join-date-painted`
+          now exempts the band's element (`data-surface="next-meeting-band"`) by the same ruling. The band
+          carries the date this pointer sends the reader to; the pointer sentence itself is unchanged, and
+          the band's own control is a prop (`label="all the dates"`) precisely so the two do not print the
+          same three words on one page (D273). */}
       <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
         The <a
           href="/dates"
@@ -159,43 +216,68 @@ const turnout = value(content.turnout);
           >dates page</a
         > names the next one.
       </p>
+      {/* A7/A8/A9 (S214, D610), operator-approved 2026-12-08: the pointer to *when*, moved here from
+          "Your first one" with it (§6). The block rides on the section because the sentence beside the label
+          is 5 words against check:cta-context's CTA_BLOCK_MIN_WORDS = 6 floor; no date is painted.
+          The frame words are the delegate's (D247/D461). */}
+      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
+        When you're ready to come, <a href="/dates" data-cta="dates-page">see the dates</a>.
+      </p>
     </section>
 
-    {
-      kinds.map((kind) => {
-        const rows = channels.filter((c) => c.kind === kind);
-        const id = `join-${kind}`;
-        // MS41 (S090, D467): the kind section declares itself the context block for every destination its rows lead
-        // to, because the section is the unit that explains what the row is a way into - the heading names the kind
-        // of relationship, the line under it names what the club runs, and each row's clause names what the visitor
-        // gets. A row with a clause (`gives`) narrows the block to itself below; a row with NO clause (the Discord
-        // invite, whose clause the operator deleted on 2026-11-19, S079/D453) falls through to this section, which is
-        // why `JOIN_KIND_COPY.chat.line` now says "server": `CALL_TO_ACTION['discord-server'].noun` requires the
-        // block to name what the invite enrols you in, and an invite that never says so hides the half-disc
-        // (Discord's own Invite Object, @retrieved 2026-11-20 from
-        // https://discord.com/developers/docs/resources/invite).
-        // A JSX `{/* */}` comment cannot go where this one wanted to live: inside `return (` it parses as a block
-        // statement, and the build dies on the next attribute with "Expected `,` or `)` but found `class`".
-        return (
-          <section
-            class="mt-12"
-            aria-labelledby={id}
-            data-cta-block={rows.map((c) => c.cta).filter(Boolean).join(' ')}
-          >
-            <h2 id={id} class="text-heading font-bold text-ink">
-              {copy[kind].heading}
-            </h2>
-            <p class="mt-2 max-w-measure text-body leading-prose text-ink-2 font-body">{copy[kind].line}</p>
-            <ul class="mt-6 flex flex-col gap-4">
-              {rows.map((c) => {
-                // The row declares its own block when it carries a clause of its own - the tightest honest unit of
-                // context, and the one `check:join-page` already byte-pins to the resolver. When `gives` is empty the
-                // `<li>` declares nothing at all, so the walker in `design/cta-rules.mjs` resolves the row's context
-                // from the section above; a label-plus-new-tab-boilerplate block is exactly the air-around-a-label
-                // this milestone deletes, so it must not be declared into existence. (Line comment, for the same
-                // reason as the one above: `(c) => (` is expression position, and a JSX comment there is a syntax error.)
-                return (
-                  <li data-cta-block={c.gives ? c.cta : undefined}>
+    {/* Round 9 §6 (composition brief 2026-12-09): "two clusters, not five" and "the three doors as three
+        equal cards". The page's five sections become two: "What we do" above carries the club and its room
+        rules; this one carries the three doors — the three kinds the resolver names (`CHANNEL_KINDS`, D304) —
+        as three equal cards, one per door, in the resolver's own ascending-commitment order. The kinds'
+        headings move from page sections (h2) to card heads (h3) under this cluster's h2, and the rows move
+        from `<ul>`/`<li>` to `data-join-row` divs: a single-item `<ul>` is the defect §6 names, and a card is
+        not a list. `check:join-page` reads this page through the resolver, not the furniture — its
+        `paintedChannels`/`paintedKindHeadings` follow the `data-join-kind` anchors and the `join-<kind>` ids
+        into the new structure in the same commit (D264: one home per rule, and the rule's reader moves when
+        the composition it reads moves). MS41 (S090, D467) survives the move: each card declares its rows'
+        destinations as its context block, and the cluster declares the union, so every anchor sits in a block
+        that names it. The rsvp card's row keeps its resolver clause history — the Discord row carries no
+        clause since the operator deleted it on 2026-11-19 (**S079**, **D453**), and `check:join-page`'s
+        `join-gives-mismatch` compares the painted clause with the resolver's byte for byte. */}
+    {/* Round 9 §6 (composition brief 2026-12-09): the cluster carries NO `data-cta-block` of its own. Every
+        ask inside it already sits in a narrower declared block — MS41's unit (S090, D467): each door card
+        declares its rows' destinations, and the ask-before-you-come paragraph declares the invite it ends on.
+        A cluster-level declaration would put the page's two Discord asks — the chat door's control and the
+        paragraph's quiet anchor — inside ONE declared region, and `check:primary-action` counts a destination
+        per declaring block (D229: one ask, one weight), so the cluster declaring both would read as the same
+        invite at two weights: the defect the gate exists for. Each narrower block carries the ask exactly
+        once, and `check:cta-context` reads those blocks and stays green on both anchors. The h2 and the card
+        lines are the anchors' context; the record of that is the blocks themselves, not a union on the
+        section. */}
+    <section class="mt-(--space-section) bleed" aria-labelledby="join-ways">
+      <h2 id="join-ways" class="text-heading font-bold text-ink">Three ways in</h2>
+      {/* The cluster takes the `.bleed` contract (round 9 §3): three equal cards need the page's full width,
+          not the 563px prose lane — at the prose measure three cards would be 170px each, and "three equal
+          cards" that do not fit their words are not equal. The cards stretch to one row height (`items-stretch
+          ` is the grid's own default, stated here because the three doors carry different row counts).
+          The three columns open at `lg`, not `md`: at 768 the three-up card is ~224px and the `px-8` control
+          wraps its label to two lines — 64px against D98/D139's ruled one-line 48px — and the wrap reaches
+          ~940px (at 850 the Facebook control still measures 64; at 950 and 1024 all three measure 48)
+          @measured 2026-12-09 by `node design/grill/dist-measure.mjs dist/client /join design/grill/render-measure.js`
+          at 768/850/950/1024. Below `lg` the cards stack full-width, where the control is one line at every
+          width the render gate measures (640 and below ship 48px in the default matrix). */}
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3 items-stretch">
+        {kinds.map((kind) => {
+          const rows = channels.filter((c) => c.kind === kind);
+          const id = `join-${kind}`;
+          // A JSX `{/* */}` comment cannot go inside the `return (`: it parses as a block statement, and the
+          // build dies on the next attribute with "Expected `,` or `)` but found `class`" (the note the old
+          // kinds.map carried; it is a property of the syntax, not of the old markup).
+          return (
+            <div class="rounded-card inset-shadow-rule p-6 flex flex-col gap-3" data-cta-block={rows.map((c) => c.cta).filter(Boolean).join(' ')}>
+              {/* The kind's heading, one step under the cluster's h2: `check:outline` refuses a ladder that
+                  skips a level, and the card is inside the section the h2 opens. */}
+              <h3 id={id} class="text-heading font-bold text-ink">
+                {copy[kind].heading}
+              </h3>
+              <p class="text-body leading-prose text-ink-2 font-body">{copy[kind].line}</p>
+              {rows.map((c) => (
+                <div data-join-row>
                   <a
                     href={c.href}
                     data-cta={c.cta}
@@ -206,110 +288,33 @@ const turnout = value(content.turnout);
                     data-join-platform={c.platform}
                     class={
                       c === lead
-                        ? 'inline-flex items-center justify-center px-8 py-4 rounded-control text-label font-semibold text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
-                        : 'inline-flex items-center justify-center px-8 py-4 rounded-control text-label font-semibold text-ink bg-paper inset-shadow-rule hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
+                        ? 'flex w-full items-center justify-center px-8 py-4 rounded-control text-label font-semibold text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
+                        : 'flex w-full items-center justify-center px-8 py-4 rounded-control text-label font-semibold text-ink bg-paper inset-shadow-rule hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
                     }
                   >
                     {c.label}{c.srOnly && <span class="sr-only">{c.srOnly}</span>}
                   </a>
-                  {/* What the visitor gets. Every clause is the resolver's, and every clause has a source
-                      named in `joinChannels()` — the member list (src/content.json), the public Facebook
-                      group (S021/D280), the per-date page (S019/D273). No cadence word, no headcount, no price
-                      (D92, D265). A row may now carry **no** clause: the operator deleted the Discord row's
-                      "The conversation that runs between meetings." on 2026-11-19 (**S079**, **D453**) — it was
-                      one of the four sentences `npm run check:copy-contract --print-hollow` held on the worklist,
-                      and the author ruled all four go. So the clause is painted only when the resolver carries one,
-                      rather than leaving an empty paragraph in the row. `check:join-page`'s `join-gives-mismatch`
-                      reads the row's last `<p>` and compares it with the resolver byte for byte, so "no `<p>`" and
-                      "an empty clause" are the same record: both ''. */}
-                  {c.gives && <p class="mt-2 max-w-measure text-body leading-prose text-ink-2 font-body">{c.gives}</p>}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        );
-      })
-    }
-
-    <section class="mt-12" aria-labelledby="first-meeting" data-cta-block="dates-page">
-      <h2 id="first-meeting" class="text-heading font-bold text-ink">Your first one</h2>
-      {/* Round-6 review (2026-11-16), `/join`/Revise + Home/Add (D392, D388): one 60-word paragraph with four
-          negations becomes three short rules, in the order a person actually walks through them - what happens,
-          what to bring, what is expected. The reviewer's point is a reading-theory one: a prediction is faster to
-          parse and more memorable than a reassurance, and peers make the first ten minutes a scheduled thing
-          (parkrun's "just turn up") instead of a disclaimer. The coffee line and the turnout figure are
-          operator-granted draft claims (D381, D385) - the coffee line is written here because it is a rule of the
-          room rather than a fact with a source file; `check:content`'s open-slot report is untouched.
-          D344's consolidation survives: the homepage's no-syllabus line stays in the hero and these three rules
-          are on a different built page, so the two surfaces cannot drift into a duplicate the gate would flag. */}
-      <p class="mt-2 max-w-measure text-body leading-prose text-ink-2 font-body">
-        Walk in, find a table, buy a coffee if you want one — that is the rent.
-      </p>
-      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
-        Bring nothing.
-      </p>
-      {/* Round-8 review (2026-11-18), `/join` Remove "delete the second sentence of line 58 ('There is nothing
-          to prepare…'); home already says it." The pair is D344's and D369's registered deliberate duplicate
-          across the two surfaces — the home hero states the reassurance on the surface that says what a meeting
-          is, and this page restated it. Deleting the `/join` half leaves it on the surface that owns it, which is
-          what a duplicate is for. The rule of the room stays: "Bring nothing." is the shortest of the three and
-          the one a reader acts on. */}
-      {/* Round-8 review (2026-11-18), `/join` copy line on line 60: "'Expect nothing.' → 'Nothing is expected
-          of you.'" — the two-word imperative reads as a command barked at a stranger; the sentence that answers
-          "what do I have to do" is the one with a subject in it. The clause after it is the letter's Keep of the
-          same row and stays byte for byte. */}
-      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
-        Nothing is expected of you. People work on what they brought, and nobody sets an agenda.
-      </p>
-      {/* A7/A8/A9 (S214, D610), operator-approved 2026-12-08 (Q016 item 3, option (c)): this section was the one
-          on /join with no route to *when*. The pointer reuses the ratified dates-page label and is a quiet inline
-          link (no data-control, D139/D220); the block rides on the section because the sentence beside the label
-          is 5 words against check:cta-context's CTA_BLOCK_MIN_WORDS = 6 floor (src/lib/links.mjs:100), measured
-          @measured 2026-12-08 by design/copy-candidate.mjs. No date is painted: join-date-painted stands, and
-          /join is prerender = true (ADR-0012, D512). The frame words are the delegate's (D247/D461). */}
-      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
-        When you're ready to come, <a href="/dates" data-cta="dates-page">see the dates</a>.
-      </p>
-
-      {/* The cost answer and the membership answer used to close this section, beside the page's other refusals,
-          because this is where a reader who has already decided asks what they still have to do. They moved to the
-          opening block on 2026-11-19 (**S076**, **D450**) when the operator ruled that this page carries the pitch;
-          their provenance travels with them, above the lede. The RSVP instruction still reaches the reader who has
-          decided from the "Come to a meeting" row, whose clause is the resolver's — "Where the club announces
-          dates, and keeps the RSVP list." */}
-      {/* Round-6 review, `/join`/Remove (D393): "The club has no front desk and no phone number" comes off the
-        page. D368 wrote it because the artifact carried no `tel:` and no address, and the reviewer's verdict is
-        that a list of what the club does not have is institutional absence dressed as honesty - the same class
-        the round-5 read called a DECLINED answer and this round calls a defect. q13's answer is now the chat
-        path itself (the page already says "somebody from the club reads the messages we post there"), so the
-        negation is not needed to make the question answerable. The mailto the review asked for is declined with evidence (D403): `dig +short MX matheapolis.com`
-        and `dig +short MX minneapolismathbookclub.com` each returned no record at all @measured 2026-11-17
-        (Linux native), so neither zone carries an address service and printing one would invent it. The trigger
-        that ships the mailto is written in the reply doc: the day the operator provisions Cloudflare Email
-        Routing on the apex zone. The sentence below still carries that path in words, so D393's half of the
-        deletion (the negation) survives; only the door it lands on moved, in round 7 - see the note there.
-      */}
-      {/* MS41 (S090, D467): the sentence already promised "a place to ask", so it is the block this control's
-          context lives in, and the declared block makes that promise checkable instead of a claim about the prose. The label
-          gains "server" for one reason: `CALL_TO_ACTION['discord-server'].noun` is `server`, and the research
-          (`docs/research/discord-invite-ux-2026-11-20.md`) bought that word from Discord's own docs - an invite is
-          "a code that when used, adds a user to a guild" @retrieved 2026-11-20 from
-          https://discord.com/developers/docs/resources/invite. "the club's Discord" names the platform; "server +
-          invite + joins" names what the click does to the visitor. That clause is a delegate draft and sits on the
-          operator's ToDo with the rest of the round's copy. */}
-      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body" data-cta-block="discord-server">
+                  {/* What the visitor gets. Every clause is the resolver's, and every clause has a source named
+                      in `joinChannels()`; a row may carry NO clause (the operator deleted the Discord row's on
+                      2026-11-19, **S079**, **D453**), so the clause is painted only when the resolver carries one
+                      rather than leaving an empty paragraph in the card. `check:join-page`'s
+                      `join-gives-mismatch` reads the row's last `<p>` and compares it with the resolver byte for
+                      byte, so "no `<p>`" and "an empty clause" are the same record: both ''. */}
+                  {c.gives && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{c.gives}</p>}
+                </div>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+      {/* The ask-before-you-come paragraph, moved here from "Your first one" with it (§6 dissolves that
+          section): it is the chat door's own answer to "what if I have a question first", and it keeps the
+          declared block MS41 gave it (S090, D467) — the promise "a place to ask" is checkable because the
+          block says so. Round-7's broken-door fix (D432) travels with it: the anchor lands on the invite,
+          where a question can actually be typed, because the mailto is declined with evidence (**D403**). */}
+      <p class="mt-6 max-w-measure text-body leading-prose text-ink-2 font-body" data-cta-block="discord-server">
         Want to ask something before you turn up? Somebody from the club reads the channel, and the place to
         ask is{' '}
-        {/* Round-7 review (2026-11-18), `/join`/Revise, the "broken door" (D432). The letter's read is exact:
-            the anchor promised a place to ask and landed on `/chat`, which is machine summaries you cannot
-            ask a question on. The letter offers two doors and only one is available here - the mailto is
-            declined with evidence (D403, and the operator confirmed on 2026-11-18 that no address is
-            provisioned), so this points at the invite, where a question can actually be typed. The URL is
-            `config.URLs.discordInvite`, the one home the invite has (chat.astro names it too), so `/join`
-            cannot be edited apart from the band and the card. The label names the platform, so `newTabQualifier`
-            adds only the mode (S041); no `data-rsvp-platform` here, because `check-rsvp-preference` counts one
-            per route and this is prose, not a band exit. */}
         <a
           href={config.URLs.discordInvite}
           data-cta="discord-server"
@@ -319,19 +324,25 @@ const turnout = value(content.turnout);
           >the club&#x2019;s Discord server<span class="sr-only">{newTabQualifier('the club\u2019s Discord server', PLATFORMS.discord)}</span></a
         > — the invite joins you to it.
       </p>
-      {/* Round-6 review, `/join`/Remove (D393): the directions paragraph leaves the page. q25's answer is the
-        street address the row itself prints, and `/dates` carries that sentence (D372); on `/join` the sentence
-        was about the site's inability to draw a route. The address claim survives where the address is painted.
-        The legal line leaves the body too: it goes to the band's colophon, which is where a legal line belongs
-        (the reviewer's peak-end point, and D366's split is superseded by D394). */}
     </section>
+
+    {/* Round 9 §6 (composition brief 2026-12-09): "Your first one" is dissolved into the two clusters, not
+        deleted with its sentences. The room rules it carried ("Walk in, find a table…", "Nothing is expected
+        of you…") and its *when* pointer ("When you're ready to come, see the dates.", S214/D610) are in
+        "What we do"; the ask-before-you-come paragraph is the chat door's in "Three ways in". The section's
+        history stays where its sentences now live: the round-6 prediction grammar (D392, D388), the round-8
+        rewordings, the D393 deletions (the front-desk line, the directions paragraph, the legal line to the
+        colophon), the D403 mailto decline with its trigger, and the D432 broken-door fix all travel with the
+        paragraphs they priced. What does not survive is the section: five sections were two clusters' worth of
+        subjects, and the reader met the same three questions in two rooms. */}
   </main>
   {/* The exit band on the join page: the ways in are the whole subject of the page, so the band repeats the
      paths a reader reached by scrolling past them, and it is the same band every other emitted page carries
      (D115, check:page-exit). */}
-  {/* This route paints no calendar date, so the band's date clause stays off it (MS81 A13, S212, D607) -
-     `Footer.astro`'s `datesPainted` is false unless a page says otherwise, and
-     `scripts/check-dated-surfaces.mjs` plus `scripts/check-join-page.mjs`'s `join-date-painted` rule are the gates
-     that keep this page date-free. */}
-  <Footer />
+  {/* Round 9 §4: this route DOES paint a calendar date now — the tonal band above, ruled onto
+     `check:dated-surfaces`' list — so the footer's date clause is painted with it, from the same call the
+     band's component makes (MS81 A13's rule, S212/D607; `check:freshness` holds the pair). What stays
+     true is the reason the clause exists: the date's provenance is the club's schedule, and the band says
+     so wherever the band paints one. */}
+  <Footer datesPainted={datesPainted} />
 </Layout>

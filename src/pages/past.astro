@@ -142,7 +142,7 @@ const olderText = win.hiddenCap > 0
               {/* Astro trims the whitespace between tags written on separate lines, so the dash is a literal
                 string: `</time>` and `—` on different lines rendered "Nov 25, 2026— Study session" @measured
                 2026-12-02 by reading dist/client/past/index.html. */}
-              <time class="tabular-nums" datetime={d}>{plainDate(d)}</time>{' — '}
+              <time class="tabular-nums lining-nums" datetime={d}>{plainDate(d)}</time>{' — '}
               {page ? (
                 <a
                   href={page}

@@ -27,10 +27,10 @@
           "note": "R4: a name is a label, not an explanation, so it stays in the answer block."
         },
         {
-          "needle": "we meet around a table in a coffee shop or a brewery",
+          "needle": "matheapolis meets around a table in a coffee shop or a brewery",
           "about": "the club and its next meeting",
           "source": "HeroSection.astro, lede",
-          "note": "R9/D357 put this sentence above the meeting block so the page says what it is before it says come."
+          "note": "R9/D357 put this sentence above the meeting block so the page says what it is before it says come. S221/D621 (2026-12-09) re-spoke the subject — \"Matheapolis meets\" — so the name stays in check:naming's opening window with the wordmark out of the h1."
         },
         {
           "needle": "minneapolis math club",
@@ -298,6 +298,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -328,6 +334,38 @@
           "about": "the chat",
           "source": "HorizonBand empty state",
           "note": "Record 0024 found the empty-state defects in this band; the sentence is the designed empty state, not a hole."
+        }
+      ]
+    },
+    {
+      "page": "/chat",
+      "tag": "div",
+      "attrs": [
+        [
+          "data-surface",
+          "next-meeting-band"
+        ]
+      ],
+      "region": "next meeting band",
+      "subject": "the next meeting",
+      "rows": [
+        {
+          "needle": "central",
+          "about": "the next meeting",
+          "source": "NextMeetingBand.astro date line: formatDate() + timeSpan() + zoneWord(), the hero card's own words (round 9 §4, composition brief 2026-12-09)",
+          "note": "Round 9 §4: the tonal mass carries the next date, the venue and one accent-on-ink control. The date line's needle is the zone word, the same anchor the hero card's date row carries, because every other byte of the line is calendar-generated and a typed date goes stale with the harvest (the hero card's precedent, MS47 ask 1 / S125 / D508)."
+        },
+        {
+          "handle": "data-venue-name",
+          "about": "the next meeting",
+          "source": "meeting.venueName over data/events.json, through the hero's own headlineMeeting() call (round 9 §4)",
+          "note": "Anchored by the HANDLE, as the hero card's venue rows are: the band names whatever place the next date holds on the day the page is built, and a typed venue name rots with the harvest (MS77, S193, D588)."
+        },
+        {
+          "needle": "see the dates",
+          "about": "the next meeting",
+          "source": "the band's one accent-on-ink control, NextMeetingBand's default label (round 9 §4)",
+          "note": "The label is a prop so /join can carry different words; if this route's prop changes, this row goes stale and is the record's cue to follow."
         }
       ]
     },
@@ -398,6 +436,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -615,6 +659,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -631,7 +681,7 @@
       "subject": "the ways in",
       "rows": [
         {
-          "needle": "three ways in, and you only need one to start",
+          "needle": "three ways in: come to a meeting, read the chat, or follow the club's feeds",
           "about": "the ways in",
           "source": "pages/join.astro lede"
         },
@@ -644,6 +694,38 @@
           "needle": "usually three to seven people at a table",
           "about": "the ways in",
           "source": "src/content.json turnout"
+        }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "div",
+      "attrs": [
+        [
+          "data-surface",
+          "next-meeting-band"
+        ]
+      ],
+      "region": "next meeting band",
+      "subject": "the next meeting",
+      "rows": [
+        {
+          "needle": "central",
+          "about": "the next meeting",
+          "source": "NextMeetingBand.astro date line: formatDate() + timeSpan() + zoneWord(), the hero card's own words (round 9 §4, composition brief 2026-12-09)",
+          "note": "Round 9 §4: the tonal mass carries the next date, the venue and one accent-on-ink control. The date line's needle is the zone word, the same anchor the hero card's date row carries, because every other byte of the line is calendar-generated (the hero card's precedent, MS47 ask 1 / S125 / D508)."
+        },
+        {
+          "handle": "data-venue-name",
+          "about": "the next meeting",
+          "source": "meeting.venueName over data/events.json, through the hero's own headlineMeeting() call (round 9 §4)",
+          "note": "Anchored by the HANDLE, as the hero card's venue rows are: a typed venue name rots with the harvest (MS77, S193, D588)."
+        },
+        {
+          "needle": "all the dates",
+          "about": "the next meeting",
+          "source": "the band's one accent-on-ink control; /join passes label=\"all the dates\" because the page already carries the S214 'see the dates' pointer in 'What we do' (D273's near-duplicate rule; the pointer moved with the dissolved 'Your first one' section in round 9 §6, D614)",
+          "note": "The label is a prop; if it changes, this row goes stale and is the record's cue to follow."
         }
       ]
     },
@@ -673,112 +755,70 @@
           "needle": "the dates page names the next one",
           "about": "how a meeting works",
           "source": "pages/join.astro"
-        }
-      ]
-    },
-    {
-      "page": "/join",
-      "tag": "section",
-      "attrs": [
-        [
-          "aria-labelledby",
-          "join-rsvp"
-        ]
-      ],
-      "region": "Signing up",
-      "subject": "signing up for a date",
-      "rows": [
-        {
-          "needle": "pick a date that works and sign up for that one",
-          "about": "signing up for a date",
-          "source": "pages/join.astro"
         },
-        {
-          "needle": "the dates page lists each date and whatever the club has posted",
-          "about": "signing up for a date",
-          "source": "pages/join.astro"
-        }
-      ]
-    },
-    {
-      "page": "/join",
-      "tag": "section",
-      "attrs": [
-        [
-          "aria-labelledby",
-          "join-chat"
-        ]
-      ],
-      "region": "The chat",
-      "subject": "the chat",
-      "rows": [
-        {
-          "needle": "the conversation, on an ordinary day, in the club’s own discord server",
-          "about": "the chat",
-          "source": "lib/rsvp.mjs"
-        }
-      ]
-    },
-    {
-      "page": "/join",
-      "tag": "section",
-      "attrs": [
-        [
-          "aria-labelledby",
-          "join-social"
-        ]
-      ],
-      "region": "The feeds",
-      "subject": "the club's feeds",
-      "rows": [
-        {
-          "needle": "meetup is where the club announces dates and keeps its rsvp list; facebook is the club’s public group",
-          "about": "the club's feeds",
-          "source": "lib/rsvp.mjs"
-        },
-        {
-          "needle": "where the club announces dates, and keeps the rsvp list",
-          "about": "the club's feeds",
-          "source": "SignUpLinksCluster"
-        },
-        {
-          "needle": "the club's own public facebook group",
-          "about": "the club's feeds",
-          "source": "SignUpLinksCluster"
-        }
-      ]
-    },
-    {
-      "page": "/join",
-      "tag": "section",
-      "attrs": [
-        [
-          "aria-labelledby",
-          "first-meeting"
-        ]
-      ],
-      "region": "Your first meeting",
-      "subject": "how a meeting works",
-      "rows": [
         {
           "needle": "walk in, find a table, buy a coffee if you want one",
           "about": "how a meeting works",
-          "source": "pages/join.astro"
+          "source": "pages/join.astro — the first-ten-minutes rules, moved from the dissolved 'Your first meeting' section in round 9 §6 (D614); the same sentences round 6 wrote (D392, D388)"
         },
         {
           "needle": "nothing is expected of you. people work on what they brought",
           "about": "how a meeting works",
-          "source": "pages/join.astro"
-        },
-        {
-          "needle": "want to ask something before you turn up",
-          "about": "how a meeting works",
-          "source": "pages/join.astro"
+          "source": "pages/join.astro — the uneven-bars reassurance (D432), moved with the first-ten-minutes rules (D614)"
         },
         {
           "needle": "when you're ready to come, see the dates",
           "about": "how a meeting works",
-          "source": "pages/join.astro"
+          "source": "pages/join.astro — the S214/D610 'see the dates' pointer, moved with the rules it closed (D614)"
+        }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "section",
+      "attrs": [
+        [
+          "aria-labelledby",
+          "join-ways"
+        ]
+      ],
+      "region": "Three ways in",
+      "subject": "the ways in",
+      "rows": [
+        {
+          "needle": "pick a date that works and sign up for that one",
+          "about": "the ways in",
+          "source": "lib/rsvp.mjs JOIN_KIND_COPY.rsvp.line — the rsvp door card's own line; moved out of the dissolved 'Signing up' section in round 9 §6 (D614)"
+        },
+        {
+          "needle": "the dates page lists each date and whatever the club has posted",
+          "about": "the ways in",
+          "source": "lib/rsvp.mjs joinChannels() gives clause (the rsvp kind's Meetup row); moved with 'Signing up' (D614)"
+        },
+        {
+          "needle": "the conversation, on an ordinary day, in the club’s own discord server",
+          "about": "the ways in",
+          "source": "lib/rsvp.mjs JOIN_KIND_COPY.chat.line — the chat door card's own line; moved out of the dissolved 'The chat' section (D614)"
+        },
+        {
+          "needle": "meetup is where the club announces dates and keeps its rsvp list; facebook is the club’s public group",
+          "about": "the ways in",
+          "source": "lib/rsvp.mjs JOIN_KIND_COPY.social.line — the feeds door card's own line; moved out of the dissolved 'The feeds' section (D614)"
+        },
+        {
+          "needle": "where the club announces dates, and keeps the rsvp list",
+          "about": "the ways in",
+          "source": "lib/rsvp.mjs joinChannels() gives clause (the Meetup group row); moved with 'The feeds' (D614)"
+        },
+        {
+          "needle": "the club's own public facebook group",
+          "about": "the ways in",
+          "source": "lib/rsvp.mjs joinChannels() gives clause (the Facebook group row); moved with 'The feeds' (D614)"
+        },
+        {
+          "needle": "want to ask something before you turn up",
+          "about": "the ways in",
+          "source": "pages/join.astro — the ask-before-you-come paragraph, the chat door's answer to 'what if I have a question first' (D432 travels with it); moved out of the dissolved 'Your first meeting' section (D614)"
         }
       ]
     },
@@ -830,6 +870,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -916,6 +962,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -991,6 +1043,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },

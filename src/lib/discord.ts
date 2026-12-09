@@ -68,11 +68,15 @@ export const summaryWindow = (from: Date, to: Date): string => {
   const a = day.format(from);
   const b = day.format(to);
   const month = a.slice(0, a.indexOf(' '));
-  const right = year.format(from) !== year.format(to)
-    ? `${b} ${year.format(to)}`
-    : b.startsWith(`${month} `)
-      ? b.slice(month.length + 1)
-      : b;
+  // One decision per line, not a nested ternary (the pi-lens `nested-ternary` finding on this function,
+  // cleared 2026-12-09): the year prints when the window crosses one, and within one month the left
+  // end's month name is dropped from the right end. Same behaviour, three flat branches.
+  let right = b;
+  if (year.format(from) !== year.format(to)) {
+    right = `${b} ${year.format(to)}`;
+  } else if (b.startsWith(`${month} `)) {
+    right = b.slice(month.length + 1);
+  }
   return `${a} \u2013 ${right}`;
 };
 
@@ -104,7 +108,7 @@ const fromWire = (data: CachedDataWire): CachedData => ({
   lastUpdated: new Date(data.lastUpdated),
 });
 
-const ageOf = (data: CachedData) => new Date().getTime() - data.lastUpdated.getTime();
+const ageOf = (data: CachedData) => Date.now() - data.lastUpdated.getTime();
 
 // The Cloudflare `Env` type (bindings generated into worker-configuration.d.ts by
 // `wrangler types`, secrets/vars declared in src/env.d.ts) is passed in explicitly so
@@ -204,13 +208,15 @@ export async function getDiscordSummary(env: DiscordEnv): Promise<CachedData> {
   }
   const cacheKey = `${CACHE_KEY_PREFIX}:${DISCORD_GUILD_ID}`;
 
-  if (!env.SUMMARY_CACHE) {
-    console.warn('SUMMARY_CACHE KV binding is not configured; summaries are cached per isolate only.');
-  } else {
+  // The positive branch first (the lint runner's `invert-blocks` finding on this test, cleared
+  // 2026-12-09): a configured binding reads the shared cache, an absent one says so once.
+  if (env.SUMMARY_CACHE) {
     const shared = await readSharedCache(env, cacheKey);
     if (shared && ageOf(shared) < KV_CACHE_TTL_SECONDS * 1000) {
       return shared;
     }
+  } else {
+    console.warn('SUMMARY_CACHE KV binding is not configured; summaries are cached per isolate only.');
   }
 
   assertCredentials(env);
