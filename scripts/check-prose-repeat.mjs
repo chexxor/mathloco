@@ -192,11 +192,14 @@ function plantPages(name, target, fn) {
   return out;
 }
 
-/** The how-it-works paragraph, taken from the page that ships it, and put back on the page that lost it. */
+/** The how-it-works paragraph, taken from the page that ships it, and put back on the page that lost it.
+ *  Round 9 §6 (composition brief 2026-12-09) re-drew the card as a particulars list, so the container is a
+ *  `<dl>` with hanging-label grids inside it — the card is read whole, to its own `</dl>`, because a
+ *  non-greedy read to the first `</div>` would stop inside the first label row. */
 const howItWorksCard = (() => {
   const home = pageFile('/', DIST);
   if (!home) throw new Error('the built home page is not on disk (D265)');
-  const m = /<div class="mt-2 space-y-3[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(readFileSync(home, 'utf8'));
+  const m = /<dl class="mt-2 space-y-3[^"]*"[^>]*>([\s\S]*?)<\/dl>/.exec(readFileSync(home, 'utf8'));
   if (!m) throw new Error('the how-it-works paragraph is not in the built / (D265)');
   return m[0];
 })();

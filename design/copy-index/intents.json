@@ -983,6 +983,14 @@
       "fragments": [
         "today's meeting"
       ],
+      "alsoOn": [
+        {
+          "page": "/",
+          "why": "MS77 (S193, D588): I62's own note names the hero card's title as half of the one decision - on the meeting's own day the hero on `/` reads `Today's meeting` and the moment the hour has passed it names the next date instead. On every other day it reads `Next meeting` and carries none of this idea, which is why the needles were regenerated in a non-meeting state and matched nothing here until the meeting day arrived",
+          "ruling": "D588",
+          "state": "only on the meeting's own day; on every other day the hero reads 'Next meeting'"
+        }
+      ],
       "ruling": "D588",
       "note": "MS77 (S193, D588): the word in front of the hour and the hero card's title are one decision, not two decorations - a card that prints '12:00 pm - 1:00 pm' under the heading 'Next meeting' four hours after the meeting ended states a fact the artifact contradicts. The needles are SHAPES, like I56's: norm() folds 'today' to <age> (design/copy-reading.mjs), so the row survives the harvest that moves the date. They match nothing in an artifact rendered on a non-meeting day, which is the state this file was regenerated in, so the evidence is a pinned render: `node scripts/render-snapshot.mjs --at 2026-12-05T17:00:00Z` prints 'Today, Saturday, Dec 5 at' / 'Today, 12:00 pm – 1:00 pm Central' and titles the hero 'Today's meeting', while `--at 2026-12-05T19:00:00Z` prints 'Earlier today, ...' on the Dec 5 row and 'Next meeting' on the Dec 9 hero @measured 2026-12-06 (Linux native, Node 24.22.1) by that command; `scripts/check-dated-surfaces.mjs`'s relative-word rules are the live detector, keyed on the render clock the snapshot records."
     },

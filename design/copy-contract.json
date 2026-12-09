@@ -109,9 +109,9 @@
         {
           "section": "What we do",
           "audience": "first-visitor",
-          "goal": "they can tell which kind of gathering is the one they want, and what a person brings into a study session. The word 'room' is gone from this goal on the operator's ruling of 2026-11-19 - 'The focus is the social group, rather than the room' (**D451**); the section asks a reader to choose a kind of gathering, never a room",
+          "goal": "they can tell which kind of gathering is the one they want, and what a person brings into a study session. The word 'room' is gone from this goal on the operator's ruling of 2026-11-19 - 'The focus is the social group, rather than the room' (**D451**); the section asks a reader to choose a kind of gathering, never a room. Round 9 §6 (**D614**, 2026-12-09) dissolved the 'Your first one' section into this cluster and the doors cluster: this section now also carries the room rules the dissolved section owned ('Walk in, find a table...', 'Nothing is expected of you...') and the pointer to when ('When you're ready to come, see the dates.', S214/**D610**), so the goal covers both what a person brings and where the next date is found",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal extended by the round-9 composition brief §6 of 2026-12-09 (**D614**), which moved the 'Your first one' sentences here; the pointer's own ruling stays S214/**D610**"
         },
         {
           "section": "Come to a meeting",
@@ -135,11 +135,11 @@
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         },
         {
-          "section": "Your first one",
+          "section": "Three ways in",
           "audience": "first-visitor",
-          "goal": "they can walk into a meeting with nothing prepared, they know where to ask if they are unsure, and they know where to see when the next one is (the pointer added 2026-12-08 on the operator's ruling S214/D610, Q016 item 3 option (c): the section was the one on /join with no route to when)",
+          "goal": "they can pick one of the club's three doors - come to a meeting, talk with us now, follow the club - and take the first step through it. The cluster is the round-9 brief's own composition (§6, **D614**, 2026-12-09): 'two clusters, not five' and 'the three doors as three equal cards'. The doors are the resolver's own kinds (`CHANNEL_KINDS`, D304), in ascending-commitment order, and the ask-before-you-come paragraph is the chat door's answer to 'what if I have a question first' (D432 travels with it)",
           "style": "invitation",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal extended by the operator's approval of 2026-12-08 (S214); the pointer's frame words are a delegate draft, replaceable in one line (D247, D461), and its label is the ratified dates-page CTA label"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); section created by the round-9 composition brief §6 of 2026-12-09 (**D614**) - the operator's instruction that restructured /join into two clusters; style a delegate draft on the same day, in the invitation register the door rows already carried"
         }
       ]
     },

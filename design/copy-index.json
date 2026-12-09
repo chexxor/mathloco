@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-08",
+ "measuredAt": "2026-12-09",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -27,13 +27,13 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 48,
-  "claimed": 48,
+  "bodySentences": 46,
+  "claimed": 46,
   "intents": 64,
   "shipped": 60,
   "drafted": 0,
   "missing": 4,
-  "duplicateIntentIds": 12,
+  "duplicateIntentIds": 10,
   "sentencesOnWrongPage": 0,
   "labelLines": 15,
   "labelLinesUnclaimed": 0,
@@ -102,7 +102,7 @@
      {
       "surface": "next-meeting",
       "kind": "time",
-      "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+      "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
       "claimed": true
      },
      {
@@ -114,7 +114,7 @@
      {
       "surface": "row",
       "kind": "time",
-      "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+      "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
       "claimed": true
      },
      {
@@ -232,7 +232,7 @@
     "surface": "next-meeting",
     "family": "date",
     "kind": "time",
-    "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+    "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market",
     "timeIso": "2026-12-09"
@@ -269,7 +269,7 @@
     "surface": "row",
     "family": "date",
     "kind": "time",
-    "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+    "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market",
     "timeIso": "2026-12-09"
@@ -716,7 +716,7 @@
     },
     {
      "page": "/join",
-     "section": "Your first one",
+     "section": "What we do",
      "text": "Walk in, find a table, buy a coffee if you want one — that is the rent."
     }
    ],
@@ -752,7 +752,7 @@
     },
     {
      "page": "/join",
-     "section": "Join the club",
+     "section": "What we do",
      "text": "It's nice to buy a drink or a snack for yourself at the venue."
     }
    ],
@@ -795,7 +795,7 @@
     },
     {
      "page": "/join",
-     "section": "Join the club",
+     "section": "What we do",
      "text": "No membership needed — you just come; an RSVP with your name is all the club asks."
     }
    ],
@@ -942,7 +942,7 @@
     },
     {
      "page": "/join",
-     "section": "Join the club",
+     "section": "What we do",
      "text": "Usually three to seven people at a table."
     }
    ],
@@ -1028,11 +1028,6 @@
    "painted": [],
    "evidence": [
     {
-     "page": "/dates",
-     "section": "Social",
-     "text": "A social is an afternoon around a table, nothing to prepare."
-    },
-    {
      "page": "/join",
      "section": "What we do",
      "text": "A social: an afternoon around a table at a bakery or a coffee shop, with no agenda to prepare for."
@@ -1040,7 +1035,6 @@
    ],
    "fragmentsFound": [],
    "on": [
-    "/dates",
     "/join"
    ],
    "undeclared": []
@@ -1061,11 +1055,6 @@
    "painted": [],
    "evidence": [
     {
-     "page": "/dates",
-     "section": "Social",
-     "text": "A study session is an evening working side by side."
-    },
-    {
      "page": "/join",
      "section": "What we do",
      "text": "A study session: an evening working side by side on whatever each person is learning, with help when someone asks for it."
@@ -1073,7 +1062,6 @@
    ],
    "fragmentsFound": [],
    "on": [
-    "/dates",
     "/join"
    ],
    "undeclared": []
@@ -1304,7 +1292,7 @@
     },
     {
      "page": "/join",
-     "section": "Your first one",
+     "section": "What we do",
      "text": "People work on what they brought, and nobody sets an agenda."
     }
    ],
@@ -1450,7 +1438,7 @@
    "evidence": [
     {
      "page": "/join",
-     "section": "Your first one",
+     "section": "What we do",
      "text": "Nothing is expected of you."
     }
    ],
@@ -1476,7 +1464,7 @@
    "evidence": [
     {
      "page": "/join",
-     "section": "Your first one",
+     "section": "Follow the club",
      "text": "Want to ask something before you turn up?"
     }
    ],
@@ -1556,7 +1544,7 @@
      "family": "date",
      "surface": "next-meeting",
      "kind": "time",
-     "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
+     "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central"
     },
     {
      "family": "date",
@@ -1568,7 +1556,7 @@
      "family": "date",
      "surface": "row",
      "kind": "time",
-     "text": "Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
+     "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central"
     },
     {
      "family": "date",
@@ -2548,10 +2536,14 @@
     {
      "id": "I62",
      "fragment": "today's meeting",
-     "on": []
+     "on": [
+      "/"
+     ]
     }
    ],
-   "on": [],
+   "on": [
+    "/"
+   ],
    "undeclared": []
   },
   {

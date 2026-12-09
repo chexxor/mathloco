@@ -84,8 +84,12 @@ const TOPIC_GLOSS_SEPARATOR = ' — ';
 const { groups, ungrouped } = threadGroups(archive, grouping);
 ---
 
+{/* Round 9 §2 (composition brief 2026-12-09): the section break is a macro step — `check:macro-space`
+    (G2) reads the breaks off the painted page and requires {96, 128, 160} at >= 3x the within-section
+    rhythm. Round 9 §6 gives this section its composition: the groups stand as three columns, the counts
+    at display-2, the group names in micro caps over a rule. */}
 {topics.length > 0 && (
-  <section class="mt-16 max-w-measure" id="threads" aria-labelledby="threads-heading">
+  <section class="mt-(--space-section) max-w-measure" id="threads" aria-labelledby="threads-heading">
     <h2 id="threads-heading" class="text-heading font-bold text-ink mb-4">What the club is pulling on</h2>
     {/* The count line is the list's own length, never a typed number (census row C5, `generated:` — the artifact
         composes the sentence, so no copy slot can be edited to disagree with the data under it). The sentence
@@ -110,18 +114,36 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
         author's gloss after it, and an archive entry had none. MS63 changed that (**S147**, **D539**): the gloss is
         the line the operator signed in `data/discord-threads.json`, not an agent's aside beside a reviewed title,
         and copy-index row I48 fails the build if a painted gloss drifts from the table that signature lives in. */}
+    {/* Round 9 §6 (composition brief 2026-12-09): "/chat — three columns, counts at display-2, group names
+        micro caps with a rule." The record owns the groups (D465: `thread-groups.mjs` derives them, and
+        `check:thread-groups` fails a row painted outside one), so three columns is what the record's own
+        shape gives at 1240 — one group per column, stacked below `md` where the columns have no room. The
+        handles (`data-thread-group`, `data-thread-heading`, `data-thread-count-label`) are part of the
+        interface the gates read (D173) and move with the markup, not out of it. */}
+    {/* The wrapper is the bare `<div data-thread-groups>` the gate looks for byte for byte (D173: a handle
+        is part of the interface); the grid is the div inside it. */}
     <div data-thread-groups>
+    <div class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
       {groups.map((g) => (
-        <div class="mt-8" data-thread-group={g.slug} data-thread-count={g.topics.length} aria-labelledby={`thread-group-${g.slug}`}>
+        <div data-thread-group={g.slug} data-thread-count={g.topics.length} aria-labelledby={`thread-group-${g.slug}`}>
           {/* h3, not h2: this section's heading is the h2 above, and `check:outline` refuses a ladder that skips a
              level, so a group head sits one step under it. The count sits OUTSIDE the heading for the same reason
              MS53's series counts do (S133): a heading whose text carries a number is a section name that changes
-             whenever the archive does, and `design/copy-contract.json` keys its row on heading text. */}
-          <div class="flex flex-wrap items-baseline gap-4 mb-2">
-            <h3 id={`thread-group-${g.slug}`} class="text-lede font-bold text-ink" data-thread-heading={g.name}>
+             whenever the archive does, and `design/copy-contract.json` keys its row on heading text.
+             Round 9 §6 moves both registers: the name is micro caps over a rule (the column's opening line),
+             and the count is the column's display numeral — display-2, the step the brief names for it. */}
+          {/* The rule is a BOTTOM INSET HAIRLINE, not a border: the ratified keyline grammar (DESIGN.md
+              "Elevation", check:render's keyline rule) draws every boundary as a 1px inset shadow because a
+              border costs 2px and reads as a box edge. §6 asks for a rule under the name, so the shadow is
+              the one edge (`inset-shadow-rule-b`, round 9 §6) and the box stays open. */}
+          <div class="mb-3 pb-2 inset-shadow-rule-b">
+            {/* The numeral is the column's display step (§6); the word stays beside it at the label step,
+                because a bare number is what `check:stray-number` (S216, D612) fails — the operator saw it
+                on /dates on 2026-12-08. The words say what the number counts. */}
+            <p class="text-display-2 font-extrabold text-ink tabular-nums lining-nums" data-thread-count-label>{g.topics.length}<span class="text-label font-semibold text-ink-3 ml-2 align-baseline">{g.topics.length === 1 ? 'thread' : 'threads'}</span></p>
+            <h3 id={`thread-group-${g.slug}`} class="text-micro uppercase tracking-widest text-ink-3 font-semibold mt-1" data-thread-heading={g.name}>
               {g.name}
             </h3>
-            <span class="text-label text-ink-3 tabular-nums lining-nums" data-thread-count-label>{g.topics.length} {g.topics.length === 1 ? 'thread' : 'threads'}</span>
           </div>
           {/* MS63 (**S147**, **D539**): every signed topic carries the one-line gloss the operator accepted on
               2026-12-01, printed under the title in the label register. Round 4's reader run asked 31 "what does
@@ -133,7 +155,9 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
               drifts from the signed table is a red gate rather than a quiet edit.
               `data-topic-gloss` is the handle the probes measure, not decoration: a rule about gloss copy needs a
               node the gate can find (D173), and the price is measured on rows that carry it. */}
-          <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
+          {/* One column inside each group column: round 9 §6's three columns ARE the group columns, so the
+              topics inside one group stack (a 563px measure split three ways has no second column to give). */}
+          <ul class="grid grid-cols-1 gap-x-8">
             {g.topics.map((t) => (
               <li class="py-2 text-body leading-prose font-body text-ink" data-topic-row>
                 {t.topic}
@@ -146,8 +170,8 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
       {/* The honest fallback, and it is a red flag rather than a fix: a signed topic the record has not placed is
           still printed, and `check:thread-groups` reports `topic-without-bucket` on the ship step. */}
       {ungrouped.length > 0 && (
-        <div class="mt-8" data-thread-group="ungrouped" data-thread-count={ungrouped.length}>
-          <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
+        <div data-thread-group="ungrouped" data-thread-count={ungrouped.length}>
+          <ul class="grid grid-cols-1 gap-x-8">
             {ungrouped.map((t) => (
               <li class="py-2 text-body leading-prose font-body text-ink" data-topic-row>
                 {t.topic}
@@ -157,6 +181,7 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
           </ul>
         </div>
       )}
+    </div>
     </div>
     <ThreadFigure />
   </section>

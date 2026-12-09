@@ -163,13 +163,23 @@ function build(input) {
     if (!re) return 0;
     return stripped.reduce((n, [, text]) => n + (text.match(re)?.length ?? 0), 0);
   };
+  /** Round 9 §2 (composition brief 2026-12-09): the macro tokens (`--space-section` and friends) have no
+   *  class Tailwind DERIVES — they are written in arbitrary-value form, `mt-(--space-section)` or
+   *  `mt-[var(--space-section)]`, which `check:scale` whitelists by NAME. For a token with no derivable
+   *  class those two forms are the write, and a comment naming them is still not one (prose is stripped
+   *  first, so the comment-only verdict keeps its meaning for these tokens too). */
+  const arbitraryRe = (name, global) =>
+    new RegExp(`(?:-\\(--${rx(name)}\\)|\\[var\\(--${rx(name)}\\)\\])`, global ? 'g' : undefined);
+  const arbitraryCount = (name) => stripped.reduce((n, [, text]) => n + (text.match(arbitraryRe(name, true))?.length ?? 0), 0);
   const sheetRead = (name) => sheetText.includes(`var(--${name})`);
   const companionBase = (name) => name.endsWith('--line-height') ? name.slice(0, -'--line-height'.length) : null;
-  /** Built pages that carry a class for this token — the artifact's own proof that it travels. */
+  /** Built pages that carry a class for this token — the artifact's own proof that it travels. A token with
+   *  no derivable class (the macro three) travels by its arbitrary-value form instead. */
   const artifactPaint = (name) => {
     const re = classRe(name, true);
-    if (!re) return [];
-    return pageClasses.filter(([, cls]) => cls.some((t) => re.test(t))).map(([f]) => f);
+    return pageClasses
+      .filter(([, cls]) => cls.some((t) => (re && re.test(t)) || arbitraryRe(name, true).test(t)))
+      .map(([f]) => f);
   };
   /** Where a token's class name, or the token itself, appears in src/ INCLUDING comments and prose — the
    *  pair with writeFiles is what makes "named in prose, painted nowhere" a fact rather than a guess. */
@@ -185,10 +195,11 @@ function build(input) {
   for (const n of names) {
     const base = companionBase(n);
     if (base && !names.includes(base)) { state.set(n, 'companion-orphan'); continue; }
-    const writes = writeCount(n) + (base ? writeCount(base) : 0);
+    const writes = writeCount(n) + (base ? writeCount(base) : 0) + arbitraryCount(n) + (base ? arbitraryCount(base) : 0);
     if (allow.has(n)) state.set(n, 'reserved');
     else if (writes) state.set(n, 'written');
     else if (mentionFiles(n).length) state.set(n, 'comment-only');
+    // (arbitrary-form writes are counted above, so a macro token named only in prose still lands here)
     else if (sheetRead(n) || (base && sheetRead(base))) state.set(n, 'emitted');
     else state.set(n, 'orphan');
   }
@@ -390,6 +401,16 @@ const runSelftest = () => {
       input: fixture({ theme: FIXTURE_THEME.replace('  --spacing: 0.25rem;', '  --spacing: 0.25rem;\n  --color-orphan-test: oklch(50% 0.1 200);') }) },
     { name: 'the calendar hue written only inside a comment: the token reads as used, nothing paints it', want: ['used-in-comment-only'],
       input: commentOut('src/components/Schedule.astro', "text-path-calendar") },
+    { name: 'a macro token written only in arbitrary-value form is a write, not comment-only (round 9 §2)', want: [],
+      input: fixture({
+        theme: FIXTURE_THEME.replace('  --spacing: 0.25rem;', '  --spacing: 0.25rem;\n  --space-fixture: 96px;'),
+        src: FIXTURE_SRC.map(([f, t]) => [f, f === 'src/components/Schedule.astro' ? `${t}\n<section class="mt-(--space-fixture)">break</section>` : t]),
+      }) },
+    { name: 'a macro token named only inside a comment is still comment-only: the arbitrary form is a class write, prose is not', want: ['used-in-comment-only'],
+      input: fixture({
+        theme: FIXTURE_THEME.replace('  --spacing: 0.25rem;', '  --spacing: 0.25rem;\n  --space-fixture: 96px;'),
+        src: FIXTURE_SRC.map(([f, t]) => [f, f === 'src/components/Schedule.astro' ? `${t} {/* the break reads mt-(--space-fixture) in prose here */}` : t]),
+      }) },
     { name: 'the numeric ladder written only in a comment, and the sheet no longer reads --spacing', want: ['used-in-comment-only'],
       input: (() => {
         const src = FIXTURE_SRC.map(([f, t]) => [f, f === 'src/components/Navigation.astro'

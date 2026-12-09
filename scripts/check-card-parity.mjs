@@ -260,8 +260,13 @@ const VENUE_NAME_LIT = /<p\b[^>]*data-venue-name="[^"]*"[^>]*>[\s\S]*?<\/p>/.exe
 const VENUE_ADDRESS_ATTR = /data-venue-address="[^"]*"/.exec(heroSub)?.[0] ?? '';
 const HERO_WEEKDAY_LIT = /<div[^>]*data-event-rail[^>]*>.*?<p class="text-label text-ink-3">([A-Za-z]{1,3})<\/p>/.exec(heroSub)?.[0] ?? '';
 const HERO_DATE = /data-surface="next-meeting"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/.exec(shipped)?.[1] ?? '';
-const HERO_LABEL = /<h2[^>]*data-row-label="([^"]*)"/.exec(heroSub)?.[1] ?? '';
-for (const [name, lit] of [['the hour sentence', HERO_HOUR], ['the venue-name line', VENUE_NAME_LIT], ['the venue-address handle', VENUE_ADDRESS_ATTR], ['the leaf weekday line', HERO_WEEKDAY_LIT], ['the card date handle', ` data-date="${HERO_DATE}"`], ['the card heading', `>${HERO_LABEL}</h2>`]]) {
+/* MS77's meeting day exposed the hole in the attribute-derived literal: `data-row-label` keeps "Today's
+   meeting" unescaped while Astro writes the TEXT as "Today&#39;s meeting", so `>${HERO_LABEL}</h2>` matched
+   nothing on the meeting's own day and the D265 guard fired on a literal that was never wrong - it was
+   reconstructed from the wrong half. The literal is now the painted element itself, still read off the
+   artifact, so a markup change still shows up as "the literal is not in the page" (D265). */
+const HERO_HEADING_LIT = /<h2[^>]*data-row-label="[^"]*"[^>]*>[^<]*<\/h2>/.exec(heroSub)?.[0] ?? '';
+for (const [name, lit] of [['the hour sentence', HERO_HOUR], ['the venue-name line', VENUE_NAME_LIT], ['the venue-address handle', VENUE_ADDRESS_ATTR], ['the leaf weekday line', HERO_WEEKDAY_LIT], ['the card date handle', ` data-date="${HERO_DATE}"`], ['the card heading', HERO_HEADING_LIT]]) {
   if (!lit || !shipped.includes(lit)) {
     console.error(`check:card-parity:selftest: ${name} this selftest edits is not in dist/client/index.html - re-read EventCard.astro rather than trusting this literal (D265: a silent planting is a rule that stopped being tested).`);
     process.exit(1);
@@ -305,7 +310,7 @@ const CASES = [
   // hero that moved to another date still has a planting to edit (D265) @measured 2026-12-06.
   ['leaf-weekday-wrong', (h) => inHero(h, (s) => s.replace(HERO_WEEKDAY_LIT, HERO_WEEKDAY_LIT.replace(/>([A-Za-z]{1,3})<\/p>$/, '>Sun</p>')))],
   // The date written as prose only, with no handle: the comparison cannot run, so the rule must say so.
-  ['card-date-unhandled', (h) => inHero(h, (s) => s.replace(` data-date="${HERO_DATE}"`, '').replace(`<time datetime="${HERO_DATE}">`, '<time>').replace(`>${HERO_LABEL}</h2>`, `>${HERO_LABEL}: ${HERO_DATE}</h2>`))],
+  ['card-date-unhandled', (h) => inHero(h, (s) => s.replace(` data-date="${HERO_DATE}"`, '').replace(`<time datetime="${HERO_DATE}">`, '<time>').replace(HERO_HEADING_LIT, HERO_HEADING_LIT.replace('</h2>', `: ${HERO_DATE}</h2>`)))],
   // An empty calendar state is not a parity surface: a card that prints no date must not fire.
   ['no-date-clean', (h) => inHero(h, () => '<div data-event-card class="max-w-measure"><p>Nothing scheduled yet.</p></div>')],
   // The same date printed twice on one page, with the same facts, is a duplicate the census reads - not a failure.

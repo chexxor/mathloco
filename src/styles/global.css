@@ -173,6 +173,12 @@ button:focus-visible {
      control-height arithmetic (D98). `rule` is the only boundary on paper and on the band; `accent`
      is the caution variant of a notice (D102) — the system has NO signal hue. ---- */
   --inset-shadow-rule: inset 0 0 0 1px var(--color-rule);
+  /* Round 9 §6 (composition brief 2026-12-09): "/chat — group names micro caps with a rule." A column's
+     opening rule is a BOTTOM EDGE, not a ring: the hairline mechanism is the same (1px of `rule`, an inset
+     shadow, never a border — check:render's keyline rule refuses a border at this contrast), but a full ring
+     around a heading would draw a box where the brief asks for a line. The only surface is the thread
+     group head (ThreadArchive.astro); every other boundary stays `inset-shadow-rule`. */
+  --inset-shadow-rule-b: inset 0 -1px 0 0 var(--color-rule);
   --inset-shadow-accent: inset 0 0 0 1px var(--color-accent);
   --inset-shadow-path-calendar: inset 0 0 0 1px var(--color-path-calendar);
   --inset-shadow-path-meetup: inset 0 0 0 1px var(--color-path-meetup);
@@ -385,6 +391,13 @@ main > .bleed {
 .tonal-band .text-ink,
 .tonal-band .text-ink-2,
 .tonal-band .text-ink-3 {
+  color: var(--color-band-text);
+}
+/* Round 9 §6: the row's hanging labels ("When"/"Where", EventCard.astro) wear the kicker class, whose ink-3
+   is a class-free declaration the three utilities above cannot reach. On the band the label stands on the ink
+   ground, so it re-scopes to the band text like the ink family does — the label is part of the mass's words,
+   not a stamp on it (the leaf's own colours are restored below for exactly this distinction). */
+.tonal-band .kicker {
   color: var(--color-band-text);
 }
 .tonal-band [data-leaf] .text-ink {

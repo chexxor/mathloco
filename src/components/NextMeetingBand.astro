@@ -50,11 +50,14 @@ const meeting = headlineMeeting(upcoming(), todayIn(), clockNow());
 // TZID, read through the one function `check:time-zone` reads. `timeSpan()` answers "time not set"
 // for an unsettled row (D169/D172), and a band that guessed an hour would be a second calendar.
 const zone = meeting ? zoneWord(meeting) : '';
+// No `max-w-measure` on the band (round 9 §3/§7): it lives in `main`'s 563px prose column, which IS the
+// measure; on `/join` the 512px cap inside the column was a third inline-end edge next to the bleed
+// cluster's (check:axis G5 allows two). The band fills the column on both routes that carry it.
 ---
 
 {meeting && (
   <div
-    class="tonal-band rounded-card px-6 py-6 mt-8 max-w-measure"
+    class="tonal-band rounded-card px-6 py-6 mt-8"
     data-surface="next-meeting-band"
     data-date={meeting.date}
     data-venue-key={meeting.venueName ?? undefined}
@@ -85,7 +88,7 @@ const zone = meeting ? zoneWord(meeting) : '';
         D139's rule (no `data-control`), accented by round 9 §4's (the band carries one), and the
         registry's own words — `check:ext-links` does not govern an internal anchor, and the block
         the band declares is the words above it. */}
-    <p class="mt-4">
+    <p class="mt-4 text-label">
       <a
         href="/dates"
         data-cta="dates-page"

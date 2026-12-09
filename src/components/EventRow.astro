@@ -186,5 +186,5 @@ const ctaBlock = [...exits.map((e) => e.cta), item.geo ? 'venue-map' : null].fil
      could grow into a column with twelve gates green. It goes on the `<li>` and not on the card div for the
      same reason the other handles do: the surface owns the wrapper, and `check:card-parity` already reads
      `data-event-card` or `data-surface="row"` as the two names of one object. */}
-  <EventCard item={item} exits={exits} band={band} />
+  <EventCard item={item} exits={exits} band={band} dayClass="text-display-2" labels />
 </li>

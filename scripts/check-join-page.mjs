@@ -38,12 +38,15 @@ const CONFIG = argOne('--config', 'src/config.json');
 const DIST = DIST_ARG;
 
 /** A join row, with the five things a gate can compare to the resolver: its kind, its platform, its href, the
- *  text of its control, and the clause printed under it. The page emits one `<li>` per channel, an anchor and a
- *  `<p>` of `gives`; a non-greedy match to the first `</li>` is the whole row, so a row that grows a third
- *  element is still read (and a row whose clause the resolver does not have fails the text comparison loudly
- *  rather than silently). */
+ *  text of its control, and the clause printed under it. The page emits one `data-join-row` div per channel,
+ *  an anchor and a `<p>` of `gives` (round 9 §6 moved the rows out of `<ul>`/`<li>` into the three door cards,
+ *  because a single-item `<ul>` was the defect the composition brief names); a non-greedy match to the first
+ *  `</div>` is the whole row, so a row that grows a third element is still read (and a row whose clause the
+ *  resolver does not have fails the text comparison loudly rather than silently). The handle is part of the
+ *  interface (D173), so the row container moves with the composition and the gate reads the handle, not the
+ *  tag. */
 const ANCHOR_RE = /<a\b([^>]*\bdata-join-kind="([a-z]+)"[^>]*)>([\s\S]*?)<\/a>/;
-const ROW_RE = /<li\b[^>]*>([\s\S]*?)<\/li>/g;
+const ROW_RE = /<div\b[^>]*\bdata-join-row\b[^>]*>([\s\S]*?)<\/div>/g;
 const PARA_RE = /<p\b[^>]*>([\s\S]*?)<\/p>/g;
 const attr = (attrs, name) => new RegExp(`${name}="([^"]*)"`).exec(attrs)?.[1] ?? null;
 const text = (html) =>
@@ -122,9 +125,15 @@ export const paintedChannels = (html) => {
 };
 
 /** The headings the page paints for a kind. A group with no row must paint none, or the page promises a
- *  kind of joining the club does not have (D303). */
+ *  kind of joining the club does not have (D303). Round 9 §6 (composition brief 2026-12-09) moved the kind
+ *  headings from page sections (h2) to card heads (h3) inside the "Three ways in" cluster — the id `join-<kind>`
+ *  is the handle (D173), and a handle is read wherever the composition puts it, so the reader takes h2 or h3.
+ *  The id match is the resolver's own kind list, not any `join-<word>`: the cluster's heading carries an id
+ *  that is not a kind, and a gate that priced every `join-` id as a kind group would fail the composition
+ *  the brief asked for. An invented kind is still caught — by the rule above, which reads the headings the
+ *  resolver's list rejects, and by `join-channel-invented` on the rows. */
 export const paintedKindHeadings = (html) =>
-  [...html.matchAll(/<h2\b[^>]*\bid="join-([a-z]+)"/g)].map((m) => m[1]);
+  [...html.matchAll(new RegExp(`<h[23]\\b[^>]*\\bid="join-(${CHANNEL_KINDS.join('|')})"`, 'g'))].map((m) => m[1]);
 
 /**
  * The findings. `painted` and `headings` are what the artifact contains; the resolver and the config are
@@ -313,8 +322,11 @@ if (selftest) {
     console.log(`${ok ? 'ok   caught' : 'FAIL missed'}  ${c.name.padEnd(46)} ${got.join(',') || 'nothing'}${miss.length ? ` — missing: ${miss.join(',')}` : ''}${extra.length ? ` — unexpected: ${extra.join(',')}` : ''}`);
   }
   // The page's own painted bytes must be read by the same parser the selftest plants into: the fixture below
-  // is the shape `join.astro` emits (attributes in any order, an sr-only span inside the anchor).
-  const fixture = `<h2 id="join-social">Follow</h2><ul><li><a href="${urls.meetupGroup}" target="_blank" data-control="primary" data-join-kind="social" data-join-platform="Meetup">Join the Meetup group<span class="sr-only">, opens in a new tab</span></a><p class="mt-2">The club's member list.</p></li></ul>`;
+  // is the shape `join.astro` emits (attributes in any order, an sr-only span inside the anchor). Round 9 §6
+  // moved the rows to `data-join-row` divs and the kind headings to card h3s — the fixture is the shape the
+  // page emits NOW, because a fixture of the old shape would keep the parser honest about a page that no
+  // longer ships.
+  const fixture = `<h3 id="join-social">Follow</h3><div data-join-row><a href="${urls.meetupGroup}" target="_blank" data-control="primary" data-join-kind="social" data-join-platform="Meetup">Join the Meetup group<span class="sr-only">, opens in a new tab</span></a><p class="mt-2">The club's member list.</p></div>`;
   const parsed = paintedChannels(fixture);
   const parseOk = parsed.length === 1 && parsed[0].kind === 'social' && parsed[0].platform === 'Meetup' && parsed[0].text === 'Join the Meetup group, opens in a new tab' && parsed[0].gives === "The club's member list.";
   console.log(`${parseOk ? 'ok   parsed' : 'FAIL parsed'}  the parser reads what the page emits   ${JSON.stringify(parsed[0] ?? null)}`);

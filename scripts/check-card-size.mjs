@@ -246,7 +246,10 @@ const COPY_RE = /<div data-copy data-event-copy class="min-w-0 flex-1"/;
 // exists throws "changed nothing" instead of quietly testing nothing), so the shape is matched and the
 // words are read out of the artifact.
 const ADDRESS_RE = /<p class="[^"]*" data-venue-address="[^"]*">[^<]*<\/p>/;
-const STACK_RE = /class="rounded-card inset-shadow-rule[^"]*"/;
+// Both card variants, round 9 §4 on: the `/` hero has been the tonal-band card since 84ba31a, and a
+// planting anchored on the paper variant alone edits nothing on `/` (D265's class of defect - the anchor
+// silently gone, the case measuring the clean page and calling it a pass).
+const STACK_RE = /class="rounded-card (?:tonal-band|inset-shadow-rule)[^"]*"/;
 const CASES = [];
 
 // Every planting edits a COPY of dist/client, never the artifact (design/README.md: a measurement step must
@@ -303,6 +306,10 @@ CASES.push({ id: 'control-shipped-artifact', expect: 'clean', run: () => shipped
 // actually takes: the rail steals the column. It fires R1 and pushes the block past the fold; R2 is pinned
 // separately by the threshold pins below, so the expectation names only what the planting produces @measured
 // 2026-11-28 by this selftest.
+// Round 9 fixed the card's rail column at the leaf's width (`lg:grid-cols-[7rem_1fr]`, because §5's
+// tabular/lining numerals widened the hour sentence and an `auto` column ate the copy lane), so the planting
+// can no longer lean on the column growing: it replaces the wrapper's layout outright (inline flex-row beats
+// the class grid) AND over-widths the leaf, the defect as MS47 shipped it, on either card variant.
 CASES.push({ id: 'rail-beside-copy-shrink-0', expect: ['copy-squeeze'], run: () =>
   // Inline style, not a Tailwind class: Tailwind 4 only emits CSS for classes it saw in the source, so a
   // planted `w-[424px]` is a class with no rule behind it and the planting changes nothing - the same silent
