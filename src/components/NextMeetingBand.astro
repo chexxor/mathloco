@@ -68,7 +68,7 @@ const zone = meeting ? zoneWord(meeting) : '';
     {/* The date, in the band's reading step, with tabular numerals (round 9 §5: PT Serif defaults
         will not align two dates in a column). The `<time>` carries the same ISO value the wrapper's
         handle carries, so a screen reader, a calendar importer and a gate read one date (D327). */}
-    <p class="mt-2 text-lede leading-prose font-body tabular-nums">
+    <p class="mt-2 text-lede leading-prose font-body tabular-nums lining-nums">
       <time datetime={meeting.date}>
         {formatDate(meeting.date, 'wide')} at {timeSpan(meeting)}{zone}
       </time>

@@ -189,7 +189,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
             needle in design/copy-index/intents.json I56 reads "<weekday>, <month> <n> at", and a parenthetical would
             break the line the floor is required to claim (D541). `check:dated-surfaces` is the gate that checks the
             word against the render clock rather than trusting it here. */}
-        <p class="tabular-nums">
+        <p class="tabular-nums lining-nums">
           <time datetime={item.date}>
             <span class="sr-only">{formatDate(item.date, 'wide')} at </span>
             <span class="text-label text-ink-3">{word ? `${word}, ` : ''}{timeSpan(item)}{zone}</span>
@@ -243,7 +243,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
           ) : venueName}
         </p>
       )}
-      {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body" data-venue-address={venueAddress}>{venueAddress}</p>}
+      {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body tabular-nums lining-nums" data-venue-address={venueAddress}>{venueAddress}</p>}
       {/* MS51 (S131, D515): the notification line, in the card's own prose zone, immediately above the exits it
          explains. It is a sourced slot (`src/content.json` `schedule.notifyLine`), so the operator can re-word it
          without touching a component (D381), and `design/section-scope.json` registers it as a fact of the card's
@@ -320,7 +320,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
         <a href={ask.primary.href} target={ask.primary.external ? '_blank' : undefined} rel={ask.primary.external ? 'noopener noreferrer' : undefined} data-cta={ask.primary.cta} data-control="primary" class="flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">{ask.primary.label}{ask.primary.srOnly && <span class="sr-only">{ask.primary.srOnly}</span>}</a>
       )}
       {ask?.pointer && ask.pointer.count > 0 && (
-        <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">
+        <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink tabular-nums lining-nums hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">
           <span class="event-stack__deck" aria-hidden="true">
             <span class="event-stack__plate"></span>
             {Math.min(ask.pointer.count, 2) >= 2 && <span class="event-stack__plate event-stack__plate-2"></span>}

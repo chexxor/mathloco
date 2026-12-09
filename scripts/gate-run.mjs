@@ -667,6 +667,12 @@ const BROWSER = [
   // browser gate by nature (edges exist only after layout), so it rides this set, not `verify`.
   { name: 'check:axis', desc: 'G5: <= 2 distinct inline-start and inline-end edges per route at 1240, measured on the built page through dist-measure; overflow at the measured width is named too', needs: ['check:render:dist'], alone: true },
   { name: 'check:axis:selftest', desc: 'the axis gate can still fail (9 cases: 5 plantings — the round-9 finding of four right edges, four left edges, a 3px seam the tolerance must not swallow, an overflow, a page that never posted — and 4 clean controls incl. the two-axis grid shape and the tolerance pinned from both sides; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:axis'], alone: true },
+  // Round 9 §5/§7 G3 (composition brief 2026-12-09): colour carries priority, not identity — at most one
+  // accent-family fill per 800px band, zero --color-path-* text colours, measured on the built page. The
+  // band's [data-control="primary"] fill is --color-accent-on-ink (§4's token, check:tonal-mass owns it)
+  // and is not counted here; the hover fills are states, not composition.
+  { name: 'check:colour-priority', desc: 'G3: at most one --color-accent/--color-accent-strong fill per 800px band and zero --color-path-* text colours per route at 1240, measured on the built page through dist-measure; the tokens are read off the page\u2019s own :root and compared through the canvas at a 3-per-channel tolerance', needs: ['check:render:dist'], alone: true },
+  { name: 'check:colour-priority:selftest', desc: 'the colour-priority gate can still fail (9 cases: 4 plantings — two accent fills in one band, the round-9 finding of hue-coloured link text, three path-hue links reporting three findings, a report that read no path tokens — plus a never-posted report and 4 clean controls incl. one fill per band across three bands and the 799/800 band edge; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:colour-priority'], alone: true },
   { name: 'check:ground:selftest', desc: 'four plantings the ground probe must tell apart (it copies dist, so it reads only)', needs: ['check:render:dist', 'check:ground'], alone: true },
   // Retired in MS76 (round 6, S189, D584). `check:rsvp-preference` and its selftest measured the standing
   // sign-up cluster in a real browser; S184/D579 made that row render only when it has exits to paint, and the

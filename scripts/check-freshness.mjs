@@ -281,7 +281,7 @@ const HOME_HTML = existsSync(pageFile('/', DIST)) ? readFileSync(pageFile('/', D
 // meeting whose hour has not ended, so the venue - and therefore this line - changes with the calendar. A typed
 // address stops matching the day after the meeting it names ends, and the plantings that edit it become silent
 // (D265) @measured 2026-12-06 by `npm run check:freshness:selftest` on a hero whose card had moved to 9 Dec.
-const ADDRESS_LIT = /<p class="mt-1 text-body leading-prose text-ink-2 font-body" data-venue-address="[^"]*">[^<]*<\/p>/.exec(HOME_HTML)?.[0] ?? '';
+const ADDRESS_LIT = /<p class="mt-1 text-body leading-prose text-ink-2 font-body[^"]*" data-venue-address="[^"]*">[^<]*<\/p>/.exec(HOME_HTML)?.[0] ?? '';
 // The stamp line, read out of the shipped page rather than typed here, so a rewording stops the selftest
 // instead of planting nothing (D265).
 const STAMP_LIT = /Last checked [A-Za-z]{3} \d{1,2}, \d{4}/.exec(readFileSync(pageFile('/dates', DIST), 'utf8'))?.[0];

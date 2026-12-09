@@ -121,7 +121,7 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
             <h3 id={`thread-group-${g.slug}`} class="text-lede font-bold text-ink" data-thread-heading={g.name}>
               {g.name}
             </h3>
-            <span class="text-label text-ink-3 tabular-nums" data-thread-count-label>{g.topics.length} {g.topics.length === 1 ? 'thread' : 'threads'}</span>
+            <span class="text-label text-ink-3 tabular-nums lining-nums" data-thread-count-label>{g.topics.length} {g.topics.length === 1 ? 'thread' : 'threads'}</span>
           </div>
           {/* MS63 (**S147**, **D539**): every signed topic carries the one-line gloss the operator accepted on
               2026-12-01, printed under the title in the label register. Round 4's reader run asked 31 "what does

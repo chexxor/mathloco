@@ -188,7 +188,7 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
                 rule nav-chip-name-thin. With no date on the calendar the anchor falls back to the plain label: no
                 sentence about a meeting that does not exist. */}
             {item.date && (
-              <span data-nav-date={item.date} class="hidden xs:inline text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink-3 tabular-nums">
+              <span data-nav-date={item.date} class="hidden xs:inline text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink-3 tabular-nums lining-nums">
                 {' '}{chipText(item.date)}
               </span>
             )}

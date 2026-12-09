@@ -460,7 +460,7 @@ const lede = compact
               days, the calendar date beyond it. `allowDate: !compact` is not a second format; it is D306's
               rule expressed as an argument, because `check:dated-surfaces` refuses any date-shaped string on
               `/` and lists `/schedule` as the one surface that may carry one. */}
-          <p class="mt-2 text-label text-ink-3 tabular-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
+          <p class="mt-2 text-label text-ink-3 tabular-nums lining-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
         </div>
       )}
 
@@ -532,7 +532,7 @@ const lede = compact
           the gate, and `scripts/check-freshness.mjs` (extended in MS76) is the detector that fails a stamp
           that disagrees with the page's own `data-generated-on`. */}
           {copied && (
-            <p class="mt-2 tabular-nums"><span class="text-label text-ink-3">Last checked {copied}</span></p>
+            <p class="mt-2 tabular-nums lining-nums"><span class="text-label text-ink-3">Last checked {copied}</span></p>
           )}
           {/* What the window hid, as its own paragraph now that the standing row owns the calendar path. */}
           {omittedText && (
@@ -718,13 +718,14 @@ const lede = compact
                   {win.hiddenHorizon + win.hiddenCap > 0 ? `Next ${win.shown.length} dates` : `All dates`} <span aria-hidden="true">→</span>
                 </a>
               )}
-              {/* MS36 (D444): the calendar path's own hue, as on `SignUpLinks.astro`'s anchor — `text-path-calendar`
-                  replaces `text-ink` here so the two "Add to a calendar" anchors on this page carry the one
-                  reserved hue for the one route it was reserved for (`/events.ics`, global.css:102). On `paper`, on
-                  both anchors: this row stands below the tinted card, on the page's own ground, which is also why
-                  D149-3c's straddle never applies to it. Hover stays the stated `hover:text-accent`. */}
-              <a href="/events.ics" data-cta="calendar-feed" class="text-label font-medium text-path-calendar underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-                Add to a calendar <span aria-hidden="true">→</span>
+              {/* MS36 (D444) had these anchors wear the calendar path's hue as their TEXT colour; round 9 §5
+                  (composition brief 2026-12-09) moved the hue off the words — ink carries the words, an 8px dot
+                  to the left of the label carries the hue (the same treatment `SignUpLinks.astro`'s anchor gets in
+                  the same round). On `paper`, on both anchors: this row stands below the tinted card, on the
+                  page's own ground, which is also why D149-3c's straddle never applies to it. Hover stays the
+                  stated `hover:text-accent`. */}
+              <a href="/events.ics" data-cta="calendar-feed" class="inline-flex items-center gap-2 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="w-2 h-2 rounded-full bg-path-calendar shrink-0" aria-hidden="true"></span>Add to a calendar <span aria-hidden="true">→</span>
               </a>
             </div>
           )}
