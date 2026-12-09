@@ -130,16 +130,23 @@ const HOSTS = [
   ...(process.env.PARITY_HOST ?? '').split(',').map((s) => s.trim()).filter(Boolean),
 ].concat(flagValue('preview') ? previewHosts(flagValue('preview')) : []);
 /** `wrangler preview --json` writes the Preview it published; its hostname is not in any config file.
- *  Tolerant extraction on purpose: if the shape changes the gate says so loudly rather than checking nothing. */
+ *  Tolerant extraction on purpose: if the shape changes the gate says so loudly rather than checking nothing.
+ *  The pattern keeps EVERY label of the hostname: the pattern typed before 2026-12-09 kept only the last two
+ *  (`chexxor.workers.dev` — the account subdomain, which resolves to nothing), so the gate checked an edge that
+ *  does not exist and printed seven `route-not-served` FAILs for a Preview deploy that had taken
+ *  @measured 2026-12-09 against `.design/preview-deploy.json` (Linux native). Pure so the selftest can plant it. */
+export function extractPreviewHosts(text) {
+  return [...new Set([...text.matchAll(/([a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9-]+)*\.workers\.dev)/gi)].map((m) => m[1]))];
+}
 function previewHosts(file) {
   let text;
   try { text = readFileSync(resolve(file), 'utf8'); } catch { return []; }
-  const hosts = [...text.matchAll(/([a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9-]*workers\.dev)/gi)].map((m) => m[1]);
+  const hosts = extractPreviewHosts(text);
   if (!hosts.length) {
     console.error(`check:deploy-parity: --preview ${file} contains no workers.dev hostname. The gate cannot check an edge it cannot name — run \`wrangler preview --json > ${file}\` and pass that file, or pass --host.`);
     process.exit(1);
   }
-  return [...new Set(hosts)];
+  return hosts;
 }
 
 /** ---------- the nine ground-truth nodes ---------- */
@@ -450,6 +457,30 @@ if (SELFTEST) {
       const n = got.filter((f) => f.rule === 'route-not-served').length;
       cases.push({ name: 'the feed 404s once and names the rule once (no double report)', got: got.map((f) => f.rule), want: ['route-not-served'], ok: n === 1 });
     }
+  }
+  /** The hostname extraction (2026-12-09, measured): wrangler prints a Preview URL whose hostname carries
+   *  THREE labels before `workers.dev` (`staging-minneapolis-math-book-club.chexxor.workers.dev`). The typed
+   *  pattern kept only the last two, so the gate extracted the account subdomain `chexxor.workers.dev` — which
+   *  resolves to nothing — and reported seven `route-not-served` FAILs against an edge it never could reach,
+   *  on a deploy that had taken. The planting feeds the shape wrangler actually printed and requires every
+   *  label back, plus the account subdomain alone NOT back. */
+  {
+    const wranglerShape = 'Preview URL:        https://staging-minneapolis-math-book-club.chexxor.workers.dev\nUnique Deployment:  https://b3547f06-minneapolis-math-book-club.chexxor.workers.dev';
+    const got = extractPreviewHosts(wranglerShape);
+    const want = 'staging-minneapolis-math-book-club.chexxor.workers.dev';
+    cases.push({
+      name: 'a multi-label Preview hostname keeps every label (the 2026-12-09 truncation, planted)',
+      got: got.length ? got : ['nothing extracted'],
+      want: [want],
+      ok: got.includes(want) && got.includes('b3547f06-minneapolis-math-book-club.chexxor.workers.dev') && !got.some((h) => h === 'chexxor.workers.dev'),
+    });
+    const single = extractPreviewHosts('https://minneapolis-math-book-club.chexxor.workers.dev');
+    cases.push({
+      name: 'control: a two-label hostname still extracts whole',
+      got: single.length ? single : ['nothing extracted'],
+      want: ['minneapolis-math-book-club.chexxor.workers.dev'],
+      ok: single.includes('minneapolis-math-book-club.chexxor.workers.dev'),
+    });
   }
   // The handle mutation (D471): the bundle rule must read the asset references, not any string in the page that
   // happens to name a foreign asset. A page that carries this build's own asset and mentions the old name in
