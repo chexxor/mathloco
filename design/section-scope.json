@@ -343,16 +343,16 @@
       "attrs": [
         [
           "data-surface",
-          "next-meeting-band"
+          "meeting"
         ]
       ],
-      "region": "next meeting band",
+      "region": "next meeting (Meeting.astro)",
       "subject": "the next meeting",
       "rows": [
         {
           "needle": "central",
           "about": "the next meeting",
-          "source": "NextMeetingBand.astro date line: formatDate() + timeSpan() + zoneWord(), the hero card's own words (round 9 §4, composition brief 2026-12-09)",
+          "source": "Meeting.astro date line (round 10 D2 renamed the module; the ruling is round 9 §4): formatDate() + timeSpan() + zoneWord(), the hero card's own words (round 9 §4, composition brief 2026-12-09)",
           "note": "Round 9 §4: the tonal mass carries the next date, the venue and one accent-on-ink control. The date line's needle is the zone word, the same anchor the hero card's date row carries, because every other byte of the line is calendar-generated and a typed date goes stale with the harvest (the hero card's precedent, MS47 ask 1 / S125 / D508)."
         },
         {
@@ -364,8 +364,14 @@
         {
           "needle": "see the dates",
           "about": "the next meeting",
-          "source": "the band's one accent-on-ink control, NextMeetingBand's default label (round 9 §4)",
+          "source": "the band's one accent-on-ink control, Meeting.astro's label on every route it paints (round 10 D2 renamed the module; the ruling is round 9 §4)",
           "note": "The label is a prop so /join can carry different words; if this route's prop changes, this row goes stale and is the record's cue to follow."
+        },
+        {
+          "handle": "data-venue-address",
+          "about": "the next meeting",
+          "source": "meeting.venueAddress over data/events.json, through the hero's own headlineMeeting() call (round 10 D2: the critique's div carries 'time range, venue, address')",
+          "note": "Anchored by the HANDLE, as the venue name is: the address is feed data and a typed street rots with the harvest (MS77, S193, D588)."
         }
       ]
     },
@@ -703,16 +709,16 @@
       "attrs": [
         [
           "data-surface",
-          "next-meeting-band"
+          "meeting"
         ]
       ],
-      "region": "next meeting band",
+      "region": "next meeting (Meeting.astro)",
       "subject": "the next meeting",
       "rows": [
         {
           "needle": "central",
           "about": "the next meeting",
-          "source": "NextMeetingBand.astro date line: formatDate() + timeSpan() + zoneWord(), the hero card's own words (round 9 §4, composition brief 2026-12-09)",
+          "source": "Meeting.astro date line (round 10 D2 renamed the module; the ruling is round 9 §4): formatDate() + timeSpan() + zoneWord(), the hero card's own words (round 9 §4, composition brief 2026-12-09)",
           "note": "Round 9 §4: the tonal mass carries the next date, the venue and one accent-on-ink control. The date line's needle is the zone word, the same anchor the hero card's date row carries, because every other byte of the line is calendar-generated (the hero card's precedent, MS47 ask 1 / S125 / D508)."
         },
         {
@@ -722,10 +728,16 @@
           "note": "Anchored by the HANDLE, as the hero card's venue rows are: a typed venue name rots with the harvest (MS77, S193, D588)."
         },
         {
-          "needle": "all the dates",
+          "needle": "see the dates",
           "about": "the next meeting",
-          "source": "the band's one accent-on-ink control; /join passes label=\"all the dates\" because the page already carries the S214 'see the dates' pointer in 'What we do' (D273's near-duplicate rule; the pointer moved with the dissolved 'Your first one' section in round 9 §6, D614)",
-          "note": "The label is a prop; if it changes, this row goes stale and is the record's cue to follow."
+          "source": "the band's one accent-on-ink control; round 10 D2 (critique 2026-12-09, S222/D622) made the module one component, so the label is the module's own on every route it paints. The page also carries the S214 pointer 'When you're ready to come, see the dates.' in 'What we do' (D614); the near-duplicate floor (three shared content words, D273) keeps the two apart - the label carries two (D265's rule: an exemption without a planting is an assertion)",
+          "note": "Round 9 made the label a prop so /join could carry different words; round 10 D2 deleted the prop - a module that takes its words per route is two modules. The label is now 'see the dates' on every route, and this row follows it."
+        },
+        {
+          "handle": "data-venue-address",
+          "about": "the next meeting",
+          "source": "meeting.venueAddress over data/events.json, through the hero's own headlineMeeting() call (round 10 D2: the critique's div carries 'time range, venue, address')",
+          "note": "Anchored by the HANDLE, as the venue name is: the address is feed data and a typed street rots with the harvest (MS77, S193, D588)."
         }
       ]
     },

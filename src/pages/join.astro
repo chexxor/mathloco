@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import config from '../config.json';
 import Footer from '../components/Footer.astro';
-import NextMeetingBand from '../components/NextMeetingBand.astro';
+import Meeting from '../components/Meeting.astro';
 import { JOIN_KIND_COPY, joinChannels, paintedKinds, PLATFORMS } from '../lib/rsvp.mjs';
 import { answers, content, value } from '../lib/content.ts';
 import { newTabQualifier } from '../lib/links.mjs';
@@ -88,13 +88,15 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
 
     {/* Round 9 §4 (composition brief 2026-12-09): the tonal mass — the D89 band as the anchor it was
         reserved to be. It carries the next date, the venue and one accent-on-ink control (the page of
-        record). The control's label is the band's own prop because this page already carries a
-        "see the dates" pointer in "Your first one" (S214/D610), and the same three words on one page
-        are the near-duplicate `check:content` exists for (D273). The band's date RULES this route onto
+        record). Round 10 D2 (critique 2026-12-09, S222/D622) made the module one component —
+        `Meeting.astro`, the stamp form on every route — and the control's label is no longer a prop:
+        the module's one control is `see the dates` on every route it paints, which the near-duplicate
+        floor (three shared content words, D273) keeps apart from this page's "When you're ready to
+        come, see the dates." pointer (the label carries two). The band's date RULES this route onto
         `check:dated-surfaces`' list (round 9 supersedes the date-free half of round 8's D409 for this
         one band), and `check:join-page`'s `join-date-painted` exempts the band's element for the same
         ruling — both citations live in those files. */}
-    <NextMeetingBand label="all the dates" />
+    <Meeting />
 
     {/* The pitch, promoted (2026-11-19, **S076**, **D450**) — and round 9 §6 (composition brief 2026-12-09)
         re-presents it: "cost/people/bring as one particulars list". The three claims the promotion carried
@@ -209,10 +211,12 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           longer stand between this page and a date. The brief rules one tonal band per route carrying the
           next date, its venue and one accent-on-ink control; `/join` and `/chat` joined
           `check:dated-surfaces`' RULED map for that one band, and `check:join-page`'s `join-date-painted`
-          now exempts the band's element (`data-surface="next-meeting-band"`) by the same ruling. The band
+          now exempts the band's element (`data-surface="meeting"`, renamed from
+          `next-meeting-band` in round 10 D2) by the same ruling. The band
           carries the date this pointer sends the reader to; the pointer sentence itself is unchanged, and
-          the band's own control is a prop (`label="all the dates"`) precisely so the two do not print the
-          same three words on one page (D273). */}
+          round 10 D2 made the band's control the module's own (`see the dates` on every route) rather than
+          a prop - the near-duplicate floor (three shared content words, D273) keeps the two apart because
+          the label carries two (D265). */}
       <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
         The <a
           href="/dates"

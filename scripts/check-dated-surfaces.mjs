@@ -85,11 +85,11 @@ export const RULED = new Map([
   // Round 9 (composition brief 2026-12-09 §4, operator-confirmed goal): one tonal mass per route — the
   // D89 band as the anchor it was reserved to be — carrying the next date, the venue and one
   // accent-on-ink control. `/` draws it as the hero card and `/dates` as the first row's stamp (their
-  // rows above); `/join` and `/chat` draw no card, so they carry `NextMeetingBand.astro`'s ruled band.
+  // rows above); `/join` and `/chat` draw no card, so they carry `Meeting.astro`'s ruled band (round 10 D2 renamed the module).
   // This supersedes the date-FREE half of round 8's D409 for exactly this one band: the band is a teaser
   // for the page of record, computed by the same `headlineMeeting` call the hero and the nav chip make,
   // so it cannot name a date the record does not print — and `check:freshness`'s date-claim pair now
-  // holds on both routes with it. The row's handle is `data-surface="next-meeting-band"`.
+  // holds on both routes with it. The row's handle is `data-surface="meeting"` (round 10 D2 renamed the module; the ruling is round 9 §4).
   ['/join', "Round 9 §4 (composition brief 2026-12-09, operator-confirmed) — the tonal band: the next date, its venue and one accent-on-ink control, from `headlineMeeting(upcoming(), todayIn(), clockNow())` — the hero's own call (D340/MS77). One band, one date, the page of record one click away; the row it points at is ruled above and this row does not widen it."],
   ['/chat', "Round 9 §4 (composition brief 2026-12-09, operator-confirmed) — the tonal band: the next date, its venue and one accent-on-ink control, from `headlineMeeting(upcoming(), todayIn(), clockNow())` — the hero's own call (D340/MS77). Supersedes the date-free half of round 8's D409 for this one band; the rest of the page stays date-free."],
 ]);

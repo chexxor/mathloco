@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import DiscordSummary from '../components/DiscordSummary.svelte';
 import Footer from '../components/Footer.astro';
-import NextMeetingBand from '../components/NextMeetingBand.astro';
+import Meeting from '../components/Meeting.astro';
 import ThreadArchive from '../components/ThreadArchive.astro';
 import CallToAction from '../components/CallToAction.astro';
 import config from '../config.json';
@@ -68,9 +68,11 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         reserved to be. It carries the next date, the venue and one accent-on-ink control (the page of
         record). Round 8's D409 deleted the lede's four date words rather than add dates to this page;
         round 9 supersedes that for ONE ruled band — `/chat` joined `check:dated-surfaces`' RULED map
-        for it, and the band is a teaser pointing at the page of record, not a second calendar. The
-        control keeps its registry words (`see the dates`, the `dates-page` row's own `names`+`asks`). */}
-    <NextMeetingBand />
+        for it, and the band is a teaser pointing at the page of record, not a second calendar. Round
+        10 D2 (critique 2026-12-09, S222/D622) made the module one component — `Meeting.astro`, the
+        stamp form on every route; the control keeps its registry words (`see the dates`, the
+        `dates-page` row's own `names`+`asks`). */}
+    <Meeting />
 
     {/* A3 (round-5 communication read, 2026-11-16, D367): the page's ONE way out used to sit 1,720px down at
         1240 and y=2,075 at 390 — a phone visitor scrolled two screens of prose before reaching the only action
