@@ -45,9 +45,8 @@ const R = {
   goldInk: { L: 55, C: 0.12, H: 62 }, band: { L: 32, C: 0.045, H: 152 }, bandText: { L: 93, C: 0.008, H: 152 },
 };
 const col = (r) => ok(r.L, r.C, r.H);
-const PAPER = col(R.paper), INK = col(R.ink);
+const PAPER = col(R.paper);
 const hueGap = (a, b) => { let d = Math.abs(a - b) % 360; return Math.round(Math.min(d, 360 - d)); };
-const polar = ([L, A, B]) => ({ L, C: Math.hypot(A, B), H: (Math.atan2(B, A) * 180 / Math.PI + 360) % 360 });
 const labOf = (c) => (typeof c === 'string' && c.startsWith('#')) ? hex2oklab(c) : (() => {
   const H = c.H * Math.PI / 180; return [c.L / 100, c.C * Math.cos(H), c.C * Math.sin(H)]; })();
 const dist = (a, b) => { const x = labOf(a), y = labOf(b); return +Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]).toFixed(3); };

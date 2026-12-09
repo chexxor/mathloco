@@ -36,7 +36,6 @@
 // normal gates at that point rather than being pre-run here.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import sharp from 'sharp';
 import { VARIANTS } from './grill/rhythm-variants.mjs';
 import { scaleTo } from './grill/round-instruments.mjs';
 import { shotHeight } from './grill/shot-height.mjs';

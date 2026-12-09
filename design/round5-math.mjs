@@ -45,9 +45,6 @@ for (const extra of [{ px: 48, n: 1 }, { px: 60, n: 2 }]) {
 }
 const tyTotal = ty.reduce((a, v) => a + v.n, 0);
 
-function ramp(base, ratio, steps) {
-  return Array.from({ length: steps }, (_, i) => round(base * ratio ** i, 1));
-}
 const typeCandidates = {
   'T1 six (13.3,16,19.2,23,33.2,47.8)': [13.3, 16, 19.2, 23.0, 33.2, 47.8],
   'T2 eight (13.3,16,19.2,23,27.7,33.2,39.8,47.8)': [13.3, 16, 19.2, 23.0, 27.7, 33.2, 39.8, 47.8],
@@ -83,7 +80,6 @@ const leadTable = [13.3, 16, 19.2, 23, 27.7, 33.2, 39.8, 47.8, 57.3].map((px) =>
   ratioTw: null,
 }));
 for (const r of leadTable) r.ratioTw = round(r.tailwindDefault / r.px, 2);
-const serifReading = { at16: { tw: '24px (1.50)', proposed: '25.6px (1.60)', measure46chPx: null } };
 
 /* ---------- durations ---------- */
 const du = drift.axes.duration.values.map((v) => ({ value: v.value, count: v.count, tokens: v.tokens }));

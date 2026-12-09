@@ -45,7 +45,7 @@
 //   - text rendered at request time (the chat summary island) — the prerendered artifact is what this gate can
 //     read; that surface is governed by `npm run check:sanitize`, which holds it to text-only rendering.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
 const args = process.argv.slice(2);
 const argOne = (flag, dflt) => { const i = args.indexOf(flag); return i < 0 ? dflt : args[i + 1]; };
@@ -163,8 +163,6 @@ function scanArtifact(html, file) {
 // Nested JSX inside an expression (`{copied && (<p>…</p>)}`) is the shape `Schedule.astro` actually uses, so
 // entering an expression does not stop the scan: the frame stack decides when the expression ends, and text
 // inside it is still page text.
-
-const FRONTMATTER = /^---[ \t]*$/m;
 
 /** Inside a `{ … }` expression, `<` is ambiguous: `{a < b ? 'x' : 'y'}` is a comparison, `{cond && <p>x</p>}` is
  *  markup, and getting that wrong would either scan JS strings as page text or miss real page text. A tag in
@@ -305,12 +303,6 @@ const CHAR_NAMES = {
   '\\u2019': '’', '\\u2018': '‘', '\\u201c': '“', '\\u201d': '”', '\\u2014': '—', '\\u2013': '–', '\\u2026': '…', '\\u00b7': '·',
 };
 const explain = (seq) => CHAR_NAMES[seq.toLowerCase()] ?? (seq === '\\n' ? 'a line break, or nothing at all' : 'the character itself');
-
-function scanSources(files) {
-  const fails = [];
-  for (const f of files) fails.push(...scanTemplate(f, readFileSync(f, 'utf8')));
-  return fails;
-}
 
 const lineOf = (src, at) => src.slice(0, at).split('\n').length;
 

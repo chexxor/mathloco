@@ -98,8 +98,6 @@ const emptyPx = (r, w) => Math.round(((r.at?.[w] ?? r)?.emptyPct ?? 0) * ((r.at?
 const cheapest = [...OPTS].sort((a, b) => (a.color?.[1240]?.strongPct ?? 9) - (b.color?.[1240]?.strongPct ?? 9))[0];
 const richest = [...OPTS].sort((a, b) => (b.color?.[1240]?.strongPct ?? 0) - (a.color?.[1240]?.strongPct ?? 0))[0];
 const tallest = [...OPTS].sort((a, b) => (at(b, WIDTHS[0]).pageH ?? 0) - (at(a, WIDTHS[0]).pageH ?? 0))[0];
-const emptiest = [...OPTS].sort((a, b) => (at(b, WIDTHS[0]).emptyPct ?? 0) - (at(a, WIDTHS[0]).emptyPct ?? 0))[0];
-const leastEmpty = [...OPTS].sort((a, b) => (at(a, WIDTHS[0]).emptyPct ?? 99) - (at(b, WIDTHS[0]).emptyPct ?? 99))[0];
 const reds = OPTS.filter((o) => o.gate?.fails.length);
 const shortfalls = Object.values(R.plates || {}).filter((p) => p.upscale > 1).sort((a, b) => b.upscale - a.upscale);
 

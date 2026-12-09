@@ -75,7 +75,6 @@ const pairs = [
   ['reference: UMN maroon + UMN gold', '#98021E', '#FFCD0B'],
 ];
 for (const [label, a, b] of pairs) {
-  const pa = polar(lab(a)), pb = polar(lab(b));
   const closest = Object.entries(brands).map(([n, h]) => [n, dist(a, h) + dist(b, h)]).sort((x, y) => x[1] - y[1])[0];
   console.log(`${label.padEnd(46)} hue gap ${String(hueGap(a, b)).padStart(3)}  pair-similarity to ${closest[0]}: ${closest[1].toFixed(3)}`);
 }

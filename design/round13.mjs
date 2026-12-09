@@ -40,10 +40,10 @@
 // Cost, measured on this rig (Linux, native, Firefox 159): the whole 7-variant loop ~2.5 min, of which the
 // two astro builds are ~10 s. It is a design round, not a gate: nothing here runs in `verify`.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
-import { oklchFromRgb, oklabBytes, distLab } from './grill/okcolor.mjs';
+import { oklabBytes, distLab } from './grill/okcolor.mjs';
 import { PS1_PLATE, PS3_PLATE, PS4_PLATE, VARIANTS, plateBoxes } from './grill/round13-variants.mjs';
 import { plateSource, cropFor, keepPct } from './grill/plate-crop.mjs';
 import { shotHeight } from './grill/shot-height.mjs';
@@ -56,7 +56,6 @@ const PAGE = 'dist/client/index.html';
 const OUT = 'design/grill/round13';
 const OVERLAY_DIR = 'src/content.local';
 const OVERLAY = `${OVERLAY_DIR}/tmp-round13.json`;
-const RENDER = '.design/render';
 
 const argv = process.argv.slice(2);
 const only = argv.filter((a) => !a.startsWith('--'));

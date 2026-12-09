@@ -19,7 +19,7 @@
 
 (() => {
   const T0 = Date.now();
-  const out = { done: false, vw: innerWidth, vh: innerHeight, errors: [], faces: [] };
+  const out = /** @type {any} */ ({ done: false, vw: innerWidth, vh: innerHeight, errors: [], faces: [] });
   const send = () => fetch(window.__MEASURE_ENDPOINT, {
     method: 'POST', mode: 'no-cors', body: JSON.stringify(out),
   }).catch(() => {});

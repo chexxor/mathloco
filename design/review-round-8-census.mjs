@@ -54,7 +54,7 @@ if (!state.fresh && !state.allowed) {
 }
 
 const pages = {};
-for (const route of ['/', '/dates', '/join', '/chat', '/past']) pages[route] = await onePage(pageFileFor(route, ROOT), ROOT);
+for (const route of ['/', '/dates', '/join', '/chat', '/past']) pages[route] = onePage(pageFileFor(route, ROOT), ROOT);
 for (const p of Object.values(pages)) {
   p.plain = decode(p.text.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
   // The date rail of a row is graphic, not prose; a row that reads the whole page for "Nov 21" would count the

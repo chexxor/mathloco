@@ -22,10 +22,10 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { LOGO, LOGO_COLOURS } from '../../src/lib/logo.mjs';
 import {
-  ROLES, WARM, GROUNDS, MARK_OPTIONS, paletteOptions, surfaceOptions, rearrangements, markPairTable, accentExtras,
+  ROLES, WARM, MARK_OPTIONS, paletteOptions, surfaceOptions, rearrangements, markPairTable, accentExtras,
   accentCandidates, routeSeparation, shippedGaps, windowScan,
 } from './round9-palette.mjs';
-import { contrastTriple, dist, hueGap, BARS } from './okcolor.mjs';
+import { contrastTriple } from './okcolor.mjs';
 
 const need = (p) => { try { return readFileSync(p, 'utf8'); } catch { throw new Error(`round9-build needs ${p}`); } };
 
@@ -147,7 +147,7 @@ function surfacePanel(o) {
     <h2 style="font-family:${CHROME};font-weight:800;font-size:30.4px;line-height:40px;color:${V('ink')}">${esc(TEXT.h2)}</h2>
     <p style="font-family:${CONTENT};font-size:21.1px;line-height:28px;color:${V('ink-2')}">${esc(TEXT.feature)}</p>
     <ul class="feats">
-      ${['Meetup', 'Discord', 'Calendar'].map((k, i) => `<li data-slot="feat-${i}" data-pair="feature body on page|ink|paper" style="border-left:4px solid ${V(p.marker === 'path' ? PATHS[i].hue : (p.marker ?? 'transparent'))}"><span style="font-family:${CONTENT};font-size:17.6px;line-height:24px;color:${V('ink')}">${esc(TEXT.body.slice(0, 96))}</span></li>`).join('')}
+      ${['Meetup', 'Discord', 'Calendar'].map((_k, i) => `<li data-slot="feat-${i}" data-pair="feature body on page|ink|paper" style="border-left:4px solid ${V(p.marker === 'path' ? PATHS[i].hue : (p.marker ?? 'transparent'))}"><span style="font-family:${CONTENT};font-size:17.6px;line-height:24px;color:${V('ink')}">${esc(TEXT.body.slice(0, 96))}</span></li>`).join('')}
     </ul>
   </div>
 

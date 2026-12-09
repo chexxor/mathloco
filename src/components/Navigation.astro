@@ -34,9 +34,10 @@
 // — 129 for the identity anchor (24 mark + 8 gap + 97 wordmark), 36 + 29 + 24 for the labels and three 16px
 // gaps. Above `--breakpoint-nav-scale` (420px) the same row needs **351** against the 376 that width offers.
 // The nav's subordinate date (2026-11-14, S036/D311): the commissioned read asked for "the next date in the
-// nav". It is taken from the SAME call `/schedule` makes - `scheduleWindow(upcoming(), todayIn())` - so the
-// chip cannot disagree with the page it points at; there is no second calendar in this file. `shown[0]` is the
-// first date inside the window, which is exactly the first row the page paints.
+// nav". It is taken from `headlineMeeting()` - the SAME call the hero card makes - so the chip cannot disagree
+// with the hero or with the page it points at; there is no second calendar in this file. (Before MS77 the chip
+// re-derived the window itself with `scheduleWindow(upcoming(), todayIn())`; that binding is gone - it read
+// nothing, and astro check flagged it @measured 2026-12-08.)
 //
 // Width, measured on the built row by `node design/nav-lockup.mjs --no-build` (Linux native, Firefox 159.0):
 // at the floor `Dates` alone is 36px and the row needs 266 of the 276 the box offers. The chip is not a second
@@ -58,9 +59,7 @@
 import LogoMark from './LogoMark.astro';
 import { upcoming, dateParts, formatDate } from '../lib/content.ts';
 import { todayIn, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
-import { scheduleWindow } from '../lib/event-window.mjs';
 
-const window = scheduleWindow(upcoming(), todayIn());
 // `null` when the calendar is empty or every open date is past the window: the nav then says nothing it cannot
 // back up, and no `data-nav-date` is emitted for check:dated-surfaces to audit.
 /* MS77 (S193, D588): the chip names the meeting that has not **finished**, the same date the hero card names,

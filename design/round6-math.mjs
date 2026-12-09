@@ -85,7 +85,6 @@ console.log('=== 1. SHIPPED CONTROLS (measured in Firefox 158 over dist/client, 
 const dir = new URL('./grill/shipped-controls/', import.meta.url).pathname;
 for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const d = JSON.parse(fs.readFileSync(dir + f, 'utf8'));
-  const rows = d.elements.map((e) => `${e.h}x${e.w} "${e.text.slice(0, 22)}"`);
   console.log(`\n${d.page} @ ${d.viewport[0]}px  heights ${JSON.stringify(d.distinctHeights)}  under24=${d.under24} under44=${d.under44}`);
   for (const e of d.elements) {
     console.log(`   h=${String(e.h).padStart(5)} w=${String(e.w).padStart(6)} pad=${(e.pad || '').padEnd(24)} ${e.fontSize}/${e.lineHeight} w${e.fontWeight} r=${e.radius} 24=${e.target24} 44=${e.target44} c=${e.contrast}  ${e.text.slice(0, 26)}`);

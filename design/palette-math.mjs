@@ -102,7 +102,6 @@ const rows = [
   ['today', 'blue-600 on blue-100 (measured 4.31)', 'oklch(54.6% 0.245 262.881)', 'oklch(93.2% 0.032 255.585)', 4.5],
 ];
 
-const P = { ...P1, ...P2, ...P3 };
 console.log('palette                                  role                                             ratio  need  verdict  inGamut');
 for (const [pal, role, fg, bg, need] of rows) {
   const r = ratio(fg, bg);
@@ -118,7 +117,6 @@ const P5 = { // gold brand + vermilion marginalia (annotation, cancellation, cor
   goldInk: 'oklch(55% 0.13 62)', goldFloor: '#f59e0b',
   vermilion: 'oklch(52% 0.17 25)', vermilionTint: 'oklch(95% 0.035 25)',
 };
-const Q = { ...P4 };
 const R = P5;
 const more = [
   ['C', 'ink on paper (cool)', P4.ink, P4.paper, 4.5],

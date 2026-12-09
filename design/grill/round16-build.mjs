@@ -61,12 +61,6 @@ const slackTxt = (m, where) => {
 };
 
 // The questions, assembled from the option table so the letters can never disagree with the rows below.
-const L = (label) => {
-  const i = OPTS.findIndex((o) => o.label === label);
-  if (i < 0) throw new Error(`round16-build: the report has no option "${label}" — the question is pointing at a table row that does not exist`);
-  return `${letter(i)} (${label})`;
-};
-const OPTQ = OPTS.map((o, i) => `<li><b>${letter(i)} — ${esc(o.what)}.</b> ${esc(o.claims)}</li>`).join('');
 
 const stringRows = [BASE, ...OPTS].map((o, i) => `
 <tr>
@@ -85,7 +79,6 @@ const cells = (w) => `
   const img = b64(crop);
   const delta = i === 0 ? '' : (() => {
     const dd = need(o.delta, `${o.label} deltas`)[String(w)];
-    const lines = m.h1?.lines - base(w).h1.lines;
     return `<span class="nums">page ${num(m.pageHeight)}px (${dd === 0 ? 'same' : `${dd} vs shipped`}) · h1 ${m.h1?.lines} lines${slackTxt(m, 'h1')} · locator ${m.locator?.lines} line(s)${slackTxt(m, 'locator')} · band lede ${m.bandLede?.lines}</span>`;
   })();
   return `<figure class="card${img ? '' : ' noimg'}" style="width:${Math.min(470, w + 30)}px">

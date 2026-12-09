@@ -17,7 +17,7 @@ const resolveVar = (name) => {
   }
   return theme.get(name);
 };
-const subst = (s, d = 0) => (d > 6 || !String(s).includes('var(')) ? String(s) : subst(s.replace(/var\((--[\w-]+)(\s*,\s*(.+))?\)/g, (full, v, _c, fb) => String(resolveVar(v) ?? (fb ? subst(fb.trim(), d + 1) : 'NaN')), d + 1));
+const subst = (s, d = 0) => (d > 6 || !String(s).includes('var(')) ? String(s) : subst(s.replace(/var\((--[\w-]+)(\s*,\s*(.+))?\)/g, (_full, v, _c, fb) => String(resolveVar(v) ?? (fb ? subst(fb.trim(), d + 1) : 'NaN')), d + 1));
 
 const cssFor = (tok) => {
   const css = ds.candidatesToCss([tok])[0];
@@ -80,7 +80,6 @@ function htmlFiles(dir) {
   return out.sort();
 }
 const pairs = new Map();
-const tokenPairExamples = new Map();
 for (const file of htmlFiles('dist/client')) {
   const html = readFileSync(file, 'utf8');
   const stack = [];
@@ -88,7 +87,7 @@ for (const file of htmlFiles('dist/client')) {
   const tag = /<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"])*)>/g;
   let m;
   while ((m = tag.exec(html))) {
-    const [full, closing, nameRaw, attrs] = m;
+    const [, closing, nameRaw, attrs] = m;
     const name = nameRaw.toLowerCase();
     if (closing) {
       if (inOpaque === name) inOpaque = null;
@@ -108,7 +107,6 @@ for (const file of htmlFiles('dist/client')) {
     // effective background: own class, then nearest ancestor's, then the page (no body background is
     // declared, so the page surface is white).
     let bgTok = toks.find((t) => /(?:^|:)bg-[a-z0-9-]+$/.test(t) && cssFor(t).some(([p]) => p === 'background-color'));
-    let bgDepth = 0;
     if (!bgTok) {
       const back = html.slice(0, m.index);
       const ancestors = [...back.matchAll(/<([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"])*)>/g)]
@@ -123,7 +121,6 @@ for (const file of htmlFiles('dist/client')) {
     const nonText = name === 'svg' || toks.includes('fill-current') || toks.includes('stroke-current') || /^(h-|w-)\d+$/.test(toks[0] ?? '');
     for (const f of fg) {
       const fgLit = literal(f, 'color');
-      const r = ratio(fgLit, bg);
       const key = `${fgLit}|${bg}|${nonText ? 'non-text' : 'text'}`;
       const rec = pairs.get(key) ?? { count: 0, fgToken: new Set(), bgToken: new Set(), files: new Set(), examples: [] };
       rec.count++;

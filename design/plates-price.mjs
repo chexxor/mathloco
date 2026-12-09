@@ -49,7 +49,7 @@ for (const w of widths) {
       const raw = execFileSync(process.execPath,
         ['design/grill/dist-measure.mjs', dist, '/', 'design/grill/plates-price.js', w, h],
         { encoding: 'utf8' });
-      json = JSON.parse(raw.slice(raw.indexOf('{')));
+      json = JSON.parse(raw.subarray(raw.indexOf('{')));
     } catch {
       if (attempt < 2) console.error(`  no report at ${w}px — retrying once`);
     }

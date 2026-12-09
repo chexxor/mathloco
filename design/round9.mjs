@@ -27,7 +27,7 @@ import sharp from 'sharp';
 import {
   contrastBytes, oklchFromRgb, tripleToBytes, rgbTripleFromBytes, dist, BARS, SAME_COLOUR_BAR,
 } from './grill/okcolor.mjs';
-import { ROLES, WARM, THEME, CANDIDATES, themeSpec, paletteOptions, accentExtras, accentCandidates } from './grill/round9-palette.mjs';
+import { themeSpec } from './grill/round9-palette.mjs';
 import { probePath } from './probe-path.mjs';
 
 // D496: the pixel probe sits beside this round, not at the repo root.
@@ -107,7 +107,6 @@ if (census.vw !== W0) console.error(`warning: viewport reported ${census.vw} css
 const shot = await sharp(`${TMP}/census.png`).raw().toBuffer({ resolveWithObject: true });
 const { width: imgW, height: imgH, channels: ch } = shot.info;
 if (imgW !== W0 || imgH !== censusH) console.error(`note: shot is ${imgW}x${imgH} for a ${W0}x${censusH} window (fonts/scrollbars); panels below y=${imgH} census nothing`);
-const rowBytes = imgW * ch;
 const CHROMA_MIN = 0.04;   // the same bar `npm run check:color` uses, so the numbers compare
 const BAND = 30;
 // A second, harder bar, because the first one has a trap in it: `ink` is oklch(32% 0.045 152), so at chroma
@@ -127,7 +126,7 @@ function censusBox(b) {
       const o = (y * imgW + x) * ch;
       const r = shot.data[o], g = shot.data[o + 1], bl = shot.data[o + 2];
       n += 1;
-      const { L, C, h } = oklchFromRgb(r, g, bl);
+      const { C, h } = oklchFromRgb(r, g, bl);
       if (C >= CHROMA_MIN) {
         chromaPx += 1; chromaSum += C;
         const k = Math.floor(((h + 360) % 360) / BAND) * BAND;

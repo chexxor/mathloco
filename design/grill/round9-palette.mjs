@@ -19,7 +19,7 @@
 // The predictor's own agreement with the cited numbers is guarded by `node design/grill/okcolor.mjs --selftest`.
 import { readFileSync } from 'node:fs';
 import {
-  parseOklch, asTriple, contrastTriple, tripleToBytes, dist, hueGap, polar, nearestBrand,
+  parseOklch, asTriple, contrastTriple, dist, hueGap, nearestBrand,
   hueWindows, BARS, SAME_COLOUR_BAR, oklchToRgb,
 } from './okcolor.mjs';
 import { LOGO_COLOURS } from '../../src/lib/logo.mjs';

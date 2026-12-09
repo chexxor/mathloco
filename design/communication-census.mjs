@@ -24,7 +24,7 @@
 //
 // The record lands in design/communication/report.json (tracked: round 5's prose cites it).
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { builtPageFiles, onePage, localDay } from './dist-pages.mjs';
 

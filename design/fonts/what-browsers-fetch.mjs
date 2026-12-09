@@ -82,8 +82,6 @@ srv.listen(PORT, '127.0.0.1', () => {
     let total = 0;
     for (const h of hits) { total += h.bytes; console.log('FETCHED ' + h.file.padEnd(52) + h.bytes.toLocaleString() + ' B'); }
     console.log('downloaded for this page: ' + total.toLocaleString() + ' B across ' + hits.length + ' files');
-    const bundle = ['pt-serif-latin-400-normal.woff2', 'pt-serif-latin-ext-400-normal.woff2', 'pt-serif-cyrillic-400-normal.woff2', 'pt-serif-cyrillic-ext-400-normal.woff2', 'pt-serif-latin-700-normal.woff2', 'pt-serif-cyrillic-700-normal.woff2']
-      .map((f) => path.basename(f));
     let b = 0;
     for (const f of ['latin-400', 'latin-ext-400', 'cyrillic-400', 'cyrillic-ext-400', 'latin-700', 'cyrillic-700']) {
       const p = path.join(NM, 'pt-serif', 'files', `pt-serif-${f}-normal.woff2`);

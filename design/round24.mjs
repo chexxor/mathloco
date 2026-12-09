@@ -53,7 +53,7 @@ import sharp from 'sharp';
 import { LOGO_SLOTS, LOGO_COLOURS } from '../src/lib/logo.mjs';
 import { paletteTokens, declareCandidate } from './palette-tokens.mjs';
 import { contrastTriple, BARS, hueGap, nearestBrand, SAME_COLOUR_BAR, dist } from './grill/okcolor.mjs';
-import { ROWS, TAB_BASE, TAB_SIZES, PROPOSED_TOKEN, GOLD_FAMILY, GOLD_HUES, GOLD_CHROMAS, GOLD_L_FLOOR, familyOf, candidateName } from './grill/round24-options.mjs';
+import { ROWS, TAB_BASE, TAB_SIZES, GOLD_FAMILY, GOLD_HUES, GOLD_CHROMAS, GOLD_L_FLOOR, familyOf, candidateName } from './grill/round24-options.mjs';
 import { recolourPage, recolourCard, labelsFor, hueOfPaint } from './grill/paint-logo.mjs';
 import { distState, staleLine } from './dist-fresh.mjs';
 import { shotHeight } from './grill/shot-height.mjs';

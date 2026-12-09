@@ -91,7 +91,7 @@ for (const w of widths) {
     const raw = execFileSync(process.execPath,
       ['design/grill/dist-measure.mjs', 'dist/client', '/', 'design/grill/nav-lockup.js', w, h, `${TMP}/nav-${w}.png`],
       { encoding: 'utf8' });
-    try { json = JSON.parse(raw.slice(raw.indexOf('{'))); } catch { console.error(`  no report posted at ${w}px — retrying once`); }
+    try { json = JSON.parse(raw.subarray(raw.indexOf('{'))); } catch { console.error(`  no report posted at ${w}px — retrying once`); }
   }
   if (!json) { console.error(`nav-lockup: firefox posted nothing at ${w}px after two attempts`); process.exit(1); }
   const rung = rungFor(w);

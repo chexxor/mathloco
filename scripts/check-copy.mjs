@@ -36,7 +36,6 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.argv.find((a) => a.startsWith('--root='))?.slice('--root='.length) ?? join(HERE, '..');
 
 const EN_DASH = '\u2013';     // Minneapolis–St. Paul, and every paired place name this site pairs
-const HYPHEN = '-';
 
 // The phrase's slots. `strip` takes the file text and returns the phrase, or null when the slot is gone.
 const SLOTS = [

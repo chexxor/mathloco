@@ -28,7 +28,6 @@ const tokens = {
 const T = (name, fg, bg, bar = 4.5) => ({ kind: 'text', name, fg, bg, bar });
 const K = (name, fg, bg) => ({ kind: 'keyline', name, fg, bg, bar: 3 });
 const L = (name, fill, ground, bar = 1.35) => ({ kind: 'layer', name, fill, ground, bar });
-const O = (name, top, onto, label, bar = 4.5) => ({ kind: 'over', name, top, onto, label, bar });
 const S = (name, top, onto, label, bar = 1.35) => ({ kind: 'shadow', name, top, onto, label, bar });
 
 const pairs = [

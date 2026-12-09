@@ -90,7 +90,7 @@ function resolveVar(name) {
 function substVars(s, depth = 0) {
   if (depth > 6 || !s.includes('var(')) return s;
   return substVars(
-    s.replace(/var\((--[\w-]+)(\s*,\s*(.+))?\)/g, (full, v, _c, fb) => {
+    s.replace(/var\((--[\w-]+)(\s*,\s*(.+))?\)/g, (_full, v, _c, fb) => {
       const resolved = resolveVar(v);
       if (resolved) return String(resolved);
       if (fb) return substVars(fb.trim(), depth + 1);
@@ -401,7 +401,6 @@ for (const [tok, decls] of byToken) {
   const occ = occurrences.get(tok);
   for (const f of occ.files) {
     const surface = surfaceOf(f);
-    const nonText = /icons\//.test(f) || /(^|\s)(fill-current|stroke-current)/.test(f);
     const ratio = contrast(colour, SURFACES[surface]);
     const key = `${colour} @ ${surface} :: ${f}`;
     colourRecords.set(key, {
@@ -487,7 +486,6 @@ mkdirSync('design', { recursive: true });
 writeFileSync('design/drift.json', JSON.stringify(out, null, 2));
 
 // ---------------------------------------------------------------- summary (<= 25 lines)
-const pct = (a, b) => `${((a / b) * 100).toFixed(0)}%`;
 console.log(`files: ${markupFiles.length} markup + ${cssFiles.length} css under ${SRC}/`);
 console.log(`class tokens: ${located.length} written, ${tokens.length} distinct, ${unresolved.length} unresolved by the oracle, ${blindSpots.size} dynamic blind spot(s)`);
 const AXES = Object.entries(axes).filter(([, a]) => a.distinct > 0);

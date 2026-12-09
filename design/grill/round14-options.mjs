@@ -96,7 +96,7 @@ export const OPTIONS = [
       'the leaf the page is allowed one of) and the most resolution shortfall, because 1192px of band is painted ' +
       'from a 1024px scan.',
     plates: [{ key: 'band-hero', plate: BAND_PLATE, w: 1192, h: 320, where: 'the hero band' }],
-    css: ({ grid }) => `
+    css: ({ grid: _grid }) => `
 @media (min-width: 1024px) {
   ${GRID} { display: block; }
   [data-slot="PS-1"] { max-width: none; margin: 0 0 32px; }
@@ -252,7 +252,6 @@ footer [data-logo="hero"] [class~="fill-gold"] { fill: var(--color-gold-on-ink);
     apply: (html, ctx) => {
       const i = html.indexOf(SCHEDULE_SECTION_OPEN);
       if (i < 0) throw new Error(`no schedule section (${SCHEDULE_SECTION}) to put the leaf before`);
-      const p = SHELF_PLATES[1];
       const band = `<section data-plate="BAND"><img data-plate="BAND" alt="${ctx.alt('leaf-native')}" width="698" height="350" src="${ctx.uri('leaf-native')}"></section>`;
       return html.slice(0, i) + band + html.slice(i);
     },

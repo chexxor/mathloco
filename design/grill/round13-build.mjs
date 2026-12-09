@@ -55,7 +55,6 @@ const letter = (id) => {
   if (i < 0) throw new Error(`round13-build: ${id} is not in the report's variant list — the specimen would label a picture that was never measured`);
   return String.fromCharCode(65 + i);
 };
-const byId = (id) => { const v = VS.find((x) => x.id === id); if (!v) throw new Error(`round13-build: no measurement for ${id}`); return v; };
 // A subset run (`npm run round13 -- stack-fill`) measures fewer options; the prose has to say less rather than
 // assert something about a picture that was never taken.
 const maybe = (id) => VS.find((x) => x.id === id);
@@ -175,7 +174,7 @@ const panels = VS.map((v) => {
 </section>`;
 });
 
-const plateShapes = Object.entries(P1.boxes).map(([key, b]) => {
+const plateShapes = Object.entries(P1.boxes).map(([_key, b]) => {
   const j = b64(b.png);
   return `<figure class="shape">
     ${j ? `<img class="box" src="data:image/png;base64,${j}" width="${b.w}" height="${b.h}" data-w="${b.w}" data-h="${b.h}" alt="the Byrne Euclid leaf cropped to ${b.w} by ${b.h}">` : ''}
@@ -187,7 +186,6 @@ const plateShapes = Object.entries(P1.boxes).map(([key, b]) => {
 const shippedWithPlate = maybe('row-shipped');
 const reviewAt = R.reviewBaseline?.at;
 const reviewGate = R.reviewBaseline?.gate;
-const reviewGateColor = R.shippedColor?.strongPct;
 const ps3Run = maybe('stack-fill-ps3-too');
 const rec = maybe(RECOMMEND);
 const other = maybe('stack-3x2');

@@ -29,7 +29,6 @@
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
-import { emittedRoutes } from "../emitted-routes.mjs";
 import { builtPageFiles, decode, onePage, pageFileFor } from "../dist-pages.mjs";
 import { distState, staleLine } from "../dist-fresh.mjs";
 import { shotHeight } from "../grill/shot-height.mjs";

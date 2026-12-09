@@ -70,7 +70,6 @@
       for (const el of cand.querySelectorAll('h1,h2,p')) {
         const cs = getComputedStyle(el);
         const L = lines(el); if (!L) continue;
-        const fs = parseFloat(cs.fontSize);
         out.runs.push({
           name, tag: el.tagName.toLowerCase(), role: el.className || el.tagName.toLowerCase(),
           col: el.closest('[data-box]')?.getAttribute('data-box') || '',

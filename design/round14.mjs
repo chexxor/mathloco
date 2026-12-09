@@ -30,13 +30,12 @@
 //
 // No new gate logic: the FAILs are the gates' own rules, so a specimen can never disagree with CI. A mutation that
 // changes nothing THROWS (except the incumbent, which plants an inert marker and says so).
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { OPTIONS, PHONE_STATES } from './grill/round14-options.mjs';
 import { plateSource, cropFor, keepPct } from './grill/plate-crop.mjs';
-import { shotHeight } from './grill/shot-height.mjs';
-import { probeRetry, cropBox, cropStats, makeInstruments, scaleTo } from './grill/round-instruments.mjs';
+import { cropBox, cropStats, makeInstruments, scaleTo } from './grill/round-instruments.mjs';
 import { LOGO } from '../src/lib/logo.mjs';
 import { pageFile } from './emitted-routes.mjs';
 import { resolve } from 'node:path';
@@ -45,7 +44,6 @@ const SCRATCH = '.design/tmp-round14';
 const ART = '.design/tmp-art';
 const PAGE = pageFile('/', resolve('dist/client'));   // the render snapshot for `/` since ADR-0012
 const OUT = 'design/grill/round14';
-const RENDER = '.design/render';
 
 // One display factor for every whole-page photograph in the specimen, so five pages compare as compositions
 // rather than as sizes (D160). 0.22 keeps a 4284px page under 950px tall and a 1240 viewport under 275px wide.
@@ -217,7 +215,6 @@ try {
     // the builder guessed wrong once (it read WIDTHS[0] off Object keys, which sort ascending, and labelled a 1240
     // crop "at 390"). The width travels with the crop from here.
     const detailScaled = detail ? { ...(await scaleTo(detail, `${SCRATCH}/hero-${o.id}-scaled.png`, DETAIL_SCALE)), at: SPACE_WIDTHS[0], cropOf } : null;
-    const art = at[SPACE_WIDTHS[0]].imgs.filter((m) => /png|webp/.test(m.src || '')).length;
     report.options.push({ ...o, plates: o.plates.map((p) => p.key), at, gate, color, shots, detail: detailScaled, cropOf, delta: Object.fromEntries(SPACE_WIDTHS.map((w) => [w, d(at[w], w)])) });
     for (const w of SPACE_WIDTHS) say(`  @${String(w).padEnd(5)} page ${String(at[w].pageH).padEnd(5)} (${d(at[w], w)}) · painted ${at[w].paintedPct}% · empty ${at[w].emptyPct}% · imgs ${at[w].imgs.length} · mark ${at[w].mark?.w ?? '—'}`);
     say(`  gate ${gate.fails.length ? `${gate.fails.length} FAIL: ${gate.fails.slice(0, 2).join(' | ')}` : 'green'}${gate.gaps?.length ? ` (+${gate.gaps.length} unmeasured)` : ''} · colour >=${NAMED_CHROMA} ${color[1240]?.strongPct}% @1240, ${color[390]?.strongPct}% @390 · mark min stroke ${gate.minStrokePx ?? '?'}px`);

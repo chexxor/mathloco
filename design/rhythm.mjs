@@ -49,7 +49,6 @@ if (!STALE.fresh && !STALE.allowed) { console.error(`check:rhythm: ${staleLine(S
 mkdirSync('.design/tmp-rhythm', { recursive: true });
 mkdirSync('design/rhythm', { recursive: true });
 
-const dir = (l) => `.design/tmp-whitespace${l === 'shipped' ? '' : `/dist-${l}`}`;
 // The built page's own fingerprint is part of the cache name. Without it a variant JSON measured against an
 // EARLIER build is read back as if it described the current one: after the join card lost its image, the
 // shipped row moved to 4127px at 390 while the cached variant rows still said 4062, and the printed deltas

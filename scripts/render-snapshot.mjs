@@ -24,20 +24,35 @@
 //
 // How it renders: it feeds the built `dist/server/entry.mjs` a Request and an env whose `ASSETS` binding
 // reads `dist/client`, which is exactly the shape the Cloudflare adapter expects. `cloudflare:workers`
-// does not exist in Node, so a module resolver stubs it; nothing in `src/` reads it on these routes.
+// does not exist in Node, so a resolver hook stubs it; nothing in `src/` reads it on these routes.
+// The stub exports an empty `env` and no `cache` (ADR-0012, D512): the D1 and KV bindings reach the
+// handler through the `env` argument, which the instrument passes itself.
+//
+// The hook is `module.registerHooks()`' synchronous in-thread form. It moved off `module.register()`
+// (which took a separate loader module, `scripts/cf-workers-shim.mjs`) because the Node types deprecate
+// `register()` in favour of `registerHooks()` (@measured 2026-12-08: astro check flagged the import
+// ts6385/ts6387; the stub's bytes and the rendered pages are unchanged - six routes diffed byte-for-byte
+// against the register()-rendered snapshot, Linux native, Node 24.22.1).
 //
 // The freshness rule (D156, the same one `design/dist-fresh.mjs` enforces for dist): a snapshot is only
 // audit-grade if it was rendered from the artifact that is on disk right now. The manifest records the
 // newest mtime under `dist/client` at render time; `pageFile()` refuses a snapshot whose stamp predates
 // the artifact. A stale snapshot is a second calendar the gates audit and the Worker never serves.
-import { register } from 'node:module';
+import { registerHooks } from 'node:module';
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { distState, staleLine } from '../design/dist-fresh.mjs';
 import { manifestPageRoutes, emittedRoutes, artifactStamp } from '../design/emitted-routes.mjs';
 import { FROZEN_TODAY_FLAG, FROZEN_NOW_FLAG, frozenNow } from '../src/lib/event-window.mjs';
 
-register('./cf-workers-shim.mjs', import.meta.url);
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === 'cloudflare:workers') {
+      return { url: 'data:text/javascript,export const env = {}; export const cache = undefined;', shortCircuit: true };
+    }
+    return nextResolve(specifier, context);
+  },
+});
 
 const argv = process.argv.slice(2);
 const argOne = (flag, dflt) => {

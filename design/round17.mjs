@@ -19,7 +19,7 @@
 // pretending they ran.
 
 import { mkdirSync, rmSync, cpSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { OPTIONS, WIDTHS, SHOT_WIDTHS, RAMP_TOKENS } from './grill/round17-options.mjs';
 // The colour maths is the shared module, asserted against the numbers DESIGN.md cites (okcolor.mjs --selftest),
@@ -312,7 +312,7 @@ for (const opt of OPTS) {
     console.log(`${opt.label.padEnd(22)} NOT MEASURED — ${measure[unmeasured[0]].probeError.slice(0, 90)}`);
     continue;
   }
-  const m = measure[1240], nav = m.nav, hero = m.hero;
+  const m = measure[1240], hero = m.hero;
   const entry = {
     label: opt.label,
     title: opt.title,

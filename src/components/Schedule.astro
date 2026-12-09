@@ -15,7 +15,6 @@ import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow } from '../lib/event-window.mjs
 // still come from `standingExits()` in the resolver, so a notice cannot name a platform `src/lib/rsvp.mjs`
 // does not know (D264).
 import CalendarAnswer from './CalendarAnswer.astro';
-import type { UpcomingItem } from '../lib/content.ts';
 // (Round 6, MS76: the `seriesGroups` import is gone. `check:row-labels` re-derives the label a row must carry
 // from `publishedName()` in `src/lib/event-groups.mjs` — the module still owns the vocabulary, it just no longer
 // owns a grouping, because the page no longer groups.)
@@ -184,7 +183,8 @@ const omittedText = omitted.join(' ');
 // only re-encodes a rule the row already knows is a second source of truth (D264).
 // MS53 (S133, D517) grouped the rows by series and painted them in group order; MS76 (round 6, F2) supersedes
 // that: the rows are printed in the order the window produces them — ascending by date — and each row carries
-// its own format label. `UpcomingItem` is still the shape a row is, so the type is used by the call sites below.
+// its own format label. (`UpcomingItem` was the shape a row was typed as; the import went out with the hint
+// astro check flagged - nothing below reads the type, @measured 2026-12-08.)
 // q25 ("How do I get to the venue?"), D375. `node design/visitor-questions.mjs` says the question belongs on
 // `/` and `/dates`; D372 answered it on `/join`, the page a visitor reaches after they have already decided
 // to come, which the probe prices as ANSWERED-ELSEWHERE - a placement defect, kept apart from a missing fact

@@ -39,7 +39,6 @@ const BASE = OPTS.find((o) => o.label === 'shipped');
 if (!BASE) throw new Error('round17-build: the record has no `shipped` row, so every delta would be an orphan');
 // The record's own width order. Integer-like keys iterate ascending, which silently made the phone the "first width"
 // of a specimen in an earlier round (D158/D165 lineage) — read the list the runner wrote, not Object.keys.
-const WIDTHS = need(R.widths, 'widths');
 const PHOTO_WIDTHS = [1240, 390];
 // A crop is the header plus the hero plus the copy that sits under it. Tall enough that the bar's relationship to the
 // page is visible, short enough that 14 of them fit on one screen.
@@ -257,7 +256,6 @@ const warmBlock = WARM_LABELS.map((l) => OPTS.find((o) => o.label === l)).filter
   const runs = o.gates || [];
   const gr = runs[0];
   const realFails = gr ? (gr.fails || []).filter((f) => !/RENDER GATE:/.test(f) && !/measurement failed|TIMEOUT/.test(f)) : [];
-  const flaked = gr && (gr.fails || []).some((f) => /measurement failed|TIMEOUT/.test(f));
   const gate = !gr ? 'gate not run' : gr.ok ? 'shipped gate clean' : (realFails.length ? `${realFails.length} shipped-gate failure(s): ${realFails.slice(0, 3).map((f) => f.trim()).join(' | ')}` : 'gate red only because a probe flaked');
   return `<li><b>${o.label}</b> - ground ${g.oklch} = rgb(${g.bytes})${g.paintedBy !== BASE.headline.groundReport.paintedBy ? '' : ' (ground unchanged from shipped)'}. Layer vs page <b>${g.layerVsPage}</b>, OKLab distance from the page ground <b>${dPage}</b>. Roles painted on it: ${Object.entries(g.roles).filter(([r]) => r !== 'band-text').map(([r, v]) => `${r} ${v}`).join(', ')}. ${fails.length ? 'Below its bar: ' + fails.join('; ') + '.' : 'Every role clears its bar.'} Nav ink as painted: ${g.paintedMin}${g.paintedBrand ? ', brand distance ' + g.paintedBrand : ''}. ${gate}.</li>`;
 });

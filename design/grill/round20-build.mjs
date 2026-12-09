@@ -46,7 +46,7 @@ if (!cssFiles.length) throw new Error(`round20-build: no stylesheet in ${ASSETS}
 let SHEET = cssFiles.map((n) => readFileSync(resolve(ASSETS, n), 'utf8')).join('\n');
 
 const MIME = { woff2: 'font/woff2', woff: 'font/woff', css: 'text/css', js: 'text/javascript', png: 'image/png', webp: 'image/webp' };
-SHEET = SHEET.replace(/url\(\/_astro\/([^)"']+)\)/g, (m, name) => {
+SHEET = SHEET.replace(/url\(\/_astro\/([^)"']+)\)/g, (_m, name) => {
   const p = resolve(ASSETS, name);
   if (!existsSync(p)) throw new Error(`round20-build: the sheet references /_astro/${name}, which is not in the build — the specimen would show fallback type while claiming the shipped faces`);
   const ext = name.split('.').pop();

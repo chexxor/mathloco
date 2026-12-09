@@ -40,8 +40,6 @@ export const RAMP_TOKENS = {
 
 // The built nav, exactly as Astro writes it (double quotes, one line, comments between the elements).
 const HEADER_OPEN = '<header class="bg-paper">';
-const NAV_MARK = '<a href="/" class="flex-shrink-0 whitespace-nowrap py-2 font-body text-body text-ink" aria-label="Matheapolis, home">Matheapolis</a>';
-const NAV_LABEL = '<a href="/schedule" class="whitespace-nowrap py-2 text-label text-ink font-medium hover:text-gold" aria-label="Navigate to Schedule">Schedule</a>';
 const LANE = '<div class="text-label uppercase tracking-wide mb-4"><span class="text-ink-3">Minneapolis math club</span></div>';
 
 // Anchors in the BUILT page for the structural options (the operator's 2026-11-08 ruling: separate the bar
@@ -66,7 +64,7 @@ ${mark ? `  nav a[aria-label="Matheapolis, home"]{font-size:var(${RAMP_TOKENS[ma
 // The mutation drops `bg-paper` so the candidate class is the only ground on the bar; the runner then measures the
 // bytes Firefox paints and derives the layer contrast and the role contrasts from them (round17.mjs, groundReport).
 const groundCss = (name, value) => `<style>:root{--w-${name}:${value}}.bg-w-${name}{background-color:var(--w-${name})}</style>`;
-const warmGround = (name, value) => ({
+const warmGround = (name, _value) => ({
   where: 'Layout.astro `header`', from: HEADER_OPEN, to: `<header class="bg-w-${name}">`,
 });
 

@@ -40,7 +40,7 @@ for (const w of widths) {
     { encoding: 'utf8' });
   let json;
   try {
-    json = JSON.parse(raw.slice(raw.indexOf('{')));
+    json = JSON.parse(raw.subarray(raw.indexOf('{')));
   } catch {
     // A firefox that posted nothing is a flake this rig has seen before (design/README.md: the render
     // gate retries it). Retrying once is cheaper than trusting a row of numbers with a hole in it.

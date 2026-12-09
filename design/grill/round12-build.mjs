@@ -140,7 +140,7 @@ for (const a of ART) {
   const full = await stats(src);
   const asp = full.w / full.h, target = s.w / s.h;
   const keep = +(asp > target ? target / asp : asp / target).toFixed(2);
-  const { file, buf } = await crop(src, a.slot);
+  const { buf } = await crop(src, a.slot);
   const c = await stats(buf);
   const jpeg = (await sharp(buf).jpeg({ quality: 72 }).toBuffer()).toString('base64');
   rows.push({

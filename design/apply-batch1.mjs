@@ -55,7 +55,7 @@ for (const f of live) {
   const src = readFileSync(f, 'utf8');
   // Only class attribute literals are touched: the same token in prose or a <style> block is not a
   // class write and this script has no business rewriting those.
-  const out = src.replace(/(class(?::list)?=)(?:"([^"]*)"|'([^']*)')/g, (m0, attr, dq, sq) => {
+  const out = src.replace(/(class(?::list)?=)(?:"([^"]*)"|'([^']*)')/g, (_m0, attr, dq, sq) => {
     const quote = dq === undefined ? "'" : '"';
     const body = dq ?? sq;
     const toks = body.split(/(\s+)/);

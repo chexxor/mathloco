@@ -30,9 +30,6 @@ const pages = Object.fromEntries(SRC.map((w) => [w, load(w)]));
 const s = (pairs) => pairs.map(([k, v]) => `${k}:${v};`).join('');
 const px = (v) => `${Math.round(v * SCALE)}px`;
 
-const surfaceOf = (page, clsStart, tag) =>
-  page.surfaces.find((x) => x.tag === tag && (x.cls || '').startsWith(clsStart));
-const boxOf = (page, pred) => page.media.find(pred);
 
 // Slot boxes are MEASURED, not drawn to taste, and they are looked up rather than remembered.
 // `design/whitespace-survey.mjs` reports the children of every container whose COMPUTED display is grid/flex
@@ -142,7 +139,6 @@ const before = SRC.map((w) => {
   return `<li><b>${w}px</b>: page ${p.height}px tall, painted <b>${p.paintedPct}%</b> of pixels differ from their own ground by the 0.05 same-colour bar; <b>${p.emptyRunPct}%</b> of the page height sits in ${p.emptyRuns} empty runs of at least ${p.gapMin}px.</li>`;
 }).join('');
 
-const meet = pages[1240].media.find((m) => m.tag === 'img' && /Meetup/.test(m.src || ''));
 const colourSurvey = existsSync('.design/tmp-color/survey-root-1240.json')
   ? JSON.parse(readFileSync('.design/tmp-color/survey-root-1240.json', 'utf8')) : null;
 

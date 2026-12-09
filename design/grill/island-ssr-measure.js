@@ -4,7 +4,6 @@
 // Run: node design/grill/artifact-measure.mjs --root dist/client --pages chat/index.html \
 //        --probe design/grill/island-ssr-measure.js --widths 1240,375,320 --out design/grill/island-ssr/
 window.__measure = function () {
-  const px = (v) => Math.round(parseFloat(v) * 100) / 100;
   const box = (el) => { const r = el.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; };
   const out = [];
   const status = document.querySelector('[role="status"]');

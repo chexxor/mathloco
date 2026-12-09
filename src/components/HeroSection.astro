@@ -3,7 +3,7 @@ import PhotoSlot from './PhotoSlot.astro';
 import EventCard from './EventCard.astro';
 import config from '../config.json';
 import { content, value, upcoming, formatDate } from '../lib/content.ts'; // timeSpan came out with the hero card's own drawing (MS49, S128): EventCard.astro renders the hour sentence, and an import nothing reads is a claim this file no longer makes
-import { todayIn, snapshot, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
+import { todayIn, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
 import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // The primary control's destination is the resolver's answer for the date the hero prints, so the hero cannot
 // point at a page the row under it disagrees with (D384). One call to the same `signUpPaths()` the rows use.

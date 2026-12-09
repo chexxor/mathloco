@@ -258,15 +258,16 @@ function scanDuplicates(built, baseline) {
         if (shared.length < 3 || (jaccard < 0.45 && overlap < 0.5)) continue;
         const row = {
           rule: 'near-duplicate-surface', file, signature: dupSignature(a.own, b.own),          shared: shared.length, sharedWords: shared.join(','),
-          jaccard: +jaccard.toFixed(3), overlap: +overlap.toFixed(3),
+          jaccard: +jaccard.toFixed(3), overlap: +overlap.toFixed(3), files: [file],
           detail: `${a.surface}: "${a.own}"  <>  ${b.surface}: "${b.own}"`,
         };
         // One row per pair, not one row per page that carries it: the same twin can appear on three emitted pages,
-        // and three identical baseline rows would read as three defects.
+        // and three identical baseline rows would read as three defects. `files` is part of the row's own type now:
+        // the property was assigned after creation and astro check read it as one that may not exist (ts2568,
+        // @measured 2026-12-08).
         const bucket = known.has(row.signature) ? openSeen : failSeen;
         const prev = bucket.get(row.signature);
         if (prev) { if (!prev.files.includes(file)) prev.files.push(file); continue; }
-        row.files = [file];
         bucket.set(row.signature, row);
       }
     }

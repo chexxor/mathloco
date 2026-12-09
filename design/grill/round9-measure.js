@@ -14,7 +14,7 @@
 // The `marks[]` records are emitted in the SAME shape design/grill/render-measure.js produces, which is what
 // lets the existing logo-pixels.mjs probe cluster this specimen's pixels without a second probe.
 (() => {
-  const out = { done: false, kind: 'round9', vw: innerWidth, vh: innerHeight, dpr: devicePixelRatio, contentHeight: 0, panels: [], marks: [], tokens: {}, fonts: [], errors: [] };
+  const out = /** @type {any} */ ({ done: false, kind: 'round9', vw: innerWidth, vh: innerHeight, dpr: devicePixelRatio, contentHeight: 0, panels: [], marks: [], tokens: {}, fonts: [], errors: [] });
   // ONE post per run: the harness closes the run on the post that carries `done:true`, and errors are
   // accumulated in `out.errors` and ride along on that post rather than posting themselves.
   //

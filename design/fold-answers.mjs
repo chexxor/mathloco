@@ -56,7 +56,7 @@ for (const w of widths) {
         const raw = execFileSync(process.execPath,
           ['design/grill/dist-measure.mjs', dist, '/', 'design/grill/fold-answers.js', w, h],
           { encoding: 'utf8' });
-        json = JSON.parse(raw.slice(raw.indexOf('{')));
+        json = JSON.parse(raw.subarray(raw.indexOf('{')));
       } catch {
         if (attempt < 2) console.error(`  no report at ${w}x${h} — retrying once`);
       }

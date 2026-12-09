@@ -52,7 +52,6 @@ window.__measure = async function () {
     const a = parse(canon(fg)), b = parse(canon(bg));
     if (!a || !b) return null;
     const c = [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]));
-    const al = a[3] + b[3] * (1 - a[3]);
     const L = (v) => 0.2126 * lin(v[0]) + 0.7152 * lin(v[1]) + 0.0722 * lin(v[2]);
     const l1 = L(c), l2 = L(b);
     return px((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05));

@@ -17,7 +17,7 @@
 //
 // Not a gate. It is the measurement a decision about line weight has to be taken from; the gate stays
 // `check:render` (pair, 3.0 graphic bar, >=1px device stroke, shape count).
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const argv = process.argv.slice(2);
