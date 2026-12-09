@@ -502,8 +502,12 @@ function selftest(base) {
     if (hit) console.log(`  selftest ok   - ${name}${clone ? ' [clone mode]' : ''}: caught "${hit.slice(0, 92)}"`);
     else { bad++; console.log(`  selftest FAIL - ${name}: planted a defect the gate did not see (${problems.length} problems reported)`); }
   }
+  // Controls are plan-side classes: both plant into a PLAN.md row (a parked row, a gate row), and a clone
+  // carries no PLAN.md - run there they fail "nothing to plant into" and red the build for a reason that
+  // has nothing to do with the projection, which is exactly how the 2026-12-09 staging push failed CI's
+  // check:plan:selftest. Same treatment as plan-side plantings: skipped in a clone, and the summary says so.
   let held = 0;
-  for (const [name, mutate, ruleRe] of controls) {
+  for (const [name, mutate, ruleRe] of inClone ? [] : controls) {
     const p = { plan, proj, next, cites };
     let delta;
     try { delta = mutate(); } catch (e) { bad++; console.log(`  selftest FAIL - ${name}: nothing to plant into (${e.message})`); continue; }
@@ -515,7 +519,7 @@ function selftest(base) {
   }
   if (!inClone && skipped) { console.log('check:plan:selftest FAIL - ' + skipped + ' plantings were skipped outside a clone: a skipped planting proves nothing'); return 1; }
   if (inClone && plantings.length - skipped < 8) { console.log('check:plan:selftest FAIL - fewer than 8 clone-mode plantings: the projection is audited with no detector'); return 1; }
-  console.log(`check:plan:selftest - ${plantings.length - skipped} plantings${inClone ? ' [clone mode: ' + skipped + ' plan-side classes skipped, no ' + PLAN + ' in a clone; every projection-side class planted]' : ''}, ${bad ? bad + ' undetected' : 'all detected'}; ${held} negative control(s) held (a px constant with no cost verb is not a price); control clean (${(inClone ? milestoneRows(proj) : milestoneRows(plan)).length} milestones).`);
+  console.log(`check:plan:selftest - ${plantings.length - skipped} plantings${inClone ? ' [clone mode: ' + skipped + ' plan-side classes skipped, no ' + PLAN + ' in a clone; every projection-side class planted]' : ''}, ${bad ? bad + ' undetected' : 'all detected'}; ${inClone ? controls.length + ' negative control(s) skipped (plan-side: they plant into ' + PLAN + ', which a clone does not carry)' : held + ' negative control(s) held (a px constant with no cost verb is not a price)'}; control clean (${(inClone ? milestoneRows(proj) : milestoneRows(plan)).length} milestones).`);
   return bad ? 1 : 0;
 }
 const args = process.argv.slice(2);
