@@ -67,6 +67,7 @@ const sources = ROOTS.filter(existsSync)
 const PATHRE = /['"`]((?:design|\.design|docs|src|scripts|public|\.notes\/runbooks)\/[A-Za-z0-9._/-]*[A-Za-z0-9])['"`]/g;
 
 const KNOWN_GONE = {
+  'scripts/cf-workers-shim.mjs': 'deleted 2026-12-08 in the stray-0 rounds lint half (**S216**, **D612**): the round migrated `scripts/render-snapshot.mjs` off `module.register()` — which needed a separate loader module — to `module.registerHooks()`, because the Node types deprecate `register()`; the six rendered routes are byte-identical through the new hook path @measured 2026-12-08. The comment in `render-snapshot.mjs` names it in the past tense — the citation IS the record of the move, same class as the events-harvest entries below',
   'design/decision-audit.mjs': 'DESIGN.md cites it as the probe written in a session that never committed it; the citation IS the lesson',
   // The runbook home moved to `docs/howto/` on 2026-11-20 (MS40 P2, D456), and every live citation - AGENTS.md, the
   // astro skill, ci.yml, .gitignore, the two live probes, a design record and ADR 0001 - was moved in that commit.
@@ -126,6 +127,8 @@ const PENDING = [
   [/^design\/roundX\.mjs$/, 'in-memory selftest fixture in scripts/check-probe-paths.mjs (D496): the synthetic spawner the detector is planted in; the verdict is pure, so the fixture never lands on disk'],
   [/^design\/old\/[A-Za-z0-9._-]+\.mjs$/, 'in-memory selftest fixture in scripts/check-probe-paths.mjs (D496): the qualified-but-wrong-directory planting - a planting that resolves would prove nothing'],
   [/^docs\/gate-artifact-nobody-wrote\.md$/, 'in-memory selftest fixture in scripts/check-plan.mjs (S206, D601): rule 14 plants a gate artifact that must NOT exist - a planted path that resolved would prove nothing. Same class as the check-probe-paths fixtures above (D496), and the reason this entry is named rather than generalised'],
+  [/^src\/components\/Fixture[A-I]\.astro$/, 'in-memory selftest fixture in scripts/check-falsy-render.mjs (S216, D612): the nine plantings for the falsy-guard rules are virtual .astro documents the walker reads from memory, so no file is written; a fixture that resolved would prove nothing (same class as the D496 entries above)'],
+  [/^src\/lib\/fake\.mjs$/, 'in-memory selftest fixture in scripts/check-falsy-render.mjs (S216, D612): the scoping planting - a `.length &&` in a .mjs file is a boolean expression, not a paint path, and the gate must stay silent on it; virtual, never written (same class as the D496 entries above)'],
 ];
 const pending = (p) => PENDING.find(([re]) => re.test(p));
 

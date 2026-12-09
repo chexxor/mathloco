@@ -23,8 +23,11 @@ export const prerender = true;
     <h1 class="text-display-1 font-extrabold text-ink">We could not find that page</h1>
     {/* The status code is the subtitle, not a label above the heading (S040, 2026-11-14): `check:naming`
        now fails any text between `<main>` and the first heading, and a code under the sentence reads the way
-       a printed page sets one. */}
-    <p class="mt-2 text-label uppercase tracking-wide text-ink-3 mb-6">404</p>
+       a printed page sets one.
+       `data-status-code` is the handle S216 / D612 ask for: `check:stray-number` fails an integer the
+       artifact paints on its own unless a declared handle says what it is, and this number is the one integer on
+       the site that is deliberately alone - a status code set as typography, not a count of nothing. */}
+    <p class="mt-2 text-label uppercase tracking-wide text-ink-3 mb-6" data-status-code="404">404</p>
 
     {/* MS41 (S090, D467): the two controls and the line above them become one declared context. The lede is what
         says what the page is offering, so it is inside the block rather than near it. The numbers this choice rests

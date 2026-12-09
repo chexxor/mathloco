@@ -139,7 +139,7 @@ const venueAddress = address ? item.venueAddress ?? null : null;
 const sprite = spriteFor(Astro.locals, markPlatforms(exits));
 ---
 
-{sprite.length && <PlatformMarks platforms={sprite} />}
+{sprite.length > 0 && <PlatformMarks platforms={sprite} />}
 <div class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[auto_1fr] lg:gap-6">
   {/* MS78 (S194, D589): the when column. The leaf is the date as a block and the hour sentence is the date as a
       sentence, and the operator's ask was to put them in the same column: "the hour beside the date". `data-when`
@@ -262,7 +262,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
         that the MS77 card, and the 76.7px before that the 2026-11-29 block; MS79 (S195, D590)'s platform-name
         labels took 36px out of the card, and MS81's title band (A2) put 16.0px back into the stacked card
         @measured 2026-12-08 by the same probe. */}
-    {exits.length && (
+    {exits.length > 0 && (
       <div data-exit-line class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         {/* MS78 (S194, D589): the ways in are introduced by the words that say what they are, then the platform
             marks. `check:rsvp-page`'s rule was written for the opposite shape - "a card is typographic" (D-B, D-D,

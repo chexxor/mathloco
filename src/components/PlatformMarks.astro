@@ -60,11 +60,19 @@ import { MARKS, markId } from '../lib/platform-marks.mjs';
  *  Matching is case-insensitive because `spriteFor` answers with the lib's platform names while the prop is
  *  written in prose elsewhere in the component. */
 const given = Astro.props.platforms;
+// S216 / D612: the guard below has to COMPARE, not just test. Astro renders a falsy NUMBER as text, so a
+// `.length && markup` guard paints a literal `0` where the markup should have been silent - the stray "0"
+// the operator saw on `/dates` @measured 2026-12-08. `.length > 0 &&` is the house shape `Schedule.astro`
+// already writes; `check:falsy-render` fails the source shape before anyone builds, and `check:stray-number`
+// fails any built page that still paints a number on its own. Note placement, same day: the first version of
+// this note leaked into `.design/rendered/dates.html` inside a date row - a block comment in a template
+// region opens as HTML text, and a star-slash pair inside a comment closes it early - so this note is line
+// comments carrying neither sequence.
 const wanted = Array.isArray(given) ? given.map((p) => String(p).toLowerCase()) : MARKS.map((m) => m.platform.toLowerCase());
 const marks = MARKS.filter((m) => wanted.includes(m.platform.toLowerCase()));
 ---
 
-{marks.length && (
+{marks.length > 0 && (
   <svg class="hidden" aria-hidden="true">
     {marks.map((m) => (
       <symbol id={markId(m.platform)} viewBox="0 0 24 24">

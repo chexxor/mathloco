@@ -116,11 +116,13 @@ function verdict(data) {
         );
       }
     }
-    if (!/\w+\.length\s*&&\s*<PlatformMarks/.test(site.text)) {
+    if (!/\w+\.length\s*>\s*0\s*&&\s*<PlatformMarks/.test(site.text)) {
       fail.push(
-        `${site.path}: <PlatformMarks> is emitted without guarding that the glyph list is non-empty - spriteFor ` +
-        `returns [] once a render has shipped every glyph it needs, and an unguarded emit ships an empty sprite ` +
-        `(or the whole table when the prop is missing) (D294, MS79).`
+        `${site.path}: <PlatformMarks> is not behind a guard that COMPARES the glyph list - either the emit is ` +
+        `unguarded, or it is guarded by a bare \`.length &&\`, which paints a literal 0 in the markup when the ` +
+        `list is empty (S216, D612; the shape check:falsy-render also fails). spriteFor returns [] once a render ` +
+        `has shipped every glyph it needs, and an unguarded emit ships an empty sprite (or the whole table when ` +
+        `the prop is missing) (D294, MS79).`
       );
     }
   }
@@ -131,9 +133,9 @@ function verdict(data) {
     fail.push(`${COMPONENT}: emits every glyph in MARKS regardless of the platforms prop, which makes every call ` +
       `site's trim a comment rather than a byte fact (MS79, S195, D590).`);
   }
-  if (!/marks\.length\s*&&/.test(componentSrc)) {
-    fail.push(`${COMPONENT}: emits the sprite element even when the filtered list is empty, so a render with nothing ` +
-      `to draw still ships an <svg> (D294).`);
+  if (!/marks\.length\s*>\s*0\s*&&/.test(componentSrc)) {
+    fail.push(`${COMPONENT}: emits the sprite element even when the filtered list is empty, or guards the emit with ` +
+      `a bare \`.length &&\` that paints 0 where the sprite should have been silent (D294; S216, D612).`);
   }
 
   // 6. Behaviour, not shape: make the claim answer, twice, and answer it per glyph.
@@ -235,7 +237,11 @@ const PLANTINGS = [
   })],
   ['emit unguarded - the glyph list is not checked before the sprite is printed', (d) => ({
     ...d,
-    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/\w+\.length && <PlatformMarks/, '<PlatformMarks') })),
+    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/\w+\.length(?:\s*>\s*0)?\s*&&\s*<PlatformMarks/, '<PlatformMarks') })),
+  })],
+  ['guard tests the number instead of comparing it - the emit paints a 0', (d) => ({
+    ...d,
+    sites: d.sites.map((s) => ({ path: s.path, text: s.text.replace(/(\w+)\.length\s*>\s*0\s*&&\s*<PlatformMarks/g, '$1.length && <PlatformMarks') })),
   })],
   ['call site emits the sprite without naming the glyphs it paints', (d) => ({
     ...d,
@@ -247,7 +253,7 @@ const PLANTINGS = [
   })],
   ['component prints the sprite even when nothing needs a glyph', (d) => ({
     ...d,
-    componentSrc: d.componentSrc.replace('marks.length && (\n  <svg class="hidden" aria-hidden="true">', '<svg class="hidden" aria-hidden="true">'),
+    componentSrc: d.componentSrc.replace('marks.length > 0 && (\n  <svg class="hidden" aria-hidden="true">', '<svg class="hidden" aria-hidden="true">'),
   })],
   ['sprite moved into the layout', (d) => ({ ...d, layoutText: d.layoutText + '\n<PlatformMarks platforms={["Meetup"]} />\n' })],
 ];
