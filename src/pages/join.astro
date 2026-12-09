@@ -149,21 +149,26 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           index moves no row (S141 prices sentences; a one-word label is the chrome register R4 already prices).
           The lane is the particulars idiom `/`'s "How it works" card takes in the same round: micro caps in a
           72px lane at `md` and up, stacked over the fact below it. */}
+      {/* Round 10 §1a (critique 2026-12-09, `CostFree.` `PeopleUsually` `BringBring`): Astro collapses the
+          whitespace between `</dt>` and `<dd>`, so the element's DOM text was "CostFree." — the label and
+          the fact in one run, which is what every text extraction reads. An explicit newline text node
+          between them puts the block boundary in the text itself (§6: "/join's <dl> renders at least one
+          newline between dt and dd in the DOM text"); the grid layout is untouched. */}
       <dl class="mt-6 space-y-3 text-body leading-prose text-ink-2 font-body">
         {answers().length > 0 && (
           <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-            <dt class="kicker md:text-right">Cost</dt>
+            <dt class="kicker md:text-right">Cost</dt>{'\n'}
             <dd>{answers().join(' ')}</dd>
           </div>
         )}
         {turnout && (
           <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-            <dt class="kicker md:text-right">People</dt>
+            <dt class="kicker md:text-right">People</dt>{'\n'}
             <dd>{turnout}</dd>
           </div>
         )}
         <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-          <dt class="kicker md:text-right">Bring</dt>
+          <dt class="kicker md:text-right">Bring</dt>{'\n'}
           <dd>Bring nothing.</dd>
         </div>
       </dl>

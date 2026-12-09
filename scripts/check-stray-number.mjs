@@ -44,6 +44,7 @@ const NUMBER_HANDLES = [
   ['data-event-rail', 'the rail the leaf sits in (MS78, S194, D589)'],
   ['data-status-code', 'the HTTP status a not-found page prints as its own subtitle (S216, D612)'],
   ['data-thread-count-label', 'the thread group count on /chat — the display-2 numeral the column’s own word labels ("13 threads"), round 9 §6 (composition brief 2026-12-09, D614); the word is a sibling span, so the numeral’s own text is the number alone'],
+  ['data-nav-date', 'the nav badge — round 10 D1 (critique 2026-12-09) made the chip a SHAPE: a 20px pill whose own text is the day numeral, the date carried by the ISO handle and the aria-label instead of a painted string; the handle is what `check:dated-surfaces` already reads off it'],
 ];
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);

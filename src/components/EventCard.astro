@@ -219,8 +219,18 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
             word against the render clock rather than trusting it here. */}
         <p class="tabular-nums lining-nums">
           <time datetime={item.date}>
+            {/* Round 10 §1a (critique 2026-12-09): the relative word LEADS, it does not follow the preposition.
+                The round-9 shape put "Today," inside the span the sr-only "…at " precedes, so the element's text
+                read "Wednesday, Dec 9 at Today, 6:00 pm" — a data value interpolated into a preposition slot
+                where it is ungrammatical, on / and /dates while the same field read correctly on /chat and
+                /join. The word now sits BEFORE the sr-only date, so the painted sentence is unchanged
+                ("Today, 6:00 pm – 8:00 pm Central") while the spoken and extracted order reads
+                "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central" — one sentence, no "at Today" anywhere.
+                `check:dated-surfaces`'s word rules still read the word off the <time> text (RELATIVE_WORD),
+                and the I56 label-floor needle "<weekday>, <month> <n> at" still matches the sr-only half. */}
+            {word && <span class="text-label text-ink-3">{word}, </span>}
             <span class="sr-only">{formatDate(item.date, 'wide')} at </span>
-            <span class="text-label text-ink-3">{word ? `${word}, ` : ''}{timeSpan(item)}{zone}</span>
+            <span class="text-label text-ink-3">{timeSpan(item)}{zone}</span>
           </time>
         </p>
     </div>
@@ -364,7 +374,13 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
               loses that word. The sr-only carries the ask where the gate and a screen reader read it; the
               visible D589 pointer wording, the count and the aria-hidden plate are untouched, and the sr-only
               is stripped from the gate's `visible`, so the painted label is byte-identical to before. */}
-          {ask.pointer.count} more {ask.pointer.count === 1 ? 'date' : 'dates'} <span class="sr-only">See the dates</span> <span aria-hidden="true">→</span>
+          {/* Round 10 §1a (critique 2026-12-09, "1 more date See the dates →", round 5 unfixed): the
+              destination phrase sat BETWEEN the count and the arrow, so every text extraction of the anchor
+              read "1 more date See the dates →" — three tokens in one sentence slot. The count and the arrow
+              are the visible affordance; the phrase now trails the arrow as an em-dash apposition, so the
+              painted link is unchanged ("1 more date →"), the spoken one reads "1 more date — see the
+              dates", and the extracted one reads "1 more date — see the dates →". */}
+          {ask.pointer.count} more {ask.pointer.count === 1 ? 'date' : 'dates'}<span class="sr-only"> — see the dates</span> <span aria-hidden="true">→</span>
         </a>
       )}
     </div>

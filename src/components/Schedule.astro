@@ -636,12 +636,12 @@ const lede = compact
                       does not apply. I07 carries the declaration (`alsoOn: /`, D616). */}
                   {rhythm && (
                     <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Rhythm</dt>
+                      <dt class="kicker md:text-right">Rhythm</dt>{'\n'}
                       <dd>{rhythm}</dd>
                     </div>
                   )}
                   <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                    <dt class="kicker md:text-right">Arrive</dt>
+                    <dt class="kicker md:text-right">Arrive</dt>{'\n'}
                     <dd>Walk in, find a table, buy a coffee if you want one — that is the rent.</dd>
                   </div>
                   {/* MS47 ask 5: the attendee policy, in the club's own words, on the page a visitor is looking at
@@ -651,12 +651,12 @@ const lede = compact
                       edited apart (D247 inverted). */}
                   {policy.length > 0 && (
                     <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Cost</dt>
+                      <dt class="kicker md:text-right">Cost</dt>{'\n'}
                       <dd>{policy.join(' ')}</dd>
                     </div>
                   )}
                   <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                    <dt class="kicker md:text-right">Bring</dt>
+                    <dt class="kicker md:text-right">Bring</dt>{'\n'}
                     <dd>Bring nothing, prepare nothing, and bring a question if you have one.</dd>
                   </div>
                   {/* MS44 (R1, R4): the card's subject is what a meeting is, and the two sentences above say
@@ -670,7 +670,7 @@ const lede = compact
                       carrying a claim the calendar page does not. */}
                   {noSyllabus && (
                     <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Format</dt>
+                      <dt class="kicker md:text-right">Format</dt>{'\n'}
                       <dd>{noSyllabus}</dd>
                     </div>
                   )}
@@ -683,13 +683,13 @@ const lede = compact
                       beside one date. */}
                   {changeNote && (
                     <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Changes</dt>
+                      <dt class="kicker md:text-right">Changes</dt>{'\n'}
                       <dd>{changeNote}</dd>
                     </div>
                   )}
                   {turnout && (
                     <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">People</dt>
+                      <dt class="kicker md:text-right">People</dt>{'\n'}
                       <dd>{turnout}</dd>
                     </div>
                   )}

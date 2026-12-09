@@ -170,6 +170,11 @@ for (const [k, v] of Object.entries(rest)) {
         {label}
         {srOnly ? <span class="sr-only">{srOnly}</span> : null}
         {qualifier ? <span class="sr-only">{qualifier}</span> : null}
+        {/* Round 10 §1a (critique 2026-12-09, `opens in a new tab→`, round 4 unfixed): the arrow rode the
+            sr-only qualifier's last word with no text node between, so every text extraction read "…opens in
+            a new tab→". The space is a text node now: DOM reads "…opens in a new tab →", the bytes no longer
+            contain "tab→", and the flex layout is untouched (a whitespace-only anonymous item paints nothing). */}
+        {' '}
         {showArrow ? <span aria-hidden="true">→</span> : null}
       </a>
       {/* `block={null}` means the PAGE declared the block around this control (an ancestor carrying
@@ -195,6 +200,8 @@ for (const [k, v] of Object.entries(rest)) {
         {label}
         {srOnly ? <span class="sr-only">{srOnly}</span> : null}
         {qualifier ? <span class="sr-only">{qualifier}</span> : null}
+        {/* Round 10 §1a: the same space the block={null} branch carries — one component, one rule. */}
+        {' '}
         {showArrow ? <span aria-hidden="true">→</span> : null}
       </a>
       {showGloss ? (

@@ -107,6 +107,12 @@ const navItems = [
 // is today, the visible chip says the word the reader actually needs (`Today`) and the ISO handle and the
 // accessible name still carry the date, so the width the word costs is the width of the word it replaces
 // ("Today" is five characters, "5 Dec" is five) @measured 2026-12-06 by `node design/nav-lockup.mjs --no-build`.
+// ROUND 10 D1 (critique 2026-12-09) supersedes the VISIBLE half: the chip is a SHAPE now, not a string —
+// one 20px pill carrying the day numeral, identical on all four routes (the string form painted "Dates Today"
+// on / and /dates and "Dates 9 Dec" on /chat, three variants of the site's most constant element). The words
+// above still build the anchor's accessible name, which is what `check:dated-surfaces`'s chip rules read; the
+// pill carries its own `aria-label` ("Next date, December 9") per D1. The width figures below are the string
+// chip's; the pill is 20px + a 6px margin, cheaper than every variant it replaces.
 const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${dateParts(iso).month}` : '');
 const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
 ---
@@ -200,8 +206,12 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
                 rule nav-chip-name-thin. With no date on the calendar the anchor falls back to the plain label: no
                 sentence about a meeting that does not exist. */}
             {item.date && (
-              <span data-nav-date={item.date} class="hidden xs:inline text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink-3 tabular-nums lining-nums">
-                {' '}{chipText(item.date)}
+              <span
+                data-nav-date={item.date}
+                aria-label={`Next date, ${formatDate(item.date, 'label')}`}
+                class="nav-badge hidden xs:inline-flex"
+              >
+                {dateParts(item.date).day}
               </span>
             )}
           </a>

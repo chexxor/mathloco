@@ -314,16 +314,18 @@ export const scheduleConfigured = (): boolean => filled(content.schedule?.source
  */
 
 /** "Saturday, 14 Nov" — calendar-date parsing, so a build running in UTC cannot print yesterday's date. */
-export const formatDate = (iso: string, style: 'wide' | 'short' = 'short'): string => {
+export const formatDate = (iso: string, style: 'wide' | 'short' | 'label' = 'short'): string => {
   const [y, m, d] = iso.split('-').map(Number);
   if (!y || !m || !d) return iso;
   const dt = new Date(Date.UTC(y, m - 1, d));
-  return new Intl.DateTimeFormat('en-US', {
-    weekday: style === 'wide' ? 'long' : 'short',
-    day: 'numeric',
-    month: 'short',
-    timeZone: 'UTC',
-  }).format(dt);
+  // Round 10 D1 (critique 2026-12-09): the nav badge's aria-label names the date without a weekday
+  // ("December 9") — the pill is the shape, the anchor's name carries the sentence. Same UTC parsing as
+  // the other two styles, so a build in any zone cannot name the day before the one the organizer wrote.
+  const opts: Intl.DateTimeFormatOptions =
+    style === 'label'
+      ? { month: 'long', day: 'numeric' }
+      : { weekday: style === 'wide' ? 'long' : 'short', day: 'numeric', month: 'short' };
+  return new Intl.DateTimeFormat('en-US', { ...opts, timeZone: 'UTC' }).format(dt);
 };
 
 /**

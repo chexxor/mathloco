@@ -336,6 +336,26 @@ main {
 main > * {
   grid-column: 2 / 3;
 }
+/* Round 10 D1 (critique 2026-12-09): the nav's date is a SHAPE, not a string. One 20px pill inside the
+   `Dates` anchor — `--color-accent` fill, the numeral at `--text-micro` in the ratified on-fill colour
+   (`--color-band-text`, the token the primary button label wears; the critique's `--color-accent-on` does
+   not exist in this palette, and band-text on accent measures 5.53 against the 4.5 text bar,
+   @measured 2026-12-09 by design/grill/okcolor.mjs), `border-radius: 999px`, a 6px inline-start margin.
+   A component class rather than utilities because the 20px box and the 6px margin are not steps on the
+   eight-step ladder (check:scale reads spacing utilities, and the pill is chrome, like `.kicker`). */
+.nav-badge {
+  inline-size: 20px;
+  block-size: 20px;
+  margin-inline-start: 6px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-band-text);
+  font: 600 var(--text-micro)/20px var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 /* Round 9 §1 (D614): the masthead kicker — micro, caps, 0.08em, ink-3. It carries the nav's word above
    the h1 while the h1 carries the claim; `check:naming` admits exactly one `data-kicker` element between
    <main> and the h1 (S040's ban on undeclared eyebrows stands). The styling is the label lane's, on
