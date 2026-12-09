@@ -2,9 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import config from '../config.json';
 import Footer from '../components/Footer.astro';
+import NextMeetingBand from '../components/NextMeetingBand.astro';
 import { JOIN_KIND_COPY, joinChannels, paintedKinds, PLATFORMS } from '../lib/rsvp.mjs';
 import { answers, content, value } from '../lib/content.ts';
 import { newTabQualifier } from '../lib/links.mjs';
+// Round 9 §4 (composition brief 2026-12-09): the page's tonal mass is a ruled band carrying the next
+// date, its venue and one accent-on-ink control. The band's own component owns the window call
+// (`headlineMeeting`); this file reads the SAME call for the footer's date clause, so the claim and
+// the band can never disagree (MS81 A13's rule, S212/D607, extended to this route by round 9: the
+// clause is painted exactly when the band paints a date, and `check:freshness` is the detector).
+import { upcoming } from '../lib/content.ts';
+import { headlineMeeting, clockNow, todayIn } from '../lib/events.mjs';
 
 // One action on the homepage lands here (S033, D303): the page's job is the commitment decision — which
 // KIND of relationship the visitor wants — so the rows are grouped by kind and the platforms are values
@@ -44,6 +52,8 @@ const studyShape = value(content.studySessionShape);
 // tree cannot source, and the operator corrects any of it by editing a value rather than this page.
 // Nothing new is typed here: the move is the round, not new copy.
 const turnout = value(content.turnout);
+// Round 9 §4: true exactly when the band below paints a date. Same call, same window, one fact.
+const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 ---
 
 <Layout liveClock={!prerender} title="Join the club - Matheapolis, a Minneapolis math club" path="/join">
@@ -66,6 +76,16 @@ const turnout = value(content.turnout);
     <p class="mt-4 max-w-measure text-lede leading-prose text-ink-2 font-body">
       Three ways in, and you only need one to start: come to a meeting, read the chat, or follow the club's feeds.
     </p>
+
+    {/* Round 9 §4 (composition brief 2026-12-09): the tonal mass — the D89 band as the anchor it was
+        reserved to be. It carries the next date, the venue and one accent-on-ink control (the page of
+        record). The control's label is the band's own prop because this page already carries a
+        "see the dates" pointer in "Your first one" (S214/D610), and the same three words on one page
+        are the near-duplicate `check:content` exists for (D273). The band's date RULES this route onto
+        `check:dated-surfaces`' list (round 9 supersedes the date-free half of round 8's D409 for this
+        one band), and `check:join-page`'s `join-date-painted` exempts the band's element for the same
+        ruling — both citations live in those files. */}
+    <NextMeetingBand label="all the dates" />
 
     {/* The pitch, promoted (2026-11-19, **S076**, **D450**). The vision letter's answer for `/join` asked for a
         page that persuades the visitor joining is a good choice for them; the operator ruled the same day that
@@ -154,7 +174,15 @@ const turnout = value(content.turnout);
           gate script is outside this item's `src/` fence. So the vague phrase — "the next ones", which makes a
           reader leave to find out what it names — is what dies, and the sentence now says what the page it points
           at does. The date the reader wants is on that page, one click away, stated from the same window call.
-          The decline and the ask that would ship it are rows J3 and J4 in the reply doc, and its §8 item 5. */}
+          The decline and the ask that would ship it are rows J3 and J4 in the reply doc, and its §8 item 5.
+          CORRECTED (round 9, composition brief 2026-12-09 §4, operator-confirmed): the two gates above no
+          longer stand between this page and a date. The brief rules one tonal band per route carrying the
+          next date, its venue and one accent-on-ink control; `/join` and `/chat` joined
+          `check:dated-surfaces`' RULED map for that one band, and `check:join-page`'s `join-date-painted`
+          now exempts the band's element (`data-surface="next-meeting-band"`) by the same ruling. The band
+          carries the date this pointer sends the reader to; the pointer sentence itself is unchanged, and
+          the band's own control is a prop (`label="all the dates"`) precisely so the two do not print the
+          same three words on one page (D273). */}
       <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
         The <a
           href="/dates"
@@ -333,9 +361,10 @@ const turnout = value(content.turnout);
   {/* The exit band on the join page: the ways in are the whole subject of the page, so the band repeats the
      paths a reader reached by scrolling past them, and it is the same band every other emitted page carries
      (D115, check:page-exit). */}
-  {/* This route paints no calendar date, so the band's date clause stays off it (MS81 A13, S212, D607) -
-     `Footer.astro`'s `datesPainted` is false unless a page says otherwise, and
-     `scripts/check-dated-surfaces.mjs` plus `scripts/check-join-page.mjs`'s `join-date-painted` rule are the gates
-     that keep this page date-free. */}
-  <Footer />
+  {/* Round 9 §4: this route DOES paint a calendar date now — the tonal band above, ruled onto
+     `check:dated-surfaces`' list — so the footer's date clause is painted with it, from the same call the
+     band's component makes (MS81 A13's rule, S212/D607; `check:freshness` holds the pair). What stays
+     true is the reason the clause exists: the date's provenance is the club's schedule, and the band says
+     so wherever the band paints one. */}
+  <Footer datesPainted={datesPainted} />
 </Layout>

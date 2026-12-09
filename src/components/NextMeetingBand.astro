@@ -1,0 +1,97 @@
+---
+/**
+ * NextMeetingBand.astro — the round-9 tonal mass on the two surfaces that draw no event card
+ * (composition brief 2026-12-09, §4): "Exactly one element per route with `background:
+ * var(--color-ink)` — D89's band, used as the anchor it was reserved to be. It contains: the
+ * next date, the venue, one `--color-accent-on-ink` control."
+ *
+ * WHY A COMPONENT AND NOT TWO MARKUPS. `/` draws the band as its hero card and `/dates` draws
+ * it as the first row's stamp, through `EventCard.astro`'s `band` prop. `/join` and `/chat`
+ * draw no card, so the same three facts — the next date, the venue, one accent-on-ink control —
+ * get one component instead of two copies (D264: two copies of what a date looks like is two
+ * calendars). The date comes from `headlineMeeting(upcoming(), todayIn(), clockNow())` — the
+ * SAME call the hero and the nav chip make (`src/lib/event-window.mjs`, MS77/S193/D588), so the
+ * band cannot name a date the page of record does not print, and `scripts/check-dated-surfaces.mjs`
+ * holds it to that (its RULED map carries `/join` and `/chat` as of round 9 §4, superseding the
+ * date-free half of round 8's D409 for this one ruled band).
+ *
+ * THE PRERENDERED PAGES. `/join` and `/chat` are prerender (ADR-0012, D512), so the band's date
+ * is computed at build time — the same class of fact as the nav's date chip, which already prints
+ * on every emitted page: it moves when the tree is rebuilt and deployed, and `check:dated-surfaces`
+ * compares it against the page of record rather than trusting it. What a baked page may NOT carry
+ * is a relative word ("Today") — the band prints none (`bakedWordFindings`, MS77).
+ *
+ * THE CONTROL. One quiet link to the page of record, painted in `--color-accent-on-ink` (5.69 on
+ * the band, @measured 2026-12-09 by design/grill/okcolor.mjs) — the band's one accent element, so
+ * round 9 §5's "one accent per viewport band" counts it and nothing else. It carries no
+ * `data-control`: D139 reserves that attribute for a page's one primary, and both pages already
+ * own one (the lead join channel on `/join`, the Discord invite on `/chat`). The label rides the
+ * `dates-page` CTA registry row (`src/lib/links.mjs`): its `names` and `asks` vocabularies own
+ * the words "dates" and "see"/"all", and `check:cta-context` reads the declared block off the
+ * artifact — the band declares `data-cta-block="dates-page"` because the band IS the context:
+ * the next date, its venue, and the way to every date.
+ */
+import { upcoming, formatDate, timeSpan } from '../lib/content.ts';
+import { todayIn, clockNow } from '../lib/events.mjs';
+import { headlineMeeting } from '../lib/event-window.mjs';
+import { zoneWord } from '../lib/event-item.mjs';
+
+type Props = {
+  /** The band's one control, in the `dates-page` registry row's own vocabulary (`names` + `asks`,
+   * `src/lib/links.mjs`). A prop because `/join` already carries a "see the dates" pointer of its
+   * own (S214/D610) and the same three words on one page are the near-duplicate `check:content`
+   * exists for (D273); `/chat` carries no dates pointer, so it takes the default. */
+  label?: string;
+};
+
+const { label = 'see the dates' } = Astro.props;
+const meeting = headlineMeeting(upcoming(), todayIn(), clockNow());
+// The zone word rides the hour exactly as the card's does (MS76 F6, S178/D574): the feed's own
+// TZID, read through the one function `check:time-zone` reads. `timeSpan()` answers "time not set"
+// for an unsettled row (D169/D172), and a band that guessed an hour would be a second calendar.
+const zone = meeting ? zoneWord(meeting) : '';
+---
+
+{meeting && (
+  <div
+    class="tonal-band rounded-card px-6 py-6 mt-8 max-w-measure"
+    data-surface="next-meeting-band"
+    data-date={meeting.date}
+    data-venue-key={meeting.venueName ?? undefined}
+    data-cta-block="dates-page"
+  >
+    {/* The band's label: the hero card's own title words (`Next meeting`), in the kicker register
+        (R4, chrome) restated on the dark ground by `.tonal-band .kicker`. No `data-kicker` — that
+        handle is the masthead's (check:naming admits exactly one, above the h1), and this is a
+        label inside a block, not an eyebrow. */}
+    <p class="kicker">Next meeting</p>
+    {/* The date, in the band's reading step, with tabular numerals (round 9 §5: PT Serif defaults
+        will not align two dates in a column). The `<time>` carries the same ISO value the wrapper's
+        handle carries, so a screen reader, a calendar importer and a gate read one date (D327). */}
+    <p class="mt-2 text-lede leading-prose font-body tabular-nums">
+      <time datetime={meeting.date}>
+        {formatDate(meeting.date, 'wide')} at {timeSpan(meeting)}{zone}
+      </time>
+    </p>
+    {/* The venue: the NAME, the fact the card's copy lane leads with (MS49 ask 7). The address is
+        the row's and the card's; a band one line tall states the room by the name a visitor hears.
+        `data-venue-name` is the handle `check:card-parity` and `check:tonal-mass` read (D173). */}
+    {meeting.venueName && (
+      <p class="mt-1 text-label font-semibold" data-venue-name={meeting.venueName}>
+        {meeting.venueName}
+      </p>
+    )}
+    {/* The band's ONE accent-on-ink control: the page of record, in the band's accent. Quiet by
+        D139's rule (no `data-control`), accented by round 9 §4's (the band carries one), and the
+        registry's own words — `check:ext-links` does not govern an internal anchor, and the block
+        the band declares is the words above it. */}
+    <p class="mt-4">
+      <a
+        href="/dates"
+        data-cta="dates-page"
+        class="text-label font-semibold text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text transition"
+        >{label}</a
+      >
+    </p>
+  </div>
+)}

@@ -194,12 +194,17 @@
     const fg = parse(cs.color);
     // a band is the site's exit, so what matters is what you can press inside it: the harness reports
     // the links with their painted colour, contrast against the band, and target height.
+    // Round 9 §4: the ground a link's text actually sits on is its NEAREST opaque ancestor's fill, which
+    // is the link's own when it carries one (the band's accent-on-ink control paints an ink label on an
+    // accent fill) and the band's when it does not. `painted(a)` is exactly that walk. Measuring the ink
+    // label against the band's ink instead would read 1.0 for a pair that measures 5.69 where it is
+    // painted — D116's rule is contrast on the painted bytes, and the byte under these glyphs is the fill.
     const links = [...el.querySelectorAll('a')].map((a) => {
       const ar = a.getBoundingClientRect(), ac = parse(getComputedStyle(a).color);
       return {
         t: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 28),
         fs: getComputedStyle(a).fontSize, h: +ar.height.toFixed(1), color: getComputedStyle(a).color,
-        contrast: ac && opaque(c) ? ratio(ac, c) : null,
+        contrast: ac ? ratio(ac, painted(a)) : null,
       };
     });
     return {

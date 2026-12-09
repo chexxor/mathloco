@@ -100,9 +100,17 @@ type Props = {
     primary?: { href: string; label: string; cta?: string; srOnly?: string | null; external?: boolean } | null;
     pointer?: { count: number } | null;
   } | null;
+  /** Round 9 §4 (composition brief 2026-12-09): draw the card as the page's ONE tonal mass — the D89 band,
+   * `background: var(--color-ink)` via `.tonal-band` — instead of the paper card's keylined box. The band
+   * contains the next date, the venue and the ask's primary control, which the scope restates as the page's
+   * one accent-on-ink control. The surface decides (the hero on `/`, the first row on `/dates`); the card
+   * keeps its class-list handles either way, because `global.css`'s `.tonal-band` scope re-colors the ink
+   * family rather than the markup changing (D173: a handle is part of the interface). The keyline leaves
+   * with the fill: a band's edge is tonal, and D220's one-boundary rule counts the mass as the edge. */
+  band?: boolean;
 };
 
-const { item, title, exits = [], address = true, ask = null, titleFirst = false } = Astro.props;
+const { item, title, exits = [], address = true, ask = null, titleFirst = false, band = false } = Astro.props;
 // The card's own heading. A surface that has a role to name passes it (the hero passes "Next meeting"); a
 // row passes nothing and the card titles itself with the format word the feed names. `filled()` is what turns
 // an empty or whitespace-only title into no heading at all, so a row whose feed carries no name paints a card
@@ -140,7 +148,16 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
 ---
 
 {sprite.length > 0 && <PlatformMarks platforms={sprite} />}
-<div class="rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[auto_1fr] lg:gap-6">
+{/* Round 9 §4: the band variant trades the paper card's ONE keyline (`inset-shadow-rule`) for the tonal
+   mass — `background: var(--color-ink)` is the edge, and the leaf inside it stays a `bg-tint` fill, so the
+   two-boundaries-in-one-object rule (D149-3c) still holds: a filled stamp on an unfilled mass. Both class
+   lists are written whole in the ternary — the pattern `join.astro`'s lead control already uses, and
+   `check:classes` lists a dynamic class attribute as unchecked rather than failing it, so both literals
+   stay readable in the source (D173's rule is about handles; the resolver's blind spot is reported). */}
+<div class={band
+  ? 'rounded-card tonal-band px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[auto_1fr] lg:gap-6'
+  : 'rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[auto_1fr] lg:gap-6'
+}>
   {/* MS78 (S194, D589): the when column. The leaf is the date as a block and the hour sentence is the date as a
       sentence, and the operator's ask was to put them in the same column: "the hour beside the date". `data-when`
       is the handle `design/grill/card-size-measure.js` measures the column through - a handle is part of the
@@ -270,8 +287,18 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
             platform the anchor points at and resolves to a symbol the page ships. The selftest plants both
             failures. */}
         <span class="text-label text-ink-3">RSVP on:</span>
-        {exits.map((e) => (
-          <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
+        {/* Round 9 §4 (composition brief 2026-12-09): on the BAND variant the first exit is the band's
+            one accent-on-ink control — the D89 band carries the next date, the venue, and one control in
+            the band's accent (5.69 on the ink, @measured 2026-12-09 by design/grill/okcolor.mjs). It
+            stays a quiet label by D139's rule — no `data-control`, which `check:rsvp-page` fails on a
+            sign-up link — and the accent is the colour, not the weight: the resolver's order, the
+            platform's mark and the accessible name are byte-identical to the quiet variant. On the paper
+            variant every exit keeps the class list MS78 shipped, because the band is a placement the
+            surface chooses, not a second exit rule. */}
+        {exits.map((e, i) => (
+          <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class={band && i === 0
+            ? 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+            : 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'}>{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
         ))}
       </div>
     )}

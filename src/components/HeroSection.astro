@@ -408,7 +408,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
               card was @measured 2026-12-08 by reading `.design/rendered/index.html`. A `/dates` row keeps the
               opposite order on purpose: in a list the date leads (D313, `check:row-geometry`). The detector for
               this order is `check:card-parity`'s `card-title-after-date` rule. */}
-          <EventCard item={nextMeeting} title={heroWord ? `Today's meeting` : 'Next meeting'} titleFirst exits={heroExits} ask={{ primary: heroPrimary, pointer: stackCount > 0 ? { count: stackCount } : null }} />
+          <EventCard item={nextMeeting} title={heroWord ? `Today's meeting` : 'Next meeting'} titleFirst exits={heroExits} ask={{ primary: heroPrimary, pointer: stackCount > 0 ? { count: stackCount } : null }} band />
           {/* MS52 (S132, D516): the stack IS the pointer. Before this round the pile was three things: two
               keylined plates plus a button beside them — a decoration under a control, and the operator's
               MS49 ask 2 was exactly that ("there are two button links right next to each other on the root

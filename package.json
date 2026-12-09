@@ -118,6 +118,8 @@
     "check:falsy-render:selftest": "node scripts/check-falsy-render.mjs --selftest",
     "check:stray-number": "node scripts/check-stray-number.mjs",
     "check:stray-number:selftest": "node scripts/check-stray-number.mjs --selftest",
+    "check:tonal-mass": "node scripts/check-tonal-mass.mjs",
+    "check:tonal-mass:selftest": "node scripts/check-tonal-mass.mjs --selftest",
     "check:schedule-window": "node scripts/check-schedule-window.mjs",
     "check:css-utilities": "node scripts/check-css-utilities.mjs",
     "check:schedule-window:selftest": "node scripts/check-schedule-window.mjs --selftest",

@@ -490,7 +490,12 @@ const lede = compact
               snapshot it came from. The `<ul>` keeps `data-art-cap="323"` because it is a probe handle
               (design/schedule-geometry.mjs selects the list by it), not because a row paints a plate (D-D). */}
           <ul class="space-y-4 mt-2" data-art-cap="323" data-row-list>
-            {items.map((row) => <EventRow item={row} />)}
+            {/* Round 9 §4 (composition brief 2026-12-09): the band is the first row's stamp — the page's one
+                tonal mass sits where the eye lands first, and the rows below it are paper, hairline and ink.
+                The index is the surface's decision (which row); the card's prop is the drawing (how). Nothing
+                else in the list changes, because the band is a colour scope over the one row component, not a
+                second drawing (D264: two copies of what a date looks like is two calendars). */}
+            {items.map((row, i) => <EventRow item={row} band={i === 0} />)}
           </ul>
           {/* MS71 (2026-12-03): the copy that explains the rows now comes after them. See the note on the heading
               above: at 1240x900 the first row sat at y=735 with the lede and the venue band above it, so the

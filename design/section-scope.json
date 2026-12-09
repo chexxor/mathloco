@@ -333,6 +333,38 @@
     },
     {
       "page": "/chat",
+      "tag": "div",
+      "attrs": [
+        [
+          "data-surface",
+          "next-meeting-band"
+        ]
+      ],
+      "region": "next meeting band",
+      "subject": "the next meeting",
+      "rows": [
+        {
+          "needle": "central",
+          "about": "the next meeting",
+          "source": "NextMeetingBand.astro date line: formatDate() + timeSpan() + zoneWord(), the hero card's own words (round 9 §4, composition brief 2026-12-09)",
+          "note": "Round 9 §4: the tonal mass carries the next date, the venue and one accent-on-ink control. The date line's needle is the zone word, the same anchor the hero card's date row carries, because every other byte of the line is calendar-generated and a typed date goes stale with the harvest (the hero card's precedent, MS47 ask 1 / S125 / D508)."
+        },
+        {
+          "handle": "data-venue-name",
+          "about": "the next meeting",
+          "source": "meeting.venueName over data/events.json, through the hero's own headlineMeeting() call (round 9 §4)",
+          "note": "Anchored by the HANDLE, as the hero card's venue rows are: the band names whatever place the next date holds on the day the page is built, and a typed venue name rots with the harvest (MS77, S193, D588)."
+        },
+        {
+          "needle": "see the dates",
+          "about": "the next meeting",
+          "source": "the band's one accent-on-ink control, NextMeetingBand's default label (round 9 §4)",
+          "note": "The label is a prop so /join can carry different words; if this route's prop changes, this row goes stale and is the record's cue to follow."
+        }
+      ]
+    },
+    {
+      "page": "/chat",
       "tag": "section",
       "attrs": [
         [
@@ -644,6 +676,38 @@
           "needle": "usually three to seven people at a table",
           "about": "the ways in",
           "source": "src/content.json turnout"
+        }
+      ]
+    },
+    {
+      "page": "/join",
+      "tag": "div",
+      "attrs": [
+        [
+          "data-surface",
+          "next-meeting-band"
+        ]
+      ],
+      "region": "next meeting band",
+      "subject": "the next meeting",
+      "rows": [
+        {
+          "needle": "central",
+          "about": "the next meeting",
+          "source": "NextMeetingBand.astro date line: formatDate() + timeSpan() + zoneWord(), the hero card's own words (round 9 §4, composition brief 2026-12-09)",
+          "note": "Round 9 §4: the tonal mass carries the next date, the venue and one accent-on-ink control. The date line's needle is the zone word, the same anchor the hero card's date row carries, because every other byte of the line is calendar-generated (the hero card's precedent, MS47 ask 1 / S125 / D508)."
+        },
+        {
+          "handle": "data-venue-name",
+          "about": "the next meeting",
+          "source": "meeting.venueName over data/events.json, through the hero's own headlineMeeting() call (round 9 §4)",
+          "note": "Anchored by the HANDLE, as the hero card's venue rows are: a typed venue name rots with the harvest (MS77, S193, D588)."
+        },
+        {
+          "needle": "all the dates",
+          "about": "the next meeting",
+          "source": "the band's one accent-on-ink control; /join passes label=\"all the dates\" because the page already carries the S214 'see the dates' pointer in 'Your first one' (D273's near-duplicate rule)",
+          "note": "The label is a prop; if it changes, this row goes stale and is the record's cue to follow."
         }
       ]
     },

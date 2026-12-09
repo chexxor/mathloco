@@ -361,6 +361,90 @@ main > .bleed {
   }
 }
 
+/* ---- Round 9 (composition brief 2026-12-09, §4): ONE tonal mass. Exactly one element per route
+   carries `background: var(--color-ink)` — D89's band, used as the anchor it was reserved to be — and it
+   contains the next date, the venue, and one `--color-accent-on-ink` control. Everything else on the page
+   is paper, hairline and ink. The footer keeps its ink fill as the site's EXIT (D115, check:page-exit); the
+   rule this block serves is about the page's composition, so `check:tonal-mass` (G4) counts the content
+   bands and `design/render-gate.mjs` counts the footer as chrome. The band is a colour scope, not a new
+   component: the markup keeps the class lists every gate anchors on (`text-label text-ink-3`, the venue
+   name, the exits — D173), and this block re-scopes the ink family onto the band ground, so the gates that
+   read class bytes keep reading them and the gates that measure painted bytes see the band's real pairs.
+   Every pair below is measured by `npm run check:contrast`'s arithmetic (design/grill/okcolor.mjs) and the
+   file's own token comments: band-text on ink 16.43; ink on the accent-on-ink fill 5.69 (bar 4.5);
+   accent-on-ink on ink 5.69; band-text on ink-2 6.56; ink-3 on ink 3.15 (graphic bar 3.0 — the stack plates
+   stay visible); tint on ink 14.53 (the leaf's fill is the stamp ON the band, and the leaf keeps its own
+   ink text — the exclusion below is what keeps 1.13 from painting). ---- */
+.tonal-band {
+  background-color: var(--color-ink);
+  color: var(--color-band-text);
+}
+/* The ink family re-scopes to the band text. Specificity (0,2,0) beats every Tailwind colour utility
+   (0,1,0), and the leaf's own colours are restored inside `[data-leaf]` at (0,3,0) — the leaf is a tinted
+   stamp standing on the band, not part of the band's ground. */
+.tonal-band .text-ink,
+.tonal-band .text-ink-2,
+.tonal-band .text-ink-3 {
+  color: var(--color-band-text);
+}
+.tonal-band [data-leaf] .text-ink {
+  color: var(--color-ink);
+}
+.tonal-band [data-leaf] .text-ink-2 {
+  color: var(--color-ink-2);
+}
+.tonal-band [data-leaf] .text-ink-3 {
+  color: var(--color-ink-3);
+}
+/* Links on the band: band-text carries the words, the band's own hairline underlines them, and the hover
+   step is the accent-on-ink (5.69 on the band) — the accent itself measures 2.97 there and is banned from
+   the ground (D116, the same read that put the footer's focus ring on band-text). */
+.tonal-band a {
+  color: var(--color-band-text);
+  text-decoration-color: var(--color-band-text);
+}
+.tonal-band a:hover {
+  color: var(--color-accent-on-ink);
+  text-decoration-color: var(--color-accent-on-ink);
+}
+/* The band's ONE accent-on-ink control keeps its accent at rest — the scope's exception, at the
+   scope's own specificity — and takes band-text on hover, so the control still reads as pressed
+   (the 150ms colour tier; a hover that paints the same hue it rests on is no hover at all). */
+.tonal-band a.text-accent-on-ink {
+  color: var(--color-accent-on-ink);
+  text-decoration-color: var(--color-accent-on-ink);
+}
+.tonal-band a.text-accent-on-ink:hover {
+  color: var(--color-band-text);
+  text-decoration-color: var(--color-band-text);
+}
+.tonal-band a:focus-visible {
+  outline-color: var(--color-band-text);
+}
+/* The band's ONE accent-on-ink control: the page's primary fill, restated on the dark ground. Rest fill
+   accent-on-ink with an ink label (5.69); hover fill accent-strong with band-text (7.83, the site's own
+   primary hover pair); the two fills sit 2.71 apart (layer bar 1.35). band-text on the resting fill reads
+   2.89 and is refused, which is why the label inverts between the two states rather than staying one
+color. */
+.tonal-band [data-control="primary"] {
+  background-color: var(--color-accent-on-ink);
+  color: var(--color-ink);
+}
+.tonal-band [data-control="primary"]:hover {
+  background-color: var(--color-accent-strong);
+  color: var(--color-band-text);
+}
+/* The pointer beside it: a keylined control on the band. The tint hover is refused here — band-text on
+   tint reads 1.13 — so the hover fill is ink-2 under band-text (6.56, and 2.51 over the band: layer bar). */
+.tonal-band [data-control="secondary"]:hover {
+  background-color: var(--color-ink-2);
+  color: var(--color-band-text);
+}
+/* The band's kicker: the same register as the page kicker (R4, chrome) on the dark ground. */
+.tonal-band .kicker {
+  color: var(--color-band-text);
+}
+
 /* ---- MS52 (S132, D516): the hero stack is ONE anchor, so the pile lives inside the pointer.
    MS44 (S119, R3) drew the pile as two free-floating keylined plates under the card, beside a separate button;
    MS49 ask 2 refused two controls beside each other, and DESIGN.md's "one boundary per component" (D220) refuses

@@ -347,10 +347,30 @@ const DATE_TARGET = targetFor(datedClaim.route);
 const BARE_TARGETS = undated.map((p) => targetFor(p.route));
 // The same defect on both shapes of route the build emits: a nested one (`chat/index.html`) and the flat one the
 // walker exists to catch (`404.html`, not `404/index.html` - see design/emitted-routes.mjs).
-const NESTED_BARE = BARE_TARGETS.find((t) => t.endsWith('/index.html'));
+//
+// Round 9 §4 (composition brief 2026-12-09) changed the artifact's shape: the tonal band gave `/join` and
+// `/chat` a date, so the routes that paint no body date may be the flat one alone. When no nested route
+// paints no date, the planting MODELS the state instead of finding it: take the body date handles off a
+// nested route that DOES paint one and carries the clause - the clause stays, the dates leave, which is
+// exactly the defect `date-claim-without-dates` names (MS81 A13). One mutation either way; only the target's
+// starting state differs. Both targets still prove the walker's nested and flat coverage.
+let NESTED_BARE = BARE_TARGETS.find((t) => t.endsWith('/index.html'));
+const NESTED_STRIP = (h) => h.replace(/data-date="\d{4}-\d{2}-\d{2}"/g, '');
+// Which mutator the nested planting carries: 'insert' when a bare nested route exists (the clause is what gets
+// added), 'strip' when the artifact gives one none and the dates leave instead (round 9 §4's shape).
+let NESTED_STRIP_MARKER = 'insert';
+if (!NESTED_BARE) {
+  const nestedDated = walked.find((p) => targetFor(p.route).endsWith('/index.html') && bodyDates(p.html) > 0 && p.html.includes(DATE_CLAUSE));
+  if (!nestedDated) {
+    console.error(`check:freshness:selftest: no route paints no body date in nested shape, and no nested route both paints a date and carries "${DATE_CLAUSE}" - the nested date-claim planting has neither a target nor a state to model. Re-read check-dated-surfaces.mjs (its RULED map) and design/emitted-routes.mjs (D265).`);
+    process.exit(1);
+  }
+  NESTED_BARE = targetFor(nestedDated.route);
+  NESTED_STRIP_MARKER = 'strip';
+}
 const FLAT_BARE = BARE_TARGETS.find((t) => !t.endsWith('/index.html'));
-if (!NESTED_BARE || !FLAT_BARE) {
-  console.error(`check:freshness:selftest: the routes that paint no body date are ${BARE_TARGETS.join(', ')} - the two date-claim plantings need one nested and one flat target, and this artifact gives only one shape. Re-read design/emitted-routes.mjs before trusting the walker half of this selftest (D265).`);
+if (!FLAT_BARE) {
+  console.error(`check:freshness:selftest: the routes that paint no body date are ${BARE_TARGETS.join(', ')} - the flat date-claim planting has no target, and a flat target is the one the walker exists to catch. Re-read design/emitted-routes.mjs before trusting the walker half of this selftest (D265).`);
   process.exit(1);
 }
 
@@ -387,8 +407,9 @@ const CASES = [
   ['stamp-no-handle', (h) => h.replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, ''), 'dates/index.html'],
   // MS81 A13 (S212, D607), the defect this milestone exists to close: the band's date clause painted on a route
   // the build gives no calendar date. Planted on a route that paints NO body date today - read off the artifact,
-  // not typed, because this very change is what took the clause off `/chat`, `/join` and `/404`.
-  ['date-claim-without-dates', inNote(DATE_CLAUSE), NESTED_BARE],
+  // not typed. Round 9 §4 gave `/join` and `/chat` dates, so when no nested route is bare the mutator strips the
+  // handles off a nested dated route instead (see NESTED_BARE above): the clause stays, the dates leave.
+  ['date-claim-without-dates', NESTED_STRIP_MARKER === 'strip' ? NESTED_STRIP : inNote(DATE_CLAUSE), NESTED_BARE],
   // The same defect on the flat-emitted route, so the walker's coverage is tested by the new rule as well.
   ['date-claim-without-dates', inNote(DATE_CLAUSE), FLAT_BARE],
   // ...and the pair from the other side: a page that DOES paint dates loses the clause.

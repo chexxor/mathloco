@@ -2,9 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import DiscordSummary from '../components/DiscordSummary.svelte';
 import Footer from '../components/Footer.astro';
+import NextMeetingBand from '../components/NextMeetingBand.astro';
 import ThreadArchive from '../components/ThreadArchive.astro';
 import CallToAction from '../components/CallToAction.astro';
 import config from '../config.json';
+// Round 9 §4 (composition brief 2026-12-09): the page's tonal mass is a ruled band carrying the next
+// date, its venue and one accent-on-ink control. The band's component owns the window call
+// (`headlineMeeting`); this file reads the SAME call for the footer's date clause, so the claim and
+// the band can never disagree (MS81 A13's rule, S212/D607, extended to this route by round 9).
+import { upcoming } from '../lib/content.ts';
+import { headlineMeeting, clockNow, todayIn } from '../lib/events.mjs';
 
 // Nothing here is per-request: the island fetches /api/discord-summary in the browser, and the rest
 // of the page is static markup. Prerendering turns /chat into a static asset (no Worker CPU, no cold
@@ -15,6 +22,8 @@ export const prerender = true;
 // path out that the CTA does (D108: a designed state names where the content lives) — and the footer
 // band names the same destination. That one place is `URLs.discordInvite` in src/config.json.
 const DISCORD_URL = config.URLs.discordInvite;
+// Round 9 §4: true exactly when the band below paints a date. Same call, same window, one fact.
+const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 // The list itself is a component now (S089, D465): it reads the ratified archive in
 // `data/discord-threads.json`, and everything that decides what a visitor may see about the club's own
 // conversations lives beside the rule that checks it. This page places the section and keeps the anchor the
@@ -54,6 +63,14 @@ const DISCORD_URL = config.URLs.discordInvite;
         surfaces its `RULED` map names, so a fourth date-bearing surface is the defect `check-dated-surfaces`
         exists to catch. The subtitle now names the two things this page does hold. */}
     <p class="text-label uppercase tracking-wide text-ink-3 mb-8">The live channel, and the threads worth reading</p>
+
+    {/* Round 9 §4 (composition brief 2026-12-09): the tonal mass — the D89 band as the anchor it was
+        reserved to be. It carries the next date, the venue and one accent-on-ink control (the page of
+        record). Round 8's D409 deleted the lede's four date words rather than add dates to this page;
+        round 9 supersedes that for ONE ruled band — `/chat` joined `check:dated-surfaces`' RULED map
+        for it, and the band is a teaser pointing at the page of record, not a second calendar. The
+        control keeps its registry words (`see the dates`, the `dates-page` row's own `names`+`asks`). */}
+    <NextMeetingBand />
 
     {/* A3 (round-5 communication read, 2026-11-16, D367): the page's ONE way out used to sit 1,720px down at
         1240 and y=2,075 at 390 — a phone visitor scrolled two screens of prose before reaching the only action
@@ -118,8 +135,8 @@ const DISCORD_URL = config.URLs.discordInvite;
   {/* Every page the build emits closes with the exit band (D115, enforced by check:page-exit). This page has
      one island and one CTA; without the band a visitor who arrives here from a shared link has the nav above
      and nothing below. */}
-  {/* This route paints no calendar date, so the band's date clause stays off it (MS81 A13, S212, D607) -
-     `Footer.astro`'s `datesPainted` is false unless a page says otherwise, and
-     `scripts/check-dated-surfaces.mjs` is the gate that keeps this page date-free. */}
-  <Footer />
+  {/* Round 9 §4: this route DOES paint a calendar date now — the tonal band above, ruled onto
+     `check:dated-surfaces`' list — so the footer's date clause is painted with it, from the same call the
+     band's component makes (MS81 A13's rule, S212/D607; `check:freshness` holds the pair). */}
+  <Footer datesPainted={datesPainted} />
 </Layout>

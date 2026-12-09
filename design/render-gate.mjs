@@ -371,12 +371,21 @@ for (const route of routes) {
 
     // 3. one dark band per screen — and the band has to be an EXIT, not a poster. A band with no link
     //    in it is what the old footer was: a slogan with a pulsing glyph and nowhere to go (D115).
-    if (j.bands.length > 1) fails.push(`${at}: ${j.bands.length} dark bands (want 1): ${j.bands.map((b) => b.tag + ':' + b.cls.slice(0, 28)).join(' | ')}`);
+    //    Round 9 §4 (composition brief 2026-12-09) re-read the rule: the page's tonal mass is a CONTENT
+    //    band — D89's band as the anchor it was reserved to be, carrying the next date, the venue and
+    //    one accent-on-ink control — while the footer stays the site's EXIT (D115, check:page-exit) and
+    //    counts as chrome, not mass. So the count reads "at most one content band + the exit band", and
+    //    the content band is held to the same exit rule the footer is. What keeps the old book-theme
+    //    ribbon dead (a dark slogan block with nothing to press) is `check:tonal-mass` (G4): the content
+    //    band must contain the next date, and a ribbon carries no date — the two gates divide the rule
+    //    the way D115 divided it between the exit's purpose and its paint.
+    const contentBands = j.bands.filter((b) => b.tag !== 'footer');
+    if (contentBands.length > 1) fails.push(`${at}: ${contentBands.length} dark content bands (want 1, round 9 §4; the footer is chrome): ${contentBands.map((b) => b.tag + ':' + b.cls.slice(0, 28)).join(' | ')}`);
     for (const b of j.bands) {
       const links = b.links || [];
       if (!links.length) fails.push(`${at}: the dark band (${b.tag}) paints no path out — the band is the site's exit, it must offer the paths (D115)`);
       for (const l of links) {
-        if (l.contrast !== null && l.contrast < 4.5) fails.push(`${at}: band link ${JSON.stringify(l.t)} is ${l.contrast} on the band (bar 4.5) — ${l.color}`);
+        if (l.contrast !== null && l.contrast < 4.5) fails.push(`${at}: band link ${JSON.stringify(l.t)} is ${l.contrast} on its ground (bar 4.5) — ${l.color}`);
         if (l.h < 24) fails.push(`${at}: band link ${JSON.stringify(l.t)} is ${l.h}px tall — 24px is the floor for a target a pointer must hit`);
       }
     }
