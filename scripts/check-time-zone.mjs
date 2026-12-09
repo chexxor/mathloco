@@ -192,7 +192,15 @@ function plant(name, mutator, route) {
  * the rows off 2026-12-05 the three `<time>` plantings matched nothing and printed ERROR @measured 2026-12-06
  * by `npm run check:time-zone:selftest`. */
 const DATES_HTML = htmlOf(DIST, '/dates');
-const CARD_TIME = /<span class="text-label text-ink-3">[^<]+<\/span>/.exec(DATES_HTML)?.[0] ?? '';
+/* The span that paints the HOUR and its zone, not the first span wearing the card's label classes: round 10
+ * §1a (critique 2026-12-09, S222/D622) moved the relative word to the FRONT of the <time>, so the card now
+ * paints TWO `text-label text-ink-3` spans — the word ("Today, ") and the hour+zone — and a first-match read
+ * planted into the word span, which carries neither clock nor zone: two plantings went silent and the hour
+ * control mis-priced @measured 2026-12-09 by `npm run check:time-zone:selftest` (D265's silent-planting class,
+ * caught by the selftest's own throw). The clock-bearing span is the one the plantings mean. */
+const CARD_TIME = [...DATES_HTML.matchAll(/<span class="text-label text-ink-3">[^<]+<\/span>/g)]
+  .map((m) => m[0])
+  .find((s) => CLOCK.test(s)) ?? '';
 const TIME_OPEN = /<time datetime="[^"]*">/.exec(DATES_HTML)?.[0] ?? '';
 const HEAD_TIME = /<div data-head>[\s\S]*?<\/div>/.exec(DATES_HTML)?.[0] ?? '';
 /* The hour the shipped card actually paints, so the two datetime plantings below are priced against the page
@@ -211,7 +219,7 @@ const CASES = [
   ['control-dates-page', null, '/dates'],
   ['control-past-page', null, '/past'],
   // 1. the round-6 defect itself: the zone word deleted from a card's hour.
-  ['clock-without-zone', (h) => h.replace(CARD_TIME, CARD_TIME.replace(' ' + CLOCK_ZONE, '')), '/dates'],
+  ['clock-without-zone', (h) => h.replace(CARD_TIME, CARD_TIME.replace(` ${CLOCK_ZONE}`, '')), '/dates'],
   // 2. the hour moved outside its <time>, zone word and all: the reader sees it, the machine does not.
   ['time-handle-missing', (h) => h.replace(HEAD_TIME, HEAD_TIME.replace(/<time datetime="[^"]*">/, '').replace('</time>', '')), '/dates'],
   // 3. an hour in body text with no zone: the zone word deleted from the /past row line, the shape F6 named.
