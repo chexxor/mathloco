@@ -77,8 +77,8 @@ const DEPLOY = [
   // section admits `check:classes` cannot see it: Tailwind v4's dynamic spacing scale makes `mt-23` (92px)
   // resolve, so "the class generates CSS" is not "the value is on the scale". Source-only, so it can go red
   // before anyone builds (D118). Cost @measured 2026-11-14 by this step: 0.04s gate, 0.03s selftest.
-  { name: 'check:scale', desc: 'every margin/padding/gap step written in src/ is one of DESIGN.md\u2019s eight (4 8 12 16 24 32 48 64); no half steps, no bracket px' },
-  { name: 'check:scale:selftest', desc: 'the spacing-scale gate can still fail (12 cases: 6 plantings — gap-5, mt-23, py-10, mt-7, gap-3.5, p-[13px], plus a responsive-prefix case — and 6 clean controls, incl. a comment quoting the defect, which must NOT fire, and a sizing utility, which is not a spacing one)' },
+  { name: 'check:scale', desc: 'every margin/padding/gap step written in src/ is one of DESIGN.md\u2019s eight (4 8 12 16 24 32 48 64); no half steps, no bracket px; round 9 §2 whitelists the three macro token names (--space-section/chapter/group) in arbitrary-value form and nothing else' },
+  { name: 'check:scale:selftest', desc: 'the spacing-scale gate can still fail (16 cases: 9 plantings — gap-5, mt-23, py-10, mt-7, gap-3.5, p-[13px], a responsive-prefix case, an unwhitelisted macro token, and mt-[96px]/mt-24 proving the whitelist licenses names not values — and 7 clean controls, incl. a comment quoting the defect, which must NOT fire, a sizing utility, which is not a spacing one, and the three whitelisted token writes)' },
   { name: 'check:design', desc: 'every design path a doc or script cites resolves' },
   // A path a script *cites* is audited by check:design; a path a script *executes* was not. On 2026-11-24
   // D487 renamed design/mark-*.mjs to design/logo-*.mjs and the rename swept the `design/` prefix out of the
@@ -655,6 +655,11 @@ const BROWSER = [
   // render gate is colour-string arithmetic, so a background-image moves none of its numbers — this is the step
   // that sees pixels, and the only one that can go red on a texture.
   { name: 'check:ground', desc: 'the painted page ground and the painted hairlines, off screenshot bytes', needs: ['check:render:dist'], alone: true },
+  // Round 9 §7 G5 (composition brief 2026-12-09): per route the rendered blocks share <= 2 distinct
+  // inline-start and inline-end edges at 1240 — the width the §3 hanging-label grid is live at. A
+  // browser gate by nature (edges exist only after layout), so it rides this set, not `verify`.
+  { name: 'check:axis', desc: 'G5: <= 2 distinct inline-start and inline-end edges per route at 1240, measured on the built page through dist-measure; overflow at the measured width is named too', needs: ['check:render:dist'], alone: true },
+  { name: 'check:axis:selftest', desc: 'the axis gate can still fail (9 cases: 5 plantings — the round-9 finding of four right edges, four left edges, a 3px seam the tolerance must not swallow, an overflow, a page that never posted — and 4 clean controls incl. the two-axis grid shape and the tolerance pinned from both sides; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:axis'], alone: true },
   { name: 'check:ground:selftest', desc: 'four plantings the ground probe must tell apart (it copies dist, so it reads only)', needs: ['check:render:dist', 'check:ground'], alone: true },
   // Retired in MS76 (round 6, S189, D584). `check:rsvp-preference` and its selftest measured the standing
   // sign-up cluster in a real browser; S184/D579 made that row render only when it has exits to paint, and the

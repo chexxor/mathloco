@@ -84,6 +84,8 @@
     "check:focus": "node scripts/check-focus.mjs",
     "check:focus:selftest": "node scripts/check-focus.mjs --selftest",
     "check:scale": "node scripts/check-scale.mjs",
+    "check:axis": "node scripts/check-axis.mjs",
+    "check:axis:selftest": "node scripts/check-axis.mjs --selftest",
     "check:scale:selftest": "node scripts/check-scale.mjs --selftest",
     "check:provenance": "node scripts/check-provenance.mjs",
     "check:provenance:selftest": "node scripts/check-provenance.mjs --selftest",

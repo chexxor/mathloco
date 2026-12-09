@@ -37,6 +37,17 @@ button:focus-visible {
      design-enforce then flags any 20px write. ---- */
   --spacing: 0.25rem;
 
+  /* ---- Round 9 (composition brief 2026-12-09, §2): MACRO spacing, outside the ladder on purpose.
+     The 4px ladder above is a COMPONENT constraint and stays; page rhythm is a different job. The
+     rule these three names exist to serve: between-section gap >= 3 x the max within-section gap.
+     A group whose internal max gap is 24 breaks to the next section at >= 72, hence the 96 step;
+     chapter breaks at 160. `check:scale` whitelists exactly these three token names (written as
+     `p-(--space-section)` and friends) and still refuses every other off-ladder value — a fourth
+     macro name is a plan decision, not a utility. ---- */
+  --space-section: 96px;
+  --space-chapter: 160px;
+  --space-group: 24px;
+
   /* A breakpoint the site actually needs, defined here so the gate that measures widths sees it too.
      `xs` = 380px. It exists for one thing: the nav's subordinate date chip. The row carrying the chip needs
      314px and the 320 floor offers 276 - 38px over - so it cannot paint there @measured 2026-11-15 by
@@ -231,6 +242,16 @@ button:focus-visible {
   --text-display-3--line-height: 56px;
   --text-display-4: 62.9px;
   --text-display-4--line-height: 68px;
+  /* Round 9 (composition brief 2026-12-09, §1): two masthead steps ABOVE display-4, added and never
+     replacing — the 20 records that depend on the existing numbers keep them. display-5 is 1.5x
+     display-4 and display-6 is 2x; the leading lands on the 4px grid (96, 128). ROLE RULE (the rule,
+     not a suggestion): display-5/6 paint the masthead slot only — once per page, H1 only — and
+     display-6 is the /dates numeral alone. A step added for a slot it never fills is the defect the
+     round was opened for; `check:registers` is the detector. */
+  --text-display-5: 94.4px;                /* 1.5 x display-4 — masthead only */
+  --text-display-5--line-height: 96px;
+  --text-display-6: 125.8px;              /* 2 x display-4 — /dates numeral only */
+  --text-display-6--line-height: 128px;
   --leading-prose: 1.6;            /* serif body copy; a rule, not a size step */
 
   /* ---- Measure (round 8, operator ruling): a prose block never runs wider than 70 characters of its
@@ -284,6 +305,50 @@ button:focus-visible {
   --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-body: "PT Serif", ui-serif, Georgia, serif;
+}
+
+/* ---- Round 9 (composition brief 2026-12-09, §3): the hanging-label column. Three axes, nothing
+   floats: labels at 0, prose at 120 (96 + 24), margin notes at 683 (120 + 563 + ... the third column).
+   The 96px label column is what turns the vacancy right of the measure into structure. Below 800 the
+   page is one column and the label lane is hidden — the grid is a desktop composition, not a phone
+   one. `main > .label`, `main > .in-margin` and `main > .bleed` are the three contracts a page opts
+   into; a child with none of them lives in the prose column. `check:axis` (G5) is the detector: it
+   measures the rendered edges and refuses more than two distinct inline-start or inline-end edges
+   per route. The spacing inside the columns stays on the 4px ladder; only `column-gap` here is the
+   macro `--space-group` (24px), which is the same number the ladder's step 6 already is. ---- */
+main {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 563px) minmax(0, 1fr);
+  column-gap: var(--space-group);
+  max-inline-size: 1164px;
+  margin-inline: auto;
+}
+main > * {
+  grid-column: 2 / 3;
+}
+main > .label {
+  grid-column: 1 / 2;
+  justify-self: end;
+  text-align: right;
+  font: 600 var(--text-micro)/16px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+  padding-top: 4px;
+}
+main > .in-margin {
+  grid-column: 3 / 4;
+}
+main > .bleed {
+  grid-column: 1 / -1;
+}
+@media (max-width: 799px) {
+  main {
+    display: block;
+  }
+  main > .label {
+    display: none;
+  }
 }
 
 /* ---- MS52 (S132, D516): the hero stack is ONE anchor, so the pile lives inside the pointer.

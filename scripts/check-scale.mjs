@@ -17,6 +17,11 @@
 //   FAIL  off-scale-step    — a spacing utility whose step is not in {0,1,2,3,4,6,8,12,16}
 //   FAIL  fractional-step   — `gap-3.5` (14px): Tailwind accepts it, the ladder does not
 //   FAIL  bracket-value     — `p-[13px]` / `mt-[7px]`: a hand-written number in a utility
+//   WHITELIST               — `mt-(--space-section)` and the two sibling macro tokens (round 9 §2,
+//                             composition brief 2026-12-09): page rhythm is a different job from the
+//                             component ladder, so the three macro names are allowed in arbitrary-value
+//                             form and EVERYTHING else off the ladder still fails. A fourth macro name
+//                             is a plan decision, not a utility.
 //   INFO  the census        — every step the tree writes, with its count, so a reviewer sees the shape
 //
 // Deliberately NOT enforced: width and height utilities (`h-20`, `w-28`). The scale in DESIGN.md is a
@@ -31,6 +36,12 @@ const selftest = args.includes('--selftest');
 
 const STEPS = new Set([0, 1, 2, 3, 4, 6, 8, 12, 16]);
 const PX = (n) => n * 4;
+
+// Round 9 §2: the three macro-spacing token names, whitelisted in arbitrary-value form. The rule is a
+// whitelist of NAMES, not of values: `mt-(--space-section)` passes, `mt-[96px]` is still a bracket
+// value, `mt-24` is still off-scale — the token carries the meaning, a literal number does not.
+const MACRO_TOKENS = new Set(['--space-section', '--space-chapter', '--space-group']);
+const MACRO_UTIL = /\b((?:[a-z]+:)*(?:m|p)(?:t|r|b|l|x|y)?|gap(?:-x|-y)?|space-(?:x|y))-\((--[a-z-]+)\)/g;
 
 // Tailwind's spacing families are margin, padding, gap and the `space-x`/`space-y` list helpers. The
 // regex below spells them out rather than naming a `SPACING` constant, because the same character
@@ -53,6 +64,19 @@ export const scaleFindings = (files) => {
     // Pass 1: bracket values — a hand-written px inside a spacing utility.
     for (const m of text.matchAll(/\b(m|p)(t|r|b|l|x|y)?-\[([0-9.]+)px\]/g)) {
       fails.push({ rule: 'bracket-value', file: f.file, detail: `${m[0]}: a hand-written px value; DESIGN.md's rule is "If no step fits, change the scale, do not write p-[13px]"` });
+    }
+    // Pass 1b (round 9 §2): arbitrary-value spacing referencing a macro token. Whitelisted by NAME —
+    // the census counts it, and any other token in the same syntax is reported, not waved through.
+    for (const line of text.split('\n')) {
+      for (const m of line.matchAll(MACRO_UTIL)) {
+        const utility = m[1];
+        const token = m[2];
+        const key = `${utility}(${token})`;
+        census.set(key, (census.get(key) || 0) + 1);
+        if (!MACRO_TOKENS.has(token)) {
+          fails.push({ rule: 'unwhitelisted-token', file: f.file, detail: `${key}: only --space-section, --space-chapter and --space-group are whitelisted macro names (round 9 §2); a fourth is a plan decision` });
+        }
+      }
     }
     // Pass 2: utility writes, responsive prefixes included (`md:gap-x-8`).
     for (const line of text.split('\n')) {
@@ -123,6 +147,10 @@ const runSelftest = () => {
     { name: 'responsive prefix is still caught: sm:mt-5', src: '<p class="sm:mt-5 md:mt-6">x</p>', want: ['off-scale-step'] },
     { name: 'a sizing utility is not a spacing one: h-20 is not flagged', src: '<svg class="h-20 w-28"><circle/></svg>', want: [] },
     { name: 'a token name is not a utility: text-ink-2 is not flagged', src: '<p class="text-ink-2">x</p>', want: [] },
+    { name: 'macro token in arbitrary-value form is whitelisted (round 9 §2)', src: '<section class="mt-(--space-section) gap-(--space-group)"><p class="mb-(--space-chapter)">x</p></section>', want: [] },
+    { name: 'a NON-macro token in the same syntax is still refused', src: '<p class="mt-(--space-page)">x</p>', want: ['unwhitelisted-token'] },
+    { name: 'the whitelisted name does not license the literal: mt-[96px] still fails', src: '<p class="mt-[96px]">x</p>', want: ['bracket-value'] },
+    { name: 'nor does it license an off-scale step: mt-24 still fails', src: '<p class="mt-24">x</p>', want: ['off-scale-step'] },
     { name: 'the defect is named with the file it lives in', src: '<p class="mt-9">x</p>', want: ['off-scale-step'] },
   ];
   let bad = 0;

@@ -17,6 +17,10 @@
     { "token": "inset-shadow-path-discord", "why": "MS36 + DESIGN.md 'Buttons and chips' — the same chip keyline machinery, for the Discord path." },
     { "token": "inset-shadow-path-mobilizon", "why": "MS36 + DESIGN.md 'Buttons and chips' — the same chip keyline machinery, for the Mobilizon path." },
     { "token": "text-display-4", "why": "D95 — the type ramp is ratified as a nine-step 1.200 ladder, so the top step is part of the ladder whether or not a screen paints it; DESIGN.md keeps display at one step per screen. Its only src/ occurrence is a comment in src/components/HeroSection.astro naming the step, which the gate reads as prose. Reserved as a ramp step, not as a component-specific token." },
-    { "token": "text-display-4--line-height", "why": "D95 — the companion leading of `text-display-4`; the ramp is ratified as pairs, so the reservation moves with the step." }
+    { "token": "text-display-4--line-height", "why": "D95 — the companion leading of `text-display-4`; the ramp is ratified as pairs, so the reservation moves with the step." },
+    { "token": "text-display-5", "why": "Round 9 §1 (composition brief 2026-12-09) — the masthead step, 1.5x display-4, added and never replacing: the operator's own brief names the slot (masthead only, once per page, H1 only). Reserved here until the masthead markup paints it; the row leaves this file in the same commit that does, because check:token-usage fails an entry a page paints (allowlist-entry-written)." },
+    { "token": "text-display-5--line-height", "why": "Round 9 §1 — the companion leading of `text-display-5`; reserved with its step, and leaves with it." },
+    { "token": "text-display-6", "why": "Round 9 §1 — the /dates numeral step, 2x display-4. Reserved until the /dates row paints it (task 2 of the round-9 goal); the row leaves in that commit." },
+    { "token": "text-display-6--line-height", "why": "Round 9 §1 — the companion leading of `text-display-6`; reserved with its step, and leaves with it." }
   ]
 }
