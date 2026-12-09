@@ -149,7 +149,11 @@ button:focus-visible {
      (round 3b). The new ink sits at hue 81.4 and the new accent at 35.7, so two paths had to move:
      mobilizon's olive (105) is now 24 degrees from the ink — a tint of the ink, not a channel — and
      discord's orange (35) is the accent's hue exactly. Discord takes its own brand's blue (262), which
-     is 134 degrees from the accent and 57 from the calendar. `check:contrast` prints every gap. ---- */
+     is 134 degrees from the accent and 57 from the calendar. `check:contrast` prints every gap.
+     S219/D619 (2026-12-09): the round-9 goal's `--color-path-facebook`-or-removal disjunction is
+     withdrawn by ruling — no brand-true hue clears the 40° bar (brand blue sits ~3° from Discord's
+     262) and S217/D613 keeps the club-wide marks; every nearby social position is verified
+     hue-less, so no platform reads as the deactivated one. The palette keeps four hues. ---- */
   --color-path-calendar: oklch(51% 0.11 205);  /* #007784 — 4.90 on paper — OUR OWN /events.ics: painted by
       `text-path-calendar` on both "Add to a calendar" anchors (src/components/Schedule.astro, src/components/SignUpLinks.astro,
       MS36 D444), so the hue round 2 reserved for this route now marks the route it was reserved for. */

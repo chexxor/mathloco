@@ -305,16 +305,36 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
       {/* Round 9 §1 (D614): the masthead is kicker / headline / lede. The descriptor that used to sit
           UNDER the h1 is the kicker now — the same words, the same string check:copy couples to seo.title,
           moved up because the brief's structure puts the locator above the claim and the claim at the
-          masthead step. `data-kicker` is the one element check:naming admits above an h1. The h1 gains a
-          third rung at `lg`: display-4 is the masthead step R1 names, and "Matheapolis" is one word whose
-          ink at 62.9px (~360px) fits the 563px prose column at 1240 but not the phone floor, where
-          display-1 stays (D114). */}
+          masthead step. `data-kicker` is the one element check:naming admits above an h1. The h1's third
+          rung at `lg` is the masthead step R1 names; D114 keeps display-1 at the phone floor.
+          S221/D621 (2026-12-09, the operator's letter: "Respect the research agent's critique as the
+          ruling which improves our website"): the H1 slot carries a claim, not a category word — the
+          critique §1's own test, "the nav is a map, the page's headline is a message". The wordmark
+          leaves the masthead for the claim; the name stays on every page's header nav
+          (Navigation.astro) and the footer, and the lede's first sentence names the club so
+          check:naming's opening window (h1 + 240 chars) still holds. The two history comments that
+          used to sit between h1 and lede now sit after the lede: Astro ships comments into the
+          artifact, and their raw bytes would eat that window. */}
+      {/* The fold budget, not taste, cut the lede's second sentence (I03, ruling D523). The restructured
+          masthead at 320 is kicker + a three-line h1 + the lede; `npm run check:card-size` read the
+          answers ending **822.9px** against R3's **804px** bar and the block **142.9px** past the fold
+          against R4's **141px** @measured 2026-12-09 (Linux native) — the h1's extra two lines are 80px
+          of it. The lede's second sentence measured **three lines** at 320 (.design/tmp-lede-measure.js,
+          the same probe pattern as check:card-size's own), so it is the cut that pays: the answers land
+          back above the bar with room, and the h1 keeps the claim S221 ruled. The idea is not lost from
+          the page — "What we take up" carries the subject with the live thread list, and
+          src/lib/event-description.mjs still ships the phrase in the feed's DESCRIPTION — and I03's row
+          in design/copy-index/intents.json moves to `missing` with the trigger named: a letter asking
+          for the sentence back is one edit, re-priced against this fold first. */}
       <p class='kicker mb-2' data-kicker>{locator}</p>
       <h1
         class='text-display-1 tracking-tight font-extrabold text-ink sm:text-display-3 lg:text-display-4'
       >
-        Matheapolis
+        We work through math together
       </h1>
+      <p class='mt-3 text-lede leading-prose text-ink-2 sm:mt-6 font-body'>
+        Matheapolis meets around a table in a coffee shop or a brewery in the Twin Cities.
+      </p>
 
       {/* The operator's rulings letter of 2026-11-16 (R9, D357) is what put one sentence HERE, between the
           locator and the meeting block. R9 accepts the answers-first order and names the one part of it it
@@ -347,10 +367,6 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           prose has to land under 20 words, and "…in the Twin Cities and work through something together" is 21
           of one breath. Splitting at the conjunction is the same edit one clause further down - two words added
           ("We"), nothing moved, nothing re-inflected, and the list sentence below is untouched. */}
-      <p class='mt-3 text-lede leading-prose text-ink-2 sm:mt-6 font-body'>
-        We meet around a table in a coffee shop or a brewery in the Twin Cities. We work through something together.
-        A paper, a proof, a proof assistant, a puzzle with a strange answer.
-      </p>
 
       {/* D340 (round-4 §5, 2026-11-15): the answer to "when is the next meeting?", above the fold, computed —
           and the one thing this block is NOT is a second calendar: `nextMeeting` comes from the same

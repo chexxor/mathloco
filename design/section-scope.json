@@ -27,10 +27,10 @@
           "note": "R4: a name is a label, not an explanation, so it stays in the answer block."
         },
         {
-          "needle": "we meet around a table in a coffee shop or a brewery",
+          "needle": "matheapolis meets around a table in a coffee shop or a brewery",
           "about": "the club and its next meeting",
           "source": "HeroSection.astro, lede",
-          "note": "R9/D357 put this sentence above the meeting block so the page says what it is before it says come."
+          "note": "R9/D357 put this sentence above the meeting block so the page says what it is before it says come. S221/D621 (2026-12-09) re-spoke the subject — \"Matheapolis meets\" — so the name stays in check:naming's opening window with the wordmark out of the h1."
         },
         {
           "needle": "minneapolis math club",
@@ -681,7 +681,7 @@
       "subject": "the ways in",
       "rows": [
         {
-          "needle": "three ways in, and you only need one to start",
+          "needle": "three ways in: come to a meeting, read the chat, or follow the club's feeds",
           "about": "the ways in",
           "source": "pages/join.astro lede"
         },

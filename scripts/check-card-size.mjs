@@ -366,9 +366,14 @@ CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun', 'primary-
 // planting expects R4 alone - R5's separation is planted by the 64px spacer above. The expectation carried
 // `primary-control-past-bound` until the ask row moved inside the card, and this run is what proved it wrong
 // @measured 2026-12-06 by this selftest.
+// Re-derived 2026-12-09 under the round-9 masthead cut (S221/D621): the shipped block ends at y=885.6 @320 and
+// y=845.6 @390 with a 48px stack line, so the typed 160px deck reached 997.6/957.6 - past the 985px bound at
+// 320 only, and R4 went silent at 390 (this run is what proved it wrong, 1 of 54). The bound needs
+// >187.4px @390 and >147.4px @320; 208px clears both - measured blockBottom 1045.6/1005.6 with the answers
+// unmoved at 721.6/681.6, inside the 804px R3 bar @measured 2026-12-09 by a planted fixture probe (Linux native).
 CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun'], run: () => {
   const findings = plant('deck-inflate', (h) => h.replace(
-    /<a\b[^>]*data-event-stack/, '<a data-event-stack style="height:160px"'), WIDTHS, FOLDS);
+    /<a\b[^>]*data-event-stack/, '<a data-event-stack style="height:208px"'), WIDTHS, FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('the deck planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
   const fired = new Set(findings.filter((f) => f.rule === 'fold-overrun').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
   if (fired.size < FOLDS.length) throw new Error(`R4 fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
@@ -389,7 +394,12 @@ CASES.push({ id: 'primary-control-pushed-past-bound', expect: ['primary-control-
   // item, so the row grows to 160px tall and `items-center` lifts the shout to its middle: the control's top
   // moves 64px, not 160, and R5 stays silent while R4 fires. A planting that cannot reach the bound is a
   // planting that tests nothing (D173), so the space is added as a block before the row instead.
-  const findings = plant('control-push', (h) => h.replace(ASK_RE, (tag) => `<div style="height:160px"></div>${tag}`), [], FOLDS);
+  // Re-derived 2026-12-09 under the round-9 masthead cut (S221/D621, D621's correction): the lede lost its
+  // second sentence and the shipped control tops moved to 777.6px @320x844 and 737.6px @390x844, so the old
+  // 160px block reached 937.6/897.6 - inside the 985px bound at BOTH folds, R5 went silent, and this run is
+  // what proved it wrong (2 of 54 cases). The bound needs >207.4px @320 and >247.4px @390; 288px clears both
+  // with 80.6px and 40.6px of room @measured 2026-12-09 by `npm run check:card-size` (Linux native).
+  const findings = plant('control-push', (h) => h.replace(ASK_RE, (tag) => `<div style="height:288px"></div>${tag}`), [], FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('the control planting moved the answers - R5 is not separable from R3 in this fixture');
   return findings;
 } });

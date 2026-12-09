@@ -27,12 +27,12 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 47,
-  "claimed": 47,
+  "bodySentences": 45,
+  "claimed": 45,
   "intents": 64,
-  "shipped": 60,
+  "shipped": 59,
   "drafted": 0,
-  "missing": 4,
+  "missing": 5,
   "duplicateIntentIds": 11,
   "sentencesOnWrongPage": 0,
   "labelLines": 15,
@@ -456,8 +456,8 @@
    "evidence": [
     {
      "page": "/",
-     "section": "Matheapolis",
-     "text": "We meet around a table in a coffee shop or a brewery in the Twin Cities."
+     "section": "We work through math together",
+     "text": "Matheapolis meets around a table in a coffee shop or a brewery in the Twin Cities."
     }
    ],
    "fragmentsFound": [],
@@ -468,54 +468,38 @@
   },
   {
    "id": "I02",
-   "intent": "the club works through something together",
+   "intent": "the club's masthead claim: it works through math together",
    "owner": "/",
    "status": "shipped",
-   "ruling": "D523",
+   "ruling": "S221",
+   "note": "S221/D621 (2026-12-09): the idea left the lede for the masthead h1 under the operator's ruling that the research critique is the H1-claim ruling. 'Something' re-names 'math' because 'something' is empty as a headline and the kicker already says the club is a math club; the lede's first sentence now names the club so check:naming's opening window still holds with the wordmark out of the h1. D523 owned the earlier shipped sentence 'we work through something together'; the promotion supersedes it.",
    "needles": [
-    "we work through something together"
+    "we work through math together"
    ],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "Matheapolis",
-     "text": "We work through something together."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
    "id": "I03",
    "intent": "what the club works through is a paper, a proof, a proof assistant or a puzzle",
    "owner": "/",
-   "status": "shipped",
+   "status": "missing",
    "ruling": "D523",
-   "needles": [
-    "a paper, a proof, a proof assistant, a puzzle with a strange answer"
-   ],
+   "note": "S221/D621 (2026-12-09): the sentence \"A paper, a proof, a proof assistant, a puzzle with a strange answer.\" left the hero lede when the fold budget refused the masthead restructure — check:card-size read the answers ending 822.9px against R3's 804px bar at 320x844, and the lede's second sentence measured three lines of the excess @measured 2026-12-09 by npm run check:card-size (Linux native). The idea is not lost from the page: 'What we take up' carries the subject with the live thread list, and src/lib/event-description.mjs still ships the phrase in the feed's DESCRIPTION. Status missing, not deleted, and the sentence is quoted here so a letter can ask it back verbatim; the trigger to re-price it is the next round that touches the hero fold or an operator letter.",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "Matheapolis",
-     "text": "A paper, a proof, a proof assistant, a puzzle with a strange answer."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -1254,9 +1238,11 @@
    "intent": "there are three ways in and you only need one",
    "owner": "/join",
    "status": "shipped",
-   "ruling": "D523",
+   "ruling": "S221",
+   "note": "S221/D621 (2026-12-09): the idea's claim half ('you only need one to start') is promoted to the masthead h1 and the lede keeps the enumeration; the earlier single-sentence needle ('three ways in, and you only need one to start', D523) is split across the two surfaces. The kicker 'Join' carries the nav word, the critique's /dates pattern.",
    "needles": [
-    "three ways in, and you only need one to start"
+    "you only need one to start",
+    "three ways in: come to a meeting"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1265,8 +1251,8 @@
    "evidence": [
     {
      "page": "/join",
-     "section": "Join the club",
-     "text": "Three ways in, and you only need one to start: come to a meeting, read the chat, or follow the club's feeds."
+     "section": "You only need one to start",
+     "text": "Three ways in: come to a meeting, read the chat, or follow the club's feeds."
     }
    ],
    "fragmentsFound": [],

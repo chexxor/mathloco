@@ -28,12 +28,12 @@
       "audience": "first-visitor",
       "sections": [
         {
-          "section": "Matheapolis",
+          "section": "We work through math together",
           "audience": "first-visitor",
           "goal": "they can name the club, place it in a city, see the next date and the place it is at, and start by signing up for that date or reading the chat",
           "ms44": "MS44 R4 (S119, the operator's walk of 2026-11-26): this block answers and does not explain. As of 2026-11-27 the meeting block is a two-zone card (`data-event-rail` before `data-event-copy`, the grammar /dates rows already carry) and the 'There is no syllabus...' paragraph sits under 'How it works' instead; design/section-scope.json is the record check:section-scope reads.",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; section renamed with the h1 under S221/D621 (2026-12-09): the masthead now carries the claim, the wordmark stays in the header nav and footer, and the lede's first sentence names the club"
         },
         {
           "section": "Next meeting",
@@ -100,11 +100,11 @@
       "audience": "first-visitor",
       "sections": [
         {
-          "section": "Join the club",
+          "section": "You only need one to start",
           "audience": "first-visitor",
           "goal": "the author, 2026-11-19: 'they should have a path from this page to a page that is dedicated towards persuading the visitor that joining is a good choice for them' - ruled the same day (S076, D450): this section carries that persuasion in place, rather than linking to a route the build does not emit. So it opens the page with the author's own granted claims - `cost`, `membershipRule`, `turnout`, each painted from its src/content.json slot - and what a first-visitor can believe before choosing a door is that it costs nothing, that no membership comes first, that an RSVP with a name is all the club asks, and that it is three to seven people at a table",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal ruled by their ruling the same day (S076, D450: the pitch is carried by this page, not by a new route); style still a delegate draft, 2026-11-19"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal ruled by their ruling the same day (S076, D450: the pitch is carried by this page, not by a new route); style still a delegate draft, 2026-11-19; section renamed with the h1 under S221/D621 (2026-12-09): the claim sits at the masthead, the kicker carries the nav word, the enumeration stays in the lede"
         },
         {
           "section": "What we do",
