@@ -48,7 +48,6 @@
               "why": "MS77 (S193, D588): the same card, the same reader and the same register, titled by the meeting's role at the instant the page is rendered. On the meeting's own day 'Next meeting' is the wrong role - the reader is not looking at a future date, they are looking at the one that is on - and `check:dated-surfaces`'s relative-word rules fail the artifact when the title and the printed hour disagree with the render clock. The variant is declared here rather than as its own row so the gate cannot license two contracts for one section (R3/R4 read `section` plus `variants[].section`); a variant with no ruling is `section-variant-unruled` @measured 2026-12-06 by `npm run check:copy-contract:selftest`."
             }
           ],
-
           "ms44": "MS47 (S125, D508): this heading exists because the card is a row, not a paragraph. The leaf speaks the date (`EventLeaf.astro`, aria-hidden) and the head line speaks the hour; the date is said once out loud through the `<time>`'s sr-only span, so the card has one visible date and one spoken date. The cadence sentence and the attendee policy are not here — R4 rules explanation out of the answer block, and MS47 moved both to the 'How it works' card. `design/section-scope.json` is the record `check:section-scope` reads for what may be painted inside the card."
         },
         {
@@ -73,12 +72,26 @@
       "audience": "first-visitor",
       "sections": [
         {
-          "section": "Dates",
+          "section": "2 dates left this year, and what happens at each",
           "audience": "first-visitor",
-          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences",
+          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences. Round 9 §1 (**D614**) restructured the masthead: the heading is the count claim (derived from the calendar, never typed), the nav's word moved to the kicker, and the cadence sentence is the lede. The heading text carries the count, so a harvest that changes it makes this row stale on purpose - the contract's job is to force the decision each time the heading changes.",
           "style": "data-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19",
-          "ms76": "MS76 (S177, S182, D573, D578): the series headings are gone, so the page has one section - the list itself. `scripts/check-date-order.mjs` holds the chronological order, `scripts/check-row-labels.mjs` holds the label each row carries, and the 'How it works' card is deleted from this route (the same eight sentences shipped verbatim on `/` @measured 2026-12-05 by `node .design/tmp-repeat.mjs`)."
+          "ms76": "MS76 (S177, S182, D573, D578): the series headings are gone, so the page has one section - the list itself. `scripts/check-date-order.mjs` holds the chronological order, `scripts/check-row-labels.mjs` holds the label each row carries, and the 'How it works' card is deleted from this route (the same eight sentences shipped verbatim on `/` @measured 2026-12-05 by `node .design/tmp-repeat.mjs`). Round 9 (D614): the section's heading is now the derived count claim; the row moved with it in the same commit (a row that names a heading the build stopped making is contract-stale by design).",
+          "variants": [
+            {
+              "section": "1 date left this year, and what happens at each",
+              "state": "the calendar holds exactly one publishable date whose year is the snapshot zone's current year",
+              "ruling": "D614",
+              "why": "the count is derived (upcoming() filtered to the current year), so the singular form is a state of the same heading, not a second idea"
+            },
+            {
+              "section": "The next dates, and what happens at each",
+              "state": "no publishable date is left in the current year (the fallback the round-9 brief did not name; a delegate frame phrase, intent I65)",
+              "ruling": "D614",
+              "why": "the brief's count sentence has no true form at n=0, and the empty-calendar answer is CalendarAnswer's; the headline falls back to the page's purpose without a count"
+            }
+          ]
         }
       ]
     },

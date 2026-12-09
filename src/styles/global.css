@@ -326,6 +326,16 @@ main {
 main > * {
   grid-column: 2 / 3;
 }
+/* Round 9 §1 (D614): the masthead kicker — micro, caps, 0.08em, ink-3. It carries the nav's word above
+   the h1 while the h1 carries the claim; `check:naming` admits exactly one `data-kicker` element between
+   <main> and the h1 (S040's ban on undeclared eyebrows stands). The styling is the label lane's, on
+   purpose: the kicker and the hanging label are the same register (R4, chrome), in two places. */
+.kicker {
+  font: 600 var(--text-micro)/16px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
 main > .label {
   grid-column: 1 / 2;
   justify-self: end;

@@ -29,8 +29,8 @@
   "metadataPainted": 0,
   "bodySentences": 48,
   "claimed": 48,
-  "intents": 63,
-  "shipped": 59,
+  "intents": 64,
+  "shipped": 60,
   "drafted": 0,
   "missing": 4,
   "duplicateIntentIds": 12,
@@ -619,7 +619,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Social",
+     "section": "2 dates left this year, and what happens at each",
      "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
     }
    ],
@@ -2618,6 +2618,25 @@
    "on": [
     "/join"
    ],
+   "undeclared": []
+  },
+  {
+   "id": "I65",
+   "intent": "the dates page opens with the claim of how many dates the year still holds, and the cadence as its lede",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D614",
+   "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is rhythmSentence's generated cadence (I07 owns the cadence idea; this row owns the masthead that carries it).",
+   "needles": [
+    "left this year"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
    "undeclared": []
   }
  ]

@@ -258,7 +258,12 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
   id="main"
   class='mx-auto max-w-screen-xl px-4 mt-16 mb-16 sm:px-6'
 >
-  <div class='lg:grid lg:grid-cols-12 lg:gap-8'>
+  {/* Round 9 §3 (D614): the hero is the masthead, so it takes the `.bleed` contract — the full 1164px
+      box — instead of living inside the 563px prose column, where the meeting card's copy zone measured
+      143px and wrapped the venue address to 3 lines (check:card-size's copy-squeeze @measured 2026-12-09).
+      The prose inside still carries its own measure caps (`md:max-w-2xl md:mx-auto`), so the bleed moves
+      the box, not the line length. */}
+  <div class='bleed lg:grid lg:grid-cols-12 lg:gap-8'>
     <div class='mb-12 md:max-w-2xl md:mx-auto lg:col-span-8'>
       {/* 2026-11-14 (S040, second design read §1): nothing sits ABOVE a page's h1 any more. The descriptor used
           to sit here as an eyebrow; the words are the same ones D243 settled, and `check:copy` still asserts this
@@ -289,12 +294,19 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           Tailwind emits no rule for it and the mutation removed a step instead of adding one. `design/round16.mjs`
           now throws on any class an option adds that the built CSS does not emit; the ceiling that stays typed is
           `DESIGN.md`'s own ban on `text-display-4` below a 375 viewport without a cap. */}
+      {/* Round 9 §1 (D614): the masthead is kicker / headline / lede. The descriptor that used to sit
+          UNDER the h1 is the kicker now — the same words, the same string check:copy couples to seo.title,
+          moved up because the brief's structure puts the locator above the claim and the claim at the
+          masthead step. `data-kicker` is the one element check:naming admits above an h1. The h1 gains a
+          third rung at `lg`: display-4 is the masthead step R1 names, and "Matheapolis" is one word whose
+          ink at 62.9px (~360px) fits the 563px prose column at 1240 but not the phone floor, where
+          display-1 stays (D114). */}
+      <p class='kicker mb-2' data-kicker>{locator}</p>
       <h1
-        class='text-display-1 tracking-tight font-extrabold text-ink sm:text-display-3'
+        class='text-display-1 tracking-tight font-extrabold text-ink sm:text-display-3 lg:text-display-4'
       >
         Matheapolis
       </h1>
-      <p class='mt-2 text-label uppercase tracking-wide text-ink-3'>{locator}</p>
 
       {/* The operator's rulings letter of 2026-11-16 (R9, D357) is what put one sentence HERE, between the
           locator and the meeting block. R9 accepts the answers-first order and names the one part of it it
