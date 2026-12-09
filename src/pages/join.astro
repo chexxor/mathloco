@@ -250,8 +250,14 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
       {/* The cluster takes the `.bleed` contract (round 9 §3): three equal cards need the page's full width,
           not the 563px prose lane — at the prose measure three cards would be 170px each, and "three equal
           cards" that do not fit their words are not equal. The cards stretch to one row height (`items-stretch
-          ` is the grid's own default, stated here because the three doors carry different row counts). */}
-      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 items-stretch">
+          ` is the grid's own default, stated here because the three doors carry different row counts).
+          The three columns open at `lg`, not `md`: at 768 the three-up card is ~224px and the `px-8` control
+          wraps its label to two lines — 64px against D98/D139's ruled one-line 48px — and the wrap reaches
+          ~940px (at 850 the Facebook control still measures 64; at 950 and 1024 all three measure 48)
+          @measured 2026-12-09 by `node design/grill/dist-measure.mjs dist/client /join design/grill/render-measure.js`
+          at 768/850/950/1024. Below `lg` the cards stack full-width, where the control is one line at every
+          width the render gate measures (640 and below ship 48px in the default matrix). */}
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3 items-stretch">
         {kinds.map((kind) => {
           const rows = channels.filter((c) => c.kind === kind);
           const id = `join-${kind}`;

@@ -227,7 +227,6 @@
       "intent": "the club meets twice monthly: a social every other Saturday at noon, a study session every other Wednesday at 6 pm",
       "owner": "/dates",
       "status": "shipped",
-      "soleSurface": true,
       "needles": [
         "every other saturday at noon for a social",
         "every other wednesday at 6 pm for a study session"
@@ -236,8 +235,15 @@
         "the club meets twice monthly in the twin cities"
       ],
       "ruling": "D524",
-      "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`.",
-      "alsoOn": []
+      "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`. Round 9 §9 A1 (S218, D616, 2026-12-09) reverses the sole-surface clause for this idea: the goal the operator confirmed lists A6 ('cadence absent from /') as page-fixable, so the sentence returns to `/` as a particulars row beside Arrive/Cost/Bring. `soleSurface` comes off the row and `alsoOn` names `/`; R7's detector now watches the declaration rather than refusing a second route. The measured refusal of 2026-11-28 (the sentence inside the HERO, 87px against check:card-size R3's fold budget) is untouched — the row goes in the card below the fold, where no fold budget applies.",
+      "alsoOn": [
+        {
+          "page": "/",
+          "why": "Round 9 §9 A1 (composition brief 2026-12-09, D616): the critique names 'cadence absent from /' as a live item and the operator's goal lists A6 as page-fixable. The rhythm sentence returns to the home page's 'How it works' particulars list as a Rhythm row — the generated sentence (D383), never a typed frequency word, so the claim is the rows' own and cannot go stale with the next harvest. This supersedes D559's sole-surface clause for the cadence idea only (S218); the empty-state ring keeps /dates alone.",
+          "ruling": "D616",
+          "state": "the band holds rows whose published gap the sentence names"
+        }
+      ]
     },
     {
       "id": "I58",
@@ -753,10 +759,11 @@
       "status": "shipped",
       "needles": [
         "ask anyone at the table",
-        "the host is usually the one with a math book"
+        "the host is usually the one with a math book",
+        "the club's named contact"
       ],
       "ruling": "D523",
-      "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558)."
+      "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558). Round 9 §9 A1 (**S218**/**D616**, 2026-12-09): the critique names \"'ask the host' with no name\" as live, and this row's own trigger (\"the name stays unshipped until the operator writes it, D558\") fired — the operator's letter of 2026-12-03 wrote the name into the `leadership` slot, signed the same day. The closing block now paints one further line, \"Or <name>, the club's named contact, on the club's chat.\", composed in `Footer.astro` from the `leadership` slot so one home holds one name (D415); the needle is the stable phrase, not the name, so a corrected name does not orphan the row. The line claims the slot's own fact — the person a visitor can ask — and does not claim the person hosts the meeting."
     },
     {
       "id": "I40",

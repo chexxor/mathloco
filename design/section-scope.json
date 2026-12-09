@@ -298,6 +298,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -430,6 +436,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -647,6 +659,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -852,6 +870,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -938,6 +962,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -1013,6 +1043,12 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },

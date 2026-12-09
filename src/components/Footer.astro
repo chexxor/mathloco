@@ -65,6 +65,14 @@ const { datesPainted = false } = Astro.props;
 // `value()` is the hole-guard — a null slot renders nothing rather than a bracket (D415, record 0010).
 const hostLine = value(content.hostLine);
 const pastLine = value(content.pastLine);
+// Round 9 §9 A18 (composition brief 2026-12-09, D616): the critique names "'ask the host' with no name"
+// as a live item. I39's trigger was "the name stays unshipped until the operator writes it (D558)" — and
+// the operator's letter of 2026-12-03 wrote it: the `leadership` slot carries the name, signed off the
+// same day. The name is composed here from that slot, never typed into this file or into `hostLine`, so
+// one home holds one name (D415): a correction is a one-line edit to `leadership`, and every route's
+// closing block follows it. The claim the line makes is the slot's own — "the person a visitor can ask"
+// — and it does not say the person hosts the meeting, which the tree has no roster to support.
+const leader = value(content.leadership);
 ---
 
 <footer class="bg-ink text-band-text">
@@ -266,6 +274,12 @@ const pastLine = value(content.pastLine);
     {(hostLine || pastLine) && (
       <div class="mt-6 max-w-measure">
         {hostLine && <p class="text-micro leading-prose">{hostLine}</p>}
+        {/* Round 9 §9 A18 (D616): the named route. Renders only when the at-the-table sentence is above it,
+            because "or" needs the ask it continues; a cleared `hostLine` or an empty `leadership` slot paints
+            no line and no hole (record 0010, the same hole-guard `value()` gives both). */}
+        {hostLine && leader && (
+          <p class="mt-1 text-micro leading-prose">Or {leader}, the club’s named contact, on the club’s chat.</p>
+        )}
         {pastLine && <p class="mt-1 text-micro leading-prose">{pastLine}</p>}
       </div>
     )}

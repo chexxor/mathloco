@@ -2,7 +2,7 @@
 import PhotoSlot from './PhotoSlot.astro';
 import EventCard from './EventCard.astro';
 import config from '../config.json';
-import { content, value, upcoming, formatDate } from '../lib/content.ts'; // timeSpan came out with the hero card's own drawing (MS49, S128): EventCard.astro renders the hour sentence, and an import nothing reads is a claim this file no longer makes
+import { content, value, upcoming } from '../lib/content.ts'; // timeSpan came out with the hero card's own drawing (MS49, S128): EventCard.astro renders the hour sentence, and an import nothing reads is a claim this file no longer makes. formatDate came out with round 9 §9 A1 (D616): the control no longer carries a date, so nothing here formats one.
 import { todayIn, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
 import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // The primary control's destination is the resolver's answer for the date the hero prints, so the hero cannot
@@ -205,7 +205,15 @@ const heroCardBlock = [...heroExits.map((e) => e.cta), nextMeeting?.geo ? 'venue
    typed: `check:ext-links` refuses an outbound anchor whose accessible name does not say the tab it opens, and
    `check:cta-context`'s block-names-no-destination rule (S090, D467) is satisfied here by the word "calendar"
    in that same name - the two gates read one derivation. */
-const heroPrimaryLabel = signUpFor?.perDate ? `Sign up for ${formatDate(nextMeeting.date, 'short')}` : 'Join the club';
+/* Round 9 §9 A1 (composition brief 2026-12-09, D616): the control's date is the hero's SECOND date.
+   MS78 (S194, D589) moved the shout inside the card, beside the leaf that already carries the date
+   (`Dec 9 Wed`), so `Sign up for Wed, Dec 9` printed the same day twice on one screen — the defect the
+   critique names ("A1 double date in the hero"). Round 7 asked for the dated label when the shout sat
+   OUTSIDE the card and the leaf did not carry it; inside the card the leaf owns the date and the control
+   owns the ask. The ask word survives the cut (`sign up` is in CALL_TO_ACTION['calendar-event'].asks,
+   src/lib/links.mjs), and the sr-only name still carries the destination via newTabQualifier().
+   Supersedes the dated-label wording of S194/D589's placement, recorded in D616. */
+const heroPrimaryLabel = signUpFor?.perDate ? 'Sign up for this meeting' : 'Join the club';
 const heroPrimary = signUpFor?.perDate
   ? { href: signUpFor.href, cta: signUpFor.cta, label: heroPrimaryLabel, destination: 'the club calendar', external: true, srOnly: newTabQualifier(heroPrimaryLabel, 'the club calendar') }
   : { href: '/join', cta: 'join-page', label: heroPrimaryLabel, destination: null, external: false, srOnly: null };

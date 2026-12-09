@@ -624,14 +624,22 @@ const lede = compact
                       to sit beside it; S164 (the operator's letter of 2026-12-03, D559) deleted it from this card
                       outright: "this idea is still communicated in multiple places on the site, so whatever gate is
                       protecting from that is not properly implemented", and the ruling is strictly one surface per
-                      idea. The idea now lives on `/dates` alone - the lede when the page has rows
-                      (`rhythmSentence`, D383) and the answer ring's title when it does not (`CalendarAnswer.astro`).
-                      `rhythm` is still computed above because the `/dates` lede uses it; the compact band's copy is
-                      the first-ten-minutes paragraph below. Placing it above the card **inside the hero** was
-                      measured and refused: at 390x844 the hero block starts at y=438.6 against a 405.4px budget and
-                      the paragraph costs 87px @measured 2026-11-28 by `node design/fold-answers.mjs --no-build` and
-                      `node scripts/check-card-size.mjs` - `check:card-size` R3 is the gate that would go red the day
-                      anyone tried it. */}
+                      idea. The idea lived on `/dates` alone until round 9: **S218/D616 (the operator's composition
+                      brief 2026-12-09, §9 A1) reverses the sole-surface clause for this idea** - the critique names
+                      "cadence absent from `/`" as a live item, the goal lists A6 as page-fixable, and the sentence
+                      returns here as the particulars list's opening row. It is the generated sentence (D383), not a
+                      typed frequency word, so the claim is the published rows' own; it renders only when `rhythm`
+                      names a gap the rows show, and in the empty state the row is absent rather than a notice of
+                      absence (record 0010). The measured refusal of 2026-11-28 stands: the sentence above the card
+                      **inside the hero** costs 87px against `check:card-size` R3's fold budget @measured 2026-11-28
+                      by `node design/fold-answers.mjs --no-build` - this row is below the fold, where that budget
+                      does not apply. I07 carries the declaration (`alsoOn: /`, D616). */}
+                  {rhythm && (
+                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                      <dt class="kicker md:text-right">Rhythm</dt>
+                      <dd>{rhythm}</dd>
+                    </div>
+                  )}
                   <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
                     <dt class="kicker md:text-right">Arrive</dt>
                     <dd>Walk in, find a table, buy a coffee if you want one — that is the rent.</dd>
@@ -687,24 +695,15 @@ const lede = compact
                   )}
                 </dl>
               </div>
-              {/* PS-3, the join media column (round 10 ruling: reserve it now). Its box measured **532x56 at
-                  1240** (one paragraph) inside a grid row **326** tall, and **310x85 at 390**, **240x113 at
-                  320**, where the grid is one column. @measured 2026-11-03 by check:space — the paragraph that
-                  used to be inside this column moved into the copy beside it, so this box needs re-measuring
-                  before any round quotes it again.
-                  The join path stays whether or not the plate does: art may add to the join path here, never
-                  replace it (D149-1b, D94). */}
-              {compact && (
-                <div data-slot="PS-3">
-                  <PhotoSlot
-                    slot="join"
-                    ratio="532 / 128"
-                    caption="the club mid-session, wide crop (532x128)"
-                    alt="A member writes in a notebook propped on a laptop"
-                    provenance="the club’s own photograph, taken at Angel Food Bakery"
-                  />
-                </div>
-              )}
+              {/* PS-3, the join media column — **REMOVED 2026-12-09** on round 9 §9 A1 / §6 (composition
+                  brief 2026-12-09, D616): "the 4.16:1 photo recut to 3:2 or removed". The shipped file is
+                  1064x256 (src/assets/photos/join.jpg), a 4.16:1 sliver no recut can reach 3:2 without
+                  discarding two thirds of the frame, and D583 parked the recut with the operator as a
+                  one-way asset decision; removal is the reversible half the critique sanctions. The file and
+                  the PhotoSlot stay in the tree: the trigger that brings the plate back is an operator-supplied
+                  source at 3:2 (D583's recut path), and the join path is untouched — art may add to the join
+                  path here, never replace it (D149-1b, D94). The compact band keeps its box measurements as
+                  history in src/assets/photos/README.md. */}
             </div>
           </div>
           </div>
