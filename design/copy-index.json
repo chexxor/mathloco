@@ -29,8 +29,8 @@
   "metadataPainted": 0,
   "bodySentences": 48,
   "claimed": 48,
-  "intents": 62,
-  "shipped": 58,
+  "intents": 63,
+  "shipped": 59,
   "drafted": 0,
   "missing": 4,
   "duplicateIntentIds": 12,
@@ -2588,6 +2588,36 @@
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I64",
+   "intent": "the section that answers what a first meeting is like also says where to see when they are",
+   "owner": "/join",
+   "status": "shipped",
+   "ruling": "S214",
+   "note": "A7/A8/A9 (S214, D610), operator-approved 2026-12-08 (Q016 item 3, option (c)): 'Your first one' was the one /join section with no route to when, and the pointer reuses the ratified dates-page label. Carried as fragments, not a needle: a sentence with an inline <a> is not prose to design/copy-reading.mjs (it splits into fragment-under-5-words + label-or-caption, the same way 'The dates page names the next one.' does @measured 2026-12-08), so a needle would match nothing and a shipped row with no needles, no fragments and no painted lines is intent-unsupported; precedent I46/I44/I63. norm() keeps apostrophes and collapses whitespace, so the fragment matches the built bytes. The frame words ('When you're ready to come,') are the delegate's, replaceable by the operator in one line (D247, D461); the label 'see the dates' is the ratified dates-page CTA label (src/lib/links.mjs). No date is painted: check:join-page's join-date-painted and check:dated-surfaces' RULED map (/dates, /past, / only) stand, and /join is prerender = true (ADR-0012, D512). The anchor is a quiet inline link with no data-control (D139, D220), so check:cta-duplicates is untouched, and /join stays 3 hosts of 6 on check:link-ceiling because the anchor is internal.",
+   "needles": [],
+   "fragments": [
+    "when you're ready to come, see the dates"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I64",
+     "fragment": "when you're ready to come, see the dates",
+     "on": [
+      "/join"
+     ]
+    }
+   ],
+   "on": [
+    "/join"
+   ],
    "undeclared": []
   }
  ]

@@ -774,6 +774,11 @@
           "needle": "want to ask something before you turn up",
           "about": "how a meeting works",
           "source": "pages/join.astro"
+        },
+        {
+          "needle": "when you're ready to come, see the dates",
+          "about": "how a meeting works",
+          "source": "pages/join.astro"
         }
       ]
     },

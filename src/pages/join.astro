@@ -232,7 +232,7 @@ const turnout = value(content.turnout);
       })
     }
 
-    <section class="mt-12" aria-labelledby="first-meeting">
+    <section class="mt-12" aria-labelledby="first-meeting" data-cta-block="dates-page">
       <h2 id="first-meeting" class="text-heading font-bold text-ink">Your first one</h2>
       {/* Round-6 review (2026-11-16), `/join`/Revise + Home/Add (D392, D388): one 60-word paragraph with four
           negations becomes three short rules, in the order a person actually walks through them - what happens,
@@ -261,6 +261,15 @@ const turnout = value(content.turnout);
           same row and stays byte for byte. */}
       <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
         Nothing is expected of you. People work on what they brought, and nobody sets an agenda.
+      </p>
+      {/* A7/A8/A9 (S214, D610), operator-approved 2026-12-08 (Q016 item 3, option (c)): this section was the one
+          on /join with no route to *when*. The pointer reuses the ratified dates-page label and is a quiet inline
+          link (no data-control, D139/D220); the block rides on the section because the sentence beside the label
+          is 5 words against check:cta-context's CTA_BLOCK_MIN_WORDS = 6 floor (src/lib/links.mjs:100), measured
+          @measured 2026-12-08 by design/copy-candidate.mjs. No date is painted: join-date-painted stands, and
+          /join is prerender = true (ADR-0012, D512). The frame words are the delegate's (D247/D461). */}
+      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
+        When you're ready to come, <a href="/dates" data-cta="dates-page">see the dates</a>.
       </p>
 
       {/* The cost answer and the membership answer used to close this section, beside the page's other refusals,
