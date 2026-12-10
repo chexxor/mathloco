@@ -56,6 +56,8 @@
     "check:ics:selftest": "node scripts/check-ics.mjs --selftest",
     "check:handoff": "node scripts/check-handoff.mjs",
     "check:handoff:selftest": "node scripts/check-handoff.mjs --selftest",
+    "check:feed-truth": "node scripts/check-feed-truth.mjs",
+    "check:feed-truth:selftest": "node scripts/check-feed-truth.mjs --selftest",
     "check:rsvp": "node scripts/check-rsvp.mjs",
     "check:rsvp:selftest": "node scripts/check-rsvp.mjs --selftest",
     "check:rsvp:links": "node scripts/check-rsvp.mjs --links",

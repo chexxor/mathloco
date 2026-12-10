@@ -168,10 +168,13 @@ const DEPLOY = [
   // has no dist/, and the gate reported "FAIL artifact: ... is missing - build first" while every other step
   // in the wave passed. The selftest plants in-memory clones of the committed `data/events.json`, so it needs
   // nothing. Since MS42 (D471) its rules include the file's one harvest stamp: the runway (D188) and the
-  // `stalenessOkUntil` hatch — the reader's half of a freshness rule whose writer half left this repo. MS76 G8
-  // (S185, D580) moved the reach sentence from every event body to one `X-WR-CALDESC` line at the file level.
-  { name: 'check:ics', desc: 'the published calendar: RFC 5545 traps, UID stability, the built /events.ics bytes, the reach the file states about itself exactly once on X-WR-CALDESC (D371, S185), no event body carrying a date range (S185), and the age of its one harvest stamp (D188, D471)', needs: ['build'] },
-  { name: 'check:ics:selftest', desc: 'the calendar gate can still fail (58 cases @measured 2026-12-05 by `node scripts/check-ics.mjs --selftest` (58 cases, 0 wrong): the 45 round-5 plantings plus the four MS42 stamp plantings, the pair that pins the 21-day window at its edge from both sides, the three that pin the file-level reach (line deleted, line doubled, line lagging the rows) and the `description-season-range` pair (an event body reciting the season; the shipped file, where the range appears once and in no event, as the clean control). Six of them had to clear the live hatch the shipped snapshot now carries (D580) — a hatch left in place silences the rule and the planting prints ok while measuring nothing' },
+  // `stalenessOkUntil` hatch — the reader's half of a freshness rule whose writer half left this repo. Round-11
+  // §1.5 (2026-12-10, operator-routed) re-specified the feed itself: the rows are the window `/dates` prints,
+  // `DTSTAMP` is the build stamp, and `X-WR-CALDESC` carries no date range — the gate re-renders with the
+  // artifact's own stamp so the byte-diff stays exact. `check:feed-truth` (W7) holds the shipped bytes to the
+  // same re-spec from the subscriber's side.
+  { name: 'check:ics', desc: 'the published calendar: RFC 5545 traps, UID stability, the built /events.ics bytes, the file\u2019s one self-statement on X-WR-CALDESC with no date range (round-11 §1.5), no event body carrying a date range (S185), and the age of its one harvest stamp (D188, D471)', needs: ['build'] },
+  { name: 'check:ics:selftest', desc: 'the calendar gate can still fail (58 cases @measured 2026-12-10 by `node scripts/check-ics.mjs --selftest` (58 cases, 0 wrong): the round-5 plantings, the stamp-age pair that pins the 21-day window at its edge from both sides, the three that pin the file\u2019s self-statement (line deleted, line doubled, line carrying a date range — round-11 §1.5), the byte-side DTSTAMP planting (a VEVENT stamping itself differently from the file), the shape-anchored DATE and instant traps (the unconfirmed-row mutation now picks the upcoming row, not `events[0]`, and the twin planting builds its own live+cancelled pair inside the window), and the `description-season-range` pair. Six of them had to clear the live hatch the shipped snapshot now carries (D580) — a hatch left in place silences the rule and the planting prints ok while measuring nothing' },
   // The two fixtures `social-event-publisher` ships with its own suite are run here through **this** repo's rules
   // (MS42, ADR-0010, docs/spec/event-data-handoff.md §"The two vendor fixtures are a test in this tree, not a
   // sample"). The standard's file must pass, the deliberately broken one must fail with each planted defect named,
@@ -181,7 +184,13 @@ const DEPLOY = [
   // Source-only, so before `build` (D118). Cost @measured 2026-11-23 by this step (Linux native, Node 24.22.1):
   // gate 0.10s, selftest 0.35s — no build, no browser, no network.
   { name: 'check:handoff', desc: 'the vendored fixtures through this repo\u2019s own calendar rules: the standard\u2019s shape passes, the broken one fails with all 6 planted defects named, and both blob ids still match what was vendored 2026-11-17 (MS42, ADR-0010)' },
-  { name: 'check:handoff:selftest', desc: 'the differential can still fail (10 cases: 4 plantings that repair one defect in the broken fixture, 1 that swaps it for a clean file, 1 that breaks the standard\u2019s fixture, 1 that breaks the published file, the blob-pin planting, the skip-list assertion, the clean control @measured 2026-11-23 by `node scripts/check-handoff.mjs --selftest`)' },
+  { name: 'check:handoff:selftest', desc: 'the differential can still fail (10 cases: 4 plantings that repair one defect in the broken fixture, 1 that swaps it for a clean file, 1 that breaks the standard\u2019s fixture, 1 that breaks the published file, the blob-pin planting, the skip-list assertion, the clean control @measured 2026-12-10 by `node scripts/check-handoff.mjs --selftest` (10 cases, 0 wrong))' },
+  // W7 (round-11 critique §4): the shipped bytes as a subscriber reads them. It reads `dist/client/events.ics`
+  // and the `/dates` page (through the render snapshot, since ADR-0012 made that route server-rendered), so it
+  // rides after `render:snapshot`, which needs `build`. The selftest plants in memory over the shipped bytes or
+  // a synthetic feed, so it needs the artifact too but no browser.
+  { name: 'check:feed-truth', desc: 'the published feed held to the round-11 §1.5 re-spec from the subscriber\u2019s side: no STATUS:CANCELLED VEVENT, every DTSTAMP within 24h of the build, X-WR-CALDESC carrying no digit, the set of DTSTARTs equal to the dates /dates renders, and no VEVENT before the build date (W7, round-11 §4)', needs: ['render:snapshot'] },
+  { name: 'check:feed-truth:selftest', desc: 'the feed-truth gate can still fail (7 cases @measured 2026-12-10 by `node scripts/check-feed-truth.mjs --selftest` (7 cases, 0 wrong): 5 plantings — a cancelled row in the feed, a stamp older than a day, a date range in X-WR-CALDESC, a VEVENT before the build date, the feed and the page disagreeing about the window — plus 2 clean controls, the zero-state feed and the shipped artifact)' },
   // The sign-up link map: a dated stamp on every URL the config prints, and the shape of each link. The two
   // scraped event snapshots it used to date-check are deleted with their fetchers (MS42, ADR-0010); the one
   // dated calendar file is `data/events.json`, and its age is ruled by `check:ics` above, not twice.
