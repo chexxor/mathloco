@@ -1170,7 +1170,7 @@
    "ruling": "D528",
    "note": "D528: the 404 is the only page allowed to restate the site's structure in prose, because on that page the nav may be the thing that failed.",
    "needles": [
-    "everything the club publishes sits behind two links"
+    "everything the club publishes sits behind these links"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1180,7 +1180,7 @@
     {
      "page": "/404",
      "section": "We could not find that page",
-     "text": "Everything the club publishes sits behind two links: the home page, and the chat page, where you can see what the club has pulled on."
+     "text": "Everything the club publishes sits behind these links, starting with the home page and the chat page, where you can see what the club has pulled on."
     }
    ],
    "fragmentsFound": [],
@@ -1224,7 +1224,7 @@
    "note": "S221/D621 (2026-12-09): the idea's claim half ('you only need one to start') is promoted to the masthead h1 and the lede keeps the enumeration; the earlier single-sentence needle ('three ways in, and you only need one to start', D523) is split across the two surfaces. The kicker 'Join' carries the nav word, the critique's /dates pattern.",
    "needles": [
     "you only need one to start",
-    "three ways in: come to a meeting"
+    "come to a meeting, read the chat"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1234,7 +1234,7 @@
     {
      "page": "/join",
      "section": "You only need one to start",
-     "text": "Three ways in: come to a meeting, read the chat, or follow the club's feeds."
+     "text": "Come to a meeting, read the chat, or follow the club's feeds."
     }
    ],
    "fragmentsFound": [],

@@ -567,7 +567,7 @@
       "owner": "/404",
       "status": "shipped",
       "needles": [
-        "everything the club publishes sits behind two links"
+        "everything the club publishes sits behind these links"
       ],
       "ruling": "D528",
       "note": "D528: the 404 is the only page allowed to restate the site's structure in prose, because on that page the nav may be the thing that failed."
@@ -589,7 +589,7 @@
       "status": "shipped",
       "needles": [
         "you only need one to start",
-        "three ways in: come to a meeting"
+        "come to a meeting, read the chat"
       ],
       "ruling": "S221",
       "note": "S221/D621 (2026-12-09): the idea's claim half ('you only need one to start') is promoted to the masthead h1 and the lede keeps the enumeration; the earlier single-sentence needle ('three ways in, and you only need one to start', D523) is split across the two surfaces. The kicker 'Join' carries the nav word, the critique's /dates pattern."
