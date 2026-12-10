@@ -212,7 +212,17 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
                 286px against a 276px content box at the 320 floor (D311) - but it costs nothing in the name, and a chip
                 that reads "21 Nov" to a screen reader is a number with no subject. The name is checked by the same gate,
                 rule nav-chip-name-thin. With no date on the calendar the anchor falls back to the plain label: no
-                sentence about a meeting that does not exist. */}
+                sentence about a meeting that does not exist.
+
+                Round-11 critique (§3, P0): the space before the pill is an EXPLICIT space expression, not the
+                newline that used to sit between the two blocks. The pill replaced the string chip in round 10 and
+                the serialized anchor came back as `>Dates<span …>19</span>` — the text stream read "Dates19",
+                which W1 as specified (`[a-z][A-Z]`, `[0-9][a-z]`) missed; the round-11 widening of W1 to
+                `[A-Za-z][0-9]`/`[0-9][A-Za-z]` catches exactly that shape (@measured 2026-12-10 by
+                `npm run check:word-boundary --show` on the pre-fix render). The margin stays on the pill
+                (`margin-inline-start: 6px`, `--text-micro` numeral, 20px `--color-accent` ground, per D1); this
+                space is what keeps the TEXT a visitor and a screen reader assemble as "Dates 19", not "Dates19". */}
+            {' '}
             {item.date && (
               <span
                 data-nav-date={item.date}

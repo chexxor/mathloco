@@ -18,7 +18,14 @@
 // The rule, in the critique's own four shapes, read off every element's own text AND every container's flow —
 // the element's slice with its markup stripped, which is what an inline rendering concatenates:
 //   FAIL camel-join        [a-z][A-Z] — "CostFree", "PeopleUsually", "BringBring"
-//   FAIL digit-unit-join   [0-9][a-z] — "13threads". A number beside a space is not this rule's business.
+//   FAIL digit-unit-join   [0-9][A-Za-z] — "13threads". A number beside a space is not this rule's business.
+//                          Round-11 critique (§3, P0) widens this rule's letter side to UPPER as well and
+//                          adds its mirror: a unit suffix (ms, px, GB, KB, MB, TB) or an ordinal suffix
+//                          (st, nd, rd, th) ending the letter run is a unit, not a weld — "5px" and "2nd"
+//                          are green, "13threads" is red. The mirror rule is the one the nav's own defect
+//                          needed: "Dates19" is [A-Za-z][0-9], which digit-unit-join as specified misses.
+//   FAIL letter-digit-join [A-Za-z][0-9] — "Dates19" (round-11 critique §3: the nav badge rendered the day
+//                          numeral welded to the word). A number after a space is not this rule's business.
 //   FAIL preposition-slot  a preposition + exactly ONE space + a capitalized NON-proper token — "at Today".
 //                          The space count matters: one space (or a tab) is the welded shape — "at " loses its
 //                          trailing space into the next box. Two spaces, a newline, or a tab run mean the source
@@ -63,11 +70,29 @@ const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 const ALLOWED = new Set([...PROPER, ...WEEKDAYS, ...MONTHS, ...MONTH_ABBR]);
 
 const PREPOSITIONS = ['at', 'on', 'in', 'by', 'with', 'from', 'to', 'of', 'for', 'under', 'over', 'about', 'into'];
+
+/** The letter runs that are UNITS or ORDINALS, not welded words (round-11 critique §3 names ms, px, GB; the
+ *  ordinals are the same class — "2nd" reads as one word to a visitor and to this gate, and must stay green).
+ *  Matched lowercased, whole-run only: "5px" is a unit, "5pixel" is not in the list and stays a finding. */
+const UNIT_SUFFIXES = new Set(['ms', 'px', 'gb', 'kb', 'mb', 'tb', 'st', 'nd', 'rd', 'th']);
+
 const RULES = [
   ['camel-join', /[a-z][A-Z]/g],
-  ['digit-unit-join', /[0-9][a-z]/g],
+  ['digit-unit-join', /[0-9][A-Za-z]/g],
+  ['letter-digit-join', /[A-Za-z][0-9]/g],
   ['arrow-glued', /[A-Za-z](?:→|↗)/g],
 ];
+
+/** Is this digit-unit-join match a unit rather than a weld? The letter run after the digit must END at a
+ *  non-letter (so "5px-wide"'s "px" counts but a run continuing into more letters does not) and the run
+ *  itself must be in UNIT_SUFFIXES. */
+const isUnitSuffix = (text, index) => {
+  let j = index + 1;
+  while (j < text.length && /[A-Za-z]/.test(text[j])) j++;
+  const run = text.slice(index + 1, j);
+  const endsHere = j >= text.length || !/[A-Za-z]/.test(text[j]);
+  return endsHere && UNIT_SUFFIXES.has(run.toLowerCase());
+};
 const PREP_RE = new RegExp(`\\b(?:${PREPOSITIONS.join('|')})[ 	]([A-Z][a-zA-Z]+)`, 'g');
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
@@ -112,6 +137,7 @@ function flowText(slice) {
 /** Decode the entities that can paint a letter or an arrow into text, so a rule reads the character a visitor
  *  sees rather than the escape the file carries. Only the shapes this site emits. */
 const decode = (s) => s
+  .replace(/&#([xX][0-9a-fA-F]+);/g, (_, n) => String.fromCodePoint(Number(`0${n}`)))
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
   .replace(/&rarr;/g, '→').replace(/&larr;/g, '←')
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
@@ -187,6 +213,7 @@ function scanText(route, text, findings) {
   for (const [rule, re] of RULES) {
     re.lastIndex = 0;
     for (const m of t.matchAll(re)) {
+      if (rule === 'digit-unit-join' && isUnitSuffix(t, m.index)) continue;
       findings.push({ rule, route, what: m[0], context: t.slice(Math.max(0, m.index - 30), m.index + 30) });
     }
   }
@@ -255,7 +282,7 @@ function main() {
     }
     return 1;
   }
-  console.log(`check:word-boundary: ok — ${routes.length} served routes (${workerRendered.length} Worker-rendered), every element's own text and flow clean on all four rules`);
+  console.log(`check:word-boundary: ok — ${routes.length} served routes (${workerRendered.length} Worker-rendered), every element's own text and flow clean on all four rule families (camel-join, digit-unit-join, letter-digit-join, arrow-glued, preposition-slot)`);
   return 0;
 }
 
@@ -273,6 +300,12 @@ function selftest() {
   plant('camel-join: Bring welded onto its own sentence', page('<dl><div><dt>Bring</dt><dd>Bring nothing.</dd></div></dl>'), 'camel-join');
   plant('digit-unit-join: the /chat count component', page('<p>13threads open in the club chat.</p>'), 'digit-unit-join');
   plant('digit-unit-join: numeral element welded to its unit span', page('<p data-thread-count-label>13<span class="text-label">threads</span></p>'), 'digit-unit-join');
+  // Round-11 critique §3: the widened letter side and the mirror rule. "Dates19" is the nav badge's own
+  // defect shape (@measured 2026-12-10 by reading `.design/rendered/index.html`: `>Dates<span …>19</span>`,
+  // no space text node between the word and the pill).
+  plant('letter-digit-join: the nav badge welding its numeral to the word', page('<a href="/dates">Dates<span data-nav-date="2026-12-19" class="nav-badge">19</span></a>'), 'letter-digit-join');
+  plant('letter-digit-join: a single glued node', page('<p>Room19 is the venue.</p>'), 'letter-digit-join');
+  plant('digit-unit-join: a letter run that is not a unit', page('<p>The badge is 20pixels tall.</p>'), 'digit-unit-join');
   plant('preposition-slot: the sr-only half welded to the visible half', page('<time><span class="sr-only">Wednesday, Dec 9 at </span><span>Today, 6:00 pm Central</span></time>'), 'preposition-slot');
   plant('preposition-slot: on Today in one node', page('<p>on Today only</p>'), 'preposition-slot');
   plant('arrow-glued: the tab qualifier', page('<p>opens in a new tab→</p>'), 'arrow-glued');
@@ -282,6 +315,13 @@ function selftest() {
   // controls — the same sentences, with the boundary a reader needs
   control('a dt and a dd separated by whitespace', page('<dl><div><dt>Cost</dt>\n  <dd>Free. It&#39;s nice to buy a drink.</dd></div></dl>'));
   control('numeral beside a unit word', page('<p>13 threads open in the club chat.</p>'));
+  // Round-11 §3 controls: the badge with its boundary, and the unit/ordinal exceptions the widened rule owes.
+  control('the badge with a space text node', page('<a href="/dates">Dates <span data-nav-date="2026-12-19" class="nav-badge">19</span></a>'));
+  control('a pixel measure', page('<p>The pill is 20px wide.</p>'));
+  control('a millisecond measure', page('<p>The probe waits 250ms.</p>'));
+  control('an ordinal', page('<p>The 2nd Saturday of the month.</p>'));
+  control('a gigabyte figure', page('<p>16GB is plenty for this probe.</p>'));
+  control('an uppercase unit figure', page('<p>The badge is 20PX tall.</p>'));
   control('a preposition before a proper noun', page('<p>Join and RSVP on Meetup or Facebook to hear about the next date.</p>'));
   control('a preposition before a weekday', page('<p>Every other Wednesday at 6 pm for a study session.</p>'));
   control('an arrow with its space', page('<p>When you&#39;re ready to come, see the dates →</p>'));
