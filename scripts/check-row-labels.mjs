@@ -220,11 +220,31 @@ const CASES = [
   }],
   // 3. the label taken from the wrong row: two rows of the same page swapped, every count still honest.
   ['row-label-disagrees', (h) => {
-    const labels = [...h.matchAll(/data-row-label="([^"]*)"/g)].map((m) => m[1]);
-    if (labels.length < 2) throw new Error('planting row-label-disagrees needs two labelled cards; this build paints ' + labels.length);
+    let page = h;
+    let labels = [...page.matchAll(/data-row-label="([^"]*)"/g)].map((m) => m[1]);
+    if (labels.length < 2) {
+      // A window with one upcoming date legitimately paints one labelled row, and one row cannot
+      // disagree with itself. Synthesize the second labelled surface: clone the painted row, advance
+      // its date (derived from the row's own `data-date` handle, never typed - D265, and the typed-date
+      // trap the round-10 clock crossing paid for), and give it a different published vocabulary word
+      // read off the resolver rather than typed.
+      const rows = [...page.matchAll(/<li\b[^>]*data-surface="row"[\s\S]*?<\/li>/g)];
+      if (!rows.length) throw new Error('planting row-label-disagrees found no row to clone (D265)');
+      const first = rows[0][0];
+      const dm = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(first);
+      if (!dm) throw new Error('the painted row carries no data-date handle to derive a clone date from (D265)');
+      const label = firstRowLabel(page);
+      const other = publishedSeriesNames().find((n) => n !== label);
+      if (!other) throw new Error('planting row-label-disagrees needs two vocabulary words to disagree with; this build owns one');
+      const next = new Date(Date.parse(`${dm[1]}T12:00:00Z`) + 7 * 86400000).toISOString().slice(0, 10);
+      const clone = first.split(dm[1]).join(next)
+        .replace(`data-row-label="${label}">${label}<`, `data-row-label="${other}">${other}<`);
+      page = page.replace(first, first + clone);
+      labels = [...page.matchAll(/data-row-label="([^"]*)"/g)].map((m) => m[1]);
+    }
     const a = labels[0], b = labels[1];
     if (a === b) throw new Error('planting row-label-disagrees found two identical labels - the window holds one format word, so swapping it proves nothing (D265)');
-    return h.replace(`data-row-label="${a}">${a}<`, `data-row-label="${b}">${a}<`);
+    return page.replace(`data-row-label="${a}">${a}<`, `data-row-label="${b}">${a}<`);
   }],
   // 4. the handle and the painted words disagree. The words become a DIFFERENT vocabulary word read off
   //    the resolver's list, not a literal: a planting keyed to "Study session"/"Social" passes forever the

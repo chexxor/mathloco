@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-09",
+ "measuredAt": "2026-12-10",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -27,20 +27,29 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 43,
-  "claimed": 43,
+  "bodySentences": 44,
+  "claimed": 44,
   "intents": 64,
   "shipped": 57,
   "drafted": 0,
   "missing": 7,
   "duplicateIntentIds": 11,
   "sentencesOnWrongPage": 0,
-  "labelLines": 15,
+  "labelLines": 12,
   "labelLinesUnclaimed": 0,
   "labelClaims": 3
  },
  "unclaimed": [],
  "doubleClaimed": [
+  {
+   "page": "/past",
+   "section": "Past meetings",
+   "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central.",
+   "intents": [
+    "I49",
+    "I50"
+   ]
+  },
   {
    "page": "/past",
    "section": "Past meetings",
@@ -91,7 +100,7 @@
     ],
     "ruling": "D541",
     "why": "the hero card and every /dates row are the same EventCard (D515), so the when-line cannot be edited on one surface alone; the fact is stated once and owned by the page whose purpose is picking a date.",
-    "lineCount": 6,
+    "lineCount": 4,
     "lines": [
      {
       "surface": "next-meeting",
@@ -103,18 +112,6 @@
       "surface": "next-meeting",
       "kind": "time",
       "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "leaf",
-      "text": "Dec 9 Wed",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "time",
-      "text": "Earlier today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
       "claimed": true
      },
      {
@@ -143,7 +140,7 @@
     ],
     "ruling": "D541",
     "why": "I46 is one venue, the next meeting's; the pattern 'every listed date prints where it is held' is a separate idea, and it is the one the row's handles actually paint.",
-    "lineCount": 6,
+    "lineCount": 4,
     "lines": [
      {
       "surface": "next-meeting",
@@ -155,18 +152,6 @@
       "surface": "next-meeting",
       "kind": "address",
       "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "name",
-      "text": "Kowalski's Market venue location on a map, opens in a new tab",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "address",
-      "text": "5327 Lyndale Avenue South, Minneapolis",
       "claimed": true
      },
      {
@@ -194,8 +179,14 @@
     ],
     "ruling": "D541",
     "why": "a past row's only printed fact before MS64 was its date; the row that says /past lists every finished date owns that line.",
-    "lineCount": 3,
+    "lineCount": 4,
     "lines": [
+     {
+      "surface": "past-row",
+      "kind": "time",
+      "text": "Dec 9, 2026",
+      "claimed": true
+     },
      {
       "surface": "past-row",
       "kind": "time",
@@ -260,43 +251,6 @@
     "surface": "row",
     "family": "date",
     "kind": "leaf",
-    "text": "Dec 9 Wed",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "time",
-    "text": "Earlier today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market",
-    "timeIso": "2026-12-09"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "name",
-    "text": "Kowalski's Market venue location on a map, opens in a new tab",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "address",
-    "text": "5327 Lyndale Avenue South, Minneapolis",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "leaf",
     "text": "Dec 19 Sat",
     "date": "2026-12-19",
     "venueKey": "Angel Food Bakery"
@@ -328,6 +282,16 @@
     "text": "8100 Minnetonka Boulevard, Saint Louis Park",
     "date": "2026-12-19",
     "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/past",
+    "surface": "past-row",
+    "family": "date",
+    "kind": "time",
+    "text": "Dec 9, 2026",
+    "date": "2026-12-09",
+    "venueKey": null,
+    "timeIso": "2026-12-09"
    },
    {
     "route": "/past",
@@ -608,7 +572,7 @@
     },
     {
      "page": "/dates",
-     "section": "2 dates left this year, and what happens at each",
+     "section": "1 date left this year, and what happens at each",
      "text": "Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session."
     },
     {
@@ -882,7 +846,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "2 dates left this year, and what happens at each",
+     "section": "1 date left this year, and what happens at each",
      "text": "Dates can change — check here before you plan around one."
     }
    ],
@@ -974,7 +938,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "2 dates left this year, and what happens at each",
+     "section": "1 date left this year, and what happens at each",
      "text": "Join and RSVP on Meetup or Facebook to hear when a date changes."
     }
    ],
@@ -1054,7 +1018,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "2 dates left this year, and what happens at each",
+     "section": "1 date left this year, and what happens at each",
      "text": "Each one links to the page the club posts its sign-up on."
     }
    ],
@@ -1464,6 +1428,12 @@
      "family": "date",
      "surface": "past-row",
      "kind": "time",
+     "text": "Dec 9, 2026"
+    },
+    {
+     "family": "date",
+     "surface": "past-row",
+     "kind": "time",
      "text": "Dec 5, 2026"
     },
     {
@@ -1524,18 +1494,6 @@
      "family": "date",
      "surface": "row",
      "kind": "leaf",
-     "text": "Dec 9 Wed"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "time",
-     "text": "Earlier today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "leaf",
      "text": "Dec 19 Sat"
     },
     {
@@ -1575,18 +1533,6 @@
      "surface": "next-meeting",
      "kind": "address",
      "text": "8100 Minnetonka Boulevard, Saint Louis Park"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "name",
-     "text": "Kowalski's Market venue location on a map, opens in a new tab"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "address",
-     "text": "5327 Lyndale Avenue South, Minneapolis"
     },
     {
      "family": "venue",
@@ -2358,6 +2304,11 @@
     {
      "page": "/past",
      "section": "Past meetings",
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central."
+    },
+    {
+     "page": "/past",
+     "section": "Past meetings",
      "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm Central."
     },
     {
@@ -2396,6 +2347,11 @@
    "draftedFrom": null,
    "painted": [],
    "evidence": [
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central."
+    },
     {
      "page": "/past",
      "section": "Past meetings",

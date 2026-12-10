@@ -447,52 +447,28 @@
           "source": "src/content.json rhythmClaim (round 10 D5, S222/D622): the ratified string, identical on /, /dates and /join; the generated sentence is the trigger, not the words"
         },
         {
-          "needle": "12:00 pm – 1:00 pm",
+          "needle": "central",
           "about": "the club's dates",
-          "source": "EventCard.astro clock, printed by timeSpan() from scheduleWindow()",
-          "note": "MS76 (round 6, **F6**, ruling **S178**, decision **D574**): the zone word now rides on every printed clock, so the hour stays the needle and `scripts/check-time-zone.mjs` is the detector for the zone. The note this row carried - that ’Central’ is painted only on the FIRST row of a venue run (D397) - was stale on the artifact @measured 2026-12-05: `/dates` printed `12:00 pm – 1:00 pm Central` once and `12:00 pm – 1:00 pm` bare. A needle carrying both hour and zone goes stale whenever the window moves a row, so the hour is the needle and the zone is the constant the component types."
+          "source": "Schedule.astro rows: timeSpan() from the snapshot row, plus zoneWord() in src/lib/event-item.mjs",
+          "note": "Round-10 follow-up (2026-12-10): the row facts moved from typed needles to the hero meeting card region's calendar-proof pattern. This region used to register each row's hour, venue name and address as typed needles; when the window moved on 2026-12-10 and the Dec 9 row left it, those needles went stale and check:section-scope went red for a calendar change nobody made - the defect D540 named (a name needle rots with the harvest). The needle is the one typed word in every hour sentence, the zone word; the venue facts are anchored by the handles the row paints (data-venue-name, data-venue-address), exactly as the hero meeting card region does. The same anatomy as the hero's row: the hour is the needle, the zone rides it, and the date is spoken once inside the <time>."
         },
         {
-          "needle": "angel food bakery",
+          "handle": "data-venue-name",
           "about": "the club's dates",
-          "source": "EventCard.astro venue-name line (MS49 ask 7)",
-          "note": "The name is a label; the address under it is the thing you navigate to."
+          "source": "venueName() in src/lib/event-item.mjs, over the venue field of data/events.json",
+          "note": "Anchored by the HANDLE, not a typed venue name: which place a row names is a function of the render clock, and a name typed here goes stale the day the row leaves the window (D540). The venue NAME is a label and the address under it the line you navigate to (MS49 ask 7, S128/D511); EventRow.astro paints both lines in the Where lane."
         },
         {
-          "needle": "8100 minnetonka boulevard, saint louis park",
+          "handle": "data-venue-address",
           "about": "the club's dates",
-          "source": "venueAddress() in src/lib/event-item.mjs via EventCard.astro",
-          "note": "Row drawing moved into the shared component (MS49, S128); the register follows the bytes the build paints."
-        },
-        {
-          "needle": "6:00 pm – 8:00 pm",
-          "about": "the club's dates",
-          "source": "EventCard.astro clock",
-          "note": "Same anatomy as the noon row: the hour is the needle, the zone word is the constant `zoneWord()` prints on every clock since **S178**."
-        },
-        {
-          "needle": "kowalski's market",
-          "about": "the club's dates",
-          "source": "EventCard.astro venue-name line (MS49 ask 7)",
-          "note": "Same anatomy as the hero card: name line, then address line."
-        },
-        {
-          "needle": "5327 lyndale avenue south, minneapolis",
-          "about": "the club's dates",
-          "source": "venueAddress() in src/lib/event-item.mjs via EventCard.astro",
-          "note": "The state is dropped only from the card, never from the feed (D189)."
+          "source": "venueAddress() in src/lib/event-item.mjs (trailing state stripped from the card, never from the feed, D189)",
+          "note": "Anchored by the HANDLE for the same reason as the venue name (D540): the address is a function of the render clock, and the row that carries it changes with the window."
         },
         {
           "needle": "each one links to the page the club posts its sign-up on",
           "about": "the club's dates",
           "source": "Schedule.astro lede",
           "note": "MS76 (round 6, **F4**, ruling **S179**): the sentence is a claim the page has to earn. `scripts/check-claim-link.mjs` reads it off the artifact and then requires every [data-surface=\"row\"] on the page to carry an anchor whose href is that row’s own event page in data/events.json. F3/F4 @measured 2026-12-05: three identical `.../join` hrefs printed under a sentence promising each date its own page."
-        },
-        {
-          "needle": "last checked",
-          "about": "the club's dates",
-          "source": "buildStamp() in src/lib/provenance.mjs, called by Schedule.astro (MS76, S178, D574)",
-          "note": "MS49 (S128, D511): the stamp stays at the LIST level on the page of record, where one line covers every row. MS76 changed WHICH date it prints - the build, never `data/events.json`’s `source.fetchedAt` @measured 2026-12-05 by `grep -o \"Last checked [A-Za-z]* [0-9]*\" .design/rendered/dates.html`, which read \"Last checked Nov 13\" on a page whose own `data-generated-on` said 2026-12-05. `scripts/check-freshness.mjs` is the detector."
         },
         {
           "needle": "join and rsvp on meetup or facebook",
@@ -507,6 +483,12 @@
           "was": "the standing row under the /dates rows",
           "now": "the exit band every built page ends with, at the same weight as the Meetup and Discord paths",
           "why": "MS47 ask 4 (S125, D508): the operator asked why there is no 'Join the Facebook Group' button when there is a 'Join the Meetup Group' one, and asked that adding it not imply a preference. A club-wide exit has one home - the band - and a row that names two of the three platforms the club uses is itself a ranking. EXIT_BAND_PLATFORMS in src/lib/rsvp.mjs is the list; check:rsvp-page rule 6c is what proves each of the three is painted there and nowhere else."
+        },
+        {
+          "needle": "last checked",
+          "was": "the stamp line under the /dates rows (MS49/S128/D511 kept it at list level; MS76/S178/D574 ruled which date it prints)",
+          "now": "nothing - deleted 2026-12-10 (operator: the footer's freshness note carries the build date once per page)",
+          "why": "The operator's instruction of 2026-12-10 deleted the body line because the footer's data-freshness-note already carries the same fact on every route, so the line was the fact twice on one page. check:freshness still fires on any 'Last checked <date>' a surface paints and its selftest plants one, so the rule guards a stamp that comes back."
         }
       ]
     },

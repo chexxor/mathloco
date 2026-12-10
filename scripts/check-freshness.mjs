@@ -62,9 +62,11 @@
 // (D218, D311). Date-shaped *text* is not a date here: the claim is about rows the build publishes, and a
 // keyword would make the gate fire on a sentence instead of on a calendar.
 //
-// Deliberately NOT enforced: that every date on the site is dynamic (`/dates`'s list stamp is a stamp on a
-// list, and `check:dated-surfaces` owns which pages may print a date at all, D218/D306); that the build is
-// recent (see INFO).
+// Deliberately NOT enforced: that every date on the site is dynamic (`check:dated-surfaces` owns which pages
+// may print a date at all, D218/D306); that the build is recent (see INFO). The body "Last checked" stamp on
+// `/dates` is gone (operator, 2026-12-10 - the footer's freshness note carries the fact once per page); the
+// stamp rules below still fire on any stamp a surface DOES paint, so a stamp painted back in the wrong
+// register goes red.
 // Cost @measured 2026-11-29 by `node scripts/gate-run.mjs build check:freshness check:freshness:selftest`
 // (Linux native, Node 24.22.1, no browser): gate 0.11s, selftest 0.14s.
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -282,10 +284,13 @@ const HOME_HTML = existsSync(pageFile('/', DIST)) ? readFileSync(pageFile('/', D
 // address stops matching the day after the meeting it names ends, and the plantings that edit it become silent
 // (D265) @measured 2026-12-06 by `npm run check:freshness:selftest` on a hero whose card had moved to 9 Dec.
 const ADDRESS_LIT = /<p class="mt-1 text-body leading-prose text-ink-2 font-body[^"]*" data-venue-address="[^"]*">[^<]*<\/p>/.exec(HOME_HTML)?.[0] ?? '';
-// The stamp line, read out of the shipped page rather than typed here, so a rewording stops the selftest
-// instead of planting nothing (D265).
-const STAMP_LIT = /Last checked [A-Za-z]{3} \d{1,2}, \d{4}/.exec(readFileSync(pageFile('/dates', DIST), 'utf8'))?.[0];
-if (!STAMP_LIT) { console.error('check:freshness:selftest: no "Last checked <date>" line in the built /dates page - the stamp rule has nothing to measure, so re-read Schedule.astro before planting against it (D265).'); process.exit(1); }
+// The shipped /dates page no longer paints a body stamp (operator, 2026-12-10: the footer's freshness note
+// carries the same fact once per page), so the stamp plantings INJECT the line instead of reading it out of
+// the artifact. The rule fires on any "Last checked <date>" wherever it is painted, so a planted stamp still
+// proves the rule can fail by name - and the planting is keyed to the rule's own trigger, not to a literal
+// the build stopped printing (D265).
+const STAMP = (date) => `<p class="mt-2 tabular-nums lining-nums"><span class="text-label text-ink-3">Last checked ${date}</span></p>`;
+const injectStamp = (h, date) => h.replace(/<\/main>/, `${STAMP(date)}</main>`);
 if (!ADDRESS_LIT) { console.error('check:freshness:selftest: the hero card paints no venue-address line - the stamp plantings have nothing to edit, so re-read EventCard.astro before trusting this selftest (D265).'); process.exit(1); }
 
 function plant(name, mutator, target = 'index.html') {
@@ -399,12 +404,14 @@ const CASES = [
   // The key is on every page, including the one the build emits flat as `404.html`.
   ['freshness-note-missing', (h) => h.replace(/<p id="data-note"[^>]*>[\s\S]*?<\/p>/, ''), '404.html'],
   // MS76 (round 6, F5, S178, D574): the stamp names the feed's harvest date instead of the build it sits on.
-  ['stamp-not-build-date', (h) => h.replace(STAMP_LIT, 'Last checked Nov 13, 2026'), 'dates/index.html'],
-  // The same rule in the other direction: a page whose stamp agrees with its key is clean (the control above
-  // proves it on the shipped artifact); this one proves the rule is about the PAIR and not about the words.
-  ['stamp-date-moved-but-handle-moved-too-clean', (h) => h.replace(STAMP_LIT, 'Last checked Jan 9, 2026').replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2026-01-09"'), 'dates/index.html'],
+  // The page no longer paints one (operator, 2026-12-10), so the planting puts one back - the rule guards a
+  // stamp wherever it appears, and a stamp painted back in the wrong register must go red.
+  ['stamp-not-build-date', (h) => injectStamp(h, 'Nov 13, 2026'), 'dates/index.html'],
+  // The same rule in the other direction: a page whose stamp agrees with its key is clean; this one proves the
+  // rule is about the PAIR and not about the words.
+  ['stamp-date-moved-but-handle-moved-too-clean', (h) => injectStamp(h, 'Jan 9, 2026').replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2026-01-09"'), 'dates/index.html'],
   // The stamp with no handle anywhere on the page: nothing proves what it is a stamp of.
-  ['stamp-no-handle', (h) => h.replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, ''), 'dates/index.html'],
+  ['stamp-no-handle', (h) => injectStamp(h, 'Nov 13, 2026').replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, ''), 'dates/index.html'],
   // MS81 A13 (S212, D607), the defect this milestone exists to close: the band's date clause painted on a route
   // the build gives no calendar date. Planted on a route that paints NO body date today - read off the artifact,
   // not typed. Round 9 §4 gave `/join` and `/chat` dates, so when no nested route is bare the mutator strips the

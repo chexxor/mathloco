@@ -5,7 +5,6 @@ import PhotoSlot from './PhotoSlot.astro';
 import {
   content, value, answers, upcoming, formatDate, provenanceStamp,
 } from '../lib/content.ts';
-import { buildStamp } from '../lib/provenance.mjs';
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
 // can compare it against the same rule rather than a copy of it (D238).
 import { todayIn, snapshot } from '../lib/events.mjs';
@@ -238,19 +237,12 @@ const policy = answers();
 // said `Dates` while the URL said `schedule`); the binding name stayed `scheduleHref` because it is a handle,
 // not a path, and renaming a handle is a different change from renaming a route.
 const scheduleHref = '/dates';
-// When the copy was taken. This is the same stamp every published `DTSTAMP` derives from (`check:ics`'s
-// dtstamp rule asserts it), so the sentence under a date and the calendar file a subscriber holds cannot
-// disagree about when the club's calendar was last read.
-// MS76 (round 6, F5; ruling S178, decision D574): the stamp is **computed from the build**, never read out of
-// the record. `copiedOn()` returned `data/events.json`'s `source.fetchedAt` — a value written by whoever last
-// ran the harvest — so a page built on Dec 5 printed "Last checked Nov 13" @measured 2026-12-05 by
-// `node scripts/render-snapshot.mjs --out .design/rendered --quiet` and a grep of `.design/rendered/dates.html`.
-// The only read this site performs is the build itself (every route is prerendered, D73), so the date a page
-// can honestly say it checked its record is the date it was built. The harvest stamp is not lost: it lives in
-// the feed, where `check:ics`'s `dtstamp` and staleness rules already rule it (D188, D471), and it is one
-// `data-events`-adjacent fact a reader can still reach. `scripts/check-freshness.mjs` compares every
-// "Last checked <date>" with the footer's `data-generated-on` so the two cannot drift.
-const copied = buildStamp();
+// The body "Last checked <date>" line is gone (operator, 2026-12-10: "this information is also in the
+// footer" — the footer's `data-freshness-note` carries the build stamp on every route, so the body line was
+// the same fact twice on one page). The history the line carried stays true wherever a stamp IS painted:
+// MS76 (round 6, F5; ruling S178, decision D574) made it computed from the build, never read out of the
+// record, and `scripts/check-freshness.mjs` still compares every "Last checked <date>" it finds with the
+// page's `data-generated-on` — the rule guards a stamp that comes back; the selftest plants one to prove it.
 // The heading is the page's own h1 on /dates and a section h2 on the homepage, where the hero owns the h1.
 // The id stays `when-we-meet` on both surfaces even where the heading beside it now reads "Dates": it is a
 // probe handle (design/grill/round14-options.mjs selects the section by this exact attribute), and the rule
@@ -375,8 +367,9 @@ const lede = compact
     // about these rows - each row's own page, the two platforms that announce a change, and the caveat that a
     // date on this page is a date as of the last build. "These dates are copied from the club's own calendar"
     // is deleted, not reworded: the closing band states the same fact on every route (I38, D527) and the
-    // "Last checked <build date>" line under the rows carries the freshness, so the lede line was the second
-    // memory of one fact (D264). The change note moves here from the "How it works" card, which `/dates` no
+    // footer's freshness note carries the build date once per page, so the lede line was the second memory of
+    // one fact (D264). The "Last checked <build date>" line that used to carry that freshness under the rows
+    // was itself deleted 2026-12-10 (operator: the footer already carries it) - see the note where it sat. The change note moves here from the "How it works" card, which `/dates` no
     // longer paints (S182), so the caveat still reaches the reader who is picking a date.
     // Round 9 §6 (D614): the rhythm sentence moved UP into the masthead as the lede — the brief puts the
     // cadence above the rows, and MS71 had put the whole lede below them. What stays below is what the rows
@@ -520,25 +513,13 @@ const lede = compact
               provenance="the club’s own photograph, taken at Angel Food Bakery"
             />
           </div>
-          {/* D218's dated line, once for the list rather than once per row: "is this current?" is asked of the
-          calendar, not of a row.
-          MS47 ask 2 (the operator, 2026-11-28: "we should consider using fewer words to communicate 'Copied
-          from the club's own calendar on Nov 13, 2026'"). Four words carry what the reader needs: Last
-          checked <date>. The source is not lost — the section lede names it two lines above.
-          MS76 (round 6, F5, ruling S178, decision D574) changed WHICH date that line prints: it is the build
-          date, computed, never a value stored in `data/events.json`. A prerendered page (D73) that prints a
-          stamp nobody ran cannot be corrected by a reader, and the harvest stamp it used to print kept being
-          older than the page that carried it — the exact mismatch the round-6 read named. "Last checked 13
-          days ago" is still refused by the ruling already in the tree (D431, `AGE_HONEST = 1` in
-          src/lib/provenance.mjs): an age "ages into an apology" and a calendar date ages honestly. "Last
-          checked X hours ago" is refused on evidence — every route is prerendered (D73), so an hour would
-          claim a read no run performed, the same ground D115 used to refuse a live pulse chip.
-          `scripts/check-provenance.mjs` reads the phrase and the bare date, so the shortening does not blind
-          the gate, and `scripts/check-freshness.mjs` (extended in MS76) is the detector that fails a stamp
-          that disagrees with the page's own `data-generated-on`. */}
-          {copied && (
-            <p class="mt-2 tabular-nums lining-nums"><span class="text-label text-ink-3">Last checked {copied}</span></p>
-          )}
+          {/* The body "Last checked <date>" line that used to sit here is deleted (operator, 2026-12-10):
+          the footer's freshness note — "This page was rebuilt on … Every date on it was copied from the
+          club's schedule when the build ran" — carries the same fact once per page, and D218's rule was one
+          dated line for the LIST, which the footer key already is. The rules the line was under stay true
+          wherever a stamp IS painted: MS76 (F5, S178/D574) made any "Last checked <date>" the build date,
+          D431 refuses an age, and `scripts/check-freshness.mjs` still compares every stamp it finds with the
+          page's `data-generated-on` — its selftest now plants a stamp to prove the rule can still fire. */}
           {/* What the window hid, as its own paragraph now that the standing row owns the calendar path. */}
           {omittedText && (
             <p class="mt-2 max-w-measure text-body leading-prose text-ink-2 font-body">{omittedText}</p>

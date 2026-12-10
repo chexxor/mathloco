@@ -17,30 +17,32 @@
  * deliberately a component, not a design system: the design system answers "what colour is a label", this
  * answers "what is an event card, and what may it leave out".
  *
- * WHAT THE CARD PAINTS, in order. Two orders, one component, because the two surfaces are different objects
- * (MS81, A2):
- *   STANDALONE CARD (`titleFirst`, the hero on `/`): 1. the name; 2. the date rail; 3. the hour; 4. the prose;
- *   5. the exits. The round-7 read named the old order as a defect — the card printed "Dec 9", then its hour,
- *   then "Next meeting", so on a stacked phone the reader met the date before they knew what the card was
- *   (the order read out of `.design/rendered/index.html` @measured 2026-12-08). A card that has a ROLE to name
- *   names it first. `scripts/check-card-parity.mjs` is the detector: `card-title-after-date` fails the hero
- *   card whose h2 is painted after its `data-head`.
- *   LIST ROW (`/dates`): **left this component in round 10 (S223/D627).** The critique's row reading named
- *   the card-in-a-list shape's defect, and the operator's letter moved the row to its own drawing in
- *   `EventRow.astro`: an `<article>` inside the `<li data-surface="row">`, the format name as a micro-caps
- *   label above the stamp numeral, the facts as a two-column `<dl>`. A11's row half (**S211**, **D606**) —
- *   "a list row dates itself before it names itself", enforced by `check:row-geometry`'s
- *   `row-heading-before-date` — is superseded for the row's format label; the hero's own order keeps its rule
- *   (`card-title-after-date`, below). This component is now the hero's card alone; `check:card-parity` still
- *   reads the same handles off both surfaces, so the facts stay parity-true (MS49).
- *   In both orders: the date is painted **once** — in the leaf, never in the heading (the operator, 2026-11-29:
- *   "We should only have it in one place, so remove it from the event title"). It is not deleted from the page:
- *   the leaf is aria-hidden, so the head carries an `sr-only` wide date so a screen reader still hears
- *   "Saturday, Dec 5 at 12:00 pm". One visible date, one spoken date, never two of either.
- *   3. the prose zone: the series line (when the feed carries one), the venue NAME as a label, the venue
- *      ADDRESS beneath it, and the one `geo:` map exit;
- *   4. the exits: every way the club can register interest in this date, in the resolver's order
- *      (`splitPaths(...).row` in `src/lib/rsvp.mjs`) — the Meetup page and the club's Facebook group.
+ * WHAT THE CARD PAINTS, in order. **Round 10 follow-up (operator, 2026-12-10): the hero card draws the row's
+ * grammar** — "the date card on the home page should look like the cards on the /dates page" — so the two
+ * surfaces that print the same date look like one object again. That is the parity MS49 (S128, D511) first
+ * ruled and round 10 (S223/D627) split for the row's own reasons: the row keeps its `<li>` + `<article>`
+ * surface in `EventRow.astro`, and this component — the hero's card alone — now wears the row's drawing:
+ *   1. the role name, in the kicker micro-caps band the row's format label wears — an `<h2>` and not the
+ *      row's `<p>`, because on `/` it is the card block's section heading (`design/copy-contract.json` keys
+ *      its "Next meeting" row on that heading text, and `check:outline` reads the page's levels off it);
+ *   2. the series line, when the feed carries one, full-width above the grid (the row's placement; a named
+ *      hole while the snapshot's rows carry none);
+ *   3. the stamp — the row's `text-display-2` numeral;
+ *   4. the facts as the row's two-column `<dl>` — When / Where lanes, the hour sentence byte-for-byte
+ *      `EventRow.astro`'s, the venue name and its map exit and the address in the Where lane;
+ *   5. the exits, on one line below the `<dl>` (`data-exit-line`, the row's placement);
+ *   6. the ask — the hero's own row, below the exits: the page's one primary control and the pointer to the
+ *      dates the card is not printing (MS78, S194, D589).
+ *   The round-7 read (MS81, A2) that named "Dec 9, then its hour, then Next meeting" a defect still holds:
+ *   the role is painted before the date it labels, and `scripts/check-card-parity.mjs`'s `card-title-after-date`
+ *   still fails the card whose `data-row-label` element is painted after its `data-head`. The LIST ROW
+ *   (`/dates`) left this component in round 10 (S223/D627) for its own drawing; A11's row half
+ *   (**S211**, **D606**) stays superseded for the row's format label. `check:card-parity` reads the same
+ *   handles off both surfaces, so the facts stay parity-true (MS49) — and since 2026-12-10 the shape does too.
+ *   In both surfaces: the date is painted **once** — in the leaf, never in the heading (the operator,
+ *   2026-11-29: "We should only have it in one place, so remove it from the event title"). It is not deleted
+ *   from the page: the leaf is aria-hidden, so the When lane carries an `sr-only` wide date so a screen reader
+ *   still hears "Saturday, Dec 5 at 12:00 pm". One visible date, one spoken date, never two of either.
  *
  * WHAT IT DOES NOT DECIDE: which date to print, how many cards a page prints, what the card's title is (the
  * hero card names its role: "Next meeting"), or whether the surface is a list item or a standalone block.
@@ -52,7 +54,7 @@
  * Geometry notes that are load-bearing, not decorative:
  *   - `inset-shadow-rule` is the card's ONE edge (D220). The leaf inside it is a `bg-tint` fill, not a second
  *     box (D149-3c).
- *   - `min-w-0` on the copy lane: without it a long address sets the lane's minimum width and pushes the rail
+ *   - `min-w-0` on the `<dl>`: without it a long address sets the lane's minimum width and pushes the rail
  *     out of the card instead of wrapping.
  *   - `max-w-measure` caps the prose at the reading band (MS04, D273) — 633px at 1240 is ~145 characters of
  *     PT Serif, past the 75-character band DESIGN.md sets.
@@ -79,21 +81,15 @@ import { markId, spriteFor, markPlatforms } from '../lib/platform-marks.mjs';
 
 type Props = {
   item: UpcomingItem;
-  /** The card's h2. The hero card uses its role (`Next meeting`); the card titles itself by the feed's format
-   * word when no title is passed (MS76, F2). Since round 10 (S223/D627) the `/dates` row draws itself in
-   * `EventRow.astro` and no longer passes a title here. Omit it and `filled()` keeps a nameless feed from
-   * painting an empty <h2> (DESIGN.md "States"). */
+  /** The card's role name — the hero's (`Next meeting`, `Today's meeting`). The card titles itself by the
+   * feed's format word when no title is passed (MS76, F2). Since round 10 (S223/D627) the `/dates` row draws
+   * itself in `EventRow.astro` and no longer passes a title here. Omit it and `filled()` keeps a nameless
+   * feed from painting an empty label (DESIGN.md "States"). */
   title?: string;
   /** The ways out, in resolver order: { href, label, srOnly, cta, platform }. */
   exits?: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }>;
   /** Paint the venue address under the venue name. Both surfaces do (MS49 ask 7). */
   address?: boolean;
-  /** MS81 (A2): paint the card's name in a band ABOVE the date column instead of at the head of the copy lane.
-   * A standalone card names itself before it names its date; `check:card-parity`'s `card-title-after-date`
-   * holds that order on the card. The heading's words and handle stay in `EventCardTitle.astro`, so surfaces
-   * cannot word the same heading apart (D515). Since round 10 (S223/D627) the list row is not a caller of this
-   * component — the row's label branch lives in `EventCardTitle.astro` and its surface in `EventRow.astro`. */
-  titleFirst?: boolean;
   /** MS78 (S194, D589): the ask the card owns - the page's one primary control and the compact pointer to the
    * dates the card is NOT printing. Only the surface that has an ask passes one (the hero does; a `/dates` row
    * does not), which is why the row is a prop and not a decision inside the card: `check:primary-action` bounds
@@ -114,11 +110,11 @@ type Props = {
   band?: boolean;
 };
 
-const { item, title, exits = [], address = true, ask = null, titleFirst = false, band = false } = Astro.props;
+const { item, title, exits = [], address = true, ask = null, band = false } = Astro.props;
 // The card's own heading. The hero passes its role ("Next meeting"); with no title passed the card titles
 // itself with the format word the feed names. `filled()` is what turns an empty or whitespace-only title into
 // no heading at all, so a feed that carries no name paints a card with a date and an hour and nothing else
-// rather than an empty <h2> (DESIGN.md "States").
+// rather than an empty label (DESIGN.md "States").
 const heading = title ?? (filled(item.title) ? item.title : '');
 // The relative word in front of the hour: `Today` before the hour and while it is running, `Earlier today` once
 // the row's settled end has passed, nothing on any other date. It is computed from the same instant the
@@ -163,177 +159,159 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
    to it — measured 206px against a 112px leaf @measured 2026-12-09 by the tmp card-geometry probe — which
    squeezed the copy zone to 233.7px and wrapped the venue address at 19 characters a line, one under
    check:card-size's R1 bar of 20. The fixed rail is the gate's own first remedy ("shorten the rail to the
-   leaf's width"); the hour sentence wraps inside the rail instead of eating the copy lane. */}
-<div class={band
+   leaf's width"); the hour sentence wraps inside the rail instead of eating the copy lane.
+   The box is an `<article>` since the 2026-12-10 row-grammar move, the element the `/dates` row's box is:
+   one event, one article, on both surfaces (D511). The wrapper each surface owns keeps the page handles
+   (`data-surface`, `data-date`, `data-event-card`, `data-venue-key`, `data-cta-block`), as the row's `<li>`
+   does (D173). */}
+<article class={band
   ? 'rounded-card tonal-band px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_1fr] lg:gap-6'
   : 'rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_1fr] lg:gap-6'
 }>
-  {/* MS78 (S194, D589): the when column. The leaf is the date as a block and the hour sentence is the date as a
-      sentence, and the operator's ask was to put them in the same column: "the hour beside the date". `data-when`
-      is the handle `design/grill/card-size-measure.js` measures the column through - a handle is part of the
-      interface (D173), so the column is not a wrapper nobody reads. The head stays `data-head`: `check:row-geometry`,
-      `check:section-scope` and `check:card-parity` all read the hour off it, and moving it changed which column
-      holds it, not what it says.
+  {/* Round 10 follow-up (operator, 2026-12-10): the role name leads, in the kicker register the row's format
+      label wears — the same visual label on both surfaces, an `<h2>` here because on `/` it is the card
+      block's section heading (the copy-contract row and `check:outline` read it). `lg:col-span-2` is the
+      band mechanism across the grid, so the name leads on a phone too — the order the round-7 read (MS81, A2)
+      asked for, which `check:card-parity`'s `card-title-after-date` still holds. The words and the handle
+      stay in `EventCardTitle.astro` (D515). */}
+  {heading && <EventCardTitle heading={heading} />}
+  {/* The series line, full-width above the grid — the row's placement (EventRow.astro), taken over with the
+      rest of the row grammar. A named hole while the snapshot's rows carry no series line: a feed that
+      carries one must still say it (MS49's census reads this as a fact, not an impression). */}
+  {item.series && <p class="lg:col-span-2 mt-2 text-body leading-prose text-ink-2 font-body">{item.series}</p>}
+  {/* MS78 (S194, D589): the when column — the date as a block. The operator's ask was to put the date and
+      the hour in the same column: "the hour beside the date". `data-when` is the handle
+      `design/grill/card-size-measure.js` measures the column through - a handle is part of the interface
+      (D173), so the column is not a wrapper nobody reads.
       The date rail: the date as a block, not a sentence. `EventLeaf` carries `data-leaf` and
       `data-event-rail`, which is what `check:section-scope` R3 and `check:row-geometry` read to prove the
-      card is an event and not a paragraph. It is aria-hidden because the head below says the same fact in
-      words, and D327's rule is that a date is said once. */}
-  {/* MS81 (A2): the name, above the date it labels. `lg:col-span-2` is the same band mechanism `data-ask`
-      already uses inside this grid, and at the stacked widths the card is `flex flex-col`, so the band is the
-      first thing painted there too — the order the round-7 read asked for is the order a phone gets. */}
-  {titleFirst && heading && <EventCardTitle heading={heading} band />}
+      card is an event and not a paragraph. It is aria-hidden because the When lane says the same fact in
+      words, and D327's rule is that a date is said once. The numeral is the row's `text-display-2`
+      (2026-12-10 row-grammar move): the stamp is the card's largest element on both surfaces. */}
   <div data-when class="flex flex-col gap-2">
-    <EventLeaf date={item.date} />
-    {/* The hour, beside the date it belongs to. `check:row-geometry`'s HEAD regex is non-greedy, so `data-head`
-      holds no nested div - the sentence is its own `<p>` and nothing else (D173, D313). */}
-    <div data-head>
-        {/* The hour sentence. The visible span is exactly `text-label text-ink-3` — that class list is the
-            handle `check:row-geometry` anchors on (D173) — and the `<time>` carries the same ISO value the
-            surface's `data-date` handle carries, so a screen reader, a calendar importer and a gate all read
-            one date (D327). The `sr-only` wide date is why the leaf being aria-hidden does not make the card
-            mute: the date is painted once and spoken once. */}
-        {/* MS77 (S193, D588): the relative word sits in front of the hour, once. It is painted in the visible span
-            only - putting it in the `sr-only` half too makes the spoken name of the <time> "Earlier today, Saturday,
-            Dec 5 at Earlier today, 12:00 pm" @measured 2026-12-06 by reading the shipped .design/rendered/dates.html,
-            which is D327's "a date is said once" applied to the word beside it. The comma is deliberate: the label-floor
-            needle in design/copy-index/intents.json I56 reads "<weekday>, <month> <n> at", and a parenthetical would
-            break the line the floor is required to claim (D541). `check:dated-surfaces` is the gate that checks the
-            word against the render clock rather than trusting it here. */}
-        <p class="tabular-nums lining-nums">
+    <EventLeaf date={item.date} dayClass="text-display-2" />
+  </div>
+  {/* Round 10 follow-up (operator, 2026-12-10): the facts as the row's two-column `<dl>` — the When / Where
+      lanes `EventRow.astro` draws, handles and all. `data-copy` is the probe handle design/schedule-geometry.mjs
+      measures the copy lane through; `data-event-copy` is the grammar handle check:section-scope R3 reads (the
+      rail is painted before it, R3's order holds). `min-w-0` is load-bearing (see the header), and the lane
+      width rules are the row's: the `auto` track sizes to the `Where` kicker's own max-content at the widths
+      that can hold it, and the stacked shape is the one the 320 floor measures (EventRow.astro's comment).
+      The hour sentence is byte-for-byte `EventRow.astro`'s, because `check:card-parity` compares the two
+      surfaces' facts (MS49). */}
+  <dl data-copy data-event-copy class="min-w-0 grid grid-cols-1 gap-x-4 gap-y-3 lg:grid-cols-[auto_1fr] self-start">
+    {/* The When lane: the hour sentence, the date as a sentence — what an assistive tech reads and what a
+        visitor quoting the date on Discord copies. `data-head` keeps its shape and its type (**D173**): the
+        handle is a div, `scripts/check-row-geometry.mjs` reads it as one, and the div holds no nested div —
+        the sentence is its own `<p>` and nothing else (D313, D173). The `sr-only` wide date is why the leaf
+        being aria-hidden does not make the card mute (D327). The visible span is exactly `text-label text-ink-3`
+        — that class list is the handle `check:row-geometry` anchors on and `check:card-parity` reads the hour
+        through, and the span ORDER (relative word, wide date, hour) is byte-for-byte `EventRow.astro`'s. The
+        comma after the relative word is deliberate: the label-floor needle in design/copy-index/intents.json
+        I56 reads "<weekday>, <month> <n> at", and a parenthetical would break the line the floor is required
+        to claim (D541). */}
+    <dt class="kicker">When</dt>
+    <dd class="tabular-nums lining-nums">
+      <div data-head>
+        {/* MS77 (S193, D588): the relative word sits in front of the hour, once. It is painted in the visible
+            span only - putting it in the `sr-only` half too makes the spoken name of the <time> "Earlier today,
+            Saturday, Dec 5 at Earlier today, 12:00 pm" @measured 2026-12-06 by reading the shipped
+            .design/rendered/dates.html, which is D327's "a date is said once" applied to the word beside it.
+            Round 10 §1a (critique 2026-12-09): the relative word LEADS, it does not follow the preposition -
+            the painted sentence is unchanged ("Today, 6:00 pm – 8:00 pm Central") while the spoken and
+            extracted order reads "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central" - one sentence, no
+            "at Today" anywhere. `check:dated-surfaces`'s word rules still read the word off the <time> text
+            (RELATIVE_WORD). */}
+        <p>
           <time datetime={item.date}>
-            {/* Round 10 §1a (critique 2026-12-09): the relative word LEADS, it does not follow the preposition.
-                The round-9 shape put "Today," inside the span the sr-only "…at " precedes, so the element's text
-                read "Wednesday, Dec 9 at Today, 6:00 pm" — a data value interpolated into a preposition slot
-                where it is ungrammatical, on / and /dates while the same field read correctly on /chat and
-                /join. The word now sits BEFORE the sr-only date, so the painted sentence is unchanged
-                ("Today, 6:00 pm – 8:00 pm Central") while the spoken and extracted order reads
-                "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central" — one sentence, no "at Today" anywhere.
-                `check:dated-surfaces`'s word rules still read the word off the <time> text (RELATIVE_WORD),
-                and the I56 label-floor needle "<weekday>, <month> <n> at" still matches the sr-only half. */}
             {word && <span class="text-label text-ink-3">{word}, </span>}
             <span class="sr-only">{formatDate(item.date, 'wide')} at </span>
             <span class="text-label text-ink-3">{timeSpan(item)}{zone}</span>
           </time>
         </p>
-    </div>
-  </div>
-
-  {/* `data-copy` is the probe handle design/schedule-geometry.mjs measures the copy lane through;
-      `data-event-copy` is the grammar handle check:section-scope R3 reads. `min-w-0` is load-bearing
-      (see the header). */}
-  <div data-copy data-event-copy class="min-w-0 flex-1">
-    {/* The card's heading, at the head of the copy lane. h2, not h3 (S040 §7 D8): a
-        card is a direct child of the page's one heading, so an h3 would skip a level, and `check:outline` fails
-        the build on that. The title carries no date (MS49 ask 5) - the leaf in the when column already says which
-        day, and printing it twice is the defect the operator named. MS78 (S194) moved it out of `data-head` with
-        the copy it belongs to. Since round 10 (S223/D627) this is the hero's heading alone: the `/dates` row
-        paints its format word through `EventCardTitle.astro`'s label branch, above its stamp numeral, and
-        `check:row-geometry`'s row-order rule is being re-derived for that shape in the same round.
-        `data-row-label` is a handle, not decoration (D173). */}
-    {!titleFirst && heading && <EventCardTitle heading={heading} />}
-
-    {/* `max-w-measure` (32em) is the MS04 copy-lane fix; `data-copy-prose` is the handle
-        design/grill/line-length-measure.js counts real characters per line through. */}
-    <div data-copy-prose class="max-w-measure">
-      {item.series && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{item.series}</p>}
-      {/* The venue as two lines, deliberately: the NAME is a label (what the room is called), the ADDRESS is
-          prose (what you type into a map). Styled the same they would read as one run-on sentence — the
-          operator's 2026-11-29 ask: "the venue name be styled differently from its address, placed on its
-          own line in the card". */}
-      {/* `data-venue-name` / `data-venue-address` are handles, not decoration (D173): `check:card-parity`
-          compares these two facts between the hero card and every `/dates` row by reading the handles off the
-          built bytes, so the rule cannot be satisfied by a paragraph that merely happens to contain the word
-          "Bakery". The row's wrapper keeps its own `data-venue-key` because `check:row-geometry` and
-          `check:venue-map` group venue bands on the element the list controls (D301). */}
-      {/* MS78 (S194, D589): the map exit is the venue NAME, with a pin on it, instead of a line of its own. The
-          count rule is unchanged (MS48, S126, D509: one date, one way to find the place) and the ruled form is
-          unchanged (MS76 F9, S180, D576: an https URL, so `check:ext-links` can see it). What changed is the
-          height: the standalone line cost a whole line of the card, and the fold budget is what `check:card-size`
-          R4 allows - the pin is inline, so it costs the width of a glyph and no line at all.
-          The visible label is the venue name; the destination and the new tab are in the sr-only tail, which is
-          what `check:venue-map`'s `map-label-silent` test reads (it strips tags, so the tail counts) and what
-          SC 2.4.4 requires of a link whose visible words name a place rather than a purpose. */}
-      {/* Round 9 §6 had the `Where` hanging label ride here; round 10 (S223/D627) moved the row's hanging
-          labels into `EventRow.astro`'s `<dl>`, and the hero never drew them. The venue fact itself stays:
-          `check:card-parity` reads the name and address handles, which no label touches. */}
-      {venueName && (
-        <p class="mt-2 text-label font-semibold text-ink" data-venue-name={venueName}>
-          {item.geo ? (
-            <a href={mapHref(item.geo)} target="_blank" rel="noopener noreferrer" data-cta="venue-map" data-venue-geo={`${item.geo.lat},${item.geo.lon}`} class="min-h-8 inline-flex items-center gap-1 text-label font-semibold text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true" fill-rule="evenodd"><path d="m11.54 22.351l.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041q.091-.053.255-.153c.217-.133.524-.33.89-.589a19.6 19.6 0 0 0 2.682-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.6 19.6 0 0 0 2.682 2.282a17 17 0 0 0 1.145.742M12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>{venueName}<span class="sr-only"> venue location on a map{newTabQualifier('map', 'map')}</span></a>
-          ) : venueName}
-        </p>
-      )}
-      {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body tabular-nums lining-nums" data-venue-address={venueAddress}>{venueAddress}</p>}
-      {/* MS51 (S131, D515): the notification line, in the card's own prose zone, immediately above the exits it
-         explains. It is a sourced slot (`src/content.json` `schedule.notifyLine`), so the operator can re-word it
-         without touching a component (D381), and `design/section-scope.json` registers it as a fact of the card's
-         subject: delete it and `check:section-scope` reports the row stale. Length is a fold constraint, not a
-         style preference - `check:card-size` R4 allows the card+stack block to cross the 844px fold by 141px and
-         the block crosses it by 76.7px at the 320 floor @measured 2026-11-29 by that probe, so this line has to
-         stay one wrapped paragraph.
-         `data-notify-line` is a handle, not decoration (D173): it is what a future probe can point at without
-         re-deriving the sentence from the copy. */}
-      {/* MS51's notify line (S131, D515) is DELETED, not reworded (MS78, S194, D589): the operator's letter of
-          2026-12-06 asked for it out of the card. `design/section-scope.json`'s row for it went in the same
-          commit, so `check:section-scope` R1 reports the sentence as unregistered if it comes back, and the
-          fold arithmetic in `check:card-size` R4 is what made the line affordable to remove. */}
-      {/* MS48 (S126, D509) put ONE map exit on every printed date; MS76 (round 6, F9, S180, D576) changed its
-          form from `geo:` to the maps URL, because a scheme the rig does not count is a link no gate watches.
-          MS78 (S194, D589) moves that exit onto the venue line instead of printing it as a line of its own. The
-          count rule is unchanged (one date, one way to find the place, no second provider), the ruled form is
-          unchanged, and the sr-only tail still names which venue, so five rows on one page are not five identical
-          link names (SC 2.4.4). What changes is the height: a line costs a line, a pin costs the width of a glyph,
-          and the fold budget `check:card-size` R4 holds is what made the difference worth measuring. */}
-    </div>
-
-    {/* The exits, on ONE line with a handle. Quiet labels at one weight (D139): a card is already one boundary,
-        and `data-control` belongs to a page's primary ask. Every destination here comes from `signUpPaths()`
-        through `splitPaths()`, so the card and the gate that compares painted bytes against the resolver are
-        reading the same call (D264).
-        MS76 (round 6, F12, ruling S186, decision D581) gave the line the `data-exit-line` handle so the fold is
-        checkable rather than asserted: `scripts/check-primary-action.mjs` now fails a card whose ways out are
-        split across two lines, and a meeting region carrying more than one shout or more than one pointer.
-        The fold itself is measured by `check:card-size`: the hero card+stack block crosses the 844 fold by
-        96.7px at the 320 floor against the 141px bound R4 allows, 44.3px of slack
-        @measured 2026-12-08 by that probe - the 80.7px this comment carried was MS79's card, the 112.7px before
-        that the MS77 card, and the 76.7px before that the 2026-11-29 block; MS79 (S195, D590)'s platform-name
-        labels took 36px out of the card, and MS81's title band (A2) put 16.0px back into the stacked card
-        @measured 2026-12-08 by the same probe. */}
-    {exits.length > 0 && (
-      <div data-exit-line class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-        {/* MS78 (S194, D589): the ways in are introduced by the words that say what they are, then the platform
-            marks. `check:rsvp-page`'s rule was written for the opposite shape - "a card is typographic" (D-B, D-D,
-            round-4 §6/§7.1) - and MS78 inverts it: a mark is allowed on a card exit only when the mark names the
-            platform the anchor points at and resolves to a symbol the page ships. The selftest plants both
-            failures. */}
-        <span class="text-label text-ink-3">RSVP on:</span>
-        {/* Round 9 §4 (composition brief 2026-12-09): on the BAND variant the first exit is the band's
-            one accent-on-ink control — the D89 band carries the next date, the venue, and one control in
-            the band's accent (5.69 on the ink, @measured 2026-12-09 by design/grill/okcolor.mjs). It
-            stays a quiet label by D139's rule — no `data-control`, which `check:rsvp-page` fails on a
-            sign-up link — and the accent is the colour, not the weight: the resolver's order, the
-            platform's mark and the accessible name are byte-identical to the quiet variant. On the paper
-            variant every exit keeps the class list MS78 shipped, because the band is a placement the
-            surface chooses, not a second exit rule. */}
-        {exits.map((e, i) => (
-          <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class={band && i === 0
-            ? 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
-            : 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'}>{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
-        ))}
       </div>
-    )}
-  </div>
-
-  {/* MS78 (S194, D589): the ask row. The operator's letter asked for the page's one primary control INSIDE the
-      card and the "N more dates" pointer compact and to the right of it - i.e. the card states the meeting and
-      the ask belonging to it, in one boundary. `data-ask` is the handle `check:primary-action` reads the block's
-      two controls through; the primary here is the same `heroPrimary` object the wrapper's `data-cta-block`
-      declares, so `check:cta-context`'s outermost-block rule still governs it (D467). The pointer keeps
-      `data-event-stack` because that is the handle `check:card-size` measures the block's bottom through (D173):
-      the block is the card, and the card now ends with its own pointer.
-      The deck plates stay (MS52, S132, D516: the pile is the thing you click, and `check:cta-duplicates` is what
-      retired the second control for one route); `aria-hidden` because a reader hearing the count does not need
-      the pile announced twice (D327). */}
+    </dd>
+    {/* The Where lane: the room's name as the map exit (MS78, S194, D589 — the pin rides the name, the count
+        rule is unchanged, MS48 S126/D509), the address beneath it as prose (the operator's 2026-11-29 ask:
+        the name styled differently from its address, on its own line). `data-copy-prose` is the handle
+        `check:card-parity`'s PROSE regex reads to prove the venue handle is printed (D173) — it holds no
+        nested div, so the gate's non-greedy match reads the whole lane. */}
+    <dt class="kicker">Where</dt>
+    <dd>
+      <div data-copy-prose class="max-w-measure">
+        {/* `data-venue-name` / `data-venue-address` are handles, not decoration (D173): `check:card-parity`
+            compares these two facts between the hero card and every `/dates` row by reading the handles off
+            the built bytes, so the rule cannot be satisfied by a paragraph that merely happens to contain the
+            word "Bakery". The surface's wrapper keeps its own `data-venue-key` because
+            `check:row-geometry` and `check:venue-map` group venue bands on the element the list controls
+            (D301). The visible label is the venue name; the destination and the new tab are in the sr-only
+            tail, which is what `check:venue-map`'s `map-label-silent` test reads (it strips tags, so the tail
+            counts) and what SC 2.4.4 requires of a link whose visible words name a place rather than a
+            purpose. */}
+        {venueName && (
+          <p class="text-label font-semibold text-ink" data-venue-name={venueName}>
+            {item.geo ? (
+              <a href={mapHref(item.geo)} target="_blank" rel="noopener noreferrer" data-cta="venue-map" data-venue-geo={`${item.geo.lat},${item.geo.lon}`} class="min-h-8 inline-flex items-center gap-1 text-label font-semibold text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true" fill-rule="evenodd"><path d="m11.54 22.351l.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041q.091-.053.255-.153c.217-.133.524-.33.89-.589a19.6 19.6 0 0 0 2.682-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.019 6.837 3.963 8.827a19.6 19.6 0 0 0 2.682 2.282a17 17 0 0 0 1.145.742M12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>{venueName}<span class="sr-only"> venue location on a map{newTabQualifier('map', 'map')}</span></a>
+            ) : venueName}
+          </p>
+        )}
+        {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body tabular-nums lining-nums" data-venue-address={venueAddress}>{venueAddress}</p>}
+        {/* MS51 (S131, D515) put the notification line in the card's prose zone; MS78 (S194, D589) DELETED it,
+            not reworded — the operator's letter of 2026-12-06 asked for it out of the card.
+            `design/section-scope.json`'s row for it went in the same commit, so `check:section-scope` R1
+            reports the sentence as unregistered if it comes back, and the fold arithmetic in `check:card-size`
+            R4 is what made the line affordable to remove. */}
+      </div>
+    </dd>
+  </dl>
+  {/* The exits, on ONE line below the `<dl>` with a handle — the row's placement since the 2026-12-10
+      row-grammar move (MS76, round 6, F12, ruling S186, decision D581 gave `data-exit-line` so the fold is
+      checkable rather than asserted: `scripts/check-primary-action.mjs` fails a card whose ways out are split
+      across two lines). Quiet labels at one weight (D139): a card is already one boundary, and
+      `data-control` belongs to a page's primary ask. Every destination here comes from `signUpPaths()`
+      through `splitPaths()`, so the card and the gate that compares painted bytes against the resolver are
+      reading the same call (D264).
+      The fold itself is measured by `check:card-size`: the hero card+stack block crossed the 844 fold by
+      96.7px at the 320 floor against the 141px bound R4 allows, 44.3px of slack
+      @measured 2026-12-08 by that probe — the shape those figures describe is the pre-row-grammar card; the
+      2026-12-10 move to the row's drawing re-measures them (the kicker band is shorter than the `text-lede`
+      heading it replaces, the When/Where lanes are taller than the plain paragraphs they replace). */}
+  {exits.length > 0 && (
+    <div data-exit-line class="lg:col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+      {/* MS78 (S194, D589): the ways in are introduced by the words that say what they are, then the platform
+          marks. `check:rsvp-page`'s rule was written for the opposite shape - "a card is typographic" (D-B, D-D,
+          round-4 §6/§7.1) - and MS78 inverts it: a mark is allowed on a card exit only when the mark names the
+          platform the anchor points at and resolves to a symbol the page ships. The selftest plants both
+          failures. */}
+      <span class="text-label text-ink-3">RSVP on:</span>
+      {/* The hero card's exits are quiet labels on every ground. The band's ONE accent-on-ink control is the
+          ask's primary button below — this card's `band` prop comment names it ("the ask's primary control,
+          which the scope restates as the page's one accent-on-ink control"), and `.tonal-band
+          [data-control="primary"]` repaints its fill to the band accent. `EventRow.astro` (the `/dates` row)
+          is the opposite case: a row carries no ask button, so its FIRST exit — the date's own calendar page —
+          is the band's accent there. The operator's 2026-12-10 report ("the Meetup link on `/` is red, on
+          `/dates` white") was this card giving its first exit the band accent while the ask button was already
+          the accent: two shouts in one band, and one platform link in two colours across the two surfaces that
+          print the same date. D139 keeps these quiet either way — no `data-control` (which `check:rsvp-page`
+          fails on a sign-up link); the resolver's order, the platform's mark and the accessible name are
+          unchanged, and on the band `.tonal-band a` carries the words in `band-text` with the band's own
+          hairline. */}
+      {exits.map((e) => (
+        <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
+      ))}
+    </div>
+  )}
+  {/* MS78 (S194, D589): the ask row — the hero's own row, below the exits. The operator's letter asked for the
+      page's one primary control INSIDE the card and the "N more dates" pointer compact and to the right of it
+      - i.e. the card states the meeting and the ask belonging to it, in one boundary. `data-ask` is the handle
+      `check:primary-action` reads the block's two controls through; the primary here is the same `heroPrimary`
+      object the wrapper's `data-cta-block` declares, so `check:cta-context`'s outermost-block rule still
+      governs it (D467). The pointer keeps `data-event-stack` because that is the handle `check:card-size`
+      measures the block's bottom through (D173): the block is the card, and the card ends with its own
+      pointer.
+      The deck plates stay (MS52, S132, D516: the pile is the thing you click, and `check:cta-duplicates` is
+      what retired the second control for one route); `aria-hidden` because a reader hearing the count does not
+      need the pile announced twice (D327). */}
   {(ask?.primary || ask?.pointer) && (
     <div data-ask class="lg:col-span-2 flex flex-wrap items-center gap-3">
       {ask?.primary && (
@@ -362,4 +340,4 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
       )}
     </div>
   )}
-</div>
+</article>

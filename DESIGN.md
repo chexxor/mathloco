@@ -157,7 +157,7 @@ Round 8 (operator ruling, 2026-11-02): the reading ladder went up 10% and the ch
 | `text-nav-label-wide` | 19.2px | 24px *(derived)* | nav labels and the nav date chip **above** `--breakpoint-nav-wide` (640px) — MS72 |
 | `text-nav-wordmark-wide` | 25.3px | 32px *(derived)* | the nav wordmark above the same step — the step `text-subhead` already occupies — MS72 |
 | `text-body` | 17.6px | 24px | body copy, and the nav wordmark below the step |
-| `text-lede` | 21.1px | 28px | intro paragraph, card title |
+| `text-lede` | 21.1px | 28px | intro paragraph, lede lines, notice titles — the event card's role name went to the `kicker` register with the 2026-12-10 row-grammar move (the card draws the `/dates` row's shape now) |
 | `text-subhead` | 25.3px | 32px *(derived)* | section heading |
 | `text-heading` | 30.4px | 40px *(derived)* | page heading |
 | `text-display-1…4` | 36.4 / 43.7 / 52.4 / 62.9px | 40 / 48 / 56 / 68px | **the locator** — one element per screen: the when/where line once real schedule work exists, the page `h1` until then |

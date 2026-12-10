@@ -279,13 +279,37 @@ const CASES = [
   ['row-page-not-the-record', (h) => h.replace(firstCalendarExit(h), (a) => a.replace(/href="[^"]+"/, 'href="https://www.meetup.com/minneapolis-mathematics-book-club/join"')), '/dates'],
   // 2. the exit deleted: the promise with nothing under it.
   ['claim-not-held', (h) => h.replace(firstCalendarExit(h), ''), '/dates'],
-  // 3. two rows, one URL: the same page printed twice under two dates.
+  // 3. two rows, one URL: the same page printed twice under two dates. A window with one upcoming date
+  // legitimately paints one row, and one row cannot share an exit with itself, so when the build paints a
+  // single calendar exit the planting synthesizes the second row: it clones the painted row and advances
+  // its date (derived from the row's own `data-date` handle, never typed - D265, and the typed-date trap
+  // the round-10 clock crossing paid for). The clone keeps the same calendar URL, which IS the F3 shape:
+  // two printed rows, one page.
   ['rows-share-one-exit', (h) => {
-    const anchor = firstCalendarExit(h);
+    let page = h;
+    const exits = [...page.matchAll(/<a\b[^>]*data-cta="calendar-event"[^>]*>/g)];
+    if (exits.length < 2) {
+      const rows = [...page.matchAll(/<li\b[^>]*data-surface="row"[\s\S]*?<\/li>/g)];
+      if (!rows.length) throw new Error('planting rows-share-one-exit found no row to clone (D265)');
+      const first = rows[0][0];
+      const dm = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(first);
+      if (!dm) throw new Error('the painted row carries no data-date handle to derive a clone date from (D265)');
+      // The clone's date must be one the snapshot carries a publishable row for: the verdict's `want`
+      // lookup sends a row dated off the record down exit-not-a-record, and its `continue` skips the
+      // sharing rule entirely @measured 2026-12-10. Derived from the snapshot's own publishable rows -
+      // a date plus a week is a clock reading, and the round-10 crossing proved the feed does not move
+      // on demand.
+      const other = publishableRows(snapshot.events ?? []).rows
+        .filter((r) => String(r.start ?? '').slice(0, 10) !== dm[1] && sourceEventPage(r));
+      if (!other.length) throw new Error('the snapshot carries no second publishable date to re-date the clone to (D265)');
+      const next = String(other[0].start).slice(0, 10);
+      page = page.replace(first, first + first.split(dm[1]).join(next));
+    }
+    const anchor = firstCalendarExit(page);
     const href = /href="([^"]+)"/.exec(anchor)[1];
     const second = /<a\b[^>]*data-cta="calendar-event"[^>]*>/g;
     let count = 0;
-    return h.replace(second, (a) => {
+    return page.replace(second, (a) => {
       count += 1;
       if (count === 1) return a;
       return a.replace(/href="[^"]+"/, `href="${href}"`);

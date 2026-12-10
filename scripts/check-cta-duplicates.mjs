@@ -229,11 +229,23 @@ if (walked.length !== emitted.length) {
 // check:schedule-window and check:section-scope already treat as the contract (D173), so a missing handle
 // throws rather than passing quietly.
 const heroHtml = readFileSync(pageFile('/', DIST), 'utf8');
-const STACK = (/<a\b[^>]*data-event-stack[\s\S]*?<\/a>/.exec(heroHtml) ?? [])[0];
-if (!STACK) {
-  console.error('check:cta-duplicates:selftest: no anchor carrying data-event-stack is in the built `/` page - re-read HeroSection.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
-  process.exit(1);
-}
+const REAL_STACK = (/<a\b[^>]*data-event-stack[\s\S]*?<\/a>/.exec(heroHtml) ?? [])[0];
+// The overflow pointer paints only when the hero has dates it is NOT printing (stackCount > 0), and a
+// window with one upcoming date legitimately paints none @measured 2026-12-10. The duplicate-control rule
+// is state-free, so when the artifact carries no pointer the plantings use a fixture anchor keyed to the
+// same handle - and say so out loud, because a selftest that substitutes a fixture quietly is the
+// silent-planting trap wearing a different hat (D265).
+const STACK = REAL_STACK ?? '<a href="/dates" data-cta="dates-page-fixture" data-control="secondary" data-event-stack class="px-4 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink tabular-nums lining-nums">2 more dates</a>';
+if (!REAL_STACK) console.log('note: the build paints no overflow pointer (stackCount is 0); the stack plantings use a fixture anchor keyed to the data-event-stack handle');
+/** The page as the stack plantings need it: the real pointer when the build paints one, the fixture
+ *  inserted into the hero's own `data-ask` region when it does not - the region the real pointer sits in,
+ *  so a planted duplicate lands in the same declared block either way. */
+const withStack = (h) => {
+  if (REAL_STACK) return h;
+  const m = /<div data-ask\b[^>]*>/.exec(h);
+  if (!m) throw new Error('the hero paints no data-ask region to plant the fixture stack anchor into (D265)');
+  return h.replace(m[0], `${m[0]}${STACK}`);
+};
 
 const SECOND = STACK.replace(/>\d+ more (?:date|dates)/, '>All dates');
 if (SECOND === STACK) {
@@ -253,26 +265,26 @@ const CASES = [
   // finds nothing in them (D265), and that `/`'s /join control in TWO different regions is not the defect.
   ['control-shipped-artifact', null],
   // The defect as the operator saw it: the deleted "All dates" button put back beside "2 more dates".
-  ['duplicate-control-destination', (h) => h.replace(STACK, `${STACK}\n${SECOND}`)],
+  ['duplicate-control-destination', (h) => withStack(h).replace(STACK, `${STACK}\n${SECOND}`)],
   // The same destination, a different role: a primary and a secondary to one page inside one region.
-  ['duplicate-control-destination', (h) => h.replace(STACK, `${STACK.replace('data-control="secondary"', 'data-control="primary"')}\n${SECOND}`)],
+  ['duplicate-control-destination', (h) => withStack(h).replace(STACK, `${STACK.replace('data-control="secondary"', 'data-control="primary"')}\n${SECOND}`)],
   // The duplicate in a region the hero is not: the exit band gets a second control to the feed. Proves the
   // rule is every declared region, not one hand-picked component.
   ['duplicate-control-destination', (h) => h.replace(BAND, `${BAND}\n<a href="/events.ics" data-cta="calendar-feed-2" data-control="secondary">Calendar feed</a>\n<a href="/events.ics" data-cta="calendar-feed-3" data-control="secondary">Add to a calendar</a>`)],
   // Normalisation proof: `www.` and a trailing slash are the same page for the reader deciding what to press,
   // so a detector comparing raw strings would call this pair clean.
-  ['duplicate-control-destination', (h) => h.replace(STACK, `${STACK}\n<a href="https://www.meetup.com/minneapolis-mathematics-book-club/" data-cta="meetup-a" data-control="secondary">Meetup</a>\n<a href="https://meetup.com/minneapolis-mathematics-book-club" data-cta="meetup-b" data-control="secondary">Meetup again</a>`)],
+  ['duplicate-control-destination', (h) => withStack(h).replace(STACK, `${STACK}\n<a href="https://www.meetup.com/minneapolis-mathematics-book-club/" data-cta="meetup-a" data-control="secondary">Meetup</a>\n<a href="https://meetup.com/minneapolis-mathematics-book-club" data-cta="meetup-b" data-control="secondary">Meetup again</a>`)],
   // MS52 (S132, D516): the pile IS the control now, so it may not contain a second one. HTML5 §4.5.1 makes an
   // anchor with an interactive descendant invalid content, and the operator's ask 2 is the same rule in the
   // reader's terms: one promise, one press. The planting nests a control inside the stack anchor, which is the
   // shape a future edit reaches for when someone wants "All dates" next to the count.
-  ['duplicate-control-destination', (h) => h.replace(STACK, STACK.replace(/(\d+) more (?:date|dates)/, '<a href="/dates" data-cta="dates-page-nested" data-control="secondary">All dates</a> $1'))],
+  ['duplicate-control-destination', (h) => withStack(h).replace(STACK, STACK.replace(/(\d+) more (?:date|dates)/, '<a href="/dates" data-cta="dates-page-nested" data-control="secondary">All dates</a> $1'))],
   // One page, two scroll targets: the smaller dose of the same confusion.
-  ['same-page-fragment-split', (h) => h.replace(STACK, `${STACK}\n<a href="/dates#full-list" data-cta="dates-list" data-control="secondary" class="inline-flex">the full list</a>`)],
+  ['same-page-fragment-split', (h) => withStack(h).replace(STACK, `${STACK}\n<a href="/dates#full-list" data-cta="dates-list" data-control="secondary" class="inline-flex">the full list</a>`)],
   // A quiet label duplicating the control must NOT fire: the rule keys on control weight, not on hrefs (D139).
-  ['control-weight-clean', (h) => h.replace(STACK, `${STACK}\n<a href="/dates" data-cta="dates-page" class="text-label text-ink underline">dates</a>`)],
+  ['control-weight-clean', (h) => withStack(h).replace(STACK, `${STACK}\n<a href="/dates" data-cta="dates-page" class="text-label text-ink underline">dates</a>`)],
   // Three controls, three destinations: many asks in one region is the site's grammar, not a duplicate.
-  ['distinct-destinations-clean', (h) => h.replace(STACK, `${STACK}\n<a href="/chat" data-cta="chat-page-2" data-control="secondary">the chat</a>\n<a href="/past" data-cta="past-page" data-control="secondary">past meetings</a>`)],
+  ['distinct-destinations-clean', (h) => withStack(h).replace(STACK, `${STACK}\n<a href="/chat" data-cta="chat-page-2" data-control="secondary">the chat</a>\n<a href="/past" data-cta="past-page" data-control="secondary">past meetings</a>`)],
   // The walker must reach `/404`, which the build emits as `404.html`. Same rule, a route no hand-written
   // list would have named. Two controls, because the band's own link is quiet by rule (D139).
   ['duplicate-control-destination', (h) => h.replace(BAND, `${BAND}\n<a href="/events.ics" data-cta="calendar-feed-404a" data-control="secondary">Calendar feed</a>\n<a href="/events.ics" data-cta="calendar-feed-404b" data-control="secondary">Add to a calendar</a>`), '404.html', 'calendar-feed'],

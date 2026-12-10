@@ -199,12 +199,7 @@ export const rowFindings = (rows, css) => {
   // Tailwind v4 emits the theme block into more than one shipped stylesheet (global.css and the `.rel.css`
   // twin), so the same declaration can appear twice. Dedupe before judging, or one change prints two findings.
   const tokens = [...new Map([...css.matchAll(MEASURE_TOKEN)].map((m) => [`${m[1]}${m[2]}`, { value: Number(m[1]), unit: m[2] }])).values()];
-  if (!tokens.length) {
-    fails.push({
-      rule: 'measure-token-missing',
-      detail: 'the emitted CSS carries no --container-measure, so the max-w-measure utility resolves to nothing and every "capped" prose block is uncapped (DESIGN.md, measure round).',
-    });
-  } else {
+  if (tokens.length) {
     for (const t of tokens) {
       const em = t.unit === 'px' ? t.value / 16 : t.value;
       const chars = em / EM_PER_CHAR;
@@ -215,6 +210,11 @@ export const rowFindings = (rows, css) => {
         });
       }
     }
+  } else {
+    fails.push({
+      rule: 'measure-token-missing',
+      detail: 'the emitted CSS carries no --container-measure, so the max-w-measure utility resolves to nothing and every "capped" prose block is uncapped (DESIGN.md, measure round).',
+    });
   }
   return fails;
 };
@@ -302,8 +302,11 @@ if (selftest) {
     const f = pageFile(route, DIST);
     return f ? [...readFileSync(f, 'utf8').matchAll(ROW)].map((m) => m[0]) : [];
   });
-  if (artifactRows.length < 2) {
-    console.error(`check:row-geometry:selftest: the artifact paints ${artifactRows.length} row(s); the shipped-bytes plantings need at least one real row with a heading and a date column (D265).`);
+  // One row is enough: the shipped-bytes cases move that row's own label below its own date column, and
+  // a window with a single upcoming date legitimately paints one (the count guard demanded two while the
+  // message asked for one @measured 2026-12-10). What the plantings need is a REAL row to move, not two.
+  if (artifactRows.length < 1) {
+    console.error('check:row-geometry:selftest: the artifact paints no rows; the shipped-bytes plantings need at least one real row with a label and a date column (D265).');
     process.exit(2);
   }
   if (artifactRows.some((r) => !/<(p|h\d)\b[^>]*data-row-label="[^"]*"/.test(r))) {

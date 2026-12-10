@@ -313,7 +313,13 @@ const PLANTINGS = [
 
 const CONTROLS = [
   ['the shipped pages - footer exit, skip link and paper controls stay silent', (p) => p],
-  ['the band\'s primary control re-painted to the accent is not a second mass', (p) => p.map((x) => x.route !== '/' ? x : { ...x, html: x.html.replace('text-accent-on-ink underline decoration-accent-on-ink', 'text-band-text underline decoration-band-text') })],
+  // The hero card's exits went quiet on 2026-12-10 (the band's one accent is the ask's primary control), so the
+  // old planting — re-paint the first exit's accent to band-text — matched nothing on `/` and measured nothing.
+  // This control now plants the situation the band actually ships: a `bg-ink` control carrying
+  // `data-control="primary"` inside the band. `.tonal-band [data-control="primary"]` re-paints its fill to the
+  // band accent, and the verdict skips it (`data-control="primary"`), so it is the band's control, not a second
+  // ink mass. If that skip ever breaks, this planting trips a FALSE POSITIVE and the selftest names it.
+  ['a bg-ink primary control inside the band carries the band accent, not a second mass', (p) => p.map((x) => x.route !== '/' ? x : { ...x, html: x.html.replace('<div data-ask', '<a href="/dates" class="bg-ink px-4 py-2 text-band-text" data-control="primary">join</a><div data-ask') })],
   ['a bg-ink CONTROL on paper stays silent - interactive, it is a control (D139), not a mass', (p) => p.map((x) => x.route !== '/chat' ? x : { ...x, html: x.html.replace('</main>', '<a href="/dates" class="bg-ink px-6 py-3 text-band-text">join</a></main>') })],
 ];
 
