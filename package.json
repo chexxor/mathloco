@@ -41,6 +41,8 @@
     "check:escapes": "node scripts/check-escapes.mjs",
     "check:escapes:selftest": "node scripts/check-escapes.mjs --selftest",
     "render:snapshot": "node scripts/render-snapshot.mjs",
+    "render:shots": "node scripts/render-shots.mjs",
+    "render:shots:selftest": "node scripts/render-shots.mjs --selftest",
     "check:render-snapshot": "node scripts/check-render-snapshot.mjs",
     "check:render-snapshot:selftest": "node scripts/check-render-snapshot.mjs --selftest",
     "check:empty-window": "node scripts/check-empty-window.mjs",
