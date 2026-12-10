@@ -407,8 +407,10 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           and an unfilled box on the paper page has paper on both sides of the ring (3.66/3.66), while a
           `bg-panel` box here would put panel inside and paper outside - a straddle, and the fix D149-3c names
           is the placement, not the number. */}
-      {/* MS49 (S128, D511): the card itself is `EventCard.astro`, the same component every `/dates` row
-            draws. This wrapper keeps the handles the gates read — `data-surface="next-meeting"`,
+      {/* MS49 (S128, D511): the card itself is `EventCard.astro`. Round 10 (S223/D627) gave the `/dates` row
+            its own drawing (`EventRow.astro`), so this is the component's only caller; the parity handles and
+            the facts `check:card-parity` compares between the two surfaces are unchanged. This wrapper keeps
+            the handles the gates read — `data-surface="next-meeting"`,
             `data-date`, `data-event-card` — and the stack under it. `check:card-size` measures the outer
             element, `check:section-scope` R3 reads the rail-before-copy order inside the card, and
             `check:card-parity` compares this card's painted facts against every row's, so the two surfaces

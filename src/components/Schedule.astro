@@ -490,9 +490,9 @@ const lede = compact
               that is not a calendar. `scheduleWindow()` already sorts the rows ascending (src/lib/event-window.mjs),
               so the order the page paints is the order the rule computes, and `scripts/check-date-order.mjs` is what
               proves it (D238: the gate reads the resolver, not the page).
-              The label `check:row-labels` now checks is `publishedName(row)`, the same lookup `EventCard.astro` prints,
-              so the row cannot be labelled by a word the vocabulary does not own (D339) and cannot drift from the
-              snapshot it came from. The `<ul>` keeps `data-art-cap="323"` because it is a probe handle
+              The label `check:row-labels` now checks is `publishedName(row)`, the same lookup `EventRow.astro` prints
+              (round 10, S223/D627 moved the row's drawing out of `EventCard.astro`), so the row cannot be labelled by
+              a word the vocabulary does not own (D339) and cannot drift from the snapshot it came from. The `<ul>` keeps `data-art-cap="323"` because it is a probe handle
               (design/schedule-geometry.mjs selects the list by it), not because a row paints a plate (D-D). */}
           <ul class="space-y-4 mt-2" data-art-cap="323" data-row-list>
             {/* Round 9 §4 (composition brief 2026-12-09): the band is the first row's stamp — the page's one

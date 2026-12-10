@@ -25,13 +25,14 @@
  *   (the order read out of `.design/rendered/index.html` @measured 2026-12-08). A card that has a ROLE to name
  *   names it first. `scripts/check-card-parity.mjs` is the detector: `card-title-after-date` fails the hero
  *   card whose h2 is painted after its `data-head`.
- *   LIST ROW (`/dates`, the default): 1. the date rail; 2. the hour; 3. the name; 4. the prose; 5. the exits.
- *   In a column of dates the date leads, which is what `check:row-geometry`'s `row-heading-before-date` enforces
- *   (**A11**, **S211**, **D606**) and what the round-7 ask A11 is about. Its predecessor `row-date-out-of-head`
- *   (D313) compared the date with the title **inside `data-head`**, so when MS78 moved the title into the copy lane
- *   its "before the title" half went dead — a row whose heading sat above its whole date column printed 0 findings
- *   @measured 2026-12-08. The round-7 letter's alternative — the day typed into the row's heading — is refused by
- *   MS49 ask 5 (S128, D511: one visible date per card) and is parked for the operator in `.notes/PLAN.md` §Parked.
+ *   LIST ROW (`/dates`): **left this component in round 10 (S223/D627).** The critique's row reading named
+ *   the card-in-a-list shape's defect, and the operator's letter moved the row to its own drawing in
+ *   `EventRow.astro`: an `<article>` inside the `<li data-surface="row">`, the format name as a micro-caps
+ *   label above the stamp numeral, the facts as a two-column `<dl>`. A11's row half (**S211**, **D606**) —
+ *   "a list row dates itself before it names itself", enforced by `check:row-geometry`'s
+ *   `row-heading-before-date` — is superseded for the row's format label; the hero's own order keeps its rule
+ *   (`card-title-after-date`, below). This component is now the hero's card alone; `check:card-parity` still
+ *   reads the same handles off both surfaces, so the facts stay parity-true (MS49).
  *   In both orders: the date is painted **once** — in the leaf, never in the heading (the operator, 2026-11-29:
  *   "We should only have it in one place, so remove it from the event title"). It is not deleted from the page:
  *   the leaf is aria-hidden, so the head carries an `sr-only` wide date so a screen reader still hears
@@ -41,9 +42,9 @@
  *   4. the exits: every way the club can register interest in this date, in the resolver's order
  *      (`splitPaths(...).row` in `src/lib/rsvp.mjs`) — the Meetup page and the club's Facebook group.
  *
- * WHAT IT DOES NOT DECIDE: which date to print, how many cards a page prints, what the card's title is (a
- * `/dates` row titles itself by its event name, the hero card by its role: "Next meeting"), or whether the
- * surface is a list item or a standalone block. Those belong to the surface. `data-date`, `data-surface`,
+ * WHAT IT DOES NOT DECIDE: which date to print, how many cards a page prints, what the card's title is (the
+ * hero card names its role: "Next meeting"), or whether the surface is a list item or a standalone block.
+ * Those belong to the surface. `data-date`, `data-surface`,
  * `data-venue-key`, `data-cta-block` and `data-event-card` stay on the wrapper each surface owns, because
  * `check:row-geometry`, `check:rsvp-page`, `check:venue-map`, `check:card-size` and `check:card-parity` all
  * read the handles off the element the surface controls (D173: a handle is part of the interface).
@@ -78,17 +79,20 @@ import { markId, spriteFor, markPlatforms } from '../lib/platform-marks.mjs';
 
 type Props = {
   item: UpcomingItem;
-  /** The card's h2. A row uses the format word the feed names (`Social`, `Study session`); the hero card uses
-     its role (`Next meeting`). Omit it and the card titles itself by that same format word (MS76, F2). */
+  /** The card's h2. The hero card uses its role (`Next meeting`); the card titles itself by the feed's format
+   * word when no title is passed (MS76, F2). Since round 10 (S223/D627) the `/dates` row draws itself in
+   * `EventRow.astro` and no longer passes a title here. Omit it and `filled()` keeps a nameless feed from
+   * painting an empty <h2> (DESIGN.md "States"). */
   title?: string;
   /** The ways out, in resolver order: { href, label, srOnly, cta, platform }. */
   exits?: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }>;
   /** Paint the venue address under the venue name. Both surfaces do (MS49 ask 7). */
   address?: boolean;
   /** MS81 (A2): paint the card's name in a band ABOVE the date column instead of at the head of the copy lane.
-   * A standalone card names itself before it names its date; a list row leads with the date (D313's row grammar,
-   * gated by `check:row-geometry`). The surface decides the order; the heading's words and handle stay in
-   * `EventCardTitle.astro`, so the two surfaces cannot word the same heading apart (D515). */
+   * A standalone card names itself before it names its date; `check:card-parity`'s `card-title-after-date`
+   * holds that order on the card. The heading's words and handle stay in `EventCardTitle.astro`, so surfaces
+   * cannot word the same heading apart (D515). Since round 10 (S223/D627) the list row is not a caller of this
+   * component — the row's label branch lives in `EventCardTitle.astro` and its surface in `EventRow.astro`. */
   titleFirst?: boolean;
   /** MS78 (S194, D589): the ask the card owns - the page's one primary control and the compact pointer to the
    * dates the card is NOT printing. Only the surface that has an ask passes one (the hero does; a `/dates` row
@@ -108,27 +112,13 @@ type Props = {
    * family rather than the markup changing (D173: a handle is part of the interface). The keyline leaves
    * with the fill: a band's edge is tonal, and D220's one-boundary rule counts the mass as the edge. */
   band?: boolean;
-  /** Round 9 §6 (composition brief 2026-12-09): the leaf's day numeral step, owned by the SURFACE. The
-      `/dates` row surface passes `text-display-2` ("date numeral display-2 (43.7) as the largest element in
-      the row"); the hero passes nothing and keeps the heading step, because `/` holds its four steps with the
-      hero's numeral at `heading` and `check:registers` (G1) refuses a fifth. The prop travels row -> card ->
-      leaf so the one drawing of a date stays one drawing (D511); the class literal lives on the surface that
-      decides it, which is what `check:classes` reads. */
-  dayClass?: string;
-  /** Round 9 §6 (composition brief 2026-12-09): the `When`/`Where` hanging labels belong to the ROW
-      surface's composition ("`When`/`Where` hanging labels" is a `/dates` target), and only the row passes
-      it. The hero card on `/` does not: the brief gives `/` no label target, and the labels cost the hero
-      card the answer-zone fold `check:card-size` holds at the 320 floor (@measured 2026-12-09: with the
-      labels the hero's address zone ends 16.7px past the 804px answer bar). The facts stay parity-true —
-      `check:card-parity` reads the name/address handles, which neither surface's labels touch. */
-  labels?: boolean;
 };
 
-const { item, title, exits = [], address = true, ask = null, titleFirst = false, band = false, dayClass, labels = false } = Astro.props;
-// The card's own heading. A surface that has a role to name passes it (the hero passes "Next meeting"); a
-// row passes nothing and the card titles itself with the format word the feed names. `filled()` is what turns
-// an empty or whitespace-only title into no heading at all, so a row whose feed carries no name paints a card
-// with a date and an hour and nothing else rather than an empty <h2> (DESIGN.md "States").
+const { item, title, exits = [], address = true, ask = null, titleFirst = false, band = false } = Astro.props;
+// The card's own heading. The hero passes its role ("Next meeting"); with no title passed the card titles
+// itself with the format word the feed names. `filled()` is what turns an empty or whitespace-only title into
+// no heading at all, so a feed that carries no name paints a card with a date and an hour and nothing else
+// rather than an empty <h2> (DESIGN.md "States").
 const heading = title ?? (filled(item.title) ? item.title : '');
 // The relative word in front of the hour: `Today` before the hour and while it is running, `Earlier today` once
 // the row's settled end has passed, nothing on any other date. It is computed from the same instant the
@@ -193,15 +183,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
       first thing painted there too — the order the round-7 read asked for is the order a phone gets. */}
   {titleFirst && heading && <EventCardTitle heading={heading} band />}
   <div data-when class="flex flex-col gap-2">
-    {/* Round 9 §6 (composition brief 2026-12-09): the row's facts carry hanging labels — "`When`/`Where`
-        hanging labels". The label is the masthead kicker's own register (R4, chrome): `.kicker` is micro caps,
-        and global.css already says the kicker and the hanging label are the same register in two places. One
-        word, no sentence: the copy index counts prose of five words or more, so a label is outside it (the
-        same class the label floor keeps link labels and bucket counts in). On the band variant the kicker's
-        ink-3 would stand on the ink ground, so `.tonal-band .kicker` re-scopes it to the band text — the same
-        move the three ink utilities already get. */}
-    {labels && <p class="kicker">When</p>}
-    <EventLeaf date={item.date} dayClass={dayClass} />
+    <EventLeaf date={item.date} />
     {/* The hour, beside the date it belongs to. `check:row-geometry`'s HEAD regex is non-greedy, so `data-head`
       holds no nested div - the sentence is its own `<p>` and nothing else (D173, D313). */}
     <div data-head>
@@ -240,17 +222,14 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
       `data-event-copy` is the grammar handle check:section-scope R3 reads. `min-w-0` is load-bearing
       (see the header). */}
   <div data-copy data-event-copy class="min-w-0 flex-1">
-    {/* The row's heading, at the head of the copy lane (the hero's is painted in the band above the when column
-        by `EventCardTitle.astro`, which owns the class list and the handle for both). h2, not h3 (S040 §7 D8): a
+    {/* The card's heading, at the head of the copy lane. h2, not h3 (S040 §7 D8): a
         card is a direct child of the page's one heading, so an h3 would skip a level, and `check:outline` fails
         the build on that. The title carries no date (MS49 ask 5) - the leaf in the when column already says which
         day, and printing it twice is the defect the operator named. MS78 (S194) moved it out of `data-head` with
-        the copy it belongs to, and that is why the rule that keeps this order is `check:row-geometry`'s
-        `row-heading-before-date`, not `row-date-out-of-head`: the live rule compares this heading's byte with the
-        leaf's and the hour sentence's across the whole row (**A11**, **S211**, **D606**), where the older rule
-        compared them only inside `data-head` and stopped seeing a heading the day the title moved out of it.
-        `data-row-label` is a handle, not decoration (D173): `scripts/check-row-labels.mjs` reads the format word
-        a row carries off it and compares it with `publishedName()` of the snapshot row that produced the row. */}
+        the copy it belongs to. Since round 10 (S223/D627) this is the hero's heading alone: the `/dates` row
+        paints its format word through `EventCardTitle.astro`'s label branch, above its stamp numeral, and
+        `check:row-geometry`'s row-order rule is being re-derived for that shape in the same round.
+        `data-row-label` is a handle, not decoration (D173). */}
     {!titleFirst && heading && <EventCardTitle heading={heading} />}
 
     {/* `max-w-measure` (32em) is the MS04 copy-lane fix; `data-copy-prose` is the handle
@@ -274,11 +253,9 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
           The visible label is the venue name; the destination and the new tab are in the sr-only tail, which is
           what `check:venue-map`'s `map-label-silent` test reads (it strips tags, so the tail counts) and what
           SC 2.4.4 requires of a link whose visible words name a place rather than a purpose. */}
-      {/* Round 9 §6 (composition brief 2026-12-09): the venue fact's hanging label, the register's other
-          half. It sits directly above the name the label names: the name is what the room is CALLED, the
-          label is what the fact IS. Both surfaces draw it (the card is one drawing, D511), and
-          `check:card-parity` reads the name and address handles, which the label does not touch. */}
-      {labels && venueName && <p class="kicker mt-3">Where</p>}
+      {/* Round 9 §6 had the `Where` hanging label ride here; round 10 (S223/D627) moved the row's hanging
+          labels into `EventRow.astro`'s `<dl>`, and the hero never drew them. The venue fact itself stays:
+          `check:card-parity` reads the name and address handles, which no label touches. */}
       {venueName && (
         <p class="mt-2 text-label font-semibold text-ink" data-venue-name={venueName}>
           {item.geo ? (

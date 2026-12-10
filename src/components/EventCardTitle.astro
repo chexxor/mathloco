@@ -10,27 +10,37 @@
  * when it is.
  *
  * A `/dates` row is the opposite object, and the operator's own ruling owns that order: in a list the date
- * leads, so `check:row-geometry`'s `row-heading-before-date` rule fails a row whose heading is painted before the
- * leaf or before the hour sentence (**A11**, **S211**, **D606**) — the rule that replaces `row-date-out-of-head`
- * (D313), which compared the two only inside `data-head` and stopped seeing the title once MS78 moved it into the
- * copy lane — and MS49's ask 5 (S128, D511) keeps the day out of the title itself. So the two surfaces
+ * leads — that was **A11** (**S211**, **D606**), enforced by `check:row-geometry`'s `row-heading-before-date`.
+ * **S223**, **D627** supersedes that row half for the format name: the round-10 critique (S222) asks for the
+ * format name "as micro-caps label above the numeral", and the operator's letter of 2026-12-10 confirmed it
+ * (option 2a), so the row paints its format word as a `.kicker` `<p>` ABOVE the stamp — the `label` branch
+ * below — and `check:row-geometry`'s rule is re-derived for that shape in the same round. MS49's ask 5
+ * (S128, D511) still keeps the day out of the words. So the two surfaces
  * want two orders — and the heading's WORDS and its handle must not drift between them. That is why the heading
  * is a component rather than two copies of an `<h2>`: the class list and the `data-row-label` handle have one
  * home, and the surface chooses only where it is painted. `check:row-labels` reads the handle and the words off
  * the same element (D173), and it does not care which band that element sits in.
  *
- * The class strings are written out in both branches rather than assembled with `class:list`: `check:classes`
+ * The class strings are written out in every branch rather than assembled with `class:list`: `check:classes`
  * reads the literal word list out of the source (Schedule.astro states the same rule).
  */
 type Props = {
   /** The heading text. The card's own name: the hero's role ("Next meeting", "Today's meeting") or a row's format word. */
   heading: string;
-  /** Paint it as a band across the card's columns (the standalone card) rather than at the head of the copy lane (a row). */
+  /** Paint it as a band across the card's columns (the standalone card) rather than at the head of the copy lane. */
   band?: boolean;
+  /** Round 10 (S223/D627): the row surface's format name is a micro-caps label ABOVE the stamp numeral, not a
+   * heading in the copy lane. `lg:col-span-2` is the same band mechanism the card's ask row uses: the label
+   * sits above the whole grid, so it leads on a phone too. The handle and the words stay in this one home
+   * (D515); the surface chooses only where the label is painted. Mutually exclusive with `band` — a row is
+   * never a band's heading. */
+  label?: boolean;
 };
 
-const { heading, band = false } = Astro.props;
+const { heading, band = false, label = false } = Astro.props;
 ---
-{band
-  ? <h2 class="text-lede font-bold text-ink font-body lg:col-span-2" data-row-label={heading}>{heading}</h2>
-  : <h2 class="text-lede font-bold text-ink font-body" data-row-label={heading}>{heading}</h2>}
+{label
+  ? <p class="kicker lg:col-span-2" data-row-label={heading}>{heading}</p>
+  : band
+    ? <h2 class="text-lede font-bold text-ink font-body lg:col-span-2" data-row-label={heading}>{heading}</h2>
+    : <h2 class="text-lede font-bold text-ink font-body" data-row-label={heading}>{heading}</h2>}
