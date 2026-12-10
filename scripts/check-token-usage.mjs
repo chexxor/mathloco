@@ -121,6 +121,22 @@ function themeBlock(css) {
   return { found: true, body: css.slice(open + 1) };
 }
 const declared = (body) => [...new Set([...body.matchAll(/(?:^|[;{\s])--([a-z][a-z0-9-]*)\s*:/gm)].map((m) => m[1]))];
+/** `@theme`'s declarations as `{ name, value }` pairs — the registry itself, for the tools that publish it
+ *  (`scripts/tokens-dump.mjs` writes the served `/tokens.json` from it). Comments are stripped before the
+ *  declarations are read, the same way `declared` never reads a RETIRED block, so the published set is the
+ *  set this gate judges and a second parser never becomes a second memory (D264's one-home rule). Names
+ *  carry no leading `--`; values are verbatim, hex notes stay in the sheet's own comments and in
+ *  `styles/tokens.css`. */
+export function themeTokens(css) {
+  const theme = themeBlock(css);
+  if (!theme.found) return [];
+  const body = theme.body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+  const out = new Map();
+  for (const m of body.matchAll(/(?:^|[;{\s])--([a-z][a-z0-9-]*)\s*:\s*([^;{}]+)/gm)) {
+    out.set(m[1], m[2].trim());
+  }
+  return [...out].map(([name, value]) => ({ name, value }));
+}
 const commentText = (css) => [...css.matchAll(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g)].map((m) => m[0]).join('\n');
 /** D316/D117's grammar: a comment that says RETIRED and names the token it retired with its D-id. */
 const retiredNames = (css) => new Set(commentText(css).split(/(?=\bRETIRED\b)/i)

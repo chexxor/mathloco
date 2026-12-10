@@ -147,7 +147,12 @@ const HANDLE = { '/': 'data-surface="no-next-meeting"', '/dates': 'data-surface=
 
 /** What MS69 forbids, spelled out so a copy edit cannot reshape the idea into something the reader still
  *  cannot act on. @measured 2026-12-03 by `node scripts/check-calendar-degradation.mjs --selftest`: every
- *  phrase below is planted and each planting goes red. */
+ *  phrase below is planted and each planting goes red.
+ *
+ *  Round-11 critique §1.2 (2026-12-10) supersedes D550's silence rule for the HERO's title: the ruled state
+ *  line "No date is set yet." names the state on purpose, and the ruling REQUIRES it (W6, check:zero-state,
+ *  is its detector). The regex does not match the ruled line; every other emptiness sentence in a state block
+ *  is still the defect, and the selftest's planting reverts the ruled line to prove the rule still bites. */
 const EMPTINESS = /nothing scheduled|nothing listed|nothing is listed|nothing on the calendar|no date is on the calendar|no date has finished|no finished date|the calendar is empty|no upcoming date|no dates are scheduled/i;
 
 /** The notice block: from its handle (or, on /past, from the role="status" box) to its closing div. */
@@ -469,8 +474,11 @@ if (selftest) {
     { name: 'the notice loses its status word', route: '/', page: empty, mutate: (h) => h.replace('<p class="text-label font-medium text-ink-3">How the club keeps its dates</p>', ''), expect: 'notice-thin' },
     { name: 'the role="status" attribute dropped', route: '/', page: empty, mutate: (h) => h.replace('<div role="status" class="inset-shadow-rule rounded-control px-4 py-6" data-answer-block="answer">', '<div class="inset-shadow-rule rounded-control px-4 py-6" data-answer-block="answer">'), expect: 'notice-unannounced' },
     // The MS69 pair (S156, D550): the state may not announce its own emptiness, and the answer has to be more
-    // than the ring. Both are planted on the real all-past render, not on a paraphrase (D118).
-    { name: 'the empty-state title restored to the shipped emptiness sentence', route: '/', page: empty, mutate: (h) => h.replace('The club keeps its dates in its own groups.', 'Nothing scheduled.'), expect: 'notice-emptiness' },
+    // than the ring. Both are planted on the real all-past render, not on a paraphrase (D118). Re-anchored in
+    // round-11 (critique §1.2, 2026-12-10): the hero's title is now the ruled state line "No date is set yet.",
+    // so the planting reverts THAT line to an old emptiness sentence - the ruled line is exempt from the rule
+    // because the ruling requires it; any other emptiness sentence in the block is still the defect.
+    { name: 'the empty-state title restored to a shipped emptiness sentence', route: '/', page: empty, mutate: (h) => h.replace('No date is set yet.', 'Nothing scheduled.'), expect: 'notice-emptiness' },
     { name: 'the /past empty state says the list is empty - the surface check:empty-window never reads', route: '/past', page: pastEmpty(), mutate: (h) => h.replace('The club meets twice monthly in the Twin Cities.', 'No finished date on our calendar, so nothing is listed.'), expect: 'notice-emptiness' },
     { name: 'the /past empty state answers with the ring only', route: '/past', page: pastEmpty(), mutate: (h) => h.replace(/data-answer-block="(platforms|topics|venue|how|note|contact|exits)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },
     { name: 'the /dates answer keeps its ring while the platforms, venue, contact and exit blocks stop declaring themselves as answers', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/data-answer-block="(platforms|venue|contact|exits)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },

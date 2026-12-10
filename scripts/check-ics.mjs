@@ -20,10 +20,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderCalendar, escapeText, contentLine, CRLF } from '../src/lib/ics.mjs';
+import { renderCalendar, escapeText, contentLine, CRLF, buildStamp, dtstamp, FEED_DESCRIPTION } from '../src/lib/ics.mjs';
 import { publishableRows, meetingKind, venueKey, publishedNameOrNull, publishedSeriesNames } from '../src/lib/event-groups.mjs';
 import { feedDescription, DESCRIPTIONS, windowSentence } from '../src/lib/event-description.mjs';
-import { feedWindow, plainDate } from '../src/lib/event-window.mjs';
+import { feedWindow, scheduleWindow, todayInZone } from '../src/lib/event-window.mjs';
 import { EVENT_PAGES, feedUrl } from '../src/lib/rsvp.mjs';
 
 const args = process.argv.slice(2);
@@ -48,6 +48,19 @@ const snapshot = JSON.parse(readFileSync(DATA_PATH, 'utf8'));
 // neither one can be re-pointed without the other noticing.
 const BUILD_DATE = new Date().toISOString().slice(0, 10).replace(/-/g, '');
 
+// Round-11 §1.5 (2026-12-10, operator-routed): DTSTAMP is the BUILD stamp, so the gate's own render must carry
+// the artifact's stamp or every run after the build second would "differ". The stamp the shipped file carries
+// is the stamp the gate renders with; with no artifact (a fixture audit, a pre-build run) the gate renders with
+// its own clock, which is what the route would stamp.
+const artifactStampIso = () => {
+  if (!existsSync(ARTIFACT)) return null;
+  const m = /^DTSTAMP:(\d{8}T\d{6}Z)$/m.exec(readFileSync(ARTIFACT, 'utf8'));
+  if (!m) return null;
+  const v = m[1];
+  return `${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6, 8)}T${v.slice(9, 11)}:${v.slice(11, 13)}:${v.slice(13, 15)}Z`;
+};
+const GATE_STAMP = artifactStampIso() ?? buildStamp();
+
 // Textual helpers shared by several rules: unfolding joins a folded line back together, so an assertion sees
 // one property per line no matter how the renderer wrapped it.
 const unfold = (text) => text.replace(/\r\n[ \t]/g, '');
@@ -56,7 +69,7 @@ const unfold = (text) => text.replace(/\r\n[ \t]/g, '');
  *  the case — `renderCalendar` refuses a file with no `calendar.prodid`). */
 const renderSafe = (data) => {
   try {
-    return { text: renderCalendar(data), error: null };
+    return { text: renderCalendar(data, { stamp: GATE_STAMP }), error: null };
   } catch (err) {
     return { text: '', error: err.message };
   }
@@ -151,11 +164,13 @@ const RULES = [
     const begun = (text.match(/^BEGIN:VEVENT$/gm) ?? []).length;
     const ended = (text.match(/^END:VEVENT$/gm) ?? []).length;
     if (begun !== ended) out.push({ rule: 'envelope', detail: `unbalanced VEVENT components (${begun} BEGIN, ${ended} END)` });
-    // D318: the snapshot holds every row the source has; the feed publishes the rows the grouping does not
-    // supersede. Comparing the raw row count here would make the renderer's de-duplication look like a bug.
-    const publishable = publishableRows(data.events ?? []).rows.length;
-    if (publishable !== ended) {
-      out.push({ rule: 'envelope', detail: `${publishable} of ${(data.events ?? []).length} snapshot row(s) are publishable, ${ended} VEVENT(s) published` });
+    // Round-11 §1.5: the snapshot holds every row the source has; the feed publishes the WINDOW the page
+    // prints — `scheduleWindow(...).shown`, the same call `renderCalendar` makes — so past, cancelled and
+    // superseded rows are all meant to be absent. Comparing the raw row count here would make the window look
+    // like a bug, and comparing the old publishable count would miss a past row leaking in.
+    const shown = scheduleWindow(data.events ?? [], todayInZone(data.calendar?.timezone ?? 'America/Chicago')).shown.length;
+    if (shown !== ended) {
+      out.push({ rule: 'envelope', detail: `${shown} of ${(data.events ?? []).length} snapshot row(s) are in the window the feed publishes, ${ended} VEVENT(s) published` });
     }
     return out;
   },
@@ -202,10 +217,11 @@ const RULES = [
       if (!UUID_SHAPE.test(u) && (TIME_SHAPE.test(u) || TIME_SHAPE.test(u.replace(/[-:]/g, ''))))
         out.push({ rule: 'uid-shape', detail: `UID ${u} looks time-derived — every redeploy would duplicate it` });
       if (u.includes(BUILD_DATE)) out.push({ rule: 'uid-shape', detail: 'a UID contains this build date' });
-      // D318: a row the grouping supersedes is *meant* to be absent, so the presence test runs only on rows
-      // the calendar is supposed to publish. The grouping rule below is what proves the absence is deliberate.
-      const publishable = new Set(publishableRows(data.events ?? []).rows.map((r) => String(r.uid ?? '')));
-      if (u && publishable.has(u) && !unfold(text).includes(`UID:${u}`)) out.push({ rule: 'uid-shape', detail: `UID ${u} is absent from the published feed` });
+      // Round-11 §1.5: a row outside the window is *meant* to be absent — the feed carries what is ahead, so
+      // a past or cancelled row reaching the bytes is the defect W7 exists to catch. The presence test runs
+      // only on rows the window says the feed publishes.
+      const inWindow = new Set(scheduleWindow(data.events ?? [], todayInZone(data.calendar?.timezone ?? 'America/Chicago')).shown.map((r) => String(r.uid ?? '')));
+      if (u && inWindow.has(u) && !unfold(text).includes(`UID:${u}`)) out.push({ rule: 'uid-shape', detail: `UID ${u} is in the window but absent from the published feed` });
     }
     if (new Set(uids).size !== uids.length) out.push({ rule: 'uid-shape', detail: 'two rows share a UID' });
     return out;
@@ -220,16 +236,20 @@ const RULES = [
     return a.text === b.text ? [] : [{ rule: 'byte-identity', detail: 'one snapshot rendered twice to two different byte strings' }];
   },
 
-  // DTSTAMP is required (3.8.7) but must come from the harvest, not the build: a build-time stamp makes every
-  // deploy look like an edit to every event, and makes the byte-identity rule above unmeasurable.
+  // DTSTAMP is required (3.8.7). Round-11 critique §1.5 (2026-12-10, operator-routed) re-specified where it
+  // comes from: the BUILD stamp, not the harvest stamp. The file is generated by the build from the same
+  // snapshot the page reads, and a stamp that moves with the build says what the file is — when it was made.
+  // The UID stays the harvest's (RFC line 6206 still forbids a creation-time UID), and `byte-identity` above
+  // measures determinism with the stamp pinned, which is the assertion the old semantics made differently.
+  // A file with no VEVENTs (the zero state — every row past) states no stamp, which is not a defect: W7(b)
+  // holds shipped bytes to the build date, and the runway rules own the empty feed.
   (data, text) => {
     const out = [];
-    const want = String(data.source?.fetchedAt ?? '').replace(/[-:]/g, '');
+    const want = dtstamp(GATE_STAMP);
     const stamps = unfold(text).match(/^DTSTAMP:(\S+)$/gm) ?? [];
-    if (!stamps.length) out.push({ rule: 'dtstamp', detail: 'no DTSTAMP published' });
     for (const s of stamps) {
       const v = s.slice('DTSTAMP:'.length);
-      if (v !== want) out.push({ rule: 'dtstamp', detail: `DTSTAMP ${v} is not the harvest stamp ${want} — a stamp that moves between builds re-notifies every subscriber on every deploy` });
+      if (v !== want) out.push({ rule: 'dtstamp', detail: `DTSTAMP ${v} is not the file's stamp ${want} — every VEVENT carries the build stamp the file was made with (round-11 §1.5); a per-row stamp is the retired harvest semantics` });
     }
     return out;
   },
@@ -530,50 +550,30 @@ const RULES = [
     return out;
   },
 
-  // D319: the published DESCRIPTION is the club's own copy, per meeting type. This is the rule that makes
-  // D371 (round-5 communication read B2, q18): the reach of the file, **inside** the file. A subscriber who added
-  // this feed in November and opened it in December cannot tell how far it reaches or which of its rows already
-  // passed; the answer is in the `DTSTART`s and nothing wraps it. The window here is derived from the **published
-  // bytes** — the same rows the subscriber reads, grouping applied, cancellations included.
-  //
-  // **MS76 G8 re-ruled where that sentence sits (S185, D580).** It used to be demanded in *every*
-  // `DESCRIPTION`; the round-6 letter's feed item was exactly that repetition, and the artifact showed it:
-  // 7 `VEVENT`s, 7 copies of "The club's dates run from Nov 7, 2026 through Dec 19, 2026." @measured 2026-12-05
-  // by `grep -c "run from" dist/client/events.ics`. A season is not a property of one meeting, so the reach now
-  // rides once on `X-WR-CALDESC`. What the rule keeps is the direction that matters: it never reads a written
-  // sentence, it derives one from the rows in the file, so a hand-written range or one left behind by a harvest
-  // that moved a date fails by name instead of shipping a reach the file does not have.
+  // Round-11 critique §1.5 (2026-12-10, operator-routed) re-specified what the file says about itself:
+  // `X-WR-CALDESC` carries no date range — the critique's words verbatim — because a range written into the
+  // file is a claim that expires with the next harvest, and the file now states no reach at all; its
+  // `DTSTART`s are the only date claim it makes. This supersedes D371's reach sentence (S185 moved it once
+  // already, to the file level; the round-11 letter retires the sentence, not its home). What the rule holds
+  // is the shape: the line exists, once, and is exactly `FEED_DESCRIPTION` — a digit in it is a range, and a
+  // range is the defect. W7(c) (`scripts/check-feed-truth.mjs`) holds the shipped bytes to the same line.
   (_data, text) => {
     const out = [];
-    const iso = (d) => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`;
-    const days = eventsOf(text)
-      .map((block) => {
-        const v = String(propOf(unfold(block), 'DTSTART')?.value ?? '');
-        return /^\d{8}/.test(v.slice(0, 8)) ? v.slice(0, 8) : null;
-      })
-      .filter(Boolean)
-      .sort();
-    // No VEVENT at all is the runway rules' failure, not this one; asserting a window over an empty file would
-    // add a second message for the same defect.
-    if (!days.length) return out;
-    const sentence = windowSentence({ first: iso(days[0]), last: iso(days[days.length - 1]), count: days.length });
-    const want = escapeText(sentence);
     const caldesc = unfold(text)
       .split(CRLF)
       .filter((line) => line.startsWith('X-WR-CALDESC:'))
       .map((line) => line.slice('X-WR-CALDESC:'.length));
-    const reach = `${plainDate(iso(days[0]))} through ${plainDate(iso(days[days.length - 1]))} across ${days.length} row(s)`;
     if (!caldesc.length) {
       out.push({
         rule: 'calendar-window',
-        detail: `the file carries no X-WR-CALDESC, so nothing in it says how far these rows reach — q18's answer is back to bare DTSTARTs a subscriber has to count (${reach}). renderCalendar() emits the line from the window it derives; if the line is gone the renderer lost it (D371, S185)`,
+        detail: 'the file carries no X-WR-CALDESC — the line is the file\'s one self-statement and renderCalendar() emits it unconditionally; if the line is gone the renderer lost it (round-11 §1.5)',
       });
     } else if (caldesc.length > 1) {
-      out.push({ rule: 'calendar-window', detail: `X-WR-CALDESC appears ${caldesc.length} times — one file states its reach once (S185)` });
-    } else if (!caldesc[0].includes(want)) {
+      out.push({ rule: 'calendar-window', detail: `X-WR-CALDESC appears ${caldesc.length} times — one file states itself once` });
+    } else if (caldesc[0] !== escapeText(FEED_DESCRIPTION) || /\d/.test(caldesc[0])) {
       out.push({
         rule: 'calendar-window',
-        detail: `X-WR-CALDESC does not match the rows the file publishes. Its own DTSTARTs run ${reach}; the line reads ${JSON.stringify(caldesc[0])}. The sentence is generated from the rows, so a written range is the defect (D371)`,
+        detail: `X-WR-CALDESC reads ${JSON.stringify(caldesc[0])}; round-11 §1.5 rules the line is ${JSON.stringify(FEED_DESCRIPTION)} with no date in it — a range in the file is a claim that expires with the next harvest, and the file's DTSTARTs are its only date claim (W7(c) holds shipped bytes to /^[^0-9]*$/)`,
       });
     }
     return out;
@@ -758,10 +758,14 @@ const report = (data) => {
     lines.push(`${dropped.length} row(s) superseded by the grouping (D318): ${dropped.map((d) => `${d.uid} (${d.reason})`).join('; ')} — they stay in data/events.json and are never published`);
   }
   const daysTo = (row) => daysBetween(today, String(row.start).slice(0, 10));
-  // The reach the file states about itself, printed on a green run too (D118): after MS76 G8 (S185, D580) that
-  // claim is one line at the file level, and a reader should not have to open the gate to find what it says.
-  const reach = feedWindow(publishableRows(data.events ?? []).rows);
-  if (reach.count) lines.push(`reach: X-WR-CALDESC states ${windowSentence(reach)} — derived from the ${reach.count} row(s) this render emits (D371, S185)`);
+  // What the file carries, printed on a green run too (D118): round-11 §1.5 made the feed the window the page
+  // prints, so the number a reader needs is the window's, not a reach sentence the file no longer states.
+  const shown = scheduleWindow(data.events ?? [], todayInZone(data.calendar?.timezone ?? 'America/Chicago')).shown;
+  if (shown.length) {
+    lines.push(`the feed publishes the ${shown.length} window row(s) /dates prints (${shown.map((r) => String(r.start).slice(0, 10)).join(', ')}); X-WR-CALDESC states no range (round-11 §1.5)`);
+  } else {
+    lines.push('the feed publishes no rows — every snapshot row is past, cancelled or superseded; X-WR-CALDESC states no range and the DTSTARTs are the file\'s only date claim (round-11 §1.5)');
+  }
   // D471: the stamp age is what `stale-snapshot` fails, so the number it fails on is printed on a green run too —
   // the same reason the runway line is here (D118: a reader should not have to open the gate to find the margin).
   const stamp = String(data.source?.fetchedAt ?? '');
@@ -787,8 +791,16 @@ const run = (data, text) => RULES.flatMap((rule) => rule(data, text));
 if (IS_MAIN && selftest) {
   const clone = () => JSON.parse(JSON.stringify(snapshot));
   // A row put back into the unconfirmed state: what the snapshot looks like whenever the club adds a date and
-  // nobody has settled the hour yet (D172).
-  const unconfirmed = (d) => { d.events[0].timeConfirmed = false; return d; };
+  // nobody has settled the hour yet (D172). Round-11 §1.5 re-anchored it on the WINDOW, not on `events[0]`:
+  // the feed publishes only what is ahead, so the row that renders as a DATE must be an upcoming one — a
+  // planting that unconfirms a past row plants nothing the bytes can show.
+  const unconfirmed = (d) => {
+    const day = clubToday(d);
+    const row = (d.events ?? []).find((e) => String(e.status ?? '').toUpperCase() !== 'CANCELLED' && String(e.start ?? '').slice(0, 10) >= day);
+    if (!row) throw new Error('selftest planting has rotted: the snapshot holds no upcoming non-cancelled row to unconfirm — re-anchor the planting or add a row');
+    row.timeConfirmed = false;
+    return d;
+  };
   // Date helpers for the plantings, computed from **the club's own today** (the same `clubToday` the runway rule
   // uses), not from UTC. Two plantings rotted at a UTC date boundary on 2026-11-05 because they shifted off
   // `Date.now()` in UTC while the rule compares against the club's local date: at 18:20 Chicago an "expired hatch"
@@ -828,7 +840,10 @@ if (IS_MAIN && selftest) {
     // The other half of the same rule: a UID carrying the build date with no time part. Two plantings, because one
     // defect shape per branch is the only way a rule that has two branches is actually gated.
     { name: 'uid-contains-the-build-date', data: (d) => { d.events[0].uid = `${BUILD_DATE}-${d.events[0].uid}`; return d; }, rule: 'uid-shape' },
-    { name: 'row-stamp-drifts-from-the-harvest', data: (d) => { d.events[1].source.fetchedAt = '2026-01-01T00:00:00Z'; return d; }, rule: 'dtstamp' },
+    // Round-11 §1.5: DTSTAMP is the file's build stamp, so the defect is a VEVENT stamping itself with
+    // something else — a per-row harvest stamp creeping back, or a hand-edited line. Planted on the bytes with
+    // a legal line shape, so only the stamp changed.
+    { name: 'a-vevent-stamps-itself-differently-from-the-file', text: (t) => t.replace(/^DTSTAMP:[^\r]*$/m, 'DTSTAMP:20200101T000000Z'), rule: 'dtstamp' },
     { name: 'harvested-Z-instant-published', data: (d) => { d.events[0].start = '2026-11-07T12:00Z'; return d; }, rule: 'raw-upstream-instant' },
     { name: 'timeConfirmed-without-hour', data: (d) => { d.events[0].timeConfirmed = true; d.events[0].start = '2026-11-07'; d.events[0].end = '2026-11-07'; return d; }, rule: 'raw-upstream-instant' },
     { name: 'bad-SEQUENCE', data: (d) => { d.events[0].sequence = 'first'; return d; }, rule: 'sourced-rows' },
@@ -837,19 +852,27 @@ if (IS_MAIN && selftest) {
     // D318/D319. The first three plant the defects the grouping and the feed-copy rule exist to catch; the
     // last two are the assertions in the other direction, so a green run means the grouping is firing on the
     // shipped snapshot and not merely always silent.
-    { name: 'a-cancelled-twin-published-next-to-a-live-row', text: (t) => t.replace('END:VCALENDAR', [
-      'BEGIN:VEVENT',
-      'UID:twin-cancelled-planting',
-      `DTSTAMP:${String(snapshot.source.fetchedAt).replace(/[-:]/g, '')}`,
-      'SEQUENCE:1',
-      'DTSTART;TZID=America/Chicago:20261121T120000',
-      'DTEND;TZID=America/Chicago:20261121T140000',
-      'SUMMARY:MPLS Math Club - Bimonthly Social',
-      'LOCATION:Angel Food Bakery 8100 Minnetonka Boulevard 55426 Saint Louis Park Minnesota United States',
-      'STATUS:CANCELLED',
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n')), rule: 'grouping' },
+    // D318. The twin must share a group (date, venue, meeting type) with a LIVE published row, and which rows
+    // those are moved when the harvest moves — round-11 §1.5 made the feed the window, so the planting no
+    // longer twins a snapshot date: it plants its own pair, both rows at a date three days out, one CONFIRMED
+    // and one CANCELLED, folded through the renderer's own contentLine. A pair inside the window is the only
+    // pair that proves the grouping rule reads the bytes.
+    { name: 'a-cancelled-twin-published-next-to-a-live-row', text: (t) => {
+        const day = dayShift(3).replace(/-/g, '');
+        const row = (status, uid) => [
+          contentLine('UID', null, uid),
+          contentLine('DTSTAMP', null, dtstamp(GATE_STAMP)),
+          contentLine('SEQUENCE', null, '1'),
+          contentLine('DTSTART', 'TZID=America/Chicago', `${day}T120000`),
+          contentLine('DTEND', 'TZID=America/Chicago', `${day}T140000`),
+          contentLine('SUMMARY', null, 'Social'),
+          contentLine('LOCATION', null, 'Angel Food Bakery 8100 Minnetonka Boulevard 55426 Saint Louis Park Minnesota United States'),
+          contentLine('STATUS', null, status),
+        ].join('\r\n');
+        const pair = ['BEGIN:VEVENT', row('CONFIRMED', 'twin-live-planting'), 'END:VEVENT',
+          'BEGIN:VEVENT', row('CANCELLED', 'twin-cancelled-planting'), 'END:VEVENT', ''].join('\r\n');
+        return String(t).replace('END:VCALENDAR', `${pair}END:VCALENDAR`);
+      }, rule: 'grouping' },
     { name: 'the-organizer-s-boilerplate-back-in-the-feed', text: (t) => t.replace(/DESCRIPTION:[^\r]*(?:\r\n [^\r]*)*/, 'DESCRIPTION:We are interested in discussing algorithms of most any kind.'), rule: 'feed-copy' },
     // D471 (MS42, S092) **replaces** round-5's `a-past-row-published-as-live`. Its class was real — a stale copy
     // really does leave a past row published as live — but the rule that owns it changed: `MH-FR-012` carries a
@@ -869,19 +892,15 @@ if (IS_MAIN && selftest) {
     // same mutation fails as `a-stamp-at-exactly-the-window` and the selftest prints 1 undetected.
     { name: 'a-stamp-at-exactly-the-window', clean: true, data: (d) => { const at = `${dayShift(-RUNWAY_DAYS)}T00:00:00Z`; d.source.fetchedAt = at; for (const e of d.events) e.source.fetchedAt = at; delete d.stalenessOkUntil; return d; }, rule: 'stale-snapshot' },
     { name: 'a-stamp-one-day-past-the-window', data: (d) => { const at = `${dayShift(-(RUNWAY_DAYS + 1))}T00:00:00Z`; d.source.fetchedAt = at; for (const e of d.events) e.source.fetchedAt = at; delete d.stalenessOkUntil; return d; }, rule: 'stale-snapshot' },
-    // D371. The class is a reach sentence that does not match the rows — what a hand-written window looks like
-    // the first harvest after it moves a date. The swap is done on the **unfolded logical line** and the line is
-    // re-folded through the renderer's own `contentLine`, so the planting plants the window defect and nothing
-    // else: a naive replace over the wire bytes would miss, because the sentence is split across content lines.
-    { name: 'the-window-sentence-lags-the-rows', text: (t) => {
-        const good = escapeText(windowSentence(feedWindow(publishableRows(snapshot.events).rows)));
-        const stale = escapeText(windowSentence({ first: '2026-11-01', last: '2026-12-01', count: 6 }));
-      return unfold(String(t).replace(/\r\n$/, '')).split(CRLF).map((line) => {
+    // Round-11 §1.5. The class is a date range in the line the file states about itself — what a hand-written
+    // window looks like, or the D371 sentence creeping back. Planted on the **unfolded logical line** and
+    // re-folded through the renderer's own `contentLine`, so the planting plants the range defect and nothing
+    // else: a naive replace over the wire bytes would miss, because a long line is split across content lines.
+    { name: 'the-caldesc-carries-a-date-range', text: (t) => unfold(String(t).replace(/\r\n$/, '')).split(CRLF).map((line) => {
         if (!line.startsWith('X-WR-CALDESC:')) return line;
-        return contentLine('X-WR-CALDESC', null, line.slice('X-WR-CALDESC:'.length).replace(good, stale));
-      }).join(CRLF) + CRLF;
-      }, rule: 'calendar-window' },
-    // The other two ways the file loses its reach: the line is gone, and the line is doubled. Both were
+        return contentLine('X-WR-CALDESC', null, 'The club\u2019s dates run from Nov 7, 2026 through Dec 19, 2026.');
+      }).join(CRLF) + CRLF, rule: 'calendar-window' },
+    // The other two ways the file loses its self-statement: the line is gone, and the line is doubled. Both were
     // plantable only after MS76 G8 moved the sentence to the file level (S185, D580).
     { name: 'the-file-states-no-reach', text: (t) => t.replace(/^X-WR-CALDESC:[^\r]*(?:\r\n [^\r]*)*\r\n/m, ''), rule: 'calendar-window' },
     { name: 'the-reach-stated-then-doubled', text: (t) => t.replace(/^(X-WR-CALDESC:[^\r]*)\r\n/m, '$1\r\n$1\r\n'), rule: 'calendar-window' },
@@ -915,16 +934,17 @@ if (IS_MAIN && selftest) {
     // instants (D174) - so the planting flips the row first. That is not a cheat: "unconfirmed" is a state the
     // snapshot is routinely in again the moment the club adds a date, and a gate that can only plant on the
     // shape today's data happens to hold stops measuring the day the data changes (D173).
-    { name: 'proxied-mobilizon-Z', data: unconfirmed, text: (t) => t.replace('DTSTART;VALUE=DATE:20261107', 'DTSTART:20261107T120000Z'), rule: 'zone-on-instants' },
-    { name: 'floating-time', data: unconfirmed, text: (t) => t.replace('DTSTART;VALUE=DATE:20261107', 'DTSTART:20261107T120000'), rule: 'zone-on-instants' },
-    { name: 'zero-length-date-span', data: unconfirmed, text: (t) => t.replace('DTEND;VALUE=DATE:20261108', 'DTEND;VALUE=DATE:20261107'), rule: 'date-span' },
+    { name: 'proxied-mobilizon-Z', data: unconfirmed, text: (t) => t.replace(/DTSTART;VALUE=DATE:(\d{8})/, (_m, s) => `DTSTART:${s}T120000Z`), rule: 'zone-on-instants' },
+    { name: 'floating-time', data: unconfirmed, text: (t) => t.replace(/DTSTART;VALUE=DATE:(\d{8})/, (_m, s) => `DTSTART:${s}T120000`), rule: 'zone-on-instants' },
+    { name: 'zero-length-date-span', data: unconfirmed, text: (t) => t.replace(/DTSTART;VALUE=DATE:(\d{8})\r\nDTEND;VALUE=DATE:(\d{8})/, (_m, s) => `DTSTART;VALUE=DATE:${s}\r\nDTEND;VALUE=DATE:${s}`), rule: 'date-span' },
     { name: 'wrong-DST-offset', text: (t) => t.replace('TZOFFSETTO:-0500', 'TZOFFSETTO:-0700'), rule: 'vtimezone' },
     { name: 'no-VTIMEZONE', text: (t) => t.replace(/BEGIN:VTIMEZONE[\s\S]*?END:VTIMEZONE\r\n/, ''), rule: 'vtimezone' },
-    { name: 'dropped-DTEND', data: unconfirmed, text: (t) => t.replace(/^DTEND;VALUE=DATE:20261108\r\n/m, ''), rule: 'vevent-required' },
-    // The same three traps on the shape the live rows actually publish (confirmed instants, D174), so the
-    // plantings track the shipped artifact rather than a stale copy of it.
-    { name: 'Z-on-a-confirmed-instant', text: (t) => t.replace('DTSTART;TZID=America/Chicago:20261107T120000', 'DTSTART:20261107T120000Z'), rule: 'zone-on-instants' },
-    { name: 'floating-confirmed-instant', text: (t) => t.replace('DTSTART;TZID=America/Chicago:20261107T120000', 'DTSTART:20261107T120000'), rule: 'zone-on-instants' },
+    { name: 'dropped-DTEND', data: unconfirmed, text: (t) => t.replace(/^DTEND;VALUE=DATE:\d{8}\r\n/m, ''), rule: 'vevent-required' },
+    // The same three traps on the shape the live rows actually publish (confirmed instants, D174), anchored on
+    // the renderer's own DTSTART shape rather than on a date — a date-keyed planting stops measuring the day
+    // the feed moves, which is how the 20261107 literals went silent under the window semantics.
+    { name: 'Z-on-a-confirmed-instant', text: (t) => t.replace(/DTSTART;TZID=America\/Chicago:(\d{8}T\d{6})/, (_m, s) => `DTSTART:${s}Z`), rule: 'zone-on-instants' },
+    { name: 'floating-confirmed-instant', text: (t) => t.replace(/DTSTART;TZID=America\/Chicago:(\d{8}T\d{6})/, (_m, s) => `DTSTART:${s}`), rule: 'zone-on-instants' },
     // Anchored on the SHAPE, not on a date: a literal like `20261107T140000` is a snapshot of one row, and the
     // harvest re-dates rows (D174's confirmed instants), so a date-keyed planting stops measuring the day the
     // feed moves - which is exactly how this one went silent on 2026-11-13. The planting copies whichever
@@ -1009,7 +1029,7 @@ if (IS_MAIN && selftest) {
     const data = p.data ? p.data(clone()) : clone();
     let text;
     try {
-      const base = renderCalendar(data);
+      const base = renderCalendar(data, { stamp: GATE_STAMP });
       text = p.text ? p.text(base) : base;
     } catch (err) {
       // A renderer that refuses to emit the defect is a catch too, as long as the refusal names it.
@@ -1025,7 +1045,7 @@ if (IS_MAIN && selftest) {
     if (hit) console.log(`ok   ${p.name} -> ${hit.rule}: ${hit.detail}`);
     else { console.log(`FAIL ${p.name}: planted a ${p.rule} defect and the gate said nothing`); missed += 1; }
   }
-  const clean = run(snapshot, renderCalendar(snapshot)).filter((f) => f.rule !== 'artifact');
+  const clean = run(snapshot, renderCalendar(snapshot, { stamp: GATE_STAMP })).filter((f) => f.rule !== 'artifact');
   if (clean.length) {
     console.log(`FAIL the clean pass found ${clean.length} finding(s) on the committed snapshot:`);
     for (const f of clean) console.log(`       ${f.rule}: ${f.detail}`);

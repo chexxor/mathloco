@@ -264,6 +264,16 @@ export const CALL_TO_ACTION = {
     href: '/',
     says: '',
   },
+  // The club's own past-dates page, /past. Round-11 critique §1.2 (2026-12-10) gives it the hero's
+  // zero-state second exit - "See past dates" - because a calendar with nothing ahead still carries the
+  // dates it has held, and the state's only honest promise is about the next one, not the last one.
+  'past-page': {
+    where: 'the club’s own /past, which carries the dates it has already held',
+    names: ['past', 'dates', 'date', 'record'],
+    asks: ['see', 'read', 'hear', 'list'],
+    href: '/past',
+    says: '',
+  },
 };
 
 /** The ids the registry defines, in one call, so a gate and a probe cannot keep their own lists (D264). */

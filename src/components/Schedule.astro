@@ -8,7 +8,7 @@ import {
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
 // can compare it against the same rule rather than a copy of it (D238).
 import { todayIn, snapshot } from '../lib/events.mjs';
-import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow } from '../lib/event-window.mjs';
+import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow, addDays, dateOf } from '../lib/event-window.mjs';
 // MS69 (S156, D550): the empty-calendar state is painted by one component, `CalendarAnswer.astro`, so the hero,
 // the page of record and `/past` answer with the same blocks and cannot be edited apart. The exits it paints
 // still come from `standingExits()` in the resolver, so a notice cannot name a platform `src/lib/rsvp.mjs`
@@ -24,7 +24,7 @@ import CalendarAnswer from './CalendarAnswer.astro';
 // call behind it is how a future session would re-add a sentence that no row owns.
 // The rhythm is generated from the rows this build publishes (D383), by the same module the home hero calls,
 // so `/dates`'s opening line and the hero's clause cannot be edited apart.
-import { rhythmSentence } from '../lib/rhythm.mjs';
+import { rhythmSentence, weekdayLong, pauseSentence } from '../lib/rhythm.mjs';
 // MS53 (S133, D517) imported the series groups from `src/lib/event-groups.mjs`; MS76 (round 6, F2; ruling
 // S177, decision D573) deleted that import, because the page no longer groups. The vocabulary a row's label
 // comes from still lives in that module, and `scripts/check-row-labels.mjs` is the gate that reads it (AGENTS.md:
@@ -316,6 +316,35 @@ const rhythm = rhythmSentence(snapshot.events);
 // claim ships exactly when the data corroborates it - D189's guard against a frequency word the rows can
 // disprove. A cleared slot paints no row and no hole (record 0010), the same hole-guard every slot carries.
 const rhythmClaim = value(content.rhythmClaim);
+// W8 (round-11 critique §4, 2026-12-10): the claim names weekdays; the rows this page prints must back each
+// named weekday within the next 28 days, or the page states the pause. The named weekdays are read off the
+// claim string itself - the one home of the words (S222/D622) - so the pause follows the claim the day it
+// changes, and the rows are the same `items` the page paints, filtered to the reach the critique names. The
+// weekdays the rows fall on are named by `rhythm.mjs`'s own `weekdayLong`, the function that names the
+// claim's weekdays, so a page cannot call a Wednesday a Tuesday and keep its row green (D264). The pause
+// rides the claim's paragraph - one registered sentence, one home - in a span `scripts/check-cadence-claim.mjs`
+// reads by handle. It stays off in the zero state: there the headline already carries the state and the
+// same "posted here, and on Meetup" answer, and the pause beside it is the fact twice on one page.
+const WEEKDAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const namedDays = WEEKDAY_NAMES.filter((d) => new RegExp(`\\b${d}s?\\b`, 'i').test(rhythmClaim ?? ''));
+const reach28 = addDays(todayIn(), 28);
+// One `dateOf` call per row, narrowed once: `dateOf` answers `string | null`, and a type checker cannot narrow
+// the same call written twice, so the reach filter reads the dates the map already produced (the round-11 W8
+// line, corrected in the commit that makes the set green: astro check's ts(2531) "Object is possibly 'null'"
+// landed on the second `dateOf(e)` of the pair @measured 2026-12-10).
+const shownDays = new Set(
+  items
+    .map((e) => dateOf(e))
+    .filter((d): d is string => d !== null && d <= reach28)
+    .map((d) => weekdayLong(d))
+    .filter(Boolean)
+);
+const missingDays = namedDays.filter((d) => !shownDays.has(d));
+// The formats the missing weekdays carry are read off the WHOLE snapshot, not the upcoming window: `all`
+// is future-only, and the Wednesday rows that make a Wednesday a study session are past rows (the last one
+// 2026-12-09) - the same source `rhythmSentence`'s trigger reads, so the pause names the format the claim
+// meant rather than falling back to "Dates".
+const pause = rhythmClaim && missingDays.length > 0 && items.length > 0 ? pauseSentence(snapshot.events, missingDays) : null;
 // Round 9 §1 (D614, the operator's composition brief 2026-12-09): the masthead headline carries a CLAIM,
 // not the page's category word — the nav's word moves up into the kicker. The brief's example count
 // ("Two dates left this year") is derived, never typed: a typed count is stale with the next harvest, the
@@ -325,9 +354,22 @@ const rhythmClaim = value(content.rhythmClaim);
 // for the state the brief did not name, registered as intent I65 so the operator can strike it.
 const yearPrefix = todayIn().slice(0, 4);
 const datesLeftThisYear = all.filter((e) => String(e.date ?? '').startsWith(yearPrefix)).length;
-const headline = datesLeftThisYear > 0
-  ? `${datesLeftThisYear} ${datesLeftThisYear === 1 ? 'date' : 'dates'} left this year, and what happens at each`
-  : 'The next dates, and what happens at each';
+// Round-11 critique §1.3 (2026-12-10, operator-routed): the headline is COMPOSED, not substituted. The old
+// form printed the numeral in every state - "0 dates left this year" was one harvest away from being the
+// H1, and "1 date" read as data where the voice says "One date". The critique's three cases, with its own
+// rule: spell out 0-9 at the head of a headline; pluralise "each" only when n > 1 (one date has no "each").
+// The zero state is the critique's sentence verbatim - it names the state, the cadence and where the next
+// date lands, because the page of record's whole job in that state is to say what happens next. The n=0 case
+// splits in two: NOTHING scheduled at all (the critique's sentence) versus dates that exist but all fall in
+// a later year (the frame phrase stays true and carries no count).
+const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+const headline = all.length === 0
+  ? 'Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.'
+  : datesLeftThisYear === 0
+    ? 'The next dates, and what happens at each'
+    : datesLeftThisYear <= 9
+      ? `${NUMBER_WORDS[datesLeftThisYear]} ${datesLeftThisYear === 1 ? 'date left this year.' : 'dates left this year, and what happens at each.'}`
+      : `${datesLeftThisYear} dates left this year, and what happens at each.`;
 // Round-6 review, `/dates`/Revise (D405): "the format words are never defined on this page. A visitor arriving
 // from search learns what a 'Study session' is only by going to `/join`. Add five words at first use." The
 // first use on this page **is** the rhythm sentence above - it is what says "for a social", "for a study
@@ -419,7 +461,9 @@ const lede = compact
               and the generated sentence's emptiness is still the trigger: with no rows showing the gap there
               is no lede, and the empty state answers through CalendarAnswer as before (D340/D514). */}
           {rhythm && rhythmClaim && (
-            <p class="mt-4 text-lede leading-prose text-ink-2 font-body">{rhythmClaim}</p>
+            <p class="mt-4 text-lede leading-prose text-ink-2 font-body">{rhythmClaim}{pause !== null && (
+              <>{' '}<span data-surface="cadence-pause">{pause}</span></>
+            )}</p>
           )}
         </div>
       )}

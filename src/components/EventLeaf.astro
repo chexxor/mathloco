@@ -52,7 +52,11 @@ const parts = dateParts(date);
   <p class="text-label font-semibold uppercase tracking-wide text-ink-2">{parts.month}</p>
   {/* `data-leaf-day` is the numeral's own handle (D173): the render gate's display-step rule reads it to
       tell the §6 numeral surface from a display-size paragraph that is really a second headline. The handle
-      sits on the element that PAINTS the numeral, because the probe measures painters. */}
-  <p data-leaf-day class={`${dayClass} font-extrabold tabular-nums lining-nums text-ink`}>{parts.day}</p>
+      sits on the element that PAINTS the numeral, because the probe measures painters.
+      Round-11 §5 D1: the day numeral takes the numeral register's face (`--font-numeral`, global.css) -
+      the date numeral is one of the three surfaces the critique names, and the other two are the thread
+      count (ThreadArchive) and the year (already at the micro register: the footer's © line and the
+      history line). */}
+  <p data-leaf-day class={`${dayClass} font-extrabold font-numeral tabular-nums lining-nums text-ink`}>{parts.day}</p>
   <p class="text-label text-ink-3">{parts.weekday}</p>
 </div>

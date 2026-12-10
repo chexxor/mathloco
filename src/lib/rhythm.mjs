@@ -47,8 +47,12 @@ const HOUR_WORDS = {
 
 /** The weekday a row falls on, as a calendar date problem rather than an instant one — the same `Date.UTC`
  *  + `timeZone: 'UTC'` pair `formatDate` and `plainDate` use, so a build on a UTC runner cannot name the
- *  day before the one the organizer wrote (D188). */
-const weekdayLong = (isoDate) => {
+ *  day before the one the organizer wrote (D188).
+ *
+ *  Exported in W8 (round-11 critique §4, 2026-12-10): `Schedule.astro` reads the weekdays the rendered rows
+ *  fall on with the SAME function this module names the claim's weekdays with, so a page cannot call a
+ *  Wednesday a Tuesday and keep its cadence row green (one home per rule, D264). */
+export const weekdayLong = (isoDate) => {
   const [y, m, d] = String(isoDate ?? '').slice(0, 10).split('-').map(Number);
   if (!y || !m || !d) return null;
   return new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
@@ -106,6 +110,30 @@ const dayGap = (dates) => {
  * than a claim (record 0010: a hole is a designed state, never a blank and never a failure). With one day it
  * reads as one day; with none it reads as nothing, and the component that prints it is conditional.
  */
+/**
+ * W8 (round-11 critique §4, 2026-12-10): the stated pause, for the state where the rows the page prints do
+ * not back a weekday the ratified claim names. The critique's rule: the rendered `/dates` rows must contain
+ * at least one of each weekday the rhythm sentence names within the next 28 days, OR the page must carry a
+ * stated pause. The words are composed here because this module already owns the two format names
+ * (`KIND_WORDS`) and the weekday naming — a sentence composed in a component is a sentence `check:content`
+ * and the copy index cannot trace to a source.
+ *
+ * The subject is the formats those weekdays actually carry in the published rows (`rhythmParts`), plural,
+ * so the pause names the meeting the reader loses rather than "the schedule" in the abstract. The tail is
+ * the zero headline's own answer shape — where the next date lands — because that is the fact the pause
+ * owes: the state is "between dates", and the next one is posted here and on Meetup.
+ */
+const SUBJECT_WORDS = { social: 'Socials', study: 'Study sessions' };
+export const pauseSentence = (rows, days) => {
+  const wanted = new Set(days ?? []);
+  const parts = rhythmParts(Array.isArray(rows) ? rows : []);
+  const kinds = [...new Set(parts.filter((p) => wanted.has(p.weekday)).flatMap((p) => p.kinds))];
+  const subjects = kinds.map((k) => SUBJECT_WORDS[k]).filter(Boolean);
+  const subject = subjects.length ? subjects.join(' and ') : 'Dates';
+  const tail = kinds.length === 1 ? 'the next one is posted here, and on Meetup' : 'the next dates are posted here, and on Meetup';
+  return `${subject} are between dates right now; ${tail}.`;
+};
+
 export const rhythmSentence = (rows) => {
   const parts = rhythmParts(rows);
   if (!parts.length) return '';

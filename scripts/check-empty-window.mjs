@@ -34,9 +34,17 @@
  *         on the calendar", "nothing listed"). MS69 (S156, D550), the operator's ruling of 2026-12-03: a surface
  *         with no date to print answers with the club's own record - the cadence, the venue, the threads, the two
  *         groups that announce a date - instead of announcing its own emptiness. An emptiness sentence is a fact
- *         a reader cannot act on, and the record the reader CAN act on is already in the tree.
+ *         a reader cannot act on, and the record the reader CAN act on is already in the tree. SUPERSEDED IN
+ *         PART, round-11 critique §1.2 (2026-12-10): the hero's title is the ruled state line "No date is set
+ *         yet." - the state names itself on purpose - and the rule still fails any other emptiness phrasing in
+ *         the block. The /dates ring keeps D550's answer-shaped title; its headline above carries the state.
  *   FAIL  answer-blocks-thin — fewer than two `data-answer-block` elements inside the state's block. The ring by
  *         itself is a notice; the blocks around it are the answer (MS69).
+ *
+ * Round-11 critique §1.2 (2026-12-10) also re-specced the HERO's exits: the state offers "Join the chat to
+ * hear first" (/chat, the state's one primary control) and "See past dates" (/past, secondary) - both internal,
+ * both control-weighted, both declared. The platform pair and its one-weight rule (MS50, S128) stay on /dates,
+ * which the critique does not spec. The selftest plants each defect on the surface that carries it.
  *
  * The frozen clock (MS50, S130): `scripts/render-snapshot.mjs --today` sets `globalThis.__FROZEN_TODAY`, which
  * `todayInZone()` in `src/lib/event-window.mjs` reads. That is how this gate can audit an all-past artifact
@@ -158,7 +166,11 @@ export function verdict(html, plan, today, page) {
 
   // 4. (MS69, S156, D550) The state answers; it does not announce its own emptiness. Read the whole block,
   //    including the provenance line: an emptiness sentence anywhere in the state is the defect this rule
-  //    was written for.
+  //    was written for. Round-11 critique §1.2 (2026-12-10) supersedes D550's silence rule for the hero's
+  //    TITLE: the ruled state line "No date is set yet." names the state on purpose, and it is the one
+  //    emptiness sentence the ruling now REQUIRES (W6, check:zero-state, is its detector). The regex below
+  //    does not match the ruled line; the rule still fails any OTHER emptiness phrasing in the block, and
+  //    the /dates ring keeps D550's answer-shaped title because the headline above it carries the state.
   const plain = notice.text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const hit = EMPTINESS.exec(plain);
   if (hit) {
@@ -169,13 +181,24 @@ export function verdict(html, plan, today, page) {
     fails.push(`answer-blocks-thin: ${page}'s empty-calendar state paints ${blocks.length} answer block(s) (${blocks.join(', ') || 'none'}); the ring alone is a notice, not an answer (MS69 requires 2 or more)`);
   }
 
-  // 5-7. The exits: both platforms, both control-weighted, both at the same weight.
-  const want = standingExits(CONFIG_URLS);
-  // Only the platform exits are this gate's business. The notice also carries an inline chat path, which is
-  // deliberately prose-weight (DESIGN.md prices an in-sentence path at its 24px line; D139 retired the 40px
-  // step for buttons), and `check:cta-context` already audits every anchor's declared block.
-  const platformCtas = want.map((e) => e.cta).join('|');
-  const anchors = [...notice.text.matchAll(new RegExp(`<a\\b[^>]*\\bdata-cta="(?:${platformCtas})"[^>]*>`, 'g'))].map((m) => m[0]);
+  // 5-7. The exits. Round-11 critique §1.2 (2026-12-10, operator-routed) re-specced the HERO's pair: the
+  // state offers the two things it can - hear about the next date first (/chat, the state's one primary
+  // control) and read the dates the club has held (/past, the secondary the critique names) - both internal,
+  // both control-weighted, both declared in the block. The platform pair (MS50's exits, S128's one-weight
+  // rule) stays on /dates, which the critique does not spec; the weights rule is the platform pair's, and
+  // the hero's pair is deliberately two weights because the critique names one of them secondary.
+  const heroState = page === '/';
+  const want = heroState
+    ? [
+        { cta: 'chat-page', href: '/chat', label: 'Join the chat to hear first' },
+        { cta: 'past-page', href: '/past', label: 'See past dates' },
+      ]
+    : standingExits(CONFIG_URLS);
+  // Only the exit anchors are this gate's business. The notice also carries an inline chat path on /dates,
+  // which is deliberately prose-weight (DESIGN.md prices an in-sentence path at its 24px line; D139 retired
+  // the 40px step for buttons), and `check:cta-context` already audits every anchor's declared block.
+  const exitCtas = want.map((e) => e.cta).join('|');
+  const anchors = [...notice.text.matchAll(new RegExp(`<a\\b[^>]*\\bdata-cta="(?:${exitCtas})"[^>]*>`, 'g'))].map((m) => m[0]);
   const ctaBlock = (notice.text.match(/data-cta-block="([^"]*)"/) ?? [])[1] ?? '';
   const seen = new Set();
   for (const a of anchors) {
@@ -190,14 +213,16 @@ export function verdict(html, plan, today, page) {
   }
   for (const e of want) {
     if (!seen.has(e.cta)) {
-      fails.push(`exit-missing: ${page}'s empty-window state paints ${seen.size} of ${want.length} standing exits; ${e.platform} (${e.cta}, ${e.href}) is absent — the notice says "join either one" and offers one`);
+      fails.push(`exit-missing: ${page}'s empty-window state paints ${seen.size} of ${want.length} exits; ${e.cta} (${e.href}) is absent — the notice offers its exits and paints fewer`);
     }
   }
-  const weights = anchors
-    .filter((a) => /data-cta="(meetup-group|facebook-group)"/.test(a))
-    .map((a) => (a.match(/data-control="([^"]*)"/) ?? [null, 'none'])[1]);
-  if (new Set(weights).size > 1) {
-    fails.push(`exit-weights-differ: ${page}'s two group exits are ${weights.join(' / ')}; one weight for two platforms (MS49 ask 1, S128)`);
+  if (!heroState) {
+    const weights = anchors
+      .filter((a) => /data-cta="(meetup-group|facebook-group)"/.test(a))
+      .map((a) => (a.match(/data-control="([^"]*)"/) ?? [null, 'none'])[1]);
+    if (new Set(weights).size > 1) {
+      fails.push(`exit-weights-differ: ${page}'s two group exits are ${weights.join(' / ')}; one weight for two platforms (MS49 ask 1, S128)`);
+    }
   }
   return fails;
 }
@@ -280,14 +305,17 @@ if (selftest) {
   const cases = [
     { name: 'clean control — the real all-past render', html: hero, expect: 'clean' },
     { name: 'clean control — /dates in the same state', html: dates, expect: 'clean' },
-    { name: 'all dates past, no platform exit at all', html: hero.replace(/<a href="https:\/\/www\.meetup\.com[^>]*>[\s\S]*?<\/a>/g, '').replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/g, ''), expect: 'exit-missing' },
-    { name: 'the Facebook exit deleted', html: hero.replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/, ''), expect: 'exit-missing' },
-    { name: 'the Meetup exit kept, its sibling demoted to prose', html: hero.replace(/data-cta="facebook-group"\s+data-control="secondary"\s+class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink[^"]*"/, 'data-cta="facebook-group" class="text-ink underline"'), expect: 'exit-not-control' },
-    { name: 'one exit made primary, the other left secondary — a ranking', html: hero.replace('data-cta="meetup-group" data-control="secondary"', 'data-cta="meetup-group" data-control="primary"'), expect: 'exit-weights-differ' },
-    { name: 'the notice loses its block declaration', html: strip(hero, ' data-cta-block="meetup-group facebook-group"'), expect: 'exit-undeclared' },
+    { name: '/dates: all dates past, no platform exit at all', html: dates.replace(/<a href="https:\/\/www\.meetup\.com[^>]*>[\s\S]*?<\/a>/g, '').replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/g, ''), expect: 'exit-missing' },
+    { name: '/dates: the Facebook exit deleted', html: dates.replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/, ''), expect: 'exit-missing' },
+    { name: '/dates: the Meetup exit kept, its sibling demoted to prose', html: dates.replace(/data-cta="facebook-group"\s+data-control="secondary"\s+class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink[^"]*"/, 'data-cta="facebook-group" class="text-ink underline"'), expect: 'exit-not-control' },
+    { name: '/dates: one exit made primary, the other left secondary — a ranking', html: dates.replace('data-cta="meetup-group" data-control="secondary"', 'data-cta="meetup-group" data-control="primary"'), expect: 'exit-weights-differ' },
+    // Round-11 §1.2: the hero's exits are the chat + past pair; each planting takes one of THEM.
+    { name: 'the hero\'s chat exit deleted', html: hero.replace(/<a href="\/chat"[^>]*data-cta="chat-page"[^>]*>[\s\S]*?<\/a>/, ''), expect: 'exit-missing' },
+    { name: 'the hero\'s past exit demoted to prose', html: hero.replace(/data-cta="past-page"\s+data-control="secondary"\s+class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink[^"]*"/, 'data-cta="past-page" class="text-ink underline"'), expect: 'exit-not-control' },
+    { name: 'the notice loses its block declaration', html: strip(hero, ' data-cta-block="chat-page past-page"'), expect: 'exit-undeclared' },
     { name: 'the empty-window block is deleted outright', html: stripSpan(hero, HANDLE), expect: 'empty-window-silent' },
     { name: 'the status word reverts to "Nothing scheduled"', html: hero.replace('How the club keeps its dates', 'Nothing scheduled'), expect: 'emptiness-phrasing' },
-    { name: 'the answer title restored to the old emptiness sentence', html: hero.replace('The club keeps its dates in its own groups.', 'No date is on the calendar yet.'), expect: 'emptiness-phrasing' },
+    { name: 'the hero\'s ruled state line reverted to an old emptiness sentence', html: hero.replace('No date is set yet.', 'No date is on the calendar yet.'), expect: 'emptiness-phrasing' },
     { name: 'an emptiness clause slipped into the /dates platform introduction', html: dates.replace('<p class="mt-2 text-body leading-prose text-ink-2 font-body">Meetup is where', '<p class="mt-2 text-body leading-prose text-ink-2 font-body">Nothing is listed right now. Meetup is where'), expect: 'emptiness-phrasing' },
     { name: 'the answer blocks cut back to the ring alone', html: stripSpan(hero, 'data-answer-block="exits"'), expect: 'answer-blocks-thin' },
     { name: 'the /dates state cut back to the ring only - platforms, venue, contact and exits all gone', html: stripSpan(stripSpan(stripSpan(stripSpan(dates, 'data-answer-block="platforms"'), 'data-answer-block="venue"'), 'data-answer-block="contact"'), 'data-answer-block="exits"'), expect: 'answer-blocks-thin' },
