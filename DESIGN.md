@@ -25,6 +25,16 @@ rule on purpose: a stable path cached immutable for a year would hide every toke
 class). The artifact's `dist/client/_headers` rule covers `/_astro/*` only; the hash-named original
 stays the cache-invariant home; the copy is derived, never edited.
 
+**Fetching the tokens as data.** Round 11 §9 asked for the tokens in a form a reviewer can read without
+parsing CSS. `npm run tokens:dump` prints the `@theme` registry as JSON — **82 tokens @measured 2026-12-10
+by `npm run check:token-usage --census`** — and every build writes the served twin at **`/tokens.json`**
+(`dist/client/tokens.json`; `scripts/tokens-dump.mjs --write`, run by `npm run build` after the stylesheet
+copy). The dump reads the registry through `check:token-usage`'s own exported `themeTokens`, so the
+published set cannot drift from the set the gate enforces, and an empty registry is a refusal, not an empty
+file. The critique's redirect form (`npm run tokens:dump > dist/tokens.json`) also works — it writes an
+unserved copy at the repo root; the served home is the artifact's, for the same immutable-cache reason the
+stylesheet copy sits outside `/_astro/*`.
+
 ## Colour — named roles only
 
 **Ground** is the plain word for the surface a colour sits on: the colour *behind* a word, a ring, a button or a

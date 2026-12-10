@@ -11,7 +11,7 @@ the operator actually chose from, and the machine records the phases wrote. It i
 | path | tracked | holds |
 | --- | --- | --- |
 | `design/` | **yes** | live tooling (gates, harness, probes), one-shot history, and the evidence a doc cites |
-| `.design/` | no — `.gitignore` ignores the whole directory (D286), so a new probe cannot write scratch that `git status` will offer as a commit | whatever a run regenerates: `tmp-*`, `render/` (the render gate's raw per-route/width reports), `rsvp-shot/` screenshots, `.probe-shot-*.png`, candidate `fonts/*.woff2` |
+| `.design/` | no — `.gitignore` ignores the whole directory (D286), so a new probe cannot write scratch that `git status` will offer as a commit | whatever a run regenerates: `tmp-*`, `render/` (the render gate's raw per-route/width reports, and since round 10 **S222/D622** the `render:shots` PNG twins `snapshot-{route}-{width}.png` — round 11 §9's pixel ask is answered by that writer, whose defaults are the gate matrix 320/390/1240 and whose `--widths` takes the critique's 1440 on demand; `render:snapshot` stays the HTML snapshot the gates read), `rsvp-shot/` screenshots, `.probe-shot-*.png`, candidate `fonts/*.woff2` |
 
 The test for a new file: **if a claim in `DESIGN.md` / `.notes/DECISIONS.md` cites it, or a script runs
 it, it belongs here. If re-running a tool reproduces it and nobody cites the file itself, it belongs in
