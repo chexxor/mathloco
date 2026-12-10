@@ -52,6 +52,13 @@ const studyShape = value(content.studySessionShape);
 // tree cannot source, and the operator corrects any of it by editing a value rather than this page.
 // Nothing new is typed here: the move is the round, not new copy.
 const turnout = value(content.turnout);
+// Round 10 D5 (critique 2026-12-09, S222/D622): the ratified rhythm claim, the SAME slot `/`'s particulars
+// row and `/dates`' lede read, so the words are identical on all three surfaces by construction (D264: one
+// home for one claim). The two calendar surfaces gate the row on `rhythmSentence`'s emptiness - the claim
+// ships only while the published rows show the gap (D189/D383); this page is not a calendar surface, so the
+// row stands with the slot: a standing particulars row about the club's rhythm, cleared by clearing the slot
+// (record 0010), never gated on a window this page does not print.
+const rhythmClaim = value(content.rhythmClaim);
 // Round 9 §4: true exactly when the band below paints a date. Same call, same window, one fact.
 const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 ---
@@ -157,6 +164,17 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           between them puts the block boundary in the text itself (§6: "/join's <dl> renders at least one
           newline between dt and dd in the DOM text"); the grid layout is untouched. */}
       <dl class="mt-6 space-y-3 text-body leading-prose text-ink-2 font-body">
+        {/* Round 10 D5 (critique 2026-12-09, S222/D622): the rhythm claim joins the list as its first row -
+            the critique paraphrased it on this page and named the defect ("Repetition builds memory only if
+            the words are the same"), so the ratified string from `rhythmClaim` ships here byte-identical to
+            `/` and `/dates`. The other rows keep their order; the list is the page's particulars, and the
+            rhythm is the first thing a reader deciding whether to come asks. */}
+        {rhythmClaim && (
+          <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+            <dt class="kicker md:text-right">Rhythm</dt>{'\n'}
+            <dd>{rhythmClaim}</dd>
+          </div>
+        )}
         {answers().length > 0 && (
           <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
             <dt class="kicker md:text-right">Cost</dt>{'\n'}

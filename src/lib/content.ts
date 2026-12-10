@@ -185,11 +185,23 @@ export type Content = {
    */
   pastLine: Slot;
   /**
+   * Round 10 D5 (critique 2026-12-09, S222/D622): the ratified rhythm claim - "Every other Saturday at noon
+   * for a social; every other Wednesday at 6 pm for a study session.", the critique's own sentence - rendered
+   * identically on `/` (the particulars list's Rhythm row), `/dates` (the masthead lede) and `/join` (the
+   * particulars list's Rhythm row), because repetition builds memory only if the words are the same. The
+   * generated sentence (`rhythmSentence`, D383) survives as the TRIGGER on the two calendar surfaces: the row
+   * and the lede paint the claim only while the published rows show the gap (D189's guard). I07 owns the idea;
+   * `check:content`'s cadence rule is licensed by `cadence.source`, which names "every other week".
+   */
+  rhythmClaim: Slot;
+  /**
    * MS44 (S119, the operator's 2026-11-26 walk, §A item 4): "There is no syllabus...". It moved from the hero
    * to the "How it works" card because R4 says the hero answers and this paragraph explains, and it is a SLOT
    * rather than markup because D415 requires a claim about the club to carry a source, an `asOf` and a
-   * correction path - three fields only a slot can hold. `check:census-rows` counts it as a painted row, so a
-   * hole here is a visible hole rather than a silent one.
+   * correction path - three fields only a slot can hold. **UNPAINTED since round 10 D4 (S222/D622, 2026-12-09):**
+   * the Format row left the particulars list - the critique names a 40-word paragraph in a list whose other
+   * rows are single sentences as the defect - and the slot keeps its source unpainted, the precedent `venues`
+   * and `membership` set; intent I12 moves to `missing` with the sentence quoted, so a letter can ask it back.
    */
   noSyllabus: Slot;
   photos: { placeholders: boolean };

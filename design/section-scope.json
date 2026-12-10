@@ -224,21 +224,9 @@
           "source": "Schedule.astro compact card"
         },
         {
-          "needle": "there is no syllabus, no reading list to keep up with",
-          "about": "how a meeting works",
-          "source": "src/content.json noSyllabus",
-          "note": "MS44 §C step 1: this paragraph had no slot before 2026-11-27. Round 25 priced the move — in the hero it costs the hero 122px at 320 and 118px at 1240; in this card it costs 96px at 1240. R4 says the hero answers and does not explain, so the explanation came here."
-        },
-        {
           "needle": "usually three to seven people at a table",
           "about": "how a meeting works",
           "source": "src/content.json turnout"
-        },
-        {
-          "needle": "dates can change — check here before you plan around one",
-          "about": "how a meeting works",
-          "source": "src/content.json schedule.changeNote",
-          "note": "MS48 (S126, D509): the sentence that a printed date is the date as of the last read. It is painted here rather than inside the hero meeting card because check:card-size R3 now measures a 40px headroom bar at both 320x844 and 390x844 and a line costs 24px @measured 2026-11-28 by `npm run check:card-size`. **MS76 (S182, D578)**: the em dash in the needle is the artifact's character, not a stylistic choice - the slot printed a hyphen until F14 fixed it @measured 2026-12-05 by `grep -oE '[A-Za-z] - [A-Za-z]' .design/rendered/index.html`, and a needle typed on the old character is a needle for a sentence the build no longer prints. The card is painted on `/` only: `/dates` lost it, so the caveat no longer travels with the rows."
         },
         {
           "needle": "the club keeps its own discord server",
@@ -260,11 +248,6 @@
       "region": "closing block",
       "subject": "the club in its own words",
       "rows": [
-        {
-          "needle": "add to a calendar: google, apple and outlook",
-          "about": "the club in its own words",
-          "source": "Footer.astro standing row"
-        },
         {
           "needle": "ask anyone at the table",
           "about": "the club in its own words",
@@ -407,11 +390,6 @@
       "subject": "the club in its own words",
       "rows": [
         {
-          "needle": "add to a calendar: google, apple and outlook",
-          "about": "the club in its own words",
-          "source": "Footer.astro"
-        },
-        {
           "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine"
@@ -464,9 +442,9 @@
       "subject": "the club's dates",
       "rows": [
         {
-          "needle": "every other saturday at noon for a social, every other wednesday at 6 pm for a study session",
+          "needle": "every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session",
           "about": "the club's dates",
-          "source": "Schedule.astro lede"
+          "source": "src/content.json rhythmClaim (round 10 D5, S222/D622): the ratified string, identical on /, /dates and /join; the generated sentence is the trigger, not the words"
         },
         {
           "needle": "12:00 pm – 1:00 pm",
@@ -629,11 +607,6 @@
       "region": "closing block",
       "subject": "the club in its own words",
       "rows": [
-        {
-          "needle": "add to a calendar: google, apple and outlook",
-          "about": "the club in its own words",
-          "source": "Footer.astro"
-        },
         {
           "needle": "ask anyone at the table",
           "about": "the club in its own words",
@@ -847,11 +820,6 @@
       "subject": "the club in its own words",
       "rows": [
         {
-          "needle": "add to a calendar: google, apple and outlook",
-          "about": "the club in its own words",
-          "source": "Footer.astro"
-        },
-        {
           "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine"
@@ -939,11 +907,6 @@
       "subject": "the club in its own words",
       "rows": [
         {
-          "needle": "add to a calendar: google, apple and outlook",
-          "about": "the club in its own words",
-          "source": "Footer.astro"
-        },
-        {
           "needle": "ask anyone at the table",
           "about": "the club in its own words",
           "source": "src/content.json hostLine"
@@ -1019,11 +982,6 @@
       "region": "closing block",
       "subject": "the club in its own words",
       "rows": [
-        {
-          "needle": "add to a calendar: google, apple and outlook",
-          "about": "the club in its own words",
-          "source": "Footer.astro"
-        },
         {
           "needle": "ask anyone at the table",
           "about": "the club in its own words",

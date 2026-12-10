@@ -220,12 +220,6 @@ const emptyState = beyondWindow ? 'beyond-window' : 'no-dates';
 // `scripts/check-rsvp-page.mjs`'s headcount rule now requires (D265, D385). `venues` and `membership` keep
 // their slots and their sources; they simply stop being painted on `/`.
 const turnout = value(content.turnout);
-// MS44 (2026-11-27 walk, §A item 4 / §C step 1): the syllabus paragraph left the hero for this card. It is a
-// slot, not markup — `src/content.json`'s `noSyllabus` — because D415's rule is that a claim about the club
-// ships with a source, an `asOf` and a correction path, and only a slot can carry those. `const noSyllabus`
-// keeps the empty-slot case honest: `value()` returns null for a hole, so the paragraph disappears rather than
-// painting a bracket.
-const noSyllabus = value(content.noSyllabus);
 // MS48 (S126, D509): the sentence that says a printed date is the date as of the last read, not a promise.
 // A slot for the same reason `noSyllabus` is one (D415): a claim about the club ships with a source, an
 // `asOf` and a correction path, and only a slot can carry those.
@@ -323,6 +317,13 @@ const headingText = 'Dates';
 // the subscriber holds it. What the page states instead is what its own rows support: the omission paragraph
 // below, which is generated only when the window rule actually hides a row.
 const rhythm = rhythmSentence(snapshot.events);
+// Round 10 D5 (critique 2026-12-09, S222/D622): the words of the rhythm claim are the ratified string in
+// `src/content.json`'s `rhythmClaim` slot - "the string is exactly the one the critique names" - and the
+// generated sentence is no longer what paints. What survives of `rhythmSentence` is its TRIGGER: the row and
+// the /dates lede paint the claim only while the published rows show the gap (D383's mechanism), so the typed
+// claim ships exactly when the data corroborates it - D189's guard against a frequency word the rows can
+// disprove. A cleared slot paints no row and no hole (record 0010), the same hole-guard every slot carries.
+const rhythmClaim = value(content.rhythmClaim);
 // Round 9 §1 (D614, the operator's composition brief 2026-12-09): the masthead headline carries a CLAIM,
 // not the page's category word — the nav's word moves up into the kicker. The brief's example count
 // ("Two dates left this year") is derived, never typed: a typed count is stale with the next harvest, the
@@ -420,8 +421,12 @@ const lede = compact
         <div data-surface="masthead">
           <p class="kicker mb-2" data-kicker>{headingText}</p>
           <Heading id={headingId} class="font-extrabold text-ink text-display-2 sm:text-display-4">{headline}</Heading>
-          {rhythm && (
-            <p class="mt-4 text-lede leading-prose text-ink-2 font-body">{rhythm}</p>
+          {/* Round 10 D5 (critique 2026-12-09, S222/D622): the lede is the ratified `rhythmClaim` string -
+              the same words `/`'s particulars row and `/join`'s particulars row paint, from the same slot -
+              and the generated sentence's emptiness is still the trigger: with no rows showing the gap there
+              is no lede, and the empty state answers through CalendarAnswer as before (D340/D514). */}
+          {rhythm && rhythmClaim && (
+            <p class="mt-4 text-lede leading-prose text-ink-2 font-body">{rhythmClaim}</p>
           )}
         </div>
       )}
@@ -634,10 +639,15 @@ const lede = compact
                       **inside the hero** costs 87px against `check:card-size` R3's fold budget @measured 2026-11-28
                       by `node design/fold-answers.mjs --no-build` - this row is below the fold, where that budget
                       does not apply. I07 carries the declaration (`alsoOn: /`, D616). */}
-                  {rhythm && (
+                  {/* Round 10 D5 (critique 2026-12-09, S222/D622): the row paints the ratified `rhythmClaim`
+                      string, identical to `/dates`' lede and `/join`'s row - repetition builds memory only if
+                      the words are the same, and the words now live in one slot. The trigger is still the
+                      generated sentence: the row paints while the published rows show the gap (D383), so the
+                      typed claim ships only while the data corroborates it (D189). */}
+                  {rhythm && rhythmClaim && (
                     <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
                       <dt class="kicker md:text-right">Rhythm</dt>{'\n'}
-                      <dd>{rhythm}</dd>
+                      <dd>{rhythmClaim}</dd>
                     </div>
                   )}
                   <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
@@ -659,34 +669,17 @@ const lede = compact
                     <dt class="kicker md:text-right">Bring</dt>{'\n'}
                     <dd>Bring nothing, prepare nothing, and bring a question if you have one.</dd>
                   </div>
-                  {/* MS44 (R1, R4): the card's subject is what a meeting is, and the two sentences above say
-                      what you bring and what it costs. The paragraph below says what a meeting is *not* — no
-                      syllabus, no agenda — which is the same subject told from the other side. It came here from
-                      the hero, where `check:section-scope`'s R4 counts it as explanation in the answer block,
-                      and it arrived with a slot behind it (`src/content.json`'s `noSyllabus`) for the same reason
-                      `turnout` has one: D415. The words are the ones the site has printed since 2026-11-02.
-                      It is painted on both surfaces, not only the compact band: `/dates`'s "Dates" section carries
-                      this same card, so one card states one thing on both pages rather than the homepage
-                      carrying a claim the calendar page does not. */}
-                  {noSyllabus && (
-                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Format</dt>{'\n'}
-                      <dd>{noSyllabus}</dd>
-                    </div>
-                  )}
-                  {/* MS48 (S126, D509): the sentence that a printed date is the date as of the last read, not a
-                      promise. It goes here rather than inside the hero meeting card because the card's measured
-                      bottom sits at 784.6 of 844 at 320 wide after the venue change (D509) and a line costs
-                      24px - the headroom the operator asked for is what the venue change buys, and spending it
-                      on a second sentence inside the card would give it back. This card is painted on both
-                      surfaces (`/` and `/dates`), so the caveat travels with the dates rather than sitting
-                      beside one date. */}
-                  {changeNote && (
-                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Changes</dt>{'\n'}
-                      <dd>{changeNote}</dd>
-                    </div>
-                  )}
+                  {/* Round 10 D4 (critique 2026-12-09, S222/D622): the list is five rows - Rhythm, Arrive,
+                      Cost, Bring, People - and the two rows that are not facts about coming are out. The
+                      Format row (`noSyllabus`, a 40-word paragraph in a list whose other rows are single
+                      sentences) and the Changes row (`changeNote`, "Dates can change — check here…", a risk
+                      disclosure at equal weight to "Cost: Free") left the list in this commit; the critique
+                      names equal-weight hedging as the defect ("equal-weight hedging suppresses action"), and
+                      the caveat already travels: `/dates`' lede carries `changeNote` (I14), and the closing
+                      band's data-note on every route states the build's relationship to the schedule
+                      (I38, check:freshness). The `noSyllabus` slot keeps its source in `src/content.json`
+                      unpainted - the precedent `venues` and `membership` set - and its intent row (I12) moves
+                      to `missing` with the sentence quoted, so a letter can ask it back. */}
                   {turnout && (
                     <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
                       <dt class="kicker md:text-right">People</dt>{'\n'}
@@ -711,16 +704,19 @@ const lede = compact
 
           {compact && (
             <>
-          {/* MS41 (S090, D467): the four asks this band makes - the dates page, the calendar file, `/join`, the
+          {/* MS41 (S090, D467): the three asks this band makes - the dates page, `/join`, the
               Discord invite - share one declared context: the card that says what a meeting is, plus the band's own
               sentences. `data-cta-block` is the handle `scripts/check-cta-context.mjs` reads off the built bytes, and
-              its id list is the registry's, not this file's invention. Before this, "Join the chat" on `/` was one
+              its id list is the registry's, not this file's invention. Round 10 D6 (critique 2026-12-09,
+              S222/D622) took the calendar file's ask out of this block - the footer exit band owns it on every
+              page (§6: one `Add to a calendar` per page) - so the declaration dropped `calendar-feed` with it:
+              a block must not declare a destination no anchor in it points at. Before this, "Join the chat" on `/` was one
               of the controls the operator's complaint named: a labelled box with nothing around it saying that the
               click enrols you in the club's server (the word appears nowhere in the band) or where it leads.
               The sentence under the controls is printed from `CALL_TO_ACTION['discord-server'].says` in
               `src/lib/links.mjs` - one home for one claim, the same mechanism `check:join-page` uses on the `/join`
               rows - so the words the reader sees and the words the gate counts cannot be edited apart. */}
-          <div data-cta-block="dates-page calendar-feed join-page discord-server">
+          <div data-cta-block="dates-page join-page discord-server">
 
           {/* Round-6 review, Home/Revise ("a heading that promises a fact and delivers navigation") and week item
               4 (D388): the two quiet paths come after the card that says what a meeting is, so the section opens
@@ -739,7 +735,15 @@ const lede = compact
               is still reachable from the page: the exit band every route ends with paints it at the same weight as
               Discord and Facebook (**S125**, **D508**), and `check:rsvp-page` rule 6c is the detector that proves
               it is there. */}
-          {items.length > 0 && (
+          {/* Round 10 D6 (critique 2026-12-09, S222/D622): the band's SECOND `Add to a calendar` is gone.
+              The footer exit band paints the feed on every emitted page (D115), so `/` printed the same
+              destination twice - once here, once in the band every page ends with - and §6's acceptance is
+              "exactly one `Add to a calendar` per page". The footer's is the site-wide carrier (deleting it
+              would leave the five card-free routes with none), so THIS one is the duplicate, and the exit
+              band owns the calendar job. The div now renders only when the window actually hid a row
+              (`hidden > 0`), because with the calendar anchor gone the dates-page link was its only
+              possible content and an empty flex row is a hole `check:render` would measure. */}
+          {items.length > 0 && hidden > 0 && (
             <div class="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
               {hidden > 0 && (
                 <a href={scheduleHref} data-cta="dates-page" class="text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
@@ -755,15 +759,10 @@ const lede = compact
                   {win.hiddenHorizon + win.hiddenCap > 0 ? `Next ${win.shown.length} dates` : `All dates`} <span aria-hidden="true">→</span>
                 </a>
               )}
-              {/* MS36 (D444) had these anchors wear the calendar path's hue as their TEXT colour; round 9 §5
-                  (composition brief 2026-12-09) moved the hue off the words — ink carries the words, an 8px dot
-                  to the left of the label carries the hue (the same treatment `SignUpLinks.astro`'s anchor gets in
-                  the same round). On `paper`, on both anchors: this row stands below the tinted card, on the
-                  page's own ground, which is also why D149-3c's straddle never applies to it. Hover stays the
-                  stated `hover:text-accent`. */}
-              <a href="/events.ics" data-cta="calendar-feed" class="inline-flex items-center gap-2 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-                <span class="w-2 h-2 rounded-full bg-path-calendar shrink-0" aria-hidden="true"></span>Add to a calendar <span aria-hidden="true">→</span>
-              </a>
+              {/* Round 10 D6: the `Add to a calendar` anchor that used to sit here is deleted, not reworded -
+              the feed's one path per page now lives in the footer exit band (D115), and this band's duplicate
+              was the defect §6 names. The MS36/D444 hue-dot treatment and the `SignUpLinks.astro` anchor that
+              still carries it are untouched; only this row's second copy is gone. */}
             </div>
           )}
 
