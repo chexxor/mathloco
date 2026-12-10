@@ -82,6 +82,12 @@
           "about": "the next meeting",
           "source": "venueAddress() in src/lib/event-item.mjs, over the venue field of data/events.json (MS49 ask 7: the address sits under the venue name, on its own line)",
           "note": "Minnesota is dropped because every venue the club has posted is in the state (@measured 2026-11-29); the feed and /events.ics keep the organizer's verbatim string (D189)."
+        },
+        {
+          "needle": "also posted on",
+          "about": "the next meeting",
+          "source": "EventCard.astro's demoted exit sentence - round-11 critique §5 D4 (2026-12-10, operator-routed): the calendar event is THE rsvp and the platform links ride a plain sentence; intent I68",
+          "note": "State-bound by design: the sentence paints only while the hero's ask points at the date's own page (ask.primary.cta is the date's cta, not 'join-page'), which is every event the club has posted - data/events.json's eight events each carry a mobilizon page url @measured 2026-12-10. When a future calendar holds a date with no page of its own, the resolver's group doors are the card's ways in again (S217) and this row goes stale with them: the gate then asks the record to follow the state, and the D540 rule applies - update the record in the commit that changes the fact, not by deleting the row in silence."
         }
       ],
       "state": "the window holds a date (scheduleWindow().shown is non-empty)",
@@ -476,6 +482,12 @@
           "about": "the club's dates",
           "source": "src/content.json schedule.notifyLine, painted in the section lede by Schedule.astro (MS51, S131, D515)",
           "note": "The same slot the hero meeting card reads, so the two date surfaces state the fact in one voice and a copy edit reaches both (D247's defect class inverted). It is NOT painted per row: three rows printing it beside the lede is the duplication check:content's near-duplicate rule refuses, and row furniture is exempt only when the identical string stays inside rows."
+        },
+        {
+          "needle": "also posted on",
+          "about": "the club's dates",
+          "source": "EventRow.astro's demoted exit sentence - round-11 critique §5 D4 (2026-12-10, operator-routed): the row's first exit is the date's own page (MS76, S179, D575) and is THE rsvp; the platform links ride a plain sentence under it; intent I68",
+          "note": "State-bound like the hero's row: the sentence paints only while the resolver returned a calendar exit for the row and every demoted label is the platform's own name (the resolver's 'several' state labels an exit with the event's title, and a sentence naming a title as a platform would be a claim the resolver did not make). The data this paints over is the same: every event the club has posted carries its own page @measured 2026-12-10. Same rule if the state changes: the record follows the fact in the commit that changes it (D540)."
         }
       ],
       "movedOut": [
@@ -725,14 +737,17 @@
           "source": "pages/join.astro — the first-ten-minutes rules, moved from the dissolved 'Your first meeting' section in round 9 §6 (D614); the same sentences round 6 wrote (D392, D388)"
         },
         {
-          "needle": "nothing is expected of you. people work on what they brought",
-          "about": "how a meeting works",
-          "source": "pages/join.astro — the uneven-bars reassurance (D432), moved with the first-ten-minutes rules (D614)"
-        },
-        {
           "needle": "when you're ready to come, see the dates",
           "about": "how a meeting works",
           "source": "pages/join.astro — the S214/D610 'see the dates' pointer, moved with the rules it closed (D614)"
+        }
+      ],
+      "movedOut": [
+        {
+          "needle": "nothing is expected of you. people work on what they brought",
+          "was": "the first-ten-minutes rules' second sentence (D432's uneven-bars reassurance, moved with the rules in round 9 §6, D614)",
+          "now": "nothing - deleted 2026-12-10 by the round-11 critique §5 D3 (operator-routed): /join stated no-pressure three times at equal spacing (this rule, the social's 'no agenda to prepare for' clause, and the study session's 'nobody is teaching and nobody is being tested'), so proximity called them three facts; the critique keeps one - the study session's, in the value slot (I29) - and lets the 96px gap insist",
+          "why": "The idea itself is I34, status missing since the same commit; its hollowRuled exemption in design/copy-contract.json left with the sentence (an exemption for a defect that is no longer there is itself a defect, round 7's F6). If the sentence ever comes back, this row comes back with it - check:section-scope fails a paragraph with no row either way."
         }
       ]
     },

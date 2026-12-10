@@ -106,6 +106,23 @@ const paths = signUpPaths(item, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.dis
 // — the Where lane carries the map link, the When lane carries none — and the exit line below stays the row's
 // sign-up door, outside the `<dl>`.
 const exits: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }> = rowExits(paths, config.URLs);
+// Round-11 §5 D4 (critique 2026-12-10, operator-routed): RSVP AUTHORITY. The critique: "`RSVP on: Meetup
+// group · Facebook group` points at group-join pages, not the Dec 19 event ... Choose the calendar event as
+// THE rsvp; demote the other two to a plain sentence." The row's first exit is the date's own page on the
+// club's calendar (MS76, S179, D575); when the resolver produced it, IT is the row's rsvp - the "RSVP on:"
+// label introduces that one link, and the platform links ride a plain sentence under it. The links stay
+// (S217/D613: the club-wide doors are what the resolver returns when the club has posted no per-date page,
+// and they stay on every row), but they stop being co-equal exits under one label. When the date has no page
+// of its own the resolver's answer stands unchanged: the group doors ARE the row's sign-up action (the
+// fallback is the feature, S217), and the line paints them exactly as it does today.
+const calendarExit = exits.find((e) => e.cta === 'calendar-event') ?? null;
+// The line's links: the calendar exit alone when it exists (THE rsvp), the whole resolver list when it does not.
+const lineExits = calendarExit ? [calendarExit] : exits;
+// The demoted platforms, in the resolver's order. The sentence form stands down when a demoted label is not
+// the platform's own name - the resolver's "several" state labels an exit with the event's title, and a
+// sentence naming a title as a platform would be a claim the resolver did not make; the list paints as before.
+const demoted = calendarExit ? exits.filter((e) => e !== calendarExit) : [];
+const sentenceForm = demoted.length > 0 && demoted.every((e) => e.label === e.platform);
 // The declared context block names every destination the row prints: each exit, plus the venue's location
 // on a map. `check:cta-context` reads this list off the artifact, so an anchor painted without its block
 // named is a build failure, not a missed detail (D301). Declared after `exits` because a `const` is not
@@ -248,12 +265,35 @@ const heading = filled(item.title) ? item.title : '';
         {/* Round 9 §4: on the BAND variant the first exit is the band's one accent-on-ink control (D89). It
             stays a quiet label by D139's rule — no `data-control`, which `check:rsvp-page` fails on a
             sign-up link — and the accent is the colour, not the weight. On the paper variant every exit keeps
-            the class list MS78 shipped. */}
-        {exits.map((e, i) => (
+            the class list MS78 shipped. Round-11 §5 D4: with the calendar exit present this is that one link
+            — THE rsvp — and the platform links ride the sentence below it. */}
+        {lineExits.map((e, i) => (
           <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class={band && i === 0
             ? 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
             : 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'}>{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
         ))}
+        {/* Round-11 §5 D4 (critique 2026-12-10, operator-routed): the demoted platforms, in a plain sentence.
+            The anchors keep every byte `check:rsvp-page` judges them on (href, platform, date stamp, label,
+            mark, sr-only tail) and stay inside the card's ONE `data-exit-line` element (`check:primary-action`
+            reads the ways in off that element, MS76 F12/S186); `w-full` puts the sentence on its own line
+            inside it. The sentence is copy the index owns: intent I68, fragment "the date is also posted on",
+            and the section-scope row for it rides in the same commit. The tail names the ask
+            (`check:cta-context`'s block-names-no-ask, S090/D467) and is count-safe for the single-platform
+            state. The guard is a ternary, not `{sentenceForm && ...}`: the const reads a `.length` in its own
+            right-hand side, and `check:falsy-render` (S216/D612) refuses a name whose binding it can only read
+            as a number - the ternary says what the guard is without the guess. */}
+        {sentenceForm ? (
+          <p class="w-full mt-1 text-body leading-prose text-ink-2 font-body">
+            The date is also posted on{' '}
+            {demoted.map((e, i) => (
+              <>
+                {i > 0 && <>{i === demoted.length - 1 ? ' and ' : ', '}</>}
+                <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
+              </>
+            ))}
+            , where you can follow the club's dates.
+          </p>
+        ) : null}
       </div>
     )}
   </article>

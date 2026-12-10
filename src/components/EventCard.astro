@@ -145,6 +145,16 @@ const venueAddress = address ? item.venueAddress ?? null : null;
 // platforms this render has not shipped a glyph for yet, so a card whose exits are Meetup and Facebook emits two
 // symbols, not three, and the Discord glyph never leaves the server on a page that never draws it.
 const sprite = spriteFor(Astro.locals, markPlatforms(exits));
+// Round-11 §5 D4 (critique 2026-12-10, operator-routed): RSVP AUTHORITY on the hero. The critique: "`RSVP on:
+// Meetup group · Facebook group` points at group-join pages, not the Dec 19 event; the event link sits on a
+// separate line below. ... Choose the calendar event as THE rsvp; demote the other two to a plain sentence."
+// The hero's ask row IS the date's own page whenever the club posted one (`heroPrimary` carries the resolver's
+// cta for it; `join-page` is the no-own-page fallback), so when the ask points at the date's own page the
+// card's platform exits demote to a plain sentence and the ask stays THE rsvp. When there is no own page the
+// ask is "Join the club" and the group doors stay the card's ways in exactly as S217 requires - the fallback
+// is the feature, and the line paints as it does today. The sentence is the row's own sentence (I68): the
+// hero and the rows print the same date and its ways in, and the two surfaces may not word them apart.
+const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.primary?.cta !== 'join-page';
 ---
 
 {sprite.length > 0 && <PlatformMarks platforms={sprite} />}
@@ -283,6 +293,27 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
       2026-12-10 move to the row's drawing re-measures them (the kicker band is shorter than the `text-lede`
       heading it replaces, the When/Where lanes are taller than the plain paragraphs they replace). */}
   {exits.length > 0 && (
+    demoteExits ? (
+      /* Round-11 §5 D4 (critique 2026-12-10, operator-routed): the demoted platforms, in a plain sentence -
+          the ask row below stays THE rsvp. The anchors keep every byte `check:rsvp-page` judges them on and
+          stay inside the card's ONE `data-exit-line` element, now a `<p>` (the same regex reads div, ul or p;
+          MS76 F12/S186 reads the ways in off the element, not its tag). The sentence is copy the index owns:
+          intent I68, fragment "the date is also posted on", and the section-scope row for it rides in the same
+          commit. The tail names the ask (`check:cta-context`'s block-names-no-ask: the demoted links are still
+          calls to action, and a block that names where they lead without naming what the visitor does there
+          fails - S090/D467); "follow the club's dates" is what a visitor does on a group page, and it is the
+          one reading count-safe for the single-platform state the resolver can also return. */
+      <p data-exit-line class="lg:col-span-2 mt-2 text-body leading-prose text-ink-2 font-body">
+        The date is also posted on{' '}
+        {exits.map((e, i) => (
+          <>
+            {i > 0 && <>{i === exits.length - 1 ? ' and ' : ', '}</>}
+            <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
+          </>
+        ))}
+        , where you can follow the club's dates.
+      </p>
+    ) : (
     <div data-exit-line class="lg:col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1">
       {/* MS78 (S194, D589): the ways in are introduced by the words that say what they are, then the platform
           marks. `check:rsvp-page`'s rule was written for the opposite shape - "a card is typographic" (D-B, D-D,
@@ -306,6 +337,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
         <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
       ))}
     </div>
+    )
   )}
   {/* MS78 (S194, D589): the ask row — the hero's own row, below the exits. The operator's letter asked for the
       page's one primary control INSIDE the card and the "N more dates" pointer compact and to the right of it

@@ -27,12 +27,12 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 45,
-  "claimed": 45,
-  "intents": 66,
+  "bodySentences": 43,
+  "claimed": 43,
+  "intents": 67,
   "shipped": 59,
   "drafted": 0,
-  "missing": 7,
+  "missing": 8,
   "duplicateIntentIds": 11,
   "sentencesOnWrongPage": 0,
   "labelLines": 12,
@@ -910,7 +910,7 @@
     },
     {
      "page": "/chat",
-     "section": "The club’s chat",
+     "section": "You can meet us in the chat",
      "text": "The club keeps its own Discord server, and the invite adds you to it."
     }
    ],
@@ -966,7 +966,7 @@
     {
      "page": "/join",
      "section": "What we do",
-     "text": "A social: an afternoon around a table at a bakery or a coffee shop, with no agenda to prepare for."
+     "text": "A social: an afternoon around a table at a bakery or a coffee shop."
     }
    ],
    "fragmentsFound": [],
@@ -1213,10 +1213,9 @@
    "owner": "/join",
    "status": "shipped",
    "ruling": "D529",
-   "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest.",
+   "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested').",
    "needles": [
-    "people bring textbooks, problem sets, and half-finished projects",
-    "people work on what they brought, and nobody sets an agenda"
+    "people bring textbooks, problem sets, and half-finished projects"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1227,11 +1226,6 @@
      "page": "/join",
      "section": "What we do",
      "text": "People bring textbooks, problem sets, and half-finished projects; nobody is teaching and nobody is being tested."
-    },
-    {
-     "page": "/join",
-     "section": "What we do",
-     "text": "People work on what they brought, and nobody sets an agenda."
     }
    ],
    "fragmentsFound": [],
@@ -1364,26 +1358,17 @@
    "id": "I34",
    "intent": "nothing is expected of you at a first meeting",
    "owner": "/join",
-   "status": "shipped",
+   "status": "missing",
    "ruling": "D529",
-   "needles": [
-    "nothing is expected of you"
-   ],
+   "note": "Round-11 critique §5 D3 (2026-12-10, operator-routed) deleted the sentence that carried this idea - /join stated no-pressure three times at equal spacing and the critique keeps one ('nobody is teaching and nobody is being tested', I29's value slot) - so the idea has no shipped sentence and the row is status missing, not deleted: ids are never reused, and the drafted text stays where the plan put it (docs/copy-index-plan-2026-11-30.md). Its hollowRuled exemption left design/copy-contract.json in the same commit (an exemption for a defect that is no longer there is itself a defect, round 7's F6).",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/join",
-     "section": "What we do",
-     "text": "Nothing is expected of you."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/join"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -1859,13 +1844,11 @@
      "id": "I63",
      "fragment": "rsvp on:",
      "on": [
-      "/",
       "/dates"
      ]
     }
    ],
    "on": [
-    "/",
     "/dates"
    ],
    "undeclared": []
@@ -2607,6 +2590,38 @@
    ],
    "fragmentsFound": [],
    "on": [
+    "/dates"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I68",
+   "intent": "the date is also posted on the club's platform pages, which are where it is announced, not the rsvp itself",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed)",
+   "note": "Round-11 critique §5 D4 (2026-12-10): 'RSVP on: Meetup group · Facebook group' pointed at group-join pages, not the Dec 19 event; the critique chooses the calendar event as THE rsvp and demotes the platform links to a plain sentence. The sentence rides inside the card's one data-exit-line element on / (the hero's EventCard, whenever the ask points at the date's own page) and on /dates (the row's EventRow, whenever the resolver produced a calendar exit); when there is no own page the resolver's group doors stay the ways in exactly as S217 requires and the sentence does not paint. The anchors keep every byte check:rsvp-page judges them on. The sentence is the row's own sentence: the hero and the rows print the same date and its ways in, and the two surfaces may not word them apart (D273's shared-words rule with the repeat as the point). Carried as a FRAGMENT, not a needle (the I46/I44/I63 precedent): the sentence carries inline <a> elements, which design/copy-reading.mjs splits - the out-of-anchor unit 'The date is also posted on' is five words but no sentence shape, so a needle matches no sentence anywhere and the fragment is what matches the page's normalised text on both pages this row names.",
+   "needles": [],
+   "fragments": [
+    "the date is also posted on"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [
+    {
+     "id": "I68",
+     "fragment": "the date is also posted on",
+     "on": [
+      "/",
+      "/dates"
+     ]
+    }
+   ],
+   "on": [
+    "/",
     "/dates"
    ],
    "undeclared": []

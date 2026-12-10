@@ -600,11 +600,10 @@
       "owner": "/join",
       "status": "shipped",
       "needles": [
-        "people bring textbooks, problem sets, and half-finished projects",
-        "people work on what they brought, and nobody sets an agenda"
+        "people bring textbooks, problem sets, and half-finished projects"
       ],
       "ruling": "D529",
-      "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest."
+      "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested')."
     },
     {
       "id": "I30",
@@ -663,11 +662,10 @@
       "id": "I34",
       "intent": "nothing is expected of you at a first meeting",
       "owner": "/join",
-      "status": "shipped",
-      "needles": [
-        "nothing is expected of you"
-      ],
-      "ruling": "D529"
+      "status": "missing",
+      "needles": [],
+      "ruling": "D529",
+      "note": "Round-11 critique §5 D3 (2026-12-10, operator-routed) deleted the sentence that carried this idea - /join stated no-pressure three times at equal spacing and the critique keeps one ('nobody is teaching and nobody is being tested', I29's value slot) - so the idea has no shipped sentence and the row is status missing, not deleted: ids are never reused, and the drafted text stays where the plan put it (docs/copy-index-plan-2026-11-30.md). Its hollowRuled exemption left design/copy-contract.json in the same commit (an exemption for a defect that is no longer there is itself a defect, round 7's F6)."
     },
     {
       "id": "I35",
@@ -1090,6 +1088,25 @@
       ],
       "ruling": "round-11 critique §4 W8 (2026-12-10, operator-routed)",
       "note": "Round-11 critique §4 (2026-12-10): the rhythm sentence names weekdays; the rendered /dates rows must contain at least one of each named weekday within the next 28 days, OR the page must carry a stated pause. Today the claim names Wednesdays and the list has none (the last study session was 2026-12-09), so the pause paints: Schedule.astro composes it from the formats the missing weekdays actually carry (rhythm.mjs's pauseSentence, over the same rhythmParts the claim's trigger reads) and rides it in the claim's own paragraph, in a span scripts/check-cadence-claim.mjs reads by handle. The sentence is conditional by construction - when a harvest carries the weekday back, the pause leaves the page on its own and the gate stays green - so like I66 it may carry empty evidence on a day its state does not hold. The zero state carries no pause: there the headline already says 'the next date is posted here, and on Meetup', and the pause beside it is the fact twice on one page."
+    },
+    {
+      "id": "I68",
+      "intent": "the date is also posted on the club's platform pages, which are where it is announced, not the rsvp itself",
+      "owner": "/",
+      "status": "shipped",
+      "needles": [],
+      "fragments": [
+        "the date is also posted on"
+      ],
+      "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed)",
+      "note": "Round-11 critique §5 D4 (2026-12-10): 'RSVP on: Meetup group · Facebook group' pointed at group-join pages, not the Dec 19 event; the critique chooses the calendar event as THE rsvp and demotes the platform links to a plain sentence. The sentence rides inside the card's one data-exit-line element on / (the hero's EventCard, whenever the ask points at the date's own page) and on /dates (the row's EventRow, whenever the resolver produced a calendar exit); when there is no own page the resolver's group doors stay the ways in exactly as S217 requires and the sentence does not paint. The anchors keep every byte check:rsvp-page judges them on. The sentence is the row's own sentence: the hero and the rows print the same date and its ways in, and the two surfaces may not word them apart (D273's shared-words rule with the repeat as the point). Carried as a FRAGMENT, not a needle (the I46/I44/I63 precedent): the sentence carries inline <a> elements, which design/copy-reading.mjs splits - the out-of-anchor unit 'The date is also posted on' is five words but no sentence shape, so a needle matches no sentence anywhere and the fragment is what matches the page's normalised text on both pages this row names.",
+      "alsoOn": [
+        {
+          "page": "/dates",
+          "why": "the rows print the same date and its ways in; D4's demotion is one ruling over both surfaces",
+          "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed)"
+        }
+      ]
     }
   ]
 }

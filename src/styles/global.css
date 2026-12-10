@@ -315,6 +315,15 @@ button:focus-visible {
   --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-body: "PT Serif", ui-serif, Georgia, serif;
+  /* Round-11 §5 D1 (critique 2026-12-10): the NUMERAL REGISTER's one home. "The club's identity is
+     numbers" - the face numerals take at display sizes is named here once, so a future numeral face is
+     a one-line change and `check:token-usage` can read its writes. The tabular part is not aspirational:
+     the chrome face carries a real tnum feature - "1111111111" at 40px measures 162.83px proportional
+     against 280px tabular, and `lining-nums tabular-nums` reads the same 280px, @measured 2026-12-10 by
+     the round-11 font probe (.design/tmp-tnum-measure.js, Firefox 160.0, fonts settled, Linux native).
+     PT Serif carries no tnum feature (same width either way) but its digits are tabular by default
+     (design/decisions.json typeFamily), so body prose needs nothing from this token. */
+  --font-numeral: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ---- Round 9 (composition brief 2026-12-09, §3): the hanging-label column. Three axes, nothing
