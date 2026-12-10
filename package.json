@@ -115,6 +115,8 @@
     "check:thread-groups:selftest": "node scripts/check-thread-groups.mjs --selftest",
     "check:word-boundary": "node scripts/check-word-boundary.mjs",
     "check:word-boundary:selftest": "node scripts/check-word-boundary.mjs --selftest",
+    "check:artifact-strings": "node scripts/check-artifact-strings.mjs",
+    "check:artifact-strings:selftest": "node scripts/check-artifact-strings.mjs --selftest",
     "check:nav-constant": "node scripts/check-nav-constant.mjs",
     "check:nav-constant:selftest": "node scripts/check-nav-constant.mjs --selftest",
     "check:component-parity": "node scripts/check-component-parity.mjs",

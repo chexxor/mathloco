@@ -44,7 +44,13 @@
 // dist/client, ADR-0012).
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { servedRoutes, pageFile, renderedRoutes } from '../design/emitted-routes.mjs';
+
+// Round-12 W1 (`check:artifact-strings`) reuses this gate's text-flow primitives (flowText, decode,
+// walkPage) so the block-aware walker has ONE home (AGENTS.md: one home per rule). Exporting them does not
+// change this gate's behaviour; the auto-run at the foot of the file is guarded so an `import` never runs
+// `main()` against the artifact.
 
 const args = process.argv.slice(2);
 const isSelftest = args.includes('--selftest');
@@ -67,9 +73,9 @@ const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // The abbreviated months the build stamp and the date leaves print ("rebuilt on Dec 10, 2026", "Dec / 9 / Wed").
 const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const ALLOWED = new Set([...PROPER, ...WEEKDAYS, ...MONTHS, ...MONTH_ABBR]);
+export const ALLOWED = new Set([...PROPER, ...WEEKDAYS, ...MONTHS, ...MONTH_ABBR]);
 
-const PREPOSITIONS = ['at', 'on', 'in', 'by', 'with', 'from', 'to', 'of', 'for', 'under', 'over', 'about', 'into'];
+export const PREPOSITIONS = ['at', 'on', 'in', 'by', 'with', 'from', 'to', 'of', 'for', 'under', 'over', 'about', 'into'];
 
 /** The letter runs that are UNITS or ORDINALS, not welded words (round-11 critique §3 names ms, px, GB; the
  *  ordinals are the same class — "2nd" reads as one word to a visitor and to this gate, and must stay green).
@@ -86,7 +92,7 @@ const RULES = [
 /** Is this digit-unit-join match a unit rather than a weld? The letter run after the digit must END at a
  *  non-letter (so "5px-wide"'s "px" counts but a run continuing into more letters does not) and the run
  *  itself must be in UNIT_SUFFIXES. */
-const isUnitSuffix = (text, index) => {
+export const isUnitSuffix = (text, index) => {
   let j = index + 1;
   while (j < text.length && /[A-Za-z]/.test(text[j])) j++;
   const run = text.slice(index + 1, j);
@@ -110,7 +116,7 @@ const TAG_RE = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"])*)(\s*\/?
 
 /** One element's slice read as a text flow: markup stripped, EXCEPT that every non-inline boundary becomes a
  *  space — the string an inline rendering concatenates, minus the joins a browser never shows. */
-function flowText(slice) {
+export function flowText(slice) {
   let out = '';
   let i = 0;
   while (i < slice.length) {
@@ -136,7 +142,7 @@ function flowText(slice) {
 
 /** Decode the entities that can paint a letter or an arrow into text, so a rule reads the character a visitor
  *  sees rather than the escape the file carries. Only the shapes this site emits. */
-const decode = (s) => s
+export const decode = (s) => s
   .replace(/&#([xX][0-9a-fA-F]+);/g, (_, n) => String.fromCodePoint(Number(`0${n}`)))
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
   .replace(/&rarr;/g, '→').replace(/&larr;/g, '←')
@@ -146,7 +152,7 @@ const decode = (s) => s
 /** Walk the served bytes. Each element gets its tag, attrs, start, end, own text (direct text nodes only,
  *  ' ' at every skipped-region boundary so a comment can neither glue two words nor hide a join) and parent.
  *  Raw-text and comment content is skipped — nothing outside painted text can raise a finding. */
-function walkPage(html) {
+export function walkPage(html) {
   const els = [];
   const stack = [];
   const top = () => (stack.length ? els[stack[stack.length - 1]] : null);
@@ -370,5 +376,8 @@ function selftest() {
   return 0;
 }
 
-const code = isSelftest ? selftest() : main();
-process.exit(code);
+// Run only when invoked directly, never when imported (round-12 W1 imports the primitives above).
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const code = isSelftest ? selftest() : main();
+  process.exit(code);
+}

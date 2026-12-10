@@ -261,7 +261,11 @@ const heading = filled(item.title) ? item.title : '';
         grid's full width now that it sits beside the rail and the `<dl>`, not inside the copy column. */}
     {exits.length > 0 && (
       <div data-exit-line class="lg:col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span class="text-label text-ink-3">RSVP on:</span>
+        {/* Round-12 §1 (critique 2026-12-10): the "RSVP on:" label is gone. It welded to the calendar exit
+            in the text stream ("RSVP on:See this date…" — §8's acceptance greps it to 0), and the exit it
+            introduced does not need it: the calendar link's own words ("See this date on the club calendar")
+            say what the click is for. The first exit keeps the band accent it had as `i === 0` (D89); D139's
+            quiet-label weight is unchanged on every exit. I63 in the copy index moved with this markup. */}
         {/* Round 9 §4: on the BAND variant the first exit is the band's one accent-on-ink control (D89). It
             stays a quiet label by D139's rule — no `data-control`, which `check:rsvp-page` fails on a
             sign-up link — and the accent is the colour, not the weight. On the paper variant every exit keeps
@@ -276,15 +280,17 @@ const heading = filled(item.title) ? item.title : '';
             The anchors keep every byte `check:rsvp-page` judges them on (href, platform, date stamp, label,
             mark, sr-only tail) and stay inside the card's ONE `data-exit-line` element (`check:primary-action`
             reads the ways in off that element, MS76 F12/S186); `w-full` puts the sentence on its own line
-            inside it. The sentence is copy the index owns: intent I68, fragment "the date is also posted on",
-            and the section-scope row for it rides in the same commit. The tail names the ask
-            (`check:cta-context`'s block-names-no-ask, S090/D467) and is count-safe for the single-platform
-            state. The guard is a ternary, not `{sentenceForm && ...}`: the const reads a `.length` in its own
+            inside it. The sentence is copy the index owns: intent I68, fragment "the date is also
+            announced on" (the verb moved from "posted" in round-12 §1 — with the "RSVP on:" label gone,
+            the sentence carries the ask word itself, S195/D590), and the section-scope row for it rides
+            in the same commit. "Announced" is the ask `check:cta-context`'s block-names-no-ask (S090/D467)
+            reads for meetup-group; the tail "follow the club's dates" names the ask for facebook-group,
+            and both are count-safe for the single-platform state. The guard is a ternary, not `{sentenceForm && ...}`: the const reads a `.length` in its own
             right-hand side, and `check:falsy-render` (S216/D612) refuses a name whose binding it can only read
             as a number - the ternary says what the guard is without the guess. */}
         {sentenceForm ? (
           <p class="w-full mt-1 text-body leading-prose text-ink-2 font-body">
-            The date is also posted on{' '}
+            The date is also announced on{' '}
             {demoted.map((e, i) => (
               <>
                 {i > 0 && <>{i === demoted.length - 1 ? ' and ' : ', '}</>}

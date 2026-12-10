@@ -30,9 +30,9 @@
   "bodySentences": 43,
   "claimed": 43,
   "intents": 67,
-  "shipped": 59,
+  "shipped": 58,
   "drafted": 0,
-  "missing": 8,
+  "missing": 9,
   "duplicateIntentIds": 11,
   "sentencesOnWrongPage": 0,
   "labelLines": 12,
@@ -1828,29 +1828,17 @@
    "id": "I63",
    "intent": "a card's ways in are the platform's own name, under the line that says what the click is for",
    "owner": "/dates",
-   "status": "shipped",
-   "ruling": "S195",
-   "note": "MS79 (S195, D590): the visible label is the platform's name and the verb belongs to the line that introduces it. The enrolment word the label gives up ('group', 'server') rides in the accessible name from `CALL_TO_ACTION`'s own `noun` field, read by `enrolmentNoun()` in `src/lib/links.mjs`, so `check:cta-context`'s `block-hides-what-it-asks` rule (S090, D467) still has the word it exists to find. Declared before the markup, in S141's index-first order; a row whose fragment the artifact stops painting trips `label-declaration-stale`/`intent-unsupported`, so this row has to move with any re-wording of the exit line.",
-   "fragments": [
-    "rsvp on:"
-   ],
+   "status": "missing",
+   "ruling": "round-12 critique §1/§8 (2026-12-10, operator-routed)",
+   "note": "Round-12 critique §1/§8 (2026-12-10, operator-routed): the exit-line label 'RSVP on:' is deleted, and this row parks with it. The label welded to the calendar exit it introduced in the text stream — `<span>RSVP on:</span><a>See this date…` carries no whitespace between the two tags, so a copy-paste, a screen reader and a curl concatenation all read 'RSVP on:See this date' — and §8's acceptance greps the literal to 0 on /dates. The calendar link's own words ('See this date on the club calendar') already say what the click is for, so the label introduced a fact the link already carries. The id is kept, never reused. History: MS79 (S195, D590) shipped the label over the platform-name exits; W1 check:artifact-strings (round-12 §6) now guards the colon-weld defect class across every artifact class. The deleted label is quoted here so a letter can ask it back verbatim.",
+   "fragments": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
-   "fragmentsFound": [
-    {
-     "id": "I63",
-     "fragment": "rsvp on:",
-     "on": [
-      "/dates"
-     ]
-    }
-   ],
-   "on": [
-    "/dates"
-   ],
+   "fragmentsFound": [],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2596,14 +2584,14 @@
   },
   {
    "id": "I68",
-   "intent": "the date is also posted on the club's platform pages, which are where it is announced, not the rsvp itself",
+   "intent": "the date is also announced on the club's platform pages, which are where the rsvp lives, not the rsvp itself",
    "owner": "/",
    "status": "shipped",
-   "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed)",
-   "note": "Round-11 critique §5 D4 (2026-12-10): 'RSVP on: Meetup group · Facebook group' pointed at group-join pages, not the Dec 19 event; the critique chooses the calendar event as THE rsvp and demotes the platform links to a plain sentence. The sentence rides inside the card's one data-exit-line element on / (the hero's EventCard, whenever the ask points at the date's own page) and on /dates (the row's EventRow, whenever the resolver produced a calendar exit); when there is no own page the resolver's group doors stay the ways in exactly as S217 requires and the sentence does not paint. The anchors keep every byte check:rsvp-page judges them on. The sentence is the row's own sentence: the hero and the rows print the same date and its ways in, and the two surfaces may not word them apart (D273's shared-words rule with the repeat as the point). Carried as a FRAGMENT, not a needle (the I46/I44/I63 precedent): the sentence carries inline <a> elements, which design/copy-reading.mjs splits - the out-of-anchor unit 'The date is also posted on' is five words but no sentence shape, so a needle matches no sentence anywhere and the fragment is what matches the page's normalised text on both pages this row names.",
+   "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed); verb moved round-12 §1 (2026-12-10, operator-routed)",
+   "note": "Round-11 critique §5 D4 (2026-12-10): 'RSVP on: Meetup group · Facebook group' pointed at group-join pages, not the Dec 19 event; the critique chooses the calendar event as THE rsvp and demotes the platform links to a plain sentence. The sentence rides inside the card's one data-exit-line element on / (the hero's EventCard, whenever the ask points at the date's own page) and on /dates (the row's EventRow, whenever the resolver produced a calendar exit); when there is no own page the resolver's group doors stay the ways in exactly as S217 requires and the sentence does not paint. The anchors keep every byte check:rsvp-page judges them on. The sentence is the row's own sentence: the hero and the rows print the same date and its ways in, and the two surfaces may not word them apart (D273's shared-words rule with the repeat as the point). Carried as a FRAGMENT, not a needle (the I46/I44/I63 precedent): the sentence carries inline <a> elements, which design/copy-reading.mjs splits - the out-of-anchor unit 'The date is also posted on' is five words but no sentence shape, so a needle matches no sentence anywhere and the fragment is what matches the page's normalised text on both pages this row names. Round-12 §1 (critique 2026-12-10, operator-routed): the verb moved from 'posted' to 'announced' because the 'RSVP on:' label that carried the ask word was deleted from the exit lines (I63) - S195/D590 rules the ask word lives in the line, not the label, so with the label gone the sentence must carry it, and 'announced' is already in CALL_TO_ACTION['meetup-group'].asks and in the registry's own 'where' ('the club's standing group on Meetup, where its dates are announced'); the tail 'follow the club's dates' stays the ask word for facebook-group. check:cta-context's block-names-no-ask is the gate that names this.",
    "needles": [],
    "fragments": [
-    "the date is also posted on"
+    "the date is also announced on"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -2613,7 +2601,7 @@
    "fragmentsFound": [
     {
      "id": "I68",
-     "fragment": "the date is also posted on",
+     "fragment": "the date is also announced on",
      "on": [
       "/",
       "/dates"
