@@ -143,9 +143,16 @@ not `npm ci && npm run verify`.
 **Validated in a clean clone** (the closest local stand-in for the build container): `git clone` of this
 branch to `/tmp/buildsim` — no `.dev.vars`, no `.drizzle.env`, no `.wrangler/`, no `dist/` — then `npm ci`
 (exit 0, Node 22.23.4 selected from `.nvmrc`) and `npm run verify`: exit **0** in **50.9 s cold** (32.3 s
-warm), 21 deploy checks green, 1.08 GB peak RSS. It works credential-free because `check:cache` substitutes
+warm), 21 deploy checks green, 1.08 GB peak RSS — **a pre-round-10 reading of a 21-step set; the set has
+grown since, and the current measurement is below**. It works credential-free because `check:cache` substitutes
 fake credentials when `.dev.vars` is missing and `db:check` opens no database. Expect the container to add
 install time; budget roughly 2–4 minutes per build, which is ~1/500th of the monthly allowance.
+
+**Re-validated in a clean clone at the D633 fix tip (measured 2026-12-10):** fresh clone, no `dist/`,
+`npm ci` (exit 0) and `npm run verify` on **node 22.23.4** (the image's pin, via `.nvmrc`): exit **0** in
+**126.3 s wall**, **164 ok / 0 failed / 0 skipped**. The same sim **before** the fix read **162 / 2**, with
+the two hook errors verbatim — the sim is a faithful stand-in for the container, which is what makes it
+the right place to catch this class before a push does.
 
 **The build image has no Firefox (measured 2026-12-10).** That clean-clone validation predates
 `render:shots`; the first hook build to carry it — `staging` at `ae6dfd1`, 2026-12-10T07:43Z — failed
@@ -157,6 +164,17 @@ the build. The pixel loop and the four-opened-PNGs act remain rig-side, where th
 audience. The `harness exit ?` in that failed build's log was a reporting defect in `render-shots.mjs`'s
 own note (exec-sync errors carry `.status`/`.signal`, not `.code`); fixed in the same commit, so the
 next failure names its exit code.
+
+**A selftest that reads build artifacts fails every clean build unless its runner entry declares
+`needs: ['build']` (measured 2026-12-10).** The hook build of 2026-12-10T21:23:45Z — the first push
+carrying the round-11 merge — failed 2 of 164: `check:zero-state:selftest` and
+`check:cadence-claim:selftest`, both scheduled at 21:25:38 while the `build` step finished at 21:25:50.
+Runner entries with no `needs` run as early as the pool allows (jobs=4); these two re-render against
+`dist/` and carried no declaration — their gates do, and both gates were green on the same image. The
+rig never caught it because `dist/` exists there from the prior run. Fix: `needs: ['build']` on both
+entries (**D633**). The audit that closes the class: when a gate lands, check the entry's `needs`
+against what its script reads — the rig hides the omission until a clean build exposes it, and the
+clean-clone sim above is where to catch it first.
 
 **Blocker found:** connecting the repo is not possible with the current credential.
 `GET /accounts/1cc19cf380e05566a3bfbfb2e7dcbb94/builds/workers/minneapolis-math-book-club/triggers` →
