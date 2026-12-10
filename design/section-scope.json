@@ -660,7 +660,7 @@
       "subject": "the ways in",
       "rows": [
         {
-          "needle": "three ways in: come to a meeting, read the chat, or follow the club's feeds",
+          "needle": "Come to a meeting, read the chat, or follow the club's feeds.",
           "about": "the ways in",
           "source": "pages/join.astro lede"
         },
@@ -735,11 +735,6 @@
           "needle": "people bring textbooks, problem sets, and half-finished projects",
           "about": "how a meeting works",
           "source": "src/content.json studyShape"
-        },
-        {
-          "needle": "the dates page names the next one",
-          "about": "how a meeting works",
-          "source": "pages/join.astro"
         },
         {
           "needle": "walk in, find a table, buy a coffee if you want one",

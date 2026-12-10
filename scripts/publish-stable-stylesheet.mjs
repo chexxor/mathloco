@@ -10,7 +10,7 @@
 // stable path so a reviewer can read the tokens"). This script publishes that copy: every build writes
 // `dist/client/styles/tokens.css` — the built stylesheet's bytes, derived, never hand-edited.
 //
-// WHY NOT `/_astro/global.css`. `src/_headers` declares `/_astro/*` as
+// WHY NOT `/_astro/global.css`. The artifact's `dist/client/_headers` declares `/_astro/*` as
 // `Cache-Control: public, max-age=31536000, immutable` — a stable path under that rule would be cached
 // immutable for a year and every token change would be invisible to anyone who fetched it once (the exact
 // D245 class: an artifact nobody can see). `styles/` sits outside the rule, so the copy answers with the
@@ -50,7 +50,7 @@ function main() {
   }
   const banner = `/* DERIVED COPY — regenerated on every build by scripts/publish-stable-stylesheet.mjs. Do not edit: the\n` +
     `   home of the tokens is src/styles/global.css (@theme), and the cache-invariant original is\n` +
-    `   /_astro/${bundles[0]} (immutable per src/_headers). This copy exists so a reviewer can fetch the\n` +
+    `   /_astro/${bundles[0]} (immutable per the artifact's dist/client/_headers). This copy exists so a reviewer can fetch the\n` +
     `   stylesheet at a stable path — /styles/tokens.css — and read the tokens (round 10 §4 finding). */\n`;
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(OUT, Buffer.concat([Buffer.from(banner), bytes]));
