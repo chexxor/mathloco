@@ -59,6 +59,8 @@
     "check:handoff:selftest": "node scripts/check-handoff.mjs --selftest",
     "check:feed-truth": "node scripts/check-feed-truth.mjs",
     "check:feed-truth:selftest": "node scripts/check-feed-truth.mjs --selftest",
+    "check:harvest-stamp": "node scripts/check-harvest-stamp.mjs",
+    "check:harvest-stamp:selftest": "node scripts/check-harvest-stamp.mjs --selftest",
     "check:zero-state": "node scripts/check-zero-state.mjs",
     "check:zero-state:selftest": "node scripts/check-zero-state.mjs --selftest",
     "check:cadence-claim": "node scripts/check-cadence-claim.mjs",

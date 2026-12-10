@@ -191,6 +191,20 @@ const DEPLOY = [
   // a synthetic feed, so it needs the artifact too but no browser.
   { name: 'check:feed-truth', desc: 'the published feed held to the round-11 §1.5 re-spec from the subscriber\u2019s side: no STATUS:CANCELLED VEVENT, every DTSTAMP within 24h of the build, X-WR-CALDESC carrying no digit, the set of DTSTARTs equal to the dates /dates renders, and no VEVENT before the build date (W7, round-11 §4)', needs: ['render:snapshot'] },
   { name: 'check:feed-truth:selftest', desc: 'the feed-truth gate can still fail (7 cases @measured 2026-12-10 by `node scripts/check-feed-truth.mjs --selftest` (7 cases, 0 wrong): 5 plantings — a cancelled row in the feed, a stamp older than a day, a date range in X-WR-CALDESC, a VEVENT before the build date, the feed and the page disagreeing about the window — plus 2 clean controls, the zero-state feed and the shipped artifact)' },
+  // Round-12 §6 W4 (`check:harvest-stamp`): D631's harvest-stamp rule, enforced from the file side — the
+  // build stamps the file it made, and no harvest stamp rides into it (D634's answer to round-12 §2(i)).
+  // W7(b) holds every DTSTAMP to within 24h of the build, which catches a harvest stamp only while the
+  // harvest is old; this gate closes the fresh-harvest gap: a VEVENT stamping itself with the snapshot's
+  // `source.fetchedAt` fails by name even when that stamp is new. It reads `dist/client/events.ics` and
+  // the committed `data/events.json`, so it needs `build` like `check:ics`; the selftest plants in memory
+  // over the shipped bytes or a synthetic feed, deriving its stamps from the snapshot so the planting
+  // moves with the harvest. **Round-12 W3 (`check:tombstone`) is deliberately NOT built hollow**: its
+  // claim (vanished rows need STATUS:CANCELLED tombstones) is superseded for the window feed by D631 +
+  // D634 — W7(a)/(e) hold the opposite, the feed has never shipped to a live surface (production
+  // `/events.ics` 404 on both hosts @measured 2026-12-10 by probe:live), and D72 holds at the data
+  // layer. The supersession's evidence is D634.
+  { name: 'check:harvest-stamp', desc: 'the harvest stamp never rides into the published file — no VEVENT DTSTAMP in dist/client/events.ics equals any harvest stamp the snapshot carries (the file-level source.fetchedAt or any row\u2019s own), which is D631\u2019s rule enforced where W7(b)\u2019s 24h window cannot reach: a fresh harvest (round-12 §6 W4, D634) — 1 VEVENT, 1 harvest stamp, 0 findings @measured 2026-12-10 by `node scripts/check-harvest-stamp.mjs`', needs: ['build'] },
+  { name: 'check:harvest-stamp:selftest', desc: 'the harvest-stamp gate can still fail (7 cases @measured 2026-12-10 by `node scripts/check-harvest-stamp.mjs --selftest` (7 cases, 0 wrong): 3 plantings — a VEVENT stamped with the snapshot\u2019s file-level harvest stamp, a row-level harvest stamp riding in, and one harvest-stamped row among a clean feed with the planted UID named — plus 4 controls: the shipped artifact, the zero-row feed, a build-stamped synthetic feed whose stamp is derived so a refreshed harvest cannot turn the control into a planting, and the harvest list reading both the file-level and the row-level stamps)' },
   // W6 (round-11 critique §4): the zero state at frozen clocks. It renders `/` and `/dates` through
   // render-snapshot at five instants derived from the snapshot (t-1d, t-0h, t+1m, t+1d, zero-upcoming) and
   // reads the prerendered routes at their build stamp, the ADR-0012 doctrine. It needs `build` for the
