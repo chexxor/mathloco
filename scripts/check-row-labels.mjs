@@ -21,6 +21,11 @@
  * already decides when two snapshot rows are one meeting, D318) rather than from the page it audits
  * (D238's rule: a gate that reads the page's own claim about itself proves nothing).
  *
+ * Round 10 (S223/D627) moved the row's label element: the format word is a micro-caps `<p>` above the stamp
+ * numeral, no longer an `<h2>` in the copy lane. The gate reads the `data-row-label` handle wherever the row
+ * paints it (D173), so the rule is unchanged and the heading-only regex that could no longer fire on the
+ * ruled shape is widened in the same round; its plantings are re-keyed to read the handle, not the tag.
+ *
  * What it fails on, each named with the fix:
  *   FAIL group-heads-reappeared  a `[data-series-groups]`/`[data-series-group]`/`[data-series-heading]`/
  *                                `[data-series-count]` handle is painted again - MS76 removed the grouping, so
@@ -75,16 +80,23 @@ const paintedCards = (html) =>
   [...html.matchAll(/<(li|div)\b[^>]*data-surface="(row|next-meeting)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/g)]
     .map((m) => {
       const sub = subtree(html, m.index, m[1]);
-      // The heading and the words inside it, in one match: a handle that disagrees with the text the reader
+      // The label and the words inside it, in one match: a handle that disagrees with the text the reader
       // sees is the defect, so both halves have to come off the same bytes (D173).
-      const head = /<h\d\b[^>]*data-row-label="([^"]*)"[^>]*>([\s\S]*?)<\/h\d>/.exec(sub);
+      // Round 10 (S223/D627): the row's label element is a micro-caps `<p>` above the stamp numeral, no
+      // longer an `<h2>` in the copy lane. The gate reads the HANDLE the row paints, whichever element
+      // carries it (D173) — a gate pinned to `<h\d` stops testing the day the element changes, the D268
+      // trap. The backreference keeps the close tag the tag the label opened with; `anyHead` stays
+      // heading-only on purpose: a handle-less `<p>` is a venue line or an address, not a lost heading.
+      const head = /<(p|h\d)\b[^>]*data-row-label="([^"]*)"[^>]*>([\s\S]*?)<\/\1>/.exec(sub);
       const anyHead = /<h\d\b[^>]*>([\s\S]*?)<\/h\d>/.exec(sub);
       return {
         surface: m[2],
         date: m[3],
         tag: m[1],
-        label: head ? head[1] : null,
-        headingText: head ? head[2].replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").trim() : null,
+        // group 1 is the element's tag (the widened regex captures it to backreference the close tag);
+        // the handle is group 2 and the painted words group 3.
+        label: head ? head[2] : null,
+        headingText: head ? head[3].replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").trim() : null,
         headlessHeading: !head && anyHead ? anyHead[1].replace(/<[^>]+>/g, '').trim() : null,
         block: sub,
       };
@@ -182,9 +194,10 @@ function plant(name, mutator, route = '/dates') {
   return verdict(readFileSync(file, 'utf8'), route, expectedLabels()).map((f) => f.rule);
 }
 
-/** Find a row's h2 in the built page without hardcoding a date (D265). */
-const firstRowHeading = (h) => {
-  const m = /<li\b[^>]*data-surface="row"[\s\S]*?<h\d\b[^>]*data-row-label="([^"]*)"/.exec(h);
+/** Find a row's label in the built page without hardcoding a date or the label's element (D265). Round 10
+ *  (S223/D627) moved the row's label to a `<p>` above the stamp; the planting reads the handle, not the tag. */
+const firstRowLabel = (h) => {
+  const m = /<li\b[^>]*data-surface="row"[\s\S]*?<(?:p|h\d)\b[^>]*data-row-label="([^"]*)"/.exec(h);
   if (!m) throw new Error('planting needs a row with a data-row-label; the window prints none - re-derive this planting from the built page (D265)');
   return m[1];
 };
@@ -195,10 +208,16 @@ const CASES = [
   // The second control: the home page paints the hero card, so the hero half of the rule needs its own clean
   // case - a gate whose only control is the page it does not audit is a gate that never looks (D265).
   ['control-hero-page', null, '/'],
-  // 1. the row's own label deleted: MS53's emptied heading, back.
-  ['row-label-missing', (h) => h.replace(/<h\d\b[^>]*data-row-label="[^"]*">[^<]*<\/h\d>/, '')],
-  // 2. a label the site does not own.
-  ['row-label-unmapped', (h) => h.replace(`data-row-label="${firstRowHeading(h)}">`, 'data-row-label="Book club">').replace(/data-row-label="Book club">Book club<\/h\d>/, 'data-row-label="Book club">Book club</h2>')],
+  // 1. the row's own label deleted: MS53's emptied heading, back. The regex reads the element the row
+  //    paints — `<p>` since round 10 (S223/D627), `<h\d` before it — and the first data-row-label on
+  //    /dates is the row's, because the hero is not on this page.
+  ['row-label-missing', (h) => h.replace(/<(p|h\d)\b[^>]*data-row-label="[^"]*"[^>]*>[^<]*<\/\1>/, '')],
+  // 2. a label the site does not own. The replacement is the handle-and-words pair as a string, so it is
+  //    tag-agnostic (D265: a planting keyed to a literal the build stops printing passes forever).
+  ['row-label-unmapped', (h) => {
+    const label = firstRowLabel(h);
+    return h.replace(`data-row-label="${label}">${label}<`, 'data-row-label="Book club">Book club<');
+  }],
   // 3. the label taken from the wrong row: two rows of the same page swapped, every count still honest.
   ['row-label-disagrees', (h) => {
     const labels = [...h.matchAll(/data-row-label="([^"]*)"/g)].map((m) => m[1]);
@@ -207,8 +226,15 @@ const CASES = [
     if (a === b) throw new Error('planting row-label-disagrees found two identical labels - the window holds one format word, so swapping it proves nothing (D265)');
     return h.replace(`data-row-label="${a}">${a}<`, `data-row-label="${b}">${a}<`);
   }],
-  // 4. the handle and the painted words disagree.
-  ['row-label-not-painted', (h) => h.replace(/data-row-label="([^"]*)">[^<]*<\/h\d>/, 'data-row-label="Study session">Social</h2>')],
+  // 4. the handle and the painted words disagree. The words become a DIFFERENT vocabulary word read off
+  //    the resolver's list, not a literal: a planting keyed to "Study session"/"Social" passes forever the
+  //    day the window's first row changes (D265).
+  ['row-label-not-painted', (h) => {
+    const label = firstRowLabel(h);
+    const other = publishedSeriesNames().find((n) => n !== label);
+    if (!other) throw new Error('planting row-label-not-painted needs two vocabulary words to disagree with; this build owns one');
+    return h.replace(`data-row-label="${label}">${label}<`, `data-row-label="${label}">${other}<`);
+  }],
   // 5. the grouping MS76 removed comes back: one series heading planted above the first row.
   ['group-heads-reappeared', (h) => {
     const m = /<ul class="space-y-4 mt-2"[^>]*data-row-list>/.exec(h);
