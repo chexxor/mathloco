@@ -328,7 +328,17 @@ const rhythmClaim = value(content.rhythmClaim);
 const WEEKDAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const namedDays = WEEKDAY_NAMES.filter((d) => new RegExp(`\\b${d}s?\\b`, 'i').test(rhythmClaim ?? ''));
 const reach28 = addDays(todayIn(), 28);
-const shownDays = new Set(items.filter((e) => dateOf(e) && dateOf(e) <= reach28).map((e) => weekdayLong(dateOf(e))).filter(Boolean));
+// One `dateOf` call per row, narrowed once: `dateOf` answers `string | null`, and a type checker cannot narrow
+// the same call written twice, so the reach filter reads the dates the map already produced (the round-11 W8
+// line, corrected in the commit that makes the set green: astro check's ts(2531) "Object is possibly 'null'"
+// landed on the second `dateOf(e)` of the pair @measured 2026-12-10).
+const shownDays = new Set(
+  items
+    .map((e) => dateOf(e))
+    .filter((d): d is string => d !== null && d <= reach28)
+    .map((d) => weekdayLong(d))
+    .filter(Boolean)
+);
 const missingDays = namedDays.filter((d) => !shownDays.has(d));
 // The formats the missing weekdays carry are read off the WHOLE snapshot, not the upcoming window: `all`
 // is future-only, and the Wednesday rows that make a Wednesday a study session are past rows (the last one
@@ -451,7 +461,7 @@ const lede = compact
               and the generated sentence's emptiness is still the trigger: with no rows showing the gap there
               is no lede, and the empty state answers through CalendarAnswer as before (D340/D514). */}
           {rhythm && rhythmClaim && (
-            <p class="mt-4 text-lede leading-prose text-ink-2 font-body">{rhythmClaim}{pause && (
+            <p class="mt-4 text-lede leading-prose text-ink-2 font-body">{rhythmClaim}{pause !== null && (
               <>{' '}<span data-surface="cadence-pause">{pause}</span></>
             )}</p>
           )}
