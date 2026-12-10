@@ -210,7 +210,13 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
         comma after the relative word is deliberate: the label-floor needle in design/copy-index/intents.json
         I56 reads "<weekday>, <month> <n> at", and a parenthetical would break the line the floor is required
         to claim (D541). */}
-    <dt class="kicker">When</dt>
+    {/* Round-11 §0/§3 (critique 2026-12-10): the dt/dd separator is an explicit text node, not source
+        whitespace — Astro strips a source newline between the two, and the round-10 defect class ("CostFree",
+        2026-12-09 §1a) is a weld in the DOM TEXT, so the separator has to be in the bytes. A whitespace-only
+        text node between grid items generates no grid item, so the layout is untouched (the How-it-works rows
+        in Schedule.astro carry the same pattern, and the round-11 probe measured both lanes as separated
+        columns at 1240 with the break in place). */}
+    <dt class="kicker">When</dt>{'\n'}
     <dd class="tabular-nums lining-nums">
       <div data-head>
         {/* MS77 (S193, D588): the relative word sits in front of the hour, once. It is painted in the visible
@@ -236,7 +242,7 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
         the name styled differently from its address, on its own line). `data-copy-prose` is the handle
         `check:card-parity`'s PROSE regex reads to prove the venue handle is printed (D173) — it holds no
         nested div, so the gate's non-greedy match reads the whole lane. */}
-    <dt class="kicker">Where</dt>
+    <dt class="kicker">Where</dt>{'\n'}
     <dd>
       <div data-copy-prose class="max-w-measure">
         {/* `data-venue-name` / `data-venue-address` are handles, not decoration (D173): `check:card-parity`
