@@ -297,7 +297,17 @@ const PLANTINGS = [
   ['a second ink mass on paper - a bg-ink block outside the band', (p) => p.map((x) => x.route !== '/chat' ? x : { ...x, html: x.html.replace('</main>', '<div class="bg-ink px-6 py-8">a poster</div></main>') })],
   ['a band with no venue handle', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/ data-venue-(?:name|key)="[^"]*"/g, '') })],
   ['a band with no accent-on-ink control', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/text-accent-on-ink|decoration-accent-on-ink/g, 'text-ink-3') })],
-  ['the band handle disagreeing with the band\'s painted date', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/data-date="\d{4}-\d{2}-\d{2}"/, 'data-date="2026-12-19"') })],
+  ['the band handle disagreeing with the band\'s painted date', (p) => p.map((x) => {
+    if (x.route !== '/join') return x;
+    // The "other" date is derived from the band's OWN painted <time>, never typed: a typed date is a clock
+    // reading, and this selftest crossed the 2026-12-09 8pm meeting-end boundary mid-session, where the
+    // typed 2026-12-19 became the painted date and the planting measured nothing @caught 2026-12-10.
+    const painted = /<time[^>]*datetime="(\d{4}-\d{2}-\d{2})/.exec(x.html)?.[1];
+    if (!painted) return x;
+    const other = new Date(`${painted}T12:00:00Z`);
+    other.setUTCDate(other.getUTCDate() + 7);
+    return { ...x, html: x.html.replace(/data-date="\d{4}-\d{2}-\d{2}"/, `data-date="${other.toISOString().slice(0, 10)}"`) };
+  })],
   ['an unruled route carrying a band - the list spreading without a ruling', (p) => p.map((x) => x.route !== '/past' ? x : { ...x, html: x.html.replace('</main>', '<div class="tonal-band px-6 py-6">an unruled band</div></main>') })],
 ];
 

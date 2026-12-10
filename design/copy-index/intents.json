@@ -863,6 +863,16 @@
           "page": "/",
           "why": "the hero card and every /dates row are the same EventCard component (check:card-parity), so the venue line cannot be edited on one surface alone",
           "ruling": "D515"
+        },
+        {
+          "page": "/chat",
+          "why": "round 10 D2 (S222/D622) made Meeting.astro the one module on /chat and /join; its date line carries the venue address exactly as the hero card and the /dates rows do, and check:component-parity reads the same handle on both",
+          "ruling": "S222/D622"
+        },
+        {
+          "page": "/join",
+          "why": "as /chat: Meeting.astro is the ruled band on both routes (round 10 D2), so the venue line ships there by the same ruling that made the module one",
+          "ruling": "S222/D622"
         }
       ],
       "note": "Carried as fragments: a venue line is not a sentence, and the fragment filter (design/copy-reading.mjs) would otherwise leave it invisible to the index. The venue NAME alone is deliberately not a fragment: MS64 printed a finished date's venue on /past, and a bare-name fragment matched it, so the index claimed a past meeting's place as this row's intent @measured 2026-12-02 by `npm run check:copy-index` (1 finding: page-carries-unowned-intent, I46 on /past). The pair the card prints is the intent; a name on a different date is a different fact (I49)."

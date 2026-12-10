@@ -33,7 +33,7 @@
   "shipped": 57,
   "drafted": 0,
   "missing": 7,
-  "duplicateIntentIds": 10,
+  "duplicateIntentIds": 11,
   "sentencesOnWrongPage": 0,
   "labelLines": 15,
   "labelLinesUnclaimed": 0,
@@ -96,13 +96,13 @@
      {
       "surface": "next-meeting",
       "kind": "leaf",
-      "text": "Dec 9 Wed",
+      "text": "Dec 19 Sat",
       "claimed": true
      },
      {
       "surface": "next-meeting",
       "kind": "time",
-      "text": "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+      "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central",
       "claimed": true
      },
      {
@@ -114,7 +114,7 @@
      {
       "surface": "row",
       "kind": "time",
-      "text": "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+      "text": "Earlier today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
       "claimed": true
      },
      {
@@ -148,13 +148,13 @@
      {
       "surface": "next-meeting",
       "kind": "name",
-      "text": "Kowalski's Market venue location on a map, opens in a new tab",
+      "text": "Angel Food Bakery venue location on a map, opens in a new tab",
       "claimed": true
      },
      {
       "surface": "next-meeting",
       "kind": "address",
-      "text": "5327 Lyndale Avenue South, Minneapolis",
+      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
       "claimed": true
      },
      {
@@ -223,37 +223,37 @@
     "surface": "next-meeting",
     "family": "date",
     "kind": "leaf",
-    "text": "Dec 9 Wed",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
+    "text": "Dec 19 Sat",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "date",
     "kind": "time",
-    "text": "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market",
-    "timeIso": "2026-12-09"
+    "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery",
+    "timeIso": "2026-12-19"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "venue",
     "kind": "name",
-    "text": "Kowalski's Market venue location on a map, opens in a new tab",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
+    "text": "Angel Food Bakery venue location on a map, opens in a new tab",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "venue",
     "kind": "address",
-    "text": "5327 Lyndale Avenue South, Minneapolis",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
+    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/dates",
@@ -269,7 +269,7 @@
     "surface": "row",
     "family": "date",
     "kind": "time",
-    "text": "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
+    "text": "Earlier today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central",
     "date": "2026-12-09",
     "venueKey": "Kowalski's Market",
     "timeIso": "2026-12-09"
@@ -1512,13 +1512,13 @@
      "family": "date",
      "surface": "next-meeting",
      "kind": "leaf",
-     "text": "Dec 9 Wed"
+     "text": "Dec 19 Sat"
     },
     {
      "family": "date",
      "surface": "next-meeting",
      "kind": "time",
-     "text": "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
+     "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central"
     },
     {
      "family": "date",
@@ -1530,7 +1530,7 @@
      "family": "date",
      "surface": "row",
      "kind": "time",
-     "text": "Today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
+     "text": "Earlier today, Wednesday, Dec 9 at 6:00 pm – 8:00 pm Central"
     },
     {
      "family": "date",
@@ -1568,13 +1568,13 @@
      "family": "venue",
      "surface": "next-meeting",
      "kind": "name",
-     "text": "Kowalski's Market venue location on a map, opens in a new tab"
+     "text": "Angel Food Bakery venue location on a map, opens in a new tab"
     },
     {
      "family": "venue",
      "surface": "next-meeting",
      "kind": "address",
-     "text": "5327 Lyndale Avenue South, Minneapolis"
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
     },
     {
      "family": "venue",
@@ -2022,17 +2022,26 @@
     {
      "id": "I46",
      "fragment": "angel food bakery 8100 minnetonka boulevard",
-     "on": []
+     "on": [
+      "/chat",
+      "/join"
+     ]
     },
     {
      "id": "I46",
      "fragment": "8100 minnetonka boulevard, saint louis park",
      "on": [
-      "/dates"
+      "/",
+      "/chat",
+      "/dates",
+      "/join"
      ]
     }
    ],
    "on": [
+    "/chat",
+    "/join",
+    "/",
     "/dates"
    ],
    "undeclared": []
@@ -2506,14 +2515,10 @@
     {
      "id": "I62",
      "fragment": "today's meeting",
-     "on": [
-      "/"
-     ]
+     "on": []
     }
    ],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
