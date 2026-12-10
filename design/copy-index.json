@@ -27,10 +27,10 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 44,
-  "claimed": 44,
-  "intents": 65,
-  "shipped": 58,
+  "bodySentences": 45,
+  "claimed": 45,
+  "intents": 66,
+  "shipped": 59,
   "drafted": 0,
   "missing": 7,
   "duplicateIntentIds": 11,
@@ -2582,6 +2582,33 @@
    "evidence": [],
    "fragmentsFound": [],
    "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I67",
+   "intent": "when the rows the page prints do not back a weekday the cadence claim names, the page says so in the claim's own voice and points at where the next date lands",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "round-11 critique §4 W8 (2026-12-10, operator-routed)",
+   "note": "Round-11 critique §4 (2026-12-10): the rhythm sentence names weekdays; the rendered /dates rows must contain at least one of each named weekday within the next 28 days, OR the page must carry a stated pause. Today the claim names Wednesdays and the list has none (the last study session was 2026-12-09), so the pause paints: Schedule.astro composes it from the formats the missing weekdays actually carry (rhythm.mjs's pauseSentence, over the same rhythmParts the claim's trigger reads) and rides it in the claim's own paragraph, in a span scripts/check-cadence-claim.mjs reads by handle. The sentence is conditional by construction - when a harvest carries the weekday back, the pause leaves the page on its own and the gate stays green - so like I66 it may carry empty evidence on a day its state does not hold. The zero state carries no pause: there the headline already says 'the next date is posted here, and on Meetup', and the pause beside it is the fact twice on one page.",
+   "needles": [
+    "between dates right now"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/dates",
+     "section": "One date left this year.",
+     "text": "Study sessions are between dates right now; the next one is posted here, and on Meetup."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/dates"
+   ],
    "undeclared": []
   }
  ]

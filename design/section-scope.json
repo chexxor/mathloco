@@ -444,7 +444,8 @@
         {
           "needle": "every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session",
           "about": "the club's dates",
-          "source": "src/content.json rhythmClaim (round 10 D5, S222/D622): the ratified string, identical on /, /dates and /join; the generated sentence is the trigger, not the words"
+          "source": "src/content.json rhythmClaim (round 10 D5, S222/D622): the ratified string, identical on /, /dates and /join; the generated sentence is the trigger, not the words",
+          "note": "Round-11 critique §4 W8 (2026-12-10): this paragraph carries the ratified claim plus, when the rows do not back a weekday the claim names, the conditional pause sentence (intent I67, composed by rhythm.mjs's pauseSentence, read by scripts/check-cadence-claim.mjs through the data-surface=\"cadence-pause\" handle). The needle is the claim's own words and stays true whether or not the pause paints, so the row cannot go stale with the calendar (the D540 class)."
         },
         {
           "needle": "central",
