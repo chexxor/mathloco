@@ -191,23 +191,19 @@ const leader = value(content.leadership);
       </a>
     </nav>
 
-    <!-- The feed's own sentence, in the band beside the path it describes (round-5 communication read A5,
-        2026-11-16, D369). q21 — "am I told when a date moves?" — was answered on `/schedule` and nowhere else,
-        because the clause lived once in `src/components/SignUpLinks.astro`, under that page's own calendar
-        link. The band paints the same offer (`Add to a calendar`, `href='/events.ics'`) on all five emitted
-        pages, so every other page handed the reader the feed link with nothing to qualify it — they subscribe
-        to a file and are never told it moves with the club. Echoed here, **not linked**: the band's existing
-        path is the way in, so no second `/events.ics` anchor and no new URL (R1: do not add URLs to a page
-        for a gate). The band stays one string on all five routes — `node design/communication-price.mjs`
-        before this clause: 6,983 raw octets a page, deleting the whole band 2,269 · 2,332 · 2,342 · 2,303 ·
-        2,296 gzip on /, /404, /chat, /join, /schedule = 11,542 across five pages. Against this commit's
-        artifact the same probe prints the grown band; `node design/communication-census.mjs` clusters the
-        echo with `/schedule`'s standing sentence, and `design/copy-duplicates.json` keeps that pair as
-        `status: deliberate` — the echo is the point, since the fact has to travel with every place the file
-        is offered. -->
-    <p class="mt-2 text-micro max-w-measure">
-      Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.
-    </p>
+    {/* Round 10 D6 (critique 2026-12-09, S222/D622): the feed's explainer sentence is deleted, not reworded.
+        The critique read the band as "two `Add to a calendar` links and two explanations of the same link"
+        and ruled: "Delete the duplicate calendar link and the calendar explainer; the module owns that job."
+        The duplicate link was `/`'s Schedule exit band (deleted in the same commit, `Schedule.astro`); this
+        band's link is the site-wide carrier and stays - deleting it would leave the five card-free routes
+        with no calendar path, and `check:rsvp-page`/`check:page-exit` read this nav. What left is the
+        explanation paragraph: round-5's A5/D369 echo ("it changes when the club changes a date"), whose
+        fact now travels where the critique puts it - `/dates`' lede carries the change caveat (I14, the
+        `changeNote` slot) and the data-note below states the build's relationship to the schedule on every
+        route (I38, check:freshness). Intent I37 moves to `missing` with the sentence quoted, so a letter can
+        ask it back. The comment that shipped with this paragraph was an HTML comment - it painted into every
+        page's bytes as well - so the record of it lives here, in a comment that does not ship, and the
+        page's one occurrence of the phrase is the link's own label above. */}
     </div>
 
     {/* MS49 ask 3 (the operator, 2026-11-28): "perhaps we should have a date the page was last regenerated in

@@ -10,27 +10,45 @@
  * when it is.
  *
  * A `/dates` row is the opposite object, and the operator's own ruling owns that order: in a list the date
- * leads, so `check:row-geometry`'s `row-heading-before-date` rule fails a row whose heading is painted before the
- * leaf or before the hour sentence (**A11**, **S211**, **D606**) — the rule that replaces `row-date-out-of-head`
- * (D313), which compared the two only inside `data-head` and stopped seeing the title once MS78 moved it into the
- * copy lane — and MS49's ask 5 (S128, D511) keeps the day out of the title itself. So the two surfaces
+ * leads — that was **A11** (**S211**, **D606**), enforced by `check:row-geometry`'s `row-heading-before-date`.
+ * **S223**, **D627** supersedes that row half for the format name: the round-10 critique (S222) asks for the
+ * format name "as micro-caps label above the numeral", and the operator's letter of 2026-12-10 confirmed it
+ * (option 2a), so the row paints its format word as a `.kicker` `<p>` ABOVE the stamp — the `label` branch
+ * below — and `check:row-geometry`'s rule is re-derived for that shape in the same round. MS49's ask 5
+ * (S128, D511) still keeps the day out of the words. So the two surfaces
  * want two orders — and the heading's WORDS and its handle must not drift between them. That is why the heading
  * is a component rather than two copies of an `<h2>`: the class list and the `data-row-label` handle have one
  * home, and the surface chooses only where it is painted. `check:row-labels` reads the handle and the words off
  * the same element (D173), and it does not care which band that element sits in.
  *
- * The class strings are written out in both branches rather than assembled with `class:list`: `check:classes`
+ * The class strings are written out in every branch rather than assembled with `class:list`: `check:classes`
  * reads the literal word list out of the source (Schedule.astro states the same rule).
+ *
+ * **Round 10 follow-up (operator, 2026-12-10): the hero card draws the row's grammar** — "the date card on the
+ * home page should look like the cards on the /dates page" — so the card branch wears the SAME kicker
+ * register the row's label does (`.kicker`, micro-caps, ink-3). The element stays an `<h2>` and the row's stays
+ * a `<p>` because the two surfaces are different objects on the page: on `/` the role name is the card block's
+ * section heading — `design/copy-contract.json` keys its "Next meeting" row on that heading text and
+ * `check:outline` reads the page's levels off it — while a `/dates` row is not a heading at all. One register,
+ * one handle, one home (D515); the element records which surface paints it. The copy-lane `<h2>` branch and the
+ * `band` prop went with the hero's move to the row grammar: the `/dates` row left this component in round 10
+ * (S223/D627), the hero always paints its name in the band, and a branch or a prop with no caller is a claim
+ * this file no longer makes. The card branch is the default: `label` present, it is the row; absent, it is the
+ * card's role name.
  */
 type Props = {
   /** The heading text. The card's own name: the hero's role ("Next meeting", "Today's meeting") or a row's format word. */
   heading: string;
-  /** Paint it as a band across the card's columns (the standalone card) rather than at the head of the copy lane (a row). */
-  band?: boolean;
+  /** Round 10 (S223/D627): the row surface's format name is a micro-caps label ABOVE the stamp numeral, not a
+   * heading in the copy lane. `lg:col-span-2` is the same band mechanism the card's ask row uses: the label
+   * sits above the whole grid, so it leads on a phone too. The handle and the words stay in this one home
+   * (D515); the surface chooses only where the label is painted. Absent, the heading is the card's role name —
+   * an `<h2>` in the kicker register, because on `/` it is the card block's section heading. */
+  label?: boolean;
 };
 
-const { heading, band = false } = Astro.props;
+const { heading, label = false } = Astro.props;
 ---
-{band
-  ? <h2 class="text-lede font-bold text-ink font-body lg:col-span-2" data-row-label={heading}>{heading}</h2>
-  : <h2 class="text-lede font-bold text-ink font-body" data-row-label={heading}>{heading}</h2>}
+{label
+  ? <p class="kicker lg:col-span-2" data-row-label={heading}>{heading}</p>
+  : <h2 class="kicker lg:col-span-2" data-row-label={heading}>{heading}</h2>}

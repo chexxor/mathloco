@@ -140,7 +140,7 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
             {/* The numeral is the column's display step (§6); the word stays beside it at the label step,
                 because a bare number is what `check:stray-number` (S216, D612) fails — the operator saw it
                 on /dates on 2026-12-08. The words say what the number counts. */}
-            <p class="text-display-2 font-extrabold text-ink tabular-nums lining-nums" data-thread-count-label>{g.topics.length}<span class="text-label font-semibold text-ink-3 ml-2 align-baseline">{g.topics.length === 1 ? 'thread' : 'threads'}</span></p>
+            <p class="text-display-2 font-extrabold text-ink tabular-nums lining-nums" data-thread-count-label>{g.topics.length} <span class="text-label font-semibold text-ink-3 align-baseline">{g.topics.length === 1 ? 'thread' : 'threads'}</span></p>
             <h3 id={`thread-group-${g.slug}`} class="text-micro uppercase tracking-widest text-ink-3 font-semibold mt-1" data-thread-heading={g.name}>
               {g.name}
             </h3>

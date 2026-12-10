@@ -45,7 +45,16 @@ silent, instant, full outage. So:
 ```bash
 nvm use                      # .nvmrc -> 22.23.4; nvm default alias is still 24
 npm ci --no-audit --no-fund
-npm run deploy               # = npm run verify && wrangler deploy   (PROMOTES to the apex)
+npm run verify               # deploy set; includes render:shots — 18 PNGs (6 routes x 320/390/1240)
+                             # into .design/render/, and the set FAILS on a zero-pixel frame
+# ROUND 10 §5 (S222/D622) — the human step, before anything promotes:
+# open 4 PNGs from .design/render/ and READ them as a visitor reads text — / @390, /dates @390,
+# /join @390, /chat @390 (the four routes the round-10 critique read). Words separated, the nav
+# identical on all four, the band closing the page. Six rounds of text-layer defects survived a gate
+# set that read bytes and never concatenated a text stream; this is the step that breaks that loop.
+wrangler deploy              # = the second half of `npm run deploy`, run after the PNGs are opened
+# (npm run deploy is still verify && wrangler deploy — it re-runs verify from scratch, which is why
+#  the split exists: the PNG review happens between the two halves, not inside the chain)
 # verification after any deploy
 curl -sk -o /dev/null -w '%{http_code} %{content_type} %{size_download}\n' https://minneapolismathbookclub.com/api/discord-summary
 curl -sk https://minneapolismathbookclub.com/api/discord-summary | grep -c 'Unable to generate'   # must be 0

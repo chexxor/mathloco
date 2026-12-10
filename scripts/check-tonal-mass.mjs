@@ -59,8 +59,8 @@ const DIST = (() => { const i = args.indexOf('--dist'); return resolve(i < 0 ? '
 export const RULED = [
   ['/', 'composition brief 2026-12-09 §4 — the meeting block: the hero card drawn as the band (`EventCard` `band` prop), D340\'s one computed next meeting inside it.'],
   ['/dates', 'composition brief 2026-12-09 §4 — "On /dates the band is the first row\'s stamp": `Schedule.astro` marks row 0, `EventRow` passes the band to its card.'],
-  ['/join', 'composition brief 2026-12-09 §4 — the page draws no card, so `NextMeetingBand.astro` carries the ruled band; the route joined `check:dated-surfaces`\' RULED map in the same round.'],
-  ['/chat', 'composition brief 2026-12-09 §4 — as /join: `NextMeetingBand.astro`, and the round supersedes the date-free half of round 8\'s D409 for this one band.'],
+  ['/join', 'composition brief 2026-12-09 §4 — the page draws no card, so `Meeting.astro` carries the ruled band (round 10 D2 renamed the module; the ruling is round 9 §4); the route joined `check:dated-surfaces`\' RULED map in the same round.'],
+  ['/chat', 'composition brief 2026-12-09 §4 — as /join: `Meeting.astro`, and the round supersedes the date-free half of round 8\'s D409 for this one band.'],
 ];
 const ruledRoutes = () => RULED.map(([r]) => r);
 
@@ -143,7 +143,7 @@ export function verdict(pages) {
     if (pageBands.length !== 1) {
       fails.push(
         `${p.route} paints ${pageBands.length} tonal bands (composition brief 2026-12-09 §4: exactly one per route - ` +
-        `D89's band as the anchor it was reserved to be). ${pageBands.length === 0 ? 'The page has no tonal mass: nothing anchors the composition. Draw the next date as the band (the hero card on /, the first row on /dates, NextMeetingBand where no card is drawn).' : 'Two anchors is no anchor: take one of them back to paper, hairline and ink.'}`
+        `D89's band as the anchor it was reserved to be). ${pageBands.length === 0 ? 'The page has no tonal mass: nothing anchors the composition. Draw the next date as the band (the hero card on /, the first row on /dates, Meeting.astro where no card is drawn).' : 'Two anchors is no anchor: take one of them back to paper, hairline and ink.'}`
       );
     }
     for (const band of pageBands) {
@@ -155,7 +155,7 @@ export function verdict(pages) {
         fails.push(
           `${p.route}'s tonal band paints no <time datetime> date. §4: the band contains the next date; a dark ` +
           `block with no date is the ribbon this gate exists to refuse (the hero card, the first row and ` +
-          `NextMeetingBand each print the date inside a <time> today).`
+          `Meeting.astro each print the date inside a <time> today).`
         );
       } else {
         const painted = times[0].attrs.match(/datetime="(\d{4}-\d{2}-\d{2})"/)?.[1] ?? null;
@@ -288,18 +288,38 @@ function runGate() {
 const PLANTINGS = [
   ['a ruled route with two bands - two anchors is no anchor', (p) => p.map((x) => x.route !== '/' ? x : { ...x, html: x.html.replace('</main>', '<div class="tonal-band px-6 py-6">second mass</div></main>') })],
   ['a ruled route with no band - the page loses its anchor', (p) => p.map((x) => x.route !== '/chat' ? x : { ...x, html: x.html.replace('tonal-band ', '') })],
-  ['a band that paints no date - the ribbon the brief refuses', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/<time[^>]*>[^<]*<\/time>/, '') })],
+  // Round 10 D2: the band's <time> now carries a nested sr-only span (the wide date) beside the visible
+  // hour range, so the plant strips the WHOLE element, not just a flat run. The old `[^<]*` shape read the
+  // old flat band and would have silently matched nothing against the nested one - a NO-OP planting, the
+  // defect this selftest's own guard exists to catch (D265: a planting that cannot fire is not a detector).
+  ['a band that paints no date - the ribbon the brief refuses', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/<time[^>]*>[\s\S]*?<\/time>/, '') })],
   ['a band naming a date the record does not print', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/datetime="\d{4}-\d{2}-\d{2}"/, 'datetime="2027-06-06"').replace(/data-date="\d{4}-\d{2}-\d{2}"/, 'data-date="2027-06-06"') })],
   ['a second ink mass on paper - a bg-ink block outside the band', (p) => p.map((x) => x.route !== '/chat' ? x : { ...x, html: x.html.replace('</main>', '<div class="bg-ink px-6 py-8">a poster</div></main>') })],
   ['a band with no venue handle', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/ data-venue-(?:name|key)="[^"]*"/g, '') })],
   ['a band with no accent-on-ink control', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/text-accent-on-ink|decoration-accent-on-ink/g, 'text-ink-3') })],
-  ['the band handle disagreeing with the band\'s painted date', (p) => p.map((x) => x.route !== '/join' ? x : { ...x, html: x.html.replace(/data-date="\d{4}-\d{2}-\d{2}"/, 'data-date="2026-12-19"') })],
+  ['the band handle disagreeing with the band\'s painted date', (p) => p.map((x) => {
+    if (x.route !== '/join') return x;
+    // The "other" date is derived from the band's OWN painted <time>, never typed: a typed date is a clock
+    // reading, and this selftest crossed the 2026-12-09 8pm meeting-end boundary mid-session, where the
+    // typed 2026-12-19 became the painted date and the planting measured nothing @caught 2026-12-10.
+    const painted = /<time[^>]*datetime="(\d{4}-\d{2}-\d{2})/.exec(x.html)?.[1];
+    if (!painted) return x;
+    const other = new Date(`${painted}T12:00:00Z`);
+    other.setUTCDate(other.getUTCDate() + 7);
+    return { ...x, html: x.html.replace(/data-date="\d{4}-\d{2}-\d{2}"/, `data-date="${other.toISOString().slice(0, 10)}"`) };
+  })],
   ['an unruled route carrying a band - the list spreading without a ruling', (p) => p.map((x) => x.route !== '/past' ? x : { ...x, html: x.html.replace('</main>', '<div class="tonal-band px-6 py-6">an unruled band</div></main>') })],
 ];
 
 const CONTROLS = [
   ['the shipped pages - footer exit, skip link and paper controls stay silent', (p) => p],
-  ['the band\'s primary control re-painted to the accent is not a second mass', (p) => p.map((x) => x.route !== '/' ? x : { ...x, html: x.html.replace('text-accent-on-ink underline decoration-accent-on-ink', 'text-band-text underline decoration-band-text') })],
+  // The hero card's exits went quiet on 2026-12-10 (the band's one accent is the ask's primary control), so the
+  // old planting — re-paint the first exit's accent to band-text — matched nothing on `/` and measured nothing.
+  // This control now plants the situation the band actually ships: a `bg-ink` control carrying
+  // `data-control="primary"` inside the band. `.tonal-band [data-control="primary"]` re-paints its fill to the
+  // band accent, and the verdict skips it (`data-control="primary"`), so it is the band's control, not a second
+  // ink mass. If that skip ever breaks, this planting trips a FALSE POSITIVE and the selftest names it.
+  ['a bg-ink primary control inside the band carries the band accent, not a second mass', (p) => p.map((x) => x.route !== '/' ? x : { ...x, html: x.html.replace('<div data-ask', '<a href="/dates" class="bg-ink px-4 py-2 text-band-text" data-control="primary">join</a><div data-ask') })],
   ['a bg-ink CONTROL on paper stays silent - interactive, it is a control (D139), not a mass', (p) => p.map((x) => x.route !== '/chat' ? x : { ...x, html: x.html.replace('</main>', '<a href="/dates" class="bg-ink px-6 py-3 text-band-text">join</a></main>') })],
 ];
 

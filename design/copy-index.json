@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-09",
+ "measuredAt": "2026-12-10",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -27,20 +27,29 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 45,
-  "claimed": 45,
+  "bodySentences": 44,
+  "claimed": 44,
   "intents": 64,
-  "shipped": 59,
+  "shipped": 57,
   "drafted": 0,
-  "missing": 5,
+  "missing": 7,
   "duplicateIntentIds": 11,
   "sentencesOnWrongPage": 0,
-  "labelLines": 15,
+  "labelLines": 12,
   "labelLinesUnclaimed": 0,
   "labelClaims": 3
  },
  "unclaimed": [],
  "doubleClaimed": [
+  {
+   "page": "/past",
+   "section": "Past meetings",
+   "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central.",
+   "intents": [
+    "I49",
+    "I50"
+   ]
+  },
   {
    "page": "/past",
    "section": "Past meetings",
@@ -91,30 +100,18 @@
     ],
     "ruling": "D541",
     "why": "the hero card and every /dates row are the same EventCard (D515), so the when-line cannot be edited on one surface alone; the fact is stated once and owned by the page whose purpose is picking a date.",
-    "lineCount": 6,
+    "lineCount": 4,
     "lines": [
      {
       "surface": "next-meeting",
       "kind": "leaf",
-      "text": "Dec 9 Wed",
+      "text": "Dec 19 Sat",
       "claimed": true
      },
      {
       "surface": "next-meeting",
       "kind": "time",
-      "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "leaf",
-      "text": "Dec 9 Wed",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "time",
-      "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
+      "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central",
       "claimed": true
      },
      {
@@ -143,30 +140,18 @@
     ],
     "ruling": "D541",
     "why": "I46 is one venue, the next meeting's; the pattern 'every listed date prints where it is held' is a separate idea, and it is the one the row's handles actually paint.",
-    "lineCount": 6,
+    "lineCount": 4,
     "lines": [
      {
       "surface": "next-meeting",
       "kind": "name",
-      "text": "Kowalski's Market venue location on a map, opens in a new tab",
+      "text": "Angel Food Bakery venue location on a map, opens in a new tab",
       "claimed": true
      },
      {
       "surface": "next-meeting",
       "kind": "address",
-      "text": "5327 Lyndale Avenue South, Minneapolis",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "name",
-      "text": "Kowalski's Market venue location on a map, opens in a new tab",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "address",
-      "text": "5327 Lyndale Avenue South, Minneapolis",
+      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
       "claimed": true
      },
      {
@@ -194,8 +179,14 @@
     ],
     "ruling": "D541",
     "why": "a past row's only printed fact before MS64 was its date; the row that says /past lists every finished date owns that line.",
-    "lineCount": 3,
+    "lineCount": 4,
     "lines": [
+     {
+      "surface": "past-row",
+      "kind": "time",
+      "text": "Dec 9, 2026",
+      "claimed": true
+     },
      {
       "surface": "past-row",
       "kind": "time",
@@ -223,74 +214,37 @@
     "surface": "next-meeting",
     "family": "date",
     "kind": "leaf",
-    "text": "Dec 9 Wed",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
+    "text": "Dec 19 Sat",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "date",
     "kind": "time",
-    "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market",
-    "timeIso": "2026-12-09"
+    "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery",
+    "timeIso": "2026-12-19"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "venue",
     "kind": "name",
-    "text": "Kowalski's Market venue location on a map, opens in a new tab",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
+    "text": "Angel Food Bakery venue location on a map, opens in a new tab",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/",
     "surface": "next-meeting",
     "family": "venue",
     "kind": "address",
-    "text": "5327 Lyndale Avenue South, Minneapolis",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "leaf",
-    "text": "Dec 9 Wed",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "time",
-    "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market",
-    "timeIso": "2026-12-09"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "name",
-    "text": "Kowalski's Market venue location on a map, opens in a new tab",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "address",
-    "text": "5327 Lyndale Avenue South, Minneapolis",
-    "date": "2026-12-09",
-    "venueKey": "Kowalski's Market"
+    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
+    "date": "2026-12-19",
+    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/dates",
@@ -328,6 +282,16 @@
     "text": "8100 Minnetonka Boulevard, Saint Louis Park",
     "date": "2026-12-19",
     "venueKey": "Angel Food Bakery"
+   },
+   {
+    "route": "/past",
+    "surface": "past-row",
+    "family": "date",
+    "kind": "time",
+    "text": "Dec 9, 2026",
+    "date": "2026-12-09",
+    "venueKey": null,
+    "timeIso": "2026-12-09"
    },
    {
     "route": "/past",
@@ -588,7 +552,7 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D524",
-   "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`. Round 9 §9 A1 (S218, D616, 2026-12-09) reverses the sole-surface clause for this idea: the goal the operator confirmed lists A6 ('cadence absent from /') as page-fixable, so the sentence returns to `/` as a particulars row beside Arrive/Cost/Bring. `soleSurface` comes off the row and `alsoOn` names `/`; R7's detector now watches the declaration rather than refusing a second route. The measured refusal of 2026-11-28 (the sentence inside the HERO, 87px against check:card-size R3's fold budget) is untouched — the row goes in the card below the fold, where no fold budget applies.",
+   "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`. Round 9 §9 A1 (S218, D616, 2026-12-09) reverses the sole-surface clause for this idea: the goal the operator confirmed lists A6 ('cadence absent from /') as page-fixable, so the sentence returns to `/` as a particulars row beside Arrive/Cost/Bring. `soleSurface` comes off the row and `alsoOn` names `/`; R7's detector now watches the declaration rather than refusing a second route. The measured refusal of 2026-11-28 (the sentence inside the HERO, 87px against check:card-size R3's fold budget) is untouched — the row goes in the card below the fold, where no fold budget applies. Round 10 D5 (S222/D622, 2026-12-09) ratified the WORDS: the string is now src/content.json's `rhythmClaim` slot — \"Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session.\", the critique's own sentence with its semicolon — and it renders identically on /, /dates and /join from that one slot, because repetition builds memory only if the words are the same. The generated sentence (D383) survives as the TRIGGER on the two calendar surfaces: the row and the lede paint the claim only while the published rows show the gap, so the typed claim ships exactly while the data corroborates it (D189's guard); /join paints the standing row with the slot.",
    "needles": [
     "every other saturday at noon for a social",
     "every other wednesday at 6 pm for a study session"
@@ -604,12 +568,17 @@
     {
      "page": "/",
      "section": "How it works",
-     "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
+     "text": "Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session."
     },
     {
      "page": "/dates",
-     "section": "2 dates left this year, and what happens at each",
-     "text": "Every other Saturday at noon for a social, every other Wednesday at 6 pm for a study session."
+     "section": "1 date left this year, and what happens at each",
+     "text": "Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session."
+    },
+    {
+     "page": "/join",
+     "section": "What we do",
+     "text": "Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session."
     }
    ],
    "fragmentsFound": [
@@ -621,7 +590,8 @@
    ],
    "on": [
     "/",
-    "/dates"
+    "/dates",
+    "/join"
    ],
    "undeclared": []
   },
@@ -827,27 +797,17 @@
    "id": "I12",
    "intent": "there is no syllabus, no reading list and no current focus",
    "owner": "/",
-   "status": "shipped",
+   "status": "missing",
    "ruling": "D524",
-   "note": "MS76 (S182, D578): one slot, one surface. The `/dates` copy of the 'How it works' card is deleted, which is the duplication D515 tolerated until an instrument could see it.",
-   "needles": [
-    "there is no syllabus, no reading list to keep up with"
-   ],
+   "note": "MS76 (S182, D578): one slot, one surface. The `/dates` copy of the 'How it works' card is deleted, which is the duplication D515 tolerated until an instrument could see it. Round 10 D4 (S222/D622, 2026-12-09): the Format row left the particulars list — the critique names a 40-word paragraph in a list whose other rows are single sentences as the defect — and the sentence is quoted here so a letter can ask it back verbatim: \"There is no syllabus, no reading list to keep up with, and no current focus. Nobody sets an agenda. People bring what they are curious about, and the conversation runs in the club's chat.\" The `noSyllabus` slot keeps its source in src/content.json unpainted (the precedent `venues` and `membership` set). The trigger to re-price it is the next round that touches the 'How it works' card or an operator letter. One consequence recorded, not hidden: D368's open-gap example was this sentence, and with it off `/` the site names no gap in the open until a letter puts one back.",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "How it works",
-     "text": "There is no syllabus, no reading list to keep up with, and no current focus."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -863,17 +823,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "How it works",
-     "text": "People bring what they are curious about, and the conversation runs in the club's chat."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -882,7 +834,7 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D524",
-   "note": "MS76 (S182, D578): `/dates` gets this from the page lede, not from the 'How it works' card, because `/dates` no longer paints that card. The needle is written in two pieces so it survives both the em-dash fix (F14) and any rewording of the clause in between.",
+   "note": "MS76 (S182, D578): `/dates` gets this from the page lede, not from the 'How it works' card, because `/dates` no longer paints that card. The needle is written in two pieces so it survives both the em-dash fix (F14) and any rewording of the clause in between. Round 10 D4 (S222/D622, 2026-12-09): the Changes row left `/`'s particulars list — the critique names a risk disclosure at equal weight to 'Cost: Free' as hedging that suppresses action — so the `/` alsoOn entry comes off in the same commit that deletes the markup, and `/dates`' lede is the one surface the caveat ships on now. The closing band's data-note (I38) states the build's relationship to the schedule on every route.",
    "needles": [
     "dates can change",
     "check here before you plan around one"
@@ -893,19 +845,13 @@
    "painted": [],
    "evidence": [
     {
-     "page": "/",
-     "section": "How it works",
-     "text": "Dates can change — check here before you plan around one."
-    },
-    {
      "page": "/dates",
-     "section": "Social",
+     "section": "1 date left this year, and what happens at each",
      "text": "Dates can change — check here before you plan around one."
     }
    ],
    "fragmentsFound": [],
    "on": [
-    "/",
     "/dates"
    ],
    "undeclared": []
@@ -992,7 +938,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Social",
+     "section": "1 date left this year, and what happens at each",
      "text": "Join and RSVP on Meetup or Facebook to hear when a date changes."
     }
    ],
@@ -1072,7 +1018,7 @@
    "evidence": [
     {
      "page": "/dates",
-     "section": "Social",
+     "section": "1 date left this year, and what happens at each",
      "text": "Each one links to the page the club posts its sign-up on."
     }
    ],
@@ -1188,7 +1134,7 @@
    "ruling": "D528",
    "note": "D528: the 404 is the only page allowed to restate the site's structure in prose, because on that page the nav may be the thing that failed.",
    "needles": [
-    "everything the club publishes sits behind two links"
+    "everything the club publishes sits behind these links"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1198,7 +1144,7 @@
     {
      "page": "/404",
      "section": "We could not find that page",
-     "text": "Everything the club publishes sits behind two links: the home page, and the chat page, where you can see what the club has pulled on."
+     "text": "Everything the club publishes sits behind these links, starting with the home page and the chat page, where you can see what the club has pulled on."
     }
    ],
    "fragmentsFound": [],
@@ -1242,7 +1188,7 @@
    "note": "S221/D621 (2026-12-09): the idea's claim half ('you only need one to start') is promoted to the masthead h1 and the lede keeps the enumeration; the earlier single-sentence needle ('three ways in, and you only need one to start', D523) is split across the two surfaces. The kicker 'Join' carries the nav word, the critique's /dates pattern.",
    "needles": [
     "you only need one to start",
-    "three ways in: come to a meeting"
+    "come to a meeting, read the chat"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1252,7 +1198,7 @@
     {
      "page": "/join",
      "section": "You only need one to start",
-     "text": "Three ways in: come to a meeting, read the chat, or follow the club's feeds."
+     "text": "Come to a meeting, read the chat, or follow the club's feeds."
     }
    ],
    "fragmentsFound": [],
@@ -1482,6 +1428,12 @@
      "family": "date",
      "surface": "past-row",
      "kind": "time",
+     "text": "Dec 9, 2026"
+    },
+    {
+     "family": "date",
+     "surface": "past-row",
+     "kind": "time",
      "text": "Dec 5, 2026"
     },
     {
@@ -1530,25 +1482,13 @@
      "family": "date",
      "surface": "next-meeting",
      "kind": "leaf",
-     "text": "Dec 9 Wed"
+     "text": "Dec 19 Sat"
     },
     {
      "family": "date",
      "surface": "next-meeting",
      "kind": "time",
-     "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "leaf",
-     "text": "Dec 9 Wed"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "time",
-     "text": "Wednesday, Dec 9 at Today, 6:00 pm – 8:00 pm Central"
+     "text": "Saturday, Dec 19 at 12:00 pm – 1:00 pm Central"
     },
     {
      "family": "date",
@@ -1586,25 +1526,13 @@
      "family": "venue",
      "surface": "next-meeting",
      "kind": "name",
-     "text": "Kowalski's Market venue location on a map, opens in a new tab"
+     "text": "Angel Food Bakery venue location on a map, opens in a new tab"
     },
     {
      "family": "venue",
      "surface": "next-meeting",
      "kind": "address",
-     "text": "5327 Lyndale Avenue South, Minneapolis"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "name",
-     "text": "Kowalski's Market venue location on a map, opens in a new tab"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "address",
-     "text": "5327 Lyndale Avenue South, Minneapolis"
+     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
     },
     {
      "family": "venue",
@@ -1630,28 +1558,17 @@
    "id": "I37",
    "intent": "the club's calendar can be added to Google, Apple and Outlook and updates when a date changes",
    "owner": "site-band",
-   "status": "shipped",
+   "status": "missing",
    "ruling": "D524",
-   "note": "Band copy: one component, six pages (D307, D407). The index records it once.",
-   "needles": [
-    "add to a calendar: google, apple and outlook can all follow it"
-   ],
+   "note": "Band copy: one component, six pages (D307, D407). The index records it once. Round 10 D6 (S222/D622, 2026-12-09): the explainer sentence left the closing band — the critique read two calendar links and two explanations of the same link and ruled the duplicate link and the explainer out — and the sentence is quoted here so a letter can ask it back verbatim: \"Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.\" The band's `Add to a calendar` LINK stays as the site-wide carrier (check:rsvp-page / check:page-exit read that nav); the explanation's fact travels where the critique puts it — `/dates`' lede carries the change caveat (I14) and the data-note (I38) states the build's relationship to the schedule. Status missing because no sentence carries the idea now; the trigger to re-price it is the next round that touches the closing band or an operator letter.",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "site-band",
-     "section": "exit band",
-     "text": "Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.",
-     "onPages": 6
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "site-band"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2051,17 +1968,26 @@
     {
      "id": "I46",
      "fragment": "angel food bakery 8100 minnetonka boulevard",
-     "on": []
+     "on": [
+      "/chat",
+      "/join"
+     ]
     },
     {
      "id": "I46",
      "fragment": "8100 minnetonka boulevard, saint louis park",
      "on": [
-      "/dates"
+      "/",
+      "/chat",
+      "/dates",
+      "/join"
      ]
     }
    ],
    "on": [
+    "/chat",
+    "/join",
+    "/",
     "/dates"
    ],
    "undeclared": []
@@ -2378,6 +2304,11 @@
     {
      "page": "/past",
      "section": "Past meetings",
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central."
+    },
+    {
+     "page": "/past",
+     "section": "Past meetings",
      "text": "It met at Angel Food Bakery, 12:00 pm – 1:00 pm Central."
     },
     {
@@ -2416,6 +2347,11 @@
    "draftedFrom": null,
    "painted": [],
    "evidence": [
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central."
+    },
     {
      "page": "/past",
      "section": "Past meetings",
@@ -2535,14 +2471,10 @@
     {
      "id": "I62",
      "fragment": "today's meeting",
-     "on": [
-      "/"
-     ]
+     "on": []
     }
    ],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2617,7 +2549,7 @@
    "owner": "/dates",
    "status": "shipped",
    "ruling": "D614",
-   "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is rhythmSentence's generated cadence (I07 owns the cadence idea; this row owns the masthead that carries it).",
+   "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is the cadence the masthead carries (I07 owns the cadence idea; this row owns the masthead). CORRECTED in the same commit that makes it stale (round 10 D5, S222/D622): the lede is the ratified rhythmClaim string from src/content.json, not rhythmSentence's generated sentence — the generated sentence's emptiness is still the trigger, so the lede stands only while the rows show the gap.",
    "needles": [
     "left this year"
    ],

@@ -143,20 +143,38 @@ const reorder = (h, route, surface, from, to) => {
   return out;
 };
 
+/** A window with one upcoming date legitimately paints one row, and one row cannot be out of order with
+ *  itself. When the build paints fewer than two rows, the order plantings synthesize a second: they clone
+ *  the painted row and advance its date by a week - derived from the row's own `data-date` handle, never
+ *  typed (D265, and the typed-date trap the round-10 clock crossing paid for). The clone is a fixture, not
+ *  a claim about the calendar: the verdict compares the page against `scheduleWindow(...).shown`, so the
+ *  count mismatch is part of what the planting proves, and the expected rule is required, not the only
+ *  finding the mutated page may carry. */
+const synthSecondRow = (h, surface = 'row') => {
+  const rows = [...h.matchAll(new RegExp(`<li\\b[^>]*data-surface="${surface}"[\\s\\S]*?</li>`, 'g'))];
+  if (rows.length >= 2 || !rows.length) return h;
+  const first = rows[0][0];
+  const dm = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(first);
+  if (!dm) throw new Error('the painted row carries no data-date handle to derive a clone date from (D265)');
+  const next = new Date(Date.parse(`${dm[1]}T12:00:00Z`) + 7 * 86400000).toISOString().slice(0, 10);
+  return h.replace(first, first + first.split(dm[1]).join(next));
+};
+
 const CASES = [
   // The shipped artifact is the clean control, on both surfaces it has (D265).
   ['control-dates-page', null, '/dates'],
   ['control-past-page', null, '/past'],
   // 1. two rows of the window swapped: the set is right, the order is not.
-  ['order-not-the-window', (h) => reorder(h, '/dates', 'row', 1, 2), '/dates'],
+  ['order-not-the-window', (h) => reorder(synthSecondRow(h), '/dates', 'row', 1, 2), '/dates'],
   // 2. the list reversed: ascending violated as well as the window's own order.
   ['rows-out-of-order', (h) => {
-    const rows = [...h.matchAll(/<li\b[^>]*data-surface="row"[\s\S]*?<\/li>/g)];
+    const page = synthSecondRow(h);
+    const rows = [...page.matchAll(/<li\b[^>]*data-surface="row"[\s\S]*?<\/li>/g)];
     if (rows.length < 2) throw new Error('planting rows-out-of-order needs two rows (D265)');
     const inner = rows.map((r) => r[0]).reverse().join('');
-    const start = h.indexOf(rows[0][0]);
-    const end = h.lastIndexOf(rows[rows.length - 1][0]) + rows[rows.length - 1][0].length;
-    return h.slice(0, start) + inner + h.slice(end);
+    const start = page.indexOf(rows[0][0]);
+    const end = page.lastIndexOf(rows[rows.length - 1][0]) + rows[rows.length - 1][0].length;
+    return page.slice(0, start) + inner + page.slice(end);
   }, '/dates'],
   // 3. /past listed oldest-first.
   ['past-order-not-descending', (h) => {

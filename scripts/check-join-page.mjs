@@ -73,17 +73,47 @@ const DATE_RE =
  * one helper both the gate and its selftest use - a rule whose exemption is applied in one place and tested
  * in another is a rule nobody can trust (D471). */
 const FRESHNESS_KEY = /<p[^>]*data-freshness-note[\s\S]*?<\/p>/g;
+/** The ruled band's exemption strip. Round 10 D2 (critique 2026-12-09, S222/D622) landed the band as
+ *  `Meeting.astro`, a NESTED tree — a stamp-and-facts grid inside the band element — so the old
+ *  non-greedy regex (which assumed `NextMeetingBand.astro` painted no nested `<div>`) would stop at the
+ *  first `</div>` and leave the band's own sr-only date behind as a finding: the exemption would fail
+ *  toward the finding, the direction D471 chose, but it would fail on correct markup. The scanner counts
+ *  `<div`/`</div>` from the band's opening tag to its matching close, so the exemption is the whole
+ *  element and nothing else; a date OUTSIDE the band is still `join-date-painted` (the exemption is on
+ *  the element, not on the word). The selftest plants both halves — the nested band exempt, the outside
+ *  date red — and an unbalanced band is left IN the text rather than stripped past its end. */
+const stripBand = (html) => {
+  const OPEN = /<div\b[^>]*data-surface="meeting"[^>]*>/g;
+  const parts = [];
+  let last = 0;
+  let m;
+  while ((m = OPEN.exec(html)) !== null) {
+    let depth = 1;
+    const tagRe = /<div\b|<\/div>/g;
+    tagRe.lastIndex = m.index + m[0].length;
+    let t;
+    let end = -1;
+    while ((t = tagRe.exec(html)) !== null) {
+      if (t[0] === '</div>') { depth--; if (depth === 0) { end = t.index + t[0].length; break; } }
+      else depth++;
+    }
+    if (end === -1) continue; // unbalanced: leave the band in the text, toward the finding
+    parts.push(html.slice(last, m.index), ' ');
+    last = end;
+  }
+  parts.push(html.slice(last));
+  return parts.join('');
+};
+const pageTextOf = (html) => visibleText(stripBand(html.replace(FRESHNESS_KEY, ' ')));
 /** Round 9 §4 (composition brief 2026-12-09, operator-confirmed): the tonal band is the ONE date this
  * page may print - the next date, its venue and one accent-on-ink control, the D89 band used as the
  * anchor it was reserved to be. `/join` joined `check:dated-surfaces`' RULED map for it in the same
- * round, and `NextMeetingBand.astro` is the one component that paints it, from the same
+ * round, and `Meeting.astro` is the one component that paints it, from the same
  * `headlineMeeting` call the hero makes. The exemption is on the element, not on the word (the same
  * shape MS49's rebuild-key exemption has): a date OUTSIDE the band is still `join-date-painted`, and
- * the regex is deliberately non-greedy against the band's own `</div>` - `NextMeetingBand.astro`
- * paints no nested div, and if one ever lands here the under-strip fails toward the finding, not away
+ * the strip is a balanced scanner (`stripBand`) because round 10 D2's band is a nested tree — if a band
+ * ever lands here unbalanced the under-strip fails toward the finding, not away
  * from it (D471: a silent exemption is a rule that stopped being tested). */
-const TONAL_BAND = /<div[^>]*data-surface="next-meeting-band"[\s\S]*?<\/div>/g;
-const pageTextOf = (html) => visibleText(html.replace(FRESHNESS_KEY, ' ').replace(TONAL_BAND, ' '));
 
 /** A JSON file this gate cannot work without, read with its reason attached: a missing or malformed artifact
  *  says which file and why in one line instead of dying on a stack trace. This is the `readJson(path, why)`
@@ -190,7 +220,7 @@ export const joinFindings = (painted, headings, urls = {}, { today = new Date(),
   // whose date is the day the artifact was built - a fact about the file, not a meeting, and a fact
   // `check:freshness` already holds to a real, non-future `data-generated-on` value.
   // Round 9 §4 (composition brief 2026-12-09, operator-confirmed) exempts a second element: the tonal band
-  // `<div data-surface="next-meeting-band">`, the D89 anchor carrying the next date, its venue and one
+  // `<div data-surface="meeting">`, the D89 anchor carrying the next date, its venue and one
   // accent-on-ink control - ruled onto `check:dated-surfaces`' list in the same round, computed by the
   // hero's own `headlineMeeting` call, and held to the record by `check:freshness`'s date-claim pair.
   // A date painted anywhere else on the page is still a finding; the exemptions are on the element, not on
@@ -308,9 +338,11 @@ if (selftest) {
     { name: 'the footer rebuild key is not a meeting date', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<p id="data-note" data-freshness-note>This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span>.</p>'), want: [] },
     { name: 'a meeting date painted beside the rebuild key', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<p>Your first one is Dec 5.</p><p id="data-note" data-freshness-note>This page was rebuilt on Nov 29, 2026.</p>'), want: ['join-date-painted'] },
     // Round 9 §4: the ruled band's date is the one date this page may print; the same date OUTSIDE the band
-    // is still the finding (the exemption is on the element, not on the word).
-    { name: 'the ruled band carries the next date', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<div data-surface="next-meeting-band" data-date="2026-12-12"><p>Next meeting</p><p>Saturday, December 12 at 12:00 pm Central</p><p>Angel Food Bakery</p><a href="/dates">all the dates</a></div>'), want: [] },
-    { name: 'the same date outside the band is still a finding', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<div data-surface="next-meeting-band" data-date="2026-12-12"><p>Saturday, December 12</p></div><p>and again on Dec 5</p>'), want: ['join-date-painted'] },
+    // is still the finding (the exemption is on the element, not on the word). Round 10 D2: the band is a
+    // nested tree (`Meeting.astro`), so the clean control plants a date INSIDE a nested div — the old
+    // non-greedy strip would have left it behind and failed correct markup.
+    { name: 'the ruled band carries the next date', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<div data-surface="meeting" data-date="2026-12-12"><p class="kicker">Next meeting</p><div class="mt-3 flex"><div aria-hidden="true">Dec</div><div><p><time datetime="2026-12-12"><span class="sr-only">Saturday, December 12 at </span><span>12:00 pm Central</span></time></p><p>Angel Food Bakery</p></div></div><p class="mt-4"><a href="/dates">see the dates</a></p></div>'), want: [] },
+    { name: 'the same date outside the band is still a finding', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<div data-surface="meeting" data-date="2026-12-12"><div><p>Saturday, December 12</p></div></div><p>and again on Dec 5</p>'), want: ['join-date-painted'] },
   ];
   let bad = 0;
   for (const c of cases) {

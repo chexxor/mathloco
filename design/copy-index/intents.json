@@ -235,13 +235,18 @@
         "the club meets twice monthly in the twin cities"
       ],
       "ruling": "D524",
-      "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`. Round 9 §9 A1 (S218, D616, 2026-12-09) reverses the sole-surface clause for this idea: the goal the operator confirmed lists A6 ('cadence absent from /') as page-fixable, so the sentence returns to `/` as a particulars row beside Arrive/Cost/Bring. `soleSurface` comes off the row and `alsoOn` names `/`; R7's detector now watches the declaration rather than refusing a second route. The measured refusal of 2026-11-28 (the sentence inside the HERO, 87px against check:card-size R3's fold budget) is untouched — the row goes in the card below the fold, where no fold budget applies.",
+      "note": "The operator's answer to this round's question, 2026-12-03 (**S164**, **D559**): strictly one surface per idea. The cadence sentence left the home page's 'How it works' card (`src/components/Schedule.astro`'s `{compact && rhythm && <p>{rhythm}</p>}` is gone), and the empty-state ring states the cadence only on `/dates`; the hero and `/past` rings fall back to 'The club keeps its dates in its own groups.' The phrase is in `src/lib/cadence.mjs`'s list, so `check:content` requires the source to name it - the substring 'monthly' inside 'twice monthly' is not a licence @measured 2026-12-03 by `npm run check:content:selftest`. `check:copy-index` R7 is the detector: a row declaring `soleSurface` that carries an `alsoOn` or reaches a second route fails @measured 2026-12-03 by `npm run check:copy-index:selftest`. Round 9 §9 A1 (S218, D616, 2026-12-09) reverses the sole-surface clause for this idea: the goal the operator confirmed lists A6 ('cadence absent from /') as page-fixable, so the sentence returns to `/` as a particulars row beside Arrive/Cost/Bring. `soleSurface` comes off the row and `alsoOn` names `/`; R7's detector now watches the declaration rather than refusing a second route. The measured refusal of 2026-11-28 (the sentence inside the HERO, 87px against check:card-size R3's fold budget) is untouched — the row goes in the card below the fold, where no fold budget applies. Round 10 D5 (S222/D622, 2026-12-09) ratified the WORDS: the string is now src/content.json's `rhythmClaim` slot — \"Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session.\", the critique's own sentence with its semicolon — and it renders identically on /, /dates and /join from that one slot, because repetition builds memory only if the words are the same. The generated sentence (D383) survives as the TRIGGER on the two calendar surfaces: the row and the lede paint the claim only while the published rows show the gap, so the typed claim ships exactly while the data corroborates it (D189's guard); /join paints the standing row with the slot.",
       "alsoOn": [
         {
           "page": "/",
-          "why": "Round 9 §9 A1 (composition brief 2026-12-09, D616): the critique names 'cadence absent from /' as a live item and the operator's goal lists A6 as page-fixable. The rhythm sentence returns to the home page's 'How it works' particulars list as a Rhythm row — the generated sentence (D383), never a typed frequency word, so the claim is the rows' own and cannot go stale with the next harvest. This supersedes D559's sole-surface clause for the cadence idea only (S218); the empty-state ring keeps /dates alone.",
+          "why": "Round 9 §9 A1 (composition brief 2026-12-09, D616): the critique names 'cadence absent from /' as a live item and the operator's goal lists A6 as page-fixable. The rhythm sentence returns to the home page's 'How it works' particulars list as a Rhythm row. CORRECTED in the same commit that makes it stale (round 10 D5, S222/D622): the row now paints the ratified `rhythmClaim` string, not the generated sentence — the generated sentence (D383) survives as the trigger, so the claim ships only while the published rows show the gap (D189's guard). This supersedes D559's sole-surface clause for the cadence idea only (S218); the empty-state ring keeps /dates alone.",
           "ruling": "D616",
           "state": "the band holds rows whose published gap the sentence names"
+        },
+        {
+          "page": "/join",
+          "why": "Round 10 D5 (critique 2026-12-09, S222/D622): the critique paraphrased the rhythm claim on /join and named the defect — repetition builds memory only if the words are the same — so the ratified string joins the page's particulars list as its Rhythm row, byte-identical to / and /dates from the one `rhythmClaim` slot. This page is not a calendar surface, so the row stands with the slot (a cleared slot paints no row) rather than on the rows' gap trigger.",
+          "ruling": "D622"
         }
       ]
     },
@@ -386,12 +391,10 @@
       "id": "I12",
       "intent": "there is no syllabus, no reading list and no current focus",
       "owner": "/",
-      "status": "shipped",
-      "needles": [
-        "there is no syllabus, no reading list to keep up with"
-      ],
+      "status": "missing",
+      "needles": [],
       "ruling": "D524",
-      "note": "MS76 (S182, D578): one slot, one surface. The `/dates` copy of the 'How it works' card is deleted, which is the duplication D515 tolerated until an instrument could see it."
+      "note": "MS76 (S182, D578): one slot, one surface. The `/dates` copy of the 'How it works' card is deleted, which is the duplication D515 tolerated until an instrument could see it. Round 10 D4 (S222/D622, 2026-12-09): the Format row left the particulars list — the critique names a 40-word paragraph in a list whose other rows are single sentences as the defect — and the sentence is quoted here so a letter can ask it back verbatim: \"There is no syllabus, no reading list to keep up with, and no current focus. Nobody sets an agenda. People bring what they are curious about, and the conversation runs in the club's chat.\" The `noSyllabus` slot keeps its source in src/content.json unpainted (the precedent `venues` and `membership` set). The trigger to re-price it is the next round that touches the 'How it works' card or an operator letter. One consequence recorded, not hidden: D368's open-gap example was this sentence, and with it off `/` the site names no gap in the open until a letter puts one back."
     },
     {
       "id": "I13",
@@ -420,14 +423,8 @@
         "check here before you plan around one"
       ],
       "ruling": "D524",
-      "note": "MS76 (S182, D578): `/dates` gets this from the page lede, not from the 'How it works' card, because `/dates` no longer paints that card. The needle is written in two pieces so it survives both the em-dash fix (F14) and any rewording of the clause in between.",
-      "alsoOn": [
-        {
-          "page": "/",
-          "why": "one slot (schedule.changeNote), two surfaces (D515)",
-          "ruling": "D524"
-        }
-      ]
+      "note": "MS76 (S182, D578): `/dates` gets this from the page lede, not from the 'How it works' card, because `/dates` no longer paints that card. The needle is written in two pieces so it survives both the em-dash fix (F14) and any rewording of the clause in between. Round 10 D4 (S222/D622, 2026-12-09): the Changes row left `/`'s particulars list — the critique names a risk disclosure at equal weight to 'Cost: Free' as hedging that suppresses action — so the `/` alsoOn entry comes off in the same commit that deletes the markup, and `/dates`' lede is the one surface the caveat ships on now. The closing band's data-note (I38) states the build's relationship to the schedule on every route.",
+      "alsoOn": []
     },
     {
       "id": "I15",
@@ -570,7 +567,7 @@
       "owner": "/404",
       "status": "shipped",
       "needles": [
-        "everything the club publishes sits behind two links"
+        "everything the club publishes sits behind these links"
       ],
       "ruling": "D528",
       "note": "D528: the 404 is the only page allowed to restate the site's structure in prose, because on that page the nav may be the thing that failed."
@@ -592,7 +589,7 @@
       "status": "shipped",
       "needles": [
         "you only need one to start",
-        "three ways in: come to a meeting"
+        "come to a meeting, read the chat"
       ],
       "ruling": "S221",
       "note": "S221/D621 (2026-12-09): the idea's claim half ('you only need one to start') is promoted to the masthead h1 and the lede keeps the enumeration; the earlier single-sentence needle ('three ways in, and you only need one to start', D523) is split across the two surfaces. The kicker 'Join' carries the nav word, the critique's /dates pattern."
@@ -735,12 +732,10 @@
       "id": "I37",
       "intent": "the club's calendar can be added to Google, Apple and Outlook and updates when a date changes",
       "owner": "site-band",
-      "status": "shipped",
-      "needles": [
-        "add to a calendar: google, apple and outlook can all follow it"
-      ],
+      "status": "missing",
+      "needles": [],
       "ruling": "D524",
-      "note": "Band copy: one component, six pages (D307, D407). The index records it once."
+      "note": "Band copy: one component, six pages (D307, D407). The index records it once. Round 10 D6 (S222/D622, 2026-12-09): the explainer sentence left the closing band — the critique read two calendar links and two explanations of the same link and ruled the duplicate link and the explainer out — and the sentence is quoted here so a letter can ask it back verbatim: \"Add to a calendar: Google, Apple and Outlook can all follow it, and it changes when the club changes a date.\" The band's `Add to a calendar` LINK stays as the site-wide carrier (check:rsvp-page / check:page-exit read that nav); the explanation's fact travels where the critique puts it — `/dates`' lede carries the change caveat (I14) and the data-note (I38) states the build's relationship to the schedule. Status missing because no sentence carries the idea now; the trigger to re-price it is the next round that touches the closing band or an operator letter."
     },
     {
       "id": "I38",
@@ -868,6 +863,16 @@
           "page": "/",
           "why": "the hero card and every /dates row are the same EventCard component (check:card-parity), so the venue line cannot be edited on one surface alone",
           "ruling": "D515"
+        },
+        {
+          "page": "/chat",
+          "why": "round 10 D2 (S222/D622) made Meeting.astro the one module on /chat and /join; its date line carries the venue address exactly as the hero card and the /dates rows do, and check:component-parity reads the same handle on both",
+          "ruling": "S222/D622"
+        },
+        {
+          "page": "/join",
+          "why": "as /chat: Meeting.astro is the ruled band on both routes (round 10 D2), so the venue line ships there by the same ruling that made the module one",
+          "ruling": "S222/D622"
         }
       ],
       "note": "Carried as fragments: a venue line is not a sentence, and the fragment filter (design/copy-reading.mjs) would otherwise leave it invisible to the index. The venue NAME alone is deliberately not a fragment: MS64 printed a finished date's venue on /past, and a bare-name fragment matched it, so the index claimed a past meeting's place as this row's intent @measured 2026-12-02 by `npm run check:copy-index` (1 finding: page-carries-unowned-intent, I46 on /past). The pair the card prints is the intent; a name on a different date is a different fact (I49)."
@@ -1045,7 +1050,7 @@
         "left this year"
       ],
       "ruling": "D614",
-      "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is rhythmSentence's generated cadence (I07 owns the cadence idea; this row owns the masthead that carries it)."
+      "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is the cadence the masthead carries (I07 owns the cadence idea; this row owns the masthead). CORRECTED in the same commit that makes it stale (round 10 D5, S222/D622): the lede is the ratified rhythmClaim string from src/content.json, not rhythmSentence's generated sentence — the generated sentence's emptiness is still the trigger, so the lede stands only while the rows show the gap."
     }
   ]
 }

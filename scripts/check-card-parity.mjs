@@ -180,7 +180,7 @@ function surfaceFindings(s) {
   // A card that names itself paints the name before the date it is the name of. A ROW is not judged here: its
   // order is `check:row-geometry`'s rule, and duplicating it here would put one rule in two homes (S015).
   if (s.kind === 'card' && s.titleAt >= 0 && s.headAt >= 0 && s.titleAt > s.headAt) {
-    fails.push({ rule: 'card-title-after-date', detail: `${s.route} (${s.kind}): the card's h2 "${s.head}" is painted after its data-head hour line, so a reader meets ${s.date} and its hour before they learn the card is the next meeting. Draw the title in the band above the when column (EventCardTitle.astro with band, via the titleFirst prop) - the round-7 read's A2 (MS81).` });
+    fails.push({ rule: 'card-title-after-date', detail: `${s.route} (${s.kind}): the card's h2 "${s.head}" is painted after its data-head hour line, so a reader meets ${s.date} and its hour before they learn the card is the next meeting. Draw the title in the band above the grid (EventCardTitle.astro's card branch - the kicker h2) - the round-7 read's A2 (MS81).` });
   }
   return fails;
 }
@@ -324,14 +324,20 @@ const CASES = [
   // or this gate is `check:row-geometry`'s rule wearing another name (S015).
   ['row-date-first-clean', null, 'dates/index.html'],
   // MS81 (A2) restored: the hero's name pushed back below its hour line, which is the order the round-7 read
-  // named as the defect. The band h2 is moved into the copy lane, class list aside.
+  // named as the defect. The band h2 is moved to the end of the copy lane's `<dl>`, class list aside (the copy
+  // zone is the row grammar's `<dl data-copy>` since the 2026-12-10 row-grammar move).
   ['card-title-after-date', (h) => inHero(h, (s) => {
     const m = /<h2\b[^>]*data-row-label="[^"]*"[^>]*>[\s\S]*?<\/h2>/.exec(s);
     if (!m) throw Error('the hero card paints no h2 with a data-row-label handle - EventCardTitle.astro is not drawing it (D265)');
     const h2 = m[0].replace(' lg:col-span-2', '');
     const rest = s.replace(m[0], '');
-    const at = rest.indexOf('<div data-copy');
-    if (at === -1) throw Error('the hero card has no copy lane to plant the title back into');
+    // The rule reads the title against the `data-head` hour line, and since the 2026-12-10 row-grammar
+    // move `data-head` sits INSIDE the copy lane's `<dl>` - planting the h2 at the lane's opening tag
+    // leaves it before the hour line and the rule never fires @measured 2026-12-10. The planting moves
+    // the title to where the defect actually lives: after the hour sentence's own div.
+    const head = /<div data-head>[\s\S]*?<\/div>/.exec(rest);
+    if (!head) throw Error('the hero card has no data-head hour line to plant the title after (D265)');
+    const at = head.index + head[0].length;
     return rest.slice(0, at) + h2 + rest.slice(at);
   })],
 ];

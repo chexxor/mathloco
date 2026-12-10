@@ -1,0 +1,117 @@
+---
+/**
+ * Meeting.astro — the one `<Meeting>` module, every route (round 10 D2, critique 2026-12-09, S222/D622).
+ *
+ * WHY THIS COMPONENT EXISTS. Round 9 gave the two card-free routes (`/join`, `/chat`) a tonal band, and
+ * round 10's critique read the result as two renderings of one element: the stamp form (`Dec / 9 / Wed`)
+ * on `/` and `/dates`, the sentence form ("Wednesday, December 9 at 6:00 pm Central") on `/chat` and
+ * `/join`. "A signature element works only by being invariant." The critique's spec is three parts — a
+ * date stamp, a div carrying the time range, the venue and the address, and exactly one control — and the
+ * imperative is "Absorb the /chat and /join instances. Delete their sentence form." `NextMeetingBand.astro`
+ * is deleted in the same commit that lands this file; the band's ruling history travels with it (its
+ * header comment is the record `check:tonal-mass` and `check:dated-surfaces` cite).
+ *
+ * THE STAMP IS `EventLeaf`, NOT A SECOND DRAWING. The critique's sketch names `<DateStamp/>` — month
+ * micro-caps / day / weekday micro. `EventLeaf.astro` IS that stamp, and it is the site's one drawing of
+ * a date (D227: a leaf written twice is a date printed twice; D511: the one drawing of one date). The
+ * critique's sketch prices the day at display-3; the leaf keeps its default heading step instead, because
+ * `check:registers` (G1, round 9) holds each route to four `--text-*` steps and `/join` and `/chat`
+ * already spend theirs (display-1 masthead, heading sections, lede, label) — a fifth step would fail the
+ * gate the critique's own round built. The stamp form is the form: what varies between the routes is the
+ * surface around it, never the drawing.
+ *
+ * THE SENTENCE CARRIES ONLY WHAT THE STAMP DOES NOT (D3). The band used to print the whole date as a
+ * sentence beside nothing; now the stamp carries the date and the time line carries the hour range and
+ * the zone — "6:00 pm – 8:00 pm Central" — with the wide date in an `sr-only` half of the `<time>`, the
+ * exact shape `EventCard.astro` shipped in round 10 §1a. The leaf is `aria-hidden` (D327: a date is said
+ * once), so the sr-only half is what a screen reader hears; nothing visible repeats the stamp. A
+ * pre-rendered page may carry no relative word (MS77's `bakedWordFindings`), so the band prints none —
+ * the hour is an hour, not "Today".
+ *
+ * THE CONTROL IS THE MODULE'S OWN, AND THERE IS EXACTLY ONE. `see the dates` — the `dates-page` registry
+ * row's own vocabulary (`names` + `asks`, `src/lib/links.mjs`), the label `/chat` already carried —
+ * painted in `--color-accent-on-ink`, the band's one accent element (5.69 on the ink, @measured
+ * 2026-12-09 by design/grill/okcolor.mjs), so round 9 §4's "one accent per viewport band" counts it and
+ * nothing else. It carries no `data-control`: D139 reserves that attribute for a page's one primary, and
+ * both pages already own one (the lead join channel on `/join`, the Discord invite on `/chat`). The label
+ * is NOT a prop: a module that takes its words per route is two modules, and the near-duplicate floor
+ * (three shared content words, `check:content`) keeps the three-word label apart from `/join`'s
+ * "When you're ready to come, see the dates." pointer sentence on the same page.
+ *
+ * THE HANDLES ARE THE INTERFACE (D173). `data-surface="meeting"`, `data-date`, `data-venue-key`,
+ * `data-venue-name`, `data-venue-address` and `data-cta-block="dates-page"` are what `check:tonal-mass`,
+ * `check:dated-surfaces`, `check:freshness`, `check:section-scope` and `check:cta-context` read off the
+ * built bytes; the band's date comes from `headlineMeeting(upcoming(), todayIn(), clockNow())` — the
+ * SAME call the hero and the nav chip make (`src/lib/event-window.mjs`, MS77/S193/D588), so the band
+ * cannot name a date the page of record does not print.
+ */
+import { upcoming, formatDate, timeSpan } from '../lib/content.ts';
+import { todayIn, clockNow } from '../lib/events.mjs';
+import { headlineMeeting } from '../lib/event-window.mjs';
+import { zoneWord } from '../lib/event-item.mjs';
+import EventLeaf from './EventLeaf.astro';
+
+const meeting = headlineMeeting(upcoming(), todayIn(), clockNow());
+// The zone word rides the hour exactly as the card's does (MS76 F6, S178/D574): the feed's own TZID,
+// read through the one function `check:time-zone` reads. `timeSpan()` answers "time not set" for an
+// unsettled row (D169/D172), and a band that guessed an hour would be a second calendar.
+const zone = meeting ? zoneWord(meeting) : '';
+// No `max-w-measure` on the band (round 9 §3/§7): it lives in `main`'s 563px prose column, which IS the
+// measure. The band fills the column on both routes that carry it.
+---
+
+{meeting && (
+  <div
+    class="tonal-band rounded-card px-6 py-6 mt-8"
+    data-surface="meeting"
+    data-date={meeting.date}
+    data-venue-key={meeting.venueName ?? undefined}
+    data-cta-block="dates-page"
+  >
+    {/* The band's label: the hero card's own title words (`Next meeting`), in the kicker register
+        (R4, chrome) restated on the dark ground by `.tonal-band .kicker`. No `data-kicker` — that
+        handle is the masthead's (check:naming admits exactly one, above the h1), and this is a label
+        inside a block, not an eyebrow. */}
+    <p class="kicker">Next meeting</p>
+    {/* The stamp and the facts, one drawing each: the leaf is the date as a block (D511), the facts div
+        is what the stamp does not carry — the hour range, the room's name, the street. The wide date
+        rides the `<time>` as its sr-only half, so the date is painted once and spoken once (D327). */}
+    <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:gap-6">
+      <EventLeaf date={meeting.date} />
+      <div class="min-w-0">
+        <p class="text-lede leading-prose font-body tabular-nums lining-nums">
+          <time datetime={meeting.date}>
+            <span class="sr-only">{formatDate(meeting.date, 'wide')} at </span>
+            <span>{timeSpan(meeting)}{zone}</span>
+          </time>
+        </p>
+        {/* The venue: the NAME, the fact the card's copy lane leads with (MS49 ask 7), then the ADDRESS
+            beneath it (round 10 D2's div carries "time range, venue, address"). `data-venue-name` /
+            `data-venue-address` are the handles `check:tonal-mass`, `check:card-parity` and
+            `design/schedule-geometry.mjs` read (D173). */}
+        {meeting.venueName && (
+          <p class="mt-2 text-label font-semibold" data-venue-name={meeting.venueName}>
+            {meeting.venueName}
+          </p>
+        )}
+        {meeting.venueAddress && (
+          <p class="mt-1 text-body leading-prose" data-venue-address={meeting.venueAddress}>
+            {meeting.venueAddress}
+          </p>
+        )}
+      </div>
+    </div>
+    {/* The band's ONE control: the page of record, in the band's accent. Quiet by D139's rule (no
+        `data-control`), accented by round 9 §4's (the band carries one), and the registry's own words —
+        `check:ext-links` does not govern an internal anchor, and the block the band declares is the
+        words above it. */}
+    <p class="mt-4 text-label">
+      <a
+        href="/dates"
+        data-cta="dates-page"
+        class="text-label font-semibold text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text transition"
+        >see the dates</a
+      >
+    </p>
+  </div>
+)}

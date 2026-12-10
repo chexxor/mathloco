@@ -54,6 +54,56 @@ const ALLOWLIST: AllowlistEntry[] = [
       + 'reaches a page or the Worker. Re-check when astro ships a release whose picomatch is >4.0.7, '
       + 'and re-check the cone (not this entry) if a NEW advisory lands on a shipped runtime package.',
   },
+  {
+    name: 'css-what',
+    severity: 'moderate',
+    reason:
+      'Three own advisories (GHSA-4x64-245j-54h4 scope-escape, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff '
+      + 'parser/serializer stack overflow), range <8.1.0. npm\'s only remediation is a semver-major downgrade '
+      + 'of the whole cone (astro 5.15.9, @measured 2026-12-10 by `npm audit --json --omit=dev`); no patched '
+      + 'release exists. css-what is reached only through css-select -> svgo -> astro, i.e. the build-time '
+      + 'compiler and image pipeline: @measured 2026-12-10 `grep -rl css-what dist | wc -l` = 0, so none of '
+      + 'this code reaches a page or the Worker. Re-check when css-what ships 8.1.0 and the cone follows, or '
+      + 'when a css-what byte appears in dist.',
+  },
+  {
+    name: 'css-select',
+    severity: 'moderate',
+    reason:
+      'Inherits every css-what advisory (via: ["css-what"]); no own advisory, no patched release short of the '
+      + 'semver-major cone downgrade. Build-time only: @measured 2026-12-10 `grep -rl css-select dist | wc -l` '
+      + '= 0. Re-check with the css-what entry.',
+  },
+  {
+    name: 'svgo',
+    severity: 'moderate',
+    reason:
+      'Inherits css-select -> css-what (via chain); svgo is Astro\'s build-time SVG optimizer. @measured '
+      + '2026-12-10 `grep -rl svgo dist | wc -l` = 0. Re-check with the css-what entry.',
+  },
+  {
+    name: 'astro',
+    severity: 'moderate',
+    reason:
+      'Inherits svgo (via: ["svgo"]); the cone root is css-what, build-time. npm\'s only remediation is the '
+      + 'semver-major downgrade to 5.15.9 from 7.4.12 (@measured 2026-12-10). Re-check when astro ships a '
+      + 'release whose cone carries no css-what advisory.',
+  },
+  {
+    name: '@astrojs/cloudflare',
+    severity: 'moderate',
+    reason:
+      'Inherits astro (via: ["astro"]); no own advisory, no patched release short of the semver-major cone '
+      + 'downgrade. The adapter ships the Worker entry, which is build output, not this package\'s code: the '
+      + 'advisory cone (css-what) measures 0 bytes in dist. Re-check with the astro entry.',
+  },
+  {
+    name: '@astrojs/svelte',
+    severity: 'moderate',
+    reason:
+      'Inherits astro (via: ["astro"]); no own advisory, no patched release short of the semver-major cone '
+      + 'downgrade. Re-check with the astro entry.',
+  },
 ];
 
 const RANK: Record<string, number> = { low: 1, moderate: 2, high: 3, critical: 4 };
