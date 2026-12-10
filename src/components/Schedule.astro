@@ -325,9 +325,22 @@ const rhythmClaim = value(content.rhythmClaim);
 // for the state the brief did not name, registered as intent I65 so the operator can strike it.
 const yearPrefix = todayIn().slice(0, 4);
 const datesLeftThisYear = all.filter((e) => String(e.date ?? '').startsWith(yearPrefix)).length;
-const headline = datesLeftThisYear > 0
-  ? `${datesLeftThisYear} ${datesLeftThisYear === 1 ? 'date' : 'dates'} left this year, and what happens at each`
-  : 'The next dates, and what happens at each';
+// Round-11 critique §1.3 (2026-12-10, operator-routed): the headline is COMPOSED, not substituted. The old
+// form printed the numeral in every state - "0 dates left this year" was one harvest away from being the
+// H1, and "1 date" read as data where the voice says "One date". The critique's three cases, with its own
+// rule: spell out 0-9 at the head of a headline; pluralise "each" only when n > 1 (one date has no "each").
+// The zero state is the critique's sentence verbatim - it names the state, the cadence and where the next
+// date lands, because the page of record's whole job in that state is to say what happens next. The n=0 case
+// splits in two: NOTHING scheduled at all (the critique's sentence) versus dates that exist but all fall in
+// a later year (the frame phrase stays true and carries no count).
+const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+const headline = all.length === 0
+  ? 'Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.'
+  : datesLeftThisYear === 0
+    ? 'The next dates, and what happens at each'
+    : datesLeftThisYear <= 9
+      ? `${NUMBER_WORDS[datesLeftThisYear]} ${datesLeftThisYear === 1 ? 'date left this year.' : 'dates left this year, and what happens at each.'}`
+      : `${datesLeftThisYear} dates left this year, and what happens at each.`;
 // Round-6 review, `/dates`/Revise (D405): "the format words are never defined on this page. A visitor arriving
 // from search learns what a 'Study session' is only by going to `/join`. Add five words at first use." The
 // first use on this page **is** the rhythm sentence above - it is what says "for a social", "for a study

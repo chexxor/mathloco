@@ -83,12 +83,21 @@ const cadence = value(content.cadence);
 /** **S164** / **D559** (the operator's answer to this round's question, 2026-12-03): the cadence idea is
  *  painted on exactly one surface, and that surface is the page of record. The hero ring and the `/past` ring
  *  therefore take the fallback - a cadence stated on three surfaces is three statements of one fact, and
- *  `check:copy-index` R7 is the gate that now refuses it. */
+ *  `check:copy-index` R7 is the gate that now refuses it.
+ *
+ *  Round-11 critique §1.2 (2026-12-10, operator-routed) supersedes D550's silence rule for the HERO's title:
+ *  the zero state names its own state - "No date is set yet." - because a visitor who lands on a hero that
+ *  says nothing about the calendar cannot tell "the club has no date" from "this page broke" in the one
+ *  sentence they read. The answering blocks stay below it: the critique asks the state to NAME itself, not to
+ *  stop answering. The `/dates` ring keeps its title - the headline above that ring carries the state
+ *  ("Nothing is scheduled. …", I65), and a page saying it twice is the defect D273 exists for. */
 const TITLE = state === 'beyond-window'
   ? 'The next date is past the window this page shows.'
-  : cadence && surface === 'dates'
-    ? `The club meets ${cadence.toLowerCase()} in the Twin Cities.`
-    : 'The club keeps its dates in its own groups.';
+  : surface === 'hero'
+    ? 'No date is set yet.'
+    : cadence && surface === 'dates'
+      ? `The club meets ${cadence.toLowerCase()} in the Twin Cities.`
+      : 'The club keeps its dates in its own groups.';
 
 const windowLine = state === 'beyond-window'
   ? `That is more than ${HORIZON_WEEKS} weeks out, and this page lists the ${HORIZON_WEEKS} weeks it can show at once. The calendar file carries every date the organizer has made, however far out.`
@@ -108,6 +117,17 @@ const venueLine = typeof content.venues?.value === 'string' && content.venues.va
 const topicList = threads().slice(0, 6);
 const howLines = answers();
 const exits = standingExits(config.URLs);
+/* Round-11 critique §1.2 (2026-12-10): the HERO's zero state asks two things the state can actually offer -
+ *  hear about the next date where the club talks, and read the dates it has held - not the two platform
+ *  groups. "Join the chat to hear first" is the state's one ask (the hero block's primary control in this
+ *  state; `/` paints no other primary while the calendar holds nothing), "See past dates" the secondary the
+ *  critique names. Both are internal routes, so neither carries a `target` or a new-tab qualifier. The
+ *  `/dates` and `/past` rings keep the standing platform exits (MS50's pair, S128's one-weight rule) - the
+ *  critique specs the hero, and on the page of record the two groups are the exits that announce a date. */
+const heroExits = [
+  { href: '/chat', label: 'Join the chat to hear first', cta: 'chat-page', control: 'primary' },
+  { href: '/past', label: 'See past dates', cta: 'past-page', control: 'secondary' },
+];
 ---
 {/* The notice ring: the state itself, in the notice grammar round 7 chose (status word, lede-weight title,
    body line), in one box with one boundary (operator ruling, 2026-11-03). `role="status"` is what makes it
@@ -196,17 +216,28 @@ const exits = standingExits(config.URLs);
     {/* MS50 (S130, D514) replaced the single primary here with the two group exits at one weight: both
         `data-control="secondary"`, both the identical class list, both from `standingExits()`, so the notice
         cannot paint a platform the resolver does not know (D264) or rank one platform above the other (the
-        operator's MS49 ask 1 ruling, S128). They sit BELOW the ring, not inside it: one box, one edge. */}
-    {exits.map((e) => (
-      <a
-        href={e.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-cta={e.cta}
-        data-control="secondary"
-        class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
-      >{e.label}<span class="sr-only">{newTabQualifier(e.label, e.platform)}</span></a>
-    ))}
+        operator's MS49 ask 1 ruling, S128). They sit BELOW the ring, not inside it: one box, one edge.
+        Round-11 critique §1.2 swaps the HERO's pair for the chat + past exits above; the platform pair
+        stays on the surfaces the critique does not spec. */}
+    {surface === 'hero'
+      ? heroExits.map((e) => (
+          <a
+            href={e.href}
+            data-cta={e.cta}
+            data-control={e.control}
+            class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+          >{e.label}</a>
+        ))
+      : exits.map((e) => (
+          <a
+            href={e.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta={e.cta}
+            data-control="secondary"
+            class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+          >{e.label}<span class="sr-only">{newTabQualifier(e.label, e.platform)}</span></a>
+        ))}
   </div>
 )}
 

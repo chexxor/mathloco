@@ -1047,10 +1047,38 @@
       "owner": "/dates",
       "status": "shipped",
       "needles": [
-        "left this year"
+        "left this year",
+        "Nothing is scheduled"
       ],
       "ruling": "D614",
-      "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is the cadence the masthead carries (I07 owns the cadence idea; this row owns the masthead). CORRECTED in the same commit that makes it stale (round 10 D5, S222/D622): the lede is the ratified rhythmClaim string from src/content.json, not rhythmSentence's generated sentence — the generated sentence's emptiness is still the trigger, so the lede stands only while the rows show the gap."
+      "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is the cadence the masthead carries (I07 owns the cadence idea; this row owns the masthead). CORRECTED in the same commit that makes it stale (round 10 D5, S222/D622): the lede is the ratified rhythmClaim string from src/content.json, not rhythmSentence's generated sentence — the generated sentence's emptiness is still the trigger, so the lede stands only while the rows show the gap. COMPOSED in round-11 §1.3 (critique 2026-12-10, operator-routed): the headline is no longer a substituted numeral - 0-9 are spelled out at the head of the headline (\"One date left this year.\", \"Two dates left this year, and what happens at each.\"), \"each\" pluralises only when n > 1, ten and above stay numerals, and the zero-scheduled state carries the critique's sentence verbatim (\"Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.\"). The old n=0 frame phrase survives for the state where dates exist but none falls in the current year."
+    },
+    {
+      "id": "I66",
+      "intent": "the calendar's zero state names itself and offers the two things it can: hear about the next date first, and read the dates the club has held",
+      "owner": "/",
+      "status": "shipped",
+      "needles": [
+        "no date is set yet",
+        "join the chat to hear first",
+        "see past dates"
+      ],
+      "ruling": "round-11 critique §1.2 (2026-12-10, operator-routed)",
+      "note": "Round-11 critique §1 (2026-12-10) supersedes D550's silence rule for the surfaces the critique names: the hero ring's title is \"No date is set yet.\" and its exits are \"Join the chat to hear first\" (the state's one primary control) + \"See past dates\" (secondary), both internal routes. The same state line paints on /chat and /join in place of the Meeting band (round-11 §1 table: /chat is \"The live channel with nothing scheduled\" - the designed state names the state instead of leaving the page's date anchor silently missing). The sentences are the critique's own words where it names them; the /chat and /join carry the same one sentence, one idea, so they are alsoOn carries with the critique as the ruling. The answering blocks below the ring (cadence, platforms, venue, contact) stay: the critique asks the state to NAME itself, not to stop answering (D550's blocks survive; only its silence rule is superseded, for these surfaces).",
+      "alsoOn": [
+        {
+          "page": "/chat",
+          "why": "round-11 §1 table: /chat with nothing scheduled - the Meeting band's null branch is a designed state in the notice grammar, carrying the same state line and the module's one control (see the dates)",
+          "ruling": "round-11 critique §1 (2026-12-10)",
+          "state": "the calendar holds no upcoming date"
+        },
+        {
+          "page": "/join",
+          "why": "the same Meeting module on the same call; a band that vanishes without a word is the hole the null branch fills",
+          "ruling": "round-11 critique §1 (2026-12-10)",
+          "state": "the calendar holds no upcoming date"
+        }
+      ]
     }
   ]
 }

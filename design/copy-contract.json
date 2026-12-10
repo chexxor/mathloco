@@ -72,24 +72,36 @@
       "audience": "first-visitor",
       "sections": [
         {
-          "section": "2 dates left this year, and what happens at each",
+          "section": "One date left this year.",
           "audience": "first-visitor",
-          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences. Round 9 §1 (**D614**) restructured the masthead: the heading is the count claim (derived from the calendar, never typed), the nav's word moved to the kicker, and the cadence sentence is the lede - round 10 D5 (**S222**/**D622**) ratified its words as src/content.json's `rhythmClaim` slot, identical on `/`, `/dates` and `/join`, with the generated sentence's emptiness still the trigger. The heading text carries the count, so a harvest that changes it makes this row stale on purpose - the contract's job is to force the decision each time the heading changes.",
+          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences. Round 9 §1 (**D614**) restructured the masthead: the heading is the count claim (derived from the calendar, never typed), the nav's word moved to the kicker, and the cadence sentence is the lede - round 10 D5 (**S222**/**D622**) ratified its words as src/content.json's `rhythmClaim` slot, identical on `/`, `/dates` and `/join`, with the generated sentence's emptiness still the trigger. Round-11 critique §1.3 (2026-12-10, operator-routed) composed the heading: 0-9 are spelled out at the head of the headline, 'each' pluralises only when n > 1, and the zero-scheduled state carries the critique's own sentence. The heading text carries the count, so a harvest that changes it makes this row stale on purpose - the contract's job is to force the decision each time the heading changes.",
           "style": "data-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19",
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; heading composition ruled by the round-11 critique §1.3 (2026-12-10)",
           "ms76": "MS76 (S177, S182, D573, D578): the series headings are gone, so the page has one section - the list itself. `scripts/check-date-order.mjs` holds the chronological order, `scripts/check-row-labels.mjs` holds the label each row carries, and the 'How it works' card is deleted from this route (the same eight sentences shipped verbatim on `/` @measured 2026-12-05 by `node .design/tmp-repeat.mjs`). Round 9 (D614): the section's heading is now the derived count claim; the row moved with it in the same commit (a row that names a heading the build stopped making is contract-stale by design).",
           "variants": [
             {
-              "section": "1 date left this year, and what happens at each",
-              "state": "the calendar holds exactly one publishable date whose year is the snapshot zone's current year",
-              "ruling": "D614",
-              "why": "the count is derived (upcoming() filtered to the current year), so the singular form is a state of the same heading, not a second idea"
+              "section": "Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.",
+              "state": "the calendar holds no upcoming date at all",
+              "ruling": "round-11 critique §1.3 (2026-12-10)",
+              "why": "the critique's verbatim zero-state sentence: it names the state, the cadence and where the next date lands, because the page of record's whole job in that state is to say what happens next"
             },
             {
               "section": "The next dates, and what happens at each",
-              "state": "no publishable date is left in the current year (the fallback the round-9 brief did not name; a delegate frame phrase, intent I65)",
+              "state": "dates exist but none falls in the snapshot zone's current year (the frame phrase the round-9 brief did not name; intent I65)",
               "ruling": "D614",
-              "why": "the brief's count sentence has no true form at n=0, and the empty-calendar answer is CalendarAnswer's; the headline falls back to the page's purpose without a count"
+              "why": "the count sentence has no true form when the year holds none but later years do; the headline falls back to the page's purpose without a count"
+            },
+            {
+              "section": "Two dates left this year, and what happens at each.",
+              "state": "the calendar holds two to nine publishable dates in the current year (any n in 2..9 reads the same way with its spelled-out word)",
+              "ruling": "round-11 critique §1.3 (2026-12-10)",
+              "why": "0-9 are spelled out at the head of a headline; 'each' pluralises only when n > 1"
+            },
+            {
+              "section": "10 dates left this year, and what happens at each.",
+              "state": "the calendar holds ten or more publishable dates in the current year (any n >= 10 reads the same way with its numeral)",
+              "ruling": "round-11 critique §1.3 (2026-12-10)",
+              "why": "the critique spells out 0-9; ten and above stay numerals, the count remaining derived from upcoming()"
             }
           ]
         }

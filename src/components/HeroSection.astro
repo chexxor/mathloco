@@ -472,14 +472,17 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             `design/section-scope.json` names this region as the state the card region is replaced by, so a
             calendar running out does not read as a missing section.
             The exits sit BELOW the ring, not inside it, which is the same boundary the `/dates` notice keeps
-            (operator ruling, 2026-11-03): the ring is the notice's only edge. Both are `data-control="secondary"`
-            and carry the identical class list, so neither platform is heavier than the other.
+            (operator ruling, 2026-11-03): the ring is the notice's only edge. Round-11 critique §1.2 (2026-12-10)
+            swaps the hero's platform pair for the two exits the state can actually offer - "Join the chat to
+            hear first" (the state's one primary control) and "See past dates" (secondary) - so the declared
+            block names those two and the resolver's registry carries both (`past-page` joins `links.mjs` in
+            the same commit). The `/dates` and `/past` rings keep MS50's platform pair at one weight (S128).
             No date appears in this block: `/` is not a dated surface (D306, D340), and a state that cannot
             name a date must not print one. The home page gets the two blocks it can carry without repeating
             itself: the answer and the exits. Its topics, venue clause and "How it works" card are painted
             elsewhere on the same page, and putting them here would trip `check:content`'s near-duplicate rule. */}
       {noDate && (
-        <div data-surface="no-next-meeting" data-cta-block="meetup-group facebook-group" class="mt-6 sm:mt-8 max-w-measure">
+        <div data-surface="no-next-meeting" data-cta-block="chat-page past-page" class="mt-6 sm:mt-8 max-w-measure">
           <CalendarAnswer surface="hero" state={noDate.state} />
         </div>
       )}

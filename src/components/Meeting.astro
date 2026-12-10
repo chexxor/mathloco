@@ -114,4 +114,35 @@ const zone = meeting ? zoneWord(meeting) : '';
       >
     </p>
   </div>
-)}
+)
+/* Round-11 critique §1 (2026-12-10, operator-routed): the module's null branch is a DESIGNED state, not
+   silence. `/chat`'s critique row — "'The live channel' with nothing scheduled" — is the hole the band left
+   when `headlineMeeting` answered null: the page's one date anchor vanished and nothing said so. The state
+   names itself in the notice grammar (`role="status"`, the ring's one boundary — `inset-shadow-rule`, not a
+   border, D98/D103), carries the hero's ruled state line ("No date is set yet.", round-11 §1.2 — the same
+   sentence the hero ring paints, one idea in the club's own words) and keeps the module's one control.
+   Deliberately NOT `tonal-band`: G4's mass is the dated band (round 9 §4), and `check:tonal-mass` holds the
+   ruled routes to a band with a date, a venue and an accent control — a zero-state band wearing that class
+   would fail the gate the critique's own round built. The zero state answers in the notice voice instead;
+   `check:tonal-mass` only ever runs against a build that holds a date. */}
+{
+  !meeting && (
+    <div
+      role="status"
+      class="inset-shadow-rule rounded-control px-6 py-6 mt-8"
+      data-surface="meeting"
+      data-cta-block="dates-page"
+    >
+      <p class="kicker">Dates</p>
+      <h2 class="mt-1 text-lede font-bold text-ink font-body">No date is set yet.</h2>
+      <p class="mt-4 text-label">
+        <a
+          href="/dates"
+          data-cta="dates-page"
+          class="text-label font-semibold text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+          >see the dates</a
+        >
+      </p>
+    </div>
+  )
+}
