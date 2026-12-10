@@ -1,0 +1,461 @@
+#!/usr/bin/env node
+/**
+ * check:zero-state — W6 (round-11 critique §4): the day after the last date, every surface answers.
+ *
+ *   npm run check:zero-state              # the sweep: five frozen clocks over the shipped artifact
+ *   npm run check:zero-state:selftest    # plant each defect, require each to FAIL (D282)
+ *   node scripts/check-zero-state.mjs --only=t-1d,zero-upcoming
+ *
+ * Why this gate exists, and what the other calendar gates cannot do.
+ * The round-11 critique names five surfaces that break on the same day — the day after the last scheduled
+ * date — from one missing branch: the `/` hero ("Next meeting · Dec 19" in the past), the nav badge
+ * (`Dates19` becoming a past date), the `/dates` H1 ("0 dates left this year"), `events.ics` (a closed
+ * X-WR-CALDESC range — `check:feed-truth` owns that half), and `/chat` ("The live channel" with nothing
+ * scheduled). §1 landed the five answers (commit f92ff4c); this gate is §4's W6, the detector that keeps
+ * them honest at the clocks that reach them, and the critique calls it the T-9 gate: the last chance to
+ * land the detector before the date it audits arrives.
+ *
+ * The other calendar gates each audit ONE state at ONE clock: `check:empty-window` the empty window at the
+ * real clock, `check:calendar-degradation` the artifact at six derived clocks (but asking only "did the
+ * surface answer", not what it claims), `check:schedule-window` the rows at the build clock. None of them
+ * reads the ROUNDED claims a page makes at a frozen instant — a date labelled "Next" that is behind the
+ * clock, a headline that counts dates the page does not print, a badge that survives the calendar it
+ * advertises. Those are the claims this gate reads, at five instants derived from the snapshot around the
+ * anchor date (the first upcoming row at the real clock, else the last dated row):
+ *
+ *   t-1d          the day before the anchor: the date is ahead; every "Next" claim must name it
+ *   t-0h          the anchor's own start instant: the meeting is running; the claim must still stand
+ *   t+1m          one minute in: still running (the row's settled end has not passed)
+ *   t+1d          the day after the anchor: the window's first date is behind the clock
+ *   zero-upcoming a clock past the 8-week horizon of the last dated row: the snapshot holds zero
+ *                 upcoming events however far the calendar reached — the state the §1 answers were designed for
+ *
+ * The clock doctrine is `check:calendar-degradation`'s (ADR-0012, D512): `/` and `/dates` declare
+ * `prerender = false`, so the frozen clock reaches them through `render-snapshot --today --at`; the
+ * prerendered routes (`/chat`, `/join`, `/past`, `/404`) are bytes written at build time, so they are
+ * audited at the clock that actually reaches them — their build stamp, read off `data-generated-on` —
+ * and never at an instant they were never rendered at. `/chat`'s zero state is therefore a BUILD-TIME
+ * state: the null branch this gate audits is the one the next build after the last date paints.
+ *
+ * Findings, each naming the fix:
+ *   FAIL  past-next-label               a date carrying the `data-surface="next-meeting"` handle or the
+ *                                        nav's `data-nav-date` is behind the frozen clock, or its meeting
+ *                                        has ended at the frozen instant — a past date wearing "Next" is
+ *                                        the exact lie the critique's first table row names (MS77's class,
+ *                                        at a frozen clock).
+ *   FAIL  next-label-on-zero-calendar  the words "Next meeting" (visible text) or a `next-meeting` surface
+ *                                        are painted while the window holds no headline date — the critique
+ *                                        §1.1: "Never render the last date as 'Next'".
+ *   FAIL  headline-zero-numeral        a headline (h1/h2/h3) matches /0 dates? left/ or /zero dates? left/ —
+ *                                        §1.3 composes the headline with 0-9 spelled out, so a numeral zero
+ *                                        is the substitution defect coming back.
+ *   FAIL  badge-present-at-zero        the nav badge (`data-nav-date` / `nav-badge`) is painted while the
+ *                                        calendar holds no headline date — §1.4: "When null: no badge, no
+ *                                        pill, label unchanged".
+ *   FAIL  badge-missing-with-next-date the calendar holds a headline date but the nav paints no badge —
+ *                                        the mirror of the rule above: the badge is the nav's whole date
+ *                                        claim, and a date the window answers with no badge is a claim the
+ *                                        chrome dropped.
+ *   FAIL  headline-count-mismatch      the `/dates` masthead headline counts dates (word or numeral) that
+ *                                        disagree with the number of `data-surface="row"` rows the page
+ *                                        prints — §4 W6: "every count in a headline matches the number of
+ *                                        rendered rows". A count above MAX_ROWS is only honest with the
+ *                                        page's omission sentence, which this rule also reads.
+ *   FAIL  zero-surface-silent          the calendar is at zero and the surface that owes the visitor an
+ *                                        answer paints no state block: `/` and `/dates` owe their
+ *                                        `data-surface="no-next-meeting"` wrapper, `/chat` and `/join` owe
+ *                                        the `role="status"` null branch of `Meeting.astro`. Silence is not
+ *                                        a state (record 0010, DESIGN.md "States").
+ *
+ * Deliberately NOT enforced here: the feed's stamps and cancelled rows (`check:feed-truth`, W7), the exit
+ * weights and platform pairs of the empty notice (`check:empty-window`), the notice grammar at every clock
+ * (`check:calendar-degradation`), the nav chip's accessible name (`check:dated-surfaces`). One home per
+ * rule; this gate's question is only the rounded claims at frozen instants.
+ *
+ * The zero-upcoming instant is derived past the horizon on purpose. `t+1d` is the day after the ANCHOR;
+ * when a harvest adds dates beyond it, t+1d stops being zero, and a planting that bet on t+1d would
+ * silently measure nothing (the D265 class). The horizon-past clock is zero by construction for any
+ * snapshot, so the selftest's zero-state plantings ride it.
+ *
+ * Cost: five `render-snapshot` runs at two routes each plus four artifact reads, against the artifact
+ * `verify` already built — the same shape as `check:calendar-degradation` (@measured 2026-12-02: each
+ * render ~0.15s). No browser.
+ */
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { resolve, join } from 'node:path';
+import {
+  HORIZON_WEEKS, MAX_ROWS, addDays, dateOf, isOpen, scheduleWindow, headlineMeeting, timeRelation,
+  todayInZone, zoneWall,
+} from '../src/lib/event-window.mjs';
+import { manifestPageRoutes } from '../design/emitted-routes.mjs';
+
+const args = process.argv.slice(2);
+const selftest = args.includes('--selftest');
+const argOne = (flag, dflt) => {
+  const eq = args.find((a) => a.startsWith(`${flag}=`));
+  if (eq) return eq.slice(flag.length + 1);
+  const i = args.indexOf(flag);
+  return i < 0 ? dflt : args[i + 1];
+};
+const DIST = resolve(argOne('--dist', 'dist/client'));
+const OUT = resolve(argOne('--out', '.design/zero-state'));
+const ONLY = argOne('--only', null)?.split(',').map((s) => s.trim()).filter(Boolean);
+
+/** The snapshot as the build saw it: the tracked file, then the gitignored overlays in filename order —
+ *  the same read `check:empty-window` and `check:calendar-degradation` perform. */
+const readSnapshot = (trackedPath) => {
+  let snap = JSON.parse(readFileSync(resolve(trackedPath), 'utf8'));
+  const overlaid = [];
+  if (existsSync(resolve('src/content.local'))) {
+    for (const f of readdirSync(resolve('src/content.local')).filter((n) => /^events-.*\.json$/.test(n)).sort()) {
+      snap = { ...snap, ...JSON.parse(readFileSync(resolve('src/content.local', f), 'utf8')) };
+      overlaid.push(f);
+    }
+  }
+  return { snap, overlaid };
+};
+
+/* ------------------------------------------------------- instant arithmetic (wall clock, zone-safe) ----- */
+
+/** `2026-12-19T12:00` + n minutes, as a wall-clock string. Date arithmetic through UTC on the pseudo-date,
+ *  because the wall clock is the only shape the row's `start` and the frozen `--at` both speak (D188). */
+const addMinutesWall = (wall, mins) => {
+  const [d, t] = wall.split('T');
+  const [h, m] = t.split(':').map(Number);
+  const dt = new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), h, m + mins));
+  return `${dt.toISOString().slice(0, 10)}T${String(dt.getUTCHours()).padStart(2, '0')}:${String(dt.getUTCMinutes()).padStart(2, '0')}`;
+};
+
+/**
+ * The UTC instant whose wall clock in `tz` IS `wall` (`YYYY-MM-DDTHH:MM`). Two passes converge everywhere
+ * except a DST fold, where four passes are more than enough: each pass reads the wall clock the candidate
+ * instant actually lands on in the zone and moves the candidate by the difference.
+ */
+const instantFor = (wall, tz) => {
+  let utc = `${wall}:00Z`;
+  for (let i = 0; i < 4; i++) {
+    const w = zoneWall(new Date(utc), tz);
+    const diff = Date.parse(wall) - Date.parse(w);
+    if (diff === 0) return utc;
+    utc = new Date(Date.parse(utc) - diff).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  }
+  return utc;
+};
+
+/**
+ * The five instants, derived from the snapshot and never typed (D265's lesson: a literal date is a
+ * planting that measures nothing the day the harvest moves). The anchor is the first upcoming row at the
+ * real clock — the date the site currently calls "next" — or, when the real clock already holds no
+ * upcoming row, the last dated row: the instants straddle whichever date the snapshot's future rests on.
+ */
+export const deriveInstants = (rows, tz) => {
+  const dated = (Array.isArray(rows) ? rows : [])
+    .map((r) => ({ r, d: dateOf(r) }))
+    .filter((x) => x.d)
+    .sort((a, b) => a.d.localeCompare(b.d) || String(a.r.uid ?? '').localeCompare(String(b.r.uid ?? '')));
+  if (!dated.length) return [];
+  const real = todayInZone(tz);
+  const open = dated.filter((x) => isOpen(x.r, real));
+  const anchor = open[0] ?? dated[dated.length - 1];
+  const last = dated[dated.length - 1];
+  const hhmm = (anchor.r.timeConfirmed === true && String(anchor.r.start ?? '').slice(11, 16)) || '12:00';
+  const mk = (name, today, wall, why) => ({ name, today, wall, at: instantFor(wall, tz), why });
+  const anchorDate = anchor.d;
+  return [
+    mk('t-1d', addDays(anchorDate, -1), `${addDays(anchorDate, -1)}T${hhmm}`, 'the day before the anchor date: every "Next" claim must name it'),
+    mk('t-0h', anchorDate, `${anchorDate}T${hhmm}`, 'the anchor\'s own start instant: the meeting is running'),
+    mk('t+1m', addMinutesWall(`${anchorDate}T${hhmm}`, 1).slice(0, 10), addMinutesWall(`${anchorDate}T${hhmm}`, 1), 'one minute in: still running, the settled end has not passed'),
+    mk('t+1d', addDays(anchorDate, 1), `${addDays(anchorDate, 1)}T${hhmm}`, 'the day after the anchor: its date is behind the clock'),
+    mk('zero-upcoming', addDays(last.d, HORIZON_WEEKS * 7 + 1), `${addDays(last.d, HORIZON_WEEKS * 7 + 1)}T12:00`, 'past the horizon of the last dated row: the snapshot holds zero upcoming events'),
+  ];
+};
+
+/* ------------------------------------------------------- reading what a page painted -------------------- */
+
+/** Visible text, with comments, scripts and styles gone: a rule that read the raw bytes would trip on a
+ *  server-side remark or a JSON-LD island, and a rule that read comments would police prose nobody sees. */
+const visibleText = (html) => html
+  .replace(/<!--[\s\S]*?-->/g, ' ')
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const HEADINGS = (html) => [...html.matchAll(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/g)]
+  .map((m) => m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+
+const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
+
+/** The count a `/dates` masthead headline carries, or null when it carries none (the frame phrase
+ *  "dates exist but none this year" states no count, and neither does any other heading). The forms are
+ *  §1.3's composition: the zero sentence, a spelled 0-9 at the head, a numeral above nine. */
+const headlineCount = (heading) => {
+  if (/^Nothing is scheduled\./.test(heading)) return { n: 0 };
+  const word = /^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine)\s+dates?\s+left this year\b/i.exec(heading);
+  if (word) return { n: NUMBER_WORDS[word[1].toLowerCase()] };
+  const numeral = /^(\d+)\s+dates?\s+left this year\b/.exec(heading);
+  if (numeral) return { n: Number(numeral[1]) };
+  return null;
+};
+
+/**
+ * The verdict for one route at one clock. Pure, so the selftest can plant each defect in a string.
+ * @param {string} html  the page as the frozen render (or the artifact) painted it
+ * @param {string} route the surface being audited
+ * @param {object} ctx   { today, now, rows, plan, headline, zero } for this clock
+ */
+export function verdict(html, route, ctx) {
+  const fails = [];
+  const { today, now, rows, zero, headline } = ctx;
+  const text = visibleText(html);
+
+  // 1. Every date a surface labels "next" has to be ahead of the clock and not finished at it. The handles
+  //    are the machine-readable ones: the hero card's `data-surface="next-meeting"` and the nav pill's
+  //    `data-nav-date`. A date behind the clock, or a meeting whose settled end has passed, wearing either
+  //    handle is the critique's first table row: "Next meeting · Dec 19" in the past.
+  const nextDated = [
+    ...[...html.matchAll(/data-surface="next-meeting"[^>]*\bdata-date="(\d{4}-\d{2}-\d{2})"/g)].map((m) => ({ date: m[1], via: 'hero card' })),
+    ...[...html.matchAll(/\bdata-nav-date="(\d{4}-\d{2}-\d{2})"/g)].map((m) => ({ date: m[1], via: 'nav badge' })),
+  ];
+  for (const { date, via } of nextDated) {
+    if (date < today) {
+      fails.push(`past-next-label: ${route} at clock ${today} labels ${date} as next (${via}) - the date is behind the clock. The surface owes the visitor the zero state, not the last date wearing "Next"`);
+      continue;
+    }
+    const row = rows.find((r) => dateOf(r) === date);
+    const rel = row ? timeRelation(row, now) : null;
+    if (rel === 'past' || rel === 'ended') {
+      fails.push(`past-next-label: ${route} at clock ${today} ${now} labels ${date} as next (${via}), but its meeting has already ${rel === 'ended' ? 'ended' : 'passed'} at this instant (MS77's rule, at a frozen clock - the headline surface owes the first date whose meeting has NOT finished)`);
+    }
+  }
+
+  // 2. The zero state: no "Next" anywhere. The critique §1.1: "Never render the last date as 'Next'".
+  //    The words are read as visible text and as the handles; a `next-meeting` surface or the phrase at a
+  //    zero calendar is the past date back in costume.
+  if (zero) {
+    if (nextDated.some(({ via }) => via === 'hero card') || /data-surface="next-meeting"/.test(html)) {
+      fails.push(`next-label-on-zero-calendar: ${route} at clock ${today} paints a next-meeting surface while the window holds no headline date - never render the last date as "Next" (round-11 §1.1)`);
+    }
+    if (/next meeting/i.test(text)) {
+      fails.push(`next-label-on-zero-calendar: ${route} at clock ${today} says "Next meeting" in its visible text while the calendar holds no date ahead - the state answers with "No date is set yet.", not with the last date's label`);
+    }
+  }
+
+  // 3. No numeral zero in a headline. §1.3 composes 0-9 spelled out ("Nothing is scheduled..."), so a
+  //    "0 dates left" or "Zero dates left" is the substituted form returning.
+  for (const h of HEADINGS(html)) {
+    if (/\b0\s+dates?\s+left\b/i.test(h) || /\bzero\s+dates?\s+left\b/i.test(h)) {
+      fails.push(`headline-zero-numeral: ${route} at clock ${today} headlines "${h}" - §1.3 composes the zero headline with the club's sentence, not a numeral. The zero state says what happens next`);
+    }
+  }
+
+  // 4/5. The nav badge and the calendar, both directions. §1.4: "When null: no badge, no pill, label
+  //    unchanged" - and the mirror: a calendar WITH a headline date and no badge is the chrome dropping
+  //    the claim the window answers with.
+  const badges = [...html.matchAll(/\bdata-nav-date="(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
+  if (zero && (badges.length || /class="[^"]*\bnav-badge\b/.test(html))) {
+    fails.push(`badge-present-at-zero: ${route} at clock ${today} paints the nav badge (${badges.join(', ') || 'pill without a date handle'}) while the calendar holds no headline date - §1.4: no badge, no pill, label unchanged`);
+  }
+  if (!zero && !badges.length) {
+    fails.push(`badge-missing-with-next-date: ${route} at clock ${today} holds a headline date (${dateOf(headline)}) but the nav paints no badge - the badge is the nav's whole date claim (round-11 §1.4)`);
+  }
+
+  // 6. The /dates masthead headline counts, and the rows it counts. §4 W6: "every count in a headline
+  //    matches the number of rendered rows". The count reads the same composition §1.3 ruled: word for
+  //    0-9 at the head, numeral above; "Nothing is scheduled." counts zero; the frame phrase ("dates
+  //    exist but none this year") carries no count and is not read.
+  if (route === '/dates') {
+    const masthead = /<div[^>]*data-surface="masthead"[^>]*>([\s\S]*?)<\/div>\s*(?=<)/.exec(html);
+    const heading = HEADINGS(html)[0] ?? '';
+    const countMatch = headlineCount(heading);
+    if (countMatch) {
+      const rowCount = [...html.matchAll(/data-surface="row"/g)].length;
+      const expected = countMatch.n > MAX_ROWS ? MAX_ROWS : countMatch.n;
+      if (rowCount !== expected) {
+        const omission = countMatch.n > rowCount && /booked past|events\.ics/i.test(text);
+        fails.push(`headline-count-mismatch: ${route} at clock ${today} headlines ${countMatch.n} date(s) ("${heading}") but prints ${rowCount} row(s)${omission ? ' - the page names the omission, yet the count still disagrees with what it prints' : ''} (W6: every count in a headline matches the number of rendered rows)`);
+      }
+    }
+    void masthead; // the masthead span is read through HEADINGS; the variable keeps the read explicit above
+  }
+
+  // 7. The zero state owes every surface an answer. `/` and `/dates` owe the `no-next-meeting` wrapper;
+  //    `/chat` and `/join` owe `Meeting.astro`'s `role="status"` null branch. Silence is not a state.
+  if (zero) {
+    if ((route === '/' || route === '/dates') && !/data-surface="no-next-meeting"/.test(html)) {
+      fails.push(`zero-surface-silent: ${route} at clock ${today} holds a zero calendar and paints no data-surface="no-next-meeting" state - a visitor cannot tell "no date is set" from "this page broke" (record 0010)`);
+    }
+    if ((route === '/chat' || route === '/join') && !/role="status"/.test(html)) {
+      fails.push(`zero-surface-silent: ${route} at clock ${today} holds a zero calendar and paints no role="status" null branch - the meeting module's zero state (round-11 §1) is the page's answer`);
+    }
+  }
+  return fails;
+}
+
+/* ------------------------------------------------------- the sweep (live mode) -------------------------- */
+
+const renderAt = (inst, out) =>
+  spawnSync('node', ['scripts/render-snapshot.mjs', '--today', inst.today, '--at', inst.at, '--routes', '/,/dates', '--out', out, '--quiet'],
+    { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
+
+const pageAt = (dir, route) => {
+  for (const f of [join(dir, route === '/' ? 'index.html' : `${route.replace(/^\//, '')}.html`),
+    join(dir, route.replace(/^\//, ''), 'index.html')]) {
+    if (existsSync(f)) return readFileSync(f, 'utf8');
+  }
+  return null;
+};
+
+/** The clock a prerendered route actually answers at: its build stamp, off `data-generated-on` (D173's
+ *  handle). A frozen sweep clock never reaches these bytes (ADR-0012), so auditing them at an instant
+ *  they were not rendered at invents failures - `check:calendar-degradation`'s doctrine, same rule. */
+const buildStamp = (distDir) => {
+  for (const route of ['/past', '/chat', '/join', '/404']) {
+    const html = pageAt(distDir, route);
+    const m = html?.match(/data-generated-on="(\d{4}-\d{2}-\d{2})"/);
+    if (m) return m[1];
+  }
+  return null;
+};
+
+const ctxFor = (rows, inst) => {
+  const plan = scheduleWindow(rows, inst.today);
+  const headline = headlineMeeting(rows, inst.today, inst.wall);
+  return { ...inst, rows, plan, headline, zero: !headline };
+};
+
+if (!selftest) {
+  const { snap, overlaid } = readSnapshot(argOne('--data', 'data/events.json'));
+  const rows = snap.events ?? [];
+  const tz = snap.calendar?.timezone ?? 'America/Chicago';
+  const manifest = manifestPageRoutes(resolve('dist/server/entry.mjs'));
+  if (!manifest.length) { console.error('check:zero-state: no manifest routes - run npm run build first'); process.exit(1); }
+  const instants = deriveInstants(rows, tz).filter((s) => !ONLY || ONLY.includes(s.name));
+  if (!instants.length) {
+    console.log('check:zero-state: the snapshot holds no dated row - there is no instant to freeze around; nothing to audit');
+    process.exit(0);
+  }
+  const build = buildStamp(DIST);
+  const prerendered = manifest.filter((m) => m.prerender).map((m) => m.route);
+  let fails = 0;
+  const results = [];
+  for (const inst of instants) {
+    const out = join(OUT, inst.name);
+    const r = renderAt(inst, out);
+    if (r.status !== 0) { console.error(`FAIL  render failed at clock ${inst.today} (${inst.name}): ${r.stderr || r.stdout}`); fails++; continue; }
+    const ctx = ctxFor(rows, inst);
+    const row = { clock: inst.today, at: inst.at, state: inst.name, why: inst.why, surfaces: {} };
+    for (const route of ['/', '/dates']) {
+      const html = pageAt(out, route);
+      if (!html) { console.error(`FAIL  no page for ${route} at clock ${inst.today}`); fails++; continue; }
+      const f = verdict(html, route, ctx);
+      row.surfaces[route] = { fails: f, badge: (html.match(/data-nav-date="([^"]*)"/) ?? [])[1] ?? null, zero: ctx.zero };
+      fails += f.length;
+    }
+    results.push(row);
+  }
+  // The prerendered routes, once, at the clock that reaches them: the build stamp.
+  if (build) {
+    const h = headlineMeeting(rows, build, `${build}T12:00`);
+    const bCtx = { today: build, now: `${build}T12:00`, rows, plan: scheduleWindow(rows, build), headline: h, zero: !h };
+    for (const route of prerendered) {
+      const html = pageAt(DIST, route);
+      if (!html) continue;
+      const f = verdict(html, route, bCtx);
+      results.push({ clock: build, state: 'build-stamp', why: 'the prerendered routes answer at their build clock, not at any swept instant', surfaces: { [route]: { fails: f, badge: (html.match(/data-nav-date="([^"]*)"/) ?? [])[1] ?? null, zero: bCtx.zero } } });
+      fails += f.length;
+    }
+  } else {
+    console.log('note  no data-generated-on stamp found in the artifact - the prerendered routes are not audited');
+  }
+  if (overlaid.length) console.log(`note  the artifact was built over an overlay: ${overlaid.join(', ')}`);
+  for (const r of results) {
+    console.log(`clock ${r.clock}  ${r.state.padEnd(14)} ${r.why}`);
+    for (const [route, s] of Object.entries(r.surfaces)) {
+      console.log(`   ${route.padEnd(7)} ${s.zero ? 'ZERO' : 'dated'}  badge ${s.badge ?? '-'}  ${s.fails.length ? `FAIL x${s.fails.length}` : 'ok'}`);
+      for (const f of s.fails) console.log(`   FAIL  ${f}`);
+    }
+  }
+  console.log(`check:zero-state: ${results.length} clock state(s), ${fails} finding(s) - ${fails ? 'FAIL' : 'every zero-state claim holds at every clock the rules can put it in'}`);
+  process.exit(fails ? 1 : 0);
+}
+
+/* ------------------------------------------------------- the selftest (D282, D118) ---------------------- */
+if (selftest) {
+  const { snap } = readSnapshot('data/events.json');
+  const rows = snap.events ?? [];
+  const tz = snap.calendar?.timezone ?? 'America/Chicago';
+  const manifest = manifestPageRoutes(resolve('dist/server/entry.mjs'));
+  const build = buildStamp(DIST);
+  const instants = deriveInstants(rows, tz);
+  if (!instants.length || !build) {
+    console.error('check:zero-state:selftest: the snapshot holds no dated row or the artifact carries no build stamp - re-derive the fixture rather than trusting a literal (D265).');
+    process.exit(1);
+  }
+  // Render every instant once; the plantings read their handles off these pages, never off a literal.
+  const pages = {};
+  for (const inst of instants) {
+    const out = join(OUT, `selftest-${inst.name}`);
+    const r = renderAt(inst, out);
+    if (r.status !== 0) { console.error(`check:zero-state:selftest: render failed (${r.stderr || r.stdout})`); process.exit(1); }
+    pages[inst.name] = {};
+    for (const route of ['/', '/dates']) {
+      const html = pageAt(out, route);
+      if (!html) { console.error(`check:zero-state:selftest: no page for ${route} at ${inst.today}`); process.exit(1); }
+      pages[inst.name][route] = { html, ctx: ctxFor(rows, inst) };
+    }
+  }
+  const zeroInst = instants.find((i) => i.name === 'zero-upcoming');
+  const anchorDate = dateOf(rows.filter((r) => isOpen(r, todayInZone(tz)))[0] ?? rows[rows.length - 1]);
+  const badgeDate = (pages[instants[0].name]['/'].html.match(/data-nav-date="([^"]*)"/) ?? [])[1] ?? '';
+  const zeroSentence = 'Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.';
+  if (!badgeDate || !anchorDate) {
+    console.error('check:zero-state:selftest: no badge or anchor handle is in the fixture artifact - re-derive the planting from the markup (D265).');
+    process.exit(1);
+  }
+
+  const cases = [
+    { name: 'the nav badge re-planted on the zero calendar', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace(/(<a[^>]*href="\/dates"[^>]*>)Dates\s*(<\/a>)/, `$1Dates <span data-nav-date="${badgeDate}" aria-label="Next date" class="nav-badge hidden xs:inline-flex">${badgeDate.slice(8, 10)}</span>$2`), expect: 'badge-present-at-zero' },
+    { name: 'the /dates headline reverted to the numeral zero', route: '/dates', page: pages[zeroInst.name]['/dates'], mutate: (h) => h.replace(zeroSentence, '0 dates left this year, and what happens at each.'), expect: 'headline-zero-numeral' },
+    { name: `the headline count disagrees with the rows painted (t-1d: "${(HEADINGS(pages[instants[0].name]['/dates'].html)[0] ?? '').slice(0, 40)}" -> Two)`, route: '/dates', page: pages[instants[0].name]['/dates'], mutate: (h) => h.replace(/>(One) date left this year\.</, '>Two dates left this year, and what happens at each.<'), expect: 'headline-count-mismatch' },
+    { name: `a past date wearing the next-meeting handle (${anchorDate} at the zero calendar)`, route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('data-surface="no-next-meeting"', `data-surface="next-meeting" data-date="${anchorDate}"`), expect: 'past-next-label' },
+    { name: 'the words "Next meeting" painted over a zero calendar', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('</main>', `<p>Next meeting · ${anchorDate}</p></main>`), expect: 'next-label-on-zero-calendar' },
+    { name: 'the badge deleted while a date is ahead (t-1d)', route: '/', page: pages[instants[0].name]['/'], mutate: (h) => h.replace(/<span[^>]*data-nav-date="[^"]*"[^>]*>[^<]*<\/span>/, ''), expect: 'badge-missing-with-next-date' },
+    { name: `the hero card re-dated behind the clock (t-1d card -> ${addDays(zeroInst.today, -1)})`, route: '/', page: pages[instants[0].name]['/'], mutate: (h) => h.replace(/(data-surface="next-meeting"[^>]*data-date=")[^"]*(")/, `$1${addDays(pages[instants[0].name]['/'].ctx.today, -1)}$2`), expect: 'past-next-label' },
+    { name: 'the zero-state answer block renamed out of existence (the zero calendar)', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('data-surface="no-next-meeting"', 'data-surface="calendar-mystery"'), expect: 'zero-surface-silent' },
+  ];
+
+  let bad = 0;
+  // The clean control: every instant, every request-rendered route, plus the prerendered routes at the
+  // build clock - the shipped artifact answers at every clock the rules can put it in.
+  let cleanFails = 0;
+  for (const inst of instants) {
+    for (const route of ['/', '/dates']) {
+      const f = verdict(pages[inst.name][route].html, route, pages[inst.name][route].ctx);
+      if (f.length) { cleanFails += f.length; console.log(`FAIL  clean control ${route} @${inst.name}: ${f[0]}`); }
+    }
+  }
+  if (build) {
+    const h = headlineMeeting(rows, build, `${build}T12:00`);
+    const bCtx = { today: build, now: `${build}T12:00`, rows, plan: scheduleWindow(rows, build), headline: h, zero: !h };
+    for (const route of manifest.filter((m) => m.prerender).map((m) => m.route)) {
+      const html = pageAt(DIST, route);
+      if (!html) continue;
+      const f = verdict(html, route, bCtx);
+      if (f.length) { cleanFails += f.length; console.log(`FAIL  clean control ${route} @build-stamp: ${f[0]}`); }
+    }
+  }
+  if (cleanFails) { bad++; console.log(`FAIL  clean control: the shipped artifact carries ${cleanFails} finding(s)`); }
+  else console.log('ok    clean control - every instant, every route');
+
+  for (const c of cases) {
+    const fails = verdict(c.mutate(c.page.html), c.route, c.page.ctx);
+    if (fails.length === 0) { bad++; console.log(`FAIL  planting "${c.name}" produced NO failure - the gate cannot go red there`); }
+    else if (fails.some((f) => f.startsWith(c.expect))) { console.log(`ok    planting "${c.name}" -> ${fails.find((f) => f.startsWith(c.expect)).slice(0, 90)}`); }
+    else { bad++; console.log(`FAIL  planting "${c.name}" failed for the wrong reason: ${fails[0]} (wanted ${c.expect})`); }
+  }
+  console.log(`check:zero-state selftest - ${cases.length} cases + clean control, ${bad} wrong (${instants.map((i) => `${i.name}@${i.today}`).join(', ')})`);
+  process.exit(bad ? 1 : 0);
+}
