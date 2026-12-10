@@ -46,7 +46,10 @@ silent, instant, full outage. So:
 nvm use                      # .nvmrc -> 22.23.4; nvm default alias is still 24
 npm ci --no-audit --no-fund
 npm run verify               # deploy set; includes render:shots — 18 PNGs (6 routes x 320/390/1240)
-                             # into .design/render/, and the set FAILS on a zero-pixel frame
+                             # into .design/render/, and the set FAILS on a zero-pixel frame.
+                             # (On the rig. In the Workers Build image, which has no firefox,
+                             # render:shots stands down with a note — D630 — and the hook build's
+                             # coverage is the byte gates; the PNG act stays rig-side.)
 # ROUND 10 §5 (S222/D622) — the human step, before anything promotes:
 # open 4 PNGs from .design/render/ and READ them as a visitor reads text — / @390, /dates @390,
 # /join @390, /chat @390 (the four routes the round-10 critique read). Words separated, the nav
@@ -143,6 +146,17 @@ branch to `/tmp/buildsim` — no `.dev.vars`, no `.drizzle.env`, no `.wrangler/`
 warm), 21 deploy checks green, 1.08 GB peak RSS. It works credential-free because `check:cache` substitutes
 fake credentials when `.dev.vars` is missing and `db:check` opens no database. Expect the container to add
 install time; budget roughly 2–4 minutes per build, which is ~1/500th of the monthly allowance.
+
+**The build image has no Firefox (measured 2026-12-10).** That clean-clone validation predates
+`render:shots`; the first hook build to carry it — `staging` at `ae6dfd1`, 2026-12-10T07:43Z — failed
+18/18 frames on `spawn firefox ENOENT` (the pixel loop shoots with the rig's firefox, which the image
+does not have; reproduced locally under node 22.23.4 with firefox off PATH). `render:shots` now stands
+down loudly where firefox is definitively absent — exit 0, a note in the step log, stale frames deleted
+so no old PNG can answer for the skip (**D630**) — and the hook build's coverage is the byte gates plus
+the build. The pixel loop and the four-opened-PNGs act remain rig-side, where the PNGs have their
+audience. The `harness exit ?` in that failed build's log was a reporting defect in `render-shots.mjs`'s
+own note (exec-sync errors carry `.status`/`.signal`, not `.code`); fixed in the same commit, so the
+next failure names its exit code.
 
 **Blocker found:** connecting the repo is not possible with the current credential.
 `GET /accounts/1cc19cf380e05566a3bfbfb2e7dcbb94/builds/workers/minneapolis-math-book-club/triggers` →

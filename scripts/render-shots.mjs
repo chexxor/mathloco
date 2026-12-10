@@ -63,6 +63,24 @@ const SHOT_SLACK = 400;  // composition-shot's measured overshoot, then crop is 
 
 const slug = (route) => (route === '/' ? 'root' : route.replace(/^\//, '').replace(/\//g, '-'));
 
+/** Is the rig's firefox there? The harness consumes it exactly the way page-measure.mjs does - a bare
+ *  `firefox` on PATH (`spawn('firefox', [...])`). Only a DEFINITIVELY ABSENT browser stands the step
+ *  down (ENOENT): a browser that is present but broken - missing libraries, a crash on --version - is
+ *  a rig defect, and the real run must fail on it informatively rather than stand down past it.
+ *  @measured 2026-12-10: the Workers Build image has no firefox, and the hook build of 2026-12-10T07:43Z
+ *  failed 18/18 frames on `spawn firefox ENOENT` (page-measure has no 'error' listener on the spawn, so
+ *  the unhandled event kills it with exit 1); reproduced locally under node 22.23.4 with firefox off PATH. */
+function probeBrowser() {
+  try {
+    execFileSync('firefox', ['--version'], { stdio: ['ignore', 'pipe', 'pipe'], timeout: 15000 });
+    return { ok: true };
+  } catch (err) {
+    if (err.code === 'ENOENT') return { ok: false, why: 'firefox --version -> ENOENT (no firefox on PATH)' };
+    const how = err.code ?? (err.signal ? `signal ${err.signal}` : 'unknown');
+    return { ok: true, why: `firefox --version failed (${how}) - not a missing browser, so the real loop runs and fails on it` };
+  }
+}
+
 /** One harness load: the report the page posted, optionally with its shot on disk. (composition-shot's load(),
  *  minus the fold prelude — a review frame needs no fold classification.) */
 function load(fixture, route, w, h, shot) {
@@ -85,10 +103,37 @@ function load(fixture, route, w, h, shot) {
       } catch (e) { threw = e; }
     }
     let why = `no report line in ${out.length} chars of stdout`;
-    if (threw) why = threw instanceof SyntaxError ? 'report did not parse' : `harness exit ${threw.code ?? '?'}`;
+    if (threw) {
+      // exec-sync errors carry .status (the exit code) and .signal, NOT .code - .code is a string only
+      // for a spawn failure (ENOENT). The round-10 note read `threw.code ?? '?'` and so printed
+      // "harness exit ?" for every non-zero exit, which sent the 2026-12-10 hook-build diagnosis down a
+      // signal-death path that was never there; read the fields in the order they actually carry
+      // (@measured 2026-12-10, node 22.23.4: `execFileSync('false')` -> status 1, code undefined).
+      let how = '?';
+      if (threw.status != null) how = `exit ${threw.status}`;
+      else if (threw.signal) how = `signal ${threw.signal}`;
+      else if (threw.code != null) how = `${threw.code}`;
+      why = threw instanceof SyntaxError ? 'report did not parse' : `harness ${how}`;
+    }
     console.log(`  note: ${route} @${w}x${h} attempt ${attempt}/${ATTEMPTS}: ${why}`);
   }
   return null;
+}
+
+/** Run render-shots as a child with PATH emptied, and return what the stand-down left behind: the exit
+ *  code, the output, and whether the stale frame it was shown disappeared. */
+function plantStandDown(skipOut, stale) {
+  let code = -1;
+  let text = '';
+  try {
+    text = execFileSync(process.execPath, [resolve('scripts/render-shots.mjs'), '--routes', '/', '--widths', '390', '--out', skipOut],
+      { encoding: 'utf8', env: { ...process.env, PATH: '' } });
+    code = 0;
+  } catch (err) {
+    code = err.status ?? -1;
+    text = `${err.stdout || ''}${err.stderr || ''}`;
+  }
+  return { code, text, staleGone: !existsSync(stale) };
 }
 
 /** Build the fixture once: a copy of the artifact with the server-rendered routes in it, plates materialized. */
@@ -181,6 +226,29 @@ async function verdict(shots) {
 
 /** ---------- the shipped run ---------- */
 async function main() {
+  const browser = probeBrowser();
+  if (!browser.ok) {
+    // The stand-down. The PNGs have an audience on the rig - a human opens four of them before a deploy
+    // (D625, round 10 §5) - and no audience anywhere else: the Workers Build image has no firefox, and
+    // the hook build of 2026-12-10T07:43Z failed 18/18 frames on `spawn firefox ENOENT`. A check that
+    // cannot run where it runs stands down LOUDLY rather than failing an unattended build it can never
+    // serve. This is not the permanent-green drift D603 warns of: nothing is hidden - the skip prints
+    // why, every other step in the set ran, and on the rig, where the pixels have their audience, this
+    // step still fails the build on a zero-pixel frame exactly as before (D630).
+    // Stale frames go with it: an old PNG answering for a run that never rendered is D245's shape in
+    // pixels, and the checklist's "open 4 PNGs" must fail visibly, not on last week's frames.
+    mkdirSync(OUT, { recursive: true });
+    for (const f of readdirSync(OUT)) if (/^snapshot-.*\.png$/.test(f)) rmSync(resolve(OUT, f), { force: true });
+    console.log(`render-shots: SKIP — ${browser.why}`);
+    console.log('  The pixel loop shoots with the rig\'s firefox (design/grill/page-measure.mjs); this machine has none,');
+    console.log('  and the PNGs it would write are gitignored scratch a human opens on the rig before a deploy');
+    console.log('  (D625, round 10 §5) - they have no audience here. The Workers Build image has no firefox: the');
+    console.log('  2026-12-10T07:43Z hook build failed 18/18 frames this way, reproduced locally under node 22.23.4.');
+    console.log('  Every other step in this set ran; the byte gates are this build\'s coverage. Stale frames');
+    console.log('  deleted so no old PNG can answer for the skip (D245\'s shape). On the rig,');
+    console.log('  `npm run render:shots` still FAILS the build on a zero-pixel frame.');
+    return 0;
+  }
   const routes = ROUTES ?? servedRoutes(DIST, SNAP);
   if (!routes.length) { console.error('render-shots: the build names no page route'); return 2; }
   const fixture = buildFixture();
@@ -202,8 +270,10 @@ async function main() {
 /** ---------- the selftest ---------- */
 async function selftest() {
   let wrong = 0;
+  let cases = 0;
   const check = (name, cond, detail) => {
-    if (!cond) { console.error(`SELFTEST WRONG: ${name}${detail ? ` (${detail})` : ''}`); wrong++; }
+    cases++;
+    if (!cond) { console.error(`SELFTEST WRONG: ${name}${detail ? ` (${detail})` : ''}`); wrong++ }
   };
 
   // unit plantings over fixture PNGs — the zero-pixel shapes verdict() exists for
@@ -239,9 +309,27 @@ async function selftest() {
   check('control: a frame with a colour range is silent', !rules.has('/gradient'), `got ${rules.get('/gradient')}`);
   check('control: the verdict found exactly 5 findings', unit.length === 5, `got ${unit.length}`);
 
+  // The stand-down is plantable too: a child render-shots with no firefox on PATH must exit 0, print
+  // the SKIP note, and delete the stale frame it finds — a skip that leaves an old PNG answering for
+  // it is D245's shape in pixels. The child's PATH is emptied, so the probe's ENOENT is deterministic
+  // on every platform this rig runs on, whatever the host has installed.
+  const skipOut = resolve(tmp, 'skip-out');
+  mkdirSync(skipOut, { recursive: true });
+  const stale = resolve(skipOut, 'snapshot-stale-390.png');
+  await sharp({ create: { width: 10, height: 10, channels: 4, background: '#123456' } }).png().toFile(stale);
+  const planted = plantStandDown(skipOut, stale);
+  check('planting: a browserless machine stands the step down (exit 0 + SKIP note)', planted.code === 0 && /render-shots: SKIP/.test(planted.text), `exit ${planted.code}`);
+  check('planting: the stand-down deletes the stale frame', planted.staleGone, 'snapshot-stale-390.png survived the skip');
+
   // end-to-end: the fixture with one route's page blanked must FAIL the shipped verdict, and a real route
-  // beside it must pass — the planting is a page, not a statistic.
-  if (existsSync(resolve(DIST, '_astro'))) {
+  // beside it must pass — the planting is a page, not a statistic. It needs the browser; where there is
+  // none, the unit plantings and the stand-down pair above carry the proof and the e2e says it stood down.
+  const browser = probeBrowser();
+  let e2eRan = false;
+  if (!browser.ok) {
+    console.log(`selftest: end-to-end planting stood down — ${browser.why}; the unit plantings and the stand-down pair above are the verdict proof on this machine`);
+  } else if (existsSync(resolve(DIST, '_astro'))) {
+    e2eRan = true;
     const fixture = buildFixture();
     const chatPage = resolve(fixture, 'chat/index.html');
     if (!existsSync(chatPage)) {
@@ -263,8 +351,8 @@ async function selftest() {
     wrong++;
   }
 
-  if (wrong) { console.error(`render-shots:selftest: ${wrong} case(s) wrong`); return 1; }
-  console.log('render-shots:selftest: ok — every zero-pixel shape named, the gradient and the real page silent, the blanked route failed end to end');
+  if (wrong) { console.error(`render-shots:selftest: ${wrong} case(s) wrong of ${cases}`); return 1; }
+  console.log(`render-shots:selftest: ok — ${cases} cases, 0 wrong: every zero-pixel shape named, the gradient silent, the browserless stand-down proven (exit 0, stale frame deleted)${e2eRan ? ', the blanked route failed end to end and the real page painted' : ''}`);
   return 0;
 }
 
