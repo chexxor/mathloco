@@ -441,9 +441,14 @@ const lede = compact
     move every row past the fold budgets `check:card-size` measures. Written as a conditional template
     string so every token stays literal in the source the gates read (the note below the heading says the
     same for `check:classes`). */}
-<section class={`bg-paper py-8${compact ? ' mt-(--space-section)' : ''}`} aria-labelledby={headingId}>
+<section class={`bg-paper py-8${compact ? ' mt-(--space-section)' : ' wide'}`} aria-labelledby={headingId}>
   <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center">
+    {/* Round-12 item 4 (S225, D636): `max-w-measure` keeps the masthead's painted block where the prose
+        column put it while the section itself reaches into the margin lane — the centered text block
+        keeps the measure's width and the list below it takes the vacancy. Without the cap the section's
+        widening would recenter the masthead over the whole lane, which is a composition change the
+        ruling did not ask for: the critique's ask (round-12 D3) is the ROW's shape, not the page's. */}
+    <div class="text-center max-w-measure">
       {/* Written out rather than assembled with `class:list={[...]}`: `check:classes` reads the literal word
           `list` out of that syntax and reports it as a class that generates no CSS, so the assembled form
           buys a false failure. A conditional template string keeps every token literal in the source the

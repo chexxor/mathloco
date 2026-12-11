@@ -40,15 +40,17 @@ type Props = {
   /** The heading text. The card's own name: the hero's role ("Next meeting", "Today's meeting") or a row's format word. */
   heading: string;
   /** Round 10 (S223/D627): the row surface's format name is a micro-caps label ABOVE the stamp numeral, not a
-   * heading in the copy lane. `lg:col-span-2` is the same band mechanism the card's ask row uses: the label
-   * sits above the whole grid, so it leads on a phone too. The handle and the words stay in this one home
-   * (D515); the surface chooses only where the label is painted. Absent, the heading is the card's role name —
-   * an `<h2>` in the kicker register, because on `/` it is the card block's section heading. */
+   * heading in the copy lane. Round-12 item 4 (S225/D636) moved the label into the row's stamp lane (the
+   * three-lane grid's first track), so the `lg:col-span-2` the two-column shape needed to put it above the
+   * whole grid is gone with that grid; the lane's own flex column keeps it above the numeral. The handle and
+   * the words stay in this one home (D515); the surface chooses only where the label is painted. Absent, the
+   * heading is the card's role name — an `<h2>` in the kicker register, because on `/` it is the card block's
+   * section heading. */
   label?: boolean;
 };
 
 const { heading, label = false } = Astro.props;
 ---
 {label
-  ? <p class="kicker lg:col-span-2" data-row-label={heading}>{heading}</p>
+  ? <p class="kicker" data-row-label={heading}>{heading}</p>
   : <h2 class="kicker lg:col-span-2" data-row-label={heading}>{heading}</h2>}

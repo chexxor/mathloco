@@ -330,10 +330,10 @@ button:focus-visible {
    floats: labels at 0, prose at 120 (96 + 24), margin notes at 683 (120 + 563 + ... the third column).
    The 96px label column is what turns the vacancy right of the measure into structure. Below 800 the
    page is one column and the label lane is hidden — the grid is a desktop composition, not a phone
-   one. `main > .label`, `main > .in-margin` and `main > .bleed` are the three contracts a page opts
-   into; a child with none of them lives in the prose column. `check:axis` (G5) is the detector: it
-   measures the rendered edges and refuses more than two distinct inline-start or inline-end edges
-   per route. The spacing inside the columns stays on the 4px ladder; only `column-gap` here is the
+   one. `main > .label`, `main > .in-margin`, `main > .bleed` and `main > .wide` are the four contracts
+   a page opts into; a child with none of them lives in the prose column. `check:axis` (G5) is the
+   detector: it measures the rendered edges and refuses more than two distinct inline-start or
+   inline-end edges per route. The spacing inside the columns stays on the 4px ladder; only `column-gap` here is the
    macro `--space-group` (24px), which is the same number the ladder's step 6 already is. ---- */
 main {
   display: grid;
@@ -390,6 +390,24 @@ main > .in-margin {
 }
 main > .bleed {
   grid-column: 1 / -1;
+}
+/* Round-12 item 4 (S225, D636): the fourth contract — a block keeps its inline-START on the measure
+   and takes the vacancy right of it (grid-column 2 / 4: prose column + margin lane). `/dates` opts in:
+   the critique's three-lane row (stamp | facts | action, round-12 D3) prices only at widths past the
+   563px measure, and the margin lane is where the room is. Below 800 `main` is one column and the
+   contract is inert, as it is for the other three. */
+main > .wide {
+  grid-column: 2 / 4;
+}
+/* Round-12 item 4 (S225, D636): the row list's cap lives with the contract that needs it — three lanes
+   price at 760px (stamp 112 | facts 328 measured | action 224, plus the 24px gaps), and a list that
+   filled the widened section would stretch the facts lane past the reading band. A CSS rule and not a
+   `max-w-[760px]` utility because the cap IS the contract's composition, and because an arbitrary-value
+   write here trips `check:token-usage`'s retired-name parser, which reads the `--container-*` namespace
+   note in this file as a retired token (recorded in `.notes/PITFALLS.md`). Inert below the widths where
+   the content reaches 760px, as the utility was. */
+main > .wide [data-row-list] {
+  max-inline-size: 760px;
 }
 @media (max-width: 799px) {
   main {
