@@ -288,7 +288,9 @@ const CASES = [
     const sub = wrapperOf(h);
     // Round 9 §6 (D614) stacks the topics inside one group column, so the list is single-column now; the
     // regex follows the built page's own class, and a list shape the page no longer paints would plant nothing.
-    const ul = /<ul class="grid grid-cols-1 gap-x-8">/.exec(sub);
+    // Round-14 §4a added `id="thread-group-list-{slug}"` to the ul (the count link's :target), so the
+    // anchor takes any attributes after the class — re-derived 2026-12-11 when this planting went ERROR.
+    const ul = /<ul class="grid grid-cols-1 gap-x-8"[^>]*>/.exec(sub);
     if (!ul) throw new Error('planting topic-painted-twice needs a topic list in the built page');
     const dup = '<li class="py-2 text-body leading-prose font-body text-ink">Arrow\u0027s theorem and voting methods</li>';
     return h.replace(sub, sub.replace(ul[0], ul[0] + dup));

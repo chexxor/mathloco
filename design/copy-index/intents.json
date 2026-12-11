@@ -882,7 +882,7 @@
         "4 threads"
       ],
       "ruling": "D522",
-      "note": "Count labels, derived by src/lib/thread-groups.mjs from the ratified record."
+      "note": "Count labels, derived by src/lib/thread-groups.mjs from the ratified record. Round-14 §4a (2026-12-11): the count is now the link - '13 threads →' opens that group's full list on the same route (#thread-group-list-{slug}, expanded only when it is the hash target; the other 27 rows stay in the artifact, hidden until then). The words are unchanged, the arrow is aria-hidden as on the home page's 'the rest of the list →', and no new sentence ships."
     },
     {
       "id": "I48",
