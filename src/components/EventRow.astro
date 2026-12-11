@@ -2,6 +2,15 @@
 /**
  * One event row — the object `/dates` draws for every open date.
  *
+ * **Round-12 item 4 (the operator's instruction of 2026-12-10, S225/D636): the row reads as the round-12
+ * critique's D3 THREE LANES — stamp (the format label above the stamp numeral) | facts (the When/Where `<dl>`,
+ * plus the series line a feed may carry) | action (the `data-exit-line`, the row's one sign-up door) — and the
+ * row list reaches past the 563px prose measure into the axis grid's margin lane through the new `main > .wide`
+ * contract, because the three lanes price only at widths the prose column cannot hold: the row measures
+ * 760x220.5px at 1240 against the two-column shape's 499x324.5px (@measured 2026-12-10 by check:card-size).
+ * S223's `<article>` + `<dl>` grammar, its label-above-numeral (2a), its exit budget (1a/S217), every probe
+ * handle (D173) and the hero (S224) stay exactly as they were — the lane composition alone is superseded.**
+ *
  * **Round 10 (S222 critique §3 `/dates`; the operator's letter of 2026-12-10, S223/D627): the row was rebuilt
  * as the critique's own structure — an `<article>` nested inside the `<li data-surface="row">`, the format name
  * as a micro-caps `<p data-row-label>` ABOVE the stamp numeral (no longer an `<h2>` in the copy lane, so A11's
@@ -165,40 +174,39 @@ const heading = filled(item.title) ? item.title : '';
       the ternary, the pattern `EventCard.astro`'s band comment already states, so `check:classes` reads both
       literals in the source. */}
   <article class={band
-    ? 'rounded-card tonal-band px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_1fr] lg:gap-6'
-    : 'rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_1fr] lg:gap-6'}>
-    {/* Round 10 (S223, the letter's 2a): the format name is a micro-caps label ABOVE the stamp numeral —
-        no longer an `<h2>` in the copy lane, which is what A11's row half (**S211**, **D606**) used to order.
-        The words and the handle stay in `EventCardTitle.astro` (**D515**); the surface chooses only where the
-        label is painted. `lg:col-span-2` puts it above the whole grid, so the label leads on a phone too. */}
-    {heading && <EventCardTitle heading={heading} label />}
-    {/* The row's own second line (D92: a series name and a real date, never a frequency). `seriesNote` is
-        null on every row this snapshot carries, so this is the named-hole path, not painted prose — it stays
-        written because a feed that carries one must still say it (MS49's census reads this as a fact, not an
-        impression). */}
-    {item.series && <p class="lg:col-span-2 mt-2 text-body leading-prose text-ink-2 font-body">{item.series}</p>}
-    {/* The date rail: the stamp numeral, the date as a block and not a sentence — the eye finds the day, then
-        the month, and the weekday decides whether you can come. The leaf is aria-hidden because the When lane
-        says the same fact in words, and D327's rule is that a date is said once: one visible date, one spoken
-        date, never two of either. `dayClass` is the surface's choice (round 9 §6: the row's numeral is the
-        row's largest element); the class literal lives here, where the surface decides it. */}
-    <div data-when class="flex flex-col gap-2">
-      <EventLeaf date={item.date} dayClass="text-display-2" />
+    ? 'rounded-card tonal-band px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)_14rem] lg:gap-6'
+    : 'rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)_14rem] lg:gap-6'}>
+    {/* Round-12 item 4 (S225, D636): LANE 1 — the stamp. The format label (S223 2a's micro-caps `<p>` above
+        the numeral) and the date drawn, in one column: the label leads, the stamp follows, and both sit in
+        the rail's own 7rem track, so the three-lane grid (stamp | facts | action) keeps every handle the
+        two-column shape carried (D173). `data-when` stays the rail's handle and wraps the leaf exactly as
+        it did — the label is its sibling inside the lane, not its content. */}
+    <div class="flex flex-col gap-2 min-w-0">
+      {heading && <EventCardTitle heading={heading} label />}
+      <div data-when class="flex flex-col gap-2">
+        <EventLeaf date={item.date} dayClass="text-display-2" />
+      </div>
     </div>
+    {/* Round-12 item 4 (S225, D636): LANE 2 — the facts. The row's own second line (D92: a series name and
+        a real date, never a frequency; `seriesNote` is null on every row this snapshot carries, so this is
+        the named-hole path, not painted prose — it stays written because a feed that carries one must still
+        say it) and the When/Where `<dl>` below it. */}
+    <div class="min-w-0 flex flex-col gap-3">
+      {item.series && <p class="text-body leading-prose text-ink-2 font-body">{item.series}</p>}
     {/* Round 10 (S223): the facts as a two-column `<dl>` — the label column (`dt`, the kicker register, R4)
         and the fact column (`dd`). One link per fact row (**S223**'s 1a reading of the critique's "one link
         per row"): the Where lane carries the map link and nothing else that goes out, the When lane carries
         none. The RSVP exits live BELOW the `<dl>`, outside it — the row's sign-up door, exactly as S217
         requires them. `data-copy`/`data-event-copy` keep the zone handles the design probes and
         `check:section-scope` read (D173).
-        The two columns are the `lg`-and-up shape; below `lg` the `dt` stacks above its `dd`, because the
-        axis page (global.css's `main` grid: 96px label lane, **563px prose column**, 1fr margin lane)
-        leaves this `<dl>` ~315px at 1240 and ~244px at the 320 floor, and a fixed label column there
-        prices the address line under `check:card-size`'s 20-characters-a-line bar (R1, @measured
-        2026-12-10: a 5rem label column left the dd 219px, the address 19). The `auto` track sizes to the
-        `Where` kicker's own max-content at the widths that can hold it; the stacked shape is the one the
-        320 floor already measured green (the pre-rebuild row's copy zone). */}
-    <dl data-copy data-event-copy class="min-w-0 grid grid-cols-1 gap-x-4 gap-y-3 lg:grid-cols-[auto_1fr] self-start">
+        The two columns are the `lg`-and-up shape; below `lg` the `dt` stacks above its `dd`, because a fixed
+        label column prices the address line under `check:card-size`'s 20-characters-a-line bar (R1,
+        @measured 2026-12-10: a 5rem label column left the dd 219px, the address 19). The `auto` track sizes to
+        the `Where` kicker's own max-content at the widths that can hold it; the stacked shape is the one the
+        320 floor already measured green (the pre-rebuild row's copy zone). Since S225 the `<dl>` sits in the
+        facts lane of the three-lane row, and the lane's measured width puts the copy zone at 328px at 1240 —
+        the longest wrapped line 26 characters, over the R1 floor (@measured 2026-12-10 by check:card-size). */}
+    <dl data-copy data-event-copy class="min-w-0 grid grid-cols-1 gap-x-4 gap-y-3 lg:grid-cols-[auto_1fr]">
       {/* The When lane: the hour sentence, the date as a sentence — what an assistive tech reads and what a
           visitor quoting the date on Discord copies. The `sr-only` wide date is why the leaf being
           aria-hidden does not make the row mute (D327). The visible span is exactly `text-label text-ink-3`
@@ -252,16 +260,21 @@ const heading = filled(item.title) ? item.title : '';
         </div>
       </dd>
     </dl>
-    {/* The exits, on ONE line with a handle (MS76, round 6, F12, ruling S186, decision D581: `data-exit-line`
+    </div>
+    {/* Round-12 item 4 (S225, D636): LANE 3 — the action. The exits, on ONE element with its handle (MS76, round 6, F12, ruling S186, decision D581: `data-exit-line`
         so the fold is checkable rather than asserted — `scripts/check-primary-action.mjs` fails a row whose
         ways out are split across two lines). Quiet labels at one weight (D139). Every destination comes from
         `signUpPaths()` through `rowExits()`, so the row and the gate that compares painted bytes against the
         resolver are reading the same call (D264), and S223's ruling keeps the budget exactly: the club-wide
-        Meetup/Facebook marks and the date's own calendar page. `lg:col-span-2` because the line spans the
-        grid's full width now that it sits beside the rail and the `<dl>`, not inside the copy column. */}
+        Meetup/Facebook marks and the date's own calendar page. It is the grid's third track (14rem), so
+        the row's ways in stand beside the facts they open rather than under them (S225). */}
     {exits.length > 0 && (
-      <div data-exit-line class="lg:col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span class="text-label text-ink-3">RSVP on:</span>
+      <div data-exit-line class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        {/* Round-12 §1 (critique 2026-12-10): the "RSVP on:" label is gone. It welded to the calendar exit
+            in the text stream ("RSVP on:See this date…" — §8's acceptance greps it to 0), and the exit it
+            introduced does not need it: the calendar link's own words ("See this date on the club calendar")
+            say what the click is for. The first exit keeps the band accent it had as `i === 0` (D89); D139's
+            quiet-label weight is unchanged on every exit. I63 in the copy index moved with this markup. */}
         {/* Round 9 §4: on the BAND variant the first exit is the band's one accent-on-ink control (D89). It
             stays a quiet label by D139's rule — no `data-control`, which `check:rsvp-page` fails on a
             sign-up link — and the accent is the colour, not the weight. On the paper variant every exit keeps
@@ -276,15 +289,17 @@ const heading = filled(item.title) ? item.title : '';
             The anchors keep every byte `check:rsvp-page` judges them on (href, platform, date stamp, label,
             mark, sr-only tail) and stay inside the card's ONE `data-exit-line` element (`check:primary-action`
             reads the ways in off that element, MS76 F12/S186); `w-full` puts the sentence on its own line
-            inside it. The sentence is copy the index owns: intent I68, fragment "the date is also posted on",
-            and the section-scope row for it rides in the same commit. The tail names the ask
-            (`check:cta-context`'s block-names-no-ask, S090/D467) and is count-safe for the single-platform
-            state. The guard is a ternary, not `{sentenceForm && ...}`: the const reads a `.length` in its own
+            inside it. The sentence is copy the index owns: intent I68, fragment "the date is also
+            announced on" (the verb moved from "posted" in round-12 §1 — with the "RSVP on:" label gone,
+            the sentence carries the ask word itself, S195/D590), and the section-scope row for it rides
+            in the same commit. "Announced" is the ask `check:cta-context`'s block-names-no-ask (S090/D467)
+            reads for meetup-group; the tail "follow the club's dates" names the ask for facebook-group,
+            and both are count-safe for the single-platform state. The guard is a ternary, not `{sentenceForm && ...}`: the const reads a `.length` in its own
             right-hand side, and `check:falsy-render` (S216/D612) refuses a name whose binding it can only read
             as a number - the ternary says what the guard is without the guess. */}
         {sentenceForm ? (
           <p class="w-full mt-1 text-body leading-prose text-ink-2 font-body">
-            The date is also posted on{' '}
+            The date is also announced on{' '}
             {demoted.map((e, i) => (
               <>
                 {i > 0 && <>{i === demoted.length - 1 ? ' and ' : ', '}</>}

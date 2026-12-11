@@ -320,7 +320,7 @@ if (selftest) {
     { name: 'the answer blocks cut back to the ring alone', html: stripSpan(hero, 'data-answer-block="exits"'), expect: 'answer-blocks-thin' },
     { name: 'the /dates state cut back to the ring only - platforms, venue, contact and exits all gone', html: stripSpan(stripSpan(stripSpan(stripSpan(dates, 'data-answer-block="platforms"'), 'data-answer-block="venue"'), 'data-answer-block="contact"'), 'data-answer-block="exits"'), expect: 'answer-blocks-thin' },
     { name: 'a past date painted on the page in the same state', html: hero.replace('data-surface="no-next-meeting"', 'data-surface="no-next-meeting" data-date="2026-12-12"'), expect: 'notice-prints-a-date' },
-    { name: 'a row printed behind the clock', html: dates.replace('<section class="bg-paper py-8"', '<section class="bg-paper py-8" data-surface="row" data-date="2026-11-07"'), expect: 'past-date-painted' },
+    { name: 'a row printed behind the clock', html: dates.replace(/<section class="bg-paper py-8[^"]*"/, (m) => `${m} data-surface="row" data-date="2026-11-07"`), expect: 'past-date-painted' },
     { name: 'the notice painted while a date is ahead (the contradiction)', html: hero, plan: scheduleWindow(rows, '2026-12-01'), expect: 'notice-contradicts-the-window' },
   ];
 

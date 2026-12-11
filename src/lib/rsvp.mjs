@@ -52,7 +52,10 @@ export { NEW_TAB_QUALIFIER, newTabQualifier } from './links.mjs';
 export const MEETUP_URL_SHAPE = /^https:\/\/www\.meetup\.com\/[a-z0-9-]+\/events\/[0-9a-z]+\/$/;
 
 /** Meetup's own status word for a date that is still happening (`ACTIVE`); `PAST` rows are in the snapshot
- *  so the history is auditable, but a sign-up link may never point at one. */
+ *  so the history is auditable, but a sign-up link may never point at one.
+ *  @measured 2026-12-10 by check:rsvp: the published snapshot carries both words (9 ACTIVE, 6 PAST); since
+ *  the handoff (D471) the gate derives open rows as `status != PAST`, so a snapshot that ever carried a third
+ *  status would not silently lose its future rows to the status filter. */
 export const MEETUP_OPEN = 'ACTIVE';
 
 /** A Discord guild scheduled-event URL this build is willing to print. Written once, here, for the same reason
@@ -64,7 +67,9 @@ export const DISCORD_EVENT_URL_SHAPE = /^https:\/\/discord\.com\/events\/\d+\/\d
 /** `GuildScheduledEventStatus`: 1 Scheduled and 2 Active are still sign-up paths; 3 Completed and 4 Cancelled
  *  are not. @retrieved 2026-11-11 from `node_modules/discord-api-types/payloads/v10/guildScheduledEvent.d.ts`
  *  (the enum the vendored Discord types carry, which is the same enum the API returns — the pilot event in the
- *  club's guild answers `status: 1`). */
+ *  club's guild answers `status: 1`). Since D471 no reader feeds this list: `EVENT_PAGES.discord` is empty
+ *  and `openDiscordEvents()` has no snapshot to filter, so nothing is dropped through these statuses today;
+ *  the list stays because a future platform feed would read exactly this enum. */
 export const DISCORD_OPEN_STATUS = [1, 2];
 
 /** `GuildScheduledEventPrivacyLevel` has exactly one value in v10, `GuildOnly = 2`, so every guild scheduled
@@ -148,7 +153,8 @@ export const LINK_STAMP_DAYS = 60;
 
 /** The group's own join page — the destination when a printed date has no event page of its own. Derived
  *  from the configured group URL rather than typed, so the two can never disagree (D241's "one source per
- *  fact" rule). Measured 2026-11-10: `…/minneapolis-mathematics-book-club/join` answers 200. */
+ *  fact" rule). Measured 2026-11-10 and again @measured 2026-12-10 (curl, browser UA, redirects followed,
+ *  Linux native): `…/minneapolis-mathematics-book-club/join` answers 200. */
 export const joinUrl = (urls = {}) => `${String(urls?.meetupGroup ?? '').replace(/\/+$/, '')}/join`;
 
 /** The wall-clock hour a row or item carries, or null when the organizer has not settled it (D169). Accepts

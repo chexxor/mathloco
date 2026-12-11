@@ -59,6 +59,10 @@ const turnout = value(content.turnout);
 // row stands with the slot: a standing particulars row about the club's rhythm, cleared by clearing the slot
 // (record 0010), never gated on a window this page does not print.
 const rhythmClaim = value(content.rhythmClaim);
+// Round-12 §1(b) (critique 2026-12-10): the Bring row reads the `bring` slot - the same slot `/` reads -
+// so the two surfaces cannot be edited apart (D524's carry pattern for I11, the `answers()` pattern for
+// cost and membershipRule, extended).
+const bring = value(content.bring);
 // Round 9 §4: true exactly when the band below paints a date. Same call, same window, one fact.
 const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 ---
@@ -193,10 +197,15 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
             <dd>{turnout}</dd>
           </div>
         )}
-        <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-          <dt class="kicker md:text-right">Bring</dt>{'\n'}
-          <dd>Bring nothing.</dd>
-        </div>
+        {/* Round-12 §1(b) (critique 2026-12-10): the row read "Bring nothing." - a per-route literal of the
+            I11 sentence that diverged from `/`'s full form. It now reads the `bring` slot in
+            src/content.json, the same slot `/` reads, so the two surfaces cannot be edited apart. */}
+        {bring && (
+          <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+            <dt class="kicker md:text-right">Bring</dt>{'\n'}
+            <dd>{bring}</dd>
+          </div>
+        )}
       </dl>
       {/* The first-ten-minutes rules, moved here from "Your first one" (§6 dissolves that section into this
           cluster): what happens when you arrive. The sentence is the one round 6 wrote (D392, D388); it moves

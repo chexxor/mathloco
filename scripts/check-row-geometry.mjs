@@ -280,10 +280,11 @@ if (selftest) {
       <a href="https://www.meetup.com/g/events/1/" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup" data-rsvp-date="2026-11-21" class="text-label">Sign up on Meetup</a>
     </div>`, '2026-11-21', 'Angel Food Bakery');
   const CSS = '--container-measure:32em';
-  // Round 10 (S223/D627): the shipped row's shape as a fixture — the label `<p>` above the stamp, the facts
-  // in a two-column `<dl>`, the head inside the When lane. The order cases below plant in THIS shape, because
-  // a planting keyed to markup the artifact no longer paints is the silent-planting trap (D265/D268): the
-  // rule reads the `data-row-label` handle, and so do the plantings.
+  // Round 10 (S223/D627): the two-column row's shape as a fixture — the label `<p>` above the stamp, the
+  // facts in a two-column `<dl>`, the head inside the When lane. Round-12 item 4 (S225/D636) moved the
+  // shipped row to three lanes, so this fixture is no longer the shipped shape — it stays because the rules
+  // it plants against (label above the stamp, leaf before copy) are lane-composition-independent: they read
+  // the handles, and a fixture that keeps the old shape proves the rules did not bend with the markup.
   const ruled = (labelBelow = false, date = '2026-11-21', venue = 'Angel Food Bakery') => {
     const label = `<p class="kicker" data-row-label="Social">Social</p>`;
     const rail = `<div data-when class="flex flex-col gap-2"><div aria-hidden="true" data-leaf class="bg-tint"><p class="text-label">Nov</p><p class="text-display-2">21</p></div></div>`;

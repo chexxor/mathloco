@@ -219,6 +219,10 @@ const emptyState = beyondWindow ? 'beyond-window' : 'no-dates';
 // `scripts/check-rsvp-page.mjs`'s headcount rule now requires (D265, D385). `venues` and `membership` keep
 // their slots and their sources; they simply stop being painted on `/`.
 const turnout = value(content.turnout);
+// Round-12 §1(b) (critique 2026-12-10): the Bring row reads the `bring` slot - D524 ruled this sentence a
+// shared carry (I11), and the slot is the home its pattern names; `/join` reads the same slot, so the two
+// surfaces cannot be edited apart (the `answers()` pattern for cost and membershipRule, extended).
+const bring = value(content.bring);
 // MS48 (S126, D509): the sentence that says a printed date is the date as of the last read, not a promise.
 // A slot for the same reason `noSyllabus` is one (D415): a claim about the club ships with a source, an
 // `asOf` and a correction path, and only a slot can carry those.
@@ -437,9 +441,14 @@ const lede = compact
     move every row past the fold budgets `check:card-size` measures. Written as a conditional template
     string so every token stays literal in the source the gates read (the note below the heading says the
     same for `check:classes`). */}
-<section class={`bg-paper py-8${compact ? ' mt-(--space-section)' : ''}`} aria-labelledby={headingId}>
+<section class={`bg-paper py-8${compact ? ' mt-(--space-section)' : ' wide'}`} aria-labelledby={headingId}>
   <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center">
+    {/* Round-12 item 4 (S225, D636): `max-w-measure` keeps the masthead's painted block where the prose
+        column put it while the section itself reaches into the margin lane — the centered text block
+        keeps the measure's width and the list below it takes the vacancy. Without the cap the section's
+        widening would recenter the masthead over the whole lane, which is a composition change the
+        ruling did not ask for: the critique's ask (round-12 D3) is the ROW's shape, not the page's. */}
+    <div class="text-center max-w-measure">
       {/* Written out rather than assembled with `class:list={[...]}`: `check:classes` reads the literal word
           `list` out of that syntax and reports it as a class that generates no CSS, so the assembled form
           buys a false failure. A conditional template string keeps every token literal in the source the
@@ -690,10 +699,12 @@ const lede = compact
                       <dd>{policy.join(' ')}</dd>
                     </div>
                   )}
-                  <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                    <dt class="kicker md:text-right">Bring</dt>{'\n'}
-                    <dd>Bring nothing, prepare nothing, and bring a question if you have one.</dd>
-                  </div>
+                  {bring && (
+                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
+                      <dt class="kicker md:text-right">Bring</dt>{'\n'}
+                      <dd>{bring}</dd>
+                    </div>
+                  )}
                   {/* Round 10 D4 (critique 2026-12-09, S222/D622): the list is five rows - Rhythm, Arrive,
                       Cost, Bring, People - and the two rows that are not facts about coming are out. The
                       Format row (`noSyllabus`, a 40-word paragraph in a list whose other rows are single

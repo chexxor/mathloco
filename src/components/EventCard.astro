@@ -298,13 +298,16 @@ const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.prima
           the ask row below stays THE rsvp. The anchors keep every byte `check:rsvp-page` judges them on and
           stay inside the card's ONE `data-exit-line` element, now a `<p>` (the same regex reads div, ul or p;
           MS76 F12/S186 reads the ways in off the element, not its tag). The sentence is copy the index owns:
-          intent I68, fragment "the date is also posted on", and the section-scope row for it rides in the same
-          commit. The tail names the ask (`check:cta-context`'s block-names-no-ask: the demoted links are still
+          intent I68, fragment "the date is also announced on" (the verb moved from "posted" in round-12 §1 —
+          with the "RSVP on:" label gone, the sentence carries the ask word itself, S195/D590), and the
+          section-scope row for it rides in the same commit. The sentence names the ask
+          (`check:cta-context`'s block-names-no-ask: the demoted links are still
           calls to action, and a block that names where they lead without naming what the visitor does there
-          fails - S090/D467); "follow the club's dates" is what a visitor does on a group page, and it is the
-          one reading count-safe for the single-platform state the resolver can also return. */
+          fails - S090/D467) — "announced" is meetup-group's ask word, "follow the club's dates" is
+          facebook-group's, and the reading is count-safe for the single-platform state the resolver can
+          also return. */
       <p data-exit-line class="lg:col-span-2 mt-2 text-body leading-prose text-ink-2 font-body">
-        The date is also posted on{' '}
+        The date is also announced on{' '}
         {exits.map((e, i) => (
           <>
             {i > 0 && <>{i === exits.length - 1 ? ' and ' : ', '}</>}
@@ -320,7 +323,11 @@ const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.prima
           round-4 §6/§7.1) - and MS78 inverts it: a mark is allowed on a card exit only when the mark names the
           platform the anchor points at and resolves to a symbol the page ships. The selftest plants both
           failures. */}
-      <span class="text-label text-ink-3">RSVP on:</span>
+      {/* Round-12 §1 (critique 2026-12-10): the "RSVP on:" label is gone here too — the shared-words rule
+            (D273) keeps the hero and the /dates rows worded together, and `EventRow.astro` dropped the label
+            that welded to its calendar exit. This branch (`demoteExits === false`) paints no date today — the
+            hero always demotes to the sentence — so this is the defect class removed from the source, not a
+            painted change; the hero card's exits stay quiet labels on every ground (D139). */}
       {/* The hero card's exits are quiet labels on every ground. The band's ONE accent-on-ink control is the
           ask's primary button below — this card's `band` prop comment names it ("the ask's primary control,
           which the scope restates as the page's one accent-on-ink control"), and `.tonal-band

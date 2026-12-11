@@ -385,7 +385,14 @@
         "bring nothing, prepare nothing"
       ],
       "ruling": "D524",
-      "note": "MS76 (S182, D578): `/dates` no longer carries this card, so the carried copy the rewrite round was owed is gone and the row owns one surface."
+      "note": "MS76 (S182, D578): `/dates` no longer carries this card, so the carried copy the rewrite round was owed is gone and the row owns one surface. Round-12 §1(b) (2026-12-10): the row declares `/join` as a second surface - the sentence now ships from src/content.json's `bring` slot on both, where before the fix `/join` carried a divergent literal the index never saw.",
+      "alsoOn": [
+        {
+          "page": "/join",
+          "why": "Round-12 §1(b) (critique 2026-12-10): `/join` carried a divergent literal of this sentence ('Bring nothing.', typed in d0c38ad's particulars rebuild with no ruling to shorten it) while `/` carried the full sentence. The fix is one `bring` slot in src/content.json read by both routes - D524's own carry pattern - so `/join` now carries the ratified sentence from the same slot and the surfaces cannot be edited apart.",
+          "ruling": "D524"
+        }
+      ]
     },
     {
       "id": "I12",
@@ -534,12 +541,10 @@
       "id": "I23",
       "intent": "the chat page holds thirty-one threads",
       "owner": "/chat",
-      "status": "shipped",
-      "needles": [
-        "thirty-one threads the club is pulling on"
-      ],
+      "status": "missing",
+      "needles": [],
       "ruling": "D522",
-      "note": "Count comes from the ratified archive; check:thread-groups re-derives it (D238)."
+      "note": "Round-12 §5 D5 (critique 2026-12-10): the sentence is DELETED - it repeated the H2 'What the club is pulling on' three lines below it and restated the sum of the three group counts; the heading plus the counts already say it. The sentence is quoted here so a letter can ask it back verbatim: \"Thirty-one threads the club is pulling on.\" The count survives as the group columns' own numerals (data-thread-count-label), composed from the archive's length; check:thread-groups re-derives it (D238). Census row C5 moved to want:'absent' with the deletion as its authority."
     },
     {
       "id": "I24",
@@ -818,19 +823,10 @@
       "id": "I63",
       "intent": "a card's ways in are the platform's own name, under the line that says what the click is for",
       "owner": "/dates",
-      "alsoOn": [
-        {
-          "page": "/",
-          "why": "MS79 (S195, D590): one component (`src/components/EventCard.astro`) paints the hero card and every `/dates` row, so the two exit lines cannot be worded apart (D515)",
-          "ruling": "S195"
-        }
-      ],
-      "status": "shipped",
-      "fragments": [
-        "rsvp on:"
-      ],
-      "ruling": "S195",
-      "note": "MS79 (S195, D590): the visible label is the platform's name and the verb belongs to the line that introduces it. The enrolment word the label gives up ('group', 'server') rides in the accessible name from `CALL_TO_ACTION`'s own `noun` field, read by `enrolmentNoun()` in `src/lib/links.mjs`, so `check:cta-context`'s `block-hides-what-it-asks` rule (S090, D467) still has the word it exists to find. Declared before the markup, in S141's index-first order; a row whose fragment the artifact stops painting trips `label-declaration-stale`/`intent-unsupported`, so this row has to move with any re-wording of the exit line."
+      "status": "missing",
+      "fragments": [],
+      "ruling": "round-12 critique §1/§8 (2026-12-10, operator-routed)",
+      "note": "Round-12 critique §1/§8 (2026-12-10, operator-routed): the exit-line label 'RSVP on:' is deleted, and this row parks with it. The label welded to the calendar exit it introduced in the text stream — `<span>RSVP on:</span><a>See this date…` carries no whitespace between the two tags, so a copy-paste, a screen reader and a curl concatenation all read 'RSVP on:See this date' — and §8's acceptance greps the literal to 0 on /dates. The calendar link's own words ('See this date on the club calendar') already say what the click is for, so the label introduced a fact the link already carries. The id is kept, never reused. History: MS79 (S195, D590) shipped the label over the platform-name exits; W1 check:artifact-strings (round-12 §6) now guards the colon-weld defect class across every artifact class. The deleted label is quoted here so a letter can ask it back verbatim."
     },
     {
       "id": "I45",
@@ -1091,15 +1087,15 @@
     },
     {
       "id": "I68",
-      "intent": "the date is also posted on the club's platform pages, which are where it is announced, not the rsvp itself",
+      "intent": "the date is also announced on the club's platform pages, which are where the rsvp lives, not the rsvp itself",
       "owner": "/",
       "status": "shipped",
       "needles": [],
       "fragments": [
-        "the date is also posted on"
+        "the date is also announced on"
       ],
-      "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed)",
-      "note": "Round-11 critique §5 D4 (2026-12-10): 'RSVP on: Meetup group · Facebook group' pointed at group-join pages, not the Dec 19 event; the critique chooses the calendar event as THE rsvp and demotes the platform links to a plain sentence. The sentence rides inside the card's one data-exit-line element on / (the hero's EventCard, whenever the ask points at the date's own page) and on /dates (the row's EventRow, whenever the resolver produced a calendar exit); when there is no own page the resolver's group doors stay the ways in exactly as S217 requires and the sentence does not paint. The anchors keep every byte check:rsvp-page judges them on. The sentence is the row's own sentence: the hero and the rows print the same date and its ways in, and the two surfaces may not word them apart (D273's shared-words rule with the repeat as the point). Carried as a FRAGMENT, not a needle (the I46/I44/I63 precedent): the sentence carries inline <a> elements, which design/copy-reading.mjs splits - the out-of-anchor unit 'The date is also posted on' is five words but no sentence shape, so a needle matches no sentence anywhere and the fragment is what matches the page's normalised text on both pages this row names.",
+      "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed); verb moved round-12 §1 (2026-12-10, operator-routed)",
+      "note": "Round-11 critique §5 D4 (2026-12-10): 'RSVP on: Meetup group · Facebook group' pointed at group-join pages, not the Dec 19 event; the critique chooses the calendar event as THE rsvp and demotes the platform links to a plain sentence. The sentence rides inside the card's one data-exit-line element on / (the hero's EventCard, whenever the ask points at the date's own page) and on /dates (the row's EventRow, whenever the resolver produced a calendar exit); when there is no own page the resolver's group doors stay the ways in exactly as S217 requires and the sentence does not paint. The anchors keep every byte check:rsvp-page judges them on. The sentence is the row's own sentence: the hero and the rows print the same date and its ways in, and the two surfaces may not word them apart (D273's shared-words rule with the repeat as the point). Carried as a FRAGMENT, not a needle (the I46/I44/I63 precedent): the sentence carries inline <a> elements, which design/copy-reading.mjs splits - the out-of-anchor unit 'The date is also posted on' is five words but no sentence shape, so a needle matches no sentence anywhere and the fragment is what matches the page's normalised text on both pages this row names. Round-12 §1 (critique 2026-12-10, operator-routed): the verb moved from 'posted' to 'announced' because the 'RSVP on:' label that carried the ask word was deleted from the exit lines (I63) - S195/D590 rules the ask word lives in the line, not the label, so with the label gone the sentence must carry it, and 'announced' is already in CALL_TO_ACTION['meetup-group'].asks and in the registry's own 'where' ('the club's standing group on Meetup, where its dates are announced'); the tail 'follow the club's dates' stays the ask word for facebook-group. check:cta-context's block-names-no-ask is the gate that names this.",
       "alsoOn": [
         {
           "page": "/dates",

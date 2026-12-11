@@ -256,8 +256,12 @@ const CASES = [
     return h.replace(`data-row-label="${label}">${label}<`, `data-row-label="${label}">${other}<`);
   }],
   // 5. the grouping MS76 removed comes back: one series heading planted above the first row.
+  //    Re-keyed to the HANDLE (S225/D636): the planting used to match the ul's class literal, and a class
+  //    literal is not a contract — the row's markup moved the cap into the `.wide` contract's CSS rule and
+  //    the literal went with it. The rule below reads `data-row-list`, the handle D173 says is part of the
+  //    interface, so the planting moves with the markup instead of silently planting nothing.
   ['group-heads-reappeared', (h) => {
-    const m = /<ul class="space-y-4 mt-2"[^>]*data-row-list>/.exec(h);
+    const m = /<ul\b[^>]*data-row-list>/.exec(h);
     if (!m) throw new Error('planting group-heads-reappeared found no [data-row-list] to plant a heading into - the schedule markup changed (D265)');
     return h.replace(m[0], `<h2 class="text-label" data-series-heading="Social">Social</h2><div data-series-group="social" data-series-count="3">${m[0]}`);
   }],

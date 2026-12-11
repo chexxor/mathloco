@@ -84,7 +84,7 @@
           "note": "Minnesota is dropped because every venue the club has posted is in the state (@measured 2026-11-29); the feed and /events.ics keep the organizer's verbatim string (D189)."
         },
         {
-          "needle": "also posted on",
+          "needle": "also announced on",
           "about": "the next meeting",
           "source": "EventCard.astro's demoted exit sentence - round-11 critique §5 D4 (2026-12-10, operator-routed): the calendar event is THE rsvp and the platform links ride a plain sentence; intent I68",
           "note": "State-bound by design: the sentence paints only while the hero's ask points at the date's own page (ask.primary.cta is the date's cta, not 'join-page'), which is every event the club has posted - data/events.json's eight events each carry a mobilizon page url @measured 2026-12-10. When a future calendar holds a date with no page of its own, the resolver's group doors are the card's ways in again (S217) and this row goes stale with them: the gate then asks the record to follow the state, and the D540 rule applies - update the record in the commit that changes the fact, not by deleting the row in silence."
@@ -377,9 +377,9 @@
       "subject": "threads the club takes up",
       "rows": [
         {
-          "needle": "thirty-one threads the club is pulling on",
+          "needle": "What the club is pulling on",
           "about": "threads the club takes up",
-          "source": "src/lib/threads.mjs count"
+          "source": "src/components/ThreadArchive.astro — the section's own heading; the lede it carried (\"Thirty-one threads the club is pulling on.\") was deleted in round-12 §5 D5 (2026-12-10), and the count moved to the group columns' own numerals (data-thread-count-label)"
         }
       ]
     },
@@ -484,7 +484,7 @@
           "note": "The same slot the hero meeting card reads, so the two date surfaces state the fact in one voice and a copy edit reaches both (D247's defect class inverted). It is NOT painted per row: three rows printing it beside the lede is the duplication check:content's near-duplicate rule refuses, and row furniture is exempt only when the identical string stays inside rows."
         },
         {
-          "needle": "also posted on",
+          "needle": "also announced on",
           "about": "the club's dates",
           "source": "EventRow.astro's demoted exit sentence - round-11 critique §5 D4 (2026-12-10, operator-routed): the row's first exit is the date's own page (MS76, S179, D575) and is THE rsvp; the platform links ride a plain sentence under it; intent I68",
           "note": "State-bound like the hero's row: the sentence paints only while the resolver returned a calendar exit for the row and every demoted label is the platform's own name (the resolver's 'several' state labels an exit with the event's title, and a sentence naming a title as a platform would be a claim the resolver did not make). The data this paints over is the same: every event the club has posted carries its own page @measured 2026-12-10. Same rule if the state changes: the record follows the fact in the commit that changes it (D540)."
