@@ -159,6 +159,14 @@ export type Content = {
    */
   turnout: Slot;
   /**
+   * What a visitor brings to a meeting (I11, D524's carry ruling): the particulars list's Bring row.
+   * Round-12 §1(b) (critique 2026-12-10) moved the sentence into this slot after the critique found the
+   * two routes carrying divergent literals of it - the full sentence on `/` and "Bring nothing." on
+   * `/join`. Both routes read this one slot (the `answers()` pattern for cost and membershipRule,
+   * extended), so the surfaces cannot be edited apart.
+   */
+  bring: Slot;
+  /**
    * What a person brings to a study session, and what the room does not do (D432, round-7 review's
    * `/join`/Add "the uneven bars named honestly"). A claim about the club, so its `source` is the
    * operator's grant and D415 requires it to carry `asOf` and the place the correction lands; that is

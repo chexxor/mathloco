@@ -30,10 +30,10 @@
   "bodySentences": 43,
   "claimed": 43,
   "intents": 67,
-  "shipped": 58,
+  "shipped": 57,
   "drafted": 0,
-  "missing": 9,
-  "duplicateIntentIds": 11,
+  "missing": 10,
+  "duplicateIntentIds": 12,
   "sentencesOnWrongPage": 0,
   "labelLines": 12,
   "labelLinesUnclaimed": 0,
@@ -772,7 +772,7 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
-   "note": "MS76 (S182, D578): `/dates` no longer carries this card, so the carried copy the rewrite round was owed is gone and the row owns one surface.",
+   "note": "MS76 (S182, D578): `/dates` no longer carries this card, so the carried copy the rewrite round was owed is gone and the row owns one surface. Round-12 §1(b) (2026-12-10): the row declares `/join` as a second surface - the sentence now ships from src/content.json's `bring` slot on both, where before the fix `/join` carried a divergent literal the index never saw.",
    "needles": [
     "bring nothing, prepare nothing"
    ],
@@ -785,11 +785,17 @@
      "page": "/",
      "section": "How it works",
      "text": "Bring nothing, prepare nothing, and bring a question if you have one."
+    },
+    {
+     "page": "/join",
+     "section": "What we do",
+     "text": "Bring nothing, prepare nothing, and bring a question if you have one."
     }
    ],
    "fragmentsFound": [],
    "on": [
-    "/"
+    "/",
+    "/join"
    ],
    "undeclared": []
   },
@@ -1051,27 +1057,17 @@
    "id": "I23",
    "intent": "the chat page holds thirty-one threads",
    "owner": "/chat",
-   "status": "shipped",
+   "status": "missing",
    "ruling": "D522",
-   "note": "Count comes from the ratified archive; check:thread-groups re-derives it (D238).",
-   "needles": [
-    "thirty-one threads the club is pulling on"
-   ],
+   "note": "Round-12 §5 D5 (critique 2026-12-10): the sentence is DELETED - it repeated the H2 'What the club is pulling on' three lines below it and restated the sum of the three group counts; the heading plus the counts already say it. The sentence is quoted here so a letter can ask it back verbatim: \"Thirty-one threads the club is pulling on.\" The count survives as the group columns' own numerals (data-thread-count-label), composed from the archive's length; check:thread-groups re-derives it (D238). Census row C5 moved to want:'absent' with the deletion as its authority.",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/chat",
-     "section": "What the club is pulling on",
-     "text": "Thirty-one threads the club is pulling on."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/chat"
-   ],
+   "on": [],
    "undeclared": []
   },
   {

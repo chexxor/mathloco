@@ -60,7 +60,6 @@ import grouping from '../../data/thread-groups.json';
 import { publishedThreads } from '../lib/threads-view.mjs';
 import { threadGroups } from '../lib/thread-groups.mjs';
 import ThreadFigure from './ThreadFigure.astro';
-import { countWord } from '../lib/content.ts';
 
 /** The only view the pages are allowed to take: signed topics, `{ id, topic, gloss }`, sorted, frozen (**D461**).
  *  `gloss` joined the view with MS63 (**S147**, **D539**): it is authored copy the operator signed, swept by
@@ -91,14 +90,13 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
 {topics.length > 0 && (
   <section class="mt-(--space-section) max-w-measure" id="threads" aria-labelledby="threads-heading">
     <h2 id="threads-heading" class="text-heading font-bold text-ink mb-4">What the club is pulling on</h2>
-    {/* The count line is the list's own length, never a typed number (census row C5, `generated:` — the artifact
-        composes the sentence, so no copy slot can be edited to disagree with the data under it). The sentence
-        keeps its exact shape from the round-8 review; what changed is what it counts (**S089**, **D465**).
-        `countWord` spells it: 31 renders as "Thirty-one", which is the voice `/chat` already wrote in and the
-        voice `src/pages/past.astro` describes this helper as having. */}
-    <p class="text-lede leading-prose text-ink-2 mb-6 font-body">
-      {countWord(topics.length)} threads the club is pulling on.
-    </p>
+    {/* Round-12 §5 D5 (critique 2026-12-10): the lede "Thirty-one threads the club is pulling on." is DELETED -
+        the same string as this heading three lines apart, restating the sum of the three group counts. The
+        heading plus the group counts already say it, and saying it twice is the tell of a page assembled from
+        parts. Census row C5 moved to `want: 'absent'` with this deletion as its authority; copy-index I23 goes
+        missing with the sentence quoted so a letter can ask it back. The count survives as the group columns'
+        own numeral (data-thread-count-label), composed from the archive's length, never a typed number
+        (census row C5's `generated:` rule and **S089**, **D465**, unchanged). */}
     {/* MS54 (S139, D522): the 31 topics are read in three groups, under headings the operator ratified on
         2026-11-30 (**D465**). Before this the section was one heading and one flat two-column wall, which is
         why round 4's fresh readers asked how the list was organised (Q15, Q22) even though the larger complaint
@@ -137,15 +135,17 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
               border costs 2px and reads as a box edge. §6 asks for a rule under the name, so the shadow is
               the one edge (`inset-shadow-rule-b`, round 9 §6) and the box stays open. */}
           <div class="mb-3 pb-2 inset-shadow-rule-b">
-            {/* The numeral is the column's display step (§6); the word stays beside it at the label step,
-                because a bare number is what `check:stray-number` (S216, D612) fails — the operator saw it
-                on /dates on 2026-12-08. The words say what the number counts. Round-11 §5 D1: the count
-                takes the numeral register's face (`--font-numeral`), the second of the critique's three
-                numeral surfaces. */}
-            <p class="text-display-2 font-extrabold font-numeral text-ink tabular-nums lining-nums" data-thread-count-label>{g.topics.length} <span class="text-label font-semibold text-ink-3 align-baseline">{g.topics.length === 1 ? 'thread' : 'threads'}</span></p>
-            <h3 id={`thread-group-${g.slug}`} class="text-micro uppercase tracking-widest text-ink-3 font-semibold mt-1" data-thread-heading={g.name}>
+            {/* Round-12 §5 D4 (critique 2026-12-10): the heading leads and the count sits in its margin - the
+                numeral is an ornament attached to a name rather than a stray figure preceding its label. The
+                count stays OUTSIDE the heading element: S133's rule is unchanged (the heading's text carries no
+                number, and copy-contract keys its row on heading text). The numeral is the column's display
+                step (§6) in the numeral register's face (round-11 §5 D1, `--font-numeral`); the word stays
+                beside it at the label step, because a bare number is what `check:stray-number` (S216, D612)
+                fails - the words say what the number counts. */}
+            <h3 id={`thread-group-${g.slug}`} class="text-micro uppercase tracking-widest text-ink-3 font-semibold" data-thread-heading={g.name}>
               {g.name}
             </h3>
+            <p class="mt-1 text-display-2 font-extrabold font-numeral text-ink tabular-nums lining-nums" data-thread-count-label>{g.topics.length} <span class="text-label font-semibold text-ink-3 align-baseline">{g.topics.length === 1 ? 'thread' : 'threads'}</span></p>
           </div>
           {/* MS63 (**S147**, **D539**): every signed topic carries the one-line gloss the operator accepted on
               2026-12-01, printed under the title in the label register. Round 4's reader run asked 31 "what does

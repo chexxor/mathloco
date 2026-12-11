@@ -385,7 +385,14 @@
         "bring nothing, prepare nothing"
       ],
       "ruling": "D524",
-      "note": "MS76 (S182, D578): `/dates` no longer carries this card, so the carried copy the rewrite round was owed is gone and the row owns one surface."
+      "note": "MS76 (S182, D578): `/dates` no longer carries this card, so the carried copy the rewrite round was owed is gone and the row owns one surface. Round-12 §1(b) (2026-12-10): the row declares `/join` as a second surface - the sentence now ships from src/content.json's `bring` slot on both, where before the fix `/join` carried a divergent literal the index never saw.",
+      "alsoOn": [
+        {
+          "page": "/join",
+          "why": "Round-12 §1(b) (critique 2026-12-10): `/join` carried a divergent literal of this sentence ('Bring nothing.', typed in d0c38ad's particulars rebuild with no ruling to shorten it) while `/` carried the full sentence. The fix is one `bring` slot in src/content.json read by both routes - D524's own carry pattern - so `/join` now carries the ratified sentence from the same slot and the surfaces cannot be edited apart.",
+          "ruling": "D524"
+        }
+      ]
     },
     {
       "id": "I12",
@@ -534,12 +541,10 @@
       "id": "I23",
       "intent": "the chat page holds thirty-one threads",
       "owner": "/chat",
-      "status": "shipped",
-      "needles": [
-        "thirty-one threads the club is pulling on"
-      ],
+      "status": "missing",
+      "needles": [],
       "ruling": "D522",
-      "note": "Count comes from the ratified archive; check:thread-groups re-derives it (D238)."
+      "note": "Round-12 §5 D5 (critique 2026-12-10): the sentence is DELETED - it repeated the H2 'What the club is pulling on' three lines below it and restated the sum of the three group counts; the heading plus the counts already say it. The sentence is quoted here so a letter can ask it back verbatim: \"Thirty-one threads the club is pulling on.\" The count survives as the group columns' own numerals (data-thread-count-label), composed from the archive's length; check:thread-groups re-derives it (D238). Census row C5 moved to want:'absent' with the deletion as its authority."
     },
     {
       "id": "I24",

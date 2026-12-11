@@ -377,9 +377,9 @@
       "subject": "threads the club takes up",
       "rows": [
         {
-          "needle": "thirty-one threads the club is pulling on",
+          "needle": "What the club is pulling on",
           "about": "threads the club takes up",
-          "source": "src/lib/threads.mjs count"
+          "source": "src/components/ThreadArchive.astro — the section's own heading; the lede it carried (\"Thirty-one threads the club is pulling on.\") was deleted in round-12 §5 D5 (2026-12-10), and the count moved to the group columns' own numerals (data-thread-count-label)"
         }
       ]
     },
