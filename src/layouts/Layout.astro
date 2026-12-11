@@ -113,8 +113,15 @@ import Navigation from '../components/Navigation.astro';
          `check:outline`'s `skip-link-target` both went red on 2026-11-23 because a note in this file quoted the
          main landmark's tag name, and the scan found the quote before it found the element. -->
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:inline-flex focus:min-h-8 focus:items-center focus:px-4 focus:py-2 focus:rounded-control focus:bg-ink focus:text-paper focus:text-label focus:outline-2 focus:outline-offset-2 focus:outline-accent">Skip to content</a>
-    <Navigation liveClock={liveClock} />
-    <slot />
+    {/* Round 15 (shell-grid brief): the shell is the one grid that owns the page box. `<Navigation />`
+        and the page's `<Footer />` (rendered inside the slot) become items of it, so the top and bottom
+        of the page share the body's lanes — the defect that put the nav on a 1280px box 116px away from
+        the 1164px `main` had no home once the shell owned the box. The skip link stays outside: it is
+        chrome that points AT this container, not part of it. */}
+    <div class="shell">
+      <Navigation liveClock={liveClock} />
+      <slot />
+    </div>
     <style lang="scss" is:global>
       /* `::selection` is the one place this file paints, and the pair is measured: paper on ink =
          17.15 @measured 2026-11-14 by node design/grill/palette-remap.mjs (12.02 before D316 moved the ink

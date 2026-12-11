@@ -111,7 +111,7 @@ const plate = {
   {/* `flex` on the wrapper is not styling: check:space records a `data-slot` box only for a child of a grid or
       flex container, so a PS box inside a plain block is invisible to the survey and to every design round that
       reads it. Measured 2026-11-03: PS-5 was absent from the slot list until its parent became a flex container. */}
-  <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-6 flex">
+  <div class="px-4 sm:px-6 lg:px-6 flex">
     <div class="horizon" data-slot="PS-5">
       {/* A plate with a source is a figure (D312, 2026-11-14): the description is the `alt`, the source is the
           caption. D170's rule is that alt text is quoted from the picture page, never inferred; putting the book,

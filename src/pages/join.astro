@@ -68,7 +68,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
 ---
 
 <Layout liveClock={!prerender} title="Join the club - Matheapolis, a Minneapolis math club" path="/join">
-  <main id="main" class="mx-auto max-w-4xl px-4 py-8">
+  <main id="main" class="py-8">
     {/* The eyebrow is deleted rather than moved: this page's h1 is its name and the paragraph under it is
        already the subtitle the read asks for. S040, second design read §1, 2026-11-14; `check:naming` now
        fails any text between `<main>` and the first heading. (The h1 used to be "Ways in", the phrase the
@@ -85,15 +85,15 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         the critique's test is "a claim, not a category word". The claim is I28's idea at the masthead;
         the kicker keeps the nav word — the critique's own /dates pattern — and check:naming's
         opening window holds on it. */}
-    <p class="kicker mb-2" data-kicker>Join</p>
-    <h1 class="text-display-1 sm:text-display-4 font-extrabold text-ink">You only need one to start</h1>
+    <p class="kicker mb-2" data-kicker data-lane="measure">Join</p>
+    <h1 class="text-display-1 sm:text-display-4 font-extrabold text-ink" data-lane="measure">You only need one to start</h1>
 
     {/* No `max-w-measure` on the lede or the band: the §3 grid's prose column (563px) IS the measure now,
         and on a route with a `.bleed` block (the card cluster below) a 512px cap inside the column is a
         THIRD inline-end edge — check:axis (G5) allows two (prose column + box). The masthead's own comment
         above says the same for the h1: the column is the composition, the cap is a memory of the
         pre-grid page. */}
-    <p class="mt-4 text-lede leading-prose text-ink-2 font-body">
+    <p class="mt-4 text-lede leading-prose text-ink-2 font-body" data-lane="measure">
       Come to a meeting, read the chat, or follow the club's feeds.
     </p>
 
@@ -137,7 +137,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         `design/section-scope.json` rows; the pointer's row moved to that region's `movedOut`. */}
     {/* Round 9 §2: the section break is a macro step, not a ladder number — `check:macro-space` (G2) reads
         the breaks off the painted page and requires {96, 128, 160} at >= 3x the within-section rhythm. */}
-    <section class="mt-(--space-section)" aria-labelledby="join-what-we-do">
+    <section class="mt-(--space-section)" aria-labelledby="join-what-we-do" data-lane="measure">
       <h2 id="join-what-we-do" class="text-heading font-bold text-ink">What we do</h2>
       {/* The two things the club actually runs, in the organizer's own terms from the calendar feed, and
           without a frequency word: "we gather … to work in parallel" and "study independently, side by
@@ -182,30 +182,30 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
             `/` and `/dates`. The other rows keep their order; the list is the page's particulars, and the
             rhythm is the first thing a reader deciding whether to come asks. */}
         {rhythmClaim && (
-          <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-            <dt class="kicker md:text-right">Rhythm</dt>{'\n'}
-            <dd>{rhythmClaim}</dd>
+          <div class="row">
+            <dt data-lane="spine" class="kicker">Rhythm</dt>{'\n'}
+            <dd data-lane="measure">{rhythmClaim}</dd>
           </div>
         )}
         {answers().length > 0 && (
-          <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-            <dt class="kicker md:text-right">Cost</dt>{'\n'}
-            <dd>{answers().join(' ')}</dd>
+          <div class="row">
+            <dt data-lane="spine" class="kicker">Cost</dt>{'\n'}
+            <dd data-lane="measure">{answers().join(' ')}</dd>
           </div>
         )}
         {turnout && (
-          <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-            <dt class="kicker md:text-right">People</dt>{'\n'}
-            <dd>{turnout}</dd>
+          <div class="row">
+            <dt data-lane="spine" class="kicker">People</dt>{'\n'}
+            <dd data-lane="measure">{turnout}</dd>
           </div>
         )}
         {/* Round-12 §1(b) (critique 2026-12-10): the row read "Bring nothing." - a per-route literal of the
             I11 sentence that diverged from `/`'s full form. It now reads the `bring` slot in
             src/content.json, the same slot `/` reads, so the two surfaces cannot be edited apart. */}
         {bring && (
-          <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-            <dt class="kicker md:text-right">Bring</dt>{'\n'}
-            <dd>{bring}</dd>
+          <div class="row">
+            <dt data-lane="spine" class="kicker">Bring</dt>{'\n'}
+            <dd data-lane="measure">{bring}</dd>
           </div>
         )}
       </dl>

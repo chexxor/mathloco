@@ -345,24 +345,120 @@ button:focus-visible {
   --font-numeral: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ---- Round 9 (composition brief 2026-12-09, §3): the hanging-label column. Three axes, nothing
-   floats: labels at 0, prose at 120 (96 + 24), margin notes at 683 (120 + 563 + ... the third column).
-   The 96px label column is what turns the vacancy right of the measure into structure. Below 800 the
-   page is one column and the label lane is hidden — the grid is a desktop composition, not a phone
-   one. `main > .label`, `main > .in-margin`, `main > .bleed` and `main > .wide` are the four contracts
-   a page opts into; a child with none of them lives in the prose column. `check:axis` (G5) is the
-   detector: it measures the rendered edges and refuses more than two distinct inline-start or
-   inline-end edges per route. The spacing inside the columns stays on the 4px ladder; only `column-gap` here is the
-   macro `--space-group` (24px), which is the same number the ladder's step 6 already is. ---- */
-main {
+/* ---- Round 15 (shell-grid brief 2026-12-11): ONE shell, ONE box, declared lanes.
+   Round 9 gave `main` the three-axis grid; the nav and the footer sat outside it on their own
+   1280px Tailwind container, so the page had two boxes 116px apart and four left edges. The shell is
+   now the only writer of `max-inline-size`/`margin-inline`, and `header`/`main`/`footer` are subgrid
+   items of it, so the top and bottom of the page share the body's lanes. The lanes are named here
+   once: spine 96px (138 -> 234, the hanging-label lane), measure 563px (258 -> 821, the prose),
+   gutter 24px (the ladder's step 6, `--space-group`), and lane 3 is the 1fr vacancy (845 -> 1302).
+   Below 800 the shell is one column and the label lane is hidden — the grid is a desktop composition,
+   not a phone one. `check:axis` (G5) is the detector: it measures the rendered edges and refuses more
+   than two distinct inline-start or inline-end edges per route. ---- */
+:root {
+  --layout-spine: 96px;
+  --layout-measure: 563px;
+  --layout-gutter: var(--space-group); /* 24px — one home for the number, the ladder's step 6 */
+}
+.shell {
   display: grid;
-  grid-template-columns: 96px minmax(0, 563px) minmax(0, 1fr);
-  column-gap: var(--space-group);
+  grid-template-columns: var(--layout-spine) var(--layout-gutter) var(--layout-measure) var(--layout-gutter) minmax(0, 1fr);
   max-inline-size: var(--container-content); /* round 13 §2: the page box is a token now, not a literal */
   margin-inline: auto;
 }
-main > * {
-  grid-column: 2 / 3;
+/* The three regions are items of the one grid and subgrid its columns, so their children land in the
+   same lanes the body does. `/` also renders three sections beside `main` (HeroSection owns the page's
+   `main`); they take the shell's full width and keep their own block layout — the band ground paints
+   across the shell, and the shell owns the box around them. */
+.shell > header,
+.shell > main,
+.shell > footer {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.shell > section {
+  grid-column: 1 / -1;
+}
+/* `main` keeps the box token so its computed `max-inline-size` stays the page box (the brief's
+   criterion 9); the columns now come from the shell's subgrid, not a grid of its own. */
+main {
+  max-inline-size: var(--container-content);
+  margin-inline: auto;
+}
+/* Placement contracts. The lane an element declares is the lane it paints in. There is NO silent
+   default: round 15 deleted `main > * { grid-column: 2/3 }` (round 9's catch-all, remapped to 3/4 in
+   the working tree until this ruling landed). An undeclared child of a region now falls into column
+   one — the 96px spine — and is visibly wrong on the page and red in `check:axis`, which is the point:
+   a design system fails quietly when the default is plausible. Every child of every served region
+   declares its lane (round 15 measured the inventory: /join, /chat, /past, /404, /dates and `/`'s
+   bands), so nothing ships undeclared; the tripwire is for what lands next. */
+[data-lane="spine"] { grid-column: 1 / 2; }
+[data-lane="measure"] { grid-column: 3 / 4; }
+[data-lane="margin"] { grid-column: 5 / 6; }
+[data-lane="bleed"] { grid-column: 1 / -1; }
+/* The shell's own breathing room at the widths where `margin-inline: auto` gives none (the box is
+   narrower than the viewport below 1164). The values mirror the ladder the deleted containers wore:
+   16px below 640, 24px to 1024, 32px to 1163. At >= 1164 the auto margins are the breathing room and
+   the padding stays off, so the measured lanes (138/258 at 1440) are untouched. 1163 is
+   `--container-content` minus one pixel; a media query cannot read the token. */
+@media (max-width: 1163px) {
+  .shell { padding-inline: 1rem; }
+}
+@media (min-width: 640px) and (max-width: 1163px) {
+  .shell { padding-inline: 1.5rem; }
+}
+@media (min-width: 1024px) and (max-width: 1163px) {
+  .shell { padding-inline: 2rem; }
+}
+/* The particulars row (`/` and `/join`): the label hangs in the spine lane, the fact sits in the
+   measure. The row is its own grid at `md` and up — the card and the join column are narrower than the
+   page, so the row repeats the shell's lane geometry inside them rather than reaching into the page's
+   spine. Below `md` the label stacks over the fact, as it always has. */
+@media (min-width: 768px) {
+  .row {
+    display: grid;
+    grid-template-columns: var(--layout-spine) var(--layout-gutter) minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .row > [data-lane="spine"] {
+    text-align: right;
+  }
+}
+/* Chrome sits in the same lanes as the body (round 15): the wordmark takes the spine's left edge
+   (138), the nav links exit on the margin lane's right (1302); the footer's body fills spine+measure
+   (138 -> 821) and its exits sit right on the margin lane (1302). Scoped to >= 800 with the shell:
+   below it the nav row keeps its nowrap flex row and the footer stacks. */
+@media (min-width: 800px) {
+  header [data-nav-row] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    /* The lanes carry their own gutters as columns; a grid `gap` here would offset every track after
+       the first. The markup's `gap-4` is the < 800 flex row's wordmark-to-links spacing and is inert
+       once this grid takes over. */
+    gap: 0;
+  }
+  header [data-wordmark] {
+    grid-column: 1 / 2;
+  }
+  header [data-nav-links] {
+    grid-column: 5 / 6;
+    justify-self: end;
+  }
+  footer [data-foot-row] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  footer [data-foot-body] {
+    grid-column: 1 / 4;
+  }
+  footer [data-foot-exits] {
+    grid-column: 5 / 6;
+    justify-self: end;
+  }
 }
 /* Round-14 closeout (operator report, 2026-12-11): Astro ships its own inline
    `astro-island { display: contents }` in every page that hydrates an island, and `contents` unboxes
@@ -386,7 +482,7 @@ main > * {
    placed mid-page overrides this margin with its own placement. */
 main > astro-island {
   display: block;
-  grid-column: 2 / 3;
+  grid-column: 3 / 4;
   margin-top: var(--space-section);
 }
 /* Round 10 D1 (critique 2026-12-09): the nav's date is a SHAPE, not a string. One 20px pill inside the
@@ -430,7 +526,7 @@ main > .label {
   padding-top: 4px;
 }
 main > .in-margin {
-  grid-column: 3 / 4;
+  grid-column: 5 / 6;
 }
 main > .bleed {
   grid-column: 1 / -1;
@@ -441,7 +537,7 @@ main > .bleed {
    563px measure, and the margin lane is where the room is. Below 800 `main` is one column and the
    contract is inert, as it is for the other three. */
 main > .wide {
-  grid-column: 2 / 4;
+  grid-column: 3 / 6;
 }
 /* Round-12 item 4 (S225, D636): the row list's cap lives with the contract that needs it — three lanes
    price at 760px (stamp 112 | facts 328 measured | action 224, plus the 24px gaps), and a list that
@@ -454,7 +550,19 @@ main > .wide [data-row-list] {
   max-inline-size: 760px;
 }
 @media (max-width: 799px) {
-  main {
+  /* Below 800 the shell is one column: every region stacks, the nav row keeps its nowrap flex row
+     (the 320 floor is priced against it), and the hanging label is hidden — the grid is a desktop
+     composition, not a phone one. */
+  .shell {
+    display: block;
+  }
+  .shell > header,
+  .shell > main,
+  .shell > footer,
+  .shell > section {
+    display: block;
+  }
+  footer [data-foot-row] {
     display: block;
   }
   main > .label {

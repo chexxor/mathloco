@@ -135,7 +135,7 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
      `node design/round17.mjs --only shipped`, 2026-11-13), so it painted nothing and invited a future reader
      to think the bar has a surface of its own. The ring is the whole device; sticky is still parked. -->
 <header class="inset-shadow-rule">
-  <nav class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+  <nav data-nav-row class="flex flex-nowrap items-center gap-4 py-4">
     <!-- D100 shape B, re-measured on the built artifact by `npm run check:render`: one row at every
          width, `flex-wrap: nowrap`, one type tier per viewport (text-label below the nav scale step,
          text-nav-label above it, text-nav-label-wide above the wide step — MS70, S157, D551;
@@ -149,7 +149,6 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
          why the page clipped and links disappeared (A needed 397px, more than every content box this
          site ships). With nowrap, a label set that stops fitting shows up as a failed width probe
          instead of a silent re-wrap. -->
-    <div class="flex flex-nowrap items-center gap-4">
       <!-- MS45 (operator ToDo 37, ticked 2026-11-26, D503 §c; the figure and the 20px size are the
          2026-12-03 letter, S155, D549), MS70 (S157, D551: the operator's "make the nav and everything
          inside it larger by 20%", 2026-12-03) and MS72 (S162, D557: the same ask, desktop and tablet only — a
@@ -166,13 +165,14 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
          with both steps and both rungs read out of `src/styles/global.css` rather than remembered here. -->
       <a
         href="/"
+        data-wordmark
         class="flex flex-shrink-0 items-center gap-2 whitespace-nowrap py-2 font-body text-body nav-scale:text-nav-wordmark nav-wide:text-nav-wordmark-wide text-ink"
         aria-label="Matheapolis, home"
       >
         <LogoMark />
         Matheapolis
       </a>
-      <div class="flex flex-nowrap items-center gap-4">
+      <div data-nav-links class="flex flex-nowrap items-center gap-4">
         {navItems.map(item => (
           <a
             href={item.href}
@@ -235,6 +235,5 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
           </a>
         ))}
       </div>
-    </div>
   </nav>
 </header>

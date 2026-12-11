@@ -264,15 +264,16 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
     re-inflates. */}
 <main
   id="main"
-  class='mx-auto max-w-screen-xl px-4 mt-16 mb-16 sm:px-6'
+  class='mt-16 mb-16'
 >
   {/* Round 9 §3 (D614): the hero is the masthead, so it takes the `.bleed` contract — the full 1164px
       box — instead of living inside the 563px prose column, where the meeting card's copy zone measured
       143px and wrapped the venue address to 3 lines (check:card-size's copy-squeeze @measured 2026-12-09).
-      The prose inside still carries its own measure caps (`md:max-w-2xl md:mx-auto`), so the bleed moves
+      Round 15: the hero no longer carries its own 1280px container — the shell owns the box, and the
+      prose inside keeps its measure cap (`md:max-w-2xl`) without a centring write, so the bleed moves
       the box, not the line length. */}
   <div class='bleed lg:grid lg:grid-cols-12 lg:gap-8'>
-    <div class='mb-12 md:max-w-2xl md:mx-auto lg:col-span-8'>
+    <div class='mb-12 md:max-w-2xl lg:col-span-8'>
       {/* 2026-11-14 (S040, second design read §1): nothing sits ABOVE a page's h1 any more. The descriptor used
           to sit here as an eyebrow; the words are the same ones D243 settled, and `check:copy` still asserts this
           string against `seo.title`, so only the position moved - the name first, then what it is, the way a
@@ -585,7 +586,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
     </div>
     <div
       data-slot="PS-1"
-      class='mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-4 lg:flex lg:flex-col lg:justify-center'
+      class='mt-12 relative sm:max-w-lg lg:mt-0 lg:max-w-none lg:col-span-4 lg:flex lg:flex-col lg:justify-center'
     >
       <!-- PS-1, the hero media column. `check:space` measures it at **376x702** at 1240 @measured 2026-12-03
            by `node design/whitespace-survey.mjs`; the 702 is the grid row, set by the copy column beside it

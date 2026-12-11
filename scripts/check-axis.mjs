@@ -8,9 +8,15 @@
 //   npm run check:axis:selftest   # plant each defect against the verdict, with clean controls
 //
 // It is a BROWSER gate: edges only exist once a browser has laid the page out, so it rides the
-// verify:browser set over the dist that already exists (it does not build). Below 800px `main` is
+// verify:browser set over the dist that already exists (it does not build). Below 800px the shell is
 // `display: block` (global.css §3) and every block shares the content box's edges — one edge per
 // axis by construction — so 1240 is the width the rule has teeth at, and the gate says so.
+//
+// ROUND 15 (shell-grid brief, 2026-12-11): the measured root widened from `main` to the shell — the
+// direct children of `body`'s three regions (`header`, `main`, `footer`), per design/axis-measure.js.
+// The round-9 root could not see the defect it was written for: the nav and the footer sit outside
+// `main`, so the two elements that disagreed most were outside the only instrument that could see it,
+// and the gate stayed green for six rounds over a page with four left edges (falsification: c2d609b).
 //
 // The verdict is a pure function over measurement reports (`axisFindings`), so the selftest plants
 // without a browser and without a build (the check:scale pattern). The selftest also pins the
