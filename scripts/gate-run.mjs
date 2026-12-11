@@ -747,6 +747,20 @@ const BROWSER = [
   // browser gate by nature (edges exist only after layout), so it rides this set, not `verify`.
   { name: 'check:axis', desc: 'G5: <= 2 distinct inline-start and inline-end edges per route at 1240, measured on the built page through dist-measure; overflow at the measured width is named too', needs: ['check:render:dist'], alone: true },
   { name: 'check:axis:selftest', desc: 'the axis gate can still fail (9 cases: 5 plantings — the round-9 finding of four right edges, four left edges, a 3px seam the tolerance must not swallow, an overflow, a page that never posted — and 4 clean controls incl. the two-axis grid shape and the tolerance pinned from both sides; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:axis'], alone: true },
+  // Round 13 §5 N2 (brief 2026-12-11): "THIS is the gate the operator's complaint encodes." At 1240x900
+  // the document is sliced into 600px bands; every band's ink union must cover >= 50% of the page box
+  // and no side may hold > 40% empty for 3 consecutive bands. The ink union is the brief's text+image
+  // boxes PLUS painted fills that differ from the ground (a tonal band is ink the visitor sees; the
+  // relaxation is pinned by a selftest case, and the brief's literal cov figure is printed beside it).
+  // Pre-fix shape @measured 2026-12-11: /chat carried 3 painted-under bands of 7, the gate exited 1.
+  { name: 'check:fill', desc: 'N2: every 600px band at 1240x900 carries >= 50% ink of the page box and no side leans > 40% empty for 3 consecutive bands, measured on the built page through dist-measure; overflow at the measured width is named too', needs: ['check:render:dist'], alone: true },
+  { name: 'check:fill:selftest', desc: 'the fill gate can still fail (12 cases: 6 red plantings — a band under half ink in the round-13 /chat shape, 49% painted against the 50% bar, a three-band same-side run, an overflow, and the never-posted and no-band reports — plus the bar pinned from both sides (exactly 50% passes), the run count pinned at 3, side alternation pinned clean, the painted-vs-text+image relaxation pinned, and 2 clean controls; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:fill'], alone: true },
+  // Round 13 §5 N1 (brief 2026-12-11): the prose measure is a READING rule and nothing else. At 1240,
+  // a non-reading element may not carry a computed max-inline-size <= 1.5 x --container-measure, and a
+  // non-prose block rendering within 0.9-1.1 x the measure is the cap leaked onto apparatus. Pre-fix
+  // shape @measured 2026-12-11: 4-18 findings per route (the brief counted "6+ reds per route"), gate exited 1.
+  { name: 'check:measure-scope', desc: 'N1: no non-reading element carries a max-inline-size <= 1.5x the measure and no apparatus block renders within 0.9-1.1x the measure, per route at 1240, measured on the built page through dist-measure', needs: ['check:render:dist'], alone: true },
+  { name: 'check:measure-scope:selftest', desc: 'the measure-scope gate can still fail (13 cases: 7 red plantings — the round-13 /chat section capped at the measure tripping both rules, an uncapped leak at the measure, the 1.5x cap bar from the tight side, the 0.90x and 1.10x leak-band edges, and the never-posted and no-measure reports — the pass sides pinned alongside (0.89x, 1.11x and 846px all pass), the reading exemption pinned, the duplicate-why de-dupe pinned, and 2 clean controls; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:measure-scope'], alone: true },
   // Round 9 §5/§7 G3 (composition brief 2026-12-09): colour carries priority, not identity — at most one
   // accent-family fill per 800px band, zero --color-path-* text colours, measured on the built page. The
   // band's [data-control="primary"] fill is --color-accent-on-ink (§4's token, check:tonal-mass owns it)
