@@ -442,7 +442,7 @@ const lede = compact
     string so every token stays literal in the source the gates read (the note below the heading says the
     same for `check:classes`). */}
 <section class={`bg-paper py-8${compact ? ' mt-(--space-section)' : ' wide'}`} aria-labelledby={headingId}>
-  <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div>
     {/* Round-12 item 4 (S225, D636): `max-w-measure` keeps the masthead's painted block where the prose
         column put it while the section itself reaches into the margin lane — the centered text block
         keeps the measure's width and the list below it takes the vacancy. Without the cap the section's
@@ -679,14 +679,14 @@ const lede = compact
                       generated sentence: the row paints while the published rows show the gap (D383), so the
                       typed claim ships only while the data corroborates it (D189). */}
                   {rhythm && rhythmClaim && (
-                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Rhythm</dt>{'\n'}
-                      <dd>{rhythmClaim}</dd>
+                    <div class="row">
+                      <dt data-lane="spine" class="kicker">Rhythm</dt>{'\n'}
+                      <dd data-lane="measure">{rhythmClaim}</dd>
                     </div>
                   )}
-                  <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                    <dt class="kicker md:text-right">Arrive</dt>{'\n'}
-                    <dd>Walk in, find a table, buy a coffee if you want one — that is the rent.</dd>
+                  <div class="row">
+                    <dt data-lane="spine" class="kicker">Arrive</dt>{'\n'}
+                    <dd data-lane="measure">Walk in, find a table, buy a coffee if you want one — that is the rent.</dd>
                   </div>
                   {/* MS47 ask 5: the attendee policy, in the club's own words, on the page a visitor is looking at
                       when they are deciding whether to come. `answers()` is the one home for both sentences
@@ -694,15 +694,15 @@ const lede = compact
                       D381), and `/join` paints the same pair from the same call - so the two surfaces cannot be
                       edited apart (D247 inverted). */}
                   {policy.length > 0 && (
-                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Cost</dt>{'\n'}
-                      <dd>{policy.join(' ')}</dd>
+                    <div class="row">
+                      <dt data-lane="spine" class="kicker">Cost</dt>{'\n'}
+                      <dd data-lane="measure">{policy.join(' ')}</dd>
                     </div>
                   )}
                   {bring && (
-                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">Bring</dt>{'\n'}
-                      <dd>{bring}</dd>
+                    <div class="row">
+                      <dt data-lane="spine" class="kicker">Bring</dt>{'\n'}
+                      <dd data-lane="measure">{bring}</dd>
                     </div>
                   )}
                   {/* Round 10 D4 (critique 2026-12-09, S222/D622): the list is five rows - Rhythm, Arrive,
@@ -717,9 +717,9 @@ const lede = compact
                       unpainted - the precedent `venues` and `membership` set - and its intent row (I12) moves
                       to `missing` with the sentence quoted, so a letter can ask it back. */}
                   {turnout && (
-                    <div class="md:grid md:grid-cols-[72px_1fr] md:gap-x-6">
-                      <dt class="kicker md:text-right">People</dt>{'\n'}
-                      <dd>{turnout}</dd>
+                    <div class="row">
+                      <dt data-lane="spine" class="kicker">People</dt>{'\n'}
+                      <dd data-lane="measure">{turnout}</dd>
                     </div>
                   )}
                 </dl>

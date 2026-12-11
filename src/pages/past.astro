@@ -109,9 +109,9 @@ const olderText = win.hiddenCap > 0
     read the built routes); only the crawler is told not to index an empty shelf. `404.astro` is the precedent
     for this attribute in this repo. */}
 <Layout liveClock={!prerender} title="Past meetings - Matheapolis, a Minneapolis math club" noindex={forbidsIndexing('/past')} path="/past">
-  <main id="main" class="mx-auto max-w-4xl px-4 py-16 text-center">
-    <h1 class="text-display-1 font-extrabold text-ink">Past meetings</h1>
-    <p class="mt-2 text-lede leading-prose text-ink-2 mb-8 max-w-measure mx-auto">
+  <main id="main" class="py-16 text-center">
+    <h1 class="text-display-1 font-extrabold text-ink" data-lane="measure">Past meetings</h1>
+    <p class="mt-2 text-lede leading-prose text-ink-2 mb-8" data-lane="measure">
       Every date on our own calendar that has finished and was not called off.
     </p>
 
@@ -119,7 +119,7 @@ const olderText = win.hiddenCap > 0
         the list branch renders nothing today (see the header), and an empty <ul> is a hole a reader
         pays for, so the notice branch is what ships and it must not sit inside the list. */}
     {win.total > 0 && (
-      <ul class="mt-6 space-y-4 text-body leading-prose text-ink-2 font-body" data-surface="past-list">
+      <ul class="mt-6 space-y-4 text-body leading-prose text-ink-2 font-body" data-surface="past-list" data-lane="measure">
         {win.shown.map((row) => {
           const d = dateOf(row);
           // MS64 items 2 and 3, the operator's 2026-12-01 letter (**S147**, **D539**): a destination per row and
@@ -158,7 +158,7 @@ const olderText = win.hiddenCap > 0
         })}
       </ul>
     )}
-    {win.total > 0 && olderText && <p class="mt-4 text-label text-ink-3">{olderText}</p>}
+    {win.total > 0 && olderText && <p class="mt-4 text-label text-ink-3" data-lane="measure">{olderText}</p>}
     {/* MS69 (S156, D550): this branch used to be a notice that said the list was empty. The operator's ruling
        is that an empty calendar surface answers with the club's record instead: the cadence, the two groups that
        announce a date, the venue the club uses, the threads it takes up, the two answers a stranger asks before
@@ -167,7 +167,7 @@ const olderText = win.hiddenCap > 0
        refuses an emptiness sentence in this block. No date is printed here, which is what keeps
        `check:dated-surfaces` green for this surface (D306). */}
     {win.total === 0 && (
-      <div class="mt-6 max-w-measure" data-surface="calendar-answer" data-cta-block="meetup-group facebook-group chat-page">
+      <div class="mt-6 max-w-measure" data-surface="calendar-answer" data-cta-block="meetup-group facebook-group chat-page" data-lane="measure">
         <CalendarAnswer surface="past" state="nothing-finished" closedOff={closedOff} />
       </div>
     )}
@@ -179,7 +179,7 @@ const olderText = win.hiddenCap > 0
         visitor gets for clicking, which is a **list** that keeps a finished date. "lives there" said neither. The
         rest of the sentence is unchanged, so it still reuses the band's URL (R1/D358's ceiling: the band owns the
         exit, this is prose about where a finished date is kept) and still carries no date. */}
-    <p class="mt-6 text-body leading-prose text-ink-2 max-w-measure mx-auto" data-cta-block="meetup-group">
+    <p class="mt-6 text-body leading-prose text-ink-2" data-cta-block="meetup-group" data-lane="measure">
       The club keeps its sessions on{' '}
       <a
         href={URLs.meetupGroup}
@@ -190,7 +190,7 @@ const olderText = win.hiddenCap > 0
       >its own Meetup group page<span class="sr-only">{newTabQualifier('its own Meetup group page', PLATFORMS.meetup)}</span></a
       >, and a meeting that has already happened stays listed there.
     </p>
-    <p class="mt-4 text-label text-ink-3">
+    <p class="mt-4 text-label text-ink-3" data-lane="measure">
       <a
         href="/dates"
         class="underline text-ink-2 hover:text-accent"

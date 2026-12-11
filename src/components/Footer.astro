@@ -81,7 +81,123 @@ const leader = value(content.leadership);
      `npm run check:scale` (S042, D321), the detector DESIGN.md's own Enforcement section says
      `check:classes` cannot be: Tailwind v4 resolves `py-10`, so "the class exists" was never
      "the value is on the scale". The band gains 8px top and bottom. */}
-  <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div data-foot-row class="py-12">
+    <div data-foot-body>
+    {/* MS49 ask 3 (the operator, 2026-11-28): "perhaps we should have a date the page was last regenerated in
+       the footer, and use an asterisk or (1) or something on every piece of dynamic information that indirectly
+       communicates to a user, if the user wants to know, how recent the information is. I believe a normal
+       visitor will see the upcoming date, and no old dates, and guess that it is dynamically updated, and if
+       they care to verify, we can give them a tip on where to find evidence for that guess."
+       The key lives ONCE, on every page, at the bottom of the page that also carries the calendar exits — so the
+       explanation is one sentence rather than one per card (`check:freshness` R1 refuses a provenance line that
+       comes back inside a `[data-event-card]`). Two facts are stated, and both are true of the artifact rather
+       than of the moment the visitor is reading it:
+       (1) where the data came from — the club's own schedule, copied in at build time (D73: nothing here fetches
+           at request time, so "live" is a claim the artifact cannot make, the same ground D115 used to refuse a
+           pulse and D431 used to refuse an age); and
+       (2) when this page was built — a **calendar date, never an age**, because a build date is a fact about a
+           static file that cannot decay. `formatSince()` prints it; `provenanceStamp()` would print "today" at
+           build and bake that into HTML that ships for weeks, which is exactly the defect D431 named. The
+           handle `data-generated-on` carries the ISO value so `check:freshness` can compare it with the build
+           without parsing prose (D173).
+       `id="data-note"` is the anchor a reader can reach from anywhere on the page.
+       MS49 ask 4 (the operator, 2026-11-29): "The footer of the page states the freshness of the data on the
+       page, so we don't need to have that asterisk nor its definition in the footer on the page anymore." Both
+       the glyph and its definition are gone; the key now states two facts the artifact can ground, in one
+       sentence each. `scripts/check-freshness.mjs` is the detector, and it fails a key that explains a glyph no
+       page paints - the legend cannot come back without the marker that justified it.
+       MS81 (S212, D607) splits those two facts by what each one is a claim about: (2) stands on every route,
+       (1) paints only on a route that paints a date (`datesPainted`, above). No wording changed. */}
+    <p id="data-note" data-freshness-note class="mt-2 text-micro max-w-measure">
+      This page was rebuilt on <span data-generated-on={buildDate} class="tabular-nums lining-nums">{buildStamp(buildDate)}</span>.{datesPainted && <> Every date on it was copied from the club's schedule when the build ran.</>}
+    </p>
+
+    {/* Identity, not a locator: 16px serif at every width, the same face and size as the nav wordmark,
+         because the club's name is carried by the face (D95/D100), and the identity is the WORD alone.
+         This is a server-side comment, not an HTML one: an HTML comment in a component ships to every
+         page (measured here — an HTML comment of this length added 384 characters to all six routes),
+         and the prose below is for the reader of the source, never for the visitor. The summand glyph
+         went on 2026-11-16 (S050/D379): the operator's word on it is that it was a fun unique thing,
+         out of place on a page this round has now designed — a glyph no route explains is the site
+         claiming something about itself that it cannot ground, the same rule D112 already paid for the
+         display step (a locator's step, never a punchline). Nothing here swaps the accent, changes the
+         size, or adds another glyph; the identity line stays the home path (D100). */}
+    <p class="mt-8 font-body text-body font-bold">
+      <a
+        href='/'
+        aria-label="Matheapolis, home"
+        class='py-1 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+      >
+        Matheapolis
+      </a>
+    </p>
+
+    <!-- MS44 (S119, R1 — the operator's 2026-11-26 walk: "the root page has mixed concerns in the 'What we take
+         up' block — it also has club history/facts (the club's first year was 2019), which does not match that
+         section"). Both sentences are `src/content.json` slots (`hostLine`, `pastLine`), so the move is a change
+     of home, not of wording, and each keeps the `source` / `asOf` / `correction` triple D415 requires of a
+     granted claim. Why the closing block rather than a new section: the precedent the roadmap §C.2 prices is
+     NYC Resistor's page, where the club's facts — what it is, where it is, how to talk to it — live in the
+     block that closes the page, and the body is the feed. That is exactly what this band already is: identity,
+     place, the feed's own sentence, the small print. Putting the facts here means every route a visitor lands on
+     ends with the same two standing facts, which is why they are `text-micro` with the colophon rather than a
+     paragraph competing with the exits above. `check:section-scope` registers both sentences against this band's
+     subject ("the club itself") and fails the build if either is painted anywhere else.
+     `value()` returns null for an empty slot, so a cleared slot paints no line and no hole (record 0010). -->
+    {(hostLine || pastLine) && (
+      <div class="mt-6 max-w-measure">
+        {hostLine && <p class="text-micro leading-prose">{hostLine}</p>}
+        {/* Round 9 §9 A18 (D616): the named route. Renders only when the at-the-table sentence is above it,
+            because "or" needs the ask it continues; a cleared `hostLine` or an empty `leadership` slot paints
+            no line and no hole (record 0010, the same hole-guard `value()` gives both). */}
+        {hostLine && leader && (
+          <p class="mt-1 text-micro leading-prose">Or {leader}, the club’s named contact, on the club’s chat.</p>
+        )}
+        {pastLine && <p class="mt-1 text-micro leading-prose">{pastLine}</p>}
+      </div>
+    )}
+    <!-- Small print carries the place and the date, and nothing else: no frequency claim (D92), and the
+         old "All rights reserved" boilerplate is gone with the rest of the old band. -->
+    <p class="mt-6 text-micro">Minneapolis, Minnesota</p>
+    <!-- The old name, in the colophon rather than spliced into the middle of a paragraph about agendas
+        (round-7 review, Home/Revise "Formerly the Minneapolis Mathematics Book Club": "if the former name
+        matters for search, it belongs in the page title or a footer line, not spliced into the middle of a
+        sentence about agendas"). The wording stays the Meetup listing's own name — "Minneapolis Mathematics
+        Book Club", not the site's old wordmark — because that is the name six years of members, printed
+        flyers and the Meetup group URL actually carry, and it is the string a returning member or an old
+        bookmark searches. It moved out of the hero lede because that paragraph is about what a meeting is;
+        the colophon is where a page says who it is. The page title keeps D396's shape (the letter offered
+        the title as the alternative; the city is what search needs there, and a former name in the title
+        would make six titles a subscriber cannot scan). Cost, measured before this move: one extra line box
+        in the band at every width, and +28 to +61px of page @measured 2026-11-07 by `npm run round16` when
+        the same sentence sat in the lede — the band pays the box once per page, and `check:render`'s band
+        section reports whether it still reads as one dark region. -->
+    <p class="mt-1 text-micro">Formerly the Minneapolis Mathematics Book Club.</p>
+    <p class="mt-1 text-micro">&#169; {year} Matheapolis</p>
+
+    <!-- One static line, not a component (round 10 ruling on third-party marks). The site names Meetup and
+         Discord in its own type and links out; it no longer paints either company's mark — the Meetup png
+         that used to sit in the join card was the most saturated colour on the landing page (0.523% of pixels
+         at C 0.226) and it was not ours. Naming a platform is nominative use; borrowing its colour and shape
+         to do the naming is what gets a site into an argument. If a mark ever comes back it is the official
+         file, unmodified, in clearspace, next to the name it stands for (design/records/0013).
+
+         The line is the whole legal sentence, in the colophon (round-6 review, 2026-11-16, D394, superseding
+         D366's split). D366 had put a short clause here and the full pair on `/join`; the reviewer's
+         complaint was a legal line sitting in the body of the page a visitor has just decided to come to, which
+         is the peak-end rule the same round applied to the room sentence — the last thing read was the coldest
+         thing said. What ships now is one sentence, in the band, and the band is the only place it prints:
+         it appears on all six emitted pages @measured 2026-11-17 by counting the sentence across `dist/client`,
+         and the wording change costs 71 raw octets a page (121 against D366's 50), 426 across the artifact —
+         the same probe before this round's copy changes, and `git grep "not sponsored" HEAD -- src` returns
+         nothing, which is what says the `/join` half of D366's split had already left the tree. -->
+    <p class="mt-1 text-micro max-w-measure">
+      Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored
+      or endorsed by any of them.
+    </p>
+    </div>
+
+    <div data-foot-exits>
     {/* The read's §1 asks for the footer as "complete map, this order and nothing else" and names one
         thing it forbids: a "Where to next" heading. The visible micro-label here WAS that orphan — a
         caption over a `<nav>` that already carries its own name (`aria-label="Where to next"`), the same
@@ -205,118 +321,6 @@ const leader = value(content.leadership);
         page's bytes as well - so the record of it lives here, in a comment that does not ship, and the
         page's one occurrence of the phrase is the link's own label above. */}
     </div>
-
-    {/* MS49 ask 3 (the operator, 2026-11-28): "perhaps we should have a date the page was last regenerated in
-       the footer, and use an asterisk or (1) or something on every piece of dynamic information that indirectly
-       communicates to a user, if the user wants to know, how recent the information is. I believe a normal
-       visitor will see the upcoming date, and no old dates, and guess that it is dynamically updated, and if
-       they care to verify, we can give them a tip on where to find evidence for that guess."
-       The key lives ONCE, on every page, at the bottom of the page that also carries the calendar exits — so the
-       explanation is one sentence rather than one per card (`check:freshness` R1 refuses a provenance line that
-       comes back inside a `[data-event-card]`). Two facts are stated, and both are true of the artifact rather
-       than of the moment the visitor is reading it:
-       (1) where the data came from — the club's own schedule, copied in at build time (D73: nothing here fetches
-           at request time, so "live" is a claim the artifact cannot make, the same ground D115 used to refuse a
-           pulse and D431 used to refuse an age); and
-       (2) when this page was built — a **calendar date, never an age**, because a build date is a fact about a
-           static file that cannot decay. `formatSince()` prints it; `provenanceStamp()` would print "today" at
-           build and bake that into HTML that ships for weeks, which is exactly the defect D431 named. The
-           handle `data-generated-on` carries the ISO value so `check:freshness` can compare it with the build
-           without parsing prose (D173).
-       `id="data-note"` is the anchor a reader can reach from anywhere on the page.
-       MS49 ask 4 (the operator, 2026-11-29): "The footer of the page states the freshness of the data on the
-       page, so we don't need to have that asterisk nor its definition in the footer on the page anymore." Both
-       the glyph and its definition are gone; the key now states two facts the artifact can ground, in one
-       sentence each. `scripts/check-freshness.mjs` is the detector, and it fails a key that explains a glyph no
-       page paints - the legend cannot come back without the marker that justified it.
-       MS81 (S212, D607) splits those two facts by what each one is a claim about: (2) stands on every route,
-       (1) paints only on a route that paints a date (`datesPainted`, above). No wording changed. */}
-    <p id="data-note" data-freshness-note class="mt-2 text-micro max-w-measure">
-      This page was rebuilt on <span data-generated-on={buildDate} class="tabular-nums lining-nums">{buildStamp(buildDate)}</span>.{datesPainted && <> Every date on it was copied from the club's schedule when the build ran.</>}
-    </p>
-
-    {/* Identity, not a locator: 16px serif at every width, the same face and size as the nav wordmark,
-         because the club's name is carried by the face (D95/D100), and the identity is the WORD alone.
-         This is a server-side comment, not an HTML one: an HTML comment in a component ships to every
-         page (measured here — an HTML comment of this length added 384 characters to all six routes),
-         and the prose below is for the reader of the source, never for the visitor. The summand glyph
-         went on 2026-11-16 (S050/D379): the operator's word on it is that it was a fun unique thing,
-         out of place on a page this round has now designed — a glyph no route explains is the site
-         claiming something about itself that it cannot ground, the same rule D112 already paid for the
-         display step (a locator's step, never a punchline). Nothing here swaps the accent, changes the
-         size, or adds another glyph; the identity line stays the home path (D100). */}
-    <p class="mt-8 font-body text-body font-bold">
-      <a
-        href='/'
-        aria-label="Matheapolis, home"
-        class='py-1 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
-      >
-        Matheapolis
-      </a>
-    </p>
-
-    <!-- MS44 (S119, R1 — the operator's 2026-11-26 walk: "the root page has mixed concerns in the 'What we take
-         up' block — it also has club history/facts (the club's first year was 2019), which does not match that
-         section"). Both sentences are `src/content.json` slots (`hostLine`, `pastLine`), so the move is a change
-     of home, not of wording, and each keeps the `source` / `asOf` / `correction` triple D415 requires of a
-     granted claim. Why the closing block rather than a new section: the precedent the roadmap §C.2 prices is
-     NYC Resistor's page, where the club's facts — what it is, where it is, how to talk to it — live in the
-     block that closes the page, and the body is the feed. That is exactly what this band already is: identity,
-     place, the feed's own sentence, the small print. Putting the facts here means every route a visitor lands on
-     ends with the same two standing facts, which is why they are `text-micro` with the colophon rather than a
-     paragraph competing with the exits above. `check:section-scope` registers both sentences against this band's
-     subject ("the club itself") and fails the build if either is painted anywhere else.
-     `value()` returns null for an empty slot, so a cleared slot paints no line and no hole (record 0010). -->
-    {(hostLine || pastLine) && (
-      <div class="mt-6 max-w-measure">
-        {hostLine && <p class="text-micro leading-prose">{hostLine}</p>}
-        {/* Round 9 §9 A18 (D616): the named route. Renders only when the at-the-table sentence is above it,
-            because "or" needs the ask it continues; a cleared `hostLine` or an empty `leadership` slot paints
-            no line and no hole (record 0010, the same hole-guard `value()` gives both). */}
-        {hostLine && leader && (
-          <p class="mt-1 text-micro leading-prose">Or {leader}, the club’s named contact, on the club’s chat.</p>
-        )}
-        {pastLine && <p class="mt-1 text-micro leading-prose">{pastLine}</p>}
-      </div>
-    )}
-    <!-- Small print carries the place and the date, and nothing else: no frequency claim (D92), and the
-         old "All rights reserved" boilerplate is gone with the rest of the old band. -->
-    <p class="mt-6 text-micro">Minneapolis, Minnesota</p>
-    <!-- The old name, in the colophon rather than spliced into the middle of a paragraph about agendas
-        (round-7 review, Home/Revise "Formerly the Minneapolis Mathematics Book Club": "if the former name
-        matters for search, it belongs in the page title or a footer line, not spliced into the middle of a
-        sentence about agendas"). The wording stays the Meetup listing's own name — "Minneapolis Mathematics
-        Book Club", not the site's old wordmark — because that is the name six years of members, printed
-        flyers and the Meetup group URL actually carry, and it is the string a returning member or an old
-        bookmark searches. It moved out of the hero lede because that paragraph is about what a meeting is;
-        the colophon is where a page says who it is. The page title keeps D396's shape (the letter offered
-        the title as the alternative; the city is what search needs there, and a former name in the title
-        would make six titles a subscriber cannot scan). Cost, measured before this move: one extra line box
-        in the band at every width, and +28 to +61px of page @measured 2026-11-07 by `npm run round16` when
-        the same sentence sat in the lede — the band pays the box once per page, and `check:render`'s band
-        section reports whether it still reads as one dark region. -->
-    <p class="mt-1 text-micro">Formerly the Minneapolis Mathematics Book Club.</p>
-    <p class="mt-1 text-micro">&#169; {year} Matheapolis</p>
-
-    <!-- One static line, not a component (round 10 ruling on third-party marks). The site names Meetup and
-         Discord in its own type and links out; it no longer paints either company's mark — the Meetup png
-         that used to sit in the join card was the most saturated colour on the landing page (0.523% of pixels
-         at C 0.226) and it was not ours. Naming a platform is nominative use; borrowing its colour and shape
-         to do the naming is what gets a site into an argument. If a mark ever comes back it is the official
-         file, unmodified, in clearspace, next to the name it stands for (design/records/0013).
-
-         The line is the whole legal sentence, in the colophon (round-6 review, 2026-11-16, D394, superseding
-         D366's split). D366 had put a short clause here and the full pair on `/join`; the reviewer's
-         complaint was a legal line sitting in the body of the page a visitor has just decided to come to, which
-         is the peak-end rule the same round applied to the room sentence — the last thing read was the coldest
-         thing said. What ships now is one sentence, in the band, and the band is the only place it prints:
-         it appears on all six emitted pages @measured 2026-11-17 by counting the sentence across `dist/client`,
-         and the wording change costs 71 raw octets a page (121 against D366's 50), 426 across the artifact —
-         the same probe before this round's copy changes, and `git grep "not sponsored" HEAD -- src` returns
-         nothing, which is what says the `/join` half of D366's split had already left the tree. -->
-    <p class="mt-1 text-micro max-w-measure">
-      Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored
-      or endorsed by any of them.
-    </p>
+    </div>
   </div>
 </footer>

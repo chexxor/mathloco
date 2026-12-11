@@ -32,7 +32,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
 ---
 
 <Layout liveClock={!prerender} title="Chat - Matheapolis, a Minneapolis math club" path="/chat">
-  <main id="main" class="mx-auto max-w-4xl px-4 py-8">
+  <main id="main" class="py-8">
     {/* No eyebrow above the h1 (S040, second design read §1, 2026-11-14): the page's name is its h1, and the
         line under it says what the page holds. "Community Chat" above the heading was a locator the nav already
         supplies - `check:naming` (D309) holds nav, title, band and heading to one word, and the new rule in the
@@ -60,8 +60,8 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         knowing real people are behind the club — in the invitation register the row already
         declares: "you" is the subject, "us" is the people, and the claim stays inside what the
         tree grounds (the live channel, the threads) — no hour, no frequency, no promise. */}
-    <p class="kicker mb-2" data-kicker>Chat</p>
-    <h1 class="text-display-1 sm:text-display-4 font-extrabold text-ink mb-4">
+    <p class="kicker mb-2" data-kicker data-lane="measure">Chat</p>
+    <h1 class="text-display-1 sm:text-display-4 font-extrabold text-ink mb-4" data-lane="measure">
       You can meet us in the chat
     </h1>
     {/* Round-8 review (2026-11-18), `/chat`/Revise: "Lede promises 'the dates the club set' — the page
@@ -69,7 +69,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         rather than the dates added: `/chat` is not the page of record for dates, and D218 keeps dates on the
         surfaces its `RULED` map names, so a fourth date-bearing surface is the defect `check-dated-surfaces`
         exists to catch. The subtitle now names the two things this page does hold. */}
-    <p class="text-label uppercase tracking-wide text-ink-3 mb-8">The live channel, and the threads worth reading</p>
+    <p class="text-label uppercase tracking-wide text-ink-3 mb-8" data-lane="measure">The live channel, and the threads worth reading</p>
 
     {/* Round 9 §4 (composition brief 2026-12-09): the tonal mass — the D89 band as the anchor it was
         reserved to be. It carries the next date, the venue and one accent-on-ink control (the page of
