@@ -14,11 +14,14 @@
 (() => {
   const T0 = Date.now();
   const out = { done: false, errors: [], vw: innerWidth, vh: innerHeight, elapsedMs: 0, facesLoaded: false, footerCount: 0, footerWidth: null, footerVisible: null, mainWidth: null, scrollWidth: null, horizontalScroll: null };
+  // The fetch must say `method: 'POST'` AND `mode: 'no-cors'` (the round9-measure.js lesson, hit for real
+  // here): `{ method: 'no-cors', body }` leaves mode at 'cors', firefox issues a preflight, the harness
+  // receives a bodiless OPTIONS and prints `RAW (not JSON):` + TIMEOUT — a probe that looks broken but is.
   let sent = false;
   const send = () => {
     if (sent) return Promise.resolve();
     sent = true;
-    return fetch(window.__MEASURE_ENDPOINT, { method: 'no-cors', body: JSON.stringify(out) });
+    return fetch(window.__MEASURE_ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(out) }).catch(() => {});
   };
   window.addEventListener('error', (e) => { out.errors.push('onerror: ' + e.message); out.done = true; send(); });
 
