@@ -364,6 +364,23 @@ main {
 main > * {
   grid-column: 2 / 3;
 }
+/* Round-14 closeout (operator report, 2026-12-11): Astro ships its own inline
+   `astro-island { display: contents }` in every page that hydrates an island, and `contents` unboxes
+   the wrapper — so the island's root stops being a grid item AND stops being a direct child of
+   `main`: it matches no lane contract here (the `main > *` rule above reaches direct children only)
+   and auto-placement puts it in the FIRST column, the 96px label lane. The /chat summary notice then
+   measured 96px wide at 1440x900 with its text one word per line (.design/tmp-widget-diag.js:
+   .space-y-6 96px at x=148 while the prose column starts at 268), and `check:axis` could not see it:
+   axis-measure counts direct children with a real box, and a `contents` island's box is zero while
+   its orphan is not a direct child (the class is in §Pitfall register + .notes/PITFALLS.md).
+   The island is a grid item like any other child of this grid: give it the prose column's box and
+   let its content lay out inside it — pending, failed, empty and live branches alike, and at every
+   width (below 800 `main` is block and this rule is inert). Specificity beats Astro's inline
+   `astro-island` rule (two elements against one) wherever the stylesheet lands. */
+main > astro-island {
+  display: block;
+  grid-column: 2 / 3;
+}
 /* Round 10 D1 (critique 2026-12-09): the nav's date is a SHAPE, not a string. One 20px pill inside the
    `Dates` anchor — `--color-accent` fill, the numeral at `--text-micro` in the ratified on-fill colour
    (`--color-band-text`, the token the primary button label wears; the critique's `--color-accent-on` does
