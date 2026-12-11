@@ -126,16 +126,18 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         one this repo already pays for in its nav (D309's one-name rule). The kinds below now run in ascending
         commitment - a date, a chat, a feed - which is `src/lib/rsvp.mjs`'s `CHANNEL_KINDS` order, and
         `scripts/check-join-page.mjs`'s `join-order` rule reads that same list rather than a remembered one. */}
-    {/* MS41 (S090, D467): this section is the declared context block (`data-cta-block`) for the one pointer it ends
-        with, and `data-cta` on the anchor names which registry row it answers (`scripts/check-cta-context.mjs` reads
-        both off the built artifact). The section is the honest unit: "the next one" is meaningless without the two
-        shapes of meeting this section spends three sentences describing, and a block around the eleven-word pointer
-        alone measures 5 words beside the label - under `CTA_BLOCK_MIN_WORDS` (6), which is the rule doing its work:
-        a pointer that names nothing is the defect this milestone deletes, not a smaller version of the fix. No copy
-        changes, so `check:content`'s near-duplicate rule and `check:join-page`'s byte comparisons stay as measured. */}
+    {/* MS41 (S090, D467) history, closed round-13: this section used to be the declared context block
+        (`data-cta-block="dates-page"`) for the one pointer it ended with - "When you're ready to come, see the
+        dates." (S214/D610). Round-13 critique §4.3 (2026-12-11, operator-routed: "see the dates" x3 -> once) deleted
+        that pointer: the Meeting band above already paints the next date and carries the module's own `see the
+        dates` control, so the page-local pointer was the page's second occurrence of the phrase. The declaration
+        leaves with the pointer it existed for - a block whose ask is gone is dead structure, and the band is the
+        page's dates-page block now (`check:cta-context` and `check:primary-action` read blocks off the anchors
+        inside them, so a declaration without an anchor is noise, not context). The section's prose rows keep their
+        `design/section-scope.json` rows; the pointer's row moved to that region's `movedOut`. */}
     {/* Round 9 §2: the section break is a macro step, not a ladder number — `check:macro-space` (G2) reads
         the breaks off the painted page and requires {96, 128, 160} at >= 3x the within-section rhythm. */}
-    <section class="mt-(--space-section)" aria-labelledby="join-what-we-do" data-cta-block="dates-page">
+    <section class="mt-(--space-section)" aria-labelledby="join-what-we-do">
       <h2 id="join-what-we-do" class="text-heading font-bold text-ink">What we do</h2>
       {/* The two things the club actually runs, in the organizer's own terms from the calendar feed, and
           without a frequency word: "we gather … to work in parallel" and "study independently, side by
@@ -255,15 +257,13 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           the label carries two (D265). DELETED (round 10 critique, 2026-12-09, S222/D622): the band above
           names the next date and carries its own `see the dates` control, so a second pointer saying the dates
           page "names the next one" contradicted the date this page had just painted. The sentence is deleted;
-          the ratified pointer below ("When you're ready to come, see the dates.", S214/D610) remains this
-          section's dates-page anchor, so `data-cta-block="dates-page"` still names a destination. */}
-      {/* A7/A8/A9 (S214, D610), operator-approved 2026-12-08: the pointer to *when*, moved here from
-          "Your first one" with it (§6). The block rides on the section because the sentence beside the label
-          is 5 words against check:cta-context's CTA_BLOCK_MIN_WORDS = 6 floor; no date is painted.
-          The frame words are the delegate's (D247/D461). */}
-      <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">
-        When you're ready to come, <a href="/dates" data-cta="dates-page">see the dates</a>.
-      </p>
+          the ratified pointer below ("When you're ready to come, see the dates.", S214/D610) was this
+          section's dates-page anchor, so `data-cta-block="dates-page"` named a destination.
+          DELETED (round-13 critique §4.3, 2026-12-11, operator-routed: "see the dates" x3 -> once): the band
+          above already names the next date and carries the module's own `see the dates` control, so this pointer
+          was the page's second occurrence of the phrase; the sentence is deleted, quoted in I64 (status missing)
+          so a letter can ask it back verbatim, and the section's `data-cta-block="dates-page"` declaration left
+          with it (MS41's block named this pointer; the band is the page's dates-page block now). */}
     </section>
 
     {/* Round 9 §6 (composition brief 2026-12-09): "two clusters, not five" and "the three doors as three

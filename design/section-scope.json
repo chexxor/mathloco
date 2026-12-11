@@ -698,7 +698,7 @@
         {
           "needle": "see the dates",
           "about": "the next meeting",
-          "source": "the band's one accent-on-ink control; round 10 D2 (critique 2026-12-09, S222/D622) made the module one component, so the label is the module's own on every route it paints. The page also carries the S214 pointer 'When you're ready to come, see the dates.' in 'What we do' (D614); the near-duplicate floor (three shared content words, D273) keeps the two apart - the label carries two (D265's rule: an exemption without a planting is an assertion)",
+          "source": "the band's one accent-on-ink control; round 10 D2 (critique 2026-12-09, S222/D622) made the module one component, so the label is the module's own on every route it paints. Round-13 critique §4.3 (2026-12-11) deleted the page-local pointer 'When you're ready to come, see the dates.' that sat in 'What we do' on /join, so the band's control is the page's one 'see the dates' now (the critique rules the phrase to once); the near-duplicate floor (three shared content words, D273) no longer has a second carrier to keep apart",
           "note": "Round 9 made the label a prop so /join could carry different words; round 10 D2 deleted the prop - a module that takes its words per route is two modules. The label is now 'see the dates' on every route, and this row follows it."
         },
         {
@@ -735,14 +735,15 @@
           "needle": "walk in, find a table, buy a coffee if you want one",
           "about": "how a meeting works",
           "source": "pages/join.astro — the first-ten-minutes rules, moved from the dissolved 'Your first meeting' section in round 9 §6 (D614); the same sentences round 6 wrote (D392, D388)"
-        },
-        {
-          "needle": "when you're ready to come, see the dates",
-          "about": "how a meeting works",
-          "source": "pages/join.astro — the S214/D610 'see the dates' pointer, moved with the rules it closed (D614)"
         }
       ],
       "movedOut": [
+        {
+          "needle": "when you're ready to come, see the dates",
+          "was": "the S214/D610 'see the dates' pointer, moved here with the rules it closed in round 9 §6 (D614)",
+          "now": "nothing - deleted 2026-12-11 by the round-13 critique §4.3 (operator-routed): 'see the dates' x3 -> once; the Meeting band above already paints the next date with its own dates-page control, so the section-local pointer was the page's second occurrence of the phrase",
+          "why": "The idea itself is I64, status missing since the same commit, the sentence quoted there so a letter can ask it back verbatim; the section's data-cta-block='dates-page' declaration left with the pointer it existed for (MS41's block named this pointer), and the band carries the page's dates-page block and anchor. If the sentence ever comes back, this row comes back with it - check:section-scope fails a paragraph with no row either way."
+        },
         {
           "needle": "nothing is expected of you. people work on what they brought",
           "was": "the first-ten-minutes rules' second sentence (D432's uneven-bars reassurance, moved with the rules in round 9 §6, D614)",
