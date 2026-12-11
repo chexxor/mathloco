@@ -376,10 +376,18 @@ main > * {
    The island is a grid item like any other child of this grid: give it the prose column's box and
    let its content lay out inside it — pending, failed, empty and live branches alike, and at every
    width (below 800 `main` is block and this rule is inert). Specificity beats Astro's inline
-   `astro-island` rule (two elements against one) wherever the stylesheet lands. */
+   `astro-island` rule (two elements against one) wherever the stylesheet lands.
+   Round-14 closeout (the same day's second report): a terminal block takes a section step like any
+   other. The island sits flush at the page's end with a 0px gap, and once the wrapper had a box
+   `check:macro-space` read that flush edge as the page's break — `--space-section` (96px) is the
+   break the page's other sections already take (`mt-(--space-section)` on `#threads`). `/chat` is
+   the only route that carries an island today (0 islands on the built `/`, `/join`, `/dates`,
+   `/past` @measured 2026-12-11 by grep on the artifact and the render snapshot); a future island
+   placed mid-page overrides this margin with its own placement. */
 main > astro-island {
   display: block;
   grid-column: 2 / 3;
+  margin-top: var(--space-section);
 }
 /* Round 10 D1 (critique 2026-12-09): the nav's date is a SHAPE, not a string. One 20px pill inside the
    `Dates` anchor — `--color-accent` fill, the numeral at `--text-micro` in the ratified on-fill colour

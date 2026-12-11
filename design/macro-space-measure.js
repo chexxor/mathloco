@@ -10,8 +10,11 @@
 //     its sections after it; `/join` paints five sections inside `main`; `/dates` paints one that holds
 //     the whole page), so the denominator is the page's own semantic sections, not one container:
 //       - two or more top-level sections: the breaks between them are the page's rhythm;
-//       - exactly one top-level section and `main` carries other visible blocks beside it (the masthead
-//         on `/chat`): the masthead block and the section are the two breaks' endpoints;
+//       - exactly one top-level section and `main` carries other visible blocks beside it: blocks
+//         BEFORE the section collapse into ONE masthead endpoint (the kicker..CTA assembly on `/chat` —
+//         its internal gaps are not section breaks), blocks AFTER it each stand alone as an endpoint
+//         (the round-14 widget fix gave the island wrapper a box, so the terminal island is a block
+//         like any other);
 //       - one section and nothing beside it (`/dates`): the route has no section break to read, and
 //         says so (`between: []`) rather than inventing a denominator.
 //   - `within`: the largest vertical gap between adjacent visible siblings anywhere INSIDE those sections
@@ -39,20 +42,29 @@
     const sections = [...document.querySelectorAll('section')].filter((s) => !s.parentElement.closest('section') && visible(s));
     let blocks = sections;
     if (sections.length === 1) {
-      // One section: if `main` paints other visible blocks beside it, the masthead beside that section
-      // is the second endpoint of the page's one break (the `/chat` shape).
+      // One section: the visible blocks `main` paints beside it are the page's other endpoints.
+      // Round-14 closeout (2026-12-11): this shape was written when `/chat`'s island was a boxless
+      // `display:contents` wrapper, so "beside" meant the masthead alone and its first/last spanned
+      // kicker..CTA. The widget fix (745a6b0) gave the island wrapper a real box, so the trailing
+      // island joined "beside" as its LAST element and the masthead's bottom stretched to the page
+      // bottom — the one break then read section.top - island.bottom, a negative number (-888px on
+      // the first browser-set run of the fixed tree). Endpoints are now read per side: blocks before
+      // the section collapse into ONE masthead endpoint, blocks after it each stand alone, and only
+      // real sections contribute to `within` (the trailing island's own rhythm is not the page's).
+      const sec = sections[0];
       const beside = [...main.children].filter((el) => el.tagName !== 'SECTION' && visible(el));
-      if (beside.length) {
-        const first = beside[0].getBoundingClientRect();
-        const last = beside[beside.length - 1].getBoundingClientRect();
-        const masthead = { __masthead: true, top: first.top, bottom: last.bottom };
-        // Order the two endpoints by document position, not by paint order: the section either follows
-        // the masthead (/chat) or precedes it.
-        // FOLLOWING set on sections[0].compareDocumentPosition(beside[0]) means the masthead comes
-        // AFTER the section in the document; otherwise the masthead leads (/chat's shape).
-        blocks = sections[0].compareDocumentPosition(beside[0]) & Node.DOCUMENT_POSITION_FOLLOWING
-          ? [sections[0], masthead]
-          : [masthead, sections[0]];
+      const follows = (el) => (sec.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+      const before = beside.filter((el) => !follows(el));
+      const trailing = beside.filter(follows);
+      if (before.length || trailing.length) {
+        blocks = [];
+        if (before.length) {
+          const first = before[0].getBoundingClientRect();
+          const last = before[before.length - 1].getBoundingClientRect();
+          blocks.push({ __masthead: true, top: first.top, bottom: last.bottom });
+        }
+        blocks.push(sec);
+        blocks.push(...trailing);
       }
     }
     const boxOf = (b) => (b.__masthead ? b : b.getBoundingClientRect());
@@ -68,7 +80,7 @@
       }
       for (const k of kids) walk(k);
     };
-    for (const b of blocks) if (!b.__masthead && b.querySelectorAll) walk(b);
+    for (const b of blocks) if (b.tagName === 'SECTION' && b.querySelectorAll) walk(b);
     out.within = maxWithin;
   } catch (e) {
     out.errors.push(String(e && e.message ? e.message : e));
