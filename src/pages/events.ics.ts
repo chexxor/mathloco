@@ -1,5 +1,8 @@
 import { renderCalendar } from '../lib/ics.mjs';
 import { snapshot } from '../lib/events.mjs';
+// Round-14 §1 (2026-12-11): the feed carries the build's origin as X-BUILD, the twin of the pages'
+// <meta name="build">, so a subscriber's file and the page linking to it cannot come from different builds.
+import { buildOriginLine } from '../lib/build-origin.mjs';
 
 /**
  * `GET /events.ics` — the feed a person pastes into Google/Apple/Outlook, and the primitive every outward
@@ -24,7 +27,7 @@ import { snapshot } from '../lib/events.mjs';
 export const prerender = true;
 
 export function GET() {
-  return new Response(renderCalendar(snapshot), {
+  return new Response(renderCalendar(snapshot, { build: buildOriginLine }), {
     headers: {
       'Content-Type': 'text/calendar; charset=utf-8',
       // `attachment` so a person who clicks the link gets a file their calendar app opens, not a page of raw

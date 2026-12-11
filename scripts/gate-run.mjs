@@ -457,6 +457,14 @@ const DEPLOY = [
   // page’s meta tag and `astro.config.mjs`’s sitemap filter read.
   { name: 'check:indexable', desc: 'a route that prints a noindex meta tag is not a route the sitemap lists, and every route NOINDEX_ROUTES forbids is built and marked', needs: ['build'] },
   { name: 'check:indexable:selftest', desc: 'the indexability gate can still fail (3 plantings: the sitemap naming a self-forbidding page, a forbidden route whose page lost its meta tag, a forbidden route the build never emits; plus the clean control)', needs: ['build'] },
+  // Round-14 §1 (2026-12-11, docs/brief-round-14-2026-12-11.md): three vintages on one origin — fresh
+  // pages, a tokens.json dated today, an events.ics whose DTSTAMPs were four weeks old — and no gate could
+  // see it. Every artifact now carries the build's stamp (HTML meta, ICS X-BUILD, tokens.json build field,
+  // sitemap comment, all read from the one file scripts/build-origin.mjs computes); this gate collects them
+  // and fails a mixed set, a dirty-tree stamp, or a stamp that is not HEAD. The name is build-origin,
+  // not the brief's check:provenance: that name is taken by D322's age-register gate (one line below).
+  { name: 'check:build-origin', desc: 'every emitted artifact (pages, events.ics, tokens.json, sitemap) carries the one build stamp, equal to git HEAD — the D245 class detector round-14 §0 measured three vintages of', needs: ['build'] },
+  { name: 'check:build-origin:selftest', desc: 'the build-origin gate can still fail (6 plantings: a four-week-old events.ics behind fresh pages, tokens.json with no build field, a page that lost its meta, a sitemap that lost its comment, a dirty-tree stamp, and an artifact set that agrees with itself but not with HEAD; plus the clean control: the shipped artifact)', needs: ['build'] },
   { name: 'check:content', desc: 'no placeholder, no unsourced claim, no fabricated number, no uncorrectable operator-granted draft ships', needs: ['build'] },
   { name: 'check:content:selftest', desc: 'the content gate can still fail (33 cases, every planted defect named @measured 2026-12-06 by `node scripts/check-content.mjs --selftest` (33/33 caught), incl. D415\u2019s draft-claim planting and its clean control)', needs: ['build'] },
   // Every section of a built page is a function of three inputs — the reader it is written for, what that reader

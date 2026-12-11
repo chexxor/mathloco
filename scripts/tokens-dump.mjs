@@ -37,9 +37,20 @@ if (!tokens.length) {
   console.error('tokens-dump: no @theme declarations found in src/styles/global.css — refusing to publish an empty registry');
   process.exit(1);
 }
+// Round-14 §1 (2026-12-11): the registry says which build made it, read from the same generated file the
+// pages' <meta name="build"> and the feed's X-BUILD read — one computation (scripts/build-origin.mjs),
+// four emitters. `unbuilt` is the honest fallback for a standalone `npm run tokens:dump` before any build;
+// check:build-origin fails that stamp by name rather than the dump crashing.
+let build = { sha: 'unbuilt', at: '', dirty: true };
+try {
+  build = JSON.parse(readFileSync(join(root, 'src', 'generated', 'build-origin.json'), 'utf8'));
+} catch {
+  // The file is gitignored build output; its absence is a pre-build state, not a defect worth a stack trace.
+}
 const record = {
   generatedBy: 'scripts/tokens-dump.mjs',
   source: 'src/styles/global.css, the @theme block — the registry check:token-usage judges',
+  build: { sha: build.sha, at: build.at, dirty: Boolean(build.dirty) },
   generatedAt: new Date().toISOString(),
   count: tokens.length,
   tokens: Object.fromEntries(tokens.map(({ name, value }) => [`--${name}`, value])),

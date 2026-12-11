@@ -27,6 +27,11 @@ pnpm-debug.log*
 # Astro
 .astro/
 
+# Build origin (round-14 §1): scripts/build-origin.mjs --write computes { sha, at, dirty } here on every
+# build and the four emitters (page meta, X-BUILD, tokens.json, sitemap comment) read this one file.
+# Gitignored because a committed stamp would freeze one build's origin beside the source it describes.
+src/generated/
+
 # svelte-check's incremental cache: a derived tsconfig, the svelte2tsx mirror of every .svelte and
 # tsbuildinfo.json. `npm run check:svelte` (D288) regenerates it; committing it would freeze a snapshot of a
 # compiler's intermediate output beside the source it came from.

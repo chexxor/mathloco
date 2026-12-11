@@ -256,6 +256,11 @@ export const FEED_DESCRIPTION = 'The club’s dates';
  *     disagree (W7(d) is the detector);
  *   - `stamp` is the build's instant (`buildStamp()` by default; the gate re-renders with the artifact's own
  *     stamp so the byte-diff stays exact);
+ *   - `build` is the build's origin line (`{sha} {at}`, round-14 §1): emitted as `X-BUILD` when given, so
+ *     the feed says which build made it the way every page says it in `<meta name="build">`. The route
+ *     passes it from the same generated file the pages read; `scripts/check-ics.mjs` passes the artifact's
+ *     own so its byte-diff stays exact, and `scripts/check-build-origin.mjs` collects it against the other
+ *     three families' stamps.
  *   - `today` defaults to the snapshot zone's own today — the same call the page makes — and is a parameter so
  *     a gate can re-render the file for a clock it plants.
  */
@@ -282,6 +287,9 @@ export const renderCalendar = (data, opts = {}) => {
     // X-WR-* are not in RFC 5545; Google, Apple and Outlook all read them, and without X-WR-TIMEZONE a
     // subscriber that meets the calendar in another zone renders the wall clock in its own.
     contentLine('X-WR-TIMEZONE', null, cal.timezone),
+    // Round-14 §1: the file's origin. Absent when the renderer is called without one (a fixture audit);
+    // the route always passes it, and the gate re-renders with the artifact's own line.
+    ...(opts.build ? [contentLine('X-BUILD', null, opts.build)] : []),
     ...vtimezone(cal.timezone),
     ...rows.flatMap((r) => vevent(r, cal)),
     'END:VCALENDAR',

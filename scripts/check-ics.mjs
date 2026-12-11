@@ -61,6 +61,17 @@ const artifactStampIso = () => {
 };
 const GATE_STAMP = artifactStampIso() ?? buildStamp();
 
+// Round-14 §1 (2026-12-11): X-BUILD is the feed's origin line. The gate re-renders with the artifact's
+// own line so the byte-diff stays exact; with no artifact (a fixture audit) the render carries no line,
+// which is what the renderer does when the route has not passed one.
+const artifactBuild = () => {
+  if (!existsSync(ARTIFACT)) return null;
+  const m = /^X-BUILD:(.+)$/m.exec(readFileSync(ARTIFACT, 'utf8'));
+  return m ? m[1] : null;
+};
+const GATE_BUILD = artifactBuild();
+const renderOpts = () => ({ stamp: GATE_STAMP, ...(GATE_BUILD ? { build: GATE_BUILD } : {}) });
+
 // Textual helpers shared by several rules: unfolding joins a folded line back together, so an assertion sees
 // one property per line no matter how the renderer wrapped it.
 const unfold = (text) => text.replace(/\r\n[ \t]/g, '');
@@ -69,7 +80,7 @@ const unfold = (text) => text.replace(/\r\n[ \t]/g, '');
  *  the case — `renderCalendar` refuses a file with no `calendar.prodid`). */
 const renderSafe = (data) => {
   try {
-    return { text: renderCalendar(data, { stamp: GATE_STAMP }), error: null };
+    return { text: renderCalendar(data, renderOpts()), error: null };
   } catch (err) {
     return { text: '', error: err.message };
   }
@@ -1029,7 +1040,7 @@ if (IS_MAIN && selftest) {
     const data = p.data ? p.data(clone()) : clone();
     let text;
     try {
-      const base = renderCalendar(data, { stamp: GATE_STAMP });
+      const base = renderCalendar(data, renderOpts());
       text = p.text ? p.text(base) : base;
     } catch (err) {
       // A renderer that refuses to emit the defect is a catch too, as long as the refusal names it.
@@ -1045,7 +1056,7 @@ if (IS_MAIN && selftest) {
     if (hit) console.log(`ok   ${p.name} -> ${hit.rule}: ${hit.detail}`);
     else { console.log(`FAIL ${p.name}: planted a ${p.rule} defect and the gate said nothing`); missed += 1; }
   }
-  const clean = run(snapshot, renderCalendar(snapshot, { stamp: GATE_STAMP })).filter((f) => f.rule !== 'artifact');
+  const clean = run(snapshot, renderCalendar(snapshot, renderOpts())).filter((f) => f.rule !== 'artifact');
   if (clean.length) {
     console.log(`FAIL the clean pass found ${clean.length} finding(s) on the committed snapshot:`);
     for (const f of clean) console.log(`       ${f.rule}: ${f.detail}`);

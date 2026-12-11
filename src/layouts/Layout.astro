@@ -39,6 +39,11 @@ import "@fontsource/pt-serif/latin-700.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import { seo } from "../config.json";
+// Round-14 §1 (2026-12-11): every built page says which build made it. The stamp is computed once per
+// build by scripts/build-origin.mjs and read from the same generated file events.ics and tokens.json
+// read; scripts/check-build-origin.mjs collects the four families' stamps and fails a mixed set. See
+// the round-14 brief §0: three vintages on one origin, and no gate that could see it.
+import { buildOriginLine } from '../lib/build-origin.mjs';
 import Navigation from '../components/Navigation.astro';
 ---
 
@@ -51,6 +56,7 @@ import Navigation from '../components/Navigation.astro';
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={robots} />
     <meta name="googlebot" content={robots} />
+    <meta name="build" content={buildOriginLine} />
     <meta name="description" content={seo.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
