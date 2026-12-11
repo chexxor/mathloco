@@ -73,6 +73,10 @@
     {
       "token": "text-display-6--line-height",
       "why": "Round 9 §1 — the companion leading of `text-display-6`; reserved with its step, and leaves with it."
+    },
+    {
+      "token": "breakpoint-layout",
+      "why": "Round 13 §2 (docs/brief-round-13-2026-12-11.md, 2026-12-11) — 960px, the first width at which a second column exists for the round-13 wide apparatus (brief §3). The page's existing second columns compose at Tailwind's md/lg (768/1024px, measured on the built pages); this rung is the token home for the widths the brief prices its wide objects at. Reserved until the first `layout:` class paints it — the reservation leaves with the paint (the text-display-6 precedent above)."
     }
   ]
 }

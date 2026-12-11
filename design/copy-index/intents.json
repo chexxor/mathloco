@@ -1027,13 +1027,11 @@
       "id": "I64",
       "intent": "the section that answers what a first meeting is like also says where to see when they are",
       "owner": "/join",
-      "status": "shipped",
+      "status": "missing",
       "needles": [],
-      "fragments": [
-        "when you're ready to come, see the dates"
-      ],
-      "ruling": "S214",
-      "note": "A7/A8/A9 (S214, D610), operator-approved 2026-12-08 (Q016 item 3, option (c)): 'Your first one' was the one /join section with no route to when, and the pointer reuses the ratified dates-page label. Carried as fragments, not a needle: a sentence with an inline <a> is not prose to design/copy-reading.mjs (it splits into fragment-under-5-words + label-or-caption, the same way 'The dates page names the next one.' does @measured 2026-12-08), so a needle would match nothing and a shipped row with no needles, no fragments and no painted lines is intent-unsupported; precedent I46/I44/I63. norm() keeps apostrophes and collapses whitespace, so the fragment matches the built bytes. The frame words ('When you're ready to come,') are the delegate's, replaceable by the operator in one line (D247, D461); the label 'see the dates' is the ratified dates-page CTA label (src/lib/links.mjs). No date is painted: check:join-page's join-date-painted and check:dated-surfaces' RULED map (/dates, /past, / only) stand, and /join is prerender = true (ADR-0012, D512). The anchor is a quiet inline link with no data-control (D139, D220), so check:cta-duplicates is untouched, and /join stays 3 hosts of 6 on check:link-ceiling because the anchor is internal."
+      "fragments": [],
+      "ruling": "round-13 critique §4 (2026-12-11, operator-routed)",
+      "note": "Round-13 critique §4.3 (2026-12-11): 'see the dates' x3 -> once. The pointer sentence is DELETED and this row parks with it: the sentence is quoted here so a letter can ask it back verbatim: \"When you're ready to come, see the dates.\" The round-13 disposition measured the live page at TWO occurrences, not the memo's three (one CTA link in the Meeting band, one in-sentence pointer here, @measured 2026-12-11 by grep on the artifact and live staging); the band's control is the module's own invariant label (round 10 D2, S222/D622 - a module that takes its words per route is two modules) and carries the band's one accent element (round 9 §4), so the page-local pointer is the occurrence that retires. The band above the section already paints the next date with its own dates-page control, which is the redundancy the critique names. History: A7/A8/A9 (S214, D610), operator-approved 2026-12-08 (Q016 item 3, option (c)) moved the pointer here from 'Your first one' because that section was the one /join section with no route to when; the frame words were the delegate's, replaceable in one line (D247, D461); the label 'see the dates' is the ratified dates-page CTA label (src/lib/links.mjs). The idea is not lost from the page: the Meeting band carries the date and the control, and the section's data-cta-block declaration left with the pointer it existed for (MS41's block named this pointer). The trigger to re-price it is the next round that touches /join's 'What a meeting is' section or an operator letter. Status missing, not deleted: ids are never reused (I23/I63 set the pattern)."
     },
     {
       "id": "I65",

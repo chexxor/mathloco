@@ -238,9 +238,20 @@ const LEAF_RE = /data-leaf data-event-rail class="[^"]*"/;
 // MS78 (S194, D589) changed the line's utility list - `items-center` and `gap-x-3` joined it, and the "RSVP on:"
 // label came with them - which is exactly the rot this comment warns about. The anchor is now the handle alone,
 // so the class list can change again without taking four plantings with it (D173, D265).
-const EXITS_RE = /<div data-exit-line[^>]*>/;
+// Re-anchored 2026-12-11 on the TAG, not just the class list: round 11 §5 D4 (critique 2026-12-10) made the
+// hero's demoted exit sentence a `<p>` while the `/dates` row's stays a `<div>`, and the anchor above matched
+// `<div` alone - three hero plantings (card-tall, detail-grow and the row pair through this regex) threw
+// "changed nothing" instead of proving their rules (@measured 2026-12-11 by the browser set's selftest run,
+// 7 of 54 wrong, every one an anchor rotted by the round-10/11 markup moves or the calendar). The lesson is
+// the same one the header states: the handle is the contract, the tag is not - match both shapes.
+const EXITS_RE = /<(?:p|div) data-exit-line[^>]*>/;
 const WRAPPER_RE = /<div data-surface="next-meeting"[^>]*max-w-measure/;
-const COPY_RE = /<div data-copy data-event-copy class="min-w-0 flex-1"/;
+// Re-anchored 2026-12-11 with EXITS_RE, same day and same cause: the round-10 row-grammar move (S224/D628 on
+// the hero, S223/D627 on the row) made the copy zone a `<dl>` on both surfaces, and the anchor matched a
+// `<div ... class="min-w-0 flex-1"` that no surface paints any more. The tag is matched loosely; the mutation
+// below injects the width INTO the matched opening tag so the element's own type (and its `</dl>` close) is
+// never orphaned - the old replace-with-a-div shape left a dangling `</dl>` once the zone became one.
+const COPY_RE = /<(?:dl|div) data-copy data-event-copy[^>]*>/;
 // The venue-address paragraph, found by its handle rather than by its words. Every planting below that
 // touches the hero card must survive a venue changing address (D265: a planting whose anchor no longer
 // exists throws "changed nothing" instead of quietly testing nothing), so the shape is matched and the
@@ -319,7 +330,7 @@ CASES.push({ id: 'rail-beside-copy-shrink-0', expect: ['copy-squeeze'], run: () 
 
 // 2. the same squeeze without the row: an inline width on the copy zone.
 CASES.push({ id: 'copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
-  plant('copy-narrow', (h) => h.replace(COPY_RE, '<div data-copy data-event-copy class="min-w-0 flex-1" style="width:88px"'), PLANT_WIDTHS, NO_FOLDS) });
+  plant('copy-narrow', (h) => h.replace(COPY_RE, (tag) => tag.slice(0, -1) + ' style="width:88px">'), PLANT_WIDTHS, NO_FOLDS) });
 
 // 3. a card inflated past its own width by adding lines (R2, independent of R1's text).
 CASES.push({ id: 'card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
@@ -371,9 +382,17 @@ CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun', 'primary-
 // 320 only, and R4 went silent at 390 (this run is what proved it wrong, 1 of 54). The bound needs
 // >187.4px @390 and >147.4px @320; 208px clears both - measured blockBottom 1045.6/1005.6 with the answers
 // unmoved at 721.6/681.6, inside the 804px R3 bar @measured 2026-12-09 by a planted fixture probe (Linux native).
+// Re-derived 2026-12-11, second re-derivation in nine days for the same reason: the pointer the deck lives in
+// paints ONLY when the feed carries more than one upcoming date (the count is "dates beyond this one"), and the
+// feed now holds exactly one (@measured 2026-12-11 the built `/` paints no [data-event-stack] at all), so the
+// anchor was gone and the planting proved nothing - the D629 class, a planting betting on the calendar. The
+// state is now SYNTHESIZED, the way the re-founded selftests do it: the planting adds the pointer anchor the
+// ask row would paint on a fuller feed - same handle, same home (inside `data-ask`, beside the shout), same
+// shape - and inflates it to 208px, the figure the 2026-12-09 re-derivation measured as clearing both folds'
+// bounds. R4 must fire at BOTH folds while R3 stays silent, because the answers never moved.
 CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun'], run: () => {
   const findings = plant('deck-inflate', (h) => h.replace(
-    /<a\b[^>]*data-event-stack/, '<a data-event-stack style="height:208px"'), WIDTHS, FOLDS);
+    ASK_RE, (tag) => tag + '<a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack style="height:208px">1 more date →</a>'), WIDTHS, FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('the deck planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
   const fired = new Set(findings.filter((f) => f.rule === 'fold-overrun').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
   if (fired.size < FOLDS.length) throw new Error(`R4 fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
@@ -405,13 +424,16 @@ CASES.push({ id: 'primary-control-pushed-past-bound', expect: ['primary-control-
 } });
 // 4f. the bound's other side, measured in the real browser: 2px of extra space leaves the control inside the
 // 141px budget and the page clean. Without this the planted failure could be "any movement at all goes red".
-// @measured 2026-12-06 by `node design/grill/dist-measure.mjs dist/client / design/grill/card-size-measure.js
-// 320 844` (Linux native, Node 24.22.1, Firefox) the shipped control starts at y=852.7 at 320x844 - 8.7px
-// past the fold line, 132.3px of headroom under the 141px bound - and at y=818.9 at 390x844, 25.1px ABOVE the
-// line, since MS78 folded the shout into the card (it read 981 and 911 @measured 2026-12-02 when the shout sat
-// below the card).
+// Re-derived 2026-12-11: the old planting inserted a 2px div ABOVE the ask row, which in a `gap-4` flex column
+// costs 18px (the div's height plus one more gap) - with the block ending at 982.1 after the fold-overrun
+// fix's 8px cut, that reached 1000.1 and the "clean" expectation died (@measured 2026-12-11 by the browser
+// set's selftest run). The 2px is now padding ON the ask row itself: no new flex child, no extra gap, and the
+// whole block plus the control's top each move exactly 2px. The shipped figures it must stay clean against:
+// block ends at y=982.1 @320x844 (2.9px under the 985 bound) and y=914 @390x844, control tops 918.1 and 850
+// @measured 2026-12-11 by `node design/grill/dist-measure.mjs dist/client / design/grill/card-size-measure.js`
+// (Linux native, Node 24.22.1, Firefox) - the 320 floor carries the case now, with 2.9px to spare.
 CASES.push({ id: 'primary-control-inside-bound', expect: 'clean', run: () => {
-  const findings = plant('control-under-bound', (h) => h.replace(ASK_RE, (tag) => `<div style="height:2px"></div>${tag}`), [], FOLDS);
+  const findings = plant('control-under-bound', (h) => h.replace(ASK_RE, (tag) => tag.slice(0, -1) + ' style="padding-top:2px">'), [], FOLDS);
   return findings;
 } });
 // 5. the two controls that must stay silent.
@@ -419,14 +441,14 @@ CASES.push({ id: 'primary-control-inside-bound', expect: 'clean', run: () => {
 // `/dates` row, not only on the hero. A gate widened to six cards and tested on one of them is a gate that
 // passed the page it never measured (D507, D282).
 CASES.push({ id: 'row-copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
-  plant('row-copy-narrow', (h) => h.replace(COPY_RE, '<div data-copy data-event-copy class="min-w-0 flex-1" style="width:88px"'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
+  plant('row-copy-narrow', (h) => h.replace(COPY_RE, (tag) => tag.slice(0, -1) + ' style="width:88px">'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
 CASES.push({ id: 'row-card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
   plant('row-card-tall', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:420px"></div>${tag}`), PLANT_WIDTHS, NO_FOLDS, '/dates') });
 // R1b: a row that drops its copy-zone handle. Nothing else on the page changes, the row still paints its
 // sentences, and the gate goes red - the only way to prove R1 is measuring the row and not merely finding
 // text on it.
 CASES.push({ id: 'row-copy-zone-deleted', expect: ['copy-zone-missing'], run: () =>
-  plant('row-copy-gone', (h) => h.replace(COPY_RE, '<div class="min-w-0 flex-1"'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
+  plant('row-copy-gone', (h) => h.replace(COPY_RE, '<div class="min-w-0 flex-1">'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
 // The handle itself: strip `data-event-card` off every row and the probe has nothing to measure, which is
 // the state MS56 exists to make impossible.
 CASES.push({ id: 'row-card-handle-stripped', expect: ['card-missing'], run: () =>

@@ -26,8 +26,8 @@ class). The artifact's `dist/client/_headers` rule covers `/_astro/*` only; the 
 stays the cache-invariant home; the copy is derived, never edited.
 
 **Fetching the tokens as data.** Round 11 §9 asked for the tokens in a form a reviewer can read without
-parsing CSS. `npm run tokens:dump` prints the `@theme` registry as JSON — **82 tokens @measured 2026-12-10
-by `npm run check:token-usage --census`** — and every build writes the served twin at **`/tokens.json`**
+parsing CSS. `npm run tokens:dump` prints the `@theme` registry as JSON — **84 tokens @measured 2026-12-11
+by `npm run check:token-usage --census`** (round 13 §2 added `--container-content` and `--breakpoint-layout`) — and every build writes the served twin at **`/tokens.json`**
 (`dist/client/tokens.json`; `scripts/tokens-dump.mjs --write`, run by `npm run build` after the stylesheet
 copy). The dump reads the registry through `check:token-usage`'s own exported `themeTokens`, so the
 published set cannot drift from the set the gate enforces, and an empty registry is a refusal, not an empty
@@ -192,6 +192,14 @@ no cap at all. 32em ÷ 0.455 em ≈ 70 characters of serif prose; in the chrome 
 two section-intro ledes (they sit in a 1164px box at 1240) and to the 404/chat ledes, where it replaces
 `max-w-2xl` — a 672px cap that meant 77 characters at the old lede size and 70 at the new one, i.e. a rule
 whose meaning moved with the ramp.
+
+**Round 13 named the box (§2, brief 2026-12-11).** The prose cap is a cap on a *line*; the page around it
+is a second measure, and the two must not be the same number. `--container-content: 1164px` is the page
+box — `main`'s max inline size, and the one rule that carries the number. The brief asked for 1192px;
+1192px is the venue photo's intrinsic width (the file is 1192×320, ruled by S223/D627), not the box it
+paints in — the photo renders 1164×313 at 1240 — so the token takes the measured box and the fill
+arithmetic reads 563 of 1164. `--breakpoint-layout: 60rem` (960px) is the rung the wide apparatus prices
+at; it is reserved in `design/token-usage-allowlist.json` until the first `layout:` class paints it.
 
 **Measured line length (`npm run lines:measure`, reports in `.design/render/`):** the widest prose line on the
 landing page is **72 characters** @measured 2026-11-14 by `node design/line-length.mjs / 1240 1440 --no-build`
