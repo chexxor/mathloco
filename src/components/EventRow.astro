@@ -248,6 +248,11 @@ const heading = filled(item.title) ? item.title : '';
           nested div, so the gate's non-greedy match reads the whole lane. */}
       <dt class="kicker">Where</dt>{'\n'}
       <dd>
+        {/* Round 13 (brief 2026-12-11 §5 N1, D639): this div KEEPS its `max-w-measure` cap. D313 requires the
+            row's prose capped at the measure — `check:row-geometry` fails a row whose venue prose runs the lane
+            (it measured 633px at 1240 without the cap) — and this is a TEXT-ONLY prose wrapper: every descendant
+            a reading element, so N1's textOnly exemption (D639) covers the cap; the measure is the reading band
+            working here, not leaking. `check:card-parity` reads text, not classes. */}
         <div data-copy-prose class="max-w-measure">
           {venueName && (
             <p class="text-label font-semibold text-ink" data-venue-name={venueName}>

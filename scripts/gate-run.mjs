@@ -759,8 +759,8 @@ const BROWSER = [
   // a non-reading element may not carry a computed max-inline-size <= 1.5 x --container-measure, and a
   // non-prose block rendering within 0.9-1.1 x the measure is the cap leaked onto apparatus. Pre-fix
   // shape @measured 2026-12-11: 4-18 findings per route (the brief counted "6+ reds per route"), gate exited 1.
-  { name: 'check:measure-scope', desc: 'N1: no non-reading element carries a max-inline-size <= 1.5x the measure and no apparatus block renders within 0.9-1.1x the measure, per route at 1240, measured on the built page through dist-measure', needs: ['check:render:dist'], alone: true },
-  { name: 'check:measure-scope:selftest', desc: 'the measure-scope gate can still fail (13 cases: 7 red plantings — the round-13 /chat section capped at the measure tripping both rules, an uncapped leak at the measure, the 1.5x cap bar from the tight side, the 0.90x and 1.10x leak-band edges, and the never-posted and no-measure reports — the pass sides pinned alongside (0.89x, 1.11x and 846px all pass), the reading exemption pinned, the duplicate-why de-dupe pinned, and 2 clean controls; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:measure-scope'], alone: true },
+  { name: 'check:measure-scope', desc: 'N1 (D639-refined): no non-reading, non-text-only, non-exempt element carries the reading measure as its computed max-inline-size (inside 0.9-1.1 x the measure) — the cap the brief names — per route at 1240, measured on the built page through dist-measure; the width-band clause is retired (the lane places, the cap leaks) and the ruled surfaces stay exempt by named handle', needs: ['check:render:dist'], alone: true },
+  { name: 'check:measure-scope:selftest', desc: 'the measure-scope gate can still fail (14 cases: 5 red plantings — the round-13 /chat section capped at the measure, a non-exempt handle, the 0.90x and 1.10x cap-band edges, and the never-posted and no-measure reports — the pass sides pinned alongside (0.89x, 1.11x, an independent 760px composition cap), the reading and text-only exemptions pinned, the ruled-surface handles and surfaces pinned, the duplicate-why de-dupe pinned, and 2 clean controls; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:measure-scope'], alone: true },
   // Round 9 §5/§7 G3 (composition brief 2026-12-09): colour carries priority, not identity — at most one
   // accent-family fill per 800px band, zero --color-path-* text colours, measured on the built page. The
   // band's [data-control="primary"] fill is --color-accent-on-ink (§4's token, check:tonal-mass owns it)
@@ -800,8 +800,9 @@ const serial = flag('--serial') || process.env.GATE_JOBS === '1';
 const JOBS = serial ? 1 : Math.max(1, Number(process.env.GATE_JOBS ?? 4));
 
 function pickSet(flagFn) { if (flagFn('--browser')) return BROWSER; if (flagFn('--rig')) return RIG; return DEPLOY; }
+function pickSetKey(s) { if (s === BROWSER) return 'browser'; if (s === RIG) return 'rig'; return 'deploy'; }
 const set = pickSet(flag);
-const setKey = set === BROWSER ? 'browser' : set === RIG ? 'rig' : 'deploy';
+const setKey = pickSetKey(set);
 if (positional.length) {
   const unknown = positional.filter((p) => !set.some((s) => s.name === p));
   if (unknown.length) {

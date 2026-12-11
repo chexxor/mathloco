@@ -254,6 +254,10 @@ const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.prima
         nested div, so the gate's non-greedy match reads the whole lane. */}
     <dt class="kicker">Where</dt>{'\n'}
     <dd>
+      {/* Round 13 (brief 2026-12-11 §5 N1, D639): this div KEEPS its `max-w-measure` cap, for the same reason
+          as the /dates row — D313's principle (prose capped at the measure) and the div is a TEXT-ONLY prose
+          wrapper, so N1's textOnly exemption (D639) covers it: the reading band working, not leaking. It also
+          keeps the hero card and the row one idiom. `check:card-parity` reads text, not classes. */}
       <div data-copy-prose class="max-w-measure">
         {/* `data-venue-name` / `data-venue-address` are handles, not decoration (D173): `check:card-parity`
             compares these two facts between the hero card and every `/dates` row by reading the handles off

@@ -34,7 +34,14 @@ const LABEL = 'A wire running through three boxes, and the same path traced back
 const CAPTION = 'Drawn for this site in the plates\u2019 line language: ink hairlines, no fills, not a scan of a book.';
 ---
 
-<figure data-line-art="undoable-steps" class="mt-3">
+<figure data-line-art="undoable-steps" class="mt-3 max-w-measure">
+  {/* Round 13 (brief 2026-12-11 §3, D639): the cap stays with the drawing while its section widens.
+     The brief's figure rule is "--container-measure OR a deliberate bleed; nothing between" — and this
+     figure's rule is narrower than both, because the drawing is hairlines: the 1.1-unit stroke at the
+     512px cap lands at ~2.35px device width, at the 1044px `.wide` lane it would land at ~4.79px and
+     the "plates' line language" would read as marker. `check:line-art` guards the bytes; this guards
+     the stroke. The `max-w-measure` on a non-reading element is the one cap N1's exemption table names
+     (scripts/check-measure-scope.mjs), with this arithmetic as its reason. */}
   {/* `check:line-art` measures the figure's BYTES in the emitted page (622 against a 1200 cap
      @measured 2026-11-14), and Astro does not render a brace-comment, so a note inside the drawing costs
      nothing against that cap — it is here because a nine-path wire is hard to read without one. The

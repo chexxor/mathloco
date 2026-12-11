@@ -168,7 +168,10 @@ const rest = items.length - shown.length;
         // for a control (`rounded-control` + `inset-shadow-rule` + the label register), and it is 3x cheaper in
         // page height than the button-shaped one. The words and the href are untouched - `check:threads` pins
         // `the rest of the list` and `/chat#threads`, and nothing here is allowed to rename them.
-        <div class="mt-4 max-w-measure flex flex-wrap items-center gap-x-4 gap-y-2" data-cta-block="chat-page">
+        // Round 13 (brief 2026-12-11 §5 N1, D639): the block's `max-w-measure` is gone — the section lives
+        // in the 563px prose lane, so the cap only trimmed 51px off the lane for a block whose words are
+        // prose. The flex row and the control are unchanged.
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2" data-cta-block="chat-page">
           <p class="text-body leading-prose text-ink-2 font-body">
             The whole list is on the chat page, and every name there is one the club has actually talked about.
           </p>

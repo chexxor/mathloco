@@ -19,11 +19,16 @@
 //   scope — the facts N1 judges. Every visible block-level box that is a composition unit:
 //           `main`'s direct children, every figure/dl/table, every ul/ol with 4+ items, every
 //           element carrying a definite computed max-inline-size, and every NON-reading block
-//           whose rendered width lands within 0.85-1.15x the prose measure (the "the prose cap
-//           leaked onto an apparatus element" population — reading elements are exempt by the
-//           rule itself, so they are not reported here). Each entry carries its rendered width,
-//           its computed cap (null = none), whether it matches the brief §2's reading selector,
-//           whether it is a direct child of main, and its data- handles.
+//           whose rendered width lands within 0.85-1.15x the prose measure. Each entry carries
+//           its rendered width, its computed cap (null = none), whether it matches the brief §2's
+//           reading selector, whether its subtree is TEXT-ONLY (every descendant a reading element —
+//           the measure on such a wrapper is the reading band working, not leaking; D639's refined
+//           N1 exempts it), whether it is a direct child of main, and its data- handles.
+//           Round 13 refinement (D639): the gate judges the CAPS (a reading-measure cap on a
+//           non-text apparatus element is the leak the brief names); the width-band population
+//           (0.85-1.15x, reported here for the survey) is context, not a verdict — the 563px lane
+//           itself renders inside that band on every route, and reddening the ruled lane
+//           composition (D614) would be reddening the page.
 //
 // This script only REPORTS; both verdicts live in the gates, so their selftests plant against the
 // report shape without a browser (the check-axis pattern). Coordinates are document-relative
@@ -144,8 +149,25 @@
       }
 
       // ---- scope facts (N1's population)
+      // Round 13 (D639, refined): the handle prefixes grew with the gates' exemption table — cta (the
+      // CTA blocks), answer (the empty-calendar answer zone), eventCard (the hero card) and lineArt
+      // (the thread figure) name ruled surfaces N1 must not re-decide.
       const handles = (el) => Object.keys(el.dataset).filter((k) =>
-        /^(surface|row|thread|copy|fill|measure|head|ask|exits|venue|leaf|control)/.test(k));
+        /^(surface|row|thread|copy|fill|measure|head|ask|exits|venue|leaf|control|cta|answer|eventCard|lineArt)/.test(k));
+      // A text-only subtree: every element descendant is a reading element (or itself a text-only
+      // subtree), and no raw text sits outside one. The measure on such a wrapper is the reading band
+      // applied to a text block — the idiom working, not leaking — so N1's cap rule exempts it. An
+      // empty subtree is NOT text-only (it carries nothing to read).
+      const textOnly = (el, depth = 0) => {
+        if (depth > 6) return false;
+        if (el.matches(READING)) return true;
+        for (const n of el.childNodes) {
+          if (n.nodeType === 3 && n.textContent.trim()) return false; // raw text outside a reading element
+        }
+        if (!el.children.length) return false;
+        for (const c of el.children) if (!textOnly(c, depth + 1)) return false;
+        return true;
+      };
       const BLOCKY = /^(block|grid|inline-grid|flex|inline-flex|list-item|table|flow-root)$/;
       const push = (el, why) => {
         if (out.scope.length >= 400) { out.truncated = true; return; }
@@ -158,8 +180,13 @@
           tag: el.tagName.toLowerCase(),
           cls: (el.getAttribute('class') || '').split(/\s+/).slice(0, 4).join(' '),
           w: R(r.width),
-          maxW: maxW === 'none' ? null : (parseFloat(maxW) || maxW),
+          // A percentage cap is relative, not a reading cap: Tailwind's preflight sets `max-width: 100%`
+          // on every img/video, and parseFloat("100%") once read that as a 100px cap on every image
+          // (caught 2026-12-11, the round-13 N1 run's two `img` findings). Percentages are null here:
+          // N1 judges px caps, and a relative cap cannot leak a measure.
+          maxW: maxW === 'none' || maxW.endsWith('%') ? null : (parseFloat(maxW) || maxW),
           reading: el.matches(READING),
+          textOnly: textOnly(el),
           childOfMain: el.parentElement === main,
           why,
           handles: handles(el),
