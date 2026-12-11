@@ -1,0 +1,26 @@
+[
+  {
+    "route": "/chat",
+    "needle": "You can meet us in the chat",
+    "ruling": "round-11 §5 D2 (2026-12-10): H1 uses we or you, never 'the club'; the rename is recorded in design/copy-contract.json's settledBy",
+    "note": "Brief §2 seeded 'meets us in the chat' — the stale tree's round-12 wording. The current tree ships the round-11 rename, which is newer and ratified; the freeze holds the wording the tree actually carries (round-14 §0: the critic's tree predates the fixes it lists)."
+  },
+  {
+    "route": "/",
+    "needle": "the whole leaf",
+    "ruling": "MS71 (S159/S160, D553/D554): the Byrne plate's provenance line, HeroSection.astro",
+    "note": "Brief §2 seeded 'then the whole leaf' as a 'corrected caption' — no commit in this repo ever carried that string; the shipped provenance is '... proposition XV — the whole leaf'. The freeze holds what ships."
+  },
+  {
+    "route": "/chat",
+    "needle": "13 threads",
+    "ruling": "D522 (MS54) + round-14 §4a: the group counts, derived by src/lib/thread-groups.mjs; copy-index row I47",
+    "note": "Present in the brief's seeds and in the tree; after §4a the count is also the disclosure link, so this needle now freezes the affordance's words too."
+  },
+  {
+    "route": "/dates",
+    "needle": "One date left this year",
+    "ruling": "check:zero-state's headline rules (MS76): the count matches the rows printed, spelled out, no numeral zero",
+    "note": "Brief §2 seeded this as 'spell-out, never landed' — it landed: the current tree's H1 reads 'One date left this year.' The critic's tree predated it."
+  }
+]

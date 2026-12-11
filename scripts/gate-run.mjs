@@ -465,6 +465,13 @@ const DEPLOY = [
   // not the brief's check:provenance: that name is taken by D322's age-register gate (one line below).
   { name: 'check:build-origin', desc: 'every emitted artifact (pages, events.ics, tokens.json, sitemap) carries the one build stamp, equal to git HEAD — the D245 class detector round-14 §0 measured three vintages of', needs: ['build'] },
   { name: 'check:build-origin:selftest', desc: 'the build-origin gate can still fail (6 plantings: a four-week-old events.ics behind fresh pages, tokens.json with no build field, a page that lost its meta, a sitemap that lost its comment, a dirty-tree stamp, and an artifact set that agrees with itself but not with HEAD; plus the clean control: the shipped artifact)', needs: ['build'] },
+  // Round-14 §2 (2026-12-11, docs/brief-round-14-2026-12-11.md): content edits are non-idempotent — each
+  // round rewrites from a different draft and silently drops the previous round's accepted wording. The
+  // freeze is tests/ratified.json: exact strings a round accepted, each with its route and ruling. Two of
+  // the brief's four seed strings do not exist in this repo's lineage (the critic's tree was stale — §0);
+  // each row carries the ruling that actually ratified the wording the tree carries.
+  { name: 'check:copy-freeze', desc: 'every string in tests/ratified.json — a wording a round accepted, with its route and ruling — is carried by the render; a content edit that drops accepted copy fails on the branch that dropped it (round-14 §2)', needs: ['build'] },
+  { name: 'check:copy-freeze:selftest', desc: 'the copy-freeze gate can still fail (one drop per ratified row + one unreadable-route planting per route, each named; plus the clean control: the shipped render)', needs: ['build'] },
   { name: 'check:content', desc: 'no placeholder, no unsourced claim, no fabricated number, no uncorrectable operator-granted draft ships', needs: ['build'] },
   { name: 'check:content:selftest', desc: 'the content gate can still fail (33 cases, every planted defect named @measured 2026-12-06 by `node scripts/check-content.mjs --selftest` (33/33 caught), incl. D415\u2019s draft-claim planting and its clean control)', needs: ['build'] },
   // Every section of a built page is a function of three inputs — the reader it is written for, what that reader

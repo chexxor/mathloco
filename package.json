@@ -19,6 +19,8 @@
     "build": "astro build && node scripts/build-origin.mjs --stamp-sitemap && node scripts/publish-stable-stylesheet.mjs && node scripts/tokens-dump.mjs --write",
     "check:build-origin": "node scripts/check-build-origin.mjs",
     "check:build-origin:selftest": "node scripts/check-build-origin.mjs --selftest",
+    "check:copy-freeze": "node scripts/check-copy-freeze.mjs",
+    "check:copy-freeze:selftest": "node scripts/check-copy-freeze.mjs --selftest",
     "verify": "node scripts/gate-run.mjs",
     "verify:browser": "node scripts/gate-run.mjs --browser",
     "verify:rig": "node scripts/gate-run.mjs --rig",
