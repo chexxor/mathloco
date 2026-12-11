@@ -190,7 +190,14 @@ const DEPLOY = [
   // rides after `render:snapshot`, which needs `build`. The selftest plants in memory over the shipped bytes or
   // a synthetic feed, so it needs the artifact too but no browser.
   { name: 'check:feed-truth', desc: 'the published feed held to the round-11 §1.5 re-spec from the subscriber\u2019s side: no STATUS:CANCELLED VEVENT, every DTSTAMP within 24h of the build, X-WR-CALDESC carrying no digit, the set of DTSTARTs equal to the dates /dates renders, and no VEVENT before the build date (W7, round-11 §4)', needs: ['render:snapshot'] },
-  { name: 'check:feed-truth:selftest', desc: 'the feed-truth gate can still fail (7 cases @measured 2026-12-10 by `node scripts/check-feed-truth.mjs --selftest` (7 cases, 0 wrong): 5 plantings — a cancelled row in the feed, a stamp older than a day, a date range in X-WR-CALDESC, a VEVENT before the build date, the feed and the page disagreeing about the window — plus 2 clean controls, the zero-state feed and the shipped artifact)' },
+  // `needs: ['render:snapshot']` on the SELFTEST too (D633's class, hit for real @2026-12-11T19:31Z):
+  // the gate reads the artifact, and so does the selftest's "shipped artifact" clean control — but only
+  // the gate carried the needs, so in the four-way parallel set the selftest ran while render:snapshot
+  // was still writing .design/rendered and read a half-written /dates page (the manifest that run read
+  // 175 ok / 1 failed on this line; the same selftest run directly against the settled artifact reads
+  // 7/0). An entry whose clean control reads an on-disk artifact owes the needs of that artifact, or the
+  // rig hides the race exactly the way it hides a missing dist/.
+  { name: 'check:feed-truth:selftest', desc: 'the feed-truth gate can still fail (7 cases @measured 2026-12-10 by `node scripts/check-feed-truth.mjs --selftest` (7 cases, 0 wrong): 5 plantings — a cancelled row in the feed, a stamp older than a day, a date range in X-WR-CALDESC, a VEVENT before the build date, the feed and the page disagreeing about the window — plus 2 clean controls, the zero-state feed and the shipped artifact)', needs: ['render:snapshot'] },
   // Round-12 §6 W4 (`check:harvest-stamp`): D631's harvest-stamp rule, enforced from the file side — the
   // build stamps the file it made, and no harvest stamp rides into it (D634's answer to round-12 §2(i)).
   // W7(b) holds every DTSTAMP to within 24h of the build, which catches a harvest stamp only while the
