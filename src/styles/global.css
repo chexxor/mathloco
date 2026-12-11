@@ -82,6 +82,16 @@ button:focus-visible {
   --breakpoint-nav-wide: 40rem;       /* 640px: the nav's second step, named for the nav so a reader does not
                                         mistake it for Tailwind's `sm` doing layout work it was never asked to do */
 
+  /* ---- Round 13 §2 (brief 2026-12-11, docs/brief-round-13-2026-12-11.md): the layout rung. The registry's
+     ladder ended at 40rem because the nav's was the only ladder it NAMED — the page's second columns compose
+     at Tailwind's md (768px: /chat's three group columns, /'s take-up list) and lg (1024px: /join's doors,
+     /dates' three-lane row), measured on the built pages. 60rem (960px) is the rung the round-13 wide
+     apparatus prices at (brief §3: particulars' hanging labels, the thread index, the dates row's lanes) —
+     the width at which a second column exists for the objects that did not have one. Reserved in
+     design/token-usage-allowlist.json until the first `layout:` class paints it; the reservation leaves with
+     the paint (the text-display-6 precedent). ---- */
+  --breakpoint-layout: 60rem;         /* 960px: the first width at which a second column exists (round 13 §2) */
+
   /* RETIRED (D117, apply 4f): --breakpoint-nav-narrow is gone, and it stays gone. The nav needed a
      narrow type tier only because it carried four labels (wordmark + Schedule + Chat + Members), and two of
      those pointed at pages the build never emitted. With the dead paths dropped the wide tier needs 171px
@@ -280,6 +290,15 @@ button:focus-visible {
      (Public Sans averages 0.612 em), so this belongs on prose blocks, not on every text block. */
   --container-measure: 32em;
 
+  /* ---- Round 13 §2 (brief 2026-12-11): the page box gets a name. The brief asked for
+     `--container-content: 1192px`; 1192px is the venue photo's INTRINSIC width (the file is 1192x320,
+     ruled by S223/D627), not the box it paints in — the photo renders 1164x313 at 1240
+     (src/assets/photos/README.md, @measured 2026-11-25 by design/whitespace-survey.mjs) and `main` has
+     carried `max-inline-size: 1164px` since round 9 (D614). The token takes the measured box, so the
+     brief's fill arithmetic reads 563 of 1164 (48%), not 563 of 1192 (47%) — the finding stands on either
+     number. One home: `main` reads this token and no other rule carries the number (D264). ---- */
+  --container-content: 1164px;
+
   /* ---- Radius: 6px base (round 2 — fits 3/3 candidate radii; 8px risks the candy reading the
      operator ruled out). One base, two roles, so a future change is one line. No pill role: chips
      are carried by hue keyline + word (D-round2), and a second radius role with no measured need
@@ -339,7 +358,7 @@ main {
   display: grid;
   grid-template-columns: 96px minmax(0, 563px) minmax(0, 1fr);
   column-gap: var(--space-group);
-  max-inline-size: 1164px;
+  max-inline-size: var(--container-content); /* round 13 §2: the page box is a token now, not a literal */
   margin-inline: auto;
 }
 main > * {
