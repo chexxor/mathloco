@@ -281,26 +281,38 @@ const cases = [
   //     fill of its own, and only the strip behind it is tinted. Both sides then read the same number, so the
   //     straddle rule is silent and only the graphic-bar branch can see it — which is why the rule is a pair of
   //     measurements and not a token grep.
-  // Re-pointed twice, and both re-points are the same failure mode worth remembering:
+  // Re-pointed three times, and every re-point is a failure mode worth remembering:
   //   2026-11-04: it tinted the strip behind the schedule section's empty-state notice. That notice only exists
   //     in the built page when the calendar holds no upcoming date (data/events.json now holds two), so the
   //     markup the mutation targeted stopped existing and the case proved nothing — the gate's own message says so.
   //   2026-11-15 (D316): it tinted the strip `panel`, which failed while `--color-rule` on panel measured 2.88
   //     (record 0018's table). The palette round retuned `rule` to clear 3.0 on every ground it is ever drawn on
   //     — 3.66 paper, 3.85 panel, 3.10 tint, 4.69 band @measured 2026-11-14 by node design/grill/palette-remap.mjs
-  //     — so no ground in the system could make that planting fail any more. The strip is now painted
-  //     `accent-strong`, the primary button's hover fill: the boundary token reads 2.23 on it, under the bar.
-  //     Same rule, real markup, and a ground a future writer could genuinely reach for.
-  // Both cases below match on the CLASS, not on a whole tag. That is not style: a component that grows a
-  // `<style>` block gets a `data-astro-cid-*` attribute on every element it renders, and on 2026-11-04 PS-4's
-  // slot cap landing in a scoped `<style>` in `Schedule.astro` silently un-matched both — each case printed
-  // "the mutation matched nothing ... this case proves nothing", which is the only honest way for a planting
-  // to fail. Match the attribute you care about and splice, and added attributes cannot void a case.
-  // R6 (D214) re-anchored this case: it used to match `<ul class="space-y-6"` and the ruling changed that
-  // utility to `space-y-4`, which is the same failure mode as the cid bug one line up — the class list is
-  // exactly what a spacing ruling edits. `data-art-cap` is the schedule list's intentional handle (the same
-  // attribute `design/grill/rhythm-variants.mjs` selects on), so anchor here and keep mutating the class.
-  ['ring on a ground the boundary cannot carry', (h) => h.replace(/<ul class="([^"]*"[^>]*data-art-cap="323")/, '<ul class=" bg-accent-strong $1'), /under the 3\.0 graphic bar/, 'schedule'],
+  //     — so no ground in the system could make that planting fail any more. The strip moved to `accent-strong`,
+  //     the primary button's hover fill: the boundary token reads 2.23 on it, under the bar.
+  //   2026-12-11: the tinted-`<ul>` shape died on two rules at once, and both re-derivations point the same way.
+  //     (1) Round 9 §4 made a wide dark fill a CONTENT band: the tinted ul plus /dates' one tonal band read as
+  //     "2 dark content bands", so the band rule fired and the ring rule was not the one that fired — the case's
+  //     own verdict line said so. (2) The ul's payload had rotted with the calendar (the D629 class): the ring the
+  //     planting proved was carried by a PAPER row inside the tinted strip, and the feed now holds exactly one
+  //     upcoming date, so the list's only row is the band row — @measured 2026-12-11 the built /dates paints one
+  //     ring in total and none inside the ul. A wide dark strip cannot be the ground here at all: every ground
+  //     the ring rule can fail on is dark (the token's own luminance sits under the band rule's 0.25 floor), so a
+  //     full-width one is a second band by arithmetic, and any ink text standing on it fails the 4.5 bar with it.
+  //     So the planting takes the 6d shape instead — a block that is otherwise legal, so the failure can only come
+  //     from the rule under test. The strip stays under the band rule's width floor (0.35 x viewport = 434px at
+  //     1240; `max-w-sm` is 384px) because this case is about the ring's ground, not the band count; the ringed
+  //     element paints no fill of its own, so inside and outside both read 2.23 and the straddle rule stays silent;
+  //     the strip's one sentence is `band-text`, the only label tier that clears 4.5 on `accent-strong` (7.83 —
+  //     ink reads 2.10 there). The ground is still the primary control's hover fill: a ground a future writer
+  //     could genuinely reach for, now on a strip narrow enough that the band rule and the ring rule can both be
+  //     told what they are checking.
+  // The 6d case below this one matches on `</body>`, and so does this: a planted block carries no component
+  // markup to rot, which is the other half of the lesson the class-matching cases record — on 2026-11-04 PS-4's
+  // slot cap landing in a scoped `<style>` in `Schedule.astro` silently un-matched plantings that keyed on a
+  // component's class list, and R6 (D214) had to re-anchor this very case when a spacing ruling edited
+  // `space-y-6` to `space-y-4`. A planted block has no such surface: `</body>` is the one tag no ruling edits.
+  ['ring on a ground the boundary cannot carry', (h) => h.replace('</body>', '<div class="max-w-sm bg-accent-strong p-4"><p class="inset-shadow-rule text-body text-band-text">A keyline is measured on the ground it stands on.</p></div>'), /under the 3\.0 graphic bar/],
   // The leak this rule exists for (D181): the exact bytes a `//` comment produced in the built card on 2026-11-04,
   // re-inserted at the same place. Without this planting, "comments never ship" is a hope, not a check.
   ['leaked // comment in a card', (h) => h.replace(/(<span class="text-label text-ink-3"[^>]*>)/, '$1// One text node, so the render gate sees one measurement'), /begins like source-comment syntax/, 'schedule'],
