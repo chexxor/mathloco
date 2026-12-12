@@ -174,8 +174,8 @@ const heading = filled(item.title) ? item.title : '';
       the ternary, the pattern `EventCard.astro`'s band comment already states, so `check:classes` reads both
       literals in the source. */}
   <article class={band
-    ? 'rounded-card tonal-band px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)_14rem] lg:gap-6'
-    : 'rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)_14rem] lg:gap-6'}>
+    ? 'rounded-card tonal-band px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)] lg:gap-6'
+    : 'rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)] lg:gap-6'}>
     {/* Round-12 item 4 (S225, D636): LANE 1 — the stamp. The format label (S223 2a's micro-caps `<p>` above
         the numeral) and the date drawn, in one column: the label leads, the stamp follows, and both sit in
         the rail's own 7rem track, so the three-lane grid (stamp | facts | action) keeps every handle the
@@ -274,7 +274,7 @@ const heading = filled(item.title) ? item.title : '';
         Meetup/Facebook marks and the date's own calendar page. It is the grid's third track (14rem), so
         the row's ways in stand beside the facts they open rather than under them (S225). */}
     {exits.length > 0 && (
-      <div data-exit-line class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div data-exit-line class="lg:col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         {/* Round-12 §1 (critique 2026-12-10): the "RSVP on:" label is gone. It welded to the calendar exit
             in the text stream ("RSVP on:See this date…" — §8's acceptance greps it to 0), and the exit it
             introduced does not need it: the calendar link's own words ("See this date on the club calendar")

@@ -81,7 +81,12 @@ const zone = meeting ? zoneWord(meeting) : '';
         rides the `<time>` as its sr-only half, so the date is painted once and spoken once (D327). */}
     <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:gap-6">
       <EventLeaf date={meeting.date} />
-      <div class="min-w-0">
+      {/* Round 17 (critic 2026-12-12, work order b): `flex-1` so the facts lane FILLS the band's copy
+          width instead of sizing to its own max-content. Measured @1932: without it the lane read
+          373px (the address's max-content) while the EventCard hero card's copy zone and the EventRow
+          facts lane both read 379px at the same 563px band - three surfaces drawing one object, two
+          widths. With it: 379 on all three, the one construction the acceptance asks for. */}
+      <div class="min-w-0 flex-1">
         <p class="text-lede leading-prose font-body tabular-nums lining-nums">
           <time datetime={meeting.date}>
             <span class="sr-only">{formatDate(meeting.date, 'wide')} at </span>

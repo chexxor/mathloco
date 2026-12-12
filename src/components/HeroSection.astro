@@ -421,8 +421,16 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             when the page was rebuilt. `check:freshness` is the detector that keeps a provenance phrase from
             coming back inside a `[data-event-card]`, and it now also fails a footer key that explains a glyph
             no page paints. */}
+      {/* Round 17 (critic 2026-12-12, work order b): the card is capped at `--layout-measure` (563px, the
+          prose column) — it used to carry `max-w-measure` (32em ≈ 512px), and that cap is the ~505px
+          collapse the critic measured: the facts lane squeezed to ~165px, the time on six lines. The hero's
+          copy column is its OWN wider grid (lg:col-span-8), not the shell's 563px lane, so the cap is what
+          puts the card back on the prose band. Measured @1920: card content [402-917], facts lane
+          [538-917] = 379px — the same 379 the /chat band and the /dates row read (acceptance 9, one
+          construction chosen). The no-date state below carries the same cap: one component, one
+          construction. */}
       {nextMeeting && (
-                <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-measure">
+                <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-(--layout-measure)">
           {/* MS78 (S194, D589): the card carries its own ask. `ask.primary` is the SAME object the block above
               declares a context for (`heroPrimary`), so the shout the page makes and the shout the card holds are
               one object, not two copies that can drift (D264); `ask.pointer.count` is `heroStackCount()`, never a
@@ -482,8 +490,11 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             name a date must not print one. The home page gets the two blocks it can carry without repeating
             itself: the answer and the exits. Its topics, venue clause and "How it works" card are painted
             elsewhere on the same page, and putting them here would trip `check:content`'s near-duplicate rule. */}
+      {/* Round 17 (critic 2026-12-12, work order b): the no-date state carries the same `--layout-measure`
+          cap as the with-meeting state above — one component, one construction, and the fallback cannot
+          reintroduce the ~505px collapse the 512px `max-w-measure` cap produced. */}
       {noDate && (
-        <div data-surface="no-next-meeting" data-cta-block="chat-page past-page" class="mt-6 sm:mt-8 max-w-measure">
+        <div data-surface="no-next-meeting" data-cta-block="chat-page past-page" class="mt-6 sm:mt-8 max-w-(--layout-measure)">
           <CalendarAnswer surface="hero" state={noDate.state} />
         </div>
       )}

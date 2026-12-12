@@ -93,7 +93,16 @@ const rest = items.length - shown.length;
 {/* Round 9 §2 (composition brief 2026-12-09): the break between `/`'s full-bleed bands is a macro step —
     `check:macro-space` (G2) reads the breaks off the painted page and requires {96, 128, 160}. */}
 <section class="bg-panel py-8 mt-(--space-section)" aria-labelledby="what-we-take-up">
-  <div class="px-4 sm:px-6 lg:px-8">
+  {/* Round 17 (critic 2026-12-12, work order f): the panel's horizontal padding is DELETED, so this band's
+      prose starts at the shell edge — the page's own prose edge — like the footer band's does (round 16 §3:
+      no chrome or band writes a second start the shell does not own). The critic's finding was that a panel's
+      prose did not align with the page's prose: measured @1920 the band painted [378-1542] while its prose
+      started at 410 (+32, the old `lg:px-8`). Of the critic's two remedies — align, or inset as a whole and
+      say so — a FULL-WIDTH band can only align: an inset band would be a card, and the card on this page
+      (Schedule's "How it works", `bg-panel rounded-card`) already takes the other remedy, inset as a whole.
+      Below 800 the shell is one column and carries its own 16px padding, so the alignment holds at every
+      width: band prose at the shell's content edge, the same edge every H1 and lede starts at. */}
+  <div>
     <div class="max-w-measure">
       <h2 id="what-we-take-up" class="text-heading font-extrabold text-ink">
         What we take up

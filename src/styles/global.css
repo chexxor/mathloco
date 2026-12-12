@@ -281,7 +281,8 @@ button:focus-visible {
      the site was two section-intro ledes in a 1164px box, at 76 and 69 characters — the 1164px box would
      have carried ~121 characters of that copy, so this is a guardrail on the box as much as a fix for the
      one line that sat over the 40-75 reading band. ---- */
-  /* v4 reads `max-w-*` from the `--container-*` namespace, so the utility this produces is
+  /* v4 reads `max-w-*` from the container namespace — the tokens named `--container-measure` and
+     `--container-content` — so the utility this produces is
      `max-w-measure` (measured with the resolver: a `--max-w-measure` key produces nothing).
      It is `em`, not `ch`, because `ch` is the advance of the "0" glyph, not an average character:
      measured on the built page, PT Serif prose averages 0.455 em per character, so a 70ch cap is
@@ -396,11 +397,25 @@ main {
    1→2→3 (measured 2026-12-11 on /specimen: the h1 landed in the hiato, the subtitle in apparatus).
    Every element class the site ships undeclared is named here — the brief's list (h1-h3, p, ul, ol,
    figure, dl, header, footer, [data-lane]) plus section/article/h4/blockquote/table/aside, the
-   element classes this tree actually leaves undeclared. grid-column binds grid items only, so the
-   rule is inert on descendants; the column track (minmax(0, 563px)) is the cap. Specificity: :where
-   contributes zero, so every contract below it wins by order, and `.row > [data-lane="measure"]`
-   (0,2,0) wins over all of them inside the dl rail. */
-.shell :where(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, table, aside, section, article, header, footer, [data-lane]) {
+   element classes this tree actually leaves undeclared. Specificity: :where contributes zero, so
+   every contract below it wins by order, and `.row > [data-lane="measure"]` (0,2,0) wins over all
+   of them inside the dl rail.
+
+   Round 17 (2026-12-12): the binding is scoped to DIRECT children of a region, and the round-16
+   claim "grid-column binds grid items only, so the rule is inert on descendants" is corrected here
+   because a measurement contradicted it: a component that owns its own grid makes its children grid
+   items TOO, and the unscoped rule bound those as well — this stylesheet is unlayered while Tailwind
+   4's utilities are layered, so the binding beat every utility on the element. Measured on the
+   built `/` hero card @1932: the H2's `lg:col-span-2` computed to grid-column 1/2 (one 112px
+   track, not two), the card's `<dl>` was pulled into the stamp rail (112px box, its own
+   `lg:grid-cols-[auto_1fr]` tracks computing 42.9/102.2px and overflowing), the address wrapped at
+   4-11 characters, and check:card-size went red with 7 findings (copy-squeeze +
+   card-taller-than-wide on `/` and `/dates`). The same binding on `/dates`' row kept the Where
+   lane's min-content colliding with the action lane. A region's children are the grid items the
+   subgrid creates; a nested component's children belong to the component's own grid and answer to
+   the component's own utilities. The column track (minmax(0, 563px)) is still the cap for the
+   children this rule binds. */
+.shell > :where(header, main, footer) > :where(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, table, aside, section, article, header, footer, [data-lane]) {
   grid-column: 1 / 2;
 }
 [data-lane="spine"] { grid-column: 1 / 2; }

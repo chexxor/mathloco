@@ -444,11 +444,16 @@ const lede = compact
 <section class={`bg-paper py-8${compact ? ' mt-(--space-section)' : ' wide'}`} aria-labelledby={headingId}>
   <div>
     {/* Round-12 item 4 (S225, D636): `max-w-measure` keeps the masthead's painted block where the prose
-        column put it while the section itself reaches into the margin lane — the centered text block
+        column put it while the section itself reaches into the margin lane — the text block
         keeps the measure's width and the list below it takes the vacancy. Without the cap the section's
         widening would recenter the masthead over the whole lane, which is a composition change the
-        ruling did not ask for: the critique's ask (round-12 D3) is the ROW's shape, not the page's. */}
-    <div class="text-center max-w-measure">
+        ruling did not ask for: the critique's ask (round-12 D3) is the ROW's shape, not the page's.
+        Round 17 (critic 2026-12-12, work order c): the `text-center` that made `/dates` the one route
+        with centred prose is DELETED — H1, lede and card flush left at the page origin like the other
+        three routes. The cap stays: it is the reading-band rule (D313), not the centring. The
+        round-12 rationale above survives the section's move into column 1 (round 16 §4) because the
+        masthead is still prose-capped prose; what round 17 removed is the alignment, not the cap. */}
+    <div class="max-w-measure">
       {/* Written out rather than assembled with `class:list={[...]}`: `check:classes` reads the literal word
           `list` out of that syntax and reports it as a class that generates no CSS, so the assembled form
           buys a false failure. A conditional template string keeps every token literal in the source the
@@ -625,6 +630,14 @@ const lede = compact
               The heading keeps the probe id `when-we-meet` (S090, D467): on `/` it is the section's only heading,
               because the compact band has no h1, so `aria-labelledby` on the section points at it. `/dates` has
               its own h1 with that id, and it does not print this card, so there is no second element to name. */}
+          {/* Round 17 (critic 2026-12-12, work order f): this card takes the critic's SECOND remedy for the
+              +31 panel interior — it is inset as a whole, and this says so. The card is an object (rounded,
+              tinted, padded), not a band: its prose sits inside the card's own padding by design and does not
+              start at the page's prose edge, and that is the composition — the same way a button's label is not
+              expected to align with the page's lede. The panel that DOES align is WhyJoinUs's full-width band,
+              whose padding was deleted this round; a card and a band answer to different rules, and each is
+              written where it is painted. Measured @1920: card box starts at 378 (the page origin), prose at
+              410 (the card's `p-8`) — the inset is the card's, stated here rather than inherited silently. */}
           {compact && (
           <div data-role="how-it-works">
           <div class="mt-2 bg-panel rounded-card p-6 sm:p-8">
