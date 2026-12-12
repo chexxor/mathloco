@@ -1,0 +1,8 @@
+{
+  "ratified": "2026-12-12",
+  "at": 1920,
+  "starts": [380],
+  "ends": [943, 1543],
+  "exempt": { "nav-wordmark": 396 },
+  "_note": "The operator's file (round-17 brief §3). Values as ratified in the critic's round-17 letter; the critic flagged them as estimates pending the box SVGs — amendments are the operator's act, and the gate reads this file and never writes it."
+}

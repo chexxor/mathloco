@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2166" viewBox="0 0 1920 2166" font-family="monospace" font-size="11">
+<rect width="1920" height="2166" fill="#faf9f6"/>
+<text x="8" y="16" fill="#333">check:fingerprint box evidence — /chat @1920 (layout viewport corrected from --window-size 1920) — 58 leaves, shell 378-&gt;1542</text>
+<rect x="378" y="16" width="563" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Matheapolis [378-941]</title></rect>
+<rect x="1349" y="20" width="84" height="41" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Dates 19 [1349-1433]</title></rect>
+<rect x="1449" y="20" width="43" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Chat [1449-1491]</title></rect>
+<rect x="378" y="112" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Chat [378-941]</title></rect>
+<rect x="378" y="136" width="563" height="136" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h1: You can meet us in the chat [378-941]</title></rect>
+<rect x="378" y="288" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The live channel, and the threads worth reading [378-941]</title></rect>
+<rect x="402" y="392" width="515" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Next meeting [402-917]</title></rect>
+<rect x="418" y="432" width="80" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Dec [418-498]</title></rect>
+<rect x="418" y="448" width="80" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: 19 [418-498]</title></rect>
+<rect x="418" y="488" width="80" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Sat [418-498]</title></rect>
+<rect x="538" y="462" width="373" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Angel Food Bakery [538-911]</title></rect>
+<rect x="538" y="482" width="373" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: 8100 Minnetonka Boulevard, Saint Louis Park [538-911]</title></rect>
+<rect x="378" y="664" width="563" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club keeps its own Discord server, and the invite adds y [378-941]</title></rect>
+<rect x="378" y="788" width="1164" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h2: What the club is pulling on [378-1542]</title></rect>
+<rect x="378" y="844" width="367" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h3: Problems the club is working on [378-745]</title></rect>
+<rect x="437" y="892" width="50" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: threads [437-486]</title></rect>
+<rect x="378" y="932" width="367" height="64" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Gambler's ruin with draws — how long a random walk lasts whe [378-745]</title></rect>
+<rect x="378" y="972" width="367" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — how long a random walk lasts when a draw is possible [378-745]</title></rect>
+<rect x="378" y="996" width="367" height="92" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Unknown faces on a die using generating functions — what a d [378-745]</title></rect>
+<rect x="378" y="1065" width="367" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — what a die's faces must be, read off the sums it can roll [378-745]</title></rect>
+<rect x="378" y="1089" width="367" height="80" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Stars and bars counting for ice cream cones — counting choic [378-745]</title></rect>
+<rect x="378" y="1129" width="367" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — counting choices where repeats are allowed, with scoops as [378-745]</title></rect>
+<rect x="378" y="1169" width="367" height="108" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Ramsey number R(3,3) and monochromatic triangles — how many  [378-745]</title></rect>
+<rect x="378" y="1237" width="367" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — how many people at a party guarantee three who all know ea [378-745]</title></rect>
+<rect x="777" y="844" width="367" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h3: Ideas the club is reading [777-1143]</title></rect>
+<rect x="835" y="892" width="50" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: threads [835-885]</title></rect>
+<rect x="777" y="932" width="367" height="80" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Arrow's theorem and voting methods — why no ranked vote can  [777-1143]</title></rect>
+<rect x="777" y="972" width="367" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — why no ranked vote can satisfy a few fair conditions at on [777-1143]</title></rect>
+<rect x="777" y="1012" width="367" height="108" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Commutative hyperoperations and hyperlogarithms — operations [777-1143]</title></rect>
+<rect x="777" y="1081" width="367" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — operations beyond multiplication, and which of them still  [777-1143]</title></rect>
+<rect x="777" y="1121" width="367" height="92" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Constructive foundations of hyperreal numbers — infinitesima [777-1143]</title></rect>
+<rect x="777" y="1189" width="367" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — infinitesimals built from filters rather than assumed [777-1143]</title></rect>
+<rect x="777" y="1213" width="367" height="80" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Frobenius theorem on division algebras — which real algebras [777-1143]</title></rect>
+<rect x="777" y="1253" width="367" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — which real algebras let you divide, and what you give up t [777-1143]</title></rect>
+<rect x="1175" y="844" width="367" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h3: Tools and communities the club is learning [1175-1542]</title></rect>
+<rect x="1209" y="892" width="50" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: threads [1209-1258]</title></rect>
+<rect x="1175" y="932" width="367" height="108" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Learning OCaml and functional programming — the language the [1175-1542]</title></rect>
+<rect x="1175" y="1001" width="367" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — the language the club is picking up, and the functional ha [1175-1542]</title></rect>
+<rect x="1175" y="1041" width="367" height="80" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Type systems for proof assistants — the type systems behind  [1175-1542]</title></rect>
+<rect x="1175" y="1081" width="367" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — the type systems behind the tools that check a proof line  [1175-1542]</title></rect>
+<rect x="1175" y="1121" width="367" height="108" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Verified compilers and the F* proof assistant — compilers wh [1175-1542]</title></rect>
+<rect x="1175" y="1189" width="367" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — compilers whose correctness is proved, and F* as the tool  [1175-1542]</title></rect>
+<rect x="1175" y="1229" width="367" height="92" fill="none" stroke="#1d4ed8" stroke-width="1"><title>li: Professional societies for mathematics and computing — AMS,  [1175-1542]</title></rect>
+<rect x="1175" y="1297" width="367" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>span: — AMS, MAA, SIAM, IEEE and ACM: what each one is for [1175-1542]</title></rect>
+<rect x="378" y="1546" width="512" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>figcaption: Drawn for this site in the plates’ line language: ink hairli [378-890]</title></rect>
+<rect x="394" y="1672" width="531" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: No summary this week. Our bot writes this section from recen [394-925]</title></rect>
+<rect x="378" y="1828" width="355" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: This page was rebuilt on Dec 12, 2026. Every date on it was  [378-733]</title></rect>
+<rect x="378" y="1940" width="512" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Ask anyone at the table — the host is usually the one with a [378-890]</title></rect>
+<rect x="378" y="1962" width="512" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Or Alex Berg, the club’s named contact, on the club’s chat. [378-890]</title></rect>
+<rect x="378" y="1984" width="512" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club's first year was 2019. [378-890]</title></rect>
+<rect x="378" y="2026" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Minneapolis, Minnesota [378-941]</title></rect>
+<rect x="378" y="2046" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Formerly the Minneapolis Mathematics Book Club. [378-941]</title></rect>
+<rect x="378" y="2066" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: © 2026 Matheapolis [378-941]</title></rect>
+<rect x="378" y="2086" width="355" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Meetup, Discord and Facebook are the platforms’ own names; t [378-733]</title></rect>
+<rect x="941" y="1820" width="112" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Add to a calendar [941-1053]</title></rect>
+<rect x="1077" y="1820" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1077-1219]</title></rect>
+<rect x="1243" y="1820" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Discord server, opens in a new tab [1243-1387]</title></rect>
+<rect x="941" y="1860" width="154" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [941-1095]</title></rect>
+<line x1="378" y1="24" x2="378" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="381" y="36" fill="#dc2626">start 378</text>
+<line x1="394" y1="24" x2="394" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="397" y="36" fill="#dc2626">start 394</text>
+<line x1="402" y1="24" x2="402" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="405" y="36" fill="#dc2626">start 402</text>
+<line x1="418" y1="24" x2="418" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="421" y="36" fill="#dc2626">start 418</text>
+<line x1="437" y1="24" x2="437" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="440" y="36" fill="#dc2626">start 437</text>
+<line x1="538" y1="24" x2="538" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="541" y="36" fill="#dc2626">start 538</text>
+<line x1="777" y1="24" x2="777" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="780" y="36" fill="#dc2626">start 777</text>
+<line x1="835" y1="24" x2="835" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="838" y="36" fill="#dc2626">start 835</text>
+<line x1="941" y1="24" x2="941" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="944" y="36" fill="#dc2626">start 941</text>
+<line x1="1077" y1="24" x2="1077" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1080" y="36" fill="#dc2626">start 1077</text>
+<line x1="1175" y1="24" x2="1175" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1178" y="36" fill="#dc2626">start 1175</text>
+<line x1="1209" y1="24" x2="1209" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1212" y="36" fill="#dc2626">start 1209</text>
+<line x1="1243" y1="24" x2="1243" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1246" y="36" fill="#dc2626">start 1243</text>
+<line x1="1349" y1="24" x2="1349" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1352" y="36" fill="#dc2626">start 1349</text>
+<line x1="1449" y1="24" x2="1449" y2="2166" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1452" y="36" fill="#dc2626">start 1449</text>
+<line x1="486" y1="24" x2="486" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="483" y="2158" fill="#059669" text-anchor="end">end 486</text>
+<line x1="498" y1="24" x2="498" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="495" y="2158" fill="#059669" text-anchor="end">end 498</text>
+<line x1="733" y1="24" x2="733" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="730" y="2158" fill="#059669" text-anchor="end">end 733</text>
+<line x1="745" y1="24" x2="745" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="742" y="2158" fill="#059669" text-anchor="end">end 745</text>
+<line x1="885" y1="24" x2="885" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="882" y="2158" fill="#059669" text-anchor="end">end 885</text>
+<line x1="890" y1="24" x2="890" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="887" y="2158" fill="#059669" text-anchor="end">end 890</text>
+<line x1="911" y1="24" x2="911" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="908" y="2158" fill="#059669" text-anchor="end">end 911</text>
+<line x1="917" y1="24" x2="917" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="914" y="2158" fill="#059669" text-anchor="end">end 917</text>
+<line x1="925" y1="24" x2="925" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="922" y="2158" fill="#059669" text-anchor="end">end 925</text>
+<line x1="941" y1="24" x2="941" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="938" y="2158" fill="#059669" text-anchor="end">end 941</text>
+<line x1="1053" y1="24" x2="1053" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1050" y="2158" fill="#059669" text-anchor="end">end 1053</text>
+<line x1="1095" y1="24" x2="1095" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1092" y="2158" fill="#059669" text-anchor="end">end 1095</text>
+<line x1="1143" y1="24" x2="1143" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1140" y="2158" fill="#059669" text-anchor="end">end 1143</text>
+<line x1="1219" y1="24" x2="1219" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1216" y="2158" fill="#059669" text-anchor="end">end 1219</text>
+<line x1="1258" y1="24" x2="1258" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1255" y="2158" fill="#059669" text-anchor="end">end 1258</text>
+<line x1="1387" y1="24" x2="1387" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1384" y="2158" fill="#059669" text-anchor="end">end 1387</text>
+<line x1="1433" y1="24" x2="1433" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1430" y="2158" fill="#059669" text-anchor="end">end 1433</text>
+<line x1="1491" y1="24" x2="1491" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1488" y="2158" fill="#059669" text-anchor="end">end 1491</text>
+<line x1="1542" y1="24" x2="1542" y2="2166" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1539" y="2158" fill="#059669" text-anchor="end">end 1542</text>
+</svg>
