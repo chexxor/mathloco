@@ -96,20 +96,18 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
     (G2) reads the breaks off the painted page and requires {96, 128, 160} at >= 3x the within-section
     rhythm. Round 9 §6 gives this section its composition: the groups stand as three columns, the counts
     at display-2, the group names in micro caps over a rule.
-    Round 13 (brief 2026-12-11 §3/§5, D639): the section takes the `.wide` contract (grid-column 2/4,
-    the round-12 D636 lane) and loses its `max-w-measure` cap. The cap was the finding: three columns
-    inside a 512px cap are ~150px each, which is why `check:fill` read /chat's thread bands at 30-40%
-    ink while the route's own grid was already three-across. The brief's ~373px columns price against
-    the brief's 1192px box; against the measured 1164px box (D637) — less `main`'s 16px padding each
-    side — the `.wide` lane is 1012px and the three columns measure 316px at 1240 and 1440 alike
-    (@measured 2026-12-11 by dist-measure on the built /chat, Firefox/Linux; the first price of ~326px
-    forgot the padding)
-    — the same shape at the box that exists. The columns stay on `md:` (768px): the registry
+    Round 16 (one-origin brief 2026-12-11 §2): the section takes `.apparatus` (grid-column 1 / -1,
+    the shell's full width) and keeps no `max-w-measure` cap. The cap was the round-13 finding: three
+    columns inside a 512px cap are ~150px each, which is why `check:fill` read /chat's thread bands at
+    30-40% ink while the route's own grid was already three-across. Round 13's `.wide` lane (1012px,
+    D636) named columns of a grid that no longer exists; against round 16's 1164px shell the three
+    columns price at ~373px — the brief's own number (@measured 2026-12-11 by dist-measure on the
+    built /chat, Firefox/Linux). The columns stay on `md:` (768px): the registry
     comment on `--breakpoint-layout` names this grid as the md ladder's own, and moving the flip to 960
     would stack 31 items into one ~1012px column across 800-960 — a regression the token's reservation
     never asked for. `--breakpoint-layout` stays reserved until a `layout:` class paints it. */}
 {topics.length > 0 && (
-  <section class="mt-(--space-section) wide" id="threads" aria-labelledby="threads-heading">
+  <section class="mt-(--space-section) apparatus" id="threads" aria-labelledby="threads-heading">
     <h2 id="threads-heading" class="text-heading font-bold text-ink mb-4">What the club is pulling on</h2>
     {/* Round-12 §5 D5 (critique 2026-12-10): the lede "Thirty-one threads the club is pulling on." is DELETED -
         the same string as this heading three lines apart, restating the sum of the three group counts. The

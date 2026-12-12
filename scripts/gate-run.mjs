@@ -769,6 +769,15 @@ const BROWSER = [
   // browser gate by nature (edges exist only after layout), so it rides this set, not `verify`.
   { name: 'check:axis', desc: 'G5: <= 2 distinct inline-start and inline-end edges per route at 1240, measured on the built page through dist-measure; overflow at the measured width is named too', needs: ['check:render:dist'], alone: true },
   { name: 'check:axis:selftest', desc: 'the axis gate can still fail (9 cases: 5 plantings — the round-9 finding of four right edges, four left edges, a 3px seam the tolerance must not swallow, an overflow, a page that never posted — and 4 clean controls incl. the two-axis grid shape and the tolerance pinned from both sides; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:axis'], alone: true },
+  // Round 16 (one-origin brief 2026-12-11): the gate that cannot be gamed. The ink-carrying blocks —
+  // the three regions' direct children, the round-9/15 adjudicated semantics — must share ONE start at
+  // the measured shell's left edge and end only at the prose cap (shell-left + 563) or the shell's
+  // right edge, on /, /dates, /join, /chat and the /specimen canary at 1440/1920/390. The brief's
+  // literal "every text box" reading is unsatisfiable (98 structural flags on / alone; the brief's own
+  // 3-up specimen fails it), so the gate keeps the axis calibration and adds the anchor. Falsified red
+  // on round-15 HEAD {138,258}/{821,1302}; green on the converged tree.
+  { name: 'check:fingerprint', desc: 'round 16: one origin (the shell\u2019s left edge) and only the two legal ends (prose cap, shell right) for every ink-carrying block on all five routes at 1440/1920/390, measured on the built page through dist-measure; overflow named too', needs: ['check:render:dist'], alone: true },
+  { name: 'check:fingerprint:selftest', desc: 'the fingerprint gate can still fail (15 cases, 0 wrong @measured 2026-12-12 by `npm run check:fingerprint:selftest`: 8 plantings — the round-16 second-origin finding, the round-15 {138,258}/{821,1302} shape red on both rules, a card stopping at 1261, footer links exiting at 1503, a 3px seam, routes disagreeing on the origin, a missing route, an overflow, and the two mobile second-start/second-end cases — plus 7 clean controls incl. the apparatus-only route, the 1px seam, and the five-route control; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:fingerprint'], alone: true },
   // Round 13 §5 N2 (brief 2026-12-11): "THIS is the gate the operator's complaint encodes." At 1240x900
   // the document is sliced into 600px bands; every band's ink union must cover >= 50% of the page box
   // and no side may hold > 40% empty for 3 consecutive bands. The ink union is the brief's text+image

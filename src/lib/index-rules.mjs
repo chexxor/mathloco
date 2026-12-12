@@ -20,8 +20,17 @@
  * here computes that count: the rows come from `data/events.json`, which this JSON-free module has no
  * reason to open, and a list a session edits on a stated trigger is cheaper than a rule that decides
  * indexability from a snapshot the sitemap cannot see.
+ *
+ * **`/specimen`** — round 16 §5 (one-origin brief 2026-12-11): the fingerprint canary. The route is
+ * built so `check:fingerprint` can measure it, and forbidden to a crawler because it is an instrument,
+ * not a page: unlinked, placeholder copy, and out of the sitemap by this same list (the brief's rule 3:
+ * it "must not enter the sitemap"). The brief named it `/_specimen`; Astro does not route underscore-
+ * prefixed files in `src/pages` (measured 2026-12-11: `_specimen.astro` built clean and emitted no
+ * page, the build log never named it), so the route carries the name without the underscore — the
+ * deviation is recorded in the round's session report. Its trigger to leave this list is the canary's
+ * deletion, which only the brief's author (the operator's round letter) can ask for.
  */
-export const NOINDEX_ROUTES = ['/past'];
+export const NOINDEX_ROUTES = ['/past', '/specimen'];
 
 /** Whether a built route must carry the `noindex` meta tag — the reader `src/pages/past.astro` and the
  *  sitemap filter in `astro.config.mjs` both call this, so the two cannot be edited apart. */
