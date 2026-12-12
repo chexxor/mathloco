@@ -62,7 +62,11 @@ import { fileURLToPath } from 'node:url';
 
 // The brief's fifth route is `/_specimen`; Astro does not route underscore-prefixed files in
 // src/pages (measured 2026-12-11: the file built clean and emitted no page), so the canary lives at
-// /specimen. The intent the brief names — unlinked, out of the sitemap, measured by this gate — holds.
+// /specimen. Since ruling 3c (S226/D655) the canary is NOT in the shipped artifact: it lives at
+// fixture/pages/specimen.astro, and this gate builds fixture/ into .design/fixture-dist (gitignored
+// scratch) and measures /specimen from there — a path the build does not emit is a 404 (D117), which
+// is the brief's rule 3. The intent the brief names — unlinked, out of the sitemap, 404 in production,
+// measured by this gate — holds in full.
 const ROUTES = ['/', '/dates', '/join', '/chat', '/specimen'];
 const WIDTHS = [
   { w: 1440, h: 900 },
@@ -207,9 +211,12 @@ export const parseReport = (stdout) => {
   try { return JSON.parse(lines.slice(start).join('\n')); } catch { return null; }
 };
 
-const measureRoute = (route, w, h, probePath) => {
+const FIXTURE_DIST = resolve('.design/fixture-dist');
+const CANARY_ROUTE = '/specimen';
+
+const measureRoute = (route, w, h, probePath, distDir = resolve('dist/client')) => {
   const out = execFileSync('node', [
-    'design/grill/dist-measure.mjs', 'dist/client', route, probePath, String(w), String(h),
+    'design/grill/dist-measure.mjs', distDir, route, probePath, String(w), String(h),
   ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   return parseReport(out);
 };
@@ -258,12 +265,25 @@ const runReal = () => {
   const probePath = resolve(PROBE_DIR, 'fingerprint-measure.js');
   writeFileSync(probePath, PROBE_SOURCE);
 
+  // The canary's fixture build (ruling 3c, D655): the canary must not ship, so it is not in
+  // dist/client; build fixture/ (static, into gitignored scratch) and measure /specimen from there.
+  // Always built, never stamped: the fixture reaches the real shell through src/, and a freshness
+  // check that tried to track that graph would be a stale memory in a new dress.
+  try {
+    execFileSync(resolve('node_modules/.bin/astro'), ['build', '--config', 'fixture/astro.config.mjs'],
+      { stdio: 'ignore', timeout: 180_000 });
+  } catch (err) {
+    console.error('check:fingerprint: the canary fixture build failed — `node_modules/.bin/astro build --config fixture/astro.config.mjs`');
+    console.error(String(err.message || err).split('\n').filter((l) => l.trim()).slice(-5).join('\n'));
+    process.exit(1);
+  }
+
   const reports = [];
   for (const { w, h } of WIDTHS) {
     for (const route of ROUTES) {
       let rep;
       try {
-        rep = measureRoute(route, w, h, probePath);
+        rep = measureRoute(route, w, h, probePath, route === CANARY_ROUTE ? FIXTURE_DIST : undefined);
       } catch (err) {
         rep = { route, width: w, errors: [String(err.message || err).split('\n').filter((l) => l.trim()).slice(-1)[0] || 'measure failed'] };
       }

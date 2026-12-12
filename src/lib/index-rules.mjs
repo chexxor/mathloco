@@ -21,16 +21,17 @@
  * reason to open, and a list a session edits on a stated trigger is cheaper than a rule that decides
  * indexability from a snapshot the sitemap cannot see.
  *
- * **`/specimen`** — round 16 §5 (one-origin brief 2026-12-11): the fingerprint canary. The route is
- * built so `check:fingerprint` can measure it, and forbidden to a crawler because it is an instrument,
- * not a page: unlinked, placeholder copy, and out of the sitemap by this same list (the brief's rule 3:
- * it "must not enter the sitemap"). The brief named it `/_specimen`; Astro does not route underscore-
- * prefixed files in `src/pages` (measured 2026-12-11: `_specimen.astro` built clean and emitted no
- * page, the build log never named it), so the route carries the name without the underscore — the
- * deviation is recorded in the round's session report. Its trigger to leave this list is the canary's
- * deletion, which only the brief's author (the operator's round letter) can ask for.
+ * **`/specimen`** — round 16 §5 (one-origin brief 2026-12-11): the fingerprint canary, which LEFT
+ * this list under ruling 3c (S226/D655, 2026-12-12). The brief's rule 3 wanted the canary "not linked,
+ * not in the sitemap, and 404 in production"; while it was a built page it could satisfy the first two
+ * but not the last (the Worker served the static file — D651 flagged that half as unsatisfied). It now
+ * lives at `fixture/pages/specimen.astro`, outside `src/pages`, built only by `check:fingerprint`'s
+ * fixture build into gitignored scratch — a path the build does not emit is a 404 (D117), which is the
+ * clause this list existed to work around. The route keeps its name without the brief's underscore
+ * (Astro does not route underscore-prefixed pages — measured 2026-12-11, D651); the fixture page is
+ * where a new component is added first and fails the gate before it ships.
  */
-export const NOINDEX_ROUTES = ['/past', '/specimen'];
+export const NOINDEX_ROUTES = ['/past'];
 
 /** Whether a built route must carry the `noindex` meta tag — the reader `src/pages/past.astro` and the
  *  sitemap filter in `astro.config.mjs` both call this, so the two cannot be edited apart. */
