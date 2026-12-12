@@ -345,16 +345,14 @@ button:focus-visible {
   --font-numeral: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ---- Round 15 (shell-grid brief 2026-12-11): ONE shell, ONE box, declared lanes.
-   Round 9 gave `main` the three-axis grid; the nav and the footer sat outside it on their own
-   1280px Tailwind container, so the page had two boxes 116px apart and four left edges. The shell is
-   now the only writer of `max-inline-size`/`margin-inline`, and `header`/`main`/`footer` are subgrid
-   items of it, so the top and bottom of the page share the body's lanes. The lanes are named here
-   once: spine 96px (138 -> 234, the hanging-label lane), measure 563px (258 -> 821, the prose),
-   gutter 24px (the ladder's step 6, `--space-group`), and lane 3 is the 1fr vacancy (845 -> 1302).
-   Below 800 the shell is one column and the label lane is hidden — the grid is a desktop composition,
-   not a phone one. `check:axis` (G5) is the detector: it measures the rendered edges and refuses more
-   than two distinct inline-start or inline-end edges per route. ---- */
+/* ---- Round 16 (one-origin brief 2026-12-11): ONE origin. Round 15 made the shell the one box;
+   this round makes column 1 the one start. The prose column (563px) is where every heading, panel,
+   card row, figure and chrome row begins; the shell's right edge is the one wide end; the 200px
+   hiato is the vacancy between prose and apparatus; apparatus spans 1 / -1. The <dl> rail (96 + 24,
+   created inside `.row`'s own grid, not by the page) is the only legal second start. Below 800 the
+   shell is one column and the grid is inert — the composition is a desktop one. `check:fingerprint`
+   is the detector: every route's rendered text boxes share the same two starts and two ends at
+   1440/1920/390. ---- */
 :root {
   --layout-spine: 96px;
   --layout-measure: 563px;
@@ -362,7 +360,7 @@ button:focus-visible {
 }
 .shell {
   display: grid;
-  grid-template-columns: var(--layout-spine) var(--layout-gutter) var(--layout-measure) var(--layout-gutter) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--layout-measure)) 200px minmax(0, 1fr);
   max-inline-size: var(--container-content); /* round 13 §2: the page box is a token now, not a literal */
   margin-inline: auto;
 }
@@ -386,17 +384,31 @@ main {
   max-inline-size: var(--container-content);
   margin-inline: auto;
 }
-/* Placement contracts. The lane an element declares is the lane it paints in. There is NO silent
-   default: round 15 deleted `main > * { grid-column: 2/3 }` (round 9's catch-all, remapped to 3/4 in
-   the working tree until this ruling landed). An undeclared child of a region now falls into column
-   one — the 96px spine — and is visibly wrong on the page and red in `check:axis`, which is the point:
-   a design system fails quietly when the default is plausible. Every child of every served region
-   declares its lane (round 15 measured the inventory: /join, /chat, /past, /404, /dates and `/`'s
-   bands), so nothing ships undeclared; the tripwire is for what lands next. */
+/* Placement contracts — round 16 §2: one origin. Column 1 IS the prose column, so an undeclared or
+   `measure`-declared region child lands at the page's single start; `spine` survives only inside a
+   `.row` (the dl's own 96px rail — the one legal second start, and why `.row > measure` keeps 3/4);
+   `margin`, `bleed` and `.apparatus` span the shell. There is still no plausible default: an
+   undeclared child of a region paints in the 563px prose column — visibly too narrow for a panel and
+   red in `check:fingerprint`, which is the point. A design system fails quietly when the default is
+   plausible. */
+/* Round 16 §2's default that CANNOT be plausible — and the reason it must be WRITTEN, not assumed:
+   bare auto-placement does not stack undeclared children in column 1, it FLOWS them across columns
+   1→2→3 (measured 2026-12-11 on /specimen: the h1 landed in the hiato, the subtitle in apparatus).
+   Every element class the site ships undeclared is named here — the brief's list (h1-h3, p, ul, ol,
+   figure, dl, header, footer, [data-lane]) plus section/article/h4/blockquote/table/aside, the
+   element classes this tree actually leaves undeclared. grid-column binds grid items only, so the
+   rule is inert on descendants; the column track (minmax(0, 563px)) is the cap. Specificity: :where
+   contributes zero, so every contract below it wins by order, and `.row > [data-lane="measure"]`
+   (0,2,0) wins over all of them inside the dl rail. */
+.shell :where(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, table, aside, section, article, header, footer, [data-lane]) {
+  grid-column: 1 / 2;
+}
 [data-lane="spine"] { grid-column: 1 / 2; }
-[data-lane="measure"] { grid-column: 3 / 4; }
-[data-lane="margin"] { grid-column: 5 / 6; }
+[data-lane="measure"] { grid-column: 1 / 2; }
+.row > [data-lane="measure"] { grid-column: 3 / 4; }
+[data-lane="margin"] { grid-column: 1 / -1; }
 [data-lane="bleed"] { grid-column: 1 / -1; }
+.apparatus { grid-column: 1 / -1; }
 /* The shell's own breathing room at the widths where `margin-inline: auto` gives none (the box is
    narrower than the viewport below 1164). The values mirror the ladder the deleted containers wore:
    16px below 640, 24px to 1024, 32px to 1163. At >= 1164 the auto margins are the breathing room and
@@ -425,10 +437,11 @@ main {
     text-align: right;
   }
 }
-/* Chrome sits in the same lanes as the body (round 15): the wordmark takes the spine's left edge
-   (138), the nav links exit on the margin lane's right (1302); the footer's body fills spine+measure
-   (138 -> 821) and its exits sit right on the margin lane (1302). Scoped to >= 800 with the shell:
-   below it the nav row keeps its nowrap flex row and the footer stacks. */
+/* Chrome sits on the same origin (round 16 §3): the wordmark takes column 1's left edge, the nav
+   links exit on the shell's right edge, the footer's body fills the prose column and its exits exit
+   right — no chrome padding writes a second start (the brief: chrome needs no inset token the shell
+   does not own). Scoped to >= 800 with the shell: below it the nav row keeps its nowrap flex row and
+   the footer stacks. */
 @media (min-width: 800px) {
   header [data-nav-row] {
     grid-column: 1 / -1;
@@ -444,7 +457,7 @@ main {
     grid-column: 1 / 2;
   }
   header [data-nav-links] {
-    grid-column: 5 / 6;
+    grid-column: 2 / -1;
     justify-self: end;
   }
   footer [data-foot-row] {
@@ -453,10 +466,10 @@ main {
     grid-template-columns: subgrid;
   }
   footer [data-foot-body] {
-    grid-column: 1 / 4;
+    grid-column: 1 / 2;
   }
   footer [data-foot-exits] {
-    grid-column: 5 / 6;
+    grid-column: 2 / -1;
     justify-self: end;
   }
 }
@@ -482,7 +495,7 @@ main {
    placed mid-page overrides this margin with its own placement. */
 main > astro-island {
   display: block;
-  grid-column: 3 / 4;
+  grid-column: 1 / 2;
   margin-top: var(--space-section);
 }
 /* Round 10 D1 (critique 2026-12-09): the nav's date is a SHAPE, not a string. One 20px pill inside the
@@ -507,48 +520,22 @@ main > astro-island {
 }
 /* Round 9 §1 (D614): the masthead kicker — micro, caps, 0.08em, ink-3. It carries the nav's word above
    the h1 while the h1 carries the claim; `check:naming` admits exactly one `data-kicker` element between
-   <main> and the h1 (S040's ban on undeclared eyebrows stands). The styling is the label lane's, on
-   purpose: the kicker and the hanging label are the same register (R4, chrome), in two places. */
+   <main> and the h1 (S040's ban on undeclared eyebrows stands). The styling is the dl rail's label
+   register (R4, chrome): the kicker and the `.row`'s hanging `dt` are the same voice (round 16
+   deleted the page-level `.label` contract with its last user — one home per rule). */
 .kicker {
   font: 600 var(--text-micro)/16px var(--font-sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-ink-3);
 }
-main > .label {
-  grid-column: 1 / 2;
-  justify-self: end;
-  text-align: right;
-  font: 600 var(--text-micro)/16px var(--font-sans);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-3);
-  padding-top: 4px;
-}
-main > .in-margin {
-  grid-column: 5 / 6;
-}
 main > .bleed {
   grid-column: 1 / -1;
 }
-/* Round-12 item 4 (S225, D636): the fourth contract — a block keeps its inline-START on the measure
-   and takes the vacancy right of it (grid-column 2 / 4: prose column + margin lane). `/dates` opts in:
-   the critique's three-lane row (stamp | facts | action, round-12 D3) prices only at widths past the
-   563px measure, and the margin lane is where the room is. Below 800 `main` is one column and the
-   contract is inert, as it is for the other three. */
-main > .wide {
-  grid-column: 3 / 6;
-}
-/* Round-12 item 4 (S225, D636): the row list's cap lives with the contract that needs it — three lanes
-   price at 760px (stamp 112 | facts 328 measured | action 224, plus the 24px gaps), and a list that
-   filled the widened section would stretch the facts lane past the reading band. A CSS rule and not a
-   `max-w-[760px]` utility because the cap IS the contract's composition, and because an arbitrary-value
-   write here trips `check:token-usage`'s retired-name parser, which reads the `--container-*` namespace
-   note in this file as a retired token (recorded in `.notes/PITFALLS.md`). Inert below the widths where
-   the content reaches 760px, as the utility was. */
-main > .wide [data-row-list] {
-  max-inline-size: 760px;
-}
+/* Round 16 §4 (one-origin brief): the `.wide` contract and its 760px row-list cap are DELETED. No
+   markup in src/ carried either class (grep over src/ at this commit), and the round-16 rule moves
+   the /dates row into column 1 at 563px, superseding D636's margin-lane reach. A dead contract
+   naming columns 5/6 would create implicit tracks in the three-column grid if it ever came back. */
 @media (max-width: 799px) {
   /* Below 800 the shell is one column: every region stacks, the nav row keeps its nowrap flex row
      (the 320 floor is priced against it), and the hanging label is hidden — the grid is a desktop
@@ -564,9 +551,6 @@ main > .wide [data-row-list] {
   }
   footer [data-foot-row] {
     display: block;
-  }
-  main > .label {
-    display: none;
   }
 }
 

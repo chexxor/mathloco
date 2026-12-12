@@ -20,6 +20,16 @@
  * here computes that count: the rows come from `data/events.json`, which this JSON-free module has no
  * reason to open, and a list a session edits on a stated trigger is cheaper than a rule that decides
  * indexability from a snapshot the sitemap cannot see.
+ *
+ * **`/specimen`** — round 16 §5 (one-origin brief 2026-12-11): the fingerprint canary, which LEFT
+ * this list under ruling 3c (S226/D655, 2026-12-12). The brief's rule 3 wanted the canary "not linked,
+ * not in the sitemap, and 404 in production"; while it was a built page it could satisfy the first two
+ * but not the last (the Worker served the static file — D651 flagged that half as unsatisfied). It now
+ * lives at `fixture/pages/specimen.astro`, outside `src/pages`, built only by `check:fingerprint`'s
+ * fixture build into gitignored scratch — a path the build does not emit is a 404 (D117), which is the
+ * clause this list existed to work around. The route keeps its name without the brief's underscore
+ * (Astro does not route underscore-prefixed pages — measured 2026-12-11, D651); the fixture page is
+ * where a new component is added first and fails the gate before it ships.
  */
 export const NOINDEX_ROUTES = ['/past'];
 
