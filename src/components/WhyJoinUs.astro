@@ -185,7 +185,17 @@ const rest = items.length - shown.length;
         // Round 13 (brief 2026-12-11 §5 N1, D639): the block's `max-w-measure` is gone — the section lives
         // in the 563px prose lane, so the cap only trimmed 51px off the lane for a block whose words are
         // prose. The flex row and the control are unchanged.
-        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2" data-cta-block="chat-page">
+        // Round 18 (letter 2026-12-12, `/` manifest): the block is a COLUMN, not a row — the control was
+        // right-aligned "at ~1350 inside a panel whose text ends at 1258 … aligned to nothing" (re-measured
+        // 2026-12-13: the link sat at 1209-1407 in a section spanning 378-1542, beside a sentence that ended
+        // mid-column). Stacked, the control sits flush left under the list on the composition's own origin,
+        // and the sentence reads before it. The control's bytes are unchanged — `check:threads` still pins
+        // `the rest of the list` and `/chat#threads`.
+        // (A `{/* */}` comment here broke the build: inside the `&& (` expression it parses as an object
+        // literal, not a comment — the D325 class in reverse, and check:escapes does not read expression
+        // interiors. `//` is the comment grammar inside a parenthesised expression, as every other note
+        // in this block is.)
+        <div class="mt-4 flex flex-col items-start gap-2" data-cta-block="chat-page">
           <p class="text-body leading-prose text-ink-2 font-body">
             The whole list is on the chat page, and every name there is one the club has actually talked about.
           </p>

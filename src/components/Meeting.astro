@@ -51,6 +51,12 @@ import { upcoming, formatDate, timeSpan } from '../lib/content.ts';
 import { todayIn, clockNow } from '../lib/events.mjs';
 import { headlineMeeting } from '../lib/event-window.mjs';
 import { zoneWord } from '../lib/event-item.mjs';
+// Round 18 §5 (critique 2026-12-13, operator-forwarded): the band became the one `<Meeting>` all three
+// routes render, so it carries the venue's map exit the hero card's row grammar had (MS78, S194, D589 —
+// the pin rides the name). The same two helpers `EventCard.astro` used, so the link's bytes and its
+// sr-only tail are the ones `check:venue-map`'s map-label-silent test reads.
+import { mapHref } from '../lib/venue-geo.mjs';
+import { newTabQualifier } from '../lib/links.mjs';
 import EventLeaf from './EventLeaf.astro';
 
 const meeting = headlineMeeting(upcoming(), todayIn(), clockNow());
@@ -69,16 +75,30 @@ const zone = meeting ? zoneWord(meeting) : '';
     data-lane="measure"
     data-date={meeting.date}
     data-venue-key={meeting.venueName ?? undefined}
-    data-cta-block="dates-page"
+    data-cta-block="dates-page venue-map"
   >
     {/* The band's label: the hero card's own title words (`Next meeting`), in the kicker register
         (R4, chrome) restated on the dark ground by `.tonal-band .kicker`. No `data-kicker` — that
         handle is the masthead's (check:naming admits exactly one, above the h1), and this is a label
         inside a block, not an eyebrow. */}
-    <p class="kicker">Next meeting</p>
+    {/* Round 18 §5: the module's ONE optional slot — the card's title. `/`'s hero names its role from the
+        feed's clock (`Today's meeting` on the meeting's own day, MS77, S193, D588); `/chat` and `/join`
+        pass nothing and take the default. A slot and not a prop because the goal forbids new props, and
+        because the title is the surface's own content, not the module's decision. One line either way, so
+        the slot cannot move the card's height between routes (acceptance 9's 8px budget). */}
+    <p class="kicker"><slot>Next meeting</slot></p>
     {/* The stamp and the facts, one drawing each: the leaf is the date as a block (D511), the facts div
         is what the stamp does not carry — the hour range, the room's name, the street. The wide date
-        rides the `<time>` as its sr-only half, so the date is painted once and spoken once (D327). */}
+        rides the `<time>` as its sr-only half, so the date is painted once and spoken once (D327).
+        Round 18 §5: `data-copy` / `data-event-copy` are the grammar handles the row's `<dl>` carried —
+        `check:section-scope` R3 reads the rail-before-copy order off them (D173), and
+        `design/schedule-geometry.mjs` measures the copy lane through `data-copy`. The facts COLUMN is the
+        copy lane now — the rail is a SIBLING before it, not a child inside it, so R3's order (rail.open <
+        copy.open) holds on the built page @measured 2026-12-13 (the leaf-inside-the-lane shape read copy
+        before rail and check:section-scope R3 failed `/`); the venue name and the address are its direct
+        children, inlined rather than wrapped, so no second box opens at the address's x (the frozen
+        lanes.json names `card-address` for `/dates` alone — `/`'s unified card inlines it, the task-2
+        checkpoint's own reading of §5). */}
     <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:gap-6">
       <EventLeaf date={meeting.date} />
       {/* Round 17 (critic 2026-12-12, work order b): `flex-1` so the facts lane FILLS the band's copy
@@ -86,11 +106,19 @@ const zone = meeting ? zoneWord(meeting) : '';
           373px (the address's max-content) while the EventCard hero card's copy zone and the EventRow
           facts lane both read 379px at the same 563px band - three surfaces drawing one object, two
           widths. With it: 379 on all three, the one construction the acceptance asks for. */}
-      <div class="min-w-0 flex-1">
-        <p class="text-lede leading-prose font-body tabular-nums lining-nums">
+      <div class="min-w-0 flex-1" data-copy data-event-copy>
+        {/* The hour sentence wears the row's own register — `text-label text-ink-3`, byte-for-byte
+            `EventRow.astro`'s span (MS49's parity rule: the card and the row print the same date from the
+            same feed read, so the hour sentence is one drawing, not two) — and on the band's ink ground the
+            `.tonal-band .text-ink-3` re-scope paints it band-text. Round 18 §5 made this band the hero card,
+            and check:card-size R1 measured the `text-lede` hour at 18 characters a line in the 228px copy
+            zone at the 320 floor (the wrapped-line floor is 20) @measured 2026-12-13 by the gate on the built
+            page; the label register holds the sentence on one line at every width, and the leaf's numeral
+            (30.4px @320) stays the card's largest element, which is the row grammar's own rule. */}
+        <p class="leading-prose font-body tabular-nums lining-nums">
           <time datetime={meeting.date}>
             <span class="sr-only">{formatDate(meeting.date, 'wide')} at </span>
-            <span>{timeSpan(meeting)}{zone}</span>
+            <span class="text-label text-ink-3">{timeSpan(meeting)}{zone}</span>
           </time>
         </p>
         {/* The venue: the NAME, the fact the card's copy lane leads with (MS49 ask 7), then the ADDRESS
@@ -99,7 +127,9 @@ const zone = meeting ? zoneWord(meeting) : '';
             `design/schedule-geometry.mjs` read (D173). */}
         {meeting.venueName && (
           <p class="mt-2 text-label font-semibold" data-venue-name={meeting.venueName}>
-            {meeting.venueName}
+            {meeting.geo ? (
+              <a href={mapHref(meeting.geo)} target="_blank" rel="noopener noreferrer" data-cta="venue-map" data-venue-geo={`${meeting.geo.lat},${meeting.geo.lon}`} class="min-h-8 inline-flex items-center gap-1 text-label font-semibold underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true" fill-rule="evenodd"><path d="m11.54 22.351l.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041q.091-.053.255-.153c.217-.133.524-.33.89-.589a19.6 19.6 0 0 0 2.682-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.019 6.837 3.963 8.827a19.6 19.6 0 0 0 2.682 2.282a17 17 0 0 0 1.145.742M12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>{meeting.venueName}<span class="sr-only"> venue location on a map{newTabQualifier('map', 'map')}</span></a>
+            ) : meeting.venueName}
           </p>
         )}
         {meeting.venueAddress && (

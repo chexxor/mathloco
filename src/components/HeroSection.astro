@@ -1,6 +1,23 @@
 ---
 import PhotoSlot from './PhotoSlot.astro';
-import EventCard from './EventCard.astro';
+// Round 18 §5 (critique 2026-12-13, operator-forwarded): the hero's meeting card IS the one `<Meeting>`
+// `/join` and `/chat` render. "One `<Meeting>` must render one way" — the hero's bespoke `EventCard`
+// drawing (a two-line explainer, a filled button, an address in its own wrapped box) was the third
+// construction the letter named, and the frozen lanes.json names `card-address` for `/dates` alone, so the
+// hero's card inlines its venue block the way the band does. `EventCard.astro` had this file as its only
+// caller; it STAYS in the tree, dead — three tracked records cite its path (MILESTONES.md,
+// DECISIONS.index.md, docs/component-composition-score-2026-12-13.md) and `check:design` resolves every path
+// a tracked doc cites, so deleting it would fail the gate against records this round may not rewrite; the
+// deletion is parked with that trigger. The exits sentence and the ask row move BELOW the band, inside
+// the same `data-cta-block`, so every handle they carry (`data-exit-line`, `data-ask`, `data-event-stack`,
+// the resolver's bytes) ships unchanged — the card's height is the band's, and the parity acceptance (item 9)
+// holds by construction, not by coincidence.
+import Meeting from './Meeting.astro';
+// MS78 (S194, D589) / MS79 (S195, D590): the exits' platform marks and the sprite claim that follows them.
+// The hero owns the exits now, so the hero claims the sprite (`spriteFor` returns the platforms this render
+// has not shipped a glyph for yet, D297).
+import PlatformMarks from './PlatformMarks.astro';
+import { markId, spriteFor, markPlatforms } from '../lib/platform-marks.mjs';
 import config from '../config.json';
 import { content, value, upcoming } from '../lib/content.ts'; // timeSpan came out with the hero card's own drawing (MS49, S128): EventCard.astro renders the hour sentence, and an import nothing reads is a claim this file no longer makes. formatDate came out with round 9 §9 A1 (D616): the control no longer carries a date, so nothing here formats one.
 import { todayIn, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
@@ -192,6 +209,9 @@ const heroExits: Array<{ href: string; label: string; srOnly?: string; cta?: str
 // card's links sit inside the hero's `join-page + dates-page` block and the gate reports a block declared
 // for a destination the card never points at.
 const heroCardBlock = [...heroExits.map((e) => e.cta), nextMeeting?.geo ? 'venue-map' : null].filter(Boolean).join(' ') || undefined;
+// MS79 (S195, D590): the sprite carries only the glyphs the exits actually paint. Moved here with the exits
+// themselves when the hero stopped handing them to `EventCard.astro` (round 18 §5).
+const heroSprite = spriteFor(Astro.locals, markPlatforms(heroExits));
 /* MS76 (round 6, F12; ruling S186, decision D581): the shout is now the only way in to this date's page - the
    card's quiet calendar exit is gone (cardExits above) - so the block has to say in words where the shout leads.
    `check:cta-context`'s block-names-no-destination rule (S090, D467) failed the artifact the moment the exit
@@ -217,6 +237,12 @@ const heroPrimaryLabel = signUpFor?.perDate ? 'Sign up for this meeting' : 'Join
 const heroPrimary = signUpFor?.perDate
   ? { href: signUpFor.href, cta: signUpFor.cta, label: heroPrimaryLabel, destination: 'the club calendar', external: true, srOnly: newTabQualifier(heroPrimaryLabel, 'the club calendar') }
   : { href: '/join', cta: 'join-page', label: heroPrimaryLabel, destination: null, external: false, srOnly: null };
+// Round-11 §5 D4 (critique 2026-12-10, operator-routed): RSVP AUTHORITY on the hero. When the ask points at
+// the date's own page, the platform exits demote to a plain sentence and the ask stays THE rsvp; when the ask
+// is the "Join the club" fallback, the group doors stay the ways in. The same rule EventCard's `demoteExits`
+// read, off the same `heroPrimary` object — moved here with the exits when round 18 §5 moved them out of the
+// card and onto the page below the band.
+const heroDemoteExits = heroExits.length > 0 && heroPrimary.cta !== 'join-page';
 /* MS50 (S130, D514, docs/adr/0012-request-time-date-window.md): the state the window can be IN, and the one
    this page used to paint nothing for.
    Before MS50 the hero painted `{nextMeeting && …}`, so a calendar with nothing ahead of today rendered an empty
@@ -439,22 +465,49 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           construction. */}
       {nextMeeting && (
                 <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-(--layout-measure)">
-          {/* MS78 (S194, D589): the card carries its own ask. `ask.primary` is the SAME object the block above
-              declares a context for (`heroPrimary`), so the shout the page makes and the shout the card holds are
-              one object, not two copies that can drift (D264); `ask.pointer.count` is `heroStackCount()`, never a
-              typed digit, which is what `check:schedule-window` re-derives from the built hero. Both controls now
-              live inside the card, so the standalone control row below the card is gone (see the note where it
-              used to sit). */}
-          {/* MS81 (A2, round-7 read): the card's name leads, in the band above the date column. Before
-              MS81 the hero painted "Dec 9", then its hour, then "Next meeting", so on a phone - where the card is
-              `flex flex-col` and DOM order IS visual order - the visitor met the date before they knew what the
-              card was @measured 2026-12-08 by reading `.design/rendered/index.html`. The detector for
-              this order is `check:card-parity`'s `card-title-after-date` rule. The `titleFirst` prop went with
-              the 2026-12-10 row-grammar move (operator: "the date card on the home page should look like the
-              cards on the /dates page"): the card now draws the row's grammar by default - kicker role band,
-              `text-display-2` stamp, When/Where `<dl>` - so there is no second order to choose between, and
-              a prop with one caller's worth of meaning is not a decision. */}
-          <EventCard item={nextMeeting} title={heroWord ? `Today's meeting` : 'Next meeting'} exits={heroExits} ask={{ primary: heroPrimary, pointer: stackCount > 0 ? { count: stackCount } : null }} band />
+          {/* Round 18 §5 (critique 2026-12-13, operator-forwarded): the card IS the one `<Meeting>`. The
+              title rides the module's ONE optional slot (`heroWord` is the feed's clock reading — MS77,
+              S193, D588: "Today's meeting" on the meeting's own day). MS81 (A2, round-7 read) still holds:
+              the name leads, before the date it labels. The band's height is the band's — the exits sentence
+              and the ask row below are the page's, inside the same `data-cta-block`, and every handle they
+              carry ships unchanged (D173). */}
+          {heroSprite.length > 0 && <PlatformMarks platforms={heroSprite} />}
+          <Meeting>{heroWord ? `Today's meeting` : 'Next meeting'}</Meeting>
+          {/* MS78 (S194, D589) + Round-11 §5 D4 (critique 2026-12-10, operator-routed): the exits, below the
+              band. The hero's platform exits demote to a plain sentence whenever the ask points at the date's
+              own page (`heroDemoteExits`), and the ask stays THE rsvp; the sentence is copy the index owns
+              (intent I68) and the anchors keep every byte `check:rsvp-page` judges them on — same markup
+              `EventCard.astro` painted, moved with the exits when round 18 §5 moved them out of the card. */}
+          {heroDemoteExits && (
+            <p data-exit-line class="mt-4 text-body leading-prose text-ink-2 font-body">
+              The date is also announced on{' '}
+              {heroExits.map((e, i) => (
+                <>
+                  {i > 0 && <>{i === heroExits.length - 1 ? ' and ' : ', '}</>}
+                  <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={nextMeeting.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
+                </>
+              ))}
+              , where you can follow the club's dates.
+            </p>
+          )}
+          {/* MS78 (S194, D589): the ask row — the page's one primary control and the "N more dates" pointer,
+              below the band and inside the block that declares them. `heroPrimary` is the SAME object the
+              block above declares a context for (D264); the count is `heroStackCount()`, never a typed digit
+              (`check:schedule-window` re-derives it). MS52 (S132, D516): the stack IS the pointer — one
+              anchor carries the plates and the count (the comment where the pointer's drawing is explained
+              below still governs it). */}
+          <div data-ask class="mt-4 flex flex-wrap items-center gap-3">
+            <a href={heroPrimary.href} target={heroPrimary.external ? '_blank' : undefined} rel={heroPrimary.external ? 'noopener noreferrer' : undefined} data-cta={heroPrimary.cta} data-control="primary" class="flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">{heroPrimary.label}{heroPrimary.srOnly && <span class="sr-only">{heroPrimary.srOnly}</span>}</a>
+            {stackCount > 0 && (
+              <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink tabular-nums lining-nums hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">
+                <span class="event-stack__deck" aria-hidden="true">
+                  <span class="event-stack__plate"></span>
+                  {Math.min(stackCount, 2) >= 2 && <span class="event-stack__plate event-stack__plate-2"></span>}
+                </span>
+                {stackCount} more {stackCount === 1 ? 'date' : 'dates'}<span class="sr-only"> — see the dates</span> <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
           {/* MS52 (S132, D516): the stack IS the pointer. Before this round the pile was three things: two
               keylined plates plus a button beside them — a decoration under a control, and the operator's
               MS49 ask 2 was exactly that ("there are two button links right next to each other on the root

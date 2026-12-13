@@ -522,9 +522,10 @@
       "owner": "/dates",
       "status": "shipped",
       "needles": [
-        "each one links to the page the club posts its sign-up on"
+        "each date links to its own page on the club calendar"
       ],
-      "ruling": "D523"
+      "ruling": "D523",
+      "note": "Round 18 (letter 2026-12-12, /dates manifest): the sentence was revised — 'Each one' had no antecedent on the page, and it read as pointing at Meetup or Facebook when the rows link to each date's own calendar page (a Mobilizon event URL @measured 2026-12-13). The idea is unchanged (D523); the needle follows the new wording."
     },
     {
       "id": "I22",
@@ -629,7 +630,7 @@
         "the dates page lists each date and whatever the club has posted for it"
       ],
       "ruling": "D530",
-      "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule)."
+      "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule). Round 18 (letter 2026-12-12, /join manifest) deleted the sentence as one of the three 'see the dates' affordances and a description of a page that links neither; the deletion collides with S033's visibility rule (the clause is the row's only visible platform name) and is NOT shipped this round — the clause stays verbatim pending the operator's ruling, and this row stays `shipped` with it (S141: the record and the sentence move together)."
     },
     {
       "id": "I32",

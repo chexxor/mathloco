@@ -806,6 +806,21 @@ export const joinChannels = (urls = {}) => {
       // deleted rather than the state, and why D273's objection above stays true. The surviving two-item list gets
       // its conjunction ("or the chat") - a copy edit the letter did not ask for, recorded as such in the reply
       // doc so the next session knows the sentence is not the letter's words verbatim.
+      // Round 18 (letter 2026-12-12, operator-forwarded; `/join` manifest) deleted this clause — it was one of
+      // the three "see the dates" affordances on the page, and the letter's reason is factual: the sentence
+      // describes `/dates` as linking to "a Meetup page or the chat", but the rows on `/dates` link to each
+      // date's own calendar page (a Mobilizon event URL @measured 2026-12-13 off the rendered page) — it
+      // describes a page that links to neither.
+      // The deletion is NOT shipped this round, and this is the record of why: the clause is the only visible
+      // place the rsvp row names its platform, and S033's visibility rule (`check:join` 1b, 2026-11-14 audit:
+      // the row shipped with `data-join-platform="Meetup"` and the words "See the dates" beside it) fails a row
+      // whose text never says which platform delivers it. The letter sanctions the deletion (§7's one copy
+      // exception) and S033 is a standing operator-routed gate; the two cannot both hold, and the round's
+      // acceptance requires `npm run verify` green. The clause is restored verbatim — existing copy, not new —
+      // and the item goes to the operator with the options and a recommendation in the session report: (a) keep
+      // it restored until a truthful platform-naming clause is authored, (b) keep the deletion and amend S033's
+      // rule under the operator's ruling, (c) author a replacement clause (new copy — the operator's letter).
+      // Index row I31 stays `shipped` while the clause ships (S141: the record and the sentence move together).
       gives: 'The dates page lists each date and whatever the club has posted for it: a Meetup page or the chat.',
     },
     {

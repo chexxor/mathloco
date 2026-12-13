@@ -127,8 +127,7 @@
         button above" in the pending state still names a button that exists. `node design/review-round-7-census.mjs`
         row C10 is the instrument that re-counts it, and it reads 0 buttons in the card today. -->
     <div
-      class="inset-shadow-rule rounded-control px-4 py-3 min-h-20 flex flex-col justify-center gap-1"
-      role="status"
+      class="min-h-20 flex flex-col justify-center gap-1"
       aria-live="polite"
     >
       <p class="text-body leading-prose text-ink-2 font-body">
@@ -140,10 +139,13 @@
             here**: the operator deleted "The channel is the live thing." on 2026-11-19 (**S079**, **D453**) — it was
             one of the four sentences `npm run check:copy-contract --print-hollow` held on the worklist, and the
             author ruled all four go. Census row C1b flipped to `want: absent` for exactly that deletion; row C2 keeps
-            the sentence below it byte for byte. The box keeps its notice grammar and its live
-            region because DESIGN.md's "A painted notice is announced" and MS35's `check:notice-announcement` read
-            that role, and `check:render` styles the box from it: quiet here means no heading and no ring of
-            emphasis beyond the one boundary, not an unannounced state. The sentence that says how the section is
+            the sentence below it byte for byte. Round 18 (letter 2026-12-12, `/chat` manifest, "fourth
+            round"): the box's KEYLINE is gone — a keylined box reads as an error, not an empty state, and an
+            empty state owes the reader an explanation, not a boundary. The live region stays (`aria-live`), so
+            the state is still announced — DESIGN.md's "A painted notice is announced" in spirit; `role="status"`
+            goes with the ring, because `check:render` styles every role=status block as a notice and demands
+            its 1px inset ring (D102), and an empty state is not a notice. The failed state below keeps its
+            alert grammar unchanged. The sentence that says how the section is
             made is the round's Keep row, kept byte for byte. -->
         No summary this week. Our bot writes this section from recent channel
         activity, after the noise settles.

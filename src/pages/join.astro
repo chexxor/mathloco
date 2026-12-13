@@ -302,7 +302,11 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           @measured 2026-12-09 by `node design/grill/dist-measure.mjs dist/client /join design/grill/render-measure.js`
           at 768/850/950/1024. Below `lg` the cards stack full-width, where the control is one line at every
           width the render gate measures (640 and below ship 48px in the default matrix). */}
-      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3 items-stretch">
+      {/* Round 18 (letter 2026-12-12, `/join` manifest): `items-stretch` -> `items-start` — the equalised card
+          heights left the shorter cards ~100px of dead space under their last line (measured 2026-12-13: all
+          three cards 441px tall at 1920 — the tallest card's natural height, the other two stretched to it).
+          Each card now carries its own content height; the gutters and the keyline are unchanged. */}
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3 items-start">
         {kinds.map((kind) => {
           const rows = channels.filter((c) => c.kind === kind);
           const id = `join-${kind}`;
@@ -327,6 +331,25 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
                    commit. The clause loses its `mt-2`: the card's `gap-3` is the spacing now, one rhythm
                    for every gap in the card instead of a wrapper's 8px inside a 12px row. */
                 <>
+                  {/* Round 18 (letter 2026-12-12, `/join` manifest): one visual change to this control. One
+                      row, one affordance weight: the lead card's FILLED button is gone — all three cards paint the
+                      keyline control; the `data-control` declaration stays, because D139 reserves it for the
+                      page's one primary and `check:card-size` R5 measures the element carrying it, and the
+                      letter's item is the weight, not the role.
+                      The letter's second item — the off-site doors' missing arrow — is NOT shipped, and this is
+                      the record of why (Rule 0's grammar: a number the page grows but no lane names is a message,
+                      not an edit). Measured @2026-12-13 on the produced build by `node scripts/check-lanes.mjs`:
+                      the arrow span (Round 10 §1a's grammar — a space and an aria-hidden span, the element
+                      CallToAction paints) gives the door anchor two rendered element children, so the §1 container
+                      predicate counts the anchor itself, and its box — `flex w-full` inside the card's `p-6` —
+                      opens at the card's content edge, 798 and 1194 @1920. No lane names either number, the gate
+                      fails `unnamed-lane 798 / 1194`, and Rule 0 closes the request path ("This round there is no
+                      such request"), so the letter's own exit — "name this object or remove it" — leaves removal.
+                      The same span breaks `check:join`'s D273 byte comparison: the arrow's text rides the anchor's
+                      textContent, so the painted label gains " →" against the resolver's label. The item goes to
+                      the operator with three options — leave the arrow off (shipped state), a `::after` arrow
+                      (gates green, but not aria-hidden and not the CallToAction element), or the span plus an
+                      operator lanes.json amendment in a later round — ranked in the session report. */}
                   <a
                     href={c.href}
                     data-cta={c.cta}
@@ -336,11 +359,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
                     data-control={c === lead ? 'primary' : 'secondary'}
                     data-join-kind={c.kind}
                     data-join-platform={c.platform}
-                    class={
-                      c === lead
-                        ? 'flex w-full items-center justify-center px-8 py-4 rounded-control text-label font-semibold text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
-                        : 'flex w-full items-center justify-center px-8 py-4 rounded-control text-label font-semibold text-ink bg-paper inset-shadow-rule hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition'
-                    }
+                    class="flex w-full items-center justify-center px-8 py-4 rounded-control text-label font-semibold text-ink bg-paper inset-shadow-rule hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
                   >
                     {c.label}{c.srOnly && <span class="sr-only">{c.srOnly}</span>}
                   </a>

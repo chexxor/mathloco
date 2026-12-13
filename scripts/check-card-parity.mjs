@@ -58,18 +58,31 @@ const args = process.argv.slice(2);
 const SELFTEST = args.includes('--selftest');
 const DIST = resolve(args.includes('--dist') ? args[args.indexOf('--dist') + 1] : 'dist/client');
 
-// A "date surface" is an element that carries one of the two handles the surfaces put on their own wrapper:
-// `data-event-card` (the hero) or `data-surface="row"` (a /dates list item). The component inside is shared;
-// the wrapper is the surface's own. MS56 (S134, D518) put `data-event-card` on the row's `<li>` too, so the
-// kind is read from `data-surface`, not from which handle the regex happened to match first - a greedy
-// `[^>]*` finds the last one in the tag, and labelling every row a "card" would quietly retire the row half
-// of this gate's comparison (D173: the handle is the contract, so the contract is read off the attribute).
-const SURFACE = /<(div|li)\b[^>]*(data-event-card|data-surface="row")[^>]*>/g;
+// A "date surface" is an element that carries one of the handles the surfaces put on their own wrapper:
+// `data-event-card` (the hero), `data-surface="row"` (a /dates list item), or `data-surface="meeting"`
+// (the one `<Meeting>` band round 18 §5 unified — `/chat` and `/join` carry it, and `/`'s hero carries it
+// INSIDE its own `data-event-card` wrapper, so the hero reads once as a card and its band reads once as a
+// card with the same facts; the comparison is the point, and a duplicate that agrees is a census row, not
+// a finding). The component inside is shared; the wrapper is the surface's own. MS56 (S134, D518) put
+// `data-event-card` on the row's `<li>` too, so the kind is read from `data-surface`, not from which
+// handle the regex happened to match first - a greedy `[^>]*` finds the last one in the tag, and labelling
+// every row a "card" would quietly retire the row half of this gate's comparison (D173: the handle is the
+// contract, so the contract is read off the attribute).
+const SURFACE = /<(div|li)\b[^>]*(data-event-card|data-surface="row"|data-surface="meeting")[^>]*>/g;
 const TIME = /<time datetime="(\d{4}-\d{2}-\d{2})">([\s\S]*?)<\/time>/;
-const HOUR = /<span class="text-label text-ink-3">([^<]*)<\/span>/;
 const HEAD = /<h2[^>]*>([\s\S]*?)<\/h2>/;
+// The card's title since round 18 §5's unification is the band's kicker paragraph, not an h2; the row
+// keeps no h2, so the fallback reads the card and leaves the row's head null exactly as before.
+const KICKER = /<p class="kicker">([\s\S]*?)<\/p>/;
 const LEAF_WEEK = /<div[^>]*data-event-rail[^>]*>[\s\S]*?<p class="text-label text-ink-3">([A-Za-z]+)<\/p>/;
-const PROSE = /<div data-copy-prose[^>]*>([\s\S]*?)<\/div>/;
+// Two prose zones, in the order the record reads them: the row's flat `data-copy-prose` div (the non-greedy
+// `</div>` match reads it because the wrapper holds no nested div), else the card's copy lane — the
+// `[data-copy]` element since round 18 §5 made the band the card, read as its SUBTREE (the lane holds the
+// rail and the facts column as nested divs, so the flat match cannot read it; subtree() counts depth).
+// `data-copy(?!-)`: a word boundary alone also matches `data-copy-prose`, and the row's lane is a `dl`,
+// never reached here (the row always carries the prose div).
+const PROSE = /<div[^>]*\bdata-copy-prose\b[^>]*>/;
+const COPY_LANE = /<div[^>]*\bdata-copy(?!-)[^>]*>/;
 const VENUE_NAME = /\bdata-venue-name="([^"]*)"/;
 const VENUE_ADDRESS = /\bdata-venue-address="([^"]*)"/;
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -90,11 +103,23 @@ function readSurface(html, tag) {
     ?? TIME.exec(body)?.[1] ?? null;
   const key = /\bdata-venue-key="([^"]*)"/.exec(tag)?.[1] ?? null;
   const name = VENUE_NAME.exec(body)?.[1] ?? null;
-  const prose = plain(PROSE.exec(body)?.[1] ?? '');
+  const proseTag = PROSE.exec(body) ?? COPY_LANE.exec(body);
+  const prose = plain(proseTag ? subtree(body, proseTag.index) : '');
+  // The hour is the <time> element's visible sentence: its sr-only half stripped, and the LAST span read.
+  // The row's relative word ("Today, ") is a span before the hour when the date is today, and the old
+  // first-`text-label text-ink-3`-span reader took the WORD as the hour on the meeting's own day, on both
+  // surfaces; the sentence itself is the fact MS49 compares, and it is byte-for-byte the row's span since
+  // round 18 §5 put the band's hour in the row's register.
+  const timeInner = TIME.exec(body)?.[2] ?? '';
+  const spans = [...timeInner.replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '')
+    .matchAll(/<span[^>]*>([^<]*)<\/span>/g)];
+  const hour = spans.length ? spans[spans.length - 1][1] : null;
+  const headMatch = HEAD.exec(body) ?? KICKER.exec(body);
+  const titleAt = [body.search(/<h2\b/), body.search(/<p class="kicker"/)].filter((i) => i >= 0).sort((a, b) => a - b)[0] ?? -1;
   return {
     date,
-    hour: HOUR.exec(body)?.[1] ?? null,
-    head: plain(HEAD.exec(body)?.[1] ?? ''),
+    hour,
+    head: plain(headMatch?.[1] ?? ''),
     leaf: LEAF_WEEK.exec(body)?.[1] ?? null,
     // The name the card prints is the name its own handle carries; a wrapper key with no inner handle still
     // counts, so a surface that lost the component still reports the room it claims.
@@ -105,9 +130,11 @@ function readSurface(html, tag) {
     prose,
     map: /data-cta="venue-map"/.test(body),
     // Where the card's own name sits relative to the hour line it labels. Both indexes are inside the card's
-    // own subtree, so a heading on the page above the card cannot satisfy the rule (MS81, A2).
-    titleAt: body.search(/<h2\b/),
-    headAt: body.indexOf('<div data-head'),
+    // own subtree, so a heading on the page above the card cannot satisfy the rule (MS81, A2). The hour
+    // line is the <time> element itself: the card has no `data-head` wrapper since the unification, and the
+    // row is not judged here (its order is check:row-geometry's rule).
+    titleAt,
+    headAt: body.indexOf('<time'),
     exits: [...body.matchAll(/\bdata-rsvp-platform="([^"]*)"/g)].map((m) => m[1]).sort(),
   };
 }
@@ -251,24 +278,32 @@ const shipped = shippedFile ? readFileSync(shippedFile, 'utf8') : '';
 // exactly what `12:00 pm – 1:00 pm Central` did on a render whose hero was 9 Dec @measured 2026-12-06.
 const heroAt = shipped.match(/<div[^>]*data-surface="next-meeting"[^>]*>/)?.index ?? 0;
 const heroSub = shipped.slice(heroAt);
-const HERO_HOUR = /<span class="text-label text-ink-3">([^<]*)<\/span>/.exec(heroSub)?.[0] ?? '';
+/* Round 18 §5: the hero card IS the band, and the band's hour rides `<time>` with a bare-visible-span
+   shape, so the literal the hour planting edits is the time element itself, read off the artifact. The
+   planting swaps the hour inside it (the last span — the relative word, when the date is today, is a span
+   before the hour sentence). */
+const HERO_TIME_LIT = /<time[^>]*>[\s\S]*?<\/time>/.exec(heroSub)?.[0] ?? '';
+const swapLastSpan = (html, text) => {
+  const parts = [...html.matchAll(/<span[^>]*>[^<]*<\/span>/g)];
+  if (!parts.length) throw Error('the time element carries no span to plant (D265)');
+  const last = parts[parts.length - 1][0];
+  return html.replace(last, last.replace(/>([^<]*)</, `>${text}<`));
+};
 /* MS78 (S194, D589) put the map pin inside the venue-name line, so the line is no longer `>text</p>`: the whole
-   element is the unit the plantings replace, and the class string is whatever EventCard.astro writes today. Both
+   element is the unit the plantings replace, and the class string is whatever the card writes today. Both
    are read off the artifact rather than typed, so a markup change shows up as "the literal is not in the page"
    instead of a planting that edits nothing (D265). */
 const VENUE_NAME_LIT = /<p\b[^>]*data-venue-name="[^"]*"[^>]*>[\s\S]*?<\/p>/.exec(heroSub)?.[0] ?? '';
 const VENUE_ADDRESS_ATTR = /data-venue-address="[^"]*"/.exec(heroSub)?.[0] ?? '';
 const HERO_WEEKDAY_LIT = /<div[^>]*data-event-rail[^>]*>.*?<p class="text-label text-ink-3">([A-Za-z]{1,3})<\/p>/.exec(heroSub)?.[0] ?? '';
 const HERO_DATE = /data-surface="next-meeting"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/.exec(shipped)?.[1] ?? '';
-/* MS77's meeting day exposed the hole in the attribute-derived literal: `data-row-label` keeps "Today's
-   meeting" unescaped while Astro writes the TEXT as "Today&#39;s meeting", so `>${HERO_LABEL}</h2>` matched
-   nothing on the meeting's own day and the D265 guard fired on a literal that was never wrong - it was
-   reconstructed from the wrong half. The literal is now the painted element itself, still read off the
-   artifact, so a markup change still shows up as "the literal is not in the page" (D265). */
-const HERO_HEADING_LIT = /<h2[^>]*data-row-label="[^"]*"[^>]*>[^<]*<\/h2>/.exec(heroSub)?.[0] ?? '';
-for (const [name, lit] of [['the hour sentence', HERO_HOUR], ['the venue-name line', VENUE_NAME_LIT], ['the venue-address handle', VENUE_ADDRESS_ATTR], ['the leaf weekday line', HERO_WEEKDAY_LIT], ['the card date handle', ` data-date="${HERO_DATE}"`], ['the card heading', HERO_HEADING_LIT]]) {
+/* Round 18 §5: the card's title is the band's kicker paragraph, not an h2 with a data-row-label handle —
+   the slot's content rides `<p class="kicker"><slot>`. The literal is the painted element itself, still
+   read off the artifact (D265). */
+const HERO_HEADING_LIT = /<p class="kicker">[^<]*<\/p>/.exec(heroSub)?.[0] ?? '';
+for (const [name, lit] of [['the hour sentence', HERO_TIME_LIT], ['the venue-name line', VENUE_NAME_LIT], ['the venue-address handle', VENUE_ADDRESS_ATTR], ['the leaf weekday line', HERO_WEEKDAY_LIT], ['the card date handle', ` data-date="${HERO_DATE}"`], ['the card heading', HERO_HEADING_LIT]]) {
   if (!lit || !shipped.includes(lit)) {
-    console.error(`check:card-parity:selftest: ${name} this selftest edits is not in dist/client/index.html - re-read EventCard.astro rather than trusting this literal (D265: a silent planting is a rule that stopped being tested).`);
+    console.error(`check:card-parity:selftest: ${name} this selftest edits is not in dist/client/index.html - re-read Meeting.astro rather than trusting this literal (D265: a silent planting is a rule that stopped being tested).`);
     process.exit(1);
   }
 }
@@ -299,7 +334,8 @@ function plant(name, mutator, target = 'index.html') {
 const CASES = [
   ['control-shipped-artifact', null],
   // The hero says a different hour than the row for the same date: the exact way a visitor gets two facts.
-  ['fact-disagrees', (h) => inHero(h, (s) => s.replace(HERO_HOUR, '<span class="text-label text-ink-3">2:00 pm \u2013 3:00 pm Central</span>'))],
+  // The hour literal is the <time> element (round 18 §5's card shape); the planting swaps the hour inside it.
+  ['fact-disagrees', (h) => inHero(h, (s) => s.replace(HERO_TIME_LIT, swapLastSpan(HERO_TIME_LIT, '2:00 pm \u2013 3:00 pm Central')))],
   // The hero names a venue the row does not - one of them invented it.
   ['fact-disagrees', (h) => inHero(h, (s) => s.replace(VENUE_NAME_LIT, '<p class="mt-2 text-label font-semibold text-ink" data-venue-name="Baker Street Cafe">Baker Street Cafe</p>'))],
   // The hero prints a different street for the same room.
@@ -310,7 +346,7 @@ const CASES = [
   // hero that moved to another date still has a planting to edit (D265) @measured 2026-12-06.
   ['leaf-weekday-wrong', (h) => inHero(h, (s) => s.replace(HERO_WEEKDAY_LIT, HERO_WEEKDAY_LIT.replace(/>([A-Za-z]{1,3})<\/p>$/, '>Sun</p>')))],
   // The date written as prose only, with no handle: the comparison cannot run, so the rule must say so.
-  ['card-date-unhandled', (h) => inHero(h, (s) => s.replace(` data-date="${HERO_DATE}"`, '').replace(`<time datetime="${HERO_DATE}">`, '<time>').replace(HERO_HEADING_LIT, HERO_HEADING_LIT.replace('</h2>', `: ${HERO_DATE}</h2>`)))],
+  ['card-date-unhandled', (h) => inHero(h, (s) => s.replace(` data-date="${HERO_DATE}"`, '').replace(`<time datetime="${HERO_DATE}">`, '<time>').replace(HERO_HEADING_LIT, HERO_HEADING_LIT.replace('</p>', `: ${HERO_DATE}</p>`)))],
   // An empty calendar state is not a parity surface: a card that prints no date must not fire.
   ['no-date-clean', (h) => inHero(h, () => '<div data-event-card class="max-w-measure"><p>Nothing scheduled yet.</p></div>')],
   // The same date printed twice on one page, with the same facts, is a duplicate the census reads - not a failure.
@@ -323,22 +359,16 @@ const CASES = [
   // A row is allowed to lead with its date: the same byte order that fails the card must stay clean on a row,
   // or this gate is `check:row-geometry`'s rule wearing another name (S015).
   ['row-date-first-clean', null, 'dates/index.html'],
-  // MS81 (A2) restored: the hero's name pushed back below its hour line, which is the order the round-7 read
-  // named as the defect. The band h2 is moved to the end of the copy lane's `<dl>`, class list aside (the copy
-  // zone is the row grammar's `<dl data-copy>` since the 2026-12-10 row-grammar move).
+  // MS81 (A2) restored, re-derived for round 18 §5's card: the title is the band's kicker paragraph and
+  // the hour line is the <time> element itself (the card has no `data-head` wrapper since the unification).
+  // The planting moves the title below the hour sentence - the order the round-7 read named as the defect.
   ['card-title-after-date', (h) => inHero(h, (s) => {
-    const m = /<h2\b[^>]*data-row-label="[^"]*"[^>]*>[\s\S]*?<\/h2>/.exec(s);
-    if (!m) throw Error('the hero card paints no h2 with a data-row-label handle - EventCardTitle.astro is not drawing it (D265)');
-    const h2 = m[0].replace(' lg:col-span-2', '');
-    const rest = s.replace(m[0], '');
-    // The rule reads the title against the `data-head` hour line, and since the 2026-12-10 row-grammar
-    // move `data-head` sits INSIDE the copy lane's `<dl>` - planting the h2 at the lane's opening tag
-    // leaves it before the hour line and the rule never fires @measured 2026-12-10. The planting moves
-    // the title to where the defect actually lives: after the hour sentence's own div.
-    const head = /<div data-head>[\s\S]*?<\/div>/.exec(rest);
-    if (!head) throw Error('the hero card has no data-head hour line to plant the title after (D265)');
-    const at = head.index + head[0].length;
-    return rest.slice(0, at) + h2 + rest.slice(at);
+    const k = /<p class="kicker">[^<]*<\/p>/.exec(s);
+    const t = /<time[^>]*>[\s\S]*?<\/time>/.exec(s);
+    if (!k || !t) throw Error('the hero card paints no kicker title or hour sentence - Meeting.astro is not drawing them (D265)');
+    const rest = s.replace(k[0], '');
+    const at = rest.indexOf(t[0]) + t[0].length;
+    return rest.slice(0, at) + k[0] + rest.slice(at);
   })],
 ];
 
@@ -360,9 +390,12 @@ for (const [expected, mutator, target = 'index.html'] of CASES) {
 
 // The mutation D471 demands: the rules must read the handles the artifact carries, not any word that
 // happens to appear. A wrapper key disagreeing with the card's own name handle fires; a key that agrees
-// stays clean; and a handle naming a room the prose never printed fires on its own.
-const cardHtml = '<div data-event-card><div data-copy><p><time datetime="2026-12-05"><span class="text-label text-ink-3">12:00 pm Central</span></time></p></div><div data-copy-prose><p class="mt-2 text-label font-semibold text-ink" data-venue-name="Angel Food Bakery">Angel Food Bakery</p></div></div>';
-const rowHtml = (key, printed) => `<li data-surface="row" data-date="2026-12-05"${key ? ` data-venue-key="${key}"` : ''}><div data-copy><p><time datetime="2026-12-05"><span class="text-label text-ink-3">12:00 pm Central</span></time></p></div><div data-copy-prose><p class="mt-2 text-label font-semibold text-ink" data-venue-name="Angel Food Bakery">${printed}</p></div></li>`;
+// stays clean; and a handle naming a room the prose never printed fires on its own. The card fixture is
+// round 18 §5's shape (the copy lane is a `[data-copy]` div, the hour a bare visible span); the row fixture
+// keeps the `data-copy-prose` div the row still ships.
+const cardHtml = '<div data-event-card data-venue-key="Angel Food Bakery"><div data-copy data-event-copy><p><time datetime="2026-12-05"><span class="sr-only">Friday, Dec 5 at </span><span class="text-label text-ink-3">12:00 pm Central</span></time></p><p class="mt-2 text-label font-semibold" data-venue-name="Angel Food Bakery">Angel Food Bakery</p></div></div>';
+const cardHtmlNoName = '<div data-event-card data-venue-key="Angel Food Bakery"><div data-copy data-event-copy><p><time datetime="2026-12-05"><span class="sr-only">Friday, Dec 5 at </span><span class="text-label text-ink-3">12:00 pm Central</span></time></p></div></div>';
+const rowHtml = (key, printed) => `<li data-surface="row" data-date="2026-12-05"${key ? ` data-venue-key="${key}"` : ''}><div data-copy><p><time datetime="2026-12-05"><span class="sr-only">Friday, Dec 5 at </span><span class="text-label text-ink-3">12:00 pm Central</span></time></p></div><div data-copy-prose><p class="mt-2 text-label font-semibold text-ink" data-venue-name="Angel Food Bakery">${printed}</p></div></li>`;
 const surfacesFrom = (html, kind) => {
   // The WHOLE opening tag, not the handle substring: `data-venue-key` lives on the wrapper, and a tag
   // string that is only the handle would make every fixture look handle-less (D173).
@@ -371,9 +404,10 @@ const surfacesFrom = (html, kind) => {
 };
 const disagreeingKey = parityFindings([surfacesFrom(cardHtml, 'card'), surfacesFrom(rowHtml('Baker Street Cafe', 'Angel Food Bakery'), 'row')]).fails.map((f) => f.rule);
 const unprintedHandle = parityFindings([surfacesFrom(rowHtml('Angel Food Bakery', 'Kowalski\u2019s Market'), 'row')]).fails.map((f) => f.rule);
+const unprintedCard = parityFindings([surfacesFrom(cardHtmlNoName, 'card')]).fails.map((f) => f.rule);
 const agreedKey = parityFindings([surfacesFrom(cardHtml, 'card'), surfacesFrom(rowHtml('Angel Food Bakery', 'Angel Food Bakery'), 'row')]).fails.map((f) => f.rule);
-const mutationOk = disagreeingKey.includes('venue-handle-disagrees') && unprintedHandle.includes('venue-handle-unprinted') && agreedKey.length === 0;
-console.log(`  ${mutationOk ? 'ok   ' : 'WRONG'} mutation: a wrapper key disagreeing with the card's own name handle fires (${disagreeingKey.join(',') || 'nothing'}); a handle naming a room the prose never prints fires (${unprintedHandle.join(',') || 'nothing'}); two handles that agree read clean (${agreedKey.join(',') || 'nothing'})`);
+const mutationOk = disagreeingKey.includes('venue-handle-disagrees') && unprintedHandle.includes('venue-handle-unprinted') && unprintedCard.includes('venue-handle-unprinted') && agreedKey.length === 0;
+console.log(`  ${mutationOk ? 'ok   ' : 'WRONG'} mutation: a wrapper key disagreeing with the card's own name handle fires (${disagreeingKey.join(',') || 'nothing'}); a handle naming a room the prose never prints fires, on the row's prose zone (${unprintedHandle.join(',') || 'nothing'}) and on the card's copy lane (${unprintedCard.join(',') || 'nothing'}); two handles that agree read clean (${agreedKey.join(',') || 'nothing'})`);
 if (!mutationOk) wrong++;
 
 rmSync(SCRATCH, { recursive: true, force: true });

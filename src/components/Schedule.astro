@@ -422,7 +422,11 @@ const lede = compact
     // need: the actionable sentences. The two format definitions moved to /join (§6), where the index already
     // prices them (intents I18/I19, D526's alsoOn) — see the deletion note above.
     [...(items.length > 0
-      ? ['Each one links to the page the club posts its sign-up on.', notifyLine, changeNote]
+      // Round 18 (letter 2026-12-12, `/dates` manifest): "Each one" had no antecedent on this page, and the
+      // sentence read as pointing at Meetup or Facebook when the rows link to each date's own calendar page
+      // (a Mobilizon event URL @measured 2026-12-13 off the rendered page). The revision names the antecedent
+      // and the destination; index row I21's needle follows in the same commit (S141).
+      ? ['Each date links to its own page on the club calendar, where you sign up.', notifyLine, changeNote]
       : [])]
       .filter((s) => s)
       .join(' ');
@@ -772,9 +776,11 @@ const lede = compact
           {/* Deleted on 2026-12-06 by the operator's letter (**S194**, **D589**): "remove from `/` the sentence
               'Dates and places go up on the club's Meetup group, and every date we list links to the page the
               club posts its sign-up on.'" Two facts in one sentence, and the second one is already said better by
-              the page that prints the dates - `/dates`'s own lede states "Each one links to the page the club
-              posts its sign-up on" and `check:claim-link` holds that claim to the rows it can prove (**S179**,
-              **D575**). MS44 (S119, R1) had moved this sentence here out of the threads band; the operator has now
+              the page that prints the dates - `/dates`'s own lede states that each date links to its own page
+              (revised 2026-12-13, round 18 `/dates` manifest: "Each date links to its own page on the club
+              calendar, where you sign up." — "Each one" had no antecedent on that page) and `check:claim-link`
+              holds that claim to the rows it can prove (**S179**, **D575**), its needle following the copy in the
+              same commit (**D413**). MS44 (S119, R1) had moved this sentence here out of the threads band; the operator has now
               removed it outright. Census row **H7** flips to `want: 'absent'` in the same commit, so the instrument
               that demanded the sentence now refuses its return, and `design/section-scope.json` carries the deletion
               in the threads band's `movedOut` record instead of a row the build no longer paints. The Meetup group

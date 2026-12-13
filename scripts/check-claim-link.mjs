@@ -58,7 +58,11 @@ const SCRATCH = resolve('.design/tmp-claim-link-selftest');
 /** The sentence the gate holds the page to. It is a needle, not a quotation of a component: the wording lives
  *  in `design/copy-index/intents.json` (intent I21) and the assertion at the bottom of the selftest fails if
  *  the two drift apart. */
-const CLAIM = 'each one links to the page the club posts its sign-up on';
+// Round 18 (letter 2026-12-12, `/dates` manifest): the sentence was revised — "Each one" had no antecedent on
+// the page, and it read as pointing at Meetup or Facebook when the rows link to each date's own calendar page
+// (a Mobilizon event URL @measured 2026-12-13). The needle follows the new wording in the same commit, as this
+// file's own rule demands (D413: an instrument follows the copy); intent I21's needle moves with it.
+const CLAIM = 'each date links to its own page on the club calendar';
 
 /** The person the club publishes, read from the slot that holds it - never from this file. An empty slot
  *  means no name exists to name, so every role-ask the artifact prints is unbacked. */
@@ -158,7 +162,7 @@ const verdict = (html, route, data) => {
   if (!rows.length) {
     fails.push({
       rule: 'claim-without-rows',
-      detail: `${route}: the page prints "Each one links to the page the club posts its sign-up on" and paints no [data-surface="row"] at all — the claim has no evidence on the page it sits on (MS76 F4)`,
+      detail: `${route}: the page prints "${CLAIM}" and paints no [data-surface="row"] at all — the claim has no evidence on the page it sits on (MS76 F4)`,
     });
     return fails;
   }
@@ -328,7 +332,7 @@ const CASES = [
     return out;
   }, '/dates'],
   // 5. the claim sentence is reworded and the gate's needle no longer matches.
-  ['claim-needle-stale', (h) => h.replace('Each one links to the page the club posts its sign-up on.', 'Every date has its own thing about it.'), '/dates'],
+  ['claim-needle-stale', (h) => h.replace('Each date links to its own page on the club calendar, where you sign up.', 'Every date has its own thing about it.'), '/dates'],
   // 6. the promise kept, the rows gone: a claim printed on a page with nothing to back it.
   ['claim-without-rows', (h) => {
     const ul = /<ul[^>]*data-row-list[\s\S]*?<\/ul>/.exec(h);
