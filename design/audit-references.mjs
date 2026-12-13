@@ -129,6 +129,7 @@ const PENDING = [
   [/^docs\/gate-artifact-nobody-wrote\.md$/, 'in-memory selftest fixture in scripts/check-plan.mjs (S206, D601): rule 14 plants a gate artifact that must NOT exist - a planted path that resolved would prove nothing. Same class as the check-probe-paths fixtures above (D496), and the reason this entry is named rather than generalised'],
   [/^src\/components\/Fixture[A-I]\.astro$/, 'in-memory selftest fixture in scripts/check-falsy-render.mjs (S216, D612): the nine plantings for the falsy-guard rules are virtual .astro documents the walker reads from memory, so no file is written; a fixture that resolved would prove nothing (same class as the D496 entries above)'],
   [/^src\/lib\/fake\.mjs$/, 'in-memory selftest fixture in scripts/check-falsy-render.mjs (S216, D612): the scoping planting - a `.length &&` in a .mjs file is a boolean expression, not a paint path, and the gate must stay silent on it; virtual, never written (same class as the D496 entries above)'],
+  [/^src\/components\/Ghost\.astro$/, 'in-memory selftest fixture in scripts/check-component-inventory.mjs (round-19): the inventory-missing-component planting invents a component the record has no row for; the file literal only fills the row\u2019s shape, the verdict is pure over (tracked, generated), and a planted path that resolved on disk would prove nothing (same class as the D496 entries above)'],
 ];
 const pending = (p) => PENDING.find(([re]) => re.test(p));
 
