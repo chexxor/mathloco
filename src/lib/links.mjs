@@ -276,6 +276,16 @@ export const CALL_TO_ACTION = {
   },
 };
 
+/** The label the club's join ask wears — its ONE home (**F-2**, the component-composition report of
+ *  2026-12-13). `/` paints it twice: the hero's primary control (HeroSection.astro, the zero-perDate
+ *  branch) and the schedule's secondary control (Schedule.astro), and before this both paints carried
+ *  their own copy of the literal, so a rebrand or an a11y reword was a two-file edit. Both read this
+ *  constant; the label is the control's ask word, not the page's name — `/join`'s <title> carries the
+ *  phrase as part of the page title (D309's one-name rule), which is a different sentence and stays its
+ *  own. The wording lives here for the same reason the rest of this file's does: a rule that lives in
+ *  components is a rule that drifts (S041). */
+export const JOIN_CLUB_LABEL = 'Join the club';
+
 /** The ids the registry defines, in one call, so a gate and a probe cannot keep their own lists (D264). */
 export const ctaIds = () => Object.keys(CALL_TO_ACTION);
 

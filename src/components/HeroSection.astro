@@ -11,7 +11,7 @@ import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // handoff carries a per-platform link set — so today this control falls back to the group's join page, and the
 // label below says what it is.
 import { EVENT_PAGES, signUpPaths, rowExits, cardExits } from '../lib/rsvp.mjs';
-import { newTabQualifier } from '../lib/links.mjs';
+import { newTabQualifier, JOIN_CLUB_LABEL } from '../lib/links.mjs';
 import CalendarAnswer from './CalendarAnswer.astro';
 
 // This column used to hold a stock crowd photograph (`src/assets/math-group-image.jpg`, 6000x4000,
@@ -213,7 +213,7 @@ const heroCardBlock = [...heroExits.map((e) => e.cta), nextMeeting?.geo ? 'venue
    owns the ask. The ask word survives the cut (`sign up` is in CALL_TO_ACTION['calendar-event'].asks,
    src/lib/links.mjs), and the sr-only name still carries the destination via newTabQualifier().
    Supersedes the dated-label wording of S194/D589's placement, recorded in D616. */
-const heroPrimaryLabel = signUpFor?.perDate ? 'Sign up for this meeting' : 'Join the club';
+const heroPrimaryLabel = signUpFor?.perDate ? 'Sign up for this meeting' : JOIN_CLUB_LABEL;
 const heroPrimary = signUpFor?.perDate
   ? { href: signUpFor.href, cta: signUpFor.cta, label: heroPrimaryLabel, destination: 'the club calendar', external: true, srOnly: newTabQualifier(heroPrimaryLabel, 'the club calendar') }
   : { href: '/join', cta: 'join-page', label: heroPrimaryLabel, destination: null, external: false, srOnly: null };
