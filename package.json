@@ -103,6 +103,8 @@
     "check:axis": "node scripts/check-axis.mjs",
     "check:fingerprint": "node scripts/check-fingerprint.mjs",
     "check:fingerprint:selftest": "node scripts/check-fingerprint.mjs --selftest",
+    "check:lanes": "node scripts/check-lanes.mjs",
+    "check:lanes:selftest": "node scripts/check-lanes.mjs --selftest",
     "check:fill": "node scripts/check-fill.mjs",
     "check:fill:selftest": "node scripts/check-fill.mjs --selftest",
     "check:measure-scope": "node scripts/check-measure-scope.mjs",

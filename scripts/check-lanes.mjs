@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // check-lanes.mjs — round 18 (2026-12-12): MEASURE CONTAINERS, NAME EVERY LANE.
 //
-//   node scripts/check-lanes.mjs              # measure: container counts + starts per route per width
-//   (assertions against design/lanes.json land in the same file when the gate is wired — round-18 task 3)
+//   node scripts/check-lanes.mjs              # measure: container counts + starts per route per width;
+//                                             # asserts against design/lanes.json once the operator's file exists
+//   node scripts/check-lanes.mjs --selftest   # plant each defect against the verdict, with clean controls
 //
 // WHY A NEW INSTRUMENT INSTEAD OF A NEW FILTER ON check:fingerprint. The round-17 gate measured
 // LEAVES — every block element that directly owns text — and `design/edges.json` ratified 17 starts
@@ -252,5 +253,52 @@ export const laneFindings = (reports, lanes) => {
   return fails;
 };
 
+const runSelftest = () => {
+  // The operator's file shape the verdict reads, and synthetic reports over it: the selftest needs no
+  // disk and no browser (the check:fingerprint pattern).
+  const LANES = {
+    at: 1920,
+    lanes: { origin: 378, rail: 498, 'prose-end': 941 },
+    routes: { '/': ['origin', 'rail', 'prose-end'], '/join': ['origin', 'rail'] },
+  };
+  const mk = (route, width, starts, extra = {}) => ({
+    route, width,
+    containers: starts.map((s, i) => ({
+      tag: 'div', lane: null, cls: '', text: `container ${i}`, kids: 2,
+      left: s, right: s + 563, top: 40 + i * 60, width: 563, height: 40,
+    })),
+    shell: { left: 378, right: 1542 }, vw: width, layoutW: width, scrollW: width,
+    docH: 40 + starts.length * 60, ...extra,
+  });
+  const cases = [
+    { name: 'clean control: every measured start is a named lane at the ratified width', lanes: LANES, rep: [mk('/', 1920, [378, 498, 941])], want: [] },
+    { name: 'clean control: all four routes x three widths (the assertion binds only at lanes.at on named routes)', lanes: LANES, rep: ['/', '/dates', '/join', '/chat', '/specimen'].flatMap((rt) => [1440, 1920, 390].map((w) => mk(rt, w, rt === '/join' ? [378, 498] : [378, 498, 941]))), want: [] },
+    { name: 'clean control: a named lane the page does not use is not a failure', lanes: LANES, rep: [mk('/', 1920, [378, 941])], want: [] },
+    { name: 'unnamed-lane: a start no lane names is the letter\u2019s confession, with its number', lanes: LANES, rep: [mk('/', 1920, [378, 530])], want: ['unnamed-lane'] },
+    { name: 'the tolerance is pinned from both sides: +2px passes, +3px is unnamed', lanes: LANES, rep: [mk('/', 1920, [380]), mk('/join', 1920, [500])], want: [] },
+    { name: 'the tolerance is pinned from both sides: +3px fails on both routes', lanes: LANES, rep: [mk('/', 1920, [381]), mk('/join', 1920, [501])], want: ['unnamed-lane'] },
+    { name: 'lane-cap: a route naming seven lanes is the file\u2019s defect, not the page\u2019s', lanes: { ...LANES, routes: { '/': ['origin', 'rail', 'prose-end', 'a', 'b', 'c', 'd'], '/join': ['origin', 'rail'] }, lanes: { ...LANES.lanes, a: 1, b: 2, c: 3, d: 4 } }, rep: [mk('/', 1920, [378])], want: ['lane-cap'] },
+    { name: 'a route whose value is not an array is lane-cap (the shape is wrong before the page is)', lanes: { ...LANES, routes: { '/': 'origin', '/join': ['origin', 'rail'] } }, rep: [], want: ['lane-cap'] },
+    { name: 'a route naming a lane the file does not define is lanes-malformed', lanes: { ...LANES, routes: { '/': ['origin', 'ghost'], '/join': ['origin', 'rail'] } }, rep: [], want: ['lanes-malformed'] },
+    { name: 'a file without `at` is lanes-malformed', lanes: { lanes: LANES.lanes, routes: LANES.routes }, rep: [], want: ['lanes-malformed'] },
+    { name: 'lanes-missing: no operator file, the gate asserts nothing and says so', lanes: null, rep: [mk('/', 1920, [378, 530])], want: ['lanes-missing'] },
+    { name: 'a page that never posted is red, not skipped', lanes: LANES, rep: [{ route: '/chat', width: 1920, errors: ['no page for route'] }], want: ['measure-error'] },
+    { name: 'overflow is red: scrollWidth past the layout viewport', lanes: LANES, rep: [mk('/', 1920, [378], { scrollW: 2000 })], want: ['overflow'] },
+    { name: 'a width the file does not ratify gets no unnamed-lane assertion', lanes: LANES, rep: [mk('/', 1440, [999])], want: [] },
+    { name: 'a route the file does not name is measured but not held (the canary shape)', lanes: LANES, rep: [mk('/specimen', 1920, [999])], want: [] },
+  ];
+  let bad = 0;
+  for (const c of cases) {
+    const got = laneFindings(c.rep, c.lanes).map((f) => f.rule);
+    const miss = c.want.filter((w) => !got.includes(w));
+    const extra = got.filter((g) => !c.want.includes(g));
+    const ok = !miss.length && !extra.length;
+    if (!ok) bad++;
+    console.log(`${ok ? 'ok   caught' : 'FAIL missed'}  ${c.name.padEnd(84)} ${[...new Set(got)].join(',') || 'nothing'}${miss.length ? ` — missing: ${miss.join(',')}` : ''}${extra.length ? ` — unexpected: ${extra.join(',')}` : ''}`);
+  }
+  console.log(`\ncheck-lanes selftest — ${cases.length} cases, ${bad} wrong`);
+  process.exit(bad ? 1 : 0);
+};
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
-if (isMain) runReal();
+if (isMain) (process.argv.includes('--selftest') ? runSelftest : runReal)();
