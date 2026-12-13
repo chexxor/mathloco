@@ -110,8 +110,11 @@ const plate = {
 <section class="bg-paper py-8 mt-(--space-section)" aria-label="Plate from a public-domain mathematics book">
   {/* `flex` on the wrapper is not styling: check:space records a `data-slot` box only for a child of a grid or
       flex container, so a PS box inside a plain block is invisible to the survey and to every design round that
-      reads it. Measured 2026-11-03: PS-5 was absent from the slot list until its parent became a flex container. */}
-  <div class="px-4 sm:px-6 lg:px-6 flex">
+      reads it. Measured 2026-11-03: PS-5 was absent from the slot list until its parent became a flex container.
+      Round 18 §3 + S227/3a: the wrapper's horizontal padding is DELETED (the same remedy WhyJoinUs's band took
+      in round 17 — a full-width band can only align), so the shelf starts at the shell's content edge and the
+      plate hangs from the page's one origin (378 @1920) instead of centring on no lane. */}
+  <div class="flex">
     <div class="horizon" data-slot="PS-5">
       {/* A plate with a source is a figure (D312, 2026-11-14): the description is the `alt`, the source is the
           caption. D170's rule is that alt text is quoted from the picture page, never inferred; putting the book,
@@ -128,14 +131,18 @@ const plate = {
   /* A shelf, not a grid, and since D347 the shelf holds ONE leaf: the plate keeps its own aspect (a leaf is
      698x350 at the archive's widest rung, aspect 1.99) and crops nothing, because cropping is how a diagram
      loses its labels. gap and align stay declared so a reader of the CSS sees the same box the round measured
-     even though one child now fills it. */
+     even though one child now fills it.
+     Round 18 §3 + ruling S227/3a (letter 2026-12-12): `justify-content: center` is DELETED — the plate hangs
+     from the origin. It was the largest object on `/` and sat on no lane: centred in 1164 at 687 wide it
+     measured a start (611) no lane names. Whether centred or the origin is right is the composition call the
+     reference image settles by being looked at (the letter's own words); the ruling hangs it from the origin
+     for now and the reference-image round re-opens it. The cap is untouched (D347/R2). */
   .horizon {
     display: flex;
     flex-wrap: wrap;
     width: 100%;
     gap: 1rem;
     align-items: flex-end;
-    justify-content: center;
   }
   /* The plate width is written HERE rather than as utilities on the element, and it has to be: Astro compiles
      a component <style> selector to `.horizon__plate[data-astro-cid-…]`, specificity (0,2,0), which beats every

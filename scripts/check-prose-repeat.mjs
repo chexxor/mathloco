@@ -195,11 +195,14 @@ function plantPages(name, target, fn) {
 /** The how-it-works paragraph, taken from the page that ships it, and put back on the page that lost it.
  *  Round 9 §6 (composition brief 2026-12-09) re-drew the card as a particulars list, so the container is a
  *  `<dl>` with hanging-label grids inside it — the card is read whole, to its own `</dl>`, because a
- *  non-greedy read to the first `</div>` would stop inside the first label row. */
+ *  non-greedy read to the first `</div>` would stop inside the first label row. Round 18 §4b (S227/4a)
+ *  ended the padded card and the dl stands on the section's own ground, so the class the regex anchors on
+ *  is the one the page ships NOW (`mt-4 max-w-measure space-y-3`, the reading-band cap) — a fixture of the
+ *  old card's class would keep the selftest honest about a page that no longer ships (D265). */
 const howItWorksCard = (() => {
   const home = pageFile('/', DIST);
   if (!home) throw new Error('the built home page is not on disk (D265)');
-  const m = /<dl class="mt-2 space-y-3[^"]*"[^>]*>([\s\S]*?)<\/dl>/.exec(readFileSync(home, 'utf8'));
+  const m = /<dl class="mt-4 max-w-measure space-y-3[^"]*"[^>]*>([\s\S]*?)<\/dl>/.exec(readFileSync(home, 'utf8'));
   if (!m) throw new Error('the how-it-works paragraph is not in the built / (D265)');
   return m[0];
 })();

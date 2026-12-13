@@ -172,10 +172,17 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
         <LogoMark />
         Matheapolis
       </a>
-      <div data-nav-links class="flex flex-nowrap items-center gap-4">
-        {navItems.map(item => (
+      {/* Round 18 §6 item 11 (letter 2026-12-12): the links wrapper is DELETED — the nav row's children
+          are the wordmark and the links themselves, so the nav measures ONE container, ONE start and ONE
+          end on every route (the wrapper was a second start at 1349 on all four, eight of the ratified
+          numbers were nav and footer leaves). The first link carries `data-nav-first`; global.css gives it
+          `margin-inline-start: auto` at >= 800, where the subgrid's `justify-self: end` used to right-align
+          the group. Below 800 the row keeps its flex flow and the links stay beside the wordmark, as they
+          always have — the auto margin is a desktop write, nothing more. */}
+      {navItems.map((item, i) => (
           <a
             href={item.href}
+            data-nav-first={i === 0 || undefined}
             class="whitespace-nowrap py-2 text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink font-medium hover:text-accent"
             aria-label={item.date ? (relative
               ? `${item.label} — ${relative.toLowerCase()}'s ${roleWord}, ${formatDate(item.date, 'wide')}`
@@ -234,6 +241,5 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
             )}
           </a>
         ))}
-      </div>
   </nav>
 </header>

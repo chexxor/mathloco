@@ -272,8 +272,16 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
       Round 15: the hero no longer carries its own 1280px container — the shell owns the box, and the
       prose inside keeps its measure cap (`md:max-w-2xl`) without a centring write, so the bleed moves
       the box, not the line length. */}
-  <div class='bleed lg:grid lg:grid-cols-12 lg:gap-8'>
-    <div class='mb-12 md:max-w-2xl lg:col-span-8'>
+  {/* Round 18 §3 (letter 2026-12-12, ruling S227/3a): the hero is ONE column, not twelve. The 12-column
+      grid put the Byrne plate in columns 9-12 — a container start at 1175 that no lane on `/` names, and
+      the ruling hangs both the plate (611, centred) and this figure (1175) from the origin instead. The
+      grid classes go with the ruling: the copy keeps its `md:max-w-2xl` cap (the bleed still moves the
+      box, not the line length — the Round 9 §3 contract above is untouched) and the plate hangs from the
+      origin below it, capped at the `sm:max-w-lg` the figure already wore at 640-1023 — the same width at
+      every width now, no new value. The reference-image round may re-open the composition (S227/3a's own
+      words); until it does, the plate is on a lane. */}
+  <div class='bleed'>
+    <div class='mb-12 md:max-w-2xl'>
       {/* 2026-11-14 (S040, second design read §1): nothing sits ABOVE a page's h1 any more. The descriptor used
           to sit here as an eyebrow; the words are the same ones D243 settled, and `check:copy` still asserts this
           string against `seo.title`, so only the position moved - the name first, then what it is, the way a
@@ -597,22 +605,19 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
     </div>
     <div
       data-slot="PS-1"
-      class='mt-12 relative sm:max-w-lg lg:mt-0 lg:max-w-none lg:col-span-4 lg:flex lg:flex-col lg:justify-center'
+      class='mt-12 relative sm:max-w-lg'
     >
-      <!-- PS-1, the hero media column. `check:space` measures it at **376x702** at 1240 @measured 2026-12-03
-           by `node design/whitespace-survey.mjs`; the 702 is the grid row, set by the copy column beside it
-           (`mt-12` 48px + 654px of copy = 702), not by the plate. Round 13 measured seven ways to fill it and the
-           operator ruled **option C** (2026-11-03): plate above, logo below, the plate taking what the logo did not
-           need (**307 = 574 − 235 − 32 (`mb-8`)**, in the 574px column the hero had before the nav mark took the
-           identity off it). The operator's 2026-12-03 letter took the logo off the landing page (S159): the nav
-           carries it (MS45, MS70), so the plate takes the column it used to share. `npm run plates` cuts
-           `src/assets/photos/hero.png` at 376x549 — the leaf whole. The archive's widest rung is 688x1004, so 2x
-           of the column's own 376x702 box would be interpolated 28% taller than the scan, and record 0023's rule
-           (never write pixels the source does not have) is what makes the box 549: the crop keeps **100%** of the
-           leaf where the round-13 376x307 box kept **56%** (`keepPct`, @measured 2026-12-03 by
-           `node scripts/plate-asset.mjs`). The plate and its 44px provenance line fill **376x593** of the column,
-           leaving **109px** unpainted, split 55px above and 54px below by `lg:justify-center` — each half under
-           `check:space`'s 60px empty-run floor, so no single gap is one a reader crosses. -->
+      <!-- PS-1, the hero media slot. It WAS a column — columns 9-12 of the hero's 12-column grid, a 376-wide
+           box the round-13 survey measured at 376x702 @measured 2026-12-03 by `node design/
+           whitespace-survey.mjs --routes / --widths 1240`, filled option C way (plate above, logo below,
+           S159 taking the logo off the page) — and its box start at 1175 was the unnamed container start
+           round 18 §3 names. Ruling S227/3a hangs it from the origin (378): the grid is gone, the plate sits
+           below the copy, and its width is the `sm:max-w-lg` cap (512) it already wore at 640-1023 — the
+           same figure at every width, no new value. The leaf stays whole: `src/assets/photos/hero.png` is the
+           scan's own 688x1005 (record 0023's rule, never pixels the source does not have), so a 512x748 box
+           renders it downscaled — the old 367 box and the new one are both honest; the crop keeps 100% of
+           the leaf (`keepPct`). The reference-image round may re-open the composition (S227/3a); the lane it
+           hangs from is the origin until it does. -->
       <PhotoSlot
         slot="hero"
         ratio="376 / 549"

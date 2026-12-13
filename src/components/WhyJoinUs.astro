@@ -147,7 +147,12 @@ const rest = items.length - shown.length;
           stays absent because the label/gloss weight difference already does the grouping the rule was going
           to do. Rows sit on 8px padding with 8px above the list and 32px between the two columns (DESIGN.md,
           Spacing; the air above the list came off one more step on 2026-11-17 when row F shipped, S061). */}
-      <ul class="mt-2 grid grid-cols-1 gap-x-8 md:grid-cols-2">
+      {/* Round 18 §4a (letter 2026-12-12): `take-up-list` mirrors the shell's two tracks and its 200px
+          gutter at the widths where the shell is a grid (global.css), so the list's second column starts
+          where the apparatus column starts (1141 @1920) instead of 36px inside the former hiato — the
+          track's one accidental tenant, now on a lane. Below 800 the shell is block and the ul keeps its
+          stacked `grid-cols-1`. */}
+      <ul class="take-up-list mt-2 grid grid-cols-1 gap-x-8 md:grid-cols-2">
         {shown.map(({ label, gloss }) => (
           <li class="py-2 text-body leading-prose font-body">
             <span class="font-semibold text-ink">{label}</span>

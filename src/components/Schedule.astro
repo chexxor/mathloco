@@ -630,19 +630,19 @@ const lede = compact
               The heading keeps the probe id `when-we-meet` (S090, D467): on `/` it is the section's only heading,
               because the compact band has no h1, so `aria-labelledby` on the section points at it. `/dates` has
               its own h1 with that id, and it does not print this card, so there is no second element to name. */}
-          {/* Round 17 (critic 2026-12-12, work order f): this card takes the critic's SECOND remedy for the
-              +31 panel interior — it is inset as a whole, and this says so. The card is an object (rounded,
-              tinted, padded), not a band: its prose sits inside the card's own padding by design and does not
-              start at the page's prose edge, and that is the composition — the same way a button's label is not
-              expected to align with the page's lede. The panel that DOES align is WhyJoinUs's full-width band,
-              whose padding was deleted this round; a card and a band answer to different rules, and each is
-              written where it is painted. Measured @1920: card box starts at 378 (the page origin), prose at
-              410 (the card's `p-8`) — the inset is the card's, stated here rather than inherited silently. */}
+          {/* Round 17 (critic 2026-12-12, work order f): this card took the critic's SECOND remedy for the
+              +31 panel interior — it was inset as a whole, and said so. Round 18 §4b (letter 2026-12-12,
+              ruling S227/4a) ends the card: Option A places a rail `<dl>` at page width and forbids it
+              inside a padded panel or a 563 card, and this card was the padded panel the particulars list
+              lived in — its `p-8` put the dt at 410 and the dd at 530, ~30px right of `/join`'s rails, the
+              six-round parity defect's cause. A card holding only its heading would be a label chip, not a
+              composition, so the card goes and the heading and the list stand on the section's own ground —
+              the shape `/join` has held since round 10 (heading, particulars, controls). The list carries
+              the reading-band cap itself (`max-w-measure`), so its rows land at the page's one rail: dt at
+              the origin (378), dd at the rail (498), the same geometry as `/join`'s — one rail position for
+              the whole page. */}
           {compact && (
           <div data-role="how-it-works">
-          <div class="mt-2 bg-panel rounded-card p-6 sm:p-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-              <div>
                 {/* Round-8 review (2026-11-18), Home: with the band's "When we meet" deleted, this is the
                     heading the compact section opens under, so it takes the section's probe id and the level
                     the ladder needs (an h3 with no h2 above it would skip a level, which `check:outline`
@@ -667,11 +667,11 @@ const lede = compact
                     restructuring adds the label, not a word of copy, and the index's sentence shape (five
                     words or more, ending in . ! ?) does not count a one-word label, so no intent row moves
                     (S141's order is for sentences, and a label is the chrome register R4 already prices).
-                    The lane is the hanging-label idiom in the card's own measure: micro caps at the label
-                    register, right-aligned at `md` and up above a 72px lane, stacked over the fact below it
-                    — the posture `main > .label` holds at the page's measure. 72px is the ladder's own step
-                    (18 x 4), not a macro token: the card is not one of the three section breaks. */}
-                <dl class="mt-2 space-y-3 text-body leading-prose text-ink-2 font-body">
+                    Round 18 §4b (S227/4a): the lane is the page's own rail — micro caps at the label
+                    register, right-aligned at `md` and up in the 96px label lane (`--layout-spine`) beside
+                    the 24px gutter, the fact in the measure — the posture `main > .label` holds at the
+                    page's measure, at the page's one position instead of one per container. */}
+                <dl class="mt-4 max-w-measure space-y-3 text-body leading-prose text-ink-2 font-body">
                   {/* MS47 ask 3 (the operator, 2026-11-28) moved the cadence sentence out of the hero meeting card
                       to sit beside it; S164 (the operator's letter of 2026-12-03, D559) deleted it from this card
                       outright: "this idea is still communicated in multiple places on the site, so whatever gate is
@@ -693,12 +693,12 @@ const lede = compact
                       typed claim ships only while the data corroborates it (D189). */}
                   {rhythm && rhythmClaim && (
                     <div class="row">
-                      <dt data-lane="spine" class="kicker">Rhythm</dt>{'\n'}
+                      <dt class="kicker">Rhythm</dt>{'\n'}
                       <dd data-lane="measure">{rhythmClaim}</dd>
                     </div>
                   )}
                   <div class="row">
-                    <dt data-lane="spine" class="kicker">Arrive</dt>{'\n'}
+                    <dt class="kicker">Arrive</dt>{'\n'}
                     <dd data-lane="measure">Walk in, find a table, buy a coffee if you want one — that is the rent.</dd>
                   </div>
                   {/* MS47 ask 5: the attendee policy, in the club's own words, on the page a visitor is looking at
@@ -708,13 +708,13 @@ const lede = compact
                       edited apart (D247 inverted). */}
                   {policy.length > 0 && (
                     <div class="row">
-                      <dt data-lane="spine" class="kicker">Cost</dt>{'\n'}
+                      <dt class="kicker">Cost</dt>{'\n'}
                       <dd data-lane="measure">{policy.join(' ')}</dd>
                     </div>
                   )}
                   {bring && (
                     <div class="row">
-                      <dt data-lane="spine" class="kicker">Bring</dt>{'\n'}
+                      <dt class="kicker">Bring</dt>{'\n'}
                       <dd data-lane="measure">{bring}</dd>
                     </div>
                   )}
@@ -731,23 +731,20 @@ const lede = compact
                       to `missing` with the sentence quoted, so a letter can ask it back. */}
                   {turnout && (
                     <div class="row">
-                      <dt data-lane="spine" class="kicker">People</dt>{'\n'}
+                      <dt class="kicker">People</dt>{'\n'}
                       <dd data-lane="measure">{turnout}</dd>
                     </div>
                   )}
                 </dl>
-              </div>
               {/* PS-3, the join media column — **REMOVED 2026-12-09** on round 9 §9 A1 / §6 (composition
                   brief 2026-12-09, D616): "the 4.16:1 photo recut to 3:2 or removed". The shipped file is
                   1064x256 (src/assets/photos/join.jpg), a 4.16:1 sliver no recut can reach 3:2 without
                   discarding two thirds of the frame, and D583 parked the recut with the operator as a
                   one-way asset decision; removal is the reversible half the critique sanctions. The file and
                   the PhotoSlot stay in the tree: the trigger that brings the plate back is an operator-supplied
-                  source at 3:2 (D583's recut path), and the join path is untouched — art may add to the join
-                  path here, never replace it (D149-1b, D94). The compact band keeps its box measurements as
-                  history in src/assets/photos/README.md. */}
-            </div>
-          </div>
+                source at 3:2 (D583's recut path), and the join path is untouched — art may add to the join
+                path here, never replace it (D149-1b, D94). The compact band keeps its box measurements as
+                history in src/assets/photos/README.md. */}
           </div>
           )}
 

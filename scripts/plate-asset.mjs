@@ -16,26 +16,30 @@ import sharp from 'sharp';
 import { plateSource, cropFor, keepPct } from '../design/grill/plate-crop.mjs';
 
 // One row per slot that ships art today. `w`/`h` are CSS px of the box the ruling gave the slot, and they
-// are NOT free numbers: PS-1, the hero media column, measures 376x702 at 1240 @measured 2026-12-03 by
+// are NOT free numbers: PS-1 was the hero media COLUMN, 376x702 at 1240 @measured 2026-12-03 by
 // `node design/whitespace-survey.mjs --routes / --widths 1240`, and grill round 13 option C split it between
-// the plate (307) and the drawn logo (235 + a 32px gap). The operator's 2026-12-03 letter took the logo off the
-// landing page (the nav carries it, MS45 + MS70), so the plate takes the column it used to share, at 376x549 —
-// the whole leaf — leaving 153px of column. Change a box here and the layout numbers in HeroSection.astro's
-// comment and in DESIGN.md go stale with it.
+// the plate (307) and the drawn logo (235 + a 32px gap); the operator's 2026-12-03 letter took the logo off
+// the landing page (the nav carries it, MS45 + MS70), so the plate took the column at 376x549 — the whole
+// leaf. Round 18 §3 (S227/3a) deleted the column: the hero is one column and the plate hangs from the origin
+// at the `sm:max-w-lg` cap — 512x748, the same whole leaf, and the same honest file, because the scale here
+// is capped by the scan's own dimensions either way (688 wide). Change a box here and the layout numbers in
+// HeroSection.astro's comment and in DESIGN.md go stale with it.
 const SLOTS = [
   {
     slot: 'hero',            // -> src/assets/photos/hero.png, fills PS-1
     id: 'ia-firstsixbooksofe00byrn-176-281',
     book: 'The first six books of the elements of Euclid… with diagrams in colours (John Byrne, 1847)',
     page: 'https://insideoutlibrary.com/p/ia-firstsixbooksofe00byrn-176-281',
-    // 376x549 is the widest whole-leaf box the column can hold: the column measures 376 wide @measured 2026-12-03
-    // by `node design/whitespace-survey.mjs --routes / --widths 1240`, the archive's widest rung for this page is
-    // 688x1004, and 549 = 376 x 1004/688 is the height that keeps the leaf WHOLE (100%, `keepPct`) at the largest
-    // scale the scan can fill (1.829x) without writing interpolated pixels (record 0023). Round 13 option C split
-    // the column between the plate (307) and the drawn logo (235 + a 32px `mb-8`); the logo left the landing page
-    // on 2026-12-03 (S159), so the plate takes the column it used to share.
-    w: 376, h: 549,
-    ruled: 'D149-1b/2b (identity art in PS-1) + round 13 option C, re-cut 2026-12-03 when the logo left the landing page (S159): the plate takes the column it used to share, and the leaf stays whole — the box is the column’s width at the scan’s own aspect, the largest scale the scan can fill without interpolation',
+    // 512x748 is the hanging plate's box: round 18 §3 (S227/3a) deleted the 12-column hero and hangs the
+    // plate from the origin at the `sm:max-w-lg` cap (512) it already wore at 640-1023; 748 = 512 x 1005/688
+    // keeps the leaf WHOLE (100%, `keepPct`). The archive's widest rung for this page is 688x1005, and the
+    // scale below is capped by the scan's own dimensions — min(2, 688/512, 1005/748) = 1.34x — so the file
+    // written is the whole leaf at the scan's width, the same honest file the 376x549 box wrote at its 1.83x
+    // (record 0023: never pixels the source does not have). The old column measured 376 wide
+    // @measured 2026-12-03 by `node design/whitespace-survey.mjs --routes / --widths 1240`; round 13 option C
+    // split it between the plate (307) and the drawn logo (235 + a 32px `mb-8`) until S159 took the logo off.
+    w: 512, h: 748,
+    ruled: 'D149-1b/2b (identity art in PS-1) + round 13 option C, re-cut 2026-12-03 when the logo left the landing page (S159), re-boxed 2026-12-13 round 18 §3 (S227/3a) to the hanging plate: the leaf stays whole — the box is the plate’s width at the scan’s own aspect, the largest scale the scan can fill without interpolation',
   },
   // PS-5, the horizon (round 14 option C -> F, 2026-11-03): three colourless leaves on one baseline between the
   // club's reasons and the schedule. Each box's aspect is the leaf's own aspect, so `cover` crops nothing — the

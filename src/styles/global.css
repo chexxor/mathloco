@@ -361,7 +361,16 @@ button:focus-visible {
 }
 .shell {
   display: grid;
-  grid-template-columns: minmax(0, var(--layout-measure)) 200px minmax(0, 1fr);
+  /* Round 18 §4a (letter 2026-12-12): the 200px middle track is deleted and its 200px returned as the
+     gutter — `column-gap`, not a track. A column no rule can place anything in was a gap, not a grid
+     line; now it is the gap between the two lanes it always was: prose (563) | 200px gutter |
+     apparatus. The subgrid consumers inherit the gap (the nav row sets `gap: 0` itself, as its comment
+     says it must); below 800 the shell is block and the gap is inert. */
+  grid-template-columns: minmax(0, var(--layout-measure)) minmax(0, 1fr);
+  column-gap: 200px;
+  /* The subgrid consumers (header/main/footer and the footer's row) inherit the gutter as the gap
+     between the shell's tracks; the nav row is a flex row spanning 1 / -1 and is not a track consumer
+     (round 18 §6 item 11 deleted its subgrid). Below 800 the shell is block and the gap is inert. */
   max-inline-size: var(--container-content); /* round 13 §2: the page box is a token now, not a literal */
   margin-inline: auto;
 }
@@ -386,9 +395,11 @@ main {
   margin-inline: auto;
 }
 /* Placement contracts — round 16 §2: one origin. Column 1 IS the prose column, so an undeclared or
-   `measure`-declared region child lands at the page's single start; `spine` survives only inside a
-   `.row` (the dl's own 96px rail — the one legal second start, and why `.row > measure` keeps 3/4);
-   `margin`, `bleed` and `.apparatus` span the shell. There is still no plausible default: an
+   `measure`-declared region child lands at the page's single start; round 18 §3 deleted the `spine`
+   lane — the name meant two numbers (96px inside `.row`, a full 563px column in the shell), and the
+   96px rail is now geometry of `.row`'s own grid, not a lane anything declares (`.row > measure` keeps
+   3/4 for the fact column); `margin` died with §4a (it was the 200px track's declaration, and the track
+   is a gutter now); `bleed` and `.apparatus` span the shell. There is still no plausible default: an
    undeclared child of a region paints in the 563px prose column — visibly too narrow for a panel and
    red in `check:fingerprint`, which is the point. A design system fails quietly when the default is
    plausible. */
@@ -418,12 +429,21 @@ main {
 .shell > :where(header, main, footer) > :where(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, table, aside, section, article, header, footer, [data-lane]) {
   grid-column: 1 / 2;
 }
-[data-lane="spine"] { grid-column: 1 / 2; }
 [data-lane="measure"] { grid-column: 1 / 2; }
 .row > [data-lane="measure"] { grid-column: 3 / 4; }
-[data-lane="margin"] { grid-column: 1 / -1; }
 [data-lane="bleed"] { grid-column: 1 / -1; }
 .apparatus { grid-column: 1 / -1; }
+/* Round 18 §4a: the `/` "What we take up" list's second column lands on the apparatus lane. The ul
+   mirrors the shell's two tracks and its 200px gutter at the widths where the shell is a grid, so the
+   list's column 2 starts where the apparatus column starts (1141 @1920) instead of floating 36px
+   inside the former hiato — the track's one accidental tenant, now on a lane. Below 800 the shell is
+   block and the ul keeps its stacked `grid-cols-1`. */
+@media (min-width: 800px) {
+  .take-up-list {
+    grid-template-columns: minmax(0, var(--layout-measure)) minmax(0, 1fr);
+    column-gap: 200px;
+  }
+}
 /* The shell's own breathing room at the widths where `margin-inline: auto` gives none (the box is
    narrower than the viewport below 1164). The values mirror the ladder the deleted containers wore:
    16px below 640, 24px to 1024, 32px to 1163. At >= 1164 the auto margins are the breathing room and
@@ -438,54 +458,75 @@ main {
 @media (min-width: 1024px) and (max-width: 1163px) {
   .shell { padding-inline: 2rem; }
 }
-/* The particulars row (`/` and `/join`): the label hangs in the spine lane, the fact sits in the
-   measure. The row is its own grid at `md` and up — the card and the join column are narrower than the
-   page, so the row repeats the shell's lane geometry inside them rather than reaching into the page's
-   spine. Below `md` the label stacks over the fact, as it always has. */
+/* The particulars row (`/` and `/join`): the label hangs in the 96px spine lane, the fact sits in the
+   measure. Round 18 §4b Option A (S227/4a): the dl is always placed at page width, so this row's
+   geometry is the page's own — one rail position, not one per container — and a rail dl is never
+   rendered inside a padded panel or a 563 card; the per-container repetition of this geometry was the
+   six-round `<dl>` parity defect's cause. The `dt` needs no lane attribute: it auto-places in column 1,
+   and `spine` as a lane name meant two numbers (96 here, 563 in the shell), which the round deletes —
+   the lint is the grep for the spine lane attribute outside `.row` lines (round 18 §3), and it reads 0
+   because the attribute is gone from the markup, not because a filter hides it. Below `md` the label
+   stacks over the fact, as it always has. */
 @media (min-width: 768px) {
   .row {
     display: grid;
     grid-template-columns: var(--layout-spine) var(--layout-gutter) minmax(0, 1fr);
     align-items: baseline;
   }
-  .row > [data-lane="spine"] {
+  .row > dt {
     text-align: right;
   }
 }
-/* Chrome sits on the same origin (round 16 §3): the wordmark takes column 1's left edge, the nav
+/* Chrome sits on the same origin (round 16 §3): the wordmark takes the shell's left edge, the nav
    links exit on the shell's right edge, the footer's body fills the prose column and its exits exit
    right — no chrome padding writes a second start (the brief: chrome needs no inset token the shell
    does not own). Scoped to >= 800 with the shell: below it the nav row keeps its nowrap flex row and
    the footer stacks. */
+/* Round 18 §6 item 11 (letter 2026-12-12): the nav row is ONE flex row spanning the shell — the
+   wordmark sits at the shell's origin (flex start), and the first link's auto margin right-aligns the
+   link group on the shell's right edge. The subgrid it replaces (`grid-template-columns: subgrid` +
+   `[data-nav-links] { grid-column: 2 / -1; justify-self: end }`) needed a wrapper element for the link
+   group, and the wrapper was a second container start at 1349 on every route — the nav measured four
+   starts and four ends where the letter asks for one and one. The links are now the row's own children;
+   the row measures ONE start (378) and ONE end (1542). Below 800 the row was already this flex row, and
+   it stays untouched there: the auto margin is written only at the widths where the shell is a grid. */
 @media (min-width: 800px) {
   header [data-nav-row] {
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
-    align-items: center;
-    /* The lanes carry their own gutters as columns; a grid `gap` here would offset every track after
-       the first. The markup's `gap-4` is the < 800 flex row's wordmark-to-links spacing and is inert
-       once this grid takes over. */
-    gap: 0;
   }
-  header [data-wordmark] {
-    grid-column: 1 / 2;
+  header [data-nav-row] > [data-nav-first] {
+    margin-inline-start: auto;
   }
-  header [data-nav-links] {
-    grid-column: 2 / -1;
-    justify-self: end;
-  }
+  /* Round 18 §4a's second consumer (the first was the nav row, item 11): the footer row was a subgrid
+     consumer written against the THREE-track shell — body in track 1, exits spanning tracks 2/-1 and
+     right-aligned inside them. The middle track is a gutter now, so a `2 / -1` span is the apparatus
+     track alone: the exits' right-aligned nav measured a start at 1141 on /join and /chat, a number no
+     route names (the frozen lanes.json expects the footer exits at prose-end, 941, on all four — the
+     pre-fix box, and the shape S227/2a kept: "the footer's exits exit right"). The row is a flex row
+     instead: the body grows to fill what the exits leave, capped at the prose measure (563), and the
+     exits keep their own width at the right edge — the same two boxes the subgrid painted (body
+     [378-941], exits [941-1542] @1164) at every width the shell is wide enough for, and the same
+     graceful shrink below it. `grid-column: 1 / -1` still spans the footer's subgrid; the flex layout
+     inside is the row's own. */
   footer [data-foot-row] {
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
+    display: flex;
+    align-items: flex-start;
   }
   footer [data-foot-body] {
-    grid-column: 1 / 2;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: var(--layout-measure);
   }
   footer [data-foot-exits] {
-    grid-column: 2 / -1;
-    justify-self: end;
+    flex: 0 1 auto;
+    /* The exits' box is what is left of the shell right of the prose measure — the pre-fix region,
+       derived, not measured off the links. The nav inside wraps in it exactly as it wrapped in the old
+       tracks 2/-1, so the band's exits box is [941-1542] at every width the shell is a grid: the start
+       is `shell left + the prose measure`, a lane the frozen standard names (prose-end), and it does not
+       move with the link labels' length — the content-dependent start the letter §2 names as the class
+       this round removes. */
+    inline-size: calc(100% - var(--layout-measure));
   }
 }
 /* Round-14 closeout (operator report, 2026-12-11): Astro ships its own inline
