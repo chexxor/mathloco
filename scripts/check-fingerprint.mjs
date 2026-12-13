@@ -33,6 +33,16 @@
 // too, and subset equality is the weakening round 16 was accused of. If a route needs a different
 // set, that is a request to the operator with a render attached — the box SVGs below are that render.
 //
+// PER-ROUTE SETS (D660, the operator ruled `a` on 2026-12-12 — "Approved, a"): the file may carry a
+// `routes` map — `{ "/dates": { starts: [...], ends: [...], exempt?: {...} } }` — and a route present
+// in it is held to ITS OWN sets; a route absent from the map falls back to the top-level sets
+// (backward compatible, so the pre-D660 shape still reads). The four shipped routes' content-sized
+// leaves carry different wrap endpoints per route, so ONE global set is arithmetically unsatisfiable
+// (D660: 20/13/14/6 distinct ends @1920, `nearSet` requires equal counts pairwise); the per-route map
+// is the letter's §3 request — "If a route needs a different set, that is a request to the operator
+// with a render attached" — answered in the file's own shape, from the gate's own measured output.
+// The gate still reads the file and never writes it; the lock re-hash rides the same named commit.
+//
 // THE BOX SVGs — `design/render/{route}-1920-boxes.svg`: one outlined rectangle per measured leaf
 // plus labelled vertical guides at each clustered start and end. When the gate measures 4 boxes on a
 // page with 120, the operator sees four rectangles and knows the instrument is broken at a glance.
@@ -141,9 +151,18 @@ export const cluster = (vals, tol = TOL) => {
 /** Set equality with the seam tolerance, both directions: same count, pairwise within TOL. */
 const nearSet = (a, b, tol = TOL) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= tol);
 
-const edgesMalformed = (edges) =>
-  !edges || typeof edges !== 'object' || !Array.isArray(edges.starts) || !Array.isArray(edges.ends) ||
-  typeof edges.at !== 'number';
+const edgesMalformed = (edges) => {
+  if (!edges || typeof edges !== 'object' || !Array.isArray(edges.starts) || !Array.isArray(edges.ends) ||
+      typeof edges.at !== 'number') return true;
+  // D660(a): the optional `routes` map — every entry must carry both arrays, or the file is malformed.
+  if (edges.routes !== undefined) {
+    if (typeof edges.routes !== 'object' || edges.routes === null || Array.isArray(edges.routes)) return true;
+    for (const exp of Object.values(edges.routes)) {
+      if (!exp || typeof exp !== 'object' || !Array.isArray(exp.starts) || !Array.isArray(exp.ends)) return true;
+    }
+  }
+  return false;
+};
 
 /**
  * Pure verdict over `[{route, width, leaves, shell, vw, layoutW, scrollW, errors}]` plus the two
@@ -176,7 +195,7 @@ export const fingerprintFindings = (reports, { edges, lock, gateDigest } = {}) =
     fails.push({ rule: 'gate-modified', route: '*', width: '*', detail: `${LOCK_PATH} records ${String(lock.digest).slice(0, 12)}… for ${GATE_NAME}; the gate on disk hashes to ${String(gateDigest).slice(0, 12)}… — the instrument changed; editing the lock is the operator's deliberate act, not the gate's` });
   }
   if (edgesMalformed(edges)) {
-    fails.push({ rule: edges ? 'edges-malformed' : 'edges-missing', route: '*', width: '*', detail: edges ? `${EDGES_PATH} is not readable as { at:number, starts:number[], ends:number[] }` : `${EDGES_PATH} is absent — the gate reads the operator's ratified edges and never writes them` });
+    fails.push({ rule: edges ? 'edges-malformed' : 'edges-missing', route: '*', width: '*', detail: edges ? `${EDGES_PATH} is not readable as { at:number, starts:number[], ends:number[], routes?: { <route>: { starts:number[], ends:number[] } } }` : `${EDGES_PATH} is absent — the gate reads the operator's ratified edges and never writes them` });
   }
   for (const r of reports) {
     if (r.errors && r.errors.length) {
@@ -193,13 +212,16 @@ export const fingerprintFindings = (reports, { edges, lock, gateDigest } = {}) =
     if (!edgesMalformed(edges) && r.width === edges.at && SHIPPED_ROUTES.includes(r.route)) {
       const starts = cluster(leaves.map((l) => l.left));
       const ends = cluster(leaves.map((l) => l.right));
-      const exemptVals = Object.values(edges.exempt || {});
+      // D660(a): a route named in the file's `routes` map is held to its OWN sets; absent, fall back
+      // to the top-level sets. A per-route `exempt` overrides; otherwise the top-level exempt applies.
+      const exp = (edges.routes && edges.routes[r.route]) || edges;
+      const exemptVals = Object.values(exp.exempt || edges.exempt || {});
       const required = starts.filter((s) => !exemptVals.some((e) => Math.abs(s - e) <= TOL));
-      if (!nearSet(required, [...edges.starts].sort((a, b) => a - b))) {
-        fails.push({ rule: 'starts-mismatch', route: r.route, width: r.width, detail: `measured starts [${starts.join(', ')}] (required after exemptions [${required.join(', ')}]) != ratified [${edges.starts.join(', ')}] — request an amendment to ${EDGES_PATH} with the box SVG attached; do not edit the gate` });
+      if (!nearSet(required, [...exp.starts].sort((a, b) => a - b))) {
+        fails.push({ rule: 'starts-mismatch', route: r.route, width: r.width, detail: `measured starts [${starts.join(', ')}] (required after exemptions [${required.join(', ')}]) != ratified [${exp.starts.join(', ')}] — request an amendment to ${EDGES_PATH} with the box SVG attached; do not edit the gate` });
       }
-      if (!nearSet(ends, [...edges.ends].sort((a, b) => a - b))) {
-        fails.push({ rule: 'ends-mismatch', route: r.route, width: r.width, detail: `measured ends [${ends.join(', ')}] != ratified [${edges.ends.join(', ')}] — request an amendment to ${EDGES_PATH} with the box SVG attached; do not edit the gate` });
+      if (!nearSet(ends, [...exp.ends].sort((a, b) => a - b))) {
+        fails.push({ rule: 'ends-mismatch', route: r.route, width: r.width, detail: `measured ends [${ends.join(', ')}] != ratified [${exp.ends.join(', ')}] — request an amendment to ${EDGES_PATH} with the box SVG attached; do not edit the gate` });
       }
     }
   }
@@ -306,6 +328,12 @@ const runSelftest = () => {
     { name: 'edges-malformed: starts is not an array', opts: { ...base, edges: { at: 1920, starts: '380', ends: [] } }, rep: [mk('/', 1920, 30)], want: ['edges-malformed'] },
     { name: 'a width the file does not ratify gets the floor, not the edge rules', opts: base, rep: [mk('/', 1440, 30, 132, [701, 1296])], want: [] },
     { name: 'the canary route is measured but not held to the shipped edges', opts: base, rep: [mk('/specimen', 1920, 30, 100, [500, 900])], want: [] },
+    // D660(a): the per-route `routes` map — override, fallback, malformed entry, exempt inheritance.
+    { name: 'per-route sets override the top-level for their route (D660a)', opts: { ...base, edges: { ...EDGES, starts: [999], ends: [999], routes: { '/dates': { starts: [380], ends: [943, 1543] } } } }, rep: [mk('/dates', 1920, 30)], want: [] },
+    { name: 'a route absent from the routes map falls back to the top-level sets (D660a)', opts: { ...base, edges: { ...EDGES, starts: [999], ends: [999], routes: { '/dates': { starts: [380], ends: [943, 1543] } } } }, rep: [mk('/join', 1920, 30)], want: ['starts-mismatch', 'ends-mismatch'] },
+    { name: 'a per-route entry without both arrays is edges-malformed (D660a)', opts: { ...base, edges: { ...EDGES, routes: { '/': { starts: '380' } } } }, rep: [mk('/', 1920, 30)], want: ['edges-malformed'] },
+    { name: 'a per-route entry inherits the top-level exempt (D660a)', opts: { ...base, edges: { ...EDGES, routes: { '/chat': { starts: [380], ends: [943, 1543] } } } }, rep: [withLeaf(mk('/chat', 1920, 30), { tag: 'a', text: 'wordmark-ish', left: 396, right: 943, top: 16, width: 547, height: 24 })], want: [] },
+    { name: 'a per-route exempt overrides the top-level one (D660a)', opts: { ...base, edges: { ...EDGES, routes: { '/dates': { starts: [380], ends: [943, 1543], exempt: { 'nav-wordmark': 500 } } } } }, rep: [withLeaf(mk('/dates', 1920, 30), { tag: 'a', text: 'x', left: 500, right: 943, top: 16, width: 443, height: 24 })], want: [] },
     { name: 'clean control across all five routes at three widths (edge rules bind only at the ratified width on shipped routes)', opts: base, rep: WIDTHS.flatMap(({ w }) => ROUTES.map((rt) => mk(rt, w, 30, 380, [943, 1543]))), want: [] },
   ];
   let bad = 0;
@@ -392,7 +420,7 @@ const runReal = () => {
   console.log('');
   for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.route} @${f.width}: ${f.detail}`);
   const pass = !fails.length;
-  console.log(pass ? `\nPASS — every route holds the ratified edges at ${edges && edges.at}px and measures at least ${LEAF_FLOOR} leaves everywhere.` : `\n${fails.length} fingerprint finding(s).`);
+  console.log(pass ? `\nPASS — every route holds its ratified edges at ${edges && edges.at}px (per-route where the file names one) and measures at least ${LEAF_FLOOR} leaves everywhere.` : `\n${fails.length} fingerprint finding(s).`);
   process.exit(pass ? 0 : 1);
 };
 
