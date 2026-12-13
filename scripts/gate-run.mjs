@@ -815,6 +815,21 @@ const BROWSER = [
   { name: 'check:macro-space', desc: 'G2: section breaks between the page\u2019s top-level sections are in {96, 128, 160} and >= 3x the largest within-section sibling gap, per route at 1240, measured on the built page through dist-measure; a route with fewer than two sections reads its masthead block against its one section, and a route with no break says so rather than inventing a denominator', needs: ['check:render:dist'], alone: true },
   { name: 'check:macro-space:selftest', desc: 'the macro-space gate can still fail (10 cases: 4 plantings — the round-9 finding of a 64px ceiling, a 48px break, the ratio rule at 96-over-64, a bad break among clean ones — plus a never-posted report, the tolerance edge pinned from both sides, a single-block route, and multi-route clean controls; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:macro-space'], alone: true },
   { name: 'check:ground:selftest', desc: 'four plantings the ground probe must tell apart (it copies dist, so it reads only)', needs: ['check:render:dist', 'check:ground'], alone: true },
+  // Round 18 (goal criterion 12): the reference-image instrument. Four committed pictures
+  // (design/reference/{root,dates,join,chat}-1920.png) are the ratified composition; this gate re-renders
+  // the four routes at 1920 through design/composition-shot.mjs (the one home of the two-pass shot
+  // mechanism, D282) and pixelmatches each whole-document frame against its picture, failing above 0.4%
+  // differing pixels (MAX_DIFF_RATIO, the round-18 budget; antialiased pixels excluded, so two renders of
+  // one composition are silent and a moved box is a finding). It reads the rendered page and runs its own
+  // firefox pool, so it rides the browser set (D118's table) with alone: true, and it stands or falls on
+  // dist/ being fresh like every other browser step. It NEVER writes design/reference/ — a reference is
+  // replaced only by an operator commit that names what moved, and the gate refuses to run while
+  // design/reference/ carries uncommitted pictures (the baseline is the ratified commit, not the working
+  // tree). The selftest's unit plantings are pure verdict calls over synthetic frames (the threshold
+  // pinned from both sides: 0.39%/0.40% silent, 0.41% red — D471); its e2e pair renders `/` and stands
+  // down loudly without firefox or a fresh dist (the render:shots pattern, D630).
+  { name: 'check:reference-images', desc: 'the four committed design/reference pictures are the ratified composition: each route re-renders at 1920 through design/composition-shot.mjs and pixelmatches against its picture, failing above 0.4% differing pixels — a frame that moved is a finding naming the route and the share; the gate never writes the references and refuses to run against uncommitted ones', needs: ['check:render:dist'], alone: true },
+  { name: 'check:reference-images:selftest', desc: 'the reference gate can still fail (13 cases @measured 2026-12-13 by `npm run check:reference-images:selftest` (13 cases, 0 wrong): 7 unit plantings — a 1px shift, a 1% block, a missing reference, a missing shot, a size mismatch, an undecodable frame, and the threshold pinned from BOTH sides (0.39% and 0.40% silent, 0.41% red — fail ABOVE the bar) — plus 2 clean controls (identical frames; the shipped reference against itself) and the e2e pair (one load of the current dist against the committed / reference is within budget; a 1% red band injected into a COPY of the shot is named drift — never into design/reference/); the e2e pair stands down loudly without firefox or a fresh dist (D630)', needs: ['check:render:dist', 'check:reference-images'], alone: true },
   // Retired in MS76 (round 6, S189, D584). `check:rsvp-preference` and its selftest measured the standing
   // sign-up cluster in a real browser; S184/D579 made that row render only when it has exits to paint, and the
   // exit band owns every club-wide URL, so no route paints a cluster @measured 2026-12-05 by
