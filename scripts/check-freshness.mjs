@@ -283,7 +283,10 @@ const HOME_HTML = existsSync(pageFile('/', DIST)) ? readFileSync(pageFile('/', D
 // meeting whose hour has not ended, so the venue - and therefore this line - changes with the calendar. A typed
 // address stops matching the day after the meeting it names ends, and the plantings that edit it become silent
 // (D265) @measured 2026-12-06 by `npm run check:freshness:selftest` on a hero whose card had moved to 9 Dec.
-const ADDRESS_LIT = /<p class="mt-1 text-body leading-prose text-ink-2 font-body[^"]*" data-venue-address="[^"]*">[^<]*<\/p>/.exec(HOME_HTML)?.[0] ?? '';
+// Round-18 task-5's unification moved the card into `Meeting.astro`, and the address line lost the EventCard's
+// `text-ink-2 font-body` classes with it - the regex reads the class prefix the band actually paints, not the
+// dead component's (D265: re-read Meeting.astro, not EventCard.astro).
+const ADDRESS_LIT = /<p class="mt-1 text-body leading-prose[^"]*" data-venue-address="[^"]*">[^<]*<\/p>/.exec(HOME_HTML)?.[0] ?? '';
 // The shipped /dates page no longer paints a body stamp (operator, 2026-12-10: the footer's freshness note
 // carries the same fact once per page), so the stamp plantings INJECT the line instead of reading it out of
 // the artifact. The rule fires on any "Last checked <date>" wherever it is painted, so a planted stamp still
@@ -291,7 +294,7 @@ const ADDRESS_LIT = /<p class="mt-1 text-body leading-prose text-ink-2 font-body
 // the build stopped printing (D265).
 const STAMP = (date) => `<p class="mt-2 tabular-nums lining-nums"><span class="text-label text-ink-3">Last checked ${date}</span></p>`;
 const injectStamp = (h, date) => h.replace(/<\/main>/, `${STAMP(date)}</main>`);
-if (!ADDRESS_LIT) { console.error('check:freshness:selftest: the hero card paints no venue-address line - the stamp plantings have nothing to edit, so re-read EventCard.astro before trusting this selftest (D265).'); process.exit(1); }
+if (!ADDRESS_LIT) { console.error('check:freshness:selftest: the hero card paints no venue-address line - the stamp plantings have nothing to edit, so re-read Meeting.astro before trusting this selftest (D265).'); process.exit(1); }
 
 function plant(name, mutator, target = 'index.html') {
   const dir = join(SCRATCH, name);
@@ -319,7 +322,7 @@ if (walked.length !== emitted.length) {
 }
 
 if (!HOME_HTML.includes(ADDRESS_LIT)) {
-  console.error('check:freshness:selftest: the shipped card line this selftest edits is not in dist/client/index.html - re-read EventCard.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
+  console.error('check:freshness:selftest: the shipped card line this selftest edits is not in dist/client/index.html - re-read Meeting.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }
 if (!readFileSync(pageFile('/', DIST), 'utf8').includes(NOTE_LIT)) {

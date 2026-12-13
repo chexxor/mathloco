@@ -73,7 +73,9 @@ const TIME = /<time datetime="(\d{4}-\d{2}-\d{2})">([\s\S]*?)<\/time>/;
 const HEAD = /<h2[^>]*>([\s\S]*?)<\/h2>/;
 // The card's title since round 18 §5's unification is the band's kicker paragraph, not an h2; the row
 // keeps no h2, so the fallback reads the card and leaves the row's head null exactly as before.
-const KICKER = /<p class="kicker">([\s\S]*?)<\/p>/;
+// `[^>]*` after the class: task-5's fix put the `data-row-label` handle the kicker carries (D515/D173) on
+// this element, and a regex pinned to the bare tag stops reading the card the day the attribute lands (D265).
+const KICKER = /<p class="kicker"[^>]*>([\s\S]*?)<\/p>/;
 const LEAF_WEEK = /<div[^>]*data-event-rail[^>]*>[\s\S]*?<p class="text-label text-ink-3">([A-Za-z]+)<\/p>/;
 // Two prose zones, in the order the record reads them: the row's flat `data-copy-prose` div (the non-greedy
 // `</div>` match reads it because the wrapper holds no nested div), else the card's copy lane — the
@@ -298,9 +300,10 @@ const VENUE_ADDRESS_ATTR = /data-venue-address="[^"]*"/.exec(heroSub)?.[0] ?? ''
 const HERO_WEEKDAY_LIT = /<div[^>]*data-event-rail[^>]*>.*?<p class="text-label text-ink-3">([A-Za-z]{1,3})<\/p>/.exec(heroSub)?.[0] ?? '';
 const HERO_DATE = /data-surface="next-meeting"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/.exec(shipped)?.[1] ?? '';
 /* Round 18 §5: the card's title is the band's kicker paragraph, not an h2 with a data-row-label handle —
-   the slot's content rides `<p class="kicker"><slot>`. The literal is the painted element itself, still
-   read off the artifact (D265). */
-const HERO_HEADING_LIT = /<p class="kicker">[^<]*<\/p>/.exec(heroSub)?.[0] ?? '';
+   task-5's fix put the handle back ON the kicker (D515: the heading's words and its handle keep one home),
+   so the literal reads the element with whatever attributes it carries. The literal is the painted element
+   itself, still read off the artifact (D265). */
+const HERO_HEADING_LIT = /<p class="kicker"[^>]*>[^<]*<\/p>/.exec(heroSub)?.[0] ?? '';
 for (const [name, lit] of [['the hour sentence', HERO_TIME_LIT], ['the venue-name line', VENUE_NAME_LIT], ['the venue-address handle', VENUE_ADDRESS_ATTR], ['the leaf weekday line', HERO_WEEKDAY_LIT], ['the card date handle', ` data-date="${HERO_DATE}"`], ['the card heading', HERO_HEADING_LIT]]) {
   if (!lit || !shipped.includes(lit)) {
     console.error(`check:card-parity:selftest: ${name} this selftest edits is not in dist/client/index.html - re-read Meeting.astro rather than trusting this literal (D265: a silent planting is a rule that stopped being tested).`);
@@ -363,7 +366,7 @@ const CASES = [
   // the hour line is the <time> element itself (the card has no `data-head` wrapper since the unification).
   // The planting moves the title below the hour sentence - the order the round-7 read named as the defect.
   ['card-title-after-date', (h) => inHero(h, (s) => {
-    const k = /<p class="kicker">[^<]*<\/p>/.exec(s);
+    const k = /<p class="kicker"[^>]*>[^<]*<\/p>/.exec(s);
     const t = /<time[^>]*>[\s\S]*?<\/time>/.exec(s);
     if (!k || !t) throw Error('the hero card paints no kicker title or hour sentence - Meeting.astro is not drawing them (D265)');
     const rest = s.replace(k[0], '');

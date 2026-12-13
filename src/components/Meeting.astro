@@ -48,7 +48,7 @@
  * cannot name a date the page of record does not print.
  */
 import { upcoming, formatDate, timeSpan } from '../lib/content.ts';
-import { todayIn, clockNow } from '../lib/events.mjs';
+import { todayIn, clockNow, relativeWord } from '../lib/events.mjs';
 import { headlineMeeting } from '../lib/event-window.mjs';
 import { zoneWord } from '../lib/event-item.mjs';
 // Round 18 §5 (critique 2026-12-13, operator-forwarded): the band became the one `<Meeting>` all three
@@ -64,6 +64,17 @@ const meeting = headlineMeeting(upcoming(), todayIn(), clockNow());
 // read through the one function `check:time-zone` reads. `timeSpan()` answers "time not set" for an
 // unsettled row (D169/D172), and a band that guessed an hour would be a second calendar.
 const zone = meeting ? zoneWord(meeting) : '';
+// The card's role word, computed in the module that renders it - ONE home (D238). MS77 (S193, D588): on the
+// meeting's own day the card names its role "Today's meeting", any other day "Next meeting"; the word is the
+// feed's clock reading through the same `relativeWord` HeroSection's hero used to make, off the same
+// `headlineMeeting` read above. The `data-row-label` handle on the kicker below carries THESE bytes (D173: the
+// handle is the interface, and `check:row-labels` reads the handle and the painted words off the same element),
+// so a handle can never disagree with the text the reader sees. Round 18 §5's first pass put the word in the
+// slot and let `/` pass its own copy; the handle then had no word of its own, `check:row-labels`' hero control
+// went red on the shipped page (the D515 interface the unification dropped), and a slot that a page re-words is
+// a second calendar waiting to happen. The slot stays - the module's ONE optional slot, the letter's interface -
+// with the computed word as its default; the three routes take the default, so the card renders one way.
+const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting` : 'Next meeting';
 // No `max-w-measure` on the band (round 9 §3/§7): it lives in `main`'s 563px prose column, which IS the
 // measure. The band fills the column on both routes that carry it.
 ---
@@ -77,16 +88,14 @@ const zone = meeting ? zoneWord(meeting) : '';
     data-venue-key={meeting.venueName ?? undefined}
     data-cta-block="dates-page venue-map"
   >
-    {/* The band's label: the hero card's own title words (`Next meeting`), in the kicker register
-        (R4, chrome) restated on the dark ground by `.tonal-band .kicker`. No `data-kicker` — that
-        handle is the masthead's (check:naming admits exactly one, above the h1), and this is a label
-        inside a block, not an eyebrow. */}
-    {/* Round 18 §5: the module's ONE optional slot — the card's title. `/`'s hero names its role from the
-        feed's clock (`Today's meeting` on the meeting's own day, MS77, S193, D588); `/chat` and `/join`
-        pass nothing and take the default. A slot and not a prop because the goal forbids new props, and
-        because the title is the surface's own content, not the module's decision. One line either way, so
-        the slot cannot move the card's height between routes (acceptance 9's 8px budget). */}
-    <p class="kicker"><slot>Next meeting</slot></p>
+    {/* The band's label: the card's role word in the kicker register (R4, chrome) restated on the dark ground
+        by `.tonal-band .kicker`, carrying the `data-row-label` handle `check:row-labels` reads (D515: the hero
+        and the rows are one component, and the heading's words and its handle keep one home - the row's kicker
+        wears the same handle, `check:row-geometry`'s fixture). No `data-kicker` - that handle is the masthead's
+        (check:naming admits exactly one, above the h1), and this is a label inside a block, not an eyebrow.
+        The `<slot>` is the module's ONE optional slot (round 18 §5's interface); its default IS the computed
+        role word, so a surface that passes nothing and a surface that passes the word render the same bytes. */}
+    <p class="kicker" data-row-label={roleWord}><slot>{roleWord}</slot></p>
     {/* The stamp and the facts, one drawing each: the leaf is the date as a block (D511), the facts div
         is what the stamp does not carry — the hour range, the room's name, the street. The wide date
         rides the `<time>` as its sr-only half, so the date is painted once and spoken once (D327).

@@ -20,7 +20,7 @@ import PlatformMarks from './PlatformMarks.astro';
 import { markId, spriteFor, markPlatforms } from '../lib/platform-marks.mjs';
 import config from '../config.json';
 import { content, value, upcoming } from '../lib/content.ts'; // timeSpan came out with the hero card's own drawing (MS49, S128): EventCard.astro renders the hour sentence, and an import nothing reads is a claim this file no longer makes. formatDate came out with round 9 §9 A1 (D616): the control no longer carries a date, so nothing here formats one.
-import { todayIn, headlineMeeting, relativeWord, clockNow } from '../lib/events.mjs';
+import { todayIn, headlineMeeting, clockNow } from '../lib/events.mjs'; // relativeWord came out with the role word when round-18 task-5's fix moved the card's title into Meeting.astro (ONE home, D238): an import nothing reads is a claim this file no longer makes.
 import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
 // The primary control's destination is the resolver's answer for the date the hero prints, so the hero cannot
 // point at a page the row under it disagrees with (D384). One call to the same `signUpPaths()` the rows use.
@@ -135,12 +135,11 @@ const heroWindow = scheduleWindow(upcoming(), todayIn());
    `null` is the state the hero's `no-next-meeting` surface already answers for (MS50, S130, D514). */
 const heroClock = clockNow();
 const nextMeeting = headlineMeeting(upcoming(), todayIn(), heroClock);
-/* The heading is the state, in the reader's words rather than the component's. "Next meeting" beside a card
-   whose hour is an hour away is the lie MS77 was opened for; "Today's meeting" beside a card the nav and the
-   page of record also print is the same fact at the same weight. `check:copy-contract` holds this heading as a
-   clock-conditional variant of the "Next meeting" section, and `check:dated-surfaces` is the detector that
-   refuses the word when the render clock says the meeting has ended. */
-const heroWord = nextMeeting ? relativeWord(nextMeeting, heroClock) : null;
+/* The card's role word used to be computed here and ride the module's slot; round-18 task-5's fix moves the
+   word INTO `Meeting.astro`, the module that renders it - ONE home (D238), and the `data-row-label` handle
+   `check:row-labels` reads cannot then disagree with the painted words (D173). MS77 (S193, D588) still owns
+   the rule the word states: "Today's meeting" on the meeting's own day, "Next meeting" any other day, off the
+   same `relativeWord` read. */
 // MS44 (S119, R3): how many dates the card is NOT printing. One call to `heroStackCount` — the same
 // `scheduleWindow` the nav chip and `/dates` use — so the pile under the card cannot disagree with the list
 // behind it, and `scripts/check-section-scope.mjs` re-computes it from `data/events.json` to prove the digits
@@ -237,12 +236,6 @@ const heroPrimaryLabel = signUpFor?.perDate ? 'Sign up for this meeting' : 'Join
 const heroPrimary = signUpFor?.perDate
   ? { href: signUpFor.href, cta: signUpFor.cta, label: heroPrimaryLabel, destination: 'the club calendar', external: true, srOnly: newTabQualifier(heroPrimaryLabel, 'the club calendar') }
   : { href: '/join', cta: 'join-page', label: heroPrimaryLabel, destination: null, external: false, srOnly: null };
-// Round-11 §5 D4 (critique 2026-12-10, operator-routed): RSVP AUTHORITY on the hero. When the ask points at
-// the date's own page, the platform exits demote to a plain sentence and the ask stays THE rsvp; when the ask
-// is the "Join the club" fallback, the group doors stay the ways in. The same rule EventCard's `demoteExits`
-// read, off the same `heroPrimary` object — moved here with the exits when round 18 §5 moved them out of the
-// card and onto the page below the band.
-const heroDemoteExits = heroExits.length > 0 && heroPrimary.cta !== 'join-page';
 /* MS50 (S130, D514, docs/adr/0012-request-time-date-window.md): the state the window can be IN, and the one
    this page used to paint nothing for.
    Before MS50 the hero painted `{nextMeeting && …}`, so a calendar with nothing ahead of today rendered an empty
@@ -465,20 +458,27 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           construction. */}
       {nextMeeting && (
                 <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-(--layout-measure)">
-          {/* Round 18 §5 (critique 2026-12-13, operator-forwarded): the card IS the one `<Meeting>`. The
-              title rides the module's ONE optional slot (`heroWord` is the feed's clock reading — MS77,
-              S193, D588: "Today's meeting" on the meeting's own day). MS81 (A2, round-7 read) still holds:
-              the name leads, before the date it labels. The band's height is the band's — the exits sentence
-              and the ask row below are the page's, inside the same `data-cta-block`, and every handle they
-              carry ships unchanged (D173). */}
+          {/* Round 18 §5 (critique 2026-12-13, operator-forwarded): the card IS the one `<Meeting>`, and the
+              card's role word is the module's own computation (`Meeting.astro`'s `roleWord`, off the same
+              feed-clock read MS77/S193/D588 names) - the module's ONE optional slot takes its default, so the
+              hero, `/chat` and `/join` render the title one way (the critic's §5 ask). MS81 (A2, round-7 read)
+              still holds: the name leads, before the date it labels. The band's height is the band's - the
+              exits sentence and the ask row below are the page's, inside the same `data-cta-block`, and every
+              handle they carry ships unchanged (D173). */}
           {heroSprite.length > 0 && <PlatformMarks platforms={heroSprite} />}
-          <Meeting>{heroWord ? `Today's meeting` : 'Next meeting'}</Meeting>
+          <Meeting />
           {/* MS78 (S194, D589) + Round-11 §5 D4 (critique 2026-12-10, operator-routed): the exits, below the
-              band. The hero's platform exits demote to a plain sentence whenever the ask points at the date's
-              own page (`heroDemoteExits`), and the ask stays THE rsvp; the sentence is copy the index owns
-              (intent I68) and the anchors keep every byte `check:rsvp-page` judges them on — same markup
-              `EventCard.astro` painted, moved with the exits when round 18 §5 moved them out of the card. */}
-          {heroDemoteExits && (
+              band. RSVP AUTHORITY on the hero: when the ask points at the date's own page, the platform exits
+              demote to a plain sentence and the ask stays THE rsvp; when the ask is the "Join the club"
+              fallback, the group doors stay the ways in — the same rule EventCard's `demoteExits` read, off the
+              same `heroPrimary` object, moved here with the exits when round 18 §5 moved them out of the card.
+              The sentence is copy the index owns (intent I68) and the anchors keep every byte
+              `check:rsvp-page` judges them on. The guard is the compound comparison, not a bare name: round-18
+              task-5's first pass bound `heroDemoteExits` and guarded `{heroDemoteExits && (`, which
+              check:falsy-render reads as a number this file binds (S216, D612 — Astro paints 0 when a number
+              guard is 0); the comparison shape is the repo's own (`{items.length > 0 && (}`) and says what it
+              tests at the use site. */}
+          {heroExits.length > 0 && heroPrimary.cta !== 'join-page' && (
             <p data-exit-line class="mt-4 text-body leading-prose text-ink-2 font-body">
               The date is also announced on{' '}
               {heroExits.map((e, i) => (

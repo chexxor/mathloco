@@ -424,62 +424,66 @@ function runSelftest(base) {
     rec.hollowRuled = [...(rec.hollowRuled ?? []), { signature: 'a signature for a sentence that is on no page', ruled: 'the planted exemption, not a real ruling', why: 'planted by the selftest' }];
     plant('an exemption whose needle matches no sentence (hollow-rule-stale)', rec, base.pages, base.letter, ['hollow-rule-stale']);
   }
-  // 11-15 - R5b, the state-conditional heading (MS77, S193, D588). The shipped `/` hero row carries the variant
-  // "Today's meeting"; the artifact printed here is a non-meeting day, so the variant is DECLARED and NOT printed,
-  // which is the control the rule must not mistake for a stale row.
-  const heroRow = (rec) => rec.pages.find((p) => p.route === '/')?.sections.find((s) => s.section === 'Next meeting');
+  // 11-15 - R5b, the state-conditional heading (MS77, S193, D588). Round-18 task-5's fix re-derived these cases:
+  // they were keyed to the `/` hero's "Next meeting" row, and that row went with the section it keyed - after the
+  // unification the card's title is the band's kicker `<p>`, which copy-reading's heading model does not make a
+  // section, so the record correctly carries no row for it (the row was deleted in the commit that unified the
+  // card). A planting keyed to a deleted row mutates nothing and passes forever (D265's silent-planting trap -
+  // the clean control below was passing on exactly that shape before this re-derivation), so the cases now plant
+  // their variant on a row the build DOES make - `/`'s "How it works" - and the planted variant's heading is a
+  // name the artifact never prints, the declared-but-not-painted state the original control described.
+  const variantHost = (rec) => {
+    const row = rec.pages.find((p) => p.route === '/')?.sections.find((s) => s.section === 'How it works');
+    if (!row) throw new Error('check:copy-contract:selftest: no How-it-works row on / in the shipped record - the row the R5b plantings key to has moved; re-derive them (D265)');
+    return row;
+  };
+  const PLANTED_VARIANT = (over = {}) => ({ section: 'Planted heading the build never prints', state: 'a planted state', ruling: 'D588', why: 'planted by the selftest', ...over });
   {
     const rec = clone(base.record);
-    const row = heroRow(rec);
-    if (row?.variants?.length) row.variants[0].ruling = '';
+    variantHost(rec).variants = [PLANTED_VARIANT({ ruling: '' })];
     plant('a state-conditional heading with no ruling behind it (section-variant-unruled)', rec, base.pages, base.letter, ['section-variant-unruled']);
   }
   {
     const rec = clone(base.record);
-    const row = heroRow(rec);
-    if (row?.variants?.length) row.variants[0].state = '';
+    variantHost(rec).variants = [PLANTED_VARIANT({ state: '' })];
     plant('a variant that never says which state prints it (section-variant-state-unstated)', rec, base.pages, base.letter, ['section-variant-state-unstated']);
   }
   {
     const rec = clone(base.record);
-    const row = heroRow(rec);
-    if (row?.variants?.length) row.variants[0].section = '';
+    variantHost(rec).variants = [PLANTED_VARIANT({ section: '' })];
     plant('a variant with no heading at all (section-variant-unnamed)', rec, base.pages, base.letter, ['section-variant-unnamed']);
   }
   {
-    // The defect MS77 would have shipped: the meeting-day heading reaches the page while the row still licenses
-    // only the ordinary one. The heading is planted as an artifact section, not typed into the contract - the
-    // gate reads the page, so the planting has to be in the shape a page has.
+    // The defect MS77 would have shipped: a meeting-day heading reaches the page while no row licenses it. The
+    // heading is planted as an artifact section, not typed into the contract - the gate reads the page, so the
+    // planting has to be in the shape a page has. The shipped record carries no hero row to strip (the section
+    // is gone with the unification), so the planting stands on the record's own shape.
     const rec = clone(base.record);
-    const row = heroRow(rec);
     const pgs = clone(base.pages);
     const home = pgs.find((p) => p.route === '/');
     home.sections.push({ heading: "Today's meeting", row: false, spans: [], sentences: [], anchors: [] });
-    if (row) delete row.variants;
     plant('the meeting-day heading painted with no variant licensed (section-uncontracted)', rec, pgs, base.letter, ['section-uncontracted']);
   }
   {
     // A variant does not make a row immortal: if the section AND every variant stop being printed, R4 still fires.
     const rec = clone(base.record);
-    const row = heroRow(rec);
-    if (row) {
-      row.section = 'A Heading The Build Never Prints';
-      if (row.variants?.length) row.variants[0].section = 'Also Never Printed';
-    }
+    const row = variantHost(rec);
+    row.section = 'A Heading The Build Never Prints';
+    row.variants = [PLANTED_VARIANT({ section: 'Also Never Printed' })];
     plant('a row whose section and every variant the build stopped printing (contract-stale)', rec, base.pages, base.letter, ['contract-stale']);
   }
   {
     const rec = clone(base.record);
-    const row = heroRow(rec);
-    if (row) rec.pages.find((p) => p.route === '/').sections.push({ ...clone(row), section: 'How it works' });
+    const row = variantHost(rec);
+    row.variants = [PLANTED_VARIANT()];
+    rec.pages.find((p) => p.route === '/').sections.push({ ...clone(row), section: 'How it works' });
     plant('the same variant licensed by two rows on one page (section-variant-duplicated)', rec, base.pages, base.letter, ['section-variant-duplicated']);
   }
   {
     const rec = clone(base.record);
-    const row = heroRow(rec);
-    if (row?.variants?.length) row.variants.push({ section: "Today's meeting", state: 'planted twin', ruling: 'D588', why: 'planted by the selftest' });
+    variantHost(rec).variants = [PLANTED_VARIANT()];
     const got = verdict({ record: rec, pages: base.pages, letter: base.letter });
-    cases.push({ name: 'control - a variant the shipped artifact does not print stays clean', fired: [...new Set(got.map((f) => f.split(' - ')[0]))], caught: got.length === 0, want: 'none', sample: 'the meeting-day heading is declared but not painted on a non-meeting day; a gate that treated an unprinted variant as a stale row would fail this case' });
+    cases.push({ name: 'control - a variant the shipped artifact does not print stays clean', fired: [...new Set(got.map((f) => f.split(' - ')[0]))], caught: got.length === 0, want: 'none', sample: 'the planted heading is declared but not painted on any day; a gate that treated an unprinted variant as a stale row would fail this case' });
   }
   // 10 - the year control: the lexicon must not refuse a fact the author supplied.
   //      Planted as a sentence the shape of the shipped one, so a lexicon that drops the year alternation

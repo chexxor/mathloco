@@ -266,12 +266,15 @@ const CASES = [
     return h.replace(m[0], `<h2 class="text-label" data-series-heading="Social">Social</h2><div data-series-group="social" data-series-count="3">${m[0]}`);
   }],
   // 6. the hero card loses its heading. Both hero plantings edit `/`: the hero is the homepage's card, and
-  //    `check:row-labels` audits it because the hero and the rows are one component (D515).
+  //    `check:row-labels` audits it because the hero and the rows are one component (D515). Since round-18
+  //    task-5's fix the heading is the band's kicker `<p>` carrying `data-row-label` (the handle moved out of
+  //    EventCardTitle with the unification and back onto the element that paints the words, D173), so the
+  //    plantings read any p/h\d that carries the handle - the verdict's own shape, not a pinned tag (D265).
   ['hero-label-missing', (h) => {
     const i = h.indexOf('<div data-surface="next-meeting"');
     if (i < 0) throw new Error('planting hero-label-missing found no [data-surface="next-meeting"] card');
     const sub = subtree(h, i, 'div');
-    const head = /<h\d\b[^>]*data-row-label="[^"]*">[^<]*<\/h\d>/.exec(sub);
+    const head = /<(p|h\d)\b[^>]*data-row-label="[^"]*"[^>]*>[^<]*<\/\1>/.exec(sub);
     if (!head) throw new Error('planting hero-label-missing found no hero heading to remove (D265)');
     return h.replace(sub, sub.replace(head[0], ''));
   }, '/'],
@@ -280,12 +283,14 @@ const CASES = [
     const i = h.indexOf('<div data-surface="next-meeting"');
     if (i < 0) throw new Error('planting hero-label-is-series-word found no [data-surface="next-meeting"] card');
     const sub = subtree(h, i, 'div');
-    const head = /<h\d\b[^>]*data-row-label="([^"]*)">([^<]*)<\/h\d>/.exec(sub);
+    const head = /<(p|h\d)\b[^>]*data-row-label="([^"]*)"[^>]*>([^<]*)<\/\1>/.exec(sub);
     if (!head) throw new Error('planting hero-label-is-series-word found no hero heading (D265)');
     // The hero's role word is clock-dependent (MS77: a meeting day heads it "Today's meeting"), so the
     // planting reads it off the artifact instead of hard-coding "Next meeting" - a planting keyed to a
     // literal the shipped build stops printing would pass forever and prove nothing (D265).
-    const role = head[1];
+    // Group 1 is the tag the heading opened with (the kicker is a `<p>` since round-18 task-5's fix), group 2
+    // the role word the handle carries, group 3 the words the reader sees.
+    const role = head[2];
     if (publishedSeriesNames().includes(role)) throw new Error('planting hero-label-is-series-word found a hero already headed with a series word ("' + role + '") - the shipped artifact is not clean, so this planting proves nothing (D265)');
     return h.replace(sub, sub.replace(head[0], head[0].replace(role, 'Social')));
   }, '/'],
