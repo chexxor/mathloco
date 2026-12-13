@@ -183,19 +183,19 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
             rhythm is the first thing a reader deciding whether to come asks. */}
         {rhythmClaim && (
           <div class="row">
-            <dt data-lane="spine" class="kicker">Rhythm</dt>{'\n'}
+            <dt class="kicker">Rhythm</dt>{'\n'}
             <dd data-lane="measure">{rhythmClaim}</dd>
           </div>
         )}
         {answers().length > 0 && (
           <div class="row">
-            <dt data-lane="spine" class="kicker">Cost</dt>{'\n'}
+            <dt class="kicker">Cost</dt>{'\n'}
             <dd data-lane="measure">{answers().join(' ')}</dd>
           </div>
         )}
         {turnout && (
           <div class="row">
-            <dt data-lane="spine" class="kicker">People</dt>{'\n'}
+            <dt class="kicker">People</dt>{'\n'}
             <dd data-lane="measure">{turnout}</dd>
           </div>
         )}
@@ -204,7 +204,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
             src/content.json, the same slot `/` reads, so the two surfaces cannot be edited apart. */}
         {bring && (
           <div class="row">
-            <dt data-lane="spine" class="kicker">Bring</dt>{'\n'}
+            <dt class="kicker">Bring</dt>{'\n'}
             <dd data-lane="measure">{bring}</dd>
           </div>
         )}
@@ -318,10 +318,19 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
               </h3>
               <p class="text-body leading-prose text-ink-2 font-body">{copy[kind].line}</p>
               {rows.map((c) => (
-                <div data-join-row>
+                /* Round 18 §2 (letter 2026-12-12): the row's wrapper div is DELETED — it was a container
+                   with two children (the control and its clause), and card 3's two wrappers measured a
+                   start at 1194 that no lane names. The parts are not containers (an anchor with one span
+                   inside, a text-only paragraph), so unwrapped they add no start; the `data-join-row`
+                   handle moves to the anchor (D173: the handle is the interface, and the rule's reader moves
+                   with the composition — D264), and `check:join-page` reads anchor-plus-clause in the same
+                   commit. The clause loses its `mt-2`: the card's `gap-3` is the spacing now, one rhythm
+                   for every gap in the card instead of a wrapper's 8px inside a 12px row. */
+                <>
                   <a
                     href={c.href}
                     data-cta={c.cta}
+                    data-join-row
                     target={c.external ? '_blank' : undefined}
                     rel={c.external ? 'noopener noreferrer' : undefined}
                     data-control={c === lead ? 'primary' : 'secondary'}
@@ -341,8 +350,8 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
                       rather than leaving an empty paragraph in the card. `check:join-page`'s
                       `join-gives-mismatch` reads the row's last `<p>` and compares it with the resolver byte for
                       byte, so "no `<p>`" and "an empty clause" are the same record: both ''. */}
-                  {c.gives && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{c.gives}</p>}
-                </div>
+                  {c.gives && <p class="text-body leading-prose text-ink-2 font-body">{c.gives}</p>}
+                </>
               ))}
             </div>
           );

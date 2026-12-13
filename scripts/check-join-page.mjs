@@ -38,15 +38,16 @@ const CONFIG = argOne('--config', 'src/config.json');
 const DIST = DIST_ARG;
 
 /** A join row, with the five things a gate can compare to the resolver: its kind, its platform, its href, the
- *  text of its control, and the clause printed under it. The page emits one `data-join-row` div per channel,
- *  an anchor and a `<p>` of `gives` (round 9 §6 moved the rows out of `<ul>`/`<li>` into the three door cards,
- *  because a single-item `<ul>` was the defect the composition brief names); a non-greedy match to the first
- *  `</div>` is the whole row, so a row that grows a third element is still read (and a row whose clause the
- *  resolver does not have fails the text comparison loudly rather than silently). The handle is part of the
- *  interface (D173), so the row container moves with the composition and the gate reads the handle, not the
- *  tag. */
+ *  text of its control, and the clause printed under it. Round 18 §2 (letter 2026-12-12) deleted the row's
+ *  wrapper div — it was a two-child container and card 3's wrappers measured an unnamed start at 1194 — so
+ *  a row is now the anchor carrying `data-join-row` plus the `<p>` clause that follows it, if the resolver
+ *  carries one (round 9 §6 moved the rows out of `<ul>`/`<li>` into the three door cards because a
+ *  single-item `<ul>` was the defect the composition brief names). The handle is part of the interface
+ *  (D173), so the row moves with the composition and the gate reads the handle, not the tag (D264): the
+ *  match is the anchor and its optional following clause, and a row whose clause the resolver does not have
+ *  fails the text comparison loudly rather than silently. */
 const ANCHOR_RE = /<a\b([^>]*\bdata-join-kind="([a-z]+)"[^>]*)>([\s\S]*?)<\/a>/;
-const ROW_RE = /<div\b[^>]*\bdata-join-row\b[^>]*>([\s\S]*?)<\/div>/g;
+const ROW_RE = /<a\b[^>]*\bdata-join-row\b[^>]*>[\s\S]*?<\/a>(?:\s*<p\b[^>]*>[\s\S]*?<\/p>)?/g;
 const PARA_RE = /<p\b[^>]*>([\s\S]*?)<\/p>/g;
 const attr = (attrs, name) => new RegExp(`${name}="([^"]*)"`).exec(attrs)?.[1] ?? null;
 const text = (html) =>
@@ -139,7 +140,7 @@ const parseDay = (s) => {
 export const paintedChannels = (html) => {
   const out = [];
   for (const block of html.matchAll(ROW_RE)) {
-    const inner = block[1];
+    const inner = block[0];
     const a = ANCHOR_RE.exec(inner);
     if (!a) continue;
     const gives = [...inner.matchAll(PARA_RE)].map((m) => text(m[1])).pop() ?? '';
@@ -355,10 +356,10 @@ if (selftest) {
   }
   // The page's own painted bytes must be read by the same parser the selftest plants into: the fixture below
   // is the shape `join.astro` emits (attributes in any order, an sr-only span inside the anchor). Round 9 §6
-  // moved the rows to `data-join-row` divs and the kind headings to card h3s — the fixture is the shape the
-  // page emits NOW, because a fixture of the old shape would keep the parser honest about a page that no
-  // longer ships.
-  const fixture = `<h3 id="join-social">Follow</h3><div data-join-row><a href="${urls.meetupGroup}" target="_blank" data-control="primary" data-join-kind="social" data-join-platform="Meetup">Join the Meetup group<span class="sr-only">, opens in a new tab</span></a><p class="mt-2">The club's member list.</p></div>`;
+  // moved the rows to `data-join-row` divs and the kind headings to card h3s; round 18 §2 deleted the row's
+  // wrapper div and moved the handle to the anchor — the fixture is the shape the page emits NOW, because a
+  // fixture of the old shape would keep the parser honest about a page that no longer ships.
+  const fixture = `<h3 id="join-social">Follow</h3><a href="${urls.meetupGroup}" target="_blank" data-join-row data-control="primary" data-join-kind="social" data-join-platform="Meetup">Join the Meetup group<span class="sr-only">, opens in a new tab</span></a><p class="text-body">The club's member list.</p>`;
   const parsed = paintedChannels(fixture);
   const parseOk = parsed.length === 1 && parsed[0].kind === 'social' && parsed[0].platform === 'Meetup' && parsed[0].text === 'Join the Meetup group, opens in a new tab' && parsed[0].gives === "The club's member list.";
   console.log(`${parseOk ? 'ok   parsed' : 'FAIL parsed'}  the parser reads what the page emits   ${JSON.stringify(parsed[0] ?? null)}`);
