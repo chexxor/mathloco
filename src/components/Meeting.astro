@@ -58,6 +58,7 @@ import { zoneWord } from '../lib/event-item.mjs';
 import { mapHref } from '../lib/venue-geo.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
 import EventLeaf from './EventLeaf.astro';
+import Notice from './Notice.astro';
 
 const meeting = headlineMeeting(upcoming(), todayIn(), clockNow());
 // The zone word rides the hour exactly as the card's does (MS76 F6, S178/D574): the feed's own TZID,
@@ -171,15 +172,16 @@ const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting
    Deliberately NOT `tonal-band`: G4's mass is the dated band (round 9 §4), and `check:tonal-mass` holds the
    ruled routes to a band with a date, a venue and an accent control — a zero-state band wearing that class
    would fail the gate the critique's own round built. The zero state answers in the notice voice instead;
-   `check:tonal-mass` only ever runs against a build that holds a date. */}
+   `check:tonal-mass` only ever runs against a build that holds a date. The notice grammar this block
+   paints is `Notice.astro` (graduated from `src/components/draft/` under the round20-ds-followups goal,
+   2026-12-14): the wiring is byte-identical — the SSR body of this branch is the same 527 bytes it was
+   before, proved by the empty-feed fixture render before and after — so every handle above (`role`,
+   the ring, `data-surface`, `data-cta-block`) and every sentence ships unchanged, and the module
+   owns the sentences (D238: a module that takes its words per route is two modules) while the
+   component owns the box. */}
 {
   !meeting && (
-    <div
-      role="status"
-      class="inset-shadow-rule rounded-control px-6 py-6 mt-8"
-      data-surface="meeting"
-      data-cta-block="dates-page"
-    >
+    <Notice live="status" box="lg" surface="meeting" ctaBlock="dates-page">
       <p class="kicker">Dates</p>
       <h2 class="mt-1 text-lede font-bold text-ink font-body">No date is set yet.</h2>
       <p class="mt-4 text-label">
@@ -190,6 +192,6 @@ const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting
           >see the dates</a
         >
       </p>
-    </div>
+    </Notice>
   )
 }

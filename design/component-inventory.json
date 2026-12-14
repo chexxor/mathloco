@@ -109,7 +109,7 @@
    "callSites": [
     "src/components/EventCard.astro:202",
     "src/components/EventRow.astro:187",
-    "src/components/Meeting.astro:112"
+    "src/components/Meeting.astro:113"
    ]
   },
   {
@@ -192,6 +192,25 @@
    "restSpread": false,
    "callSites": [
     "src/layouts/Layout.astro:113"
+   ]
+  },
+  {
+   "name": "Notice",
+   "file": "src/components/Notice.astro",
+   "kind": "astro",
+   "props": [
+    "word",
+    "title",
+    "caution",
+    "live",
+    "announce",
+    "box",
+    "surface",
+    "ctaBlock"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/Meeting.astro:184"
    ]
   },
   {
