@@ -1,0 +1,32 @@
+{
+  "_provenance": {
+    "status": "DESCRIPTION — a NEW file this round, not a standard. check:lanes reads design/lanes.json and never this file; nothing gates on it. It classifies the starts lanes.json names into ROLE / POSITION / ACCIDENT so the composition's edges, its repeated-row columns, and its shared-component internal insets are told apart instead of being named identically (round-19 critic §1).",
+    "classified": "2026-12-14 by the delegate, from `node scripts/check-lanes.mjs` @1920 re-run on the tip build (6d83afc; dist X-BUILD 6d83afcb 2026-12-14T07:08:17Z): the run's own output is .design/tmp-lanes-rerun-tip.txt (EXIT=0, PASS, every route measured at all three widths); the earlier labelled dump .design/tmp-gate-logs/browser/check:lanes.txt agrees start-for-start. Values are the measured container starts at the ratified width.",
+    "rule": "Round-19 critic §1: ROLE = an edge the composition is built on. POSITION = a column inside a repeated row OR the internal geometry of a shared component (legitimate, not an origin). ACCIDENT = a start nobody chose. Every ACCIDENT start is removed (padding write deleted / element moved to a ROLE) or promoted with a written reason; the cap is not raised.",
+    "finding-402-538": "The critic's two ACCIDENT candidates are NOT stray padding writes, and deleting them is not safely available. 402 (= origin + 24) is the shared Meeting.astro card's px-6 content inset: the card paints [378-941] and its inner row `div.mt-3.flex` starts 24px inside it. 538 (= the card's copy lane) starts after the EventLeaf date chip (`w-28` = 112px, [402-514]) plus the inner row's `sm:gap-6` (24px): 402 + 112 + 24 = 538. Meeting.astro renders on ALL FOUR routes (round 18 §5's one <Meeting>), so deleting the px-6 — or the leaf+gap that places 538 — would paint the date chip and the facts against the card's rounded edge on every route: a visual regression, and a change to a shared component the round-19 prompt forbids fixing per-route. Both are therefore resolved by the critic's own second option — PROMOTED, with this written reason — not removed. They stay named in lanes.json (card-inset, card-facts); that naming is accurate component geometry, not a bar-move.",
+    "unreachable-under-rule-0": "Two of the critic's §1 targets are not reachable this round without violating Rule 0 or redesigning, and are flagged to the operator rather than forced: (1) 'the SAME 5 ROLE starts on all four routes' — the routes genuinely carry different ROLE starts (/ has rail 498 + apparatus 1141; /dates and /chat carry neither; 1542 is the shell's right END, never a container start), and making them identical would add lanes the composition does not have, which is the redesign the prompt fences out. (2) '/join naming 5' via lanes.json — /join measures 7 starts (3 ROLE + 2 card-internal POSITION + 2 three-up-row POSITION); reaching 5 would require deleting 402/538 (the regression above) or editing the frozen lanes.json. check:lanes already exits 0 with CAP still 7 and 0 findings, which is the measurable half of that criterion."
+  },
+  "at": 1920,
+  "routes": {
+    "/": {
+      "ROLE": { "origin": 378, "rail": 498, "prose-end": 941, "apparatus": 1141 },
+      "POSITION": { "card-inset": 402, "card-facts": 538 },
+      "ACCIDENT": {}
+    },
+    "/dates": {
+      "ROLE": { "origin": 378, "prose-end": 941 },
+      "POSITION": { "card-inset": 402, "card-facts": 538, "card-address": 597 },
+      "ACCIDENT": {}
+    },
+    "/join": {
+      "ROLE": { "origin": 378, "rail": 498, "prose-end": 941 },
+      "POSITION": { "card-inset": 402, "card-facts": 538, "card-2": 774, "card-3": 1170 },
+      "ACCIDENT": {}
+    },
+    "/chat": {
+      "ROLE": { "origin": 378, "prose-end": 941 },
+      "POSITION": { "card-inset": 402, "card-facts": 538, "thread-2": 777, "thread-3": 1175 },
+      "ACCIDENT": {}
+    }
+  }
+}
