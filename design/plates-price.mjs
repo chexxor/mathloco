@@ -50,11 +50,11 @@ for (const w of widths) {
         ['design/grill/dist-measure.mjs', dist, '/', 'design/grill/plates-price.js', w, h],
         { encoding: 'utf8' });
       json = JSON.parse(raw.slice(raw.indexOf('{')));
-    } catch {
-      if (attempt < 2) console.error(`  no report at ${w}px — retrying once`);
+    } catch (e) {
+      if (attempt < 2) console.error(`  no report at ${w}px — retrying once (parse: ${e.message})`);
     }
   }
-  if (!json) { console.error(`plates-price: no report at ${w}px after 2 attempts`); process.exit(1); }
+  if (!json) { console.error(`plates-price: no report at ${w}px after 2 attempts — a parse error above means the parser is dead, not firefox`); process.exit(1); }
   out.push({ width: w, ...json });
 }
 

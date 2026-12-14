@@ -41,10 +41,10 @@ for (const w of widths) {
   let json;
   try {
     json = JSON.parse(raw.slice(raw.indexOf('{')));
-  } catch {
+  } catch (e) {
     // A firefox that posted nothing is a flake this rig has seen before (design/README.md: the render
     // gate retries it). Retrying once is cheaper than trusting a row of numbers with a hole in it.
-    console.error(`  no report posted at ${w}px — retrying once`);
+    console.error(`  no report posted at ${w}px — retrying once (parse: ${e.message})`);
     json = JSON.parse(execFileSync(process.execPath,
       ['design/grill/dist-measure.mjs', dist, '/', 'design/grill/nav-fit.js', w, h], { encoding: 'utf8' }));
   }

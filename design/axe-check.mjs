@@ -54,8 +54,8 @@ for (const route of routes) {
           ['design/grill/dist-measure.mjs', 'dist/client', route, 'design/grill/axe-run.js', w, h, '--prelude', PRELUDE],
           { encoding: 'utf8', env: { ...process.env, PAGE_MEASURE_HOLD_MS: '60000', PAGE_MEASURE_ATTEMPTS: '1' } });
         json = JSON.parse(raw.slice(raw.indexOf('{')));
-      } catch {
-        if (attempt < 2) console.error(`  no report for ${route} @${w} — retrying once`);
+      } catch (e) {
+        if (attempt < 2) console.error(`  no report for ${route} @${w} — retrying once (parse: ${e.message})`);
       }
     }
     results.push({ route, width: w, report: json });

@@ -91,9 +91,9 @@ for (const w of widths) {
     const raw = execFileSync(process.execPath,
       ['design/grill/dist-measure.mjs', 'dist/client', '/', 'design/grill/nav-lockup.js', w, h, `${TMP}/nav-${w}.png`],
       { encoding: 'utf8' });
-    try { json = JSON.parse(raw.slice(raw.indexOf('{'))); } catch { console.error(`  no report posted at ${w}px — retrying once`); }
+    try { json = JSON.parse(raw.slice(raw.indexOf('{'))); } catch (e) { console.error(`  no report posted at ${w}px — retrying once (parse: ${e.message})`); }
   }
-  if (!json) { console.error(`nav-lockup: firefox posted nothing at ${w}px after two attempts`); process.exit(1); }
+  if (!json) { console.error(`nav-lockup: no report at ${w}px after two attempts — a parse error above means the parser is dead, not firefox (the 5c00e1f class: encoding:'utf8' returns a string)`); process.exit(1); }
   const rung = rungFor(w);
   rows.push({ width: w, available: json.available, gap: json.gap, rung: rung.name, rungFrom: rung.from, nameWidth: json.nameWidth, mark: json.mark, labels: json.labels, variants: json.variants, faces: json.fonts,
     // The rung the artifact paints against the rung the token block declares. A row that paints the floor's

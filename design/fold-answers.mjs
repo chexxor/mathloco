@@ -57,8 +57,8 @@ for (const w of widths) {
           ['design/grill/dist-measure.mjs', dist, '/', 'design/grill/fold-answers.js', w, h],
           { encoding: 'utf8' });
         json = JSON.parse(raw.slice(raw.indexOf('{')));
-      } catch {
-        if (attempt < 2) console.error(`  no report at ${w}x${h} — retrying once`);
+      } catch (e) {
+        if (attempt < 2) console.error(`  no report at ${w}x${h} — retrying once (parse: ${e.message})`);
       }
     }
     // One viewport failing must not swallow the others: before this, the first bad width exited the
