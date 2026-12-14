@@ -36,6 +36,15 @@
 // that paints nothing on a run is printed as a note, not a failure: several of these surfaces are
 // conditional states that are not always on the page.
 //
+// Two exemptions cannot ride a handle (added under the round20-ds-followups goal's operator letter,
+// 2026-12-14, decision 3): the particulars `<dl>` on `/` carries no `data-` handle at all, and the
+// hero media plate carries `data-slot="PS-1"`, a key fill-measure.js's handle regex does not collect.
+// Their ruled widths live in the composition letters, not in the markup, so EXEMPT_ELEMENTS keys them
+// on the identity the finding itself prints — route + tag + first class — the only stable identity
+// the report carries. The direction of staleness is the safe one: a key that stops matching returns
+// the finding LOUDLY the day the markup moves (the stale-planting trap, D265, is the reverse
+// direction — a planting that matches nothing passes silently).
+//
 // The population is design/fill-measure.js's `scope` report. The same element can surface under
 // several `why` labels; the verdict de-dupes by (tag, class, width, cap) so one leak is one finding.
 //
@@ -64,10 +73,24 @@ const EXEMPT = {
 };
 const EXEMPT_SURFACES = new Set(['no-next-meeting', 'calendar-answer', 'masthead']);
 
-const exempted = (s) => {
+// Route-scoped element-identity exemptions, each naming its authority (see the header). Keyed
+// `${route}:${tag}.${firstClass}` — the same identity the finding line prints — because the two
+// elements below carry no handle this gate's probe collects, and the operator's letter of
+// 2026-12-14 (decision 3) named both authorities for the exemption.
+const EXEMPT_ELEMENTS = {
+  '/:dl.mt-4': 'the particulars list: round 18 §4b (S227/4a) puts the fact in the measure lane — the max-w-measure cap IS the ruled lane the letter names, not a leak (operator letter 2026-12-14, decision 3)',
+  '/:div.mt-12': 'the hero media plate PS-1: S227/3a rules the 512px sm:max-w-lg cap — the width it wore at 640-1023, the same figure at every width; the reference-image round may re-open the composition (operator letter 2026-12-14, decision 3)',
+};
+
+const exempted = (s, route) => {
   for (const h of s.handles || []) {
     if (EXEMPT[h]) return EXEMPT[h];
     if (h === 'surface' && EXEMPT_SURFACES.has(s.surfaceValue)) return `ruled surface "${s.surfaceValue}" (D639)`;
+  }
+  const first = (s.cls || '').split(/\s+/)[0];
+  if (first) {
+    const key = `${route}:${s.tag}.${first}`;
+    if (EXEMPT_ELEMENTS[key]) return EXEMPT_ELEMENTS[key];
   }
   return null;
 };
@@ -105,7 +128,7 @@ export const measureScopeFindings = (reports) => {
       if (s.reading) continue; // the measure is a reading rule; reading elements set it, they do not break it
       if (s.maxW === null || s.maxW < lo || s.maxW > hi) continue; // no cap, or not the reading measure
       if (s.textOnly) continue; // a text-only wrapper: the measure is the reading band working (D639)
-      const why = exempted(s);
+      const why = exempted(s, r.route);
       if (why) continue; // a ruled surface keeps its width (D639 names each authority)
       const where = `<${s.tag}${s.cls ? `.${s.cls.split(/\s+/)[0]}` : ''}>${s.handles && s.handles.length ? ` [${s.handles.join(',')}]` : ''}`;
       fails.push({ rule: 'cap-too-tight', route: r.route, detail: `${where} is not reading but carries the reading measure as its cap (${s.maxW}px, inside ${Math.round(lo)}-${Math.round(hi)}px = 0.9-1.1 x ${r.measurePx}px) — the measure leaked onto an apparatus element; give it no cap, or move the cap onto its reading children` });
@@ -173,6 +196,22 @@ const runSelftest = () => {
     { name: 'a handle that is not in the exemption table does NOT exempt', rep: [
       { route: '/chat', measurePx: M, scope: [
         entry({ tag: 'section', w: 512, maxW: 512, handles: ['thread'] }),
+      ] },
+    ], want: ['cap-too-tight'] },
+    { name: 'the two element-identity exemptions hold: the particulars dl and the PS-1 plate are exempt by their named authorities (letter 2026-12-14, decision 3)', rep: [
+      { route: '/', measurePx: M, scope: [
+        entry({ tag: 'dl', cls: 'mt-4 max-w-measure space-y-3 text-body', w: 563, maxW: 563.2, why: 'apparatus' }),
+        entry({ tag: 'div', cls: 'mt-12 relative sm:max-w-lg', w: 512, maxW: 512 }),
+      ] },
+    ], want: [] },
+    { name: 'the element-identity exemptions are route-scoped: the same dl shape on another route is still red', rep: [
+      { route: '/dates', measurePx: M, scope: [
+        entry({ tag: 'dl', cls: 'mt-4 max-w-measure space-y-3 text-body', w: 563, maxW: 563.2, why: 'apparatus' }),
+      ] },
+    ], want: ['cap-too-tight'] },
+    { name: 'the element-identity exemption is identity-scoped: a different first class on the same route is still red', rep: [
+      { route: '/', measurePx: M, scope: [
+        entry({ tag: 'dl', cls: 'mt-6 max-w-measure space-y-3 text-body', w: 563, maxW: 563.2, why: 'apparatus' }),
       ] },
     ], want: ['cap-too-tight'] },
     { name: 'the cap band is pinned from both sides: a 0.89x-measure cap passes, a 0.90x-measure cap is red', rep: [
