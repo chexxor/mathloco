@@ -69,7 +69,15 @@ const CLUSTER_NOTE = /<p class="text-label text-ink-3">No sign-up page for this 
 // `SignUpLinksCluster.svelte`'s own element, class list and attribute list, copied from the component rather
 // than remembered. Trigger that makes the seed unnecessary: the day `splitPaths(...).standing` is non-empty for
 // a printed date.
-const CLUSTER_ROOT = 'class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1" data-rsvp-cluster data-rsvp-state="none" data-rsvp-date="2026-12-05" data-rsvp-hour="12:00" data-rsvp-snapshot="none" data-rsvp-age="unknown" data-rsvp-discord-snapshot="none" data-rsvp-discord-age="unknown"';
+// Re-derived 2026-12-14: the seed root carries `lg:col-span-2`, the span the row's own exit line wears.
+// The row became a two-column grid (`lg:grid-cols-[7rem_minmax(0,1fr)]`, EventRow.astro's band/row drawing),
+// and a grid item auto-placed before the exit line lands in the FIRST column - the leaf's 7rem = 112px lane.
+// In that lane the seeded anchor's text wraps to two lines, and two label lines (2 x 16px) measure 32px
+// WITHOUT min-h-8 - so the "sign-up label loses its 32px box" planting stripped the class and the gate still
+// measured 32px and PASSED (@measured 2026-12-14 by .design/tmp-repro-signup.mjs and the selftest run:
+// "the gate PASSED on a page with a broken logo"). The span gives the cluster the same full-width lane the
+// exit line has, the anchor sits on one line (18px), and the planted strip takes it under the 31px bar.
+const CLUSTER_ROOT = 'class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 lg:col-span-2" data-rsvp-cluster data-rsvp-state="none" data-rsvp-date="2026-12-05" data-rsvp-hour="12:00" data-rsvp-snapshot="none" data-rsvp-age="unknown" data-rsvp-discord-snapshot="none" data-rsvp-discord-age="unknown"';
 // Where the island's cluster sat on the page of record: directly above the row's exit line. MS78 (S194, D589)
 // put the exit line inside the card and changed its classes, so the seed is anchored on the HANDLE alone and not
 // on a class list (D190): @measured 2026-12-06 the artifact prints

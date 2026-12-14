@@ -245,13 +245,26 @@ const LEAF_RE = /data-leaf data-event-rail class="[^"]*"/;
 // 7 of 54 wrong, every one an anchor rotted by the round-10/11 markup moves or the calendar). The lesson is
 // the same one the header states: the handle is the contract, the tag is not - match both shapes.
 const EXITS_RE = /<(?:p|div) data-exit-line[^>]*>/;
-const WRAPPER_RE = /<div data-surface="next-meeting"[^>]*max-w-measure/;
+// Re-derived 2026-12-14: round 17 (critic 2026-12-12, work order b) replaced the literal `max-w-measure` cap
+// with `max-w-(--layout-measure)` (the 563px prose column), so the anchor above - a literal class token inside
+// the match - matched nothing and wide-short threw "changed nothing" @measured 2026-12-14 by the selftest run.
+// The anchor is the handle alone (D173); the mutator below removes whatever `max-w-` token the tag carries, so
+// the case survives the cap being renamed again, and a tag with NO cap makes the mutation change nothing -
+// plant() throws loudly instead of the case passing on an unmutated page (D265).
+const WRAPPER_RE = /<div data-surface="next-meeting"[^>]*>/;
 // Re-anchored 2026-12-11 with EXITS_RE, same day and same cause: the round-10 row-grammar move (S224/D628 on
 // the hero, S223/D627 on the row) made the copy zone a `<dl>` on both surfaces, and the anchor matched a
 // `<div ... class="min-w-0 flex-1"` that no surface paints any more. The tag is matched loosely; the mutation
 // below injects the width INTO the matched opening tag so the element's own type (and its `</dl>` close) is
 // never orphaned - the old replace-with-a-div shape left a dangling `</dl>` once the zone became one.
-const COPY_RE = /<(?:dl|div) data-copy data-event-copy[^>]*>/;
+// Re-derived 2026-12-14 for the unified card: round 18 §5 (critique 2026-12-13) made the hero's copy zone the
+// `<Meeting>` band's `<div class="min-w-0 flex-1" data-copy data-event-copy>` - class FIRST, then the handles -
+// and the adjacency anchor above (`<div data-copy`) matched nothing on `/`: copy-narrow threw "changed nothing"
+// @measured 2026-12-14 by `npm run check:card-size:selftest` (1 of 6 wrong). The anchor is now the two handles
+// in ANY order and position - lookaheads over the opening tag, so the `/dates` row's `<dl data-copy ...>` still
+// matches and a tag carrying only `data-copy-prose` does not (`[\s>]` after each handle: `-` is not a word
+// boundary, so `\bdata-copy\b` alone matches the prefix of `data-copy-prose`).
+const COPY_RE = /<(?:dl|div)(?=[^>]*\bdata-copy[\s>])(?=[^>]*\bdata-event-copy[\s>])[^>]*>/;
 // The venue-address paragraph, found by its handle rather than by its words. Every planting below that
 // touches the hero card must survive a venue changing address (D265: a planting whose anchor no longer
 // exists throws "changed nothing" instead of quietly testing nothing), so the shape is matched and the
@@ -293,21 +306,29 @@ function plant(name, mutator, widths = PLANT_WIDTHS, folds = FOLDS, route = '/')
 
 const shipped = () => run(DIST, routesWithCards(DIST)).findings;
 
-/** How tall the detail planting has to be to breach R5 on the card the artifact actually ships.
+/** How tall the detail planting has to be to breach R4 (and with it R5) on the card the artifact actually ships.
  *  DERIVED, not typed (D265): the bound is `fold.h + fold.h/6`, so a planted block has to be at least
- *  (bound - shipped control top) tall before R5 can fire at all. MS79 (S195, D590) shortened the hero card
- *  by 36px at the 320 floor - the exit labels now name the platform instead of the join phrase, so the exit
- *  line no longer wraps - and the typed 160px block that overshot the bound by 19px @measured 2026-12-06 by
- *  this selftest printed `fold-overrun` only @measured 2026-12-07: R5 was silently un-testable, which is the
- *  D173 class (a planting that cannot fire is not a detector). +20px of slack keeps the case on the far side
- *  of the bar whatever the card does next. */
+ *  (bound - shipped block bottom) tall before R4 can fire at all. Re-derived 2026-12-14 from the BLOCK BOTTOM,
+ *  not the control top: round 18 §5 moved the exits sentence and the ask row OUT of the band, and the probe's
+ *  `blockBottom` is the band's bottom while no `[data-event-stack]` is painted (the feed holds one date), so
+ *  the old control-top derivation sized the spacer to clear the control but leave the block short of the
+ *  ceiling - `R4 fired at nothing, not at both folds` @measured 2026-12-14 by the selftest run. Measured on
+ *  this branch's artifact (design/grill/dist-measure.mjs, Linux native, Firefox): block bottom 767.2 @320x844
+ *  and 727.2 @390x844 against the 985px ceiling, so the binding fold is 390 and the spacer needs >257.8px.
+ *  The control rides BELOW the band at both folds (control tops 887.6 and 851.4), so a spacer that clears the
+ *  block's ceiling clears the control's bound with it (primary top + px > 985 at both: 1165.6 and 1129.4).
+ *  +20px of slack keeps the case on the far side of the bar whatever the card does next. */
 function detailPlantPx() {
-  const fold = FOLDS[0];
-  const row = run(DIST, ['/'], [fold.w], FOLDS).rows.find((r) => r.h === fold.h);
-  const top = row?.report?.block?.primary?.top;
-  if (!top) throw new Error('check:card-size selftest: the shipped hero card paints no [data-control="primary"], so R5 has nothing to derive a planting height from (D173)');
-  const bound = fold.h + Math.round(fold.h / OVERRUN_DIVISOR);
-  return Math.max(40, Math.ceil(bound - top + 20));
+  let px = 40;
+  for (const fold of FOLDS) {
+    const row = run(DIST, ['/'], [fold.w], [fold]).rows[0];
+    const block = row?.report?.block;
+    if (!block?.blockBottom) throw new Error('check:card-size selftest: the shipped hero card declares no measurable block bottom, so R4 has nothing to derive a planting height from (D173)');
+    if (!block.primary) throw new Error('check:card-size selftest: the shipped hero card paints no [data-control="primary"], so R5 has nothing to derive a planting height from (D173)');
+    const bound = fold.h + Math.round(fold.h / OVERRUN_DIVISOR);
+    px = Math.max(px, Math.ceil(bound - block.blockBottom + 20));
+  }
+  return px;
 }
 
 CASES.push({ id: 'control-shipped-artifact', expect: 'clean', run: () => shipped() });
@@ -329,12 +350,21 @@ CASES.push({ id: 'rail-beside-copy-shrink-0', expect: ['copy-squeeze'], run: () 
     .replace(LEAF_RE, 'data-leaf data-event-rail style="width:424px;flex-shrink:0"'), PLANT_WIDTHS, NO_FOLDS) });
 
 // 2. the same squeeze without the row: an inline width on the copy zone.
+// Re-derived 2026-12-14: the unified card's copy zone is a `min-w-0 flex-1` flex item, and `flex: 1 1 0%`
+// makes flex-basis win over `width` - a bare width:88px planted nothing the layout felt and the case went
+// silent (`expected copy-squeeze, got nothing` @measured 2026-12-14 by the selftest run). The mutation now
+// pins the basis too: `flex:0 0 88px` squeezes the hero's flex lane, and the same declaration is inert on the
+// `/dates` row's grid `<dl>`, where `width:88px` still does the squeezing - one mutation, both surfaces.
 CASES.push({ id: 'copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
-  plant('copy-narrow', (h) => h.replace(COPY_RE, (tag) => tag.slice(0, -1) + ' style="width:88px">'), PLANT_WIDTHS, NO_FOLDS) });
+  plant('copy-narrow', (h) => h.replace(COPY_RE, (tag) => tag.slice(0, -1) + ' style="width:88px;flex:0 0 88px">'), PLANT_WIDTHS, NO_FOLDS) });
 
 // 3. a card inflated past its own width by adding lines (R2, independent of R1's text).
+// Re-anchored 2026-12-14 inside the band: round 18 §5 moved the exits sentence below the `.rounded-card`, so a
+// spacer before it grew the WRAPPER but not the measured CARD box - the case went silent (`expected
+// card-taller-than-wide, got nothing` @measured 2026-12-14 by the selftest run). The padding is now planted in
+// the band's copy zone, after the venue address: inside the measured box, below every answer handle.
 CASES.push({ id: 'card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
-  plant('card-tall', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:420px"></div>${tag}`), PLANT_WIDTHS, NO_FOLDS) });
+  plant('card-tall', (h) => h.replace(ADDRESS_RE, (tag) => `${tag}<div style="height:420px"></div>`), PLANT_WIDTHS, NO_FOLDS) });
 
 // 4. the whole block shoved down, so the ANSWERS themselves sit past the fold - and it must fire at BOTH
 // folds, because the two widths wrap the copy differently and a rule that only checks one of them misses the
@@ -353,13 +383,16 @@ CASES.push({ id: 'answers-inside-headroom-bar', expect: ['answer-zone-past-fold'
   plant('headroom', (h) => h.replace('<div data-surface="next-meeting"',
     '<div style="height:260px"></div><div data-surface="next-meeting"')) });
 
-// 4c. R4 on its own: the DETAIL grows while the answers stay above the fold. A 160px block between the prose
-// and the exits band pushes the exits 160px further down without moving a single answer - the exact shape of
-// "somebody adds a paragraph and nobody notices the card left the screen". It must fire fold-overrun at both
-// folds and stay silent on R3.
+// 4c. R4 on its own: the DETAIL grows while the answers stay above the fold. The exact shape of "somebody adds
+// a paragraph and nobody notices the card left the screen". It must fire fold-overrun at both folds and stay
+// silent on R3. Re-anchored 2026-12-14 inside the band's copy zone, after the venue address (the same move
+// card-padded-tall re-derived): round 18 §5 moved the exits below the band, so a spacer before the exits line
+// grew nothing the probe measures - `R4 fired at nothing, not at both folds` @measured 2026-12-14 by the
+// selftest run. A spacer after the address grows the measured card (blockBottom IS the band's bottom while no
+// stack is painted) without moving a single answer handle, and detailPlantPx sizes it off the block bottom.
 CASES.push({ id: 'detail-grows-answers-stay', expect: ['fold-overrun', 'primary-control-past-bound'], run: () => {
   const px = detailPlantPx();
-  const findings = plant('detail-grow', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:${px}px"></div>${tag}`), WIDTHS, FOLDS);
+  const findings = plant('detail-grow', (h) => h.replace(ADDRESS_RE, (tag) => `${tag}<div style="height:${px}px"></div>`), WIDTHS, FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('planting moved the answers past the fold - R3 and R4 are not separable in this fixture');
   const fired = new Set(findings.filter((f) => f.rule === 'fold-overrun').map((f) => f.detail.match(/@(\d+)x(\d+):/)[1]));
   if (fired.size < FOLDS.length) throw new Error(`R4 fired at ${[...fired].join(', ') || 'nothing'}, not at both folds`);
@@ -407,7 +440,7 @@ CASES.push({ id: 'stack-deck-inflates-block', expect: ['fold-overrun'], run: () 
 // card: the answers never move (R3 silent) while the control crosses its own bound. Where the 141px line
 // itself sits is pinned from both sides by the pins below, without firefox (D471).
 const ASK_RE = /<div data-ask[^>]*>/;
-CASES.push({ id: 'primary-control-pushed-past-bound', expect: ['primary-control-past-bound', 'fold-overrun'], run: () => {
+CASES.push({ id: 'primary-control-pushed-past-bound', expect: ['primary-control-past-bound'], run: () => {
   // The spacer goes ABOVE the ask row, not inside it. @measured 2026-12-06 by this selftest (Linux native,
   // Firefox): a spacer inserted INSIDE `data-ask` - a `flex flex-wrap items-center` row - is a 0-wide flex
   // item, so the row grows to 160px tall and `items-center` lifts the shout to its middle: the control's top
@@ -418,6 +451,15 @@ CASES.push({ id: 'primary-control-pushed-past-bound', expect: ['primary-control-
   // 160px block reached 937.6/897.6 - inside the 985px bound at BOTH folds, R5 went silent, and this run is
   // what proved it wrong (2 of 54 cases). The bound needs >207.4px @320 and >247.4px @390; 288px clears both
   // with 80.6px and 40.6px of room @measured 2026-12-09 by `npm run check:card-size` (Linux native).
+  // Re-derived 2026-12-14 - the EXPECTATION, not the spacer: round 18 §5 moved the ask row out of the band,
+  // and the probe's blockBottom is the band's bottom (no stack is painted - the feed holds one date), so the
+  // spacer above the ask row no longer grows the measured block and fold-overrun went silent (`expected
+  // primary-control-past-bound, fold-overrun, got primary-control-past-bound` @measured 2026-12-14 by the
+  // selftest run). The case's stated purpose is unchanged and still proved: R5 measures the CONTROL rather
+  // than the card - the answers never move (R3 guard below) while the control crosses its own bound. The
+  // block's side of that separation is planted by detail-grows-answers-stay, inside the band. The 288px still
+  // fires R5 at both folds (control tops 887.6/851.4 + 288 = 1175.6/1139.4 vs the 985px bound @measured
+  // 2026-12-14 by design/grill/dist-measure.mjs, Linux native).
   const findings = plant('control-push', (h) => h.replace(ASK_RE, (tag) => `<div style="height:288px"></div>${tag}`), [], FOLDS);
   if (findings.some((f) => f.rule === 'answer-zone-past-fold')) throw new Error('the control planting moved the answers - R5 is not separable from R3 in this fixture');
   return findings;
@@ -441,7 +483,7 @@ CASES.push({ id: 'primary-control-inside-bound', expect: 'clean', run: () => {
 // `/dates` row, not only on the hero. A gate widened to six cards and tested on one of them is a gate that
 // passed the page it never measured (D507, D282).
 CASES.push({ id: 'row-copy-zone-inline-narrow', expect: ['copy-squeeze'], run: () =>
-  plant('row-copy-narrow', (h) => h.replace(COPY_RE, (tag) => tag.slice(0, -1) + ' style="width:88px">'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
+  plant('row-copy-narrow', (h) => h.replace(COPY_RE, (tag) => tag.slice(0, -1) + ' style="width:88px;flex:0 0 88px">'), PLANT_WIDTHS, NO_FOLDS, '/dates') });
 CASES.push({ id: 'row-card-padded-tall', expect: ['card-taller-than-wide'], run: () =>
   plant('row-card-tall', (h) => h.replace(EXITS_RE, (tag) => `<div style="height:420px"></div>${tag}`), PLANT_WIDTHS, NO_FOLDS, '/dates') });
 // R1b: a row that drops its copy-zone handle. Nothing else on the page changes, the row still paints its
@@ -465,12 +507,22 @@ CASES.push({ id: 'control-stacked-short-copy', expect: 'clean', run: () =>
   // cadence moved to one surface (MS74, S164) and the printed address lost its ", Minnesota" @measured
   // 2026-12-04 by `npm run check:card-size:selftest` ("planting short-copy changed nothing - the anchor it
   // edits is gone from the built page"). A control anchored on words rots the day the words change.
+  // Re-derived 2026-12-14 - the HALF, not the derivation: round 18 §5 put the address inside the copy zone,
+  // where R1 measures every paragraph, and the street half ("8100 Minnetonka Boulevard", 25 chars) wraps to
+  // 2 lines at 15 characters at the 320 floor - a real R1 defect, so the control planting one and expecting
+  // clean went red (`expected clean, got copy-squeeze` @measured 2026-12-14 by the selftest run). The short
+  // copy must stay LEGAL: the CITY half ("Saint Louis Park", 16 chars) is one line at every width the case
+  // measures, so the gate still says nothing @measured 2026-12-14 by design/grill/dist-measure.mjs on the
+  // planted fixture (Linux native, Firefox). Last segment when the address carries a comma, the whole thing
+  // when it does not - the shape stays derived from the painted address.
   plant('short-copy', (h) => h.replace(ADDRESS_RE, (tag) => {
-    const short = (tag.match(/data-venue-address="([^"]*)"/)[1] || '').split(',')[0].trim();
+    const full = (tag.match(/data-venue-address="([^"]*)"/)[1] || '');
+    const parts = full.split(',').map((s) => s.trim()).filter(Boolean);
+    const short = parts.length > 1 ? parts[parts.length - 1] : full;
     return tag.replace(/data-venue-address="[^"]*">[^<]*<\/p>/, `data-venue-address="${short}">${short}</p>`);
   })) });
 CASES.push({ id: 'control-wide-short-card', expect: 'clean', run: () =>
-  plant('wide-short', (h) => h.replace(WRAPPER_RE, (m) => m.replace(' max-w-measure', ''))) });
+  plant('wide-short', (h) => h.replace(WRAPPER_RE, (m) => m.replace(/\bmax-w-[^"\s]+/, ''))) });
 
 // The thresholds, pinned from BOTH sides (D471, the pitfall register's "a selftest that stays green when a
 // threshold constant is mutated"): the plantings above are all far below the bars, so nothing in them proves
