@@ -194,10 +194,14 @@ const standingSprite = standing.length ? spriteFor(Astro.locals, markPlatforms(s
     destinations={standing}
     note={paths.note}
     date={paths.date ?? ''}
-    signupState={paths.state}
-    hour={paths.hour ?? 'unsettled'}
-    meetupSnapshot={snapshot.source?.fetchedAt ?? 'none'}
-    meetupAge={age === null ? 'unknown' : age.toFixed(1)}
+    freshness={{
+      state: paths.state,
+      hour: paths.hour ?? 'unsettled',
+      meetupSnapshot: snapshot.source?.fetchedAt ?? 'none',
+      meetupAge: age === null ? 'unknown' : age.toFixed(1),
+      discordSnapshot: 'none',
+      discordAge: 'unknown',
+    }}
   />
   {/* The calendar file, in the standing row rather than in a second paragraph below it: one path to one file,
       and the sentence under it is about that path. `check:dated-surfaces` and `check:ics` own the bytes of

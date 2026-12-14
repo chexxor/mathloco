@@ -28,21 +28,37 @@
 
   type Destination = { platform: string; href: string; label: string; srOnly: string; cta?: string };
 
+  /** The freshness of the snapshot this page prints — one fact-set, one prop (**F-1**, the component-
+   *  composition report of 2026-12-13): six scalars describing one date's freshness became the six fields
+   *  of the object that names them, and the props surface went 9 -> 4. Each field keeps its old default,
+   *  and the div below still paints the same handles (`data-rsvp-state`, `data-rsvp-hour`, …) from the
+   *  same values — the island's rendered output is unchanged; what changed is how the props arrive. */
+  type Freshness = {
+    state: string;
+    hour: string;
+    meetupSnapshot: string;
+    meetupAge: string;
+    discordSnapshot: string;
+    discordAge: string;
+  };
+
   // Props come from SignUpLinks.astro, which is the only place `signUpPaths()` is called for a row. They
-  // are primitives and plain arrays on purpose: everything in here is serialised into the island tag.
-  // The state prop is called `signupState`, not `state`: a local binding named `state` makes `$state` read
-  // as a store subscription of that variable (svelte.dev/e/store_rune_conflict), so a prop spelled the way
-  // the attribute is spelled silently turns every rune in the file into a store call.
+  // are primitives and plain serialisable data on purpose: everything in here is serialised into the
+  // island tag. The grouped prop is `freshness`, never `state`: a binding named `state` makes `$state`
+  // read as a store subscription of that variable (svelte.dev/e/store_rune_conflict); a FIELD named
+  // `state` inside the object is a property access, not a binding, and is safe.
   let {
     destinations = [] as Destination[],
     note = null as string | null,
     date = '',
-    signupState = 'none',
-    hour = 'unsettled',
-    meetupSnapshot = 'none',
-    meetupAge = 'unknown',
-    discordSnapshot = 'none',
-    discordAge = 'unknown',
+    freshness = {
+      state: 'none',
+      hour: 'unsettled',
+      meetupSnapshot: 'none',
+      meetupAge: 'unknown',
+      discordSnapshot: 'none',
+      discordAge: 'unknown',
+    } as Freshness,
   } = $props();
 
   // `null` is the server's value and the first-visit value: no preference, canonical order.
@@ -101,13 +117,13 @@
 <div
   class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1"
   data-rsvp-cluster
-  data-rsvp-state={signupState}
+  data-rsvp-state={freshness.state}
   data-rsvp-date={date}
-  data-rsvp-hour={hour}
-  data-rsvp-snapshot={meetupSnapshot}
-  data-rsvp-age={meetupAge}
-  data-rsvp-discord-snapshot={discordSnapshot}
-  data-rsvp-discord-age={discordAge}
+  data-rsvp-hour={freshness.hour}
+  data-rsvp-snapshot={freshness.meetupSnapshot}
+  data-rsvp-age={freshness.meetupAge}
+  data-rsvp-discord-snapshot={freshness.discordSnapshot}
+  data-rsvp-discord-age={freshness.discordAge}
   data-rsvp-hydrated={hydrated ? 'yes' : undefined}
   data-rsvp-preferred={preferred ?? undefined}
 >

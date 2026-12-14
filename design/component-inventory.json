@@ -1,0 +1,307 @@
+{
+ "rule": "The component inventory: one row per component under src/components/, carrying its props surface (source order, external names, comments and frontmatter prose excluded) and every call site that opens its tag. GENERATED from the source — hand edits are drift; scripts/check-component-inventory.mjs fails the disagreement in both directions, and the props count is where the research’s 7–8 prop threshold (component-composition report §5 [S3], finding F-1) is read.",
+ "gate": "npm run check:component-inventory",
+ "howToRegenerate": "node design/component-inventory.mjs",
+ "generatedBy": "design/component-inventory.mjs",
+ "components": [
+  {
+   "name": "CalendarAnswer",
+   "file": "src/components/CalendarAnswer.astro",
+   "kind": "astro",
+   "props": [
+    "surface",
+    "state",
+    "closedOff"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/HeroSection.astro:559",
+    "src/components/Schedule.astro:515",
+    "src/pages/past.astro:171"
+   ]
+  },
+  {
+   "name": "CallToAction",
+   "file": "src/components/CallToAction.astro",
+   "kind": "astro",
+   "props": [
+    "id",
+    "role",
+    "href",
+    "label",
+    "srOnly",
+    "gloss",
+    "block",
+    "wrap",
+    "arrow",
+    "class"
+   ],
+   "restSpread": true,
+   "callSites": [
+    "src/pages/404.astro:56",
+    "src/pages/404.astro:64",
+    "src/pages/chat.astro:104"
+   ]
+  },
+  {
+   "name": "DiscordSummary",
+   "file": "src/components/DiscordSummary.svelte",
+   "kind": "svelte",
+   "props": [
+    "discordUrl"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/pages/chat.astro:142"
+   ]
+  },
+  {
+   "name": "EventArt",
+   "file": "src/components/EventArt.astro",
+   "kind": "astro",
+   "props": [
+    "slug",
+    "class",
+    "wrapClass"
+   ],
+   "restSpread": false,
+   "callSites": []
+  },
+  {
+   "name": "EventCard",
+   "file": "src/components/EventCard.astro",
+   "kind": "astro",
+   "props": [
+    "item",
+    "title",
+    "exits",
+    "address",
+    "ask",
+    "band"
+   ],
+   "restSpread": false,
+   "callSites": []
+  },
+  {
+   "name": "EventCardTitle",
+   "file": "src/components/EventCardTitle.astro",
+   "kind": "astro",
+   "props": [
+    "heading",
+    "label"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/EventCard.astro:187",
+    "src/components/EventRow.astro:185"
+   ]
+  },
+  {
+   "name": "EventLeaf",
+   "file": "src/components/EventLeaf.astro",
+   "kind": "astro",
+   "props": [
+    "date",
+    "widthClass",
+    "dayClass"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/EventCard.astro:202",
+    "src/components/EventRow.astro:187",
+    "src/components/Meeting.astro:112"
+   ]
+  },
+  {
+   "name": "EventRow",
+   "file": "src/components/EventRow.astro",
+   "kind": "astro",
+   "props": [
+    "item",
+    "band"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/Schedule.astro:558"
+   ]
+  },
+  {
+   "name": "Footer",
+   "file": "src/components/Footer.astro",
+   "kind": "astro",
+   "props": [
+    "datesPainted"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/pages/404.astro:100",
+    "src/pages/chat.astro:150",
+    "src/pages/dates.astro:65",
+    "src/pages/index.astro:46",
+    "src/pages/join.astro:416",
+    "src/pages/past.astro:204"
+   ]
+  },
+  {
+   "name": "HeroSection",
+   "file": "src/components/HeroSection.astro",
+   "kind": "astro",
+   "props": [],
+   "restSpread": false,
+   "callSites": [
+    "src/pages/index.astro:35"
+   ]
+  },
+  {
+   "name": "HorizonBand",
+   "file": "src/components/HorizonBand.astro",
+   "kind": "astro",
+   "props": [],
+   "restSpread": false,
+   "callSites": [
+    "src/pages/index.astro:37"
+   ]
+  },
+  {
+   "name": "LogoMark",
+   "file": "src/components/LogoMark.astro",
+   "kind": "astro",
+   "props": [],
+   "restSpread": false,
+   "callSites": [
+    "src/components/Navigation.astro:172"
+   ]
+  },
+  {
+   "name": "Meeting",
+   "file": "src/components/Meeting.astro",
+   "kind": "astro",
+   "props": [],
+   "restSpread": false,
+   "callSites": [
+    "src/components/HeroSection.astro:469",
+    "src/pages/chat.astro:82",
+    "src/pages/join.astro:110"
+   ]
+  },
+  {
+   "name": "Navigation",
+   "file": "src/components/Navigation.astro",
+   "kind": "astro",
+   "props": [
+    "liveClock"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/layouts/Layout.astro:122"
+   ]
+  },
+  {
+   "name": "PhotoSlot",
+   "file": "src/components/PhotoSlot.astro",
+   "kind": "astro",
+   "props": [
+    "ratio",
+    "slot",
+    "alt",
+    "decorative",
+    "class",
+    "provenance",
+    "caption"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/EventArt.astro:51",
+    "src/components/HeroSection.astro:674",
+    "src/components/Schedule.astro:571"
+   ]
+  },
+  {
+   "name": "PlatformMarks",
+   "file": "src/components/PlatformMarks.astro",
+   "kind": "astro",
+   "props": [
+    "platforms"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/EventCard.astro:160",
+    "src/components/EventRow.astro:169",
+    "src/components/HeroSection.astro:468",
+    "src/components/SignUpLinks.astro:181"
+   ]
+  },
+  {
+   "name": "Schedule",
+   "file": "src/components/Schedule.astro",
+   "kind": "astro",
+   "props": [
+    "variant",
+    "limit"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/pages/dates.astro:47",
+    "src/pages/index.astro:45"
+   ]
+  },
+  {
+   "name": "SignUpLinks",
+   "file": "src/components/SignUpLinks.astro",
+   "kind": "astro",
+   "props": [
+    "item",
+    "lead"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/Schedule.astro:596"
+   ]
+  },
+  {
+   "name": "SignUpLinksCluster",
+   "file": "src/components/SignUpLinksCluster.svelte",
+   "kind": "svelte",
+   "props": [
+    "destinations",
+    "note",
+    "date",
+    "freshness"
+   ],
+   "restSpread": false,
+   "callSites": [
+    "src/components/SignUpLinks.astro:192"
+   ]
+  },
+  {
+   "name": "ThreadArchive",
+   "file": "src/components/ThreadArchive.astro",
+   "kind": "astro",
+   "props": [],
+   "restSpread": false,
+   "callSites": [
+    "src/pages/chat.astro:130"
+   ]
+  },
+  {
+   "name": "ThreadFigure",
+   "file": "src/components/ThreadFigure.astro",
+   "kind": "astro",
+   "props": [],
+   "restSpread": false,
+   "callSites": [
+    "src/components/ThreadArchive.astro:215"
+   ]
+  },
+  {
+   "name": "WhyJoinUs",
+   "file": "src/components/WhyJoinUs.astro",
+   "kind": "astro",
+   "props": [],
+   "restSpread": false,
+   "callSites": [
+    "src/pages/index.astro:36"
+   ]
+  }
+ ]
+}

@@ -71,6 +71,13 @@ const DEPLOY = [
   // so before `build` (D118). Cost @measured 2026-11-12 by this gate: 6.3s gate, 2.2s selftest.
   { name: 'check:svelte', desc: 'svelte-check: every .svelte island plus the TS it reaches - the type surface astro check is blind to' },
   { name: 'check:svelte:selftest', desc: 'the svelte gate can still fail (7 plantings in one fixture run, plus a clean control)' },
+  // The component-composition report's first tooling recommendation (docs/component-composition-score-2026-12-13.md §8.1):
+  // the §5 component census was hand-compiled, and hand-compiled was already wrong once (CallToAction reads "0 props"
+  // while the file destructures ten). design/component-inventory.mjs generates design/component-inventory.json from the
+  // source; this gate re-derives it and fails the disagreement in both directions. Source-only, so before `build` (D118);
+  // the record it guards is tracked, so a clone can run it with no host-local state.
+  { name: 'check:component-inventory', desc: 'the component inventory matches the source: one row per component under src/components/, its props surface (external names, comments and frontmatter prose excluded), its rest-spread flag, and every call site that opens its tag - a prop added or dropped, a rest-spread appearing or vanishing, a call site moving, a component arriving or leaving without its row is the finding (round-19, the report §8.1)' },
+  { name: 'check:component-inventory:selftest', desc: 'the inventory gate can still fail (9 cases: 8 plantings - a prop dropped from the record, a prop invented in it, the rest-spread flag flipped, a component added with no row, a component deleted with its row still in, a call site moved, the record absent, the generator finding nothing (the denominator guard) - plus the shipped record against the source as the clean control; proven able to fail on a real on-disk disagreement too, round-19)' },
   { name: 'check:classes', desc: 'every written class resolves to CSS' },
   // The value behind the class (S042, D321, the second design read §4). DESIGN.md's "Spacing — 4px grid,
   // eight steps" names the ladder and says "never use a step outside that set", and its own Enforcement
