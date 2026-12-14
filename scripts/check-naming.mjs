@@ -45,10 +45,6 @@ const BAND_ANY = /<footer\b[\s\S]*?<\/footer>/;
 const TITLE = /<title>([^<]*)<\/title>/;
 const H1 = /<h1\b[^>]*>[\s\S]*?<\/h1>/;
 const ANCHOR = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/g;
-/** The nav's subordinate date chip (D311) is not part of the page's NAME. It is stripped before the label is
- *  read, so "Dates <span data-nav-date=...>21 Nov</span>" is still the label "Dates" — and an unmarked date
- *  glued to a label is not, which is the planting the selftest plants. */
-const NAV_CHIP = /<span[^>]*data-nav-date="[^"]*"[^>]*>[\s\S]*?<\/span>/g;
 /** The new-tab qualifier (S041) is part of a link's accessible name, never its label as a reader sees it, so
  *  it is stripped before a label is compared with a page name. */
 const SR_ONLY = /<span class="sr-only">[\s\S]*?<\/span>/g;
@@ -82,7 +78,7 @@ export const namingFindings = (input) => {
     const m = NAV_ANY.exec(p.html);
     if (!m) continue;
     for (const a of m[0].matchAll(ANCHOR)) {
-      nav.push({ from: p.route, href: a[1].replace(/\/$/, '') || '/', label: visible(a[2].replace(NAV_CHIP, ' ')) });
+      nav.push({ from: p.route, href: a[1].replace(/\/$/, '') || '/', label: visible(a[2]) });
     }
     void OPEN_TAG;
   }
@@ -209,7 +205,7 @@ export const aliasCensus = (pages) => {
     for (const a of html.matchAll(ANCHOR)) {
       const href = a[1].replace(/\/$/, '') || '/';
       if (!routes.includes(href)) continue;
-      const label = visible(a[2].replace(NAV_CHIP, ' '));
+      const label = visible(a[2]);
       if (!label) continue;
       const key = `${href}\u0000${label}`;
       if (!seen.has(key)) seen.set(key, { href, label, where: route });
@@ -250,9 +246,10 @@ const runSelftest = () => {
     { name: 'the h1 itself may carry the name, no subtitle needed', pages: mutate((h) => h.replace(SUBTITLE, '').replace('When We Meet', 'Dates')), want: [] },
     { name: 'two pages label the same nav route differently', pages: [{ route: '/', html: home.replace('<a href="/schedule">Dates</a>', '<a href="/schedule">Schedule</a>') }, { route: '/schedule', html: good }, { route: '/chat', html: clean[2].html }], want: ['nav-label-inconsistent', 'nav-title-mismatch', 'band-name-drift', 'name-not-on-page'] },
     { name: 'clean control: a 404 page is titled like the site', pages: [...clean, { route: '/404', html: page('Page not found - Matheapolis', navRow, '<main><h1>Page not found</h1></main>', bandRow) }], want: [] },
-    // D311: the nav's subordinate date is chrome, not a name. It must not turn "Dates" into a two-word name.
-    { name: 'clean control: a date chip inside the anchor is not part of the label', pages: mutate((h) => h.replace('<a href="/schedule">Dates</a>', '<a href="/schedule">Dates <span data-nav-date="2026-11-21">21 Nov</span></a>')), want: [] },
-    { name: 'a date glued to the label with no chip fails every surface at once', pages: clean.map((p) => ({ route: p.route, html: p.html.replace('<a href="/schedule">Dates</a>', '<a href="/schedule">Dates 21 Nov</a>') })), want: ['nav-title-mismatch', 'band-name-drift', 'name-not-on-page'] },
+    // The nav's subordinate date chip (D311) is REMOVED by operator ruling 2026-12-14, and with it the strip
+    // that kept its numerals out of the label and the control that proved the strip. A date glued to a label
+    // is still the defect: the label is no longer the page's name.
+    { name: 'a date glued to the label fails every surface at once', pages: clean.map((p) => ({ route: p.route, html: p.html.replace('<a href="/schedule">Dates</a>', '<a href="/schedule">Dates 21 Nov</a>') })), want: ['nav-title-mismatch', 'band-name-drift', 'name-not-on-page'] },
     // S040, the two rules the second design read added: no eyebrow above a heading, and no borrowed heading.
     { name: 'an eyebrow above the h1', pages: mutate((h) => h.replace('<h1>When We Meet</h1>', '<p class="text-label">The calendar</p><h1>When We Meet</h1>')), want: ['eyebrow-above-heading'] },
     { name: 'the round-9 kicker is the declared exception (D614)', pages: mutate((h) => h.replace('<h1>When We Meet</h1>', '<p data-kicker class="kicker">The calendar</p><h1>When We Meet</h1>')), want: [] },
@@ -296,7 +293,7 @@ const fails = namingFindings(pages);
 const navLabels = (() => {
   const m = NAV_ANY.exec(pages[0].html);
   if (!m) return [];
-  return [...m[0].matchAll(ANCHOR)].map((a) => `${visible(a[2].replace(NAV_CHIP, ' '))} -> ${a[1].replace(/\/$/, '') || '/'}`);
+  return [...m[0].matchAll(ANCHOR)].map((a) => `${visible(a[2])} -> ${a[1].replace(/\/$/, '') || '/'}`);
 })();
 console.log(`check:naming — ${pages.length} built page(s); nav names: ${navLabels.join(', ')}`);
 const census = aliasCensus(pages);

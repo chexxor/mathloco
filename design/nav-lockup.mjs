@@ -91,7 +91,7 @@ for (const w of widths) {
     const raw = execFileSync(process.execPath,
       ['design/grill/dist-measure.mjs', 'dist/client', '/', 'design/grill/nav-lockup.js', w, h, `${TMP}/nav-${w}.png`],
       { encoding: 'utf8' });
-    try { json = JSON.parse(raw.subarray(raw.indexOf('{'))); } catch { console.error(`  no report posted at ${w}px — retrying once`); }
+    try { json = JSON.parse(raw.slice(raw.indexOf('{'))); } catch { console.error(`  no report posted at ${w}px — retrying once`); }
   }
   if (!json) { console.error(`nav-lockup: firefox posted nothing at ${w}px after two attempts`); process.exit(1); }
   const rung = rungFor(w);
@@ -161,7 +161,7 @@ function specimen(R) {
         <span class="num">${v.id} · needs ${v.needed} of ${r.available} · ${v.verdict}${v.thinnestPx !== null ? ` · thinnest line ${v.thinnestPx} device px` : ''}</span>
       </div>`).join('');
     return `<section class="width"><h2>@ ${r.width}px — ${r.rung} rung (declared at ${r.rungFrom}px): content box ${r.available}px, gap ${r.gap}px, mark ${rung.mark}px, label ${rung.label}px, wordmark ${rung.wordmark}px</h2>
-      <p class="why">The row is <code>flex-nowrap</code> (D100), so a lockup that needs more than ${r.available}px does not wrap: it fails <code>check:render</code>. <b>C0 is the shipped row</b>, so it reproduces the artifact exactly; C1 is the same row with the sphere removed — the counterfactual that makes the mark's cost a measured delta instead of a guess (D481 §c). N0 is the shipped row with the date chip hidden, so the chip's cost is a measured delta at each rung rather than one number carried across three tiers (D311); M* draws the shipped figure at each candidate size, with its weight re-solved for that size; X* removes the name (refused while <code>check:naming</code> stands, priced anyway so the refusal has a number next to it).</p>
+      <p class="why">The row is <code>flex-nowrap</code> (D100), so a lockup that needs more than ${r.available}px does not wrap: it fails <code>check:render</code>. <b>C0 is the shipped row</b>, so it reproduces the artifact exactly; C1 is the same row with the sphere removed — the counterfactual that makes the mark's cost a measured delta instead of a guess (D481 §c). N0 — the shipped row with the date chip hidden, the chip's measured delta at each rung rather than one number carried across three tiers (D311) — left with the chip itself on 2026-12-14 (**S228**/**D663**); the probe prints it again only if a nav date returns; M* draws the shipped figure at each candidate size, with its weight re-solved for that size; X* removes the name (refused while <code>check:naming</code> stands, priced anyway so the refusal has a number next to it).</p>
       ${body}
       ${shot(r.width)}
       </section>`;

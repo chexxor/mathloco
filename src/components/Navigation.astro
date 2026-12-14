@@ -17,8 +17,9 @@
 // Node 24.22.1, Firefox, faces settled). It is history, not the control: the sphere joined the anchor on
 // 2026-12-03 (MS45, S155, D549) and MS70 (S157, D551) took the lockup one rung up the ramp above 420px, so
 // the row `node design/nav-lockup.mjs --no-build` prints as its CONTROL today needs **266 of 276** at 320,
-// **351 of 376** at 420 and **409 of 580** at 640 @measured 2026-12-03 (Linux native, Node 24.22.1, Firefox,
-// faces settled).
+// **303 of 376** at 420 and **352 of 580** at 640 @measured 2026-12-14 (Linux native, Node 24.22.1, Firefox,
+// faces settled) — the removal re-measured the row in the same commit; the 2026-12-03 figures (351 at 420, 409 at
+// 640) carried the date chip, and the floor's 266 is unchanged because the chip was hidden there.
 //
 // Headroom, as it was measured before the schedule page existed, kept so a later reader does not re-argue it:
 // the row was the wordmark plus `Chat` (171px of the 276 the floor offers), and `Schedule` at 57.6px would have
@@ -30,69 +31,28 @@
 // and `Schedule` came down to `Dates` to pay for it, because the floor cannot hold both words and the shorter
 // candidates (`Join` 24, `Visit` 28, `Meet` 32, `Attend` 42 at 1px of margin) say less than the page does.
 // Every label behind it is a page the build emits (D117), and `check:render` holds the shipped row inside the
-// floor: **266 needed of 276 offered** at 320 @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`
+// floor: **266 needed of 276 offered** at 320 @measured 2026-12-14 by `node design/nav-lockup.mjs --no-build`
 // — 129 for the identity anchor (24 mark + 8 gap + 97 wordmark), 36 + 29 + 24 for the labels and three 16px
-// gaps. Above `--breakpoint-nav-scale` (420px) the same row needs **351** against the 376 that width offers.
-// The nav's subordinate date (2026-11-14, S036/D311): the commissioned read asked for "the next date in the
-// nav". It is taken from `headlineMeeting()` - the SAME call the hero card makes - so the chip cannot disagree
-// with the hero or with the page it points at; there is no second calendar in this file. (Before MS77 the chip
-// re-derived the window itself with `scheduleWindow(upcoming(), todayIn())`; that binding is gone - it read
-// nothing, and astro check flagged it @measured 2026-12-08.)
-//
-// Width, measured on the built row by `node design/nav-lockup.mjs --no-build` (Linux native, Firefox 159.0):
-// at the floor `Dates` alone is 36px and the row needs 266 of the 276 the box offers. The chip is not a second
-// nav item — it sits INSIDE the same anchor, so its price is the measured C0 − N0 delta, not a word plus a gap:
-// **0px** at 320 (the probe's N0 variant shows the span already hidden there costs nothing), **40px** at 390,
-// **48px** at the scale rung and **57px** at the wide rung @measured 2026-12-03. Showing it at the floor would
-// need 266 + 40 = 306px, 30px OVER the 276 the floor has, and
-// `flex-nowrap` means that is a failed probe, not a wrap. So the chip is hidden below the tier where it fits:
-// `hidden xs:inline` with `--breakpoint-xs: 380px` in src/styles/global.css. It paints from 390 up - the row
-// with the chip needs 274 of the 346 that width offers @measured 2026-11-28 by `node design/nav-fit.mjs
-// --no-build --widths 390` - and stays hidden at the 320 floor, where the shipped row needs 234 of 276.
-// The figures here were the 2026-11-15 row (the `21 Nov` chip, the `Ways in`-era sum); they were corrected in
-// the same commit that re-measured them, because a remembered millimetre is how a nav decision gets made
-// against a row the visitor never sees. The round-3 read (§12 criterion 5) asked for the chip
-// at 390px; `sm` (640) was hiding it at a width the measurement says can hold it.
+// gaps. Above `--breakpoint-nav-scale` (420px) the same row needs **303** against the 376 that width offers
+// (anchor 148 + 43 + 35 + 29 + three 16px gaps) @measured 2026-12-14 by the same probe.
+// The subordinate date chip is REMOVED — operator ruling, 2026-12-14: "The '19' in the Nav by the Dates nav
+// item makes me think there are 19 upcoming events it counts, not that the next event is on the 19th." The day
+// numeral beside `Dates` read as a count; the meeting card at the top of `/`, `/dates`, `/chat` and `/join`
+// carries the same fact; and the bar is not sticky ("sticky is still parked", S027/D295 below), so the chip
+// duplicated it at the one place a reader already sees it. The chip's history stays in the rulings that built
+// it — S036/D311 put the subordinate date here, round 10 D1 (S222/D622) reshaped it into a 20px pill, MS77
+// (S193/D588) gave it a clock — and those rulings lose their subject, recorded as superseded in
+// `.notes/SESSIONS.md`. The readers that audited the chip stay as regression protection
+// (check:dated-surfaces' chip rules fire only if a nav date ever returns); check:nav-constant's badge rules
+// retired with the shape. What the pill cost is returned to the row; the row's fitted widths are re-measured
+// after this removal and the figures in the notes above corrected in the same commit.
 // 2026-11-16 (D373): the route the `Dates` label points at moved from `/schedule` to `/dates`. The label never
 // said `schedule` — the nav, the band and the page's own h1 all said `Dates` while the URL said something else,
 // which is the defect the round-5 read priced as Batch D; the words and the path now match.
 import LogoMark from './LogoMark.astro';
-import { upcoming, dateParts, formatDate } from '../lib/content.ts';
-import { todayIn, headlineMeeting, relativeWord, clockNow, timeRelation } from '../lib/events.mjs';
-
-// `null` when the calendar is empty or every open date is past the window: the nav then says nothing it cannot
-// back up, and no `data-nav-date` is emitted for check:dated-surfaces to audit.
-/* MS77 (S193, D588): the chip names the meeting that has not **finished**, the same date the hero card names,
-   read from the same `headlineMeeting()` the hero calls. `shown[0]` is still the first row `/dates` prints
-   (D374 keeps a finished-today date on the page of record), so the chip's rule is membership in what the record
-   prints, not equality with its first line - and `check:dated-surfaces` enforces exactly that, so the nav, the
-   hero and the rows cannot name three different "next"s.
-   The instant is the render's own (`clockNow()`), in the snapshot's zone (D188): a meeting ends at an hour, and
-   a date-only rule (`todayIn()`) cannot see that hour pass. */
-const navClock = clockNow();
-const headline = headlineMeeting(upcoming(), todayIn(), navClock);
-const nextDate = headline?.date ?? null;
-/* Only a page rendered on the request can say "Today": a prerendered page writes its nav once, at build time,
-   and the word would outlive the day it describes (D311's staleness, in a new form). `Layout.astro` passes the
-   flag from the page's own `prerender` declaration, and `check:dated-surfaces`'s `relative-word-baked` rule is
-   the detector that fails the artifact if the word reaches a baked route. */
-const liveClock = Boolean(Astro.props.liveClock);
-const relative = liveClock && headline ? relativeWord(headline, navClock) : null;
-/* MS77 (S193, D588) left a gap the gate was built to close: `relative` is the painted WORD ("Today"), which a
-   baked route may not carry, so on a baked route it is null - and the chip's ROLE word fell back to "next
-   meeting" even when the meeting the chip names is TODAY. `check:dated-surfaces`'s `nav-chip-name-role` rule
-   checks the name on every route, baked or not, and fails "next meeting" beside a meeting whose relation is
-   before/running/ended. The role word is therefore computed from the same clock the gate judges against
-   (`timeRelation`), not from `relative`: "meeting" when the headline is today in any live phase, "next
-   meeting" only when it is a future date. The painted chip text is untouched - a baked route still prints
-   `9 Dec`, never the word "Today" (that is `relative`'s job, and `relative-word-baked` is its detector). */
-const headlineRel = headline ? timeRelation(headline, navClock) : null;
-const roleWord = (headlineRel === 'before' || headlineRel === 'running' || headlineRel === 'ended')
-  ? 'meeting'
-  : 'next meeting';
 
 const navItems = [
-  { href: '/dates', label: 'Dates', date: nextDate },
+  { href: '/dates', label: 'Dates' },
   { href: '/chat', label: 'Chat' },
   // Round-6 review (2026-11-16), `/join`/Revise (D390): the third label is `Join`, not `Ways in`. A first-timer
   // scans for a verb they can act on, and `check:naming`'s name-not-on-page rule is what ties the label to the
@@ -100,21 +60,6 @@ const navItems = [
   // the row, which `node design/nav-fit.mjs` re-prices every run.
   { href: '/join', label: 'Join' },
 ];
-
-// The chip's own words, in the order the anchor paints them. `chipWords` is used twice on the date-bearing
-// item - in the anchor's `aria-label` and in the chip's text - so the name and the page cannot drift apart
-// the next time the short form changes (D333, 2026-11-15). MS77 adds one case: when the meeting the chip names
-// is today, the visible chip says the word the reader actually needs (`Today`) and the ISO handle and the
-// accessible name still carry the date, so the width the word costs is the width of the word it replaces
-// ("Today" is five characters, "5 Dec" is five) @measured 2026-12-06 by `node design/nav-lockup.mjs --no-build`.
-// ROUND 10 D1 (critique 2026-12-09) supersedes the VISIBLE half: the chip is a SHAPE now, not a string —
-// one 20px pill carrying the day numeral, identical on all four routes (the string form painted "Dates Today"
-// on / and /dates and "Dates 9 Dec" on /chat, three variants of the site's most constant element). The words
-// above still build the anchor's accessible name, which is what `check:dated-surfaces`'s chip rules read; the
-// pill carries its own `aria-label` ("Next date, December 9") per D1. The width figures below are the string
-// chip's; the pill is 20px + a 6px margin, cheaper than every variant it replaces.
-const chipWords = (iso: string | null) => (iso ? `${dateParts(iso).day} ${dateParts(iso).month}` : '');
-const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
 ---
 
 <!-- Round 17 (MS03), operator ruling 2026-11-09 (S017 B1): the bar is chrome by an edge, not by a ground.
@@ -184,61 +129,8 @@ const chipText = (iso: string | null) => (relative ? relative : chipWords(iso));
             href={item.href}
             data-nav-first={i === 0 || undefined}
             class="whitespace-nowrap py-2 text-label nav-scale:text-nav-label nav-wide:text-nav-label-wide text-ink font-medium hover:text-accent"
-            aria-label={item.date ? (relative
-              ? `${item.label} — ${relative.toLowerCase()}'s ${roleWord}, ${formatDate(item.date, 'wide')}`
-              : `${item.label} ${chipText(item.date)}, ${roleWord} ${formatDate(item.date, 'wide')}`)
-              : item.label}
           >
             {item.label}
-            {/* The subordinate date, not a second nav item. `data-nav-date` is the handle
-                scripts/check-dated-surfaces.mjs reads: a chrome date is allowed only when it equals the first
-                date the window says the schedule page prints (D311), so the nav can never print a stale date
-                the page of record does not. Hidden below `--breakpoint-xs: 380px` because the chip is 40px wide and
-                the row already needs 266 of the 276 the 320px floor offers, so showing it there puts the row 30px
-                over the box — the chip rides inside the same anchor, so it costs its own width and no gap
-                @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build`. The gap in front of the chip is a TEXT NODE, not ml-2: Astro ate the newline between
-                the two expressions, so the anchor serialized as >Dates<span data-nav-date=... and the two visible
-                words were one word - which is what axe-core's label-in-name rule (SC 2.5.7) called on all four
-                pages, and a margin says nothing to a screen reader anyway (D333, measured 2026-11-15 by
-                node design/axe-check.mjs).
-
-                The accessible name is a sentence, not the two visible words: `Dates 21 Nov, next meeting Saturday, Nov 21`.
-                MS77 (S193, D588) makes the middle word follow the clock: on the meeting's own day the name says
-                `Dates — today's meeting, Saturday, Dec 5`, because "next" is a word for a date that has not
-                arrived. The meeting-day branch is spelled with the possessive on purpose: round 10 §6's acceptance
-                grep is byte-level (`grep -c "at Today"` over the served pages must be 0), and the old spelling
-                `Dates Today, meeting …` contains the substring "at Today" inside an ATTRIBUTE — the rendered text
-                was clean (W1 reads text nodes), but a byte grep cannot tell an attribute from a text node. The
-                name still begins with the words a visitor sees, and still carries the date and the role word.
-                It has to *begin* with the words a visitor sees: SC 2.5.7 ("label in name") asks that an element's
-                accessible name contain its visible text, and axe-core's `label-content-name-mismatch` - serious
-                impact, flagged on the nav chip of all four pages @measured 2026-11-15 by `node design/axe-check.mjs` -
-                is that rule as a check. The old name put the chip's words nowhere (`Dates, next meeting Saturday, Nov 21`),
-                so a reader who activates the link by name could not find it by what it says. The weekday still cannot go
-                in the visible chip - `node design/nav-fit.mjs --no-build` @measured 2026-11-14 prices `Sat 21 Nov` at
-                286px against a 276px content box at the 320 floor (D311) - but it costs nothing in the name, and a chip
-                that reads "21 Nov" to a screen reader is a number with no subject. The name is checked by the same gate,
-                rule nav-chip-name-thin. With no date on the calendar the anchor falls back to the plain label: no
-                sentence about a meeting that does not exist.
-
-                Round-11 critique (§3, P0): the space before the pill is an EXPLICIT space expression, not the
-                newline that used to sit between the two blocks. The pill replaced the string chip in round 10 and
-                the serialized anchor came back as `>Dates<span …>19</span>` — the text stream read "Dates19",
-                which W1 as specified (`[a-z][A-Z]`, `[0-9][a-z]`) missed; the round-11 widening of W1 to
-                `[A-Za-z][0-9]`/`[0-9][A-Za-z]` catches exactly that shape (@measured 2026-12-10 by
-                `npm run check:word-boundary --show` on the pre-fix render). The margin stays on the pill
-                (`margin-inline-start: 6px`, `--text-micro` numeral, 20px `--color-accent` ground, per D1); this
-                space is what keeps the TEXT a visitor and a screen reader assemble as "Dates 19", not "Dates19". */}
-            {' '}
-            {item.date && (
-              <span
-                data-nav-date={item.date}
-                aria-label={`Next date, ${formatDate(item.date, 'label')}`}
-                class="nav-badge hidden xs:inline-flex"
-              >
-                {dateParts(item.date).day}
-              </span>
-            )}
           </a>
         ))}
   </nav>

@@ -494,7 +494,10 @@ if (selftest) {
     { name: 'the /past empty notice deleted (the state /past held on 2026-11-16)', route: '/past', page: { html: pages['real']['/past'].html.replace(/<li data-surface="past-row"[\s\S]*?<\/li>/g, ''), clock: pastPage.clock, plan: pastWindow(rows.filter((r) => String(r.status ?? '').toUpperCase() === 'CANCELLED'), pastPage.clock) }, mutate: (h) => h.replace(/<div class="mt-6 max-w-measure"[\s\S]*?<\/div>\s*<\/div>/, ''), expect: 'surface-silent' },
     // The D545 pair: the shape of a date that is not a date, on the artifact and in the data.
     { name: `a /dates row printed with data-date="2026-13-45" (the row dated ${DATES_ROW_DATE})`, route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2026-13-45"'), expect: 'painted-date-not-a-real-date' },
-    { name: 'the nav chip carrying a date that does not exist (2026-02-29 - not a leap year)', route: '/', page: pages['real']['/'], mutate: (h) => h.replace(/data-nav-date="([0-9-]{10})"/, 'data-nav-date="2026-02-29"'), expect: 'painted-date-not-a-real-date' },
+    // The nav chip's 2026-02-29 planting left with the chip (operator ruling 2026-12-14): it mutated a
+    // `data-nav-date` the build no longer paints, so it would have mutated nothing (the D265 class). The
+    // rule still has its planting above (the /dates row's month-13 date), and the guard assertions below
+    // still prove calendarDate rejects Feb 29 in a non-leap year.
     { name: 'a snapshot row whose start is month 13', rows: [...rows, { uid: 'planted-bad-date', slug: 'planted', series: 'Social', start: '2026-13-45T18:00', end: '2026-13-45T19:00', timeConfirmed: true, status: 'CONFIRMED', sequence: 1 }], expect: 'snapshot-row-date-unreadable' },
     { name: 'a snapshot row with no start at all (the state that used to crash the build)', rows: [...rows, { uid: 'planted-no-date', slug: 'planted', series: 'Social', start: null, status: 'CONFIRMED', sequence: 2 }], expect: 'snapshot-row-date-unreadable' },
     { name: 'the shipped snapshot, read by the same rule', rows, expect: null },

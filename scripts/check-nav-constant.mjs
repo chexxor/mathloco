@@ -9,23 +9,17 @@
 // ways on three routes: a status token appended to the label as a STRING — "Dates Today" on / and /dates (the
 // chip painted the word " Today"), "Dates 9 Dec" on /chat and /join (the chip painted " 9 Dec") — because the
 // two Worker-rendered routes read the live clock and the prerendered routes read the build clock. On a 390px
-// viewport the row read as four nav items, and the same element was the site's anchor. D1's ruling: the label
-// `Dates` stays; the date becomes a SHAPE — one 20px pill, `--color-accent` fill, the day numeral at
-// `--text-micro`, `border-radius: 999px`, an `aria-label`, identical on every route. "Today: red (3 variants)."
+// viewport the row read as four nav items, and the same element was the site's anchor. D1's ruling made the
+// date a SHAPE — one 20px pill, identical on every route. The chip is REMOVED entirely by operator ruling
+// 2026-12-14 (the day numeral read as a count of upcoming events; the meeting card at the top of every route
+// carries the same fact), and the badge rules retire with the shape: a re-added badge is caught by
+// check:dated-surfaces (it must match the page of record) and by nav-text-drift below (it must be identical
+// on every route).
 //
-// The rule, in the critique's own words: **the nav's rendered text, minus the badge numeral, is byte-identical
-// on all routes; the badge is one element with an `aria-label`.**
-//   FAIL nav-text-drift        two routes render different nav text once the badge's DIGITS are masked. The
-//                              mask is digits-only on purpose: the pre-fix defect was the word "Today" sitting
-//                              where the numeral belongs, and masking whole badges would have hidden it. A
-//                              numeral that changes with the date is the badge's job; anything else that
-//                              changes is drift.
-//   FAIL nav-badge-constant    one route paints the date badge and another does not (the badge set must be
-//                              the same set everywhere — zero everywhere is the empty-calendar state and is
-//                              legal; one-and-not-the-others is the defect).
-//   FAIL nav-badge-multiple    a route paints more than one badge (D1: one instance).
-//   FAIL nav-badge-no-aria-label  a painted badge carries no `aria-label` (the numeral alone says nothing to
-//                              a screen reader; the shape's name is the sentence).
+// The rule, now stricter than the critique's: **the nav's rendered text is byte-identical on all routes.**
+// (The critique's wording masked the badge's digits; with no badge there is nothing to mask, and the mask
+// went with it.)
+//   FAIL nav-text-drift        two routes render different nav text.
 //   FAIL nav-missing           a served route renders no nav at all.
 //
 // The nav read is the FIRST <nav> in the document — the header's; the footer's exit nav (aria-label "Where to
@@ -43,32 +37,18 @@ const argOne = (flag, dflt) => { const i = args.indexOf(flag); return resolve(i 
 const DIST = argOne('--dist', 'dist/client');
 const OUT = argOne('--out', '.design/rendered');
 
-const BADGE_RE = /<(span|a|strong|b|em|small|p)([^>]*\bdata-nav-date\b[^>]*)>([^<]*)<\/\1>/g;
-
-/** The nav's rendered text with the badge's digits masked: strip comments, take the first <nav>…</nav>,
- *  mask every data-nav-date element's digits in place, strip tags, decode entities, collapse whitespace. */
+/** The nav's rendered text: strip comments, take the first <nav>…</nav>, strip tags, decode entities,
+ *  collapse whitespace. (The badge-digit mask this used to carry went with the chip, 2026-12-14.) */
 function navText(html) {
   const clean = html.replace(/<!--[\s\S]*?-->/g, '');
   const m = /<nav\b[\s\S]*?<\/nav>/.exec(clean);
   if (!m) return null;
-  let nav = m[0];
-  nav = nav.replace(BADGE_RE, (_, tag, attrs, text) => `<${tag}${attrs}>${text.replace(/[0-9]/g, '')}</${tag}>`);
-  const text = nav.replace(/<[^>]*>/g, ' ')
+  const text = m[0].replace(/<[^>]*>/g, ' ')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   return text;
-}
-
-/** The badges a nav paints: {count, missingAria} — one read, both facts. */
-function navBadges(html) {
-  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
-  const m = /<nav\b[\s\S]*?<\/nav>/.exec(clean);
-  if (!m) return null;
-  const badges = [...m[0].matchAll(BADGE_RE)];
-  const aria = /\baria-label\s*=\s*"([^"]*)"/;
-  return { count: badges.length, missingAria: badges.filter((b) => { const g = aria.exec(b[2]); return !g || !g[1].trim(); }).length };
 }
 
 /** Pure verdict over {route, html} records. */
@@ -79,17 +59,8 @@ function verdict(pages) {
     const text = navText(html);
     if (text === null) { findings.push({ rule: 'nav-missing', route, what: 'no <nav> in the page' }); continue; }
     texts.set(route, text);
-    const badges = navBadges(html);
-    if (badges.count > 1) findings.push({ rule: 'nav-badge-multiple', route, what: `${badges.count} data-nav-date elements in one nav — D1 rules one instance` });
-    if (badges.missingAria > 0) findings.push({ rule: 'nav-badge-no-aria-label', route, what: `${badges.missingAria} badge(s) with no aria-label — the numeral alone says nothing to a screen reader` });
   }
-  // badge-set constant: every route that paints a badge paints one, and no route paints none while another paints one
-  const counts = new Map([...texts.keys()].map((r) => [r, navBadges(pages.find((p) => p.route === r).html)?.count ?? 0]));
-  const painted = [...counts.values()].filter((c) => c > 0).length;
-  if (painted > 0 && painted < counts.size) {
-    findings.push({ rule: 'nav-badge-constant', route: [...counts.entries()].map(([r, c]) => `${r}:${c}`).join(' '), what: 'the date badge is painted on some routes and not others' });
-  }
-  // text identity, digits masked
+  // text identity
   const variants = new Map();
   for (const [route, text] of texts) {
     if (!variants.has(text)) variants.set(text, []);
@@ -141,59 +112,37 @@ function main() {
     for (const f of findings) console.error(`  ${f.rule}  ${f.route}: ${f.what}`);
     return 1;
   }
-  const badgeRoutes = pages.filter((p) => (navBadges(p.html)?.count ?? 0) > 0).length;
-  console.log(`check:nav-constant: ok — ${routes.length} routes, one nav text (badge digits masked), the badge on ${badgeRoutes} route(s), every badge labelled`);
+  console.log(`check:nav-constant: ok — ${routes.length} routes, one nav text, byte-identical`);
   return 0;
 }
 
 /** ---------- the selftest ---------- */
 function selftest() {
   const page = (navHtml) => `<!doctype html><html><head><title>t</title><style>b{}</style></head><body><header><nav class="row">${navHtml}</nav></header><main>x</main><footer><nav aria-label="Where to next"><a href="/x">exit</a></nav></footer></body></html>`;
-  const badge = (text, aria = 'Next date, December 9') => `<a href="/dates">Dates<span data-nav-date="2026-12-09" aria-label="${aria}" class="nav-badge">${text}</span></a>`;
-  const navA = '<a href="/" aria-label="Matheapolis, home">Matheapolis</a>' + badge('9') + '<a href="/chat">Chat</a><a href="/join">Join</a>';
+  const navA = '<a href="/" aria-label="Matheapolis, home">Matheapolis</a><a href="/dates">Dates</a><a href="/chat">Chat</a><a href="/join">Join</a>';
   const cases = [];
   const plant = (name, pages, wantRule) => cases.push({ name, pages, wantRule });
   const control = (name, pages) => cases.push({ name, pages, wantRule: null });
 
-  // plantings — the critique's three variants, then the badge rules
+  // plantings — the critique's string variants, then the missing-nav rule
   plant('nav-text-drift: the pre-fix string variants ("Dates Today" vs "Dates 9 Dec")', [
-    { route: '/', html: page('<a href="/" aria-label="Matheapolis, home">Matheapolis</a><a href="/dates">Dates<span data-nav-date="2026-12-09" class="chip"> Today</span></a><a href="/chat">Chat</a>') },
-    { route: '/chat', html: page('<a href="/" aria-label="Matheapolis, home">Matheapolis</a><a href="/dates">Dates<span data-nav-date="2026-12-09" class="chip"> 9 Dec</span></a><a href="/chat">Chat</a>') },
+    { route: '/', html: page('<a href="/" aria-label="Matheapolis, home">Matheapolis</a><a href="/dates">Dates Today</a><a href="/chat">Chat</a>') },
+    { route: '/chat', html: page('<a href="/" aria-label="Matheapolis, home">Matheapolis</a><a href="/dates">Dates 9 Dec</a><a href="/chat">Chat</a>') },
   ], 'nav-text-drift');
-  plant('nav-badge-no-aria-label: the numeral with no name', [
-    { route: '/', html: page('<a href="/dates">Dates<span data-nav-date="2026-12-09" class="chip">9</span></a>') },
-    { route: '/chat', html: page('<a href="/dates">Dates<span data-nav-date="2026-12-09" class="chip">9</span></a>') },
-  ], 'nav-badge-no-aria-label');
-  plant('nav-badge-multiple: two badges on one route', [
-    { route: '/', html: page(badge('9') + badge('10')) },
-    { route: '/chat', html: page(badge('9')) },
-  ], 'nav-badge-multiple');
-  plant('nav-badge-constant: one route paints the badge, another does not', [
-    { route: '/', html: page('<a href="/dates">Dates</a>') },
-    { route: '/chat', html: page('<a href="/dates">Dates</a>' + badge('9')) },
-  ], 'nav-badge-constant');
   plant('nav-missing: a route with no nav at all', [
     { route: '/', html: page(navA) },
     { route: '/broken', html: '<!doctype html><html><body><main>x</main></body></html>' },
   ], 'nav-missing');
 
   // controls — the shapes that must stay silent
-  control('one badge numeral, identical navs', [
+  control('identical navs on every route', [
     { route: '/', html: page(navA) },
     { route: '/chat', html: page(navA) },
     { route: '/404', html: page(navA) },
   ]);
-  control('the empty calendar: no badge anywhere, identical navs', [
-    { route: '/', html: page('<a href="/" aria-label="Matheapolis, home">Matheapolis</a><a href="/dates">Dates</a><a href="/chat">Chat</a>') },
-    { route: '/chat', html: page('<a href="/" aria-label="Matheapolis, home">Matheapolis</a><a href="/dates">Dates</a><a href="/chat">Chat</a>') },
-  ]);
   control('a comment quoting an old variant does not drift the row', [
     { route: '/', html: page('<!-- Dates Today was the old string -->' + navA) },
     { route: '/chat', html: page(navA) },
-  ]);
-  control('the badge numeral may differ from the date only as the badge — the rest stays byte-identical', [
-    { route: '/', html: page(navA) },
-    { route: '/chat', html: page(navA.replace('>9</span>', '>10</span>').replace('December 9', 'December 10')) },
   ]);
 
   let wrong = 0;

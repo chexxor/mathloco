@@ -51,11 +51,14 @@
  *                                        is the substitution defect coming back.
  *   FAIL  badge-present-at-zero        the nav badge (`data-nav-date` / `nav-badge`) is painted while the
  *                                        calendar holds no headline date — §1.4: "When null: no badge, no
- *                                        pill, label unchanged".
- *   FAIL  badge-missing-with-next-date the calendar holds a headline date but the nav paints no badge —
- *                                        the mirror of the rule above: the badge is the nav's whole date
- *                                        claim, and a date the window answers with no badge is a claim the
- *                                        chrome dropped.
+ *                                        pill, label unchanged". The chip left the nav on 2026-12-14 (the
+ *                                        operator's ruling: the day numeral read as a count of upcoming
+ *                                        events), and this rule stays as regression protection — it fires
+ *                                        only if a nav date returns. Its mirror, `badge-missing-with-next-
+ *                                        date`, retired with the shape: the nav makes no date claim now, so
+ *                                        "no badge" is the design, not a dropped claim; a chip re-added on a
+ *                                        dated calendar is caught by check:nav-constant's text identity and
+ *                                        check:dated-surfaces' chip rules.
  *   FAIL  headline-count-mismatch      the `/dates` masthead headline counts dates (word or numeral) that
  *                                        disagree with the number of `data-surface="row"` rows the page
  *                                        prints — §4 W6: "every count in a headline matches the number of
@@ -208,7 +211,7 @@ const headlineCount = (heading) => {
  */
 export function verdict(html, route, ctx) {
   const fails = [];
-  const { today, now, rows, zero, headline } = ctx;
+  const { today, now, rows, zero } = ctx;
   const text = visibleText(html);
 
   // 1. Every date a surface labels "next" has to be ahead of the clock and not finished at it. The handles
@@ -251,15 +254,14 @@ export function verdict(html, route, ctx) {
     }
   }
 
-  // 4/5. The nav badge and the calendar, both directions. §1.4: "When null: no badge, no pill, label
-  //    unchanged" - and the mirror: a calendar WITH a headline date and no badge is the chrome dropping
-  //    the claim the window answers with.
+  // 4/5. The nav badge and the zero calendar, one direction. §1.4: "When null: no badge, no pill, label
+  //    unchanged". The mirror direction (a calendar WITH a headline date and no badge) retired with the chip
+  //    itself, operator ruling 2026-12-14: the nav makes no date claim now, so "no badge" is not a dropped
+  //    claim - it is the design. This rule stays as regression protection: it fires only if a nav date
+  //    returns while the calendar is empty.
   const badges = [...html.matchAll(/\bdata-nav-date="(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
   if (zero && (badges.length || /class="[^"]*\bnav-badge\b/.test(html))) {
     fails.push(`badge-present-at-zero: ${route} at clock ${today} paints the nav badge (${badges.join(', ') || 'pill without a date handle'}) while the calendar holds no headline date - §1.4: no badge, no pill, label unchanged`);
-  }
-  if (!zero && !badges.length) {
-    fails.push(`badge-missing-with-next-date: ${route} at clock ${today} holds a headline date (${dateOf(headline)}) but the nav paints no badge - the badge is the nav's whole date claim (round-11 §1.4)`);
   }
 
   // 6. The /dates masthead headline counts, and the rows it counts. §4 W6: "every count in a headline
@@ -351,7 +353,7 @@ if (!selftest) {
       const html = pageAt(out, route);
       if (!html) { console.error(`FAIL  no page for ${route} at clock ${inst.today}`); fails++; continue; }
       const f = verdict(html, route, ctx);
-      row.surfaces[route] = { fails: f, badge: (html.match(/data-nav-date="([^"]*)"/) ?? [])[1] ?? null, zero: ctx.zero };
+      row.surfaces[route] = { fails: f, zero: ctx.zero };
       fails += f.length;
     }
     results.push(row);
@@ -364,7 +366,7 @@ if (!selftest) {
       const html = pageAt(DIST, route);
       if (!html) continue;
       const f = verdict(html, route, bCtx);
-      results.push({ clock: build, state: 'build-stamp', why: 'the prerendered routes answer at their build clock, not at any swept instant', surfaces: { [route]: { fails: f, badge: (html.match(/data-nav-date="([^"]*)"/) ?? [])[1] ?? null, zero: bCtx.zero } } });
+      results.push({ clock: build, state: 'build-stamp', why: 'the prerendered routes answer at their build clock, not at any swept instant', surfaces: { [route]: { fails: f, zero: bCtx.zero } } });
       fails += f.length;
     }
   } else {
@@ -374,7 +376,7 @@ if (!selftest) {
   for (const r of results) {
     console.log(`clock ${r.clock}  ${r.state.padEnd(14)} ${r.why}`);
     for (const [route, s] of Object.entries(r.surfaces)) {
-      console.log(`   ${route.padEnd(7)} ${s.zero ? 'ZERO' : 'dated'}  badge ${s.badge ?? '-'}  ${s.fails.length ? `FAIL x${s.fails.length}` : 'ok'}`);
+      console.log(`   ${route.padEnd(7)} ${s.zero ? 'ZERO' : 'dated'}  ${s.fails.length ? `FAIL x${s.fails.length}` : 'ok'}`);
       for (const f of s.fails) console.log(`   FAIL  ${f}`);
     }
   }
@@ -409,10 +411,13 @@ if (selftest) {
   }
   const zeroInst = instants.find((i) => i.name === 'zero-upcoming');
   const anchorDate = dateOf(rows.filter((r) => isOpen(r, todayInZone(tz)))[0] ?? rows[rows.length - 1]);
-  const badgeDate = (pages[instants[0].name]['/'].html.match(/data-nav-date="([^"]*)"/) ?? [])[1] ?? '';
+  // The badge planting needs a date to plant. The chip left the artifact on 2026-12-14, so the date comes
+  // off the artifact's own next-date claim at the t-1d clock - the hero card's `data-date`, the same date a
+  // nav chip would have carried - never a literal (D265).
+  const badgeDate = (pages[instants[0].name]['/'].html.match(/data-surface="next-meeting"[^>]*\bdata-date="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? '';
   const zeroSentence = 'Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.';
   if (!badgeDate || !anchorDate) {
-    console.error('check:zero-state:selftest: no badge or anchor handle is in the fixture artifact - re-derive the planting from the markup (D265).');
+    console.error('check:zero-state:selftest: no next-meeting date handle is in the fixture artifact - re-derive the planting from the markup (D265).');
     process.exit(1);
   }
 
@@ -422,7 +427,6 @@ if (selftest) {
     { name: `the headline count disagrees with the rows painted (t-1d: "${(HEADINGS(pages[instants[0].name]['/dates'].html)[0] ?? '').slice(0, 40)}" -> Two)`, route: '/dates', page: pages[instants[0].name]['/dates'], mutate: (h) => h.replace(/>(One) date left this year\.</, '>Two dates left this year, and what happens at each.<'), expect: 'headline-count-mismatch' },
     { name: `a past date wearing the next-meeting handle (${anchorDate} at the zero calendar)`, route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('data-surface="no-next-meeting"', `data-surface="next-meeting" data-date="${anchorDate}"`), expect: 'past-next-label' },
     { name: 'the words "Next meeting" painted over a zero calendar', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('</main>', `<p>Next meeting · ${anchorDate}</p></main>`), expect: 'next-label-on-zero-calendar' },
-    { name: 'the badge deleted while a date is ahead (t-1d)', route: '/', page: pages[instants[0].name]['/'], mutate: (h) => h.replace(/<span[^>]*data-nav-date="[^"]*"[^>]*>[^<]*<\/span>/, ''), expect: 'badge-missing-with-next-date' },
     { name: `the hero card re-dated behind the clock (t-1d card -> ${addDays(zeroInst.today, -1)})`, route: '/', page: pages[instants[0].name]['/'], mutate: (h) => h.replace(/(data-surface="next-meeting"[^>]*data-date=")[^"]*(")/, `$1${addDays(pages[instants[0].name]['/'].ctx.today, -1)}$2`), expect: 'past-next-label' },
     { name: 'the zero-state answer block renamed out of existence (the zero calendar)', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('data-surface="no-next-meeting"', 'data-surface="calendar-mystery"'), expect: 'zero-surface-silent' },
   ];

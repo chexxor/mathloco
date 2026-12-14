@@ -184,16 +184,19 @@ export const groundTruth = (html) => ({
     const tag = /<div[^>]*data-surface="next-meeting"[^>]*>/.exec(html);
     if (!tag) return [];
     const date = (tag[0].match(/data-date="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? '';
-    // Bounded to the hero card's own subtree: an open-ended slice reads the first heading after the hero, which on
-    // `/dates` belongs to a later row, so the hero would report whatever the next card says.
-    const label = (/<h[2-6][^>]*data-row-label="([^"]*)"/.exec(subtree(html, tag.index, tagOf(tag[0]))) ?? [])[1] ?? '';
+    // Bounded to the hero card's own subtree: an open-ended slice reads the first label after the hero, which on
+    // `/dates` belongs to a later row, so the hero would report whatever the next card says. The handle is read
+    // on whatever element carries it - round 18's unification put it on the kicker's `<p>`, not a heading; a
+    // reader pinned to a tag shape reads the handle as absent the day the markup moves (the D265 class, the
+    // same read `check:row-labels` uses).
+    const label = (/<(?:p|h\d)\b[^>]*data-row-label="([^"]*)"/.exec(subtree(html, tag.index, tagOf(tag[0]))) ?? [])[1] ?? '';
     return [`date=${date}|label=${label}`];
   })(),
   G3_clocks: timeText(html),
   G4_venue: [...html.matchAll(/data-venue-name="([^"]*)"|data-venue-address="([^"]*)"/g)].map((m) => m[1] ?? m[2]),
   G5_rows: [...html.matchAll(/<(li|div)\b[^>]*data-surface="row"[^>]*>/g)].map((tag) => {
     const sub = subtree(html, tag.index, tag[1]);
-    return `date=${(tag[0].match(/data-date="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? ''}|label=${(sub.match(/<h[2-6][^>]*data-row-label="([^"]*)"/) ?? [])[1] ?? ''}`;
+    return `date=${(tag[0].match(/data-date="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? ''}|label=${(sub.match(/<(?:p|h\d)\b[^>]*data-row-label="([^"]*)"/) ?? [])[1] ?? ''}`;
   }),
   G6_stamps: [...new Set([...attrList(html, 'data-generated-on'), ...textOf(html, /Last checked [A-Za-z]{3} \d{1,2}, \d{4}/g)])],
   G7_exits: [...new Set([...attrList(html, 'data-rsvp-platform'), ...attrList(html, 'data-rsvp-date')])],
@@ -391,10 +394,9 @@ if (SELFTEST) {
   const FOREIGN = '/_astro/Layout.b_fGKICv.css'; // the name the apex actually served on 2026-12-08; no build of this tree writes it
 
   plant('control: the host serves this build byte for byte, today', () => {}, []);
-  plant('a stale nav date on the served page (facts-disagree G1)', (s) => {
-    const r = findRoute((x) => clean[x].body.includes('data-nav-date'));
-    s[r].body = s[r].body.replace(/data-nav-date="\d{4}-\d{2}-\d{2}"/, 'data-nav-date="2026-12-05"');
-  }, ['facts-disagree']);
+  // G1 (the nav date node) has no subject while the nav paints no date — the operator retired the chip on
+  // 2026-12-14. The facts-disagree class is proven by the G2/G5/G6 plantings below; if a nav date ever
+  // returns, G1's planting returns with it (the G1_nav reader above is unchanged and reads it again).
   plant('the hero heading painted for a day that has passed (facts-disagree G2)', (s) => {
     const r = findRoute((x) => clean[x].body.includes('data-surface="next-meeting"'));
     s[r].body = s[r].body.replace(/data-row-label="[^"]*"/, 'data-row-label="Today\'s meeting"');
@@ -423,7 +425,9 @@ if (SELFTEST) {
    *  card stops being read. Neither is satisfied by a fixture the gate itself writes. */
   const rowHeads = (html) => [...html.matchAll(/<(li|div)\b[^>]*data-surface="row"[^>]*>/g)].map((tag) => {
     const sub = subtree(html, tag.index, tag[1]);
-    const head = /<h[2-6][^>]*data-row-label="([^"]*)"/.exec(sub);
+    // The label handle on whatever element carries it - round 18 put it on the kicker's `<p>`, and a reader
+    // pinned to h2-h6 reads every row as label-less (the D265 class, the same read `check:row-labels` uses).
+    const head = /<(?:p|h\d)\b[^>]*data-row-label="([^"]*)"/.exec(sub);
     return { tagAt: tag.index, depth: head ? head.index : -1, at: tag.index + (head ? head.index : 0), label: head?.[1] ?? '' };
   });
   {
@@ -443,7 +447,7 @@ if (SELFTEST) {
       s[r].bust = s[r].body;
       const got = parityFindings({ routes, served: s, artifact, assets: {}, buildAssetSet: assetSet, prerendered });
       const named = got.some((f) => f.rule === 'facts-disagree' && f.detail.includes('G5_rows'));
-      cases.push({ name: `a row heading ${deep.depth} characters inside its card carries the label (facts-disagree G5)`, got: got.map((f) => f.rule), want: ['facts-disagree'], ok: named });
+      cases.push({ name: `a row label handle ${deep.depth} characters inside its card carries the label (facts-disagree G5)`, got: got.map((f) => f.rule), want: ['facts-disagree'], ok: named });
     }
   }
   {

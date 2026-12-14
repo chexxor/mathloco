@@ -162,9 +162,9 @@ Round 8 (operator ruling, 2026-11-02): the reading ladder went up 10% and the ch
 |---|---|---|---|
 | `text-micro` | 11.1px | 16px | chip label, notice meta — the nav narrow tier went with the dead labels (D117) |
 | `text-label` | 13.3px | 16px | buttons, meta, status word, the nav labels **below** the scale step |
-| `text-nav-label` | 16px | 20px *(derived)* | nav labels and the nav date chip **above** `--breakpoint-nav-scale` (420px) — MS70 |
+| `text-nav-label` | 16px | 20px *(derived)* | nav labels **above** `--breakpoint-nav-scale` (420px) — MS70 |
 | `text-nav-wordmark` | 21.1px | 28px *(derived)* | the nav wordmark above the same step — MS70 |
-| `text-nav-label-wide` | 19.2px | 24px *(derived)* | nav labels and the nav date chip **above** `--breakpoint-nav-wide` (640px) — MS72 |
+| `text-nav-label-wide` | 19.2px | 24px *(derived)* | nav labels **above** `--breakpoint-nav-wide` (640px) — MS72 |
 | `text-nav-wordmark-wide` | 25.3px | 32px *(derived)* | the nav wordmark above the same step — the step `text-subhead` already occupies — MS72 |
 | `text-body` | 17.6px | 24px | body copy, and the nav wordmark below the step |
 | `text-lede` | 21.1px | 28px | intro paragraph, lede lines, notice titles — the event card's role name went to the `kicker` register with the 2026-12-10 row-grammar move (the card draws the `/dates` row's shape now) |
@@ -382,7 +382,7 @@ owns one primary.
 | primary | `ink` fill, `band-text` label, 48px | 16.43, hover 7.83 |
 | secondary | `paper` fill, `inset-shadow-rule`, `ink` label, **48px** (D139 — same height as primary; the difference is the fill), hover fill `tint`, and **on `paper` only** — a ringed control inside a tinted card straddles two grounds (D149-3c) | 17.15 label, 3.66 ring, 14.53 hover |
 | quiet | `accent` label, 32px standalone; **no keyline inside a notice** | 5.77 |
-| chip | **reserved, not shipped** — nothing on any page is a chip. What the join paths carry their hue in is the **word** (`text-path-calendar` on the two "Add to a calendar" anchors, `text-path-meetup-on-ink` and `text-path-discord-on-ink` on the band); the only surface called a chip is the nav date chip, `src/components/Navigation.astro:135`, which is `class="hidden xs:inline text-label text-ink-3 tabular-nums"` — sr-only hidden text with a date in it, so it has **no ground, no keyline and no 24px box**: it is the label an assistive tech reads, not this construction. The `ink-2` label on `path-*-tint` with an `inset-shadow-path-*` ring at 24px stays **defined and reserved** (MS36, D444): `node scripts/check-token-usage.mjs` reports the four tints and the four path keylines as `reserved`, with 0 class writes for any of them @measured 2026-11-18 by `node scripts/check-token-usage.mjs`, and `git log --all -S 'inset-shadow-path-'` returns only the token block and the round that wrote it, so the ring has never shipped. It stays in the token file because the machinery it needs is derived, not chosen: the track is a hue at 93% lightness flat against paper on purpose (1.12–1.15 vs paper, under the 1.35 layer bar, so a track is never the only cue), and the keyline is an inset shadow because a border adds 2px and silently breaks the control-height arithmetic (D98). A chip inside a tinted card would also straddle two grounds (D149-3c) — the placement is priced in its own round, never assumed. | 5.95–6.09 label, 3.18–3.25 edge (token pairs the palette solved; no page paints them yet) |
+| chip | **reserved, not shipped** — nothing on any page is a chip. What the join paths carry their hue in is the **word** (`text-path-calendar` on the two "Add to a calendar" anchors, `text-path-meetup-on-ink` and `text-path-discord-on-ink` on the band); the one surface ever called a chip — the nav's date chip, D311 (2026-11-14), reshaped by round-10 D1 (2026-12-09) into a 20px pill — was removed on 2026-12-14 by operator ruling, and it never carried this construction's ground, keyline or 24px box: the string era was hidden text with a date in it that an assistive tech read as the label, the pill era an accent-filled circle. The `ink-2` label on `path-*-tint` with an `inset-shadow-path-*` ring at 24px stays **defined and reserved** (MS36, D444): `node scripts/check-token-usage.mjs` reports the four tints and the four path keylines as `reserved`, with 0 class writes for any of them @measured 2026-11-18 by `node scripts/check-token-usage.mjs`, and `git log --all -S 'inset-shadow-path-'` returns only the token block and the round that wrote it, so the ring has never shipped. It stays in the token file because the machinery it needs is derived, not chosen: the track is a hue at 93% lightness flat against paper on purpose (1.12–1.15 vs paper, under the 1.35 layer bar, so a track is never the only cue), and the keyline is an inset shadow because a border adds 2px and silently breaks the control-height arithmetic (D98). A chip inside a tinted card would also straddle two grounds (D149-3c) — the placement is priced in its own round, never assumed. | 5.95–6.09 label, 3.18–3.25 edge (token pairs the palette solved; no page paints them yet) |
 
 Every number in that table is a token pair, @measured 2026-11-14 by `node design/grill/palette-remap.mjs` — the
 same table `npm run check:contrast` prints, and the same one the gate fails on.
@@ -453,8 +453,9 @@ second colour.
   rather than leaving it open: the schedule is a derived snapshot nobody fetches at request time (**D73**), every route
   is prerendered, and the motion tiers stop at 150ms colour / 250ms movement with no pulse (**D115**, `check:reduced-motion`,
   whose rank-5 refusal `DRAFT·in-control-progress` is still parked). What the page can honestly carry is source plus
-  read date. The styling half of the operator's word — fill, colour tier, the nav's date chip, placement — is priced in
-  grill round 19 (`npm run round19`, `npm run round19:specimen`) and stays the operator's pick.
+  read date. The styling half of the operator's word — fill, colour tier, placement — is priced in
+  grill round 19 (`npm run round19`, `npm run round19:specimen`) and stays the operator's pick; the third item priced
+  there, the nav's date chip, left the nav on 2026-12-14 (operator ruling: the day numeral read as a count).
 
 **Never** use strikethrough or colour as the only status cue. A date the club stopped announcing is retired **in the
 file** — `STATUS:CANCELLED` with a raised `SEQUENCE`, the only mechanism RFC 5545 gives a client for dropping a date
@@ -546,9 +547,10 @@ it freshness.
   16 × 1.2 and 21.1 × 1.2, one more step of the same ratified ramp, and 25.3 is the step `text-subhead` already
   occupies, so the nav takes an existing rung rather than inventing one (the operator's "make the content in the
   nav bar 20% larger", 2026-12-03; **S162**, **D557**). It cannot start below 420: the row at the scale rung needs
-  **351** where a 320 container offers **276**, so a third rung at the floor is 75px over the box and
-  `flex-nowrap` (D100) makes that a failed probe rather than a wrap @measured 2026-12-03 by
-  `node design/nav-lockup.mjs --no-build`. The sphere steps with the type — 24px below the wide step, 28px above
+  **303** where a 320 container offers **276**, so a third rung at the floor is 27px over the box and
+  `flex-nowrap` (D100) makes that a failed probe rather than a wrap @measured 2026-12-14 by
+  `node design/nav-lockup.mjs --no-build` (the 2026-12-03 figure, 351, carried the date chip that left the nav on
+  2026-12-14; the argument is unchanged — the scaled row does not fit the floor either way). The sphere steps with the type — 24px below the wide step, 28px above
   it (`NAV_MARK_WIDE` in `src/lib/logo.mjs`): 24 × 1.2 = 28.8 is not a size the 4px grid has, so the wide rung
   takes 28, 16.7% larger. The **wordmark** is the club's own name — `Matheapolis` since the 2026-11-07 rename, `MPLS Math Club`
   before it — in `font-body` at the `text-body` step, ink, no accent: the old accent-coloured `Math` inside the wordmark depended on
@@ -585,15 +587,17 @@ it freshness.
   a page, and each label now has one: the schedule page landed 2026-11-07, the join page 2026-11-13 (MS14). At the
   320 floor the row **needs 266px** against a container that offers **276** — 10px of slack — and every number in it
   is a measurement, not arithmetic: identity anchor 129 (24 mark + 8 gap + 97 wordmark), `Dates` 36, `Chat` 29,
-  `Join` 24, three 16px gaps @measured 2026-12-03 by `node design/nav-lockup.mjs --no-build` (Linux native, Node 24.22.1,
-  Firefox 159.0, faces settled, the same needed-vs-available arithmetic `check:render` runs). **Above the scale step**
-  (420px and wider) the same row needs **351**: anchor 148 (24 + 8 + 116 wordmark), `Dates 5 Dec` 91, `Chat` 35,
-  `Join` 29, three 16px gaps @measured 2026-12-03 by the same probe — 25px inside the 376px box 420 offers, 229 inside
-  640's, 813 inside 1240's. **Above the wide step (640px and wider) it needs 409**: anchor 175 (28 + 8 + 139),
-  `Dates 5 Dec` 109, `Chat` 42, `Join` 35, three 16px gaps @measured 2026-12-03 by the same probe — 171 inside 640's
-  580px box, 755 inside 1240's 1164px. The number a new nav element is priced against is therefore **runged**: 266 at
-  the floor, 351 from 420, 409 from 640 — quoting one of them as "the nav's width" is the error MS70's row already
-  named. Earlier lines here said
+  `Join` 24, three 16px gaps @measured 2026-12-14 by `node design/nav-lockup.mjs --no-build` (Linux native, Node 24.22.1,
+  Firefox, faces settled, the same needed-vs-available arithmetic `check:render` runs). **Above the scale step**
+  (420px and wider) the same row needs **303**: anchor 148 (24 + 8 + 116 wordmark), `Dates` 43, `Chat` 35,
+  `Join` 29, three 16px gaps @measured 2026-12-14 by the same probe — 73px inside the 376px box 420 offers. **Above the
+  wide step (640px and wider) it needs 352**: anchor 175 (28 + 8 + 139),
+  `Dates` 52, `Chat` 42, `Join` 35, three 16px gaps @measured 2026-12-14 by the same probe — 228 inside 640's
+  580px box, 812 inside 1240's 1164px. The number a new nav element is priced against is therefore **runged**: 266 at
+  the floor, 303 from 420, 352 from 640 — quoting one of them as "the nav's width" is the error MS70's row already
+  named. The 2026-12-03 figures these replace (351 at 420, 409 at 640, with `Dates 5 Dec` at 91/109) carried the
+  date chip; the chip left the nav on 2026-12-14 and the row was re-measured the same day, so the figures above are
+  the chip-less row's. Earlier lines here said
   **176px** (2026-11-03, when the wordmark was `MPLS Math Club`), **217px** (2026-11-07, two labels) and **257px**
   (2026-11-14, `Ways in` instead of `Join`); each was true of the row that existed then and is kept as history, not as a
   figure to quote. `--breakpoint-nav-narrow` (370px) and the narrow `text-micro` nav tier
@@ -609,27 +613,21 @@ it freshness.
   the row shape that has room for a third path. If the operator prefers `Join`, it is one line in
   `src/components/Navigation.astro` and the gate re-measures it the next run — the probe prints both rows side by
   side, so the choice is visible rather than argued.
-- **The nav may carry the next date, subordinate to the label, and only where the row has room for it** (D311,
-  2026-11-14). The chip is a `data-nav-date` span inside the same anchor, taken from the same
-  `scheduleWindow(upcoming(), todayIn())` call the schedule page makes, `hidden xs:inline` (D329 lifted the tier from
-  `sm` to `--breakpoint-xs: 380px`) because the row carrying it does not fit at the floor: at 320 the chip is hidden and
-  the row needs **266 of 276**, and the chip is measured as a delta, not as arithmetic: the probe's **N0** variant is
-  the shipped row with the `data-nav-date` span hidden, so the chip costs **0px** at the 320 floor (it is already
-  hidden there — the probe proves the assertion instead of restating it), **40px** at 390 (`Dates` 36 → `Dates 9 Dec` 76),
-  **48px** at the scale rung (43 → 91) and **57px** at the wide rung (52 → 109) @measured 2026-12-06 by
-  `node design/nav-lockup.mjs --no-build` (Linux native, Node 24.22.1, Firefox), record
-  `design/grill/nav-lockup/report.json`. MS77's clock word is the same price: `Dates Today` measures **76px** at 390
-  — identical in width to `Dates 9 Dec` — **91px** at the scale rung and **110px** at the wide rung, so the chip costs
-  **58px** there, 1px dearer than a numeric date @measured 2026-12-06 by
-  `node scripts/render-snapshot.mjs --at 2026-12-05T17:00:00Z && node design/nav-lockup.mjs --no-build --out design/grill/nav-lockup/report-meeting-day.json` —
-  the two records sit side by side because the chip's text is a function of the render clock and one file cannot hold both. The word is computed at request time
-  and only on routes the server renders (**D588**): a prerendered page prints a date, never a "Today" that goes stale
-  in the artifact.
-  At 390 the row with the chip needs **306 of 346**, so the
-  chip paints from 380 up and the round-3 read's criterion 5 ("visible at 390px") is met @measured 2026-12-03 by
-  `npm run check:render:dist`. A date in the
-  nav is chrome, not a dated surface: `check:dated-surfaces` fails a chip whose date is not **a** date
-  `/dates` prints (the route moved from `/schedule` on 2026-11-16 under **D373**), and a chip when the page prints no date.
+- **The nav's date chip is gone** (operator ruling 2026-12-14). D311 (2026-11-14) put the next date in the nav as a
+  subordinate `data-nav-date` chip inside the `Dates` anchor, taken from the same window call the page of record makes
+  and allowed only as a copy of it; round-10 D1 (**S222**/**D622**) reshaped it into a 20px pill carrying the day
+  numeral, identical on every route; MS77 (**S193**/**D588**) gave it a clock. The operator removed it: the day numeral
+  beside `Dates` read as a count of upcoming events rather than the day of the next meeting; the meeting card at the
+  top of `/`, `/dates`, `/chat` and `/join` carries the same fact; and the bar is not sticky, so the chip duplicated
+  it at the one place a reader already sees it. What it cost stays as measured history, because the row's figures were
+  priced against it: **0px** at the 320 floor (hidden there — the probe proved it as a delta), **40px** at 390, **48px**
+  at the scale rung, **57px** at the wide rung, and the clock word **58px** at the wide rung
+  @measured 2026-12-06 by `node design/nav-lockup.mjs --no-build` (Linux native, Node 24.22.1, Firefox); the record
+  `design/grill/nav-lockup/report.json` now measures the chip-less row. The readers that audited the chip stay as
+  regression protection: `check:dated-surfaces`' chip rules fire only if a nav date returns and must then match the
+  page of record (the route moved from `/schedule` on 2026-11-16 under **D373**), `check:nav-constant`'s text identity
+  catches a chip that differs by route, and `check:zero-state`'s `badge-present-at-zero` catches one painted over an
+  empty calendar; the badge-specific rules (`nav-badge-*`, `badge-missing-with-next-date`) retired with the shape.
 - **One name per page** (D309, 2026-11-14): the nav label is the page's name, and the `<title>` stem, the exit-band
   label and the page's own opening block must carry that word. `npm run check:naming` is the detector; aliases in
   prose ("When We Meet", "All 5 dates →") are counted and reported, not failed, because they do a different job.

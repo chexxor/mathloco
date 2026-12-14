@@ -9,18 +9,9 @@ export interface Props {
    * Unset means the apex, which is the homepage.
    */
   path?: string;
-  /**
-   * Is this page rendered on the request, so the clock it prints is the visitor's? MS77 (S193, D588): the nav
-   * chip may say "Today" only on a page computed per request. A prerendered page writes its nav once, at build
-   * time, and a baked "Today" is a word that stays true forever - the exact staleness `check:dated-surfaces`
-   * exists to refuse (D311). Pages pass `liveClock={!prerender}`; the default is **false**, so a page that never
-   * says which side it is on gets the safe answer, and the gate reports it if a relative word reaches a baked
-   * route anyway.
-   */
-  liveClock?: boolean;
 }
 
-const { title = seo.title, noindex = false, path = '', liveClock = false } = Astro.props;
+const { title = seo.title, noindex = false, path = '' } = Astro.props;
 const canonical = seo.canonical.replace(/\/$/, '') + path;
 const robots = noindex ? 'noindex,nofollow' : 'index,follow';
 // Round-6 review (2026-11-16), Site-wide/Add: "page titles with the category and the city". Only the home page's
@@ -119,7 +110,7 @@ import Navigation from '../components/Navigation.astro';
         the 1164px `main` had no home once the shell owned the box. The skip link stays outside: it is
         chrome that points AT this container, not part of it. */}
     <div class="shell">
-      <Navigation liveClock={liveClock} />
+      <Navigation />
       <slot />
     </div>
     <style lang="scss" is:global>

@@ -1,6 +1,6 @@
 {
   "instrument": "design/nav-lockup.mjs",
-  "measuredAt": "2026-12-06T04:18:26.203Z",
+  "measuredAt": "2026-12-14T02:33:12.383Z",
   "os": "Linux native (D131: the OS is named in every measurement)",
   "node": "v24.22.1",
   "browser": "Firefox (design/grill/dist-measure.mjs), faces settled before the row is measured",
@@ -92,7 +92,7 @@
       },
       "labels": [
         {
-          "text": "Dates 9 Dec",
+          "text": "Dates",
           "width": 36
         },
         {
@@ -110,17 +110,6 @@
           "desc": "shipped: the sphere and the name in one anchor",
           "mark": 24,
           "thinnestPx": 1.002,
-          "thickestPx": null,
-          "needed": 266,
-          "available": 276,
-          "slack": 10,
-          "verdict": "fits by 10.0px"
-        },
-        {
-          "id": "N0",
-          "desc": "the shipped row; the date chip is already hidden at this width",
-          "mark": 24,
-          "thinnestPx": null,
           "thickestPx": null,
           "needed": 266,
           "available": 276,
@@ -255,8 +244,8 @@
       },
       "labels": [
         {
-          "text": "Dates 9 Dec",
-          "width": 76
+          "text": "Dates",
+          "width": 36
         },
         {
           "text": "Chat",
@@ -274,17 +263,6 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 306,
-          "available": 346,
-          "slack": 40,
-          "verdict": "fits by 40.0px"
-        },
-        {
-          "id": "N0",
-          "desc": "the shipped row with the date chip hidden",
-          "mark": 24,
-          "thinnestPx": null,
-          "thickestPx": null,
           "needed": 266,
           "available": 346,
           "slack": 80,
@@ -296,10 +274,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 274,
+          "needed": 234,
           "available": 346,
-          "slack": 72,
-          "verdict": "fits by 72.0px"
+          "slack": 112,
+          "verdict": "fits by 112.0px"
         },
         {
           "id": "M16",
@@ -307,10 +285,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 298,
+          "needed": 258,
           "available": 346,
-          "slack": 48,
-          "verdict": "fits by 48.0px"
+          "slack": 88,
+          "verdict": "fits by 88.0px"
         },
         {
           "id": "M20",
@@ -318,10 +296,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 302,
+          "needed": 262,
           "available": 346,
-          "slack": 44,
-          "verdict": "fits by 44.0px"
+          "slack": 84,
+          "verdict": "fits by 84.0px"
         },
         {
           "id": "M24",
@@ -329,10 +307,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 306,
+          "needed": 266,
           "available": 346,
-          "slack": 40,
-          "verdict": "fits by 40.0px"
+          "slack": 80,
+          "verdict": "fits by 80.0px"
         },
         {
           "id": "M28",
@@ -340,10 +318,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 310,
+          "needed": 270,
           "available": 346,
-          "slack": 36,
-          "verdict": "fits by 36.0px"
+          "slack": 76,
+          "verdict": "fits by 76.0px"
         },
         {
           "id": "M32",
@@ -351,10 +329,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 314,
+          "needed": 274,
           "available": 346,
-          "slack": 32,
-          "verdict": "fits by 32.0px"
+          "slack": 72,
+          "verdict": "fits by 72.0px"
         },
         {
           "id": "X20",
@@ -362,10 +340,10 @@
           "mark": 20,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 197,
+          "needed": 157,
           "available": 346,
-          "slack": 149,
-          "verdict": "fits by 149.0px"
+          "slack": 189,
+          "verdict": "fits by 189.0px"
         },
         {
           "id": "X24",
@@ -373,10 +351,10 @@
           "mark": 24,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 201,
+          "needed": 161,
           "available": 346,
-          "slack": 145,
-          "verdict": "fits by 145.0px"
+          "slack": 185,
+          "verdict": "fits by 185.0px"
         },
         {
           "id": "X32",
@@ -384,10 +362,10 @@
           "mark": 32,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 209,
+          "needed": 169,
           "available": 346,
-          "slack": 137,
-          "verdict": "fits by 137.0px"
+          "slack": 177,
+          "verdict": "fits by 177.0px"
         }
       ],
       "faces": [
@@ -418,8 +396,8 @@
       },
       "labels": [
         {
-          "text": "Dates 9 Dec",
-          "width": 91
+          "text": "Dates",
+          "width": 43
         },
         {
           "text": "Chat",
@@ -437,17 +415,6 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 351,
-          "available": 376,
-          "slack": 25,
-          "verdict": "fits by 25.0px"
-        },
-        {
-          "id": "N0",
-          "desc": "the shipped row with the date chip hidden",
-          "mark": 24,
-          "thinnestPx": null,
-          "thickestPx": null,
           "needed": 303,
           "available": 376,
           "slack": 73,
@@ -459,10 +426,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 319,
+          "needed": 271,
           "available": 376,
-          "slack": 57,
-          "verdict": "fits by 57.0px"
+          "slack": 105,
+          "verdict": "fits by 105.0px"
         },
         {
           "id": "M16",
@@ -470,10 +437,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 343,
+          "needed": 295,
           "available": 376,
-          "slack": 33,
-          "verdict": "fits by 33.0px"
+          "slack": 81,
+          "verdict": "fits by 81.0px"
         },
         {
           "id": "M20",
@@ -481,10 +448,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 347,
+          "needed": 299,
           "available": 376,
-          "slack": 29,
-          "verdict": "fits by 29.0px"
+          "slack": 77,
+          "verdict": "fits by 77.0px"
         },
         {
           "id": "M24",
@@ -492,10 +459,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 351,
+          "needed": 303,
           "available": 376,
-          "slack": 25,
-          "verdict": "fits by 25.0px"
+          "slack": 73,
+          "verdict": "fits by 73.0px"
         },
         {
           "id": "M28",
@@ -503,10 +470,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 355,
+          "needed": 307,
           "available": 376,
-          "slack": 21,
-          "verdict": "fits by 21.0px"
+          "slack": 69,
+          "verdict": "fits by 69.0px"
         },
         {
           "id": "M32",
@@ -514,10 +481,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 359,
+          "needed": 311,
           "available": 376,
-          "slack": 17,
-          "verdict": "fits by 17.0px"
+          "slack": 65,
+          "verdict": "fits by 65.0px"
         },
         {
           "id": "X20",
@@ -525,10 +492,10 @@
           "mark": 20,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 223,
+          "needed": 175,
           "available": 376,
-          "slack": 153,
-          "verdict": "fits by 153.0px"
+          "slack": 201,
+          "verdict": "fits by 201.0px"
         },
         {
           "id": "X24",
@@ -536,10 +503,10 @@
           "mark": 24,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 227,
+          "needed": 179,
           "available": 376,
-          "slack": 149,
-          "verdict": "fits by 149.0px"
+          "slack": 197,
+          "verdict": "fits by 197.0px"
         },
         {
           "id": "X32",
@@ -547,10 +514,10 @@
           "mark": 32,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 235,
+          "needed": 187,
           "available": 376,
-          "slack": 141,
-          "verdict": "fits by 141.0px"
+          "slack": 189,
+          "verdict": "fits by 189.0px"
         }
       ],
       "faces": [
@@ -581,8 +548,8 @@
       },
       "labels": [
         {
-          "text": "Dates 9 Dec",
-          "width": 109
+          "text": "Dates",
+          "width": 52
         },
         {
           "text": "Chat",
@@ -600,17 +567,6 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": null,
-          "needed": 409,
-          "available": 580,
-          "slack": 171,
-          "verdict": "fits by 171.0px"
-        },
-        {
-          "id": "N0",
-          "desc": "the shipped row with the date chip hidden",
-          "mark": 28,
-          "thinnestPx": null,
-          "thickestPx": null,
           "needed": 352,
           "available": 580,
           "slack": 228,
@@ -622,10 +578,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 373,
+          "needed": 316,
           "available": 580,
-          "slack": 207,
-          "verdict": "fits by 207.0px"
+          "slack": 264,
+          "verdict": "fits by 264.0px"
         },
         {
           "id": "M16",
@@ -633,10 +589,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 397,
+          "needed": 340,
           "available": 580,
-          "slack": 183,
-          "verdict": "fits by 183.0px"
+          "slack": 240,
+          "verdict": "fits by 240.0px"
         },
         {
           "id": "M20",
@@ -644,10 +600,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 401,
+          "needed": 344,
           "available": 580,
-          "slack": 179,
-          "verdict": "fits by 179.0px"
+          "slack": 236,
+          "verdict": "fits by 236.0px"
         },
         {
           "id": "M24",
@@ -655,10 +611,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 405,
+          "needed": 348,
           "available": 580,
-          "slack": 175,
-          "verdict": "fits by 175.0px"
+          "slack": 232,
+          "verdict": "fits by 232.0px"
         },
         {
           "id": "M28",
@@ -666,10 +622,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 409,
+          "needed": 352,
           "available": 580,
-          "slack": 171,
-          "verdict": "fits by 171.0px"
+          "slack": 228,
+          "verdict": "fits by 228.0px"
         },
         {
           "id": "M32",
@@ -677,10 +633,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 413,
+          "needed": 356,
           "available": 580,
-          "slack": 167,
-          "verdict": "fits by 167.0px"
+          "slack": 224,
+          "verdict": "fits by 224.0px"
         },
         {
           "id": "X20",
@@ -688,10 +644,10 @@
           "mark": 20,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 254,
+          "needed": 197,
           "available": 580,
-          "slack": 326,
-          "verdict": "fits by 326.0px"
+          "slack": 383,
+          "verdict": "fits by 383.0px"
         },
         {
           "id": "X24",
@@ -699,10 +655,10 @@
           "mark": 24,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 258,
+          "needed": 201,
           "available": 580,
-          "slack": 322,
-          "verdict": "fits by 322.0px"
+          "slack": 379,
+          "verdict": "fits by 379.0px"
         },
         {
           "id": "X32",
@@ -710,10 +666,10 @@
           "mark": 32,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 266,
+          "needed": 209,
           "available": 580,
-          "slack": 314,
-          "verdict": "fits by 314.0px"
+          "slack": 371,
+          "verdict": "fits by 371.0px"
         }
       ],
       "faces": [
@@ -744,8 +700,8 @@
       },
       "labels": [
         {
-          "text": "Dates 9 Dec",
-          "width": 109
+          "text": "Dates",
+          "width": 52
         },
         {
           "text": "Chat",
@@ -763,17 +719,6 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": null,
-          "needed": 409,
-          "available": 1164,
-          "slack": 755,
-          "verdict": "fits by 755.0px"
-        },
-        {
-          "id": "N0",
-          "desc": "the shipped row with the date chip hidden",
-          "mark": 28,
-          "thinnestPx": null,
-          "thickestPx": null,
           "needed": 352,
           "available": 1164,
           "slack": 812,
@@ -785,10 +730,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 373,
+          "needed": 316,
           "available": 1164,
-          "slack": 791,
-          "verdict": "fits by 791.0px"
+          "slack": 848,
+          "verdict": "fits by 848.0px"
         },
         {
           "id": "M16",
@@ -796,10 +741,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 397,
+          "needed": 340,
           "available": 1164,
-          "slack": 767,
-          "verdict": "fits by 767.0px"
+          "slack": 824,
+          "verdict": "fits by 824.0px"
         },
         {
           "id": "M20",
@@ -807,10 +752,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 401,
+          "needed": 344,
           "available": 1164,
-          "slack": 763,
-          "verdict": "fits by 763.0px"
+          "slack": 820,
+          "verdict": "fits by 820.0px"
         },
         {
           "id": "M24",
@@ -818,10 +763,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 405,
+          "needed": 348,
           "available": 1164,
-          "slack": 759,
-          "verdict": "fits by 759.0px"
+          "slack": 816,
+          "verdict": "fits by 816.0px"
         },
         {
           "id": "M28",
@@ -829,10 +774,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 409,
+          "needed": 352,
           "available": 1164,
-          "slack": 755,
-          "verdict": "fits by 755.0px"
+          "slack": 812,
+          "verdict": "fits by 812.0px"
         },
         {
           "id": "M32",
@@ -840,10 +785,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 413,
+          "needed": 356,
           "available": 1164,
-          "slack": 751,
-          "verdict": "fits by 751.0px"
+          "slack": 808,
+          "verdict": "fits by 808.0px"
         },
         {
           "id": "X20",
@@ -851,10 +796,10 @@
           "mark": 20,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 254,
+          "needed": 197,
           "available": 1164,
-          "slack": 910,
-          "verdict": "fits by 910.0px"
+          "slack": 967,
+          "verdict": "fits by 967.0px"
         },
         {
           "id": "X24",
@@ -862,10 +807,10 @@
           "mark": 24,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 258,
+          "needed": 201,
           "available": 1164,
-          "slack": 906,
-          "verdict": "fits by 906.0px"
+          "slack": 963,
+          "verdict": "fits by 963.0px"
         },
         {
           "id": "X32",
@@ -873,10 +818,10 @@
           "mark": 32,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 266,
+          "needed": 209,
           "available": 1164,
-          "slack": 898,
-          "verdict": "fits by 898.0px"
+          "slack": 955,
+          "verdict": "fits by 955.0px"
         }
       ],
       "faces": [

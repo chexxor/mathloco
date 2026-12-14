@@ -13,11 +13,13 @@
 // own the day the snapshot moves — the class `check:schedule-window` and `check:rsvp-page` catch only for the
 // pages they know. This gate knows every page the build emits, because it walks `dist/client`.
 //
-// Chrome (2026-11-14, D311): the nav now carries the next date as a subordinate chip, on EVERY emitted page.
-// That is a date on a page that is not on the ruled list, so it is allowed only as chrome, and only as a copy of
-// the page of record: the chip must carry `data-nav-date`, and its value must equal the first `data-date` the
-// schedule page actually prints. A nav date with no handle, or one that disagrees with the schedule, is a
-// second calendar — the thing this gate exists to prevent.
+// Chrome (2026-11-14, D311; REMOVED 2026-12-14 by operator ruling — the day numeral read as a count, and the
+// meeting card at the top of every route carries the same fact): the nav's subordinate date chip no longer
+// ships. The chip readers below (nav-date-mismatch, nav-chip-name-thin, nav-names-ended-meeting,
+// nav-chip-name-role, and the chip half of next-meeting-mismatch) stay as regression protection: they fire
+// only if a nav date ever returns, and then they audit it against the page of record exactly as before. A nav
+// date with no handle, or one that disagrees with the schedule, is a second calendar — the thing this gate
+// exists to prevent.
 //
 // What counts as a date: a month-and-day ("Nov 21", "Saturday, Nov 21"), a month-and-day with a year ("Copied from
 // the club's own calendar on Nov 13, 2026"), or an ISO date, in text a visitor reads. The year-bearing form was out
