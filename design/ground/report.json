@@ -1,6 +1,6 @@
 {
- "measuredAt": "2026-12-14T00:07:45.855Z",
- "siteFp": "66d9bbc786",
+ "measuredAt": "2026-12-14T03:08:04.759Z",
+ "siteFp": "04ae9d8967",
  "widths": [
   1240,
   390,
@@ -23,8 +23,8 @@
     246,
     236
    ],
-   "groundExact": 3565476,
-   "groundPct": 85.93,
+   "groundExact": 3565818,
+   "groundPct": 85.94,
    "span": 14,
    "sd": 2.15,
    "flat": {
@@ -68,7 +68,7 @@
      "pct": 0.2
     }
    ],
-   "distinct": 2019,
+   "distinct": 1949,
    "hairlines": 8,
    "runs": 8,
    "notKeyline": [],
@@ -252,8 +252,8 @@
     246,
     236
    ],
-   "groundExact": 927547,
-   "groundPct": 73.71,
+   "groundExact": 927892,
+   "groundPct": 73.73,
    "span": 14,
    "sd": 2.57,
    "flat": {
@@ -270,7 +270,7 @@
       246,
       236
      ],
-     "pct": 56.1
+     "pct": 56.2
     },
     {
      "rgb": [
@@ -297,7 +297,7 @@
      "pct": 3.1
     }
    ],
-   "distinct": 1989,
+   "distinct": 1918,
    "hairlines": 8,
    "runs": 8,
    "notKeyline": [],
@@ -481,7 +481,7 @@
     246,
     236
    ],
-   "groundExact": 820695,
+   "groundExact": 820686,
    "groundPct": 75.64,
    "span": 14,
    "sd": 2.64,
