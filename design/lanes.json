@@ -5,7 +5,8 @@
     "rule": "Round-18 letter §2: every lane name is a description of an object in words; the gate reads this file and never writes it; a route names at most six lanes; a measured container start matching no named lane for its route is `unnamed-lane <x> — name this object or remove it`.",
     "method": "Values are the pre-fix build's measured container starts. The six-per-route lists are what the round's fixes produce: §4a (the 200px track deleted, its 200px into the gutter, the / list's second column lands on the apparatus column), §4b Option A (the particulars <dl> at page width — dt at origin, dd at the rail), §5 (one <Meeting> — /'s card carries the address inline), §6 item 11 (the nav is ONE container — the inner links wrapper stops being a second start), and two removals the letter's own scope forces: /join card 3's two inner wrapper divs (1194 — wrapper markup only, no sentence changes) and the / plate + Byrne hero figure hanging from the origin (the letter's open composition call, settled here for the cap and re-openable by the reference image).",
     "open-ruling": "/join measures SEVEN distinct starts after every manifest fix and the wrapper removal (378, 402, 498, 538, 774, 941, 1170 — none within ±2 of another). The letter's six-name cap is one short. Approval question 2 rules it: (a) the cap yields for /join — seven names, the gate's constant 6→7 and its selftest planting re-derived (amends letter §2 and goal criterion 4); or (b) the footer exits restack below the body at full width (941 stops being a container start on every route; a footer visual change the letter never asked for) and prose-end retires from every list.",
-    "falsification": "On the pre-fix build this file is RED by design — 12 findings @measured 2026-12-12 by `node scripts/check-lanes.mjs` (full output .design/tmp-lanes-draft-red.txt): 11 unnamed starts — / 410 530 597 611 976 1175 1349 · /dates 1349 · /join 1194 1349 · /chat 1349 — plus the 1 lane-cap on /join's 7-name list, which is the open-ruling below, not a page defect. The exact output is pasted at task-3 against this file's committed sha256. Red-then-green is the acceptance format (letter §6 item 10); the green half is the produced build's."
+    "falsification": "On the pre-fix build this file is RED by design — 12 findings @measured 2026-12-12 by `node scripts/check-lanes.mjs` (full output .design/tmp-lanes-draft-red.txt): 11 unnamed starts — / 410 530 597 611 976 1175 1349 · /dates 1349 · /join 1194 1349 · /chat 1349 — plus the 1 lane-cap on /join's 7-name list, which is the open-ruling below, not a page defect. The exact output is pasted at task-3 against this file's committed sha256. Red-then-green is the acceptance format (letter §6 item 10); the green half is the produced build's.",
+    "amended": "Amended 2026-12-14 under the operator's letter — \"Approved.\", 2026-12-14, to the round-19 close-out report's ranked recommendation 1a (ruling S230, reasoning D665): the full-bleed footer band's own box starts at 0 on all four routes (the chrome rework S229/D664 moved the footer out of the page shell so its ink ground spans the viewport), so every route names one more lane — `bleed: 0`, the band's own ground, no sentence sits at it — and the gate's CAP constant moves 7→8 (/join reaches eight names; the cap was the letter's six, yielded once for /join by S227/2a, yielded again here by the same authority). Status after this amendment: ratified and amended by the operator's own act — the `status: DRAFT` line above is the draft's history, not the file's present state. The measured starts are unchanged; the amendment names one object the composition gained."
   },
   "at": 1920,
   "lanes": {
@@ -19,12 +20,13 @@
     "card-2": 774,
     "card-3": 1170,
     "thread-2": 777,
-    "thread-3": 1175
+    "thread-3": 1175,
+    "bleed": 0
   },
   "routes": {
-    "/": ["origin", "card-inset", "rail", "card-facts", "apparatus", "prose-end"],
-    "/dates": ["origin", "card-inset", "card-facts", "card-address", "prose-end"],
-    "/join": ["origin", "card-inset", "rail", "card-facts", "card-2", "card-3", "prose-end"],
-    "/chat": ["origin", "card-inset", "card-facts", "thread-2", "thread-3", "prose-end"]
+    "/": ["bleed", "origin", "card-inset", "rail", "card-facts", "apparatus", "prose-end"],
+    "/dates": ["bleed", "origin", "card-inset", "card-facts", "card-address", "prose-end"],
+    "/join": ["bleed", "origin", "card-inset", "rail", "card-facts", "card-2", "card-3", "prose-end"],
+    "/chat": ["bleed", "origin", "card-inset", "card-facts", "thread-2", "thread-3", "prose-end"]
   }
 }
