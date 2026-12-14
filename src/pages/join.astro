@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import config from '../config.json';
-import Footer from '../components/Footer.astro';
 import Meeting from '../components/Meeting.astro';
 import { JOIN_KIND_COPY, joinChannels, paintedKinds, PLATFORMS } from '../lib/rsvp.mjs';
 import { answers, content, value } from '../lib/content.ts';
@@ -67,7 +66,7 @@ const bring = value(content.bring);
 const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 ---
 
-<Layout title="Join the club - Matheapolis, a Minneapolis math club" path="/join">
+<Layout title="Join the club - Matheapolis, a Minneapolis math club" path="/join" datesPainted={datesPainted}>
   <main id="main" class="py-8">
     {/* The eyebrow is deleted rather than moved: this page's h1 is its name and the paragraph under it is
        already the subtitle the read asks for. S040, second design read §1, 2026-11-14; `check:naming` now
@@ -413,5 +412,4 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
      band's component makes (MS81 A13's rule, S212/D607; `check:freshness` holds the pair). What stays
      true is the reason the clause exists: the date's provenance is the club's schedule, and the band says
      so wherever the band paints one. */}
-  <Footer datesPainted={datesPainted} />
 </Layout>

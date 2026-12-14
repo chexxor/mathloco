@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import DiscordSummary from '../components/DiscordSummary.svelte';
-import Footer from '../components/Footer.astro';
 import Meeting from '../components/Meeting.astro';
 import ThreadArchive from '../components/ThreadArchive.astro';
 import CallToAction from '../components/CallToAction.astro';
@@ -31,7 +30,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
 // the one view, so the page cannot print an evidence field it was not handed.
 ---
 
-<Layout title="Chat - Matheapolis, a Minneapolis math club" path="/chat">
+<Layout title="Chat - Matheapolis, a Minneapolis math club" path="/chat" datesPainted={datesPainted}>
   <main id="main" class="py-8">
     {/* No eyebrow above the h1 (S040, second design read §1, 2026-11-14): the page's name is its h1, and the
         line under it says what the page holds. "Community Chat" above the heading was a locator the nav already
@@ -147,5 +146,4 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
   {/* Round 9 §4: this route DOES paint a calendar date now — the tonal band above, ruled onto
      `check:dated-surfaces`' list — so the footer's date clause is painted with it, from the same call the
      band's component makes (MS81 A13's rule, S212/D607; `check:freshness` holds the pair). */}
-  <Footer datesPainted={datesPainted} />
 </Layout>

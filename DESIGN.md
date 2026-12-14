@@ -265,7 +265,7 @@ thing to enforce. **Never** use `rounded-lg`/`rounded-md` (Tailwind's ramp) on a
 | Token | Value | Use |
 |---|---|---|
 | `inset-shadow-rule` | `inset 0 0 0 1px` `rule` | every boundary, on paper, on a panel, on a tint and on the band |
-| `inset-shadow-rule-b` | `inset 0 -1px 0 0` `rule` | the ONE bottom-edge hairline: a column's opening rule under a micro-caps group name (round 9 §6, "/chat: group names micro caps with a rule"). A ring around the name would draw a box where the brief asks for a line; every other boundary stays the full ring |
+| `inset-shadow-rule-b` | `inset 0 -1px 0 0` `rule` | the ONE bottom-edge hairline: the header's separation from the page (round 19, **S229**/**D664**, superseding S027/D295's four-sided ring — a ring at the page's top edge draws a closed box where the page asks for a boundary, and the top edge is already the window's) and a column's opening rule under a micro-caps group name (round 9 §6, "/chat: group names micro caps with a rule"). A ring where a line is asked for draws a box; every other boundary stays the full ring |
 | `inset-shadow-accent` | `inset 0 0 0 1px` `accent` | the caution variant of a notice, and the only edge that is legal on a tint |
 | `inset-shadow-path-*` | 1px of the path hue | chip and tag keylines |
 | `shadow-e1` | `0 1px 2px rgba(23,19,12,.165)` | something that floats: a menu |
@@ -281,13 +281,18 @@ future "this shadow makes it a layer" claim has to be measured on the render, no
 The stops are ink-tinted on purpose: a black stop wide enough to read at a wide blur paints a 2.10 grey
 band.
 
-**The header is chrome by its ring alone** (S027, D295 — operator ruling B1, 2026-11-13). `Navigation.astro`
-'s `<header>` carries **no** `bg-*` class: its computed background was the page paper (layer contrast **1.00**,
-OKLab distance 0 @measured 2026-11-13 by `node design/round17.mjs --only shipped`), so `bg-paper` painted nothing
-and only invited a reader to think the bar has a surface of its own. The one device separating it is the
-`inset-shadow-rule` ring at **3.66** on paper @measured 2026-11-14 by `npm run check:contrast`. How much of the band actually differs from the page @measured
-2026-11-13 by `node design/header-band.mjs .design/tmp-round17/shot-shipped-1240.png 71` (Linux native,
-Firefox 159.0): **5.00%** of the 1240×72 band — 2.78% the ring's two rows, 2.22% the nav ink. `check:render`'s
+**The header is chrome by its hairline alone** (**S229**, **D664** — round 19, 2026-12-14, superseding S027,
+D295's four-sided ring). `Navigation.astro`'s `<header>` carries **no** `bg-*` class: its computed background was the
+page paper (layer contrast **1.00**, OKLab distance 0 @measured 2026-11-13 by `node design/round17.mjs --only shipped`),
+so `bg-paper` painted nothing and only invited a reader to think the bar has a surface of its own. The one device
+separating it is the `inset-shadow-rule-b` bottom-edge hairline — 1px of `rule` along the bar's bottom edge,
+**3.66** on paper @measured 2026-11-14 by `npm run check:contrast` (the same token and ground pair the ring used;
+what changed is which edge paints it). The ring S027/D295 drew went on the operator's visitor question that opened
+round 19 ("why is there a black border around the navigation header?"): a full ring at the page's top edge closes a
+box where the page asks for a boundary — the top edge is already the window's, and the side rails read the bar as a
+badge floating on the paper. The ring-era figures stay as the record of what the ring painted @measured 2026-11-13 by
+`node design/header-band.mjs .design/tmp-round17/shot-shipped-1240.png 71` (Linux native, Firefox 159.0): **5.00%**
+of the 1240×72 band differed from the page — 2.78% the ring's rows, 2.22% the nav ink. `check:render`'s
 `bands` section only sees elements with a `bg-*` class, so once a surface declares no ground this probe is the
 instrument that still reports it.
 
@@ -510,6 +515,15 @@ it freshness.
   `node design/grill/palette-remap.mjs`). Today the
   one band is the footer, and the footer is the site's **exit**, so it carries paths, identity and date —
   never a slogan:
+  - **Full-bleed since round 19** (**S229**, **D664**, 2026-12-14 — the operator's visitor question: "shouldn't
+    the footer span the entire width of the document, rather than stopping at the same left-margin as the content
+    and header?"). The band's `ink` ground spans the viewport edge to edge — `Layout.astro` renders the footer
+    after the shell, as a direct child of `body` — because a dark box that stops at the content's margins reads
+    as a floating card at the page's bottom, not as the exit that grounds it. The content keeps the page's box:
+    the footer's inner wrapper carries the shell's own class (one home for the 1164px page-box rule, not a second
+    one), so the body stays in the prose column, the exits stay at prose-end (941 @1920 — the lane the frozen
+    `design/lanes.json` names on all four routes), the gutters are the shell's own, and the band's 48px padding
+    is unchanged. One dark band per screen still holds: the band is the footer, now edge to edge.
   - It must contain **pressable paths**. `check:render` fails a band with no link in it (D115); the band
     that used to sit here was a sentence with a pulsing glyph and zero links.
   - **No fill buttons on the band.** The primary control is an `ink` fill, and ink on ink is invisible,

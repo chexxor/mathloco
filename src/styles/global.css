@@ -188,8 +188,11 @@ button:focus-visible {
   /* Round 9 §6 (composition brief 2026-12-09): "/chat — group names micro caps with a rule." A column's
      opening rule is a BOTTOM EDGE, not a ring: the hairline mechanism is the same (1px of `rule`, an inset
      shadow, never a border — check:render's keyline rule refuses a border at this contrast), but a full ring
-     around a heading would draw a box where the brief asks for a line. The only surface is the thread
-     group head (ThreadArchive.astro); every other boundary stays `inset-shadow-rule`. */
+     around a heading would draw a box where the brief asks for a line. The surfaces are the thread
+     group head (ThreadArchive.astro) and — since round 19 (S229, D664) — the header's separation from
+     the page: the bar separates by a bottom-edge-only hairline, not the four-sided ring S027/D295 drew
+     (a ring at the page's top edge reads as a closed box, and the top edge is already the window's);
+     every other boundary stays `inset-shadow-rule`. */
   --inset-shadow-rule-b: inset 0 -1px 0 0 var(--color-rule);
   --inset-shadow-accent: inset 0 0 0 1px var(--color-accent);
   --inset-shadow-path-calendar: inset 0 0 0 1px var(--color-path-calendar);
@@ -372,13 +375,17 @@ button:focus-visible {
   max-inline-size: var(--container-content); /* round 13 §2: the page box is a token now, not a literal */
   margin-inline: auto;
 }
-/* The three regions are items of the one grid and subgrid its columns, so their children land in the
+/* The regions are items of the one grid and subgrid its columns, so their children land in the
    same lanes the body does. `/` also renders three sections beside `main` (HeroSection owns the page's
    `main`); they take the shell's full width and keep their own block layout — the band ground paints
-   across the shell, and the shell owns the box around them. */
+   across the shell, and the shell owns the box around them.
+   Round 19 (S229, D664): the footer left this list. The band is the site's EXIT and reads as a floating
+   card when its ground stops at the shell's margins, so Layout renders it after the shell, full-bleed;
+   the footer's inner wrapper carries the shell's own class, so its content lands on the same box. The
+   selector keeps matching nothing for the footer — it is removed here because the comment above must not
+   claim the footer is a shell region any more. */
 .shell > header,
-.shell > main,
-.shell > footer {
+.shell > main {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
@@ -405,7 +412,8 @@ main {
    bare auto-placement does not stack undeclared children in column 1, it FLOWS them across columns
    1→2→3 (measured 2026-12-11 on /specimen: the h1 landed in the hiato, the subtitle in apparatus).
    Every element class the site ships undeclared is named here — the brief's list (h1-h3, p, ul, ol,
-   figure, dl, header, footer, [data-lane]) plus section/article/h4/blockquote/table/aside, the
+   figure, dl, header, [data-lane]; `footer` left the list with the round-19 re-home, S229/D664 — the
+   band is no longer a shell region) plus section/article/h4/blockquote/table/aside, the
    element classes this tree actually leaves undeclared. Specificity: :where contributes zero, so
    every contract below it wins by order, and `.row > [data-lane="measure"]` (0,2,0) wins over all
    of them inside the dl rail.
@@ -424,7 +432,7 @@ main {
    subgrid creates; a nested component's children belong to the component's own grid and answer to
    the component's own utilities. The column track (minmax(0, 563px)) is still the cap for the
    children this rule binds. */
-.shell > :where(header, main, footer) > :where(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, table, aside, section, article, header, footer, [data-lane]) {
+.shell > :where(header, main) > :where(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, table, aside, section, article, header, [data-lane]) {
   grid-column: 1 / 2;
 }
 [data-lane="measure"] { grid-column: 1 / 2; }
@@ -505,7 +513,11 @@ main {
      exits keep their own width at the right edge — the same two boxes the subgrid painted (body
      [378-941], exits [941-1542] @1164) at every width the shell is wide enough for, and the same
      graceful shrink below it. `grid-column: 1 / -1` still spans the footer's subgrid; the flex layout
-     inside is the row's own. */
+     inside is the row's own.
+     Round 19 (S229, D664): the row's parent is the footer's inner shell box now — the footer left the
+     page shell so its ground could span the viewport, and the wrapper carries the shell's own two tracks
+     and gutter — so `1 / -1`, the prose cap and the exits' box measure exactly what they measured here
+     before the re-home. */
   footer [data-foot-row] {
     grid-column: 1 / -1;
     display: flex;
@@ -583,7 +595,6 @@ main > .bleed {
   }
   .shell > header,
   .shell > main,
-  .shell > footer,
   .shell > section {
     display: block;
   }

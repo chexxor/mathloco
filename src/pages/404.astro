@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Footer from '../components/Footer.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { URLs } from '../config.json';
 import { PLATFORMS } from '../lib/rsvp.mjs';
@@ -97,5 +96,4 @@ export const prerender = true;
      the identity line that says whose site they are on. */}
   {/* This route paints no calendar date, so the band's date clause stays off it (MS81 A13, S212, D607) -
      `Footer.astro`'s `datesPainted` is false unless a page says otherwise. */}
-  <Footer />
 </Layout>

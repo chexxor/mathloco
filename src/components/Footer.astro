@@ -76,11 +76,23 @@ const leader = value(content.leadership);
 ---
 
 <footer class="bg-ink text-band-text">
-  {/* `py-12` (48px), not `py-10` (40px): DESIGN.md rules section air as ONE step at every width — 48px on
+  {/* Round 19 chrome rework (S229, D664 — 2026-12-14, the operator's visitor question: "shouldn't the
+      footer span the entire width of the document, rather than stopping at the same left-margin as the
+      content and header?"): the band is FULL-BLEED. The footer element is a direct child of `body`
+      (Layout.astro renders it after the shell), so its `bg-ink` ground spans the viewport edge to edge;
+      an inset dark box read as a floating card at the page's bottom, not as the exit that grounds it.
+      The CONTENT keeps the page's box: the inner wrapper carries the shell's own class — one home for
+      the 1164px page-box rule, not a second one — so the body stays in the prose column and the exits
+      stay at prose-end (941 @1920), the geometry the frozen design/lanes.json names on all four routes,
+      at the shell's gutters (the same 16/24/32px writes below 1164) and the band's own 48px. Nothing
+      about the row's layout changed: `footer [data-foot-row]` still spans the wrapper's tracks and keeps
+      its flex geometry, so every measured text box sits where it sat before the re-home.
+      `py-12` (48px), not `py-10` (40px): DESIGN.md rules section air as ONE step at every width — 48px on
      every band — and this was the last off-ladder spacing write left in the band. Caught by
      `npm run check:scale` (S042, D321), the detector DESIGN.md's own Enforcement section says
      `check:classes` cannot be: Tailwind v4 resolves `py-10`, so "the class exists" was never
      "the value is on the scale". The band gains 8px top and bottom. */}
+  <div class="shell" data-foot-shell>
   <div data-foot-row class="py-12">
     <div data-foot-body>
     {/* MS49 ask 3 (the operator, 2026-11-28): "perhaps we should have a date the page was last regenerated in
@@ -322,5 +334,6 @@ const leader = value(content.leadership);
         page's one occurrence of the phrase is the link's own label above. */}
     </div>
     </div>
+  </div>
   </div>
 </footer>

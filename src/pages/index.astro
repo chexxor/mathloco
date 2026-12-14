@@ -4,7 +4,6 @@ import HorizonBand from '../components/HorizonBand.astro';
 import Layout from '../layouts/Layout.astro';
 import Schedule from '../components/Schedule.astro';
 import WhyJoinUs from '../components/WhyJoinUs.astro';
-import Footer from '../components/Footer.astro';
 import { sections } from '../config.json';
 // MS81 A13 (S212, D607): this page decides whether the exit band may say where its dates came from. The three
 // calls are the hero's own - `HeroSection.astro` paints `/`'s only body date from
@@ -31,7 +30,7 @@ export const prerender = false;
 const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 ---
 
-<Layout title='Matheapolis - a Minneapolis math club'>
+<Layout title='Matheapolis - a Minneapolis math club' datesPainted={datesPainted}>
   <HeroSection />
   <WhyJoinUs />
   <HorizonBand />
@@ -43,5 +42,4 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
       `sections.showSchedule` gates this band only: turning it off hides the join mechanics and the pointer, and
       does not un-publish `/schedule`. */}
   {sections.showSchedule && <Schedule variant="compact" limit={1} />}
-  <Footer datesPainted={datesPainted} />
 </Layout>

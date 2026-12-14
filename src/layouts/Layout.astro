@@ -9,9 +9,17 @@ export interface Props {
    * Unset means the apex, which is the homepage.
    */
   path?: string;
+  /**
+   * Whether the page paints a calendar date of its own. Forwarded to the footer's `datesPainted` — the
+   * page decides the value from the same call its own date painter makes (Footer.astro's MS81 A13 note is
+   * still the home of that rule); Layout only carries it, because Round 19 (S229, D664) re-homed the
+   * footer out of the shell's slot so the band could be full-bleed. Default false: a page must say so
+   * to claim dates.
+   */
+  datesPainted?: boolean;
 }
 
-const { title = seo.title, noindex = false, path = '' } = Astro.props;
+const { title = seo.title, noindex = false, path = '', datesPainted = false } = Astro.props;
 const canonical = seo.canonical.replace(/\/$/, '') + path;
 const robots = noindex ? 'noindex,nofollow' : 'index,follow';
 // Round-6 review (2026-11-16), Site-wide/Add: "page titles with the category and the city". Only the home page's
@@ -36,6 +44,7 @@ import { seo } from "../config.json";
 // the round-14 brief §0: three vintages on one origin, and no gate that could see it.
 import { buildOriginLine } from '../lib/build-origin.mjs';
 import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <!doctype html>
@@ -105,14 +114,20 @@ import Navigation from '../components/Navigation.astro';
          main landmark's tag name, and the scan found the quote before it found the element. -->
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:inline-flex focus:min-h-8 focus:items-center focus:px-4 focus:py-2 focus:rounded-control focus:bg-ink focus:text-paper focus:text-label focus:outline-2 focus:outline-offset-2 focus:outline-accent">Skip to content</a>
     {/* Round 15 (shell-grid brief): the shell is the one grid that owns the page box. `<Navigation />`
-        and the page's `<Footer />` (rendered inside the slot) become items of it, so the top and bottom
-        of the page share the body's lanes — the defect that put the nav on a 1280px box 116px away from
-        the 1164px `main` had no home once the shell owned the box. The skip link stays outside: it is
-        chrome that points AT this container, not part of it. */}
+        and the page's content (the slot) become items of it, so the top of the page shares the body's
+        lanes — the defect that put the nav on a 1280px box 116px away from the 1164px `main` had no home
+        once the shell owned the box. The skip link stays outside: it is chrome that points AT this
+        container, not part of it.
+        Round 19 (S229, D664 — 2026-12-14): the footer left this container. The band is the site's EXIT
+        and reads as a floating card when it stops at the shell's margins, so Layout now renders it after
+        the shell, full-bleed; the footer's inner wrapper carries the shell's own box so its content stays
+        on the page's grid (Footer.astro's note carries the geometry). The shell keeps the header and the
+        page body — the round-18 composition is untouched. */}
     <div class="shell">
       <Navigation />
       <slot />
     </div>
+    <Footer datesPainted={datesPainted} />
     <style lang="scss" is:global>
       /* `::selection` is the one place this file paints, and the pair is measured: paper on ink =
          17.15 @measured 2026-11-14 by node design/grill/palette-remap.mjs (12.02 before D316 moved the ink

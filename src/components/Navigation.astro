@@ -78,8 +78,13 @@ const navItems = [
      S027 / D295 (operator ruling B1, 2026-11-13): the bar is chrome by its **ring alone**. `bg-paper` was
      deleted from the header class - it declared a ground identical to the page behind it (re-measured by
      `node design/round17.mjs --only shipped`, 2026-11-13), so it painted nothing and invited a future reader
-     to think the bar has a surface of its own. The ring is the whole device; sticky is still parked. -->
-<header class="inset-shadow-rule">
+     to think the bar has a surface of its own. The ring is the whole device; sticky is still parked.
+
+     S229 / D664 (Round 19 chrome rework, 2026-12-14) supersedes S027 / D295: the bar separates by a
+     **bottom-edge-only hairline** (`inset-shadow-rule-b`, `inset 0 -1px 0 0 rule`), not a full four-sided
+     ring. The ring drew a box around the bar; the work order asks for a line under it. `bg-paper` stays
+     deleted — the hairline is the whole device, exactly as the ring was; sticky is still parked. -->
+<header class="inset-shadow-rule-b">
   <nav data-nav-row class="flex flex-nowrap items-center gap-4 py-4">
     <!-- D100 shape B, re-measured on the built artifact by `npm run check:render`: one row at every
          width, `flex-wrap: nowrap`, one type tier per viewport (text-label below the nav scale step,
