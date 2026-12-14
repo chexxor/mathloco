@@ -23,7 +23,7 @@
 // longer empty, so it came out a no-op (-47px empty). Those two are deleted, not tuned. Options here are the ones the
 // shipped page can actually answer.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 

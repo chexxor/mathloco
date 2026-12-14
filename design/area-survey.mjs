@@ -22,6 +22,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { pageFile } from './emitted-routes.mjs';
 
 const args = process.argv.slice(2);
@@ -125,4 +126,4 @@ writeFileSync(`${OUT}/report.json`, JSON.stringify({
   measuredAt: new Date().toISOString(), siteFp, routes, widths, rows,
   note: 'written by design/area-survey.mjs; tracked so the next session re-quotes instead of re-measuring. If siteFp no longer matches dist/client/index.html, re-run `npm run check:area`.',
 }, null, 1));
-console.log(`\njson: ${OUT}/report.json` + (process.env.AREA_OUT ? ' (AREA_OUT set — the TRACKED report was not updated)' : ' (tracked — commit it with the round that cites it)'));
+console.log(`\njson: ${OUT}/report.json${process.env.AREA_OUT ? ' (AREA_OUT set — the TRACKED report was not updated)' : ' (tracked — commit it with the round that cites it)'}`);
