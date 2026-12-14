@@ -169,7 +169,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/Navigation.astro:172"
+    "src/components/Navigation.astro:117"
    ]
   },
   {
@@ -188,12 +188,10 @@
    "name": "Navigation",
    "file": "src/components/Navigation.astro",
    "kind": "astro",
-   "props": [
-    "liveClock"
-   ],
+   "props": [],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:122"
+    "src/layouts/Layout.astro:113"
    ]
   },
   {

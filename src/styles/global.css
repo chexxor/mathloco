@@ -48,15 +48,13 @@ button:focus-visible {
   --space-chapter: 160px;
   --space-group: 24px;
 
-  /* A breakpoint the site actually needs, defined here so the gate that measures widths sees it too.
-     `xs` = 380px. It exists for one thing: the nav's subordinate date chip. The row carrying the chip needs
-     314px and the 320 floor offers 276 - 38px over - so it cannot paint there @measured 2026-11-15 by
-     `node design/nav-fit.mjs --no-build`, while the shipped row without it needs 257 of 276; at 390 the row
-     with the chip needs 306 of 346, so the chip CAN paint from there up @measured 2026-11-15 by `npm run check:render:dist`,
-     and `sm` (640)
-     was hiding it at a width where the measurement says it fits (round-3 read, §12 criterion 5).
-     Nothing else in src/ uses `xs:`; adding a second use of this tier is a design decision, not a class. */
-  --breakpoint-xs: 380px;
+  /* ---- RETIRED (S228/D663, 2026-12-14): `--breakpoint-xs: 380px` left with the nav's date chip, the one
+     thing it existed for (D329 lifted the chip's tier from `sm` to this breakpoint because the row carrying
+     the chip needs 314px against the 320 floor's 276 @measured 2026-11-15 by `node design/nav-fit.mjs
+     --no-build`, and paints from 380 up). The chip left by operator ruling - the day numeral read as a count
+     - and nothing else in src/ used `xs:`; `check:token-usage` names the orphan, and D316's grammar keeps
+     the reason here rather than in the deletion. Adding a second use of this tier is a design decision, not
+     a class: re-declare it with its ruling. */
 
   /* MS70 (S157, D551): the nav's own scale step, read by `check:render` from this block rather than
      remembered there. The operator's 2026-12-03 ask was "the nav and everything inside it larger by 20%".
