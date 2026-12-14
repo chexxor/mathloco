@@ -1,0 +1,39 @@
+---
+/**
+ * DRAFT — FloatingSurface.astro. Recipe-layer incubator; UNWIRED, nothing imports it.
+ *
+ * What it is: the only region the design system has already reserved values for without a
+ * component. `--shadow-e1` / `--shadow-e2` exist in src/styles/global.css:205-206, and DESIGN.md's
+ * Open threads says plainly: "shadow-e1 / shadow-e2 are defined-but-unused until the first floating
+ * surface exists. No modal or dropdown is in src/ today." Navigation.astro:74 holds `shadow-e2`
+ * back "until the bar actually moves". This draft makes that reserved region concrete (gap G2,
+ * .notes/design-system-audit-2026-12-14.md; research R-B6: Frost names modals and drawers among
+ * the components that "need to be extremely composable").
+ *
+ * What it is NOT: no product need for a modal exists today (research R-B2 — do not build the
+ * hypothetical). This is an INERT shell: a layer with its sanctioned elevation and nothing else.
+ * No dialog semantics, no focus trap, no JS — those arrive with the surface that demands them,
+ * priced in its own round (record 0006's layer bar and record 0024's two-grounds keyline are the
+ * bars that surface must clear, and neither can be satisfied by an unbuilt shell). Elevation
+ * grammar stays the rule: hairline means on the page, shadow means above it (DESIGN.md "Elevation").
+ *
+ * Classes are restricted to utilities the built sheet already carries (@2026-12-14 grep of
+ * dist/client/_astro/*.css) so wiring this draft later cannot silently change shipped CSS bytes.
+ */
+interface Props {
+  /** the accessible name of the surface — a label, not a sentence */
+  label: string;
+  /** elevation step: e1 (hairline layer, on the page) or e2 (above it); DESIGN.md "Elevation" */
+  step?: 'e1' | 'e2';
+}
+const { label, step = 'e1' } = Astro.props;
+---
+
+<div
+  role="group"
+  aria-label={label}
+  class={`rounded-control ${step === 'e2' ? 'shadow-e2' : 'shadow-e1'}`}
+  data-draft="floating-surface"
+>
+  <slot />
+</div>

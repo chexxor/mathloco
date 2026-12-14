@@ -1,0 +1,49 @@
+---
+/**
+ * DRAFT — Notice.astro. Recipe-layer incubator; UNWIRED, nothing imports it.
+ *
+ * What it is: the notice grammar DESIGN.md "Notices, status words, freshness" (ruled 2026-11-03,
+ * one boundary; MS35/S068 announcement) as a component. Today that grammar is re-written inline
+ * wherever a notice appears (13 component files paint `inset-shadow-rule` @2026-12-14 by grep -c;
+ * see .notes/design-system-audit-2026-12-14.md gap G1). This draft names the grammar once; a page
+ * adopts it only when the operator names the surface that needs it (research R-D2, R-B6: recipes
+ * graduate into core only when proven; R-B2: no hypothetical components).
+ *
+ * What it is NOT: it ships no sentences. Every string arrives through a slot or a prop, so no
+ * copy-contract row exists for it and check:copy-* never sees it. It carries no fill and no second
+ * ring (one boundary), no `data-control` (an action inside a notice is an inline link or a quiet
+ * label — DESIGN.md:412), and no height arithmetic of its own: the 48px one-line figure is priced
+ * when a page wires it, because a notice's height is its content's (DESIGN.md:401).
+ *
+ * Announcement (MS35/S068): the painted handle must also say what the box is. The `live` prop picks
+ * the region — `status` for a state the page may change into after load, `alert` for a failure;
+ * with no `live`, the consumer's first slot content must be the title (an <h*>), which reading
+ * order carries. check:notice-announcement is the detector when this wires.
+ */
+interface Props {
+  /** the status word lane ("Scheduled" / "Cancelled" / "Past" grammar, DESIGN.md:452), if any */
+  word?: string;
+  /** the notice's own title, rendered as its first content (h2, text-lede) — title-first announcement */
+  title?: string;
+  /** caution variant: accent keyline and accent word (DESIGN.md:402, 5.77 on paper) */
+  caution?: boolean;
+  /** live region for post-load states; omit when the title announces the block at load */
+  live?: 'status' | 'alert';
+}
+const { word, title, caution = false, live } = Astro.props;
+const ring = caution ? 'inset-shadow-accent' : 'inset-shadow-rule';
+const wordTone = caution ? 'text-accent' : 'text-ink';
+---
+
+<div
+  class={`${ring} rounded-control px-4 py-3`}
+  role={live === 'alert' ? 'alert' : live === 'status' ? 'status' : undefined}
+  aria-live={live === 'status' ? 'polite' : live === 'alert' ? 'assertive' : undefined}
+  data-draft="notice"
+>
+  {word && <p class={`text-label font-medium ${wordTone}`}>{word}</p>}
+  {title && <h2 class="text-lede font-bold text-ink font-body">{title}</h2>}
+  <slot />
+  <slot name="meta" />
+  <slot name="exit" />
+</div>

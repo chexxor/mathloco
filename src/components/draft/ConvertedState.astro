@@ -1,0 +1,44 @@
+---
+/**
+ * DRAFT — ConvertedState.astro. Recipe-layer incubator; UNWIRED, nothing imports it.
+ *
+ * What it is: the zero-events conversion grammar DESIGN.md "States: empty, loading, failed"
+ * (:472) as a component — "status word, text-lede title, two-line body, a 48px primary, a second
+ * path (a 48px secondary or an inline link, D139), the dated line". CalendarAnswer.astro (MS69,
+ * S156, D550) carries the calendar's ANSWER blocks; this draft carries the grammar every surface
+ * converts through, which record 0010 rules is a designed state, never a blank and never a build
+ * failure, and D238 rules every surface the club owns will reach (gap G3,
+ * .notes/design-system-audit-2026-12-14.md; research R-D2: recurrence by ruling).
+ *
+ * What it is NOT: it ships no sentences — word, title, body and dated line are props the consuming
+ * surface fills from its own content, and the exits are slots, so no copy-contract row exists.
+ * The 48px primary is the consumer's: a block control carries `data-control="primary"` and one
+ * page owns at most one (MS35/S068, check:primary-action), which a draft cannot know. The dated
+ * line stays the freshness register's business — ink-3, tabular numerals, wording from
+ * provenanceStamp() (D322/D431) — so `dated` receives the string, this component never computes it
+ * (check:provenance).
+ *
+ * Classes are restricted to utilities the built sheet already carries (@2026-12-14 grep of
+ * dist/client/_astro/*.css) so wiring this draft later cannot silently change shipped CSS bytes.
+ */
+interface Props {
+  /** the status word lane, if the surface states one ("Past" grammar, DESIGN.md:452) */
+  word?: string;
+  /** the converted state's title — text-lede, the ladder's display step for a state */
+  title?: string;
+  /** the two-line body — text-body, leading-prose, ink-2 */
+  body?: string;
+  /** the dated line, ink-3 meta; the consumer sources it (provenanceStamp()), this never computes */
+  dated?: string;
+}
+const { word, title, body, dated } = Astro.props;
+---
+
+<div class="py-3" data-draft="converted-state">
+  {word && <p class="text-label font-medium text-ink-3">{word}</p>}
+  {title && <h2 class="mt-1 text-lede font-bold text-ink font-body">{title}</h2>}
+  {body && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{body}</p>}
+  <slot />
+  <slot name="exits" />
+  {dated && <p class="mt-2 text-label text-ink-3 tabular-nums">{dated}</p>}
+</div>
