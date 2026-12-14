@@ -821,7 +821,18 @@ export const joinChannels = (urls = {}) => {
       // it restored until a truthful platform-naming clause is authored, (b) keep the deletion and amend S033's
       // rule under the operator's ruling, (c) author a replacement clause (new copy — the operator's letter).
       // Index row I31 stays `shipped` while the clause ships (S141: the record and the sentence move together).
-      gives: 'The dates page lists each date and whatever the club has posted for it: a Meetup page or the chat.',
+      // Round 19 (§4, letter 2026-12-14) is the operator's ruling on that item: option (c) — author the
+      // replacement clause. The false tail ("a Meetup page or the chat") is gone: the rows on /dates link to
+      // each date's own calendar page, a Mobilizon event URL (@measured 2026-12-13, and again off the tip
+      // build's .design/rendered/dates.html). The clause states the /dates sentence's fact — every date has
+      // its own sign-up page on the club calendar — in the clause's OWN words, not I21's needle verbatim:
+      // check:claim-link pairs the claim needle with dated rows WITHIN one page, and /join paints no rows,
+      // so the verbatim needle would fail claim-without-rows on this page — the needle is /dates's property,
+      // and this gate is not amended to move a copy edit through (round 19's whole point). Still names
+      // Meetup, so S033's visibility rule (check:join-page 1b) keeps passing. The opening is I31's needle
+      // verbatim, so the index row's evidence does not move; the announcement half is sourced by the Meetup
+      // group row's own clause and the record above ("a date gets announced on it").
+      gives: 'The dates page lists each date and whatever the club has posted for it: every date has its own sign-up page on the club calendar — the club announces dates on Meetup.',
     },
     {
       kind: 'chat',

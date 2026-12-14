@@ -128,10 +128,12 @@ for (const b of blockIds) {
   }
 }
 
-/** A control that leaves the site carries the arrow; one that does not, must not fake it (the arrow is the
- *  disclosure the research asked to keep consistent, and `ctaPlatform` is the only authority on "off-site"). */
+/** `external` is the only authority on "off-site" (`ctaPlatform` decides it, and `platform` is its output).
+ *  Round 19 §3: the external control used to paint a visible arrow beside its sr-only new-tab qualifier —
+ *  the arrow duplicated the qualifier, and the qualifier is the disclosure (S041/D317 keeps the new-tab
+ *  signal for the ear; the arrow was decoration for the eye saying the same thing). The arrow is gone, and
+ *  with it the round-10 space that separated it from the qualifier's last word. */
 const external = Boolean(platform);
-const showArrow = external;
 /** The new-tab qualifier is for SCREEN READERS, never for the eye. `check:ext-links` has a `qualifier-visible`
  *  finding precisely because a sentence like "on Discord, opens in a new tab" painted next to a two-word label
  *  reads as boilerplate and steals the label's prominence (S041, D317) - and the first draft of this component
@@ -170,12 +172,10 @@ for (const [k, v] of Object.entries(rest)) {
         {label}
         {srOnly ? <span class="sr-only">{srOnly}</span> : null}
         {qualifier ? <span class="sr-only">{qualifier}</span> : null}
-        {/* Round 10 §1a (critique 2026-12-09, `opens in a new tab→`, round 4 unfixed): the arrow rode the
-            sr-only qualifier's last word with no text node between, so every text extraction read "…opens in
-            a new tab→". The space is a text node now: DOM reads "…opens in a new tab →", the bytes no longer
-            contain "tab→", and the flex layout is untouched (a whitespace-only anonymous item paints nothing). */}
-        {' '}
-        {showArrow ? <span aria-hidden="true">→</span> : null}
+        {/* Round 19 §3 (critique: the qualifier read "opens in a new tab" with the arrow glyph glued beside
+            it, six rounds): the arrow is gone — the sr-only qualifier above is the control's one new-tab
+            signal, and a visible arrow duplicated it for the eye. The round-10 space died with it: its
+            reason was the arrow's first byte. One component, one rule, both branches. */}
       </a>
       {/* `block={null}` means the PAGE declared the block around this control (an ancestor carrying
           `data-cta-block`, as `/404` does) - it does not mean the control has no context. A gloss asked for in that
@@ -200,9 +200,7 @@ for (const [k, v] of Object.entries(rest)) {
         {label}
         {srOnly ? <span class="sr-only">{srOnly}</span> : null}
         {qualifier ? <span class="sr-only">{qualifier}</span> : null}
-        {/* Round 10 §1a: the same space the block={null} branch carries — one component, one rule. */}
-        {' '}
-        {showArrow ? <span aria-hidden="true">→</span> : null}
+        {/* Round 19 §3: the same removal the block={null} branch carries — one component, one rule. */}
       </a>
       {showGloss ? (
         <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">{sentence}</p>

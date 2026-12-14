@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-13",
+ "measuredAt": "2026-12-14",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -1263,7 +1263,7 @@
    "owner": "/join",
    "status": "shipped",
    "ruling": "D530",
-   "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule). Round 18 (letter 2026-12-12, /join manifest) deleted the sentence as one of the three 'see the dates' affordances and a description of a page that links neither; the deletion collides with S033's visibility rule (the clause is the row's only visible platform name) and is NOT shipped this round — the clause stays verbatim pending the operator's ruling, and this row stays `shipped` with it (S141: the record and the sentence move together).",
+   "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule). Round 18 (letter 2026-12-12, /join manifest) deleted the sentence as one of the three 'see the dates' affordances and a description of a page that links neither; the deletion collides with S033's visibility rule (the clause is the row's only visible platform name) and is NOT shipped this round — the clause stays verbatim pending the operator's ruling, and this row stays `shipped` with it (S141: the record and the sentence move together). Round 19 §4 (letter 2026-12-14) ruled: option (c), author the replacement — the clause states I21's calendar fact in its own words (the verbatim needle would trip check:claim-link's within-page claim-without-rows on a page that paints no rows) and still names Meetup for S033; the opening, this row's needle, ships verbatim, so the row and its evidence do not move.",
    "needles": [
     "the dates page lists each date and whatever the club has posted for it"
    ],
@@ -1275,7 +1275,7 @@
     {
      "page": "/join",
      "section": "Come to a meeting",
-     "text": "The dates page lists each date and whatever the club has posted for it: a Meetup page or the chat."
+     "text": "The dates page lists each date and whatever the club has posted for it: every date has its own sign-up page on the club calendar — the club announces dates on Meetup."
     }
    ],
    "fragmentsFound": [],

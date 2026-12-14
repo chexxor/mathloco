@@ -332,8 +332,10 @@ if (selftest) {
     // nothing checked that the page prints no date at all.
     { name: 'a row that never names its platform', painted: good.map((c) => (c.kind === 'rsvp' ? { ...c, gives: 'Each meeting, one click from the date.' } : c)), headings: goodHeadings, urls, want: ['join-row-names-platform', 'join-gives-mismatch'] },
     // The 2026-11-14 audit's first finding: the painted clause was a claim the resolver could disprove, and the gate
-    // compared the label only. Replacing one word must now fail.
-    { name: 'a clause the resolver does not carry', painted: good.map((c) => (c.kind === 'rsvp' ? { ...c, gives: c.gives.replace('a Meetup page', 'always a Meetup page') } : c)), headings: goodHeadings, urls, want: ['join-gives-mismatch'] },
+    // compared the label only. Replacing one word must now fail. The mutation needle follows the clause — round 19 §4
+    // rewrote the rsvp clause and the old needle 'a Meetup page' no longer matches it, which is the D413 class: an
+    // instrument whose needles must still be able to fail, re-anchored in the commit that moved the copy.
+    { name: 'a clause the resolver does not carry', painted: good.map((c) => (c.kind === 'rsvp' ? { ...c, gives: c.gives.replace('every date has', 'every date always has') } : c)), headings: goodHeadings, urls, want: ['join-gives-mismatch'] },
     { name: 'a date printed on the page', painted: good, headings: goodHeadings, urls, pageText: 'Your first one is Nov 21, at a bakery.', want: ['join-date-painted'] },
     { name: 'a date only in a comment', painted: good, headings: goodHeadings, urls, pageText: visibleText('<!-- measured 2026-11-14 --><p>Your first one is soon.</p>'), want: [] },
     { name: 'the footer rebuild key is not a meeting date', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<p id="data-note" data-freshness-note>This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span>.</p>'), want: [] },

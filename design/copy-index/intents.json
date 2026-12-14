@@ -630,7 +630,7 @@
         "the dates page lists each date and whatever the club has posted for it"
       ],
       "ruling": "D530",
-      "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule). Round 18 (letter 2026-12-12, /join manifest) deleted the sentence as one of the three 'see the dates' affordances and a description of a page that links neither; the deletion collides with S033's visibility rule (the clause is the row's only visible platform name) and is NOT shipped this round — the clause stays verbatim pending the operator's ruling, and this row stays `shipped` with it (S141: the record and the sentence move together)."
+      "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule). Round 18 (letter 2026-12-12, /join manifest) deleted the sentence as one of the three 'see the dates' affordances and a description of a page that links neither; the deletion collides with S033's visibility rule (the clause is the row's only visible platform name) and is NOT shipped this round — the clause stays verbatim pending the operator's ruling, and this row stays `shipped` with it (S141: the record and the sentence move together). Round 19 §4 (letter 2026-12-14) ruled: option (c), author the replacement — the clause states I21's calendar fact in its own words (the verbatim needle would trip check:claim-link's within-page claim-without-rows on a page that paints no rows) and still names Meetup for S033; the opening, this row's needle, ships verbatim, so the row and its evidence do not move."
     },
     {
       "id": "I32",
