@@ -1,80 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="3941" viewBox="0 0 1920 3941" font-family="monospace" font-size="11">
-<rect width="1920" height="3941" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="3895" viewBox="0 0 1920 3895" font-family="monospace" font-size="11">
+<rect width="1920" height="3895" fill="#faf9f6"/>
 <text x="8" y="16" fill="#333">check:fingerprint box evidence — / @1920 (layout viewport corrected from --window-size 1920) — 45 leaves, shell 378-&gt;1542</text>
-<rect x="378" y="16" width="184" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Matheapolis [378-562]</title></rect>
+<rect x="378" y="16" width="194" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Matheapolis [378-572]</title></rect>
 <rect x="1380" y="20" width="53" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Dates [1380-1433]</title></rect>
 <rect x="1449" y="20" width="43" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Chat [1449-1491]</title></rect>
 <rect x="378" y="144" width="672" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Minneapolis math club [378-1050]</title></rect>
 <rect x="378" y="168" width="672" height="136" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h1: We work through math together [378-1050]</title></rect>
-<rect x="378" y="328" width="672" height="68" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Matheapolis meets around a table in a coffee shop or a brewe [378-1050]</title></rect>
-<rect x="402" y="452" width="515" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Next meeting [402-917]</title></rect>
-<rect x="418" y="492" width="80" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Dec [418-498]</title></rect>
-<rect x="418" y="508" width="80" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: 19 [418-498]</title></rect>
-<rect x="418" y="548" width="80" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Sat [418-498]</title></rect>
-<rect x="538" y="549" width="379" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: 8100 Minnetonka Boulevard, Saint Louis Park [538-917]</title></rect>
-<rect x="378" y="649" width="563" height="60" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The date is also announced on Meetup group, opens in a new t [378-941]</title></rect>
-<rect x="378" y="725" width="220" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Sign up for this meeting on the club calendar, opens in a ne [378-598]</title></rect>
-<rect x="378" y="1577" width="512" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>figcaption: A coloured engraving after John Byrne’s 1847 Euclid, Book IV [378-890]</title></rect>
-<rect x="378" y="1787" width="512" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h2: What we take up [378-890]</title></rect>
-<rect x="378" y="1843" width="512" height="101" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Threads that are open in the club's chat. Any of them can be [378-890]</title></rect>
-<rect x="378" y="2213" width="815" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The whole list is on the chat page, and every name there is  [378-1193]</title></rect>
-<rect x="378" y="2249" width="198" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: the rest of the list → [378-576]</title></rect>
-<rect x="378" y="2816" width="698" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>figcaption: Plane geometry, with problems and applications (Slaught &amp; Le [378-1076]</title></rect>
-<rect x="378" y="3018" width="1164" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h2: How it works [378-1542]</title></rect>
-<rect x="378" y="3083" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Rhythm [378-474]</title></rect>
-<rect x="498" y="3074" width="443" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Every other Saturday at noon for a social; every other Wedne [498-941]</title></rect>
-<rect x="378" y="3151" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Arrive [378-474]</title></rect>
-<rect x="498" y="3143" width="443" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Walk in, find a table, buy a coffee if you want one — that i [498-941]</title></rect>
-<rect x="378" y="3219" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Cost [378-474]</title></rect>
-<rect x="498" y="3211" width="443" height="85" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Free. It's nice to buy a drink or a snack for yourself at th [498-941]</title></rect>
-<rect x="378" y="3316" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Bring [378-474]</title></rect>
-<rect x="498" y="3307" width="443" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Bring nothing, prepare nothing, and bring a question if you  [498-941]</title></rect>
-<rect x="378" y="3384" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: People [378-474]</title></rect>
-<rect x="498" y="3376" width="443" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Usually three to seven people at a table. [498-941]</title></rect>
-<rect x="378" y="3428" width="164" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the club [378-542]</title></rect>
-<rect x="554" y="3428" width="146" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the chat on Discord, opens in a new tab [554-700]</title></rect>
-<rect x="378" y="3488" width="563" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club keeps its own Discord server, and the invite adds y [378-941]</title></rect>
-<rect x="378" y="3604" width="355" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: This page was rebuilt on Dec 14, 2026. Every date on it was  [378-733]</title></rect>
-<rect x="378" y="3716" width="512" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Ask anyone at the table — the host is usually the one with a [378-890]</title></rect>
-<rect x="378" y="3738" width="512" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Or Alex Berg, the club’s named contact, on the club’s chat. [378-890]</title></rect>
-<rect x="378" y="3760" width="512" height="18" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club's first year was 2019. [378-890]</title></rect>
-<rect x="378" y="3801" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Minneapolis, Minnesota [378-941]</title></rect>
-<rect x="378" y="3821" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Formerly the Minneapolis Mathematics Book Club. [378-941]</title></rect>
-<rect x="378" y="3841" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: © 2026 Matheapolis [378-941]</title></rect>
-<rect x="378" y="3861" width="355" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Meetup, Discord and Facebook are the platforms’ own names; t [378-733]</title></rect>
-<rect x="1096" y="3596" width="112" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Add to a calendar [1096-1208]</title></rect>
-<rect x="1232" y="3596" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1232-1375]</title></rect>
-<rect x="1399" y="3596" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Discord server, opens in a new tab [1399-1542]</title></rect>
-<rect x="1388" y="3636" width="154" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [1388-1542]</title></rect>
-<line x1="378" y1="24" x2="378" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="381" y="36" fill="#dc2626">start 378</text>
-<line x1="402" y1="24" x2="402" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="405" y="36" fill="#dc2626">start 402</text>
-<line x1="418" y1="24" x2="418" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="421" y="36" fill="#dc2626">start 418</text>
-<line x1="498" y1="24" x2="498" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="501" y="36" fill="#dc2626">start 498</text>
-<line x1="538" y1="24" x2="538" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="541" y="36" fill="#dc2626">start 538</text>
-<line x1="554" y1="24" x2="554" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="557" y="36" fill="#dc2626">start 554</text>
-<line x1="1096" y1="24" x2="1096" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1099" y="36" fill="#dc2626">start 1096</text>
-<line x1="1232" y1="24" x2="1232" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1235" y="36" fill="#dc2626">start 1232</text>
-<line x1="1380" y1="24" x2="1380" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1383" y="36" fill="#dc2626">start 1380</text>
-<line x1="1388" y1="24" x2="1388" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1391" y="36" fill="#dc2626">start 1388</text>
-<line x1="1399" y1="24" x2="1399" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1402" y="36" fill="#dc2626">start 1399</text>
-<line x1="1449" y1="24" x2="1449" y2="3941" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1452" y="36" fill="#dc2626">start 1449</text>
-<line x1="474" y1="24" x2="474" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="471" y="3933" fill="#059669" text-anchor="end">end 474</text>
-<line x1="498" y1="24" x2="498" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="495" y="3933" fill="#059669" text-anchor="end">end 498</text>
-<line x1="542" y1="24" x2="542" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="539" y="3933" fill="#059669" text-anchor="end">end 542</text>
-<line x1="562" y1="24" x2="562" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="559" y="3933" fill="#059669" text-anchor="end">end 562</text>
-<line x1="576" y1="24" x2="576" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="573" y="3933" fill="#059669" text-anchor="end">end 576</text>
-<line x1="598" y1="24" x2="598" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="595" y="3933" fill="#059669" text-anchor="end">end 598</text>
-<line x1="700" y1="24" x2="700" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="697" y="3933" fill="#059669" text-anchor="end">end 700</text>
-<line x1="733" y1="24" x2="733" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="730" y="3933" fill="#059669" text-anchor="end">end 733</text>
-<line x1="890" y1="24" x2="890" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="887" y="3933" fill="#059669" text-anchor="end">end 890</text>
-<line x1="917" y1="24" x2="917" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="914" y="3933" fill="#059669" text-anchor="end">end 917</text>
-<line x1="941" y1="24" x2="941" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="938" y="3933" fill="#059669" text-anchor="end">end 941</text>
-<line x1="1050" y1="24" x2="1050" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1047" y="3933" fill="#059669" text-anchor="end">end 1050</text>
-<line x1="1076" y1="24" x2="1076" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1073" y="3933" fill="#059669" text-anchor="end">end 1076</text>
-<line x1="1193" y1="24" x2="1193" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1190" y="3933" fill="#059669" text-anchor="end">end 1193</text>
-<line x1="1208" y1="24" x2="1208" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1205" y="3933" fill="#059669" text-anchor="end">end 1208</text>
-<line x1="1375" y1="24" x2="1375" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1372" y="3933" fill="#059669" text-anchor="end">end 1375</text>
-<line x1="1433" y1="24" x2="1433" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1430" y="3933" fill="#059669" text-anchor="end">end 1433</text>
-<line x1="1491" y1="24" x2="1491" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1488" y="3933" fill="#059669" text-anchor="end">end 1491</text>
-<line x1="1542" y1="24" x2="1542" y2="3941" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1539" y="3933" fill="#059669" text-anchor="end">end 1542</text>
+<rect x="378" y="328" width="672" height="64" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Matheapolis meets around a table in a coffee shop or a brewe [378-1050]</title></rect>
+<rect x="402" y="448" width="515" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Next meeting [402-917]</title></rect>
+<rect x="418" y="488" width="80" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Dec [418-498]</title></rect>
+<rect x="418" y="504" width="80" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: 19 [418-498]</title></rect>
+<rect x="418" y="544" width="80" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Sat [418-498]</title></rect>
+<rect x="538" y="544" width="379" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: 8100 Minnetonka Boulevard, Saint Louis Park [538-917]</title></rect>
+<rect x="378" y="644" width="563" height="60" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The date is also announced on Meetup group, opens in a new t [378-941]</title></rect>
+<rect x="378" y="720" width="220" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Sign up for this meeting on the club calendar, opens in a ne [378-598]</title></rect>
+<rect x="378" y="1572" width="512" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>figcaption: A coloured engraving after John Byrne’s 1847 Euclid, Book IV [378-890]</title></rect>
+<rect x="378" y="1780" width="563" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h2: What we take up [378-941]</title></rect>
+<rect x="378" y="1836" width="563" height="96" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Threads that are open in the club's chat. Any of them can be [378-941]</title></rect>
+<rect x="378" y="2172" width="815" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The whole list is on the chat page, and every name there is  [378-1193]</title></rect>
+<rect x="378" y="2208" width="198" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: the rest of the list → [378-576]</title></rect>
+<rect x="378" y="2775" width="698" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>figcaption: Plane geometry, with problems and applications (Slaught &amp; Le [378-1076]</title></rect>
+<rect x="378" y="2975" width="1164" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h2: How it works [378-1542]</title></rect>
+<rect x="378" y="3039" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Rhythm [378-474]</title></rect>
+<rect x="498" y="3031" width="443" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Every other Saturday at noon for a social; every other Wedne [498-941]</title></rect>
+<rect x="378" y="3107" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Arrive [378-474]</title></rect>
+<rect x="498" y="3099" width="443" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Walk in, find a table, buy a coffee if you want one — that i [498-941]</title></rect>
+<rect x="378" y="3175" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Cost [378-474]</title></rect>
+<rect x="498" y="3167" width="443" height="84" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Free. It's nice to buy a drink or a snack for yourself at th [498-941]</title></rect>
+<rect x="378" y="3271" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Bring [378-474]</title></rect>
+<rect x="498" y="3263" width="443" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Bring nothing, prepare nothing, and bring a question if you  [498-941]</title></rect>
+<rect x="378" y="3339" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: People [378-474]</title></rect>
+<rect x="498" y="3331" width="443" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Usually three to seven people at a table. [498-941]</title></rect>
+<rect x="378" y="3383" width="164" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the club [378-542]</title></rect>
+<rect x="554" y="3383" width="146" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the chat on Discord, opens in a new tab [554-700]</title></rect>
+<rect x="378" y="3443" width="563" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club keeps its own Discord server, and the invite adds y [378-941]</title></rect>
+<rect x="378" y="3559" width="563" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: This page was rebuilt on Dec 15, 2026. Every date on it was  [378-941]</title></rect>
+<rect x="378" y="3675" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Ask anyone at the table — the host is usually the one with a [378-941]</title></rect>
+<rect x="378" y="3695" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Or Alex Berg, the club’s named contact, on the club’s chat. [378-941]</title></rect>
+<rect x="378" y="3715" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club's first year was 2019. [378-941]</title></rect>
+<rect x="378" y="3755" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Minneapolis, Minnesota [378-941]</title></rect>
+<rect x="378" y="3775" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Formerly the Minneapolis Mathematics Book Club. [378-941]</title></rect>
+<rect x="378" y="3795" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: © 2026 Matheapolis [378-941]</title></rect>
+<rect x="378" y="3815" width="563" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Meetup, Discord and Facebook are the platforms’ own names; t [378-941]</title></rect>
+<rect x="1096" y="3551" width="112" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Add to a calendar [1096-1208]</title></rect>
+<rect x="1232" y="3551" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1232-1375]</title></rect>
+<rect x="1399" y="3551" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Discord server, opens in a new tab [1399-1542]</title></rect>
+<rect x="1388" y="3591" width="154" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [1388-1542]</title></rect>
+<line x1="378" y1="24" x2="378" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="381" y="36" fill="#dc2626">start 378</text>
+<line x1="402" y1="24" x2="402" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="405" y="36" fill="#dc2626">start 402</text>
+<line x1="418" y1="24" x2="418" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="421" y="36" fill="#dc2626">start 418</text>
+<line x1="498" y1="24" x2="498" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="501" y="36" fill="#dc2626">start 498</text>
+<line x1="538" y1="24" x2="538" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="541" y="36" fill="#dc2626">start 538</text>
+<line x1="554" y1="24" x2="554" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="557" y="36" fill="#dc2626">start 554</text>
+<line x1="1096" y1="24" x2="1096" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1099" y="36" fill="#dc2626">start 1096</text>
+<line x1="1232" y1="24" x2="1232" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1235" y="36" fill="#dc2626">start 1232</text>
+<line x1="1380" y1="24" x2="1380" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1383" y="36" fill="#dc2626">start 1380</text>
+<line x1="1388" y1="24" x2="1388" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1391" y="36" fill="#dc2626">start 1388</text>
+<line x1="1399" y1="24" x2="1399" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1402" y="36" fill="#dc2626">start 1399</text>
+<line x1="1449" y1="24" x2="1449" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1452" y="36" fill="#dc2626">start 1449</text>
+<line x1="474" y1="24" x2="474" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="471" y="3887" fill="#059669" text-anchor="end">end 474</text>
+<line x1="498" y1="24" x2="498" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="495" y="3887" fill="#059669" text-anchor="end">end 498</text>
+<line x1="542" y1="24" x2="542" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="539" y="3887" fill="#059669" text-anchor="end">end 542</text>
+<line x1="572" y1="24" x2="572" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="569" y="3887" fill="#059669" text-anchor="end">end 572</text>
+<line x1="576" y1="24" x2="576" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="573" y="3887" fill="#059669" text-anchor="end">end 576</text>
+<line x1="598" y1="24" x2="598" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="595" y="3887" fill="#059669" text-anchor="end">end 598</text>
+<line x1="700" y1="24" x2="700" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="697" y="3887" fill="#059669" text-anchor="end">end 700</text>
+<line x1="890" y1="24" x2="890" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="887" y="3887" fill="#059669" text-anchor="end">end 890</text>
+<line x1="917" y1="24" x2="917" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="914" y="3887" fill="#059669" text-anchor="end">end 917</text>
+<line x1="941" y1="24" x2="941" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="938" y="3887" fill="#059669" text-anchor="end">end 941</text>
+<line x1="1050" y1="24" x2="1050" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1047" y="3887" fill="#059669" text-anchor="end">end 1050</text>
+<line x1="1076" y1="24" x2="1076" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1073" y="3887" fill="#059669" text-anchor="end">end 1076</text>
+<line x1="1193" y1="24" x2="1193" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1190" y="3887" fill="#059669" text-anchor="end">end 1193</text>
+<line x1="1208" y1="24" x2="1208" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1205" y="3887" fill="#059669" text-anchor="end">end 1208</text>
+<line x1="1375" y1="24" x2="1375" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1372" y="3887" fill="#059669" text-anchor="end">end 1375</text>
+<line x1="1433" y1="24" x2="1433" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1430" y="3887" fill="#059669" text-anchor="end">end 1433</text>
+<line x1="1491" y1="24" x2="1491" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1488" y="3887" fill="#059669" text-anchor="end">end 1491</text>
+<line x1="1542" y1="24" x2="1542" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1539" y="3887" fill="#059669" text-anchor="end">end 1542</text>
 </svg>
