@@ -339,7 +339,7 @@ if (args.includes('--selftest')) {
   const BUILT_PAGE = (extra = '', drop = null) => {
     const rows = ['Nonstandard analysis', 'Prime ideals']
       .filter((t) => t !== drop)
-      .map((t) => `<li class="py-2 text-body leading-prose font-body text-ink">${t}</li>`)
+      .map((t) => `<li class="py-2 text-body font-body text-ink">${t}</li>`)
       .join('');
     return [
       {

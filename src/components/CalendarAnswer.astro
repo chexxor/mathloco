@@ -141,8 +141,8 @@ const heroExits = [
      the same reason the hero notice row says the status word and title are not rows. */}
   <p class="text-label font-medium text-ink-3">{LABEL}</p>
   <h2 class="mt-1 text-lede font-bold text-ink font-body">{TITLE}</h2>
-  {windowLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{windowLine}</p>}
-  {!show('platforms') && platformLine && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{platformLine}</p>}
+  {windowLine && <p class="mt-2 text-body text-ink-2 font-body">{windowLine}</p>}
+  {!show('platforms') && platformLine && <p class="mt-2 text-body text-ink-2 font-body">{platformLine}</p>}
 </div>
 
 {show('platforms') && platformIntros.length > 0 && (
@@ -151,7 +151,7 @@ const heroExits = [
     {/* One `<p>` per platform, punctuated, so `design/copy-reading.mjs` reads each as a sentence and
        `check:content`'s near-duplicate scan can see it: an inline `<span>` would split the unit and start the
        fragment lowercase, which the sentence filter drops @measured 2026-12-03 by `node design/copy-reading.mjs`. */}
-    {platformIntros.map((s) => <p class="mt-2 text-body leading-prose text-ink-2 font-body">{s}</p>)}
+    {platformIntros.map((s) => <p class="mt-2 text-body text-ink-2 font-body">{s}</p>)}
   </div>
 )}
 
@@ -161,7 +161,7 @@ const heroExits = [
     {/* No terminal punctuation on purpose: these are labels, not sentences, so `check:copy-index`'s sentence
        filter and `check:content`'s near-duplicate scan read them as furniture rather than as prose competing
        with the topic band on `/` and `/chat` (D273's coupling rule). */}
-    <ul class="mt-2 space-y-2 text-body leading-prose text-ink-2 font-body">
+    <ul class="mt-2 space-y-2 text-body text-ink-2 font-body">
       {topicList.map((t) => (
         <li>{t.label}{t.gloss ? <span class="text-label text-ink-3">{' — '}{t.gloss}</span> : null}</li>
       ))}
@@ -174,14 +174,14 @@ const heroExits = [
     <p class="text-label font-medium text-ink-3">Where the club sits</p>
     {/* Painted only on the surfaces that do not already say it: on `/` the hero lede carries the same venue
        type, and `check:content`'s `near-duplicate-surface` rule fails a same-page repeat the moment it ships. */}
-    <p class="mt-2 text-body leading-prose text-ink-2 font-body">{venueLine}</p>
+    <p class="mt-2 text-body text-ink-2 font-body">{venueLine}</p>
   </div>
 )}
 
 {show('how') && howLines.length > 0 && (
   <div class="mt-4 max-w-measure" data-answer-block="how">
     <p class="text-label font-medium text-ink-3">How a meeting works</p>
-    <p class="mt-2 text-body leading-prose text-ink-2 font-body">{howLines.join(' ')}</p>
+    <p class="mt-2 text-body text-ink-2 font-body">{howLines.join(' ')}</p>
   </div>
 )}
 
@@ -190,7 +190,7 @@ const heroExits = [
     {/* Generated from the count the page already computes, so the line cannot go stale on the next harvest the
        way a typed sentence did (D320). It names why a date is not on this list without calling the calendar
        empty, which is what `check:empty-window` now enforces. */}
-    <p class="text-body leading-prose text-ink-2 font-body">
+    <p class="text-body text-ink-2 font-body">
       {countWord(closedOff)} {closedOff === 1 ? 'date' : 'dates'} the calendar holds {closedOff === 1 ? 'was' : 'were'} announced cancelled.
     </p>
   </div>
@@ -205,7 +205,7 @@ const heroExits = [
        and D139 retired the 40px step for buttons - and it replaces the old trailing "Want to ask before you
        come?" line, so the state carries one chat path rather than two. */}
     <p class="text-label font-medium text-ink-3">Who to ask</p>
-    <p class="mt-2 text-body leading-prose text-ink-2 font-body">
+    <p class="mt-2 text-body text-ink-2 font-body">
       {leader} sets the club's dates and reads its chat: <a href="/chat" data-cta="chat-page" class="text-ink underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">ask them there</a> — someone from the club answers.
     </p>
   </div>

@@ -125,7 +125,7 @@ const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting
             zone at the 320 floor (the wrapped-line floor is 20) @measured 2026-12-13 by the gate on the built
             page; the label register holds the sentence on one line at every width, and the leaf's numeral
             (30.4px @320) stays the card's largest element, which is the row grammar's own rule. */}
-        <p class="leading-prose font-body tabular-nums lining-nums">
+        <p class="font-body tabular-nums lining-nums">
           <time datetime={meeting.date}>
             <span class="sr-only">{formatDate(meeting.date, 'wide')} at </span>
             <span class="text-label text-ink-3">{timeSpan(meeting)}{zone}</span>
@@ -143,7 +143,7 @@ const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting
           </p>
         )}
         {meeting.venueAddress && (
-          <p class="mt-1 text-body leading-prose" data-venue-address={meeting.venueAddress}>
+          <p class="mt-1 text-body" data-venue-address={meeting.venueAddress}>
             {meeting.venueAddress}
           </p>
         )}

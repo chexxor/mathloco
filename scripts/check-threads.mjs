@@ -76,7 +76,7 @@ function verdict({ cap, items, home, chat }) {
 
 if (selftest) {
   const CAP = 6;
-  const list = (n) => `<ul class="mt-6 grid grid-cols-1 gap-x-8 md:grid-cols-2">${'<li class="py-2 text-body leading-prose font-body">a thread</li>'.repeat(n)}</ul>`;
+  const list = (n) => `<ul class="mt-6 grid grid-cols-1 gap-x-8 md:grid-cols-2">${'<li class="py-2 text-body font-body">a thread</li>'.repeat(n)}</ul>`;
   const rest = '<p class="mt-4"><a href="/chat#threads">the rest of the list <span aria-hidden="true">→</span></a></p>';
   const goodHome = `<div>${list(CAP)}${rest}</div>`;
   const chat = '<section id="threads"><h2>Threads</h2></section>';

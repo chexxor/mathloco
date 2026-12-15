@@ -168,32 +168,42 @@ Round 8 (operator ruling, 2026-11-02): the reading ladder went up 10% and the ch
 | `text-nav-wordmark` | 21.1px | 28px *(derived)* | the nav wordmark above the same step — MS70 |
 | `text-nav-label-wide` | 19.2px | 24px *(derived)* | nav labels **above** `--breakpoint-nav-wide` (640px) — MS72 |
 | `text-nav-wordmark-wide` | 25.3px | 32px *(derived)* | the nav wordmark above the same step — the step `text-subhead` already occupies — MS72 |
-| `text-body` | 17.6px | 24px | body copy, and the nav wordmark below the step |
-| `text-lede` | 21.1px | 28px | intro paragraph, lede lines, notice titles — the event card's role name went to the `kicker` register with the 2026-12-10 row-grammar move (the card draws the `/dates` row's shape now) |
+| `text-body` | 17.6px | 28px | body copy, and the nav wordmark below the step — the prose leading the size token carries (round 20, work-order item 9) |
+| `text-lede` | 21.1px | 32px | intro paragraph, lede lines, notice titles — the event card's role name went to the `kicker` register with the 2026-12-10 row-grammar move (the card draws the `/dates` row's shape now); the same prose band as body (round 20) |
 | `text-subhead` | 25.3px | 32px *(derived)* | section heading |
 | `text-heading` | 30.4px | 40px *(derived)* | page heading |
 | `text-display-1…4` | 36.4 / 43.7 / 52.4 / 62.9px | 40 / 48 / 56 / 68px | **the locator** — one element per screen: the when/where line once real schedule work exists, the page `h1` until then |
 
 Leading is carried by the size token — never write a bare `leading-*` next to a size (three such writes
 survived in the island's states until round 8; `leading-6` is 24px, the token value, so deleting them moved
-nothing and removed a write no gate read). Serif body copy reads at `leading-prose` (1.6).
+nothing and removed a write no gate read). Serif body copy reads at the size token's own leading — the
+1.5–1.6 band (body 28px = 1.59, lede 32px = 1.52). Round 20 (work-order item 9) retired the parallel
+`leading-prose` token and its writes: the critic's finding @2026-12-15 was that two leading systems beside
+one another is a trap — 24px on 17.6 is **1.36**, tight for PT Serif's large x-height and stubby serifs —
+and one leading, carried by the token, is the rule.
 
 **Every line box in that table is derived, and `node design/ratify-check.mjs` re-derives it from the sizes in
-the block** (section 1f): the non-display steps take "next 4px multiple ≥ size × 1.2", the display steps take
+the block** (section 1f): the prose steps (`text-body`, `text-lede`) take "next 4px multiple ≥ size × 1.5"
+(round 20 moved them out of ×1.2 and into the 1.5–1.6 reading band — the derivation that produced 1.36 is
+exactly what the critic's two-systems finding named), the other non-display steps take "next 4px multiple ≥
+size × 1.2", the display steps take
 the smallest 4px multiple ≥ size × 1.05, and each display line box must clear its measured ink depth
 (`design/fonts/display-fit-chrome.json`, chrome face at weight 800 — clearance today **7 to 11px**). That gate
 exists because of this round: 24px is 1.5 line spacing at a 16px body and **1.36** at 17.6px, so a size raise
 that carries its leadings over by hand is a silent ratio change. `micro`/`label` are the exempt pair — their
 16px line box is ratified (D100, round 6) so a control's height lands on the grid.
 
-**Measure: a prose block never runs past `max-w-measure` (32em).** It is `em`, not `ch`, and that is a
-measured correction: `ch` is the advance of the **"0" glyph**, not an average character, and PT Serif prose
-averages **0.455 em** per character on the built page, so a "70ch" cap would have allowed ~93 real characters —
-no cap at all. 32em ÷ 0.455 em ≈ 70 characters of serif prose; in the chrome face (0.612 em) the same 32em is
-~52 characters, which is why the cap belongs on prose blocks rather than on every text block. Applied to the
-two section-intro ledes (they sit in a 1164px box at 1240) and to the 404/chat ledes, where it replaces
-`max-w-2xl` — a 672px cap that meant 77 characters at the old lede size and 70 at the new one, i.e. a rule
-whose meaning moved with the ramp.
+**Measure: a prose block never runs wider than the page's prose column** — `max-w-measure` reads
+`--container-measure`, which references `--layout-measure` (563px), so lede and body share one right edge
+(round 20, work-order item 8; one home for the number). The critic's finding @2026-12-15: at 32em the cap
+scaled with each block's own size, so the lede (21.1px) capped at 675px while the paragraph beneath it
+(17.6px) capped at 563px — adjacent text blocks whose right edges sat 112px apart read as a mistake, not
+as a measure. History: round 8 (operator ruling) capped prose at 70 characters of its own size and chose
+`em` over `ch` because `ch` is the advance of the **"0" glyph**, not an average character — PT Serif prose
+averages **0.455 em** per character on the built page, so a "70ch" cap would have allowed ~93 real
+characters, no cap at all. The character band is still why the cap exists: at 563px the shipped lede reads
+~58 characters and body ~70, both inside the 40–75 reading band. Round 20 supersedes the per-size scaling
+with a shared column width; the ruling is in PLAN.md §Rulings.
 
 **Round 13 named the box (§2, brief 2026-12-11).** The prose cap is a cap on a *line*; the page around it
 is a second measure, and the two must not be the same number. `--container-content: 1164px` is the page
@@ -232,8 +242,13 @@ not permanent: **when a real dated line exists, the display step moves to it and
 to `text-heading`** (operator ruling 2026-11-01, D112 — the rule used to read "reserved for when/where",
 which on a landing page whose event sections are switched off would have left the display step
 reserved for content that does not exist, and flattened the title to 27.7px beside two 27.7px section
-headings). Applied today: landing `h1` = `text-display-1` base / `text-display-3` at ≥sm, `h2`s and the
-footer sum glyph = `text-heading`, 404 and chat `h1` = `text-display-1`. The step to display-3 is the rename's
+headings). Applied today (round 20, work-order item 7): the four primary routes' `h1` — `/`, `/dates`,
+`/chat`, `/join` — share one treatment, `text-display-1` base / `text-display-3` at ≥sm / `text-display-4`
+at ≥lg, so no page's headline is a rung above another's (the critic's "one page shouts" finding @2026-12-15
+measured false at 1920 — all four resolved to display-4 there — but the responsive rungs differed, and one
+treatment removes the divergence everywhere); `h2`s and the footer sum glyph = `text-heading`; `/404` and
+`/past` keep the base-only `text-display-1` — unifying them is an open follow-up, outside the round's four
+routes. The step to display-3 is the rename's
 (A15): one 11-letter word at display-2 holds 250.5px of a 672px column at 1240 and at display-3 holds 300.4px,
 and the page costs +8px at 640 and nothing at 1240, 390 or 320 @measured 2026-11-08 by `npm run round16`; the
 `sm:` bound is what keeps the 320 box (276px) from wrapping a 300px name. **A display step can only be priced in a

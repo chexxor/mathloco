@@ -286,7 +286,7 @@ const HOME_HTML = existsSync(pageFile('/', DIST)) ? readFileSync(pageFile('/', D
 // Round-18 task-5's unification moved the card into `Meeting.astro`, and the address line lost the EventCard's
 // `text-ink-2 font-body` classes with it - the regex reads the class prefix the band actually paints, not the
 // dead component's (D265: re-read Meeting.astro, not EventCard.astro).
-const ADDRESS_LIT = /<p class="mt-1 text-body leading-prose[^"]*" data-venue-address="[^"]*">[^<]*<\/p>/.exec(HOME_HTML)?.[0] ?? '';
+const ADDRESS_LIT = /<p class="mt-1 text-body[^"]*" data-venue-address="[^"]*">[^<]*<\/p>/.exec(HOME_HTML)?.[0] ?? '';
 // The shipped /dates page no longer paints a body stamp (operator, 2026-12-10: the footer's freshness note
 // carries the same fact once per page), so the stamp plantings INJECT the line instead of reading it out of
 // the artifact. The rule fires on any "Last checked <date>" wherever it is painted, so a planted stamp still

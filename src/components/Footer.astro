@@ -158,14 +158,14 @@ const leader = value(content.leadership);
      `value()` returns null for an empty slot, so a cleared slot paints no line and no hole (record 0010). -->
     {(hostLine || pastLine) && (
       <div class="mt-6 max-w-measure">
-        {hostLine && <p class="text-micro leading-prose">{hostLine}</p>}
+        {hostLine && <p class="text-micro">{hostLine}</p>}
         {/* Round 9 §9 A18 (D616): the named route. Renders only when the at-the-table sentence is above it,
             because "or" needs the ask it continues; a cleared `hostLine` or an empty `leadership` slot paints
             no line and no hole (record 0010, the same hole-guard `value()` gives both). */}
         {hostLine && leader && (
-          <p class="mt-1 text-micro leading-prose">Or {leader}, the club’s named contact, on the club’s chat.</p>
+          <p class="mt-1 text-micro">Or {leader}, the club’s named contact, on the club’s chat.</p>
         )}
-        {pastLine && <p class="mt-1 text-micro leading-prose">{pastLine}</p>}
+        {pastLine && <p class="mt-1 text-micro">{pastLine}</p>}
       </div>
     )}
     <!-- Small print carries the place and the date, and nothing else: no frequency claim (D92), and the

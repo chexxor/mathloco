@@ -191,7 +191,7 @@ const CASES = [
     return h.replace(m[1], g[0] + m[1].replace(g[0], ''));
   }],
   // 5. the row keeps its gloss and loses the handle the gate reads.
-  ['topic-handle-missing', (h) => h.replace(/<li\b[^>]*data-topic-row\b/, '<li class="py-2 text-body leading-prose font-body text-ink-2">')],
+  ['topic-handle-missing', (h) => h.replace(/<li\b[^>]*data-topic-row\b/, '<li class="py-2 text-body font-body text-ink-2">')],
   // 6. a gloss painted after the list, attached to nothing.
   ['gloss-orphan', (h) => {
     const m = /<\/ul>/.exec(h);

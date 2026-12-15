@@ -112,7 +112,11 @@ const VENUE_KEY = /data-venue-key="([^"]*)"/;
  *  row that paints one again is the D301 class: a shape a note describes and no gate catches. */
 const ART_IN_ROW = /data-slot="PS-\d"|<img\b/;
 const LEAF = 'data-leaf';
-const MEASURE_TOKEN = /--container-measure:\s*([0-9.]+)(em|px)/g;
+// Round 20 (work-order item 8): the cap is a column width now, and the token may carry it as a
+// var() reference to the layout measure (one home for the number). Both spellings parse; a var()
+// whose referent the sheet does not declare is its own finding, because then max-w-measure resolves
+// to nothing — the defect `measure-token-missing` exists for, arrived at by a different route.
+const MEASURE_TOKEN = /--container-measure:\s*(?:([0-9.]+)(em|px)|var\(\s*(--[a-z][a-z0-9-]*)\s*\))/g;
 
 /** Pure verdict over rows extracted from the artifact, so the selftest plants markup without a build. */
 export const rowFindings = (rows, css) => {
@@ -198,15 +202,44 @@ export const rowFindings = (rows, css) => {
 
   // Tailwind v4 emits the theme block into more than one shipped stylesheet (global.css and the `.rel.css`
   // twin), so the same declaration can appear twice. Dedupe before judging, or one change prints two findings.
-  const tokens = [...new Map([...css.matchAll(MEASURE_TOKEN)].map((m) => [`${m[1]}${m[2]}`, { value: Number(m[1]), unit: m[2] }])).values()];
+  // Round 20: the band reads characters at the BODY size, not at root ems. The old model divided a
+  // px cap by 16 — the arithmetic that made 32em look like 512px and that a var() cap broke entirely.
+  // An em cap reduces to the old formula (32em / 0.455 = ~70 either way); a px cap divides by the
+  // body's own character advance (17.6px x 0.455 em), so 563px = the prose column = ~70 characters.
+  const bodyMatch = /--text-body:\s*([0-9.]+)px/.exec(css);
+  const bodyPx = bodyMatch ? Number(bodyMatch[1]) : null;
+  const tokens = [...new Map([...css.matchAll(MEASURE_TOKEN)].map((m) => {
+    if (m[3]) {
+      const ref = new RegExp(`--${m[3].slice(2)}:\\s*([0-9.]+)(em|px)`).exec(css);
+      return [`var(${m[3]})`, ref ? { value: Number(ref[1]), unit: ref[2], via: m[3] } : false];
+    }
+    return [`${m[1]}${m[2]}`, { value: Number(m[1]), unit: m[2] }];
+  }))];
   if (tokens.length) {
-    for (const t of tokens) {
-      const em = t.unit === 'px' ? t.value / 16 : t.value;
-      const chars = em / EM_PER_CHAR;
+    for (const [key, t] of tokens) {
+      if (!t) {
+        fails.push({
+          rule: 'measure-token-unresolved',
+          detail: `--container-measure reads ${key}, but the sheet declares no such token, so max-w-measure resolves to nothing and every "capped" prose block is uncapped — a var() cap needs its referent in the same sheet.`,
+        });
+        continue;
+      }
+      let chars;
+      if (t.unit === 'em') {
+        chars = t.value / EM_PER_CHAR;
+      } else if (bodyPx) {
+        chars = t.value / (bodyPx * EM_PER_CHAR);
+      } else {
+        fails.push({
+          rule: 'measure-body-size-missing',
+          detail: `--container-measure is a px cap (${t.value}px${t.via ? ` via ${t.via}` : ''}) and the sheet carries no --text-body to read the band at — the px cap's character count is body-relative, so the gate refuses to guess it.`,
+        });
+        continue;
+      }
       if (chars < BAND[0] || chars > BAND[1]) {
         fails.push({
           rule: 'measure-out-of-band',
-          detail: `--container-measure: ${t.value}${t.unit} = ${em.toFixed(1)}em = ~${Math.round(chars)} characters of serif prose at 0.455 em/char, outside the ${BAND[0]}-${BAND[1]} band DESIGN.md's measure round set (shipped: 32em = ~70).`,
+          detail: `--container-measure: ${t.value}${t.unit}${t.via ? ` (via ${t.via})` : ''} = ~${Math.round(chars)} characters of serif prose, outside the ${BAND[0]}-${BAND[1]} band DESIGN.md's measure round set (an em cap reads at 0.455 em/char; a px cap at the body's own advance — shipped: 563px at 17.6px body = ~70).`,
         });
       }
     }
@@ -276,7 +309,7 @@ if (selftest) {
     <div aria-hidden="true" data-leaf class="bg-tint"><p class="text-label">Nov</p><p class="text-heading">21</p></div>
     <div data-copy class="min-w-0 flex-1">
       ${head('2026-11-21')}
-      <div data-copy-prose class="max-w-measure"><p class="mt-2 text-body leading-prose">Angel Food Bakery</p></div>
+      <div data-copy-prose class="max-w-measure"><p class="mt-2 text-body">Angel Food Bakery</p></div>
       <a href="https://www.meetup.com/g/events/1/" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup" data-rsvp-date="2026-11-21" class="text-label">Sign up on Meetup</a>
     </div>`, '2026-11-21', 'Angel Food Bakery');
   const CSS = '--container-measure:32em';
@@ -330,7 +363,7 @@ if (selftest) {
       <div data-leaf></div>
       <div data-copy class="min-w-0 flex-1">
       ${head('2026-11-21')}
-      <div data-copy-prose class="max-w-measure"><p class="mt-2 text-body leading-prose">Angel Food Bakery</p></div>
+      <div data-copy-prose class="max-w-measure"><p class="mt-2 text-body">Angel Food Bakery</p></div>
       <a href="https://www.meetup.com/g/events/1/" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup" data-rsvp-date="2026-11-21" class="text-label">Sign up on Meetup</a>
     </div>`, '2026-11-21', 'Angel Food Bakery')], css: CSS, want: [] },
     { name: 'the head div is deleted', rows: [row(`
@@ -353,6 +386,14 @@ if (selftest) {
       <div data-leaf></div>
       <div data-copy><div data-head><time datetime="2026-11-21"><span class="text-label text-ink-3">Nov 21 Central</span></time><h2>Title</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div><img alt="a poster" src="/poster.webp"></div>`) ], css: CSS, want: ['row-art-painted'] },
     { name: 'the measure token is gone from the CSS', rows: [shipped], css: '--container-lead: 32em', want: ['measure-token-missing'] },
+    // Round 20 (work-order item 8): the var() cap and its two failure routes — a referent the sheet
+    // does not declare, and a px cap the sheet carries no body size to read at.
+    { name: 'the var cap points at a token the sheet does not declare', rows: [shipped], css: '--container-measure: var(--layout-measure)', want: ['measure-token-unresolved'] },
+    { name: 'a px cap outside the reading band', rows: [shipped], css: '--text-body:17.6px; --container-measure: 900px', want: ['measure-out-of-band'] },
+    { name: 'a px cap with no body size to read it at', rows: [shipped], css: '--container-measure: 563px', want: ['measure-body-size-missing'] },
+    // The shipped shape as a clean control: the cap references the layout measure, 563px at 17.6px
+    // body is ~70 characters, inside the band.
+    { name: 'clean control: the var cap resolves through the layout measure token', rows: [shipped], css: '--text-body:17.6px; --layout-measure:563px; --container-measure: var(--layout-measure)', want: [] },
     { name: 'the cap is widened to 60em (132 characters)', rows: [shipped], css: '--container-measure:60em', want: ['measure-out-of-band'] },
     { name: 'the cap is cut to 12em (26 characters)', rows: [shipped], css: '--container-measure:12em', want: ['measure-out-of-band'] },
     { name: 'the date is loose text again — the <time> wrapper is gone', rows: [row(`

@@ -258,7 +258,7 @@ const CASES = [
   // 1. the grouping flattened back into one list.
   ['groups-missing', (h) => h.replace('<div data-thread-groups>', '<div>')],
   // 2. a topic row inside the wrapper with no heading above it: the defect MS54 exists to catch.
-  ['topic-outside-group', (h) => h.replace('<div data-thread-groups>', '<div data-thread-groups><li class="py-2 text-body leading-prose font-body text-ink">A topic with no home</li>')],
+  ['topic-outside-group', (h) => h.replace('<div data-thread-groups>', '<div data-thread-groups><li class="py-2 text-body font-body text-ink">A topic with no home</li>')],
   // 3. a bucket heading deleted: a pile of topics nobody has named.
   ['group-heading-missing', (h) => h.replace(/<h3 id="thread-group-open-problems"[\s\S]*?<\/h3>/, '')],
   // 4. a heading naming a bucket the record does not define.
@@ -292,7 +292,7 @@ const CASES = [
     // anchor takes any attributes after the class — re-derived 2026-12-11 when this planting went ERROR.
     const ul = /<ul class="grid grid-cols-1 gap-x-8"[^>]*>/.exec(sub);
     if (!ul) throw new Error('planting topic-painted-twice needs a topic list in the built page');
-    const dup = '<li class="py-2 text-body leading-prose font-body text-ink">Arrow\u0027s theorem and voting methods</li>';
+    const dup = '<li class="py-2 text-body font-body text-ink">Arrow\u0027s theorem and voting methods</li>';
     return h.replace(sub, sub.replace(ul[0], ul[0] + dup));
   }],
   // 9. the buckets printed in an order the record does not declare: swap two whole group blocks.

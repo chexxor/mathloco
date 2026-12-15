@@ -188,7 +188,7 @@ const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.prima
   {/* The series line, full-width above the grid — the row's placement (EventRow.astro), taken over with the
       rest of the row grammar. A named hole while the snapshot's rows carry no series line: a feed that
       carries one must still say it (MS49's census reads this as a fact, not an impression). */}
-  {item.series && <p class="lg:col-span-2 mt-2 text-body leading-prose text-ink-2 font-body">{item.series}</p>}
+  {item.series && <p class="lg:col-span-2 mt-2 text-body text-ink-2 font-body">{item.series}</p>}
   {/* MS78 (S194, D589): the when column — the date as a block. The operator's ask was to put the date and
       the hour in the same column: "the hour beside the date". `data-when` is the handle
       `design/grill/card-size-measure.js` measures the column through - a handle is part of the interface
@@ -275,7 +275,7 @@ const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.prima
             ) : venueName}
           </p>
         )}
-        {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body tabular-nums lining-nums" data-venue-address={venueAddress}>{venueAddress}</p>}
+        {venueAddress && <p class="mt-1 text-body text-ink-2 font-body tabular-nums lining-nums" data-venue-address={venueAddress}>{venueAddress}</p>}
         {/* MS51 (S131, D515) put the notification line in the card's prose zone; MS78 (S194, D589) DELETED it,
             not reworded — the operator's letter of 2026-12-06 asked for it out of the card.
             `design/section-scope.json`'s row for it went in the same commit, so `check:section-scope` R1
@@ -312,7 +312,7 @@ const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.prima
           also return. The sentence carries NO `mt-2` of its own: the card's `gap-4` is the spacing between
           every child, and this sentence was the one child paying a second 8px on top of it — at the 320
           floor that extra margin cost the block 8px of R4 allowance (see the fold figures above). */
-      <p data-exit-line class="lg:col-span-2 text-body leading-prose text-ink-2 font-body">
+      <p data-exit-line class="lg:col-span-2 text-body text-ink-2 font-body">
         The date is also announced on{' '}
         {exits.map((e, i) => (
           <>

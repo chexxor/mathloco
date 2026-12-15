@@ -188,7 +188,7 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
               topics inside one group stack (a 563px measure split three ways has no second column to give). */}
           <ul class="grid grid-cols-1 gap-x-8" id={`thread-group-list-${g.slug}`}>
             {g.topics.map((t, i) => (
-              <li class="py-2 text-body leading-prose font-body text-ink" data-topic-row data-topic-extra={i >= 4 ? '' : undefined}>
+              <li class="py-2 text-body font-body text-ink" data-topic-row data-topic-extra={i >= 4 ? '' : undefined}>
                 {t.topic}
                 {t.gloss && <span class="block text-label text-ink-3 mt-1" data-topic-gloss>{TOPIC_GLOSS_SEPARATOR}{t.gloss}</span>}
               </li>
@@ -202,7 +202,7 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
         <div data-thread-group="ungrouped" data-thread-count={ungrouped.length}>
           <ul class="grid grid-cols-1 gap-x-8" id="thread-group-list-ungrouped">
             {ungrouped.map((t, i) => (
-              <li class="py-2 text-body leading-prose font-body text-ink" data-topic-row data-topic-extra={i >= 4 ? '' : undefined}>
+              <li class="py-2 text-body font-body text-ink" data-topic-row data-topic-extra={i >= 4 ? '' : undefined}>
                 {t.topic}
                 {t.gloss && <span class="block text-label text-ink-3 mt-1" data-topic-gloss>{TOPIC_GLOSS_SEPARATOR}{t.gloss}</span>}
               </li>

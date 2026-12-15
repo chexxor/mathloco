@@ -248,9 +248,17 @@ button:focus-visible {
   --text-nav-wordmark-wide: 25.3px;   /* 21.1 x 1.2 = 25.32, the same step --text-subhead sits on */
   --text-nav-wordmark-wide--line-height: 32px;
   --text-body: 17.6px;
-  --text-body--line-height: 24px;
+  /* Round 20 (work-order item 9, the critic's two-leading-systems finding): prose copy reads at
+     1.5-1.6, and the size token carries it — `--leading-prose` (1.6) and its writes are gone, because
+     a parallel override beside the token's own leading is a trap: PT Serif at 24px on 17.6 is 1.36,
+     tight for a face with a large x-height and stubby serifs. 28px is 1.59, the next 4px multiple
+     above 17.6 x 1.5; `design/ratify-check.mjs` re-derives the pair under the new prose rule. */
+  --text-body--line-height: 28px;
   --text-lede: 21.1px;
-  --text-lede--line-height: 28px;
+  /* The same prose band for the lede: 32px is 1.52 (21.1 x 1.5 = 31.65, next 4px multiple). The
+     lede's writes used to carry `leading-prose` (1.6); without an override the old 28px box was
+     1.33, tighter than either system, so the token moves with body rather than losing its air. */
+  --text-lede--line-height: 32px;
   --text-subhead: 25.3px;          /* leading derived, not measured */
   --text-subhead--line-height: 32px;
   --text-heading: 30.4px;          /* leading derived, not measured */
@@ -263,34 +271,30 @@ button:focus-visible {
   --text-display-3--line-height: 56px;
   --text-display-4: 62.9px;
   --text-display-4--line-height: 68px;
-  /* Round 9 (composition brief 2026-12-09, §1): two masthead steps ABOVE display-4, added and never
-     replacing — the 20 records that depend on the existing numbers keep them. display-5 is 1.5x
-     display-4 and display-6 is 2x; the leading lands on the 4px grid (96, 128). ROLE RULE (the rule,
-     not a suggestion): display-5/6 paint the masthead slot only — once per page, H1 only — and
-     display-6 is the /dates numeral alone. A step added for a slot it never fills is the defect the
-     round was opened for; `check:registers` is the detector. */
-  --text-display-5: 94.4px;                /* 1.5 x display-4 — masthead only */
-  --text-display-5--line-height: 96px;
-  --text-display-6: 125.8px;              /* 2 x display-4 — /dates numeral only */
-  --text-display-6--line-height: 128px;
-  --leading-prose: 1.6;            /* serif body copy; a rule, not a size step */
+  /* RETIRED (Round 20, work-order item 6): `--text-display-5` (94.4px) and `--text-display-6`
+     (125.8px), the two Round-9 masthead steps, are gone. Measured
+     2026-12-15 (.notes/ROUND20-VERIFICATION.md): `grep -rn "display-5\|display-6" src/` finds no
+     paint site — the /dates numeral that display-6 was reserved for shipped at display-2/sm:
+     display-4 (Schedule.astro), and the allowlist's own text said a reservation "leaves with" its
+     step. The ramp is a clean 1.200 ladder from 13.3 to 62.9, and DESIGN.md's table has always said
+     display-1…4. The critic's off-scale-top finding (94.4 = 1.501x and 125.8 = 1.333x above
+     display-4, the two largest sizes the eye meets first) is answered by deletion, not by re-
+     deriving rungs no slot fills: if a masthead ever needs a step above display-4, it re-enters
+     on-scale at 75.5px (62.9 x 1.2). */
 
-  /* ---- Measure (round 8, operator ruling): a prose block never runs wider than 70 characters of its
-     own size. It is `ch` not px on purpose — a px cap changes meaning when the ramp moves, which is what
-     `max-w-2xl` (672px) had been doing silently: at the round-8 lede size 672px is exactly 70ch, but at
-     the shipped size it was 77ch. Measured before the cap (`npm run lines:measure`): the widest prose on
-     the site was two section-intro ledes in a 1164px box, at 76 and 69 characters — the 1164px box would
-     have carried ~121 characters of that copy, so this is a guardrail on the box as much as a fix for the
-     one line that sat over the 40-75 reading band. ---- */
-  /* v4 reads `max-w-*` from the container namespace — the tokens named `--container-measure` and
-     `--container-content` — so the utility this produces is
-     `max-w-measure` (measured with the resolver: a `--max-w-measure` key produces nothing).
-     It is `em`, not `ch`, because `ch` is the advance of the "0" glyph, not an average character:
-     measured on the built page, PT Serif prose averages 0.455 em per character, so a 70ch cap is
-     ~93 real characters — no cap at all. 32em / 0.455 em = ~70 characters of serif prose, which is
-     the number the round-8 ruling asked for. Same cap on chrome copy would be ~52 characters
-     (Public Sans averages 0.612 em), so this belongs on prose blocks, not on every text block. */
-  --container-measure: 32em;
+  /* ---- Measure: a prose block never runs wider than the page's prose column — 563px, the same
+     number `--layout-measure` carries, and this token references it so the two cannot drift (one
+     home for the number). Round 20 (work-order item 8): the critic's finding @2026-12-15 was that at
+     32em the cap scaled with each block's own size, so the lede (21.1px) capped at 675px while the
+     paragraph beneath it (17.6px) capped at 563px — adjacent text blocks whose right edges sat 112px
+     apart read as a mistake, not as a measure. A shared column width makes lede and body end together.
+     History: round 8 (operator ruling) capped prose at 70 characters of its own size and chose `em`
+     over `ch` because PT Serif averages 0.455 em per character (a "70ch" cap would have allowed ~93
+     real characters — no cap at all). The character band is still why the cap exists: at 563px the
+     shipped lede reads ~58 characters and body ~70, both inside the 40-75 reading band. Round 20
+     supersedes the per-size scaling with a shared column width; the ruling is in PLAN.md §Rulings.
+     It is `em`-free and not `ch`: `ch` is the advance of the "0" glyph, not an average character. ---- */
+  --container-measure: var(--layout-measure);
 
   /* ---- Round 13 §2 (brief 2026-12-11): the page box gets a name. The brief asked for
      `--container-content: 1192px`; 1192px is the venue photo's INTRINSIC width (the file is 1192x320,
@@ -359,16 +363,24 @@ button:focus-visible {
   --layout-spine: 96px;
   --layout-measure: 563px;
   --layout-gutter: var(--space-group); /* 24px — one home for the number, the ladder's step 6 */
+  /* Round 20 (goal mxo0csdd, work-order item 1, the operator's goal confirmation 2026-12-15): the
+     shell's column gap gets its own home — 48px, the ladder's step 16 — because two rules carried it
+     as literals and they are the two this round changes. The number supersedes round 18 §4a's 200px
+     gutter; the shape (a gap, not a track) is round 18's and stands. */
+  --layout-column-gap: 48px;
 }
 .shell {
   display: grid;
   /* Round 18 §4a (letter 2026-12-12): the 200px middle track is deleted and its 200px returned as the
      gutter — `column-gap`, not a track. A column no rule can place anything in was a gap, not a grid
-     line; now it is the gap between the two lanes it always was: prose (563) | 200px gutter |
-     apparatus. The subgrid consumers inherit the gap (the nav row sets `gap: 0` itself, as its comment
-     says it must); below 800 the shell is block and the gap is inert. */
+     line; now it is the gap between the two lanes it always was. Round 20 (work-order item 1) moves
+     the number: at 200px the gutter was 36% of the prose column and half the column it separated from
+     it — aligned to nothing, a hole, and the apparatus column (401px) narrower than the prose column
+     (563px). At 48px the apparatus measures 553px — within 10px of the prose column — and the page is
+     a balanced spread. The subgrid consumers inherit the gap (the nav row sets `gap: 0` itself, as its
+     comment says it must); below 800 the shell is block and the gap is inert. */
   grid-template-columns: minmax(0, var(--layout-measure)) minmax(0, 1fr);
-  column-gap: 200px;
+  column-gap: var(--layout-column-gap);
   /* The subgrid consumers (header/main/footer and the footer's row) inherit the gutter as the gap
      between the shell's tracks; the nav row is a flex row spanning 1 / -1 and is not a track consumer
      (round 18 §6 item 11 deleted its subgrid). Below 800 the shell is block and the gap is inert. */
@@ -440,14 +452,15 @@ main {
 [data-lane="bleed"] { grid-column: 1 / -1; }
 .apparatus { grid-column: 1 / -1; }
 /* Round 18 §4a: the `/` "What we take up" list's second column lands on the apparatus lane. The ul
-   mirrors the shell's two tracks and its 200px gutter at the widths where the shell is a grid, so the
-   list's column 2 starts where the apparatus column starts (1141 @1920) instead of floating 36px
-   inside the former hiato — the track's one accidental tenant, now on a lane. Below 800 the shell is
-   block and the ul keeps its stacked `grid-cols-1`. */
+   mirrors the shell's two tracks and its gap at the widths where the shell is a grid, so the list's
+   column 2 starts where the apparatus column starts (989 @1920 by the shell's own geometry: 378
+   margin + 563 measure + 48 gap; round 18's comment carried 1141 under the 200px gutter — the number
+   moves with `--layout-column-gap`, the shape does not). Below 800 the shell is block and the ul keeps
+   its stacked `grid-cols-1`. */
 @media (min-width: 800px) {
   .take-up-list {
     grid-template-columns: minmax(0, var(--layout-measure)) minmax(0, 1fr);
-    column-gap: 200px;
+    column-gap: var(--layout-column-gap);
   }
 }
 /* The shell's own breathing room at the widths where `margin-inline: auto` gives none (the box is

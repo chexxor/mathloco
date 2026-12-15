@@ -130,7 +130,7 @@
       class="min-h-20 flex flex-col justify-center gap-1"
       aria-live="polite"
     >
-      <p class="text-body leading-prose text-ink-2 font-body">
+      <p class="text-body text-ink-2 font-body">
         <!-- Round-8 review (2026-11-18), `/chat`/Revise: "move 'No summary written this week' to the end, as one
             line, no heading: 'No summary this week. The channel is the live thing.'" The heading over the void is
             gone — this state is one body line — and the island now sits below the thread list, so the note is the
@@ -180,13 +180,13 @@
          the dated line. Never a bare sentence, never a blank. -->
     <div class="inset-shadow-rule rounded-control px-4 py-3 min-h-20">
       <h2 class="text-lede font-bold text-ink font-body">No channel summaries on file</h2>
-      <p class="text-body leading-prose text-ink-2 font-body mt-1">
+      <p class="text-body text-ink-2 font-body mt-1">
         This page shows summaries our bot writes from recent channel activity. There are none on
         file, so there is nothing here to read.
       </p>
       <!-- One boundary (see the failed branch): the path out is a sentence with a link in it, not a
            keylined box inside the notice's own ring. -->
-      <p class="mt-2 text-body leading-prose text-ink-2 font-body">
+      <p class="mt-2 text-body text-ink-2 font-body">
         Read the same thing where it is posted: <a class="underline hover:text-accent" href={discordUrl}>the
         Discord channel</a>.
       </p>
@@ -213,7 +213,7 @@
           a club. Placed above the attribution line, so the reader meets the sentence that says what these
           lines are before they meet the line that says who wrote them. It claims what the page shows: a
           machine wrote them, nobody here typed them, and the words the bot offers are not a person's. -->
-      <p class="text-body leading-prose text-ink-2">
+      <p class="text-body text-ink-2">
         Nobody typed these lines. A summary service reads the last fortnight of the channel and writes them,
         and the channel above is where the club actually talks.
       </p>
@@ -259,13 +259,13 @@
                   {#if block.kind === 'heading'}
                     <h4 class="text-body font-bold text-ink font-body">{block.text}</h4>
                   {:else if block.kind === 'list'}
-                    <ul class="space-y-1 text-body leading-prose text-ink-2 font-body">
+                    <ul class="space-y-1 text-body text-ink-2 font-body">
                       {#each block.items as item, itemIndex (item + ':' + itemIndex)}
                         <li>{item}</li>
                       {/each}
                     </ul>
                   {:else}
-                    <p class="text-body leading-prose text-ink-2 font-body">{block.text}</p>
+                    <p class="text-body text-ink-2 font-body">{block.text}</p>
                   {/if}
                 {/each}
               </div>

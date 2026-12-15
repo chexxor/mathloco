@@ -85,14 +85,14 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         the kicker keeps the nav word — the critique's own /dates pattern — and check:naming's
         opening window holds on it. */}
     <p class="kicker mb-2" data-kicker data-lane="measure">Join</p>
-    <h1 class="text-display-1 sm:text-display-4 font-extrabold text-ink" data-lane="measure">You only need one to start</h1>
+    <h1 class="text-display-1 sm:text-display-3 lg:text-display-4 font-extrabold text-ink" data-lane="measure">You only need one to start</h1>
 
     {/* No `max-w-measure` on the lede or the band: the §3 grid's prose column (563px) IS the measure now,
         and on a route with a `.bleed` block (the card cluster below) a 512px cap inside the column is a
         THIRD inline-end edge — check:axis (G5) allows two (prose column + box). The masthead's own comment
         above says the same for the h1: the column is the composition, the cap is a memory of the
         pre-grid page. */}
-    <p class="mt-4 text-lede leading-prose text-ink-2 font-body" data-lane="measure">
+    <p class="mt-4 text-lede text-ink-2 font-body" data-lane="measure">
       Come to a meeting, read the chat, or follow the club's feeds.
     </p>
 
@@ -149,7 +149,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           "Nothing is expected of you" arrival rule further down — so proximity called them three facts; the
           critique keeps one and lets the 96px gap insist. The format sentence itself is untouched: what a
           social IS still reads whole, and the reassurance the page keeps is the study sentence's own. */}
-      <p class="mt-2 max-w-measure text-body leading-prose text-ink-2 font-body">
+      <p class="mt-2 max-w-measure text-body text-ink-2 font-body">
         A social: an afternoon around a table at a bakery or a coffee shop.
         A study session: an evening working side by side on whatever each person is learning, with help
         when someone asks for it.
@@ -161,7 +161,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           than typed here because the words are the reviewer's draft, not a fact this tree can read (D415's
           rule, the same shape D381 and D385 paid for the cost line and the membership line). */}
       {studyShape && (
-        <p class="mt-3 max-w-measure text-body leading-prose text-ink-2 font-body">{studyShape}</p>
+        <p class="mt-3 max-w-measure text-body text-ink-2 font-body">{studyShape}</p>
       )}
       {/* Round 9 §6 (composition brief 2026-12-09): "cost/people/bring as one particulars list" — the pitch's
           claims and the room's bring rule, one list with hanging labels. Every sentence is one that shipped
@@ -174,7 +174,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           the fact in one run, which is what every text extraction reads. An explicit newline text node
           between them puts the block boundary in the text itself (§6: "/join's <dl> renders at least one
           newline between dt and dd in the DOM text"); the grid layout is untouched. */}
-      <dl class="mt-6 space-y-3 text-body leading-prose text-ink-2 font-body">
+      <dl class="mt-6 space-y-3 text-body text-ink-2 font-body">
         {/* Round 10 D5 (critique 2026-12-09, S222/D622): the rhythm claim joins the list as its first row -
             the critique paraphrased it on this page and named the defect ("Repetition builds memory only if
             the words are the same"), so the ratified string from `rhythmClaim` ships here byte-identical to
@@ -218,7 +218,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           reviewer's draft lives in, D415), and the social's "no agenda to prepare for" clause went with this
           rule. I29 loses its second needle, I34 goes missing, the hollowRuled signature and the
           near-duplicate pair retire with the sentence, and section-scope's row for it is deleted. */}
-      <p class="mt-6 max-w-measure text-body leading-prose text-ink-2 font-body">
+      <p class="mt-6 max-w-measure text-body text-ink-2 font-body">
         Walk in, find a table, buy a coffee if you want one — that is the rent.
       </p>
       {/* The operator deleted this sentence on 2026-11-19 (**D451**): "Just remove "Whether the room is your kind
@@ -319,7 +319,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
               <h3 id={id} class="text-heading font-bold text-ink">
                 {copy[kind].heading}
               </h3>
-              <p class="text-body leading-prose text-ink-2 font-body">{copy[kind].line}</p>
+              <p class="text-body text-ink-2 font-body">{copy[kind].line}</p>
               {rows.map((c) => (
                 /* Round 18 §2 (letter 2026-12-12): the row's wrapper div is DELETED — it was a container
                    with two children (the control and its clause), and card 3's two wrappers measured a
@@ -368,7 +368,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
                       rather than leaving an empty paragraph in the card. `check:join-page`'s
                       `join-gives-mismatch` reads the row's last `<p>` and compares it with the resolver byte for
                       byte, so "no `<p>`" and "an empty clause" are the same record: both ''. */}
-                  {c.gives && <p class="text-body leading-prose text-ink-2 font-body">{c.gives}</p>}
+                  {c.gives && <p class="text-body text-ink-2 font-body">{c.gives}</p>}
                 </>
               ))}
             </div>
@@ -380,7 +380,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           declared block MS41 gave it (S090, D467) — the promise "a place to ask" is checkable because the
           block says so. Round-7's broken-door fix (D432) travels with it: the anchor lands on the invite,
           where a question can actually be typed, because the mailto is declined with evidence (**D403**). */}
-      <p class="mt-6 max-w-measure text-body leading-prose text-ink-2 font-body" data-cta-block="discord-server">
+      <p class="mt-6 max-w-measure text-body text-ink-2 font-body" data-cta-block="discord-server">
         Want to ask something before you turn up? Somebody from the club reads the channel, and the place to
         ask is{' '}
         <a

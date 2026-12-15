@@ -26,7 +26,7 @@ interface Props {
   word?: string;
   /** the converted state's title — text-lede, the ladder's display step for a state */
   title?: string;
-  /** the two-line body — text-body, leading-prose, ink-2 */
+  /** the two-line body — text-body,, ink-2 */
   body?: string;
   /** the dated line, ink-3 meta; the consumer sources it (provenanceStamp()), this never computes */
   dated?: string;
@@ -37,7 +37,7 @@ const { word, title, body, dated } = Astro.props;
 <div class="py-3" data-draft="converted-state">
   {word && <p class="text-label font-medium text-ink-3">{word}</p>}
   {title && <h2 class="mt-1 text-lede font-bold text-ink font-body">{title}</h2>}
-  {body && <p class="mt-2 text-body leading-prose text-ink-2 font-body">{body}</p>}
+  {body && <p class="mt-2 text-body text-ink-2 font-body">{body}</p>}
   <slot />
   <slot name="exits" />
   {dated && <p class="mt-2 text-label text-ink-3 tabular-nums">{dated}</p>}

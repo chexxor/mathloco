@@ -140,7 +140,7 @@ const FAILED_NOTICE = `<div class="inset-shadow-rule rounded-control px-4 py-3 m
 const EMPTY_NOTICE = `<div class="inset-shadow-rule rounded-control px-4 py-3 min-h-20"><h2 class="text-lede">No channel summaries on file</h2><p class="text-body">There are none on file.</p></div>`;
 /** Not notices: a secondary control writes `rounded-control` first and `inset-shadow-rule` mid-list; a
  *  schedule row and a section header carry `inset-shadow-rule` mid-list; a hero plate carries neither. */
-const NOT_NOTICES = `<a href="/join" data-control="secondary" class="inline-flex items-center px-8 py-4 rounded-control text-ink bg-paper inset-shadow-rule hover:bg-tint">Join the club</a><div class="grid items-start gap-x-3 md:grid py-1 text-body leading-prose text-ink-2 inset-shadow-rule rounded-card">a dated row</div><h2 class="text-lede inset-shadow-rule">A header with a hairline</h2>`;
+const NOT_NOTICES = `<a href="/join" data-control="secondary" class="inline-flex items-center px-8 py-4 rounded-control text-ink bg-paper inset-shadow-rule hover:bg-tint">Join the club</a><div class="grid items-start gap-x-3 md:grid py-1 text-body text-ink-2 inset-shadow-rule rounded-card">a dated row</div><h2 class="text-lede inset-shadow-rule">A header with a hairline</h2>`;
 
 const runSelftest = () => {
   const cases = [

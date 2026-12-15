@@ -192,7 +192,7 @@ const heading = filled(item.title) ? item.title : '';
         the named-hole path, not painted prose — it stays written because a feed that carries one must still
         say it) and the When/Where `<dl>` below it. */}
     <div class="min-w-0 flex flex-col gap-3">
-      {item.series && <p class="text-body leading-prose text-ink-2 font-body">{item.series}</p>}
+      {item.series && <p class="text-body text-ink-2 font-body">{item.series}</p>}
     {/* Round 10 (S223): the facts as a two-column `<dl>` — the label column (`dt`, the kicker register, R4)
         and the fact column (`dd`). One link per fact row (**S223**'s 1a reading of the critique's "one link
         per row"): the Where lane carries the map link and nothing else that goes out, the When lane carries
@@ -261,7 +261,7 @@ const heading = filled(item.title) ? item.title : '';
               ) : venueName}
             </p>
           )}
-          {venueAddress && <p class="mt-1 text-body leading-prose text-ink-2 font-body tabular-nums lining-nums" data-venue-address={venueAddress}>{venueAddress}</p>}
+          {venueAddress && <p class="mt-1 text-body text-ink-2 font-body tabular-nums lining-nums" data-venue-address={venueAddress}>{venueAddress}</p>}
         </div>
       </dd>
     </dl>
@@ -303,7 +303,7 @@ const heading = filled(item.title) ? item.title : '';
             right-hand side, and `check:falsy-render` (S216/D612) refuses a name whose binding it can only read
             as a number - the ternary says what the guard is without the guess. */}
         {sentenceForm ? (
-          <p class="w-full mt-1 text-body leading-prose text-ink-2 font-body">
+          <p class="w-full mt-1 text-body text-ink-2 font-body">
             The date is also announced on{' '}
             {demoted.map((e, i) => (
               <>

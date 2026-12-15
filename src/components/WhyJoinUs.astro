@@ -126,7 +126,7 @@ const rest = items.length - shown.length;
           the item as a number, so `/`'s longest sentence of its own prose must land under 20 words. This line
           opened at 23. The colon becomes a full stop; no word is added, moved or re-inflected, and the provenance
           D92 needs (where the list comes from) is still the sentence a reader meets first. */}
-      <p class="mt-4 text-lede leading-prose text-ink-2 font-body">
+      <p class="mt-4 text-lede text-ink-2 font-body">
         Threads that are open in the club's chat. Any of them can be dropped mid-sentence, and the list changes
         when the chat changes.
       </p>
@@ -147,14 +147,14 @@ const rest = items.length - shown.length;
           stays absent because the label/gloss weight difference already does the grouping the rule was going
           to do. Rows sit on 8px padding with 8px above the list and 32px between the two columns (DESIGN.md,
           Spacing; the air above the list came off one more step on 2026-11-17 when row F shipped, S061). */}
-      {/* Round 18 §4a (letter 2026-12-12): `take-up-list` mirrors the shell's two tracks and its 200px
-          gutter at the widths where the shell is a grid (global.css), so the list's second column starts
-          where the apparatus column starts (1141 @1920) instead of 36px inside the former hiato — the
-          track's one accidental tenant, now on a lane. Below 800 the shell is block and the ul keeps its
-          stacked `grid-cols-1`. */}
+      {/* Round 20 (work-order item 1): `take-up-list` mirrors the shell's two tracks and its
+          `--layout-column-gap` (48px since this round; 200px under round 18 §4a) at the widths where
+          the shell is a grid (global.css), so the list's second column starts where the apparatus
+          column starts (989 @1920). Below 800 the shell is block and the ul keeps its stacked
+          `grid-cols-1`. */}
       <ul class="take-up-list mt-2 grid grid-cols-1 gap-x-8 md:grid-cols-2">
         {shown.map(({ label, gloss }) => (
-          <li class="py-2 text-body leading-prose font-body">
+          <li class="py-2 text-body font-body">
             <span class="font-semibold text-ink">{label}</span>
             {gloss && <span class="text-ink-2"> — {gloss}</span>}
           </li>
@@ -196,7 +196,7 @@ const rest = items.length - shown.length;
         // interiors. `//` is the comment grammar inside a parenthesised expression, as every other note
         // in this block is.)
         <div class="mt-4 flex flex-col items-start gap-2" data-cta-block="chat-page">
-          <p class="text-body leading-prose text-ink-2 font-body">
+          <p class="text-body text-ink-2 font-body">
             The whole list is on the chat page, and every name there is one the club has actually talked about.
           </p>
           <a
@@ -231,7 +231,7 @@ const rest = items.length - shown.length;
       // the shipped page always has threads — so it is a consistency edit, declared as one.
       <div class="mt-2 inset-shadow-accent rounded-control px-4 py-3 max-w-measure">
         <p class="text-body font-medium text-accent">Nothing is on the list right now.</p>
-        <p class="mt-1 text-body leading-prose text-ink-2">
+        <p class="mt-1 text-body text-ink-2">
           What the club is pulling on is decided in its chat, so an empty list here means the page has not
           been told yet, not that the club is quiet.
         </p>

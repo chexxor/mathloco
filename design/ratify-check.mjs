@@ -46,8 +46,11 @@ const ALLOWED_COLLISIONS = new Set([
 ]);
 // A retired token must STAY retired. book-theme's last two references were ::selection and a global
 // `.underline` class in Layout.astro that painted an amber highlighter instead of underlining; both
-// went in apply batch 3, so its return to @theme would be a regression, not a typo.
-const RETIRED_GONE = ['--color-book-theme', '--color-book-gray', '--breakpoint-nav-narrow', '--color-ink-hover'];
+// went in apply batch 3, so its return to @theme would be a regression, not a typo. Round 20 added
+// the two dead Round-9 masthead steps: measured no paint site (.notes/ROUND20-VERIFICATION.md), the
+// ramp ends on-scale at display-4, and a step returning to @theme without a slot that paints it is
+// the defect their own reservation text said they would leave with.
+const RETIRED_GONE = ['--color-book-theme', '--color-book-gray', '--breakpoint-nav-narrow', '--color-ink-hover', '--text-display-5', '--text-display-6'];
 const collisions = declared.filter((d) => twDefaults.has(d) && !ALLOWED_COLLISIONS.has(d));
 console.log('\n== token block: declared keys, collisions with Tailwind defaults ==');
 console.log(`  ${declared.length} keys declared; ${new Set(declared).size} distinct`);
@@ -244,7 +247,16 @@ for (const s of STEPS) {
 const ceil4 = (x) => 4 * Math.ceil(x / 4);
 let rampBad = 0;
 if (Object.keys(ramp).length !== STEPS.length) rampBad++;   // a missing token already failed above
-for (const s of ['body', 'lede', 'subhead', 'heading']) {
+// Round 20 (work-order item 9): the prose steps carry the 1.5-1.6 reading band, not 1.2 — body 28px
+// is 1.59 at 17.6 and lede 32px is 1.52 at 21.1. The critic's finding was two leading systems beside
+// each other (the token's 1.36 and `leading-prose`'s 1.6); `--leading-prose` left with the ruling
+// that gave prose one leading, and the size token now carries it. Subhead and heading keep round 8's
+// rule — they are headings, not prose, and the critic's item named body copy.
+for (const s of ['body', 'lede']) {
+  const want = ceil4(ramp[s].size * 1.5);
+  if (ramp[s].lead !== want) { rampBad++; fail(`text-${s}: leading ${ramp[s].lead}px, but "next 4px multiple >= size x 1.5 (prose, round 20)" at ${ramp[s].size}px says ${want}px (ratio ${(ramp[s].lead / ramp[s].size).toFixed(2)})`); }
+}
+for (const s of ['subhead', 'heading']) {
   const want = ceil4(ramp[s].size * 1.2);
   if (ramp[s].lead !== want) { rampBad++; fail(`text-${s}: leading ${ramp[s].lead}px, but "next 4px multiple >= size x 1.2" at ${ramp[s].size}px says ${want}px (ratio ${(ramp[s].lead / ramp[s].size).toFixed(2)})`); }
 }
@@ -289,8 +301,10 @@ const promised = [
   'inset-shadow-path-discord', 'inset-shadow-path-mobilizon',
   'shadow-e1', 'shadow-e2',
   'text-micro', 'text-label', 'text-body', 'text-lede', 'text-subhead', 'text-heading',
-  'text-display-1', 'text-display-2', 'text-display-3', 'text-display-4', 'leading-prose',
-  // the measure cap (round 8): a prose block never runs past 70 characters of its own size.
+  'text-display-1', 'text-display-2', 'text-display-3', 'text-display-4',
+  // the measure cap (round 8; retuned round 20, work-order item 8): a prose block never runs wider
+  // than the page's prose column — max-w-measure reads --container-measure, which references
+  // --layout-measure, so lede and body share one right edge.
   'max-w-measure',
   'rounded-control', 'rounded-card',
   'duration-150', 'duration-250', 'ease-out', 'ease-linear',

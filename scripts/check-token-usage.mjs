@@ -138,10 +138,17 @@ export function themeTokens(css) {
   return [...out].map(([name, value]) => ({ name, value }));
 }
 const commentText = (css) => [...css.matchAll(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g)].map((m) => m[0]).join('\n');
-/** D316/D117's grammar: a comment that says RETIRED and names the token it retired with its D-id. */
+/** D316/D117's grammar: a comment that says RETIRED and names the token it retired with its D-id.
+ *  Round 20 narrowed the read to the RETIRED comment ITSELF. The old read took every `--name` in
+ *  every comment after a RETIRED marker up to the next one — so a later comment merely MENTIONING a
+ *  live token retired it (round 20's own comments named `--layout-measure` and `--layout-column-gap`
+ *  and the gate reported both as retired-and-still-read). A retirement is what its own comment says. */
 const retiredNames = (css) => new Set(commentText(css).split(/(?=\bRETIRED\b)/i)
   .filter((chunk) => /\bRETIRED\b/i.test(chunk))
-  .flatMap((chunk) => [...chunk.matchAll(/--([a-z][a-z0-9-]*)/g)].map((m) => m[1])));
+  .flatMap((chunk) => {
+    const commentBody = chunk.includes('*/') ? chunk.slice(0, chunk.indexOf('*/')) : chunk.split('\n')[0];
+    return [...commentBody.matchAll(/--([a-z][a-z0-9-]*)/g)].map((m) => m[1]);
+  }));
 
 // ------------------------------------------------------------------ the context
 

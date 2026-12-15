@@ -108,7 +108,7 @@ if (photo && !Astro.props.alt && !Astro.props.decorative) {
         style={`aspect-ratio: ${ratio};`}
       />
       {Astro.props.provenance && (
-        <figcaption class="mt-2 text-micro leading-prose text-ink-3 font-body">{Astro.props.provenance}</figcaption>
+        <figcaption class="mt-2 text-micro text-ink-3 font-body">{Astro.props.provenance}</figcaption>
       )}
     </figure>
   ) : placeholders ? (

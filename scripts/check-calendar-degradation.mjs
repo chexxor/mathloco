@@ -467,7 +467,7 @@ if (selftest) {
 
   const cases = [
     { name: 'the empty-window notice deleted outright', route: '/', page: empty, mutate: (h) => h.replace(/<div data-surface="no-next-meeting"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, ''), expect: 'surface-silent' },
-    { name: 'the notice keeps its title but loses its body line', route: '/', page: empty, mutate: (h) => h.replace(/<p class="mt-2 text-body leading-prose text-ink-2 font-body">The club announces[^<]*<\/p>/, ''), expect: 'notice-thin' },
+    { name: 'the notice keeps its title but loses its body line', route: '/', page: empty, mutate: (h) => h.replace(/<p class="mt-2 text-body text-ink-2 font-body">The club announces[^<]*<\/p>/, ''), expect: 'notice-thin' },
     // MS69 (S156, D550): the ring's status word is no longer "Nothing scheduled" - it is the name of what the
     // block answers - and the ring itself carries `data-answer-block="answer"`. Both plantings are re-anchored
     // against that markup @measured 2026-12-03 by `npm run check:calendar-degradation:selftest`.
@@ -485,7 +485,7 @@ if (selftest) {
     // MS73 moved the body prose out of the ring and into the blocks, so the re-scoped `notice-thin` has to be
     // shown to go red when the whole state is stripped of sentences: five blocks standing, not one of them
     // saying anything @measured 2026-12-03 by `node scripts/check-calendar-degradation.mjs --selftest`.
-    { name: 'the /dates empty state keeps its five blocks and deletes every sentence in them', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/<p class="mt-2 text-body leading-prose text-ink-2 font-body">[\s\S]*?<\/p>/g, ''), expect: 'notice-thin' },
+    { name: 'the /dates empty state keeps its five blocks and deletes every sentence in them', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/<p class="mt-2 text-body text-ink-2 font-body">[\s\S]*?<\/p>/g, ''), expect: 'notice-thin' },
     { name: 'the hero title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/', page: pages['beyond-window']['/'], mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
     { name: 'the /dates title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/dates', page: beyond, mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
     { name: `a date that has not happened printed on /past (row dated ${PAST_ROW_DATE} re-dated 2027-06-01)`, route: '/past', page: pastPage, mutate: (h) => h.replace(`data-surface="past-row" data-date="${PAST_ROW_DATE}"`, 'data-surface="past-row" data-date="2027-06-01"'), expect: 'past-surface-prints-a-future' },
