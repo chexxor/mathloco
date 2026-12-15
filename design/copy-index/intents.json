@@ -1102,6 +1102,18 @@
           "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed)"
         }
       ]
+    },
+    {
+      "id": "I69",
+      "intent": "the drawing under the topic list carries the subject it depicts - a computation you can retrace - and not the technique it was drawn with",
+      "owner": "/chat",
+      "status": "shipped",
+      "needles": [],
+      "fragments": [
+        "a wire you can walk back"
+      ],
+      "ruling": "D670 (round-20 work-order item 13, operator goal mxo0csdd, 2026-12-15)",
+      "note": "Round-20 work-order item 13 (critique 2026-12-15, operator-routed): the figcaption under the thread list described the drawing's TECHNIQUE ('ink hairlines, no fills, not a scan of a book') and said nothing about what it depicts. The caption now carries the subject - the thread 'Steps you can undo' - with a short provenance tail ('The site's own drawing') because D312 puts provenance in the caption (D670, which supersedes D412's keep-the-sentence on the wording). Carried as a FRAGMENT, not a needle (the I68 precedent): a <figcaption> is furniture to design/copy-reading.mjs's prose reading - figcaption spans are dropped - so a needle matches no sentence anywhere, while the fragments list is checked against the full page text. The phrase must survive the build verbatim or this row goes stale: the caption's wording is D670's, and a re-word that drops 'a wire you can walk back' is a new copy decision, not an edit this row pre-authorises. The aria-label keeps describing the shape (what it IS, for a screen reader); the caption answers what it is ABOUT (D670)."
     }
   ]
 }
