@@ -1,7 +1,6 @@
 ---
 import config from '../config.json';
 import EventRow from './EventRow.astro';
-import PhotoSlot from './PhotoSlot.astro';
 import {
   content, value, answers, upcoming, formatDate, provenanceStamp,
 } from '../lib/content.ts';
@@ -569,16 +568,21 @@ const lede = compact
           {lede && <p class="mt-6 max-w-measure text-body text-ink-2 font-body">{lede}</p>}
           {/* No `!compact` guard here: this whole fragment is painted only when `!compact && items.length > 0`,
               so a second test of the same condition reads as a second rule the reader has to verify. */}
-          <div data-slot="PS-2">
-            {/* Round 19 §2, Option B: the wide strip is deliberate — the venue band shows the room the dates
-                happen in, so the photograph is a 1192/320 strip, not a 3:2 portrait of one date. */}
-            <PhotoSlot
-              slot="venue"
-              ratio="1192 / 320"
-              alt="Angel Food's cup and a handwritten sheet on the table"
-              provenance="the club’s own photograph, taken at Angel Food Bakery"
-            />
-          </div>
+          {/* PS-2, the venue strip — **REMOVED 2026-12-15** (round 20 item 12, the critic's Sin 7, routed
+              through the operator's goal): "a strip crop of a casual snapshot is decoration pretending to be
+              documentation", and the fix is "Delete the strip; it earns nothing". The shipped file was a
+              1192x320 (3.73:1) smartphone photograph — cold white and a blue biro against the warm archival
+              engraving language the hero and the horizon carry — cropped to a strip that at 563px renders
+              ~151px tall, too small to show a room, a table or a person. Its deletion is what brings the
+              site's image languages to one: the two archival plates (the Byrne leaf on `/`, the Euler horizon
+              on `/`) and the drawn diagram keep one treatment, and the 3:2 brief (round-4 R5) governs
+              photographic plates — of which none ships: join.jpg left the page 2026-12-09 (D616) and this
+              file leaves with it. The file stays in the tree (src/assets/photos/venue.jpg) exactly as
+              join.jpg's does: the trigger that brings a venue plate back is an operator-supplied source at
+              the MS32 spec (>=1600px on the long edge, 3:2, natural light, no filter), and `npm run photos`
+              re-cuts it at the ratio the returning call site declares. The provenance sentence left with the
+              figcaption it lived in (furniture to the copy index, not body prose), and record 0027's parked
+              row stays parked: MS32 is still blocked on the operator's photograph. */}
           {/* The body "Last checked <date>" line that used to sit here is deleted (operator, 2026-12-10):
           the footer's freshness note — "This page was rebuilt on … Every date on it was copied from the
           club's schedule when the build ran" — carries the same fact once per page, and D218's rule was one

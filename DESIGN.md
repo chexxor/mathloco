@@ -216,9 +216,11 @@ with a shared column width; the ruling is in PLAN.md §Rulings.
 **Round 13 named the box (§2, brief 2026-12-11).** The prose cap is a cap on a *line*; the page around it
 is a second measure, and the two must not be the same number. `--container-content: 1164px` is the page
 box — `main`'s max inline size, and the one rule that carries the number. The brief asked for 1192px;
-1192px is the venue photo's intrinsic width (the file is 1192×320, ruled by S223/D627), not the box it
-paints in — the photo renders 1164×313 at 1240 — so the token takes the measured box and the fill
-arithmetic reads 563 of 1164. `--breakpoint-layout: 60rem` (960px) is the rung the wide apparatus prices
+1192px was the venue photo's intrinsic width (the file was 1192×320, ruled by S223/D627), not the box it
+painted in — the photo rendered 1164×313 at 1240 — so the token took the measured box and the fill
+arithmetic reads 563 of 1164. The strip itself came off the page 2026-12-15 (round 20, work-order item 12:
+the 3.73:1 crop of a smartphone photograph; its last measured figures are in `design/plate-ratio/report.json`),
+and 1164 remains the page box the brief's 1192 never described. `--breakpoint-layout: 60rem` (960px) is the rung the wide apparatus prices
 at; it is reserved in `design/token-usage-allowlist.json` until the first `layout:` class paints it.
 
 **Measured line length (`npm run lines:measure`, reports in `.design/render/`):** the widest prose line on the

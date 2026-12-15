@@ -187,22 +187,23 @@ if (selftest) {
     ['control-shipped-artifact', altFindings(shipped.pages).fails.length === 0,
       altFindings(shipped.pages).fails.length ? `the shipped artifact is not clean: ${altFindings(shipped.pages).fails[0].rule}` : 'clean'],
   ];
-  // Plant the defect on a route the dist walk cannot open: `/dates` is Worker-rendered (ADR-0012) and its
-  // venue plate is one of the four <img>s the artifact paints.
+  // Plant the defect on a route the dist walk cannot open: `/` is Worker-rendered (ADR-0012) like `/dates`,
+  // and since round 20 item 12 took the venue strip off `/dates`, the artifact's two <img>s are both on `/`
+  // (the Byrne leaf and the Euler horizon) - the hero plate is the one the planting edits.
   const SCRATCH = resolve('.design/tmp-alt-selftest');
   rmSync(SCRATCH, { recursive: true, force: true });
   fixtureArtifact(DIST, SCRATCH);
   const fixture = artifactPages(SCRATCH);
-  const target = fixture.pages.find((p) => p.route === '/dates');
+  const target = fixture.pages.find((p) => p.route === '/');
   let planted;
-  if (!target) planted = { ok: false, detail: 'the fixture has no /dates page to plant into (D265)' };
+  if (!target) planted = { ok: false, detail: 'the fixture has no / page to plant into (D265)' };
   else {
-    const next = target.html.replace(/<img[^>]*alt="Angel Food's cup and a handwritten sheet on the table"[^>]*>/, '<img src="/_image?href=%2F_astro%2Fvenue.CNpDJLer.jpg&width=1192&height=320">');
-    if (next === target.html) planted = { ok: false, detail: 'the planting found no venue plate on /dates - the markup it edits is not in the built page (D265)' };
+    const next = target.html.replace(/<img[^>]*alt="A hexagon inscribed in a circle, with its diameters drawn"[^>]*>/, '<img src="/_image?href=%2F_astro%2Fhero.BFt5YQCt.png&width=687&height=1004">');
+    if (next === target.html) planted = { ok: false, detail: 'the planting found no hero plate on / - the markup it edits is not in the built page (D265)' };
     else {
-      writeFileSync(pageFile('/dates', SCRATCH), next);
+      writeFileSync(pageFile('/', SCRATCH), next);
       const rules = altFindings(artifactPages(SCRATCH).pages).fails.map((f) => f.rule);
-      planted = { ok: rules.includes('alt-missing'), detail: `expected alt-missing on /dates, got ${rules.join(', ') || 'nothing'}` };
+      planted = { ok: rules.includes('alt-missing'), detail: `expected alt-missing on /, got ${rules.join(', ') || 'nothing'}` };
     }
   }
   guards.push(['planting-alt-deleted-on-a-worker-rendered-route', planted.ok, planted.detail]);

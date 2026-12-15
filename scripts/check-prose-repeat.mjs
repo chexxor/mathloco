@@ -212,12 +212,15 @@ const CASES = [
   ['control-shipped-artifact', null, null, null],
 
   // 1. MS76's actual defect: the whole policy card painted on /dates as well as /.
+  // Round 20 item 12 removed PS-2 (the venue strip) from /dates, so the planting anchors on the lede's own
+  // close - the one deterministic point between the rows and the page's closing furniture - instead of the
+  // `</p><div data-slot="PS-2">` seam the card used to be injected into.
   ['the-how-it-works-card-back-on-dates', '/dates', (raw) => {
-    const at = raw.indexOf('</p><div data-slot="PS-2">');
-    if (at < 0) throw new Error('the /dates lede slot is not in the built page (D265)');
-    const injected = '<h2 class="text-subhead font-semibold text-ink">How it works</h2>' + howItWorksCard + '<div data-slot="PS-2">';
-    const out = raw.slice(0, at + 4) + injected + raw.slice(at + '</p><div data-slot="PS-2">'.length);
-    return out;
+    const lede = /<p class="mt-6 max-w-measure text-body text-ink-2 font-body">[\s\S]*?<\/p>/.exec(raw);
+    if (!lede) throw new Error('the /dates lede slot is not in the built page (D265)');
+    const at = lede.index + lede[0].length;
+    const injected = '<h2 class="text-subhead font-semibold text-ink">How it works</h2>' + howItWorksCard;
+    return raw.slice(0, at) + injected + raw.slice(at);
   }, 'run-on-two-routes'],
 
   // 2. the run is there but the rows that license it are gone.
