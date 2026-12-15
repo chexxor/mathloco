@@ -105,15 +105,17 @@ const tokenBytes = (name) => {
   return tripleToBytes(parseOklch(`oklch(${m[1]})`));
 };
 const PAPER = tokenBytes('paper');
-const PANEL = tokenBytes('panel');
+const TINT = tokenBytes('tint');
 const INK = tokenBytes('ink');
-const TOKENS = { paper: PAPER, panel: PANEL, tint: tokenBytes('tint'), ink: INK };
+// Round 20 retired --color-panel, so the grounds this probe classifies are paper, tint and ink.
+const TOKENS = { paper: PAPER, tint: TINT, ink: INK };
 const RULE_TOKEN = parseOklch(`oklch(${readFileSync(resolve('src/styles/global.css'), 'utf8').match(/--color-rule:\s*oklch\(([^)]+)\)/)[1]})`);
 // The `rule` colour in bytes, so a painted run can be asked whether it IS the keyline. It has to be asked:
 // the detector finds any 1px-tall, 40px-long run that is neither the ground nor near it, and that includes a
 // line of `ink-3` small print — at 1240 a 51px run at y=2307 whose core is flat [93,110,97] (= --color-ink-3)
-// with ground two rows above and below, because the paper->panel step is 4 levels and the neighbour tolerance
-// is 12. The bar this gate enforces belongs to the keyline token, so only a run carrying that token's bytes
+// with ground two rows above and below, because the step the print sat on (paper to the then `panel` fill)
+// is 4 levels and the neighbour tolerance is 12. That fill is gone with round 20; the detection case stays
+// true of any two grounds a few levels apart. The bar this gate enforces belongs to the keyline token, so only a run carrying that token's bytes
 // carries the bar. Everything else is counted and named, never silently dropped.
 const RULE_BYTES = tripleToBytes(RULE_TOKEN);
 /** Which token a painted pixel sits on, so every measured number arrives already named. */
@@ -325,7 +327,7 @@ async function measureShot(shot, want = PAPER, windowHint = null) {
     headroom: headroom(BARS.graphic),
     surfaces: [...hist.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4)
       .map(([k, v]) => ({ rgb: k.split(',').map(Number), pct: +(100 * v / total).toFixed(1) })),
-    nearestTokens: { paper: PAPER, panel: PANEL, ink: INK },
+    nearestTokens: { paper: PAPER, tint: TINT, ink: INK },
   };
 }
 
@@ -473,7 +475,7 @@ if (SELFTEST) {
   // planted ON EVERY PAINTED SURFACE (the page ground plus anything that fills itself): the grain sits behind
   // the ring, so the ring's local contrast must move. A narrower selector was tried first and correctly
   // measured nothing, because the ring's neighbours are a component's own fill, not the section behind it.
-  const surfaces = 'body,header,main,section,footer,[class*="bg-paper"],[class*="bg-panel"],[class*="bg-tint"]';
+  const surfaces = 'body,header,main,section,footer,[class*="bg-paper"],[class*="bg-tint"]';
   const onSurfaces = await shotFor(`${surfaces}{background-image:${url};background-repeat:repeat}`);
   // planted on the page BODY: anything that paints its own fill covers the grain. Not a failure — it is the
   // design consequence of D143's paper texture, and the reason a page grain reads only in the gaps.

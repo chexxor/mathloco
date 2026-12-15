@@ -18,6 +18,13 @@
 // now 24 degrees from the ink — a tint of the ink, not a separate channel. And the new accent sits at
 // 35.7, which is discord's hue (35) almost exactly. Two rules, one resolution: move the paths that
 // collided, keep the paths that did not.
+//
+// ROUND 20 (work-order item 5, operator ruling 2026-12-15) retired four of those hues from the page
+// palette: the critic read the four as a chart legend, and the paths went to ink + wordmark. This table
+// keeps the two the logo's ratified Byrne colouring names (D483 row C, D546 — the sphere's right
+// meridian and pole dot, on both grounds) and drops --color-panel, the meetup/discord hues, the four
+// chip tints and the meetup/discord on-ink twins, with every pair that measured them. The chip
+// construction the tints and keylines were reserved for leaves with them.
 import { contrastTriple, polar, hueGap, nearestBrand, tripleToBytes, asTriple, BARS, SAME_COLOUR_BAR, hueWindows } from './okcolor.mjs';
 
 // The read's values, verbatim (docs/design-critique-2026-11-14.md §3).
@@ -30,7 +37,6 @@ export const READ = {
 // `solved` = the hue was kept and the lightness (or the hue) moved to clear a bar this repo already has.
 const ADOPTED_ = {
   paper: ['oklch(97.35% 0.0139 88.7)', 'adopted #FAF6EC'],
-  panel: ['oklch(99.09% 0.0123 91.5)', 'adopted #FFFCF3'],
   tint: ['oklch(91.92% 0.0285 74.3)', 'adopted accent-wash #F0E2D0'],
   ink: ['oklch(18.92% 0.0149 81.4)', 'adopted #17130C'],
   'ink-2': ['oklch(45.17% 0.0252 85.9)', 'adopted ink-muted #5C5546'],
@@ -40,27 +46,18 @@ const ADOPTED_ = {
   'accent-on-ink': ['oklch(66% 0.10 35.7)', 'solved: the accent on the new band measures 2.97, an invisible ring'],
   'accent-strong': ['oklch(42.22% 0.109 35.35)', 'adopted #7E3320 — the hover-fill role `ink-hover` held'],
   'band-text': ['oklch(96% 0.012 88)', 'solved: the lightest paper-white that keeps margin on the new ink'],
-  'path-calendar': ['oklch(51% 0.11 205)', 'hue kept (205); lightness solved for the new ground'],
-  'path-meetup': ['oklch(49% 0.15 315)', 'hue kept (315); lightness solved'],
-  'path-discord': ['oklch(52% 0.15 262)', "hue moved 35 -> 262: the accent occupies 35.7 (round 3b's 40-degree rule)"],
-  'path-mobilizon': ['oklch(51% 0.11 145)', 'hue moved 105 -> 145: the ink occupies 81.4, 24 degrees from 105'],
-  'path-calendar-tint': ['oklch(93% 0.03 205)', 'chip track, deliberately flat'],
-  'path-meetup-tint': ['oklch(93% 0.03 315)', 'chip track, deliberately flat'],
-  'path-discord-tint': ['oklch(93% 0.03 262)', 'chip track, deliberately flat'],
-  'path-mobilizon-tint': ['oklch(93% 0.03 145)', 'chip track, deliberately flat'],
+  'path-calendar': ['oklch(51% 0.11 205)', 'hue kept (205); lightness solved for the new ground — round 20: the logo\'s Byrne blue (D483 row C), retired from the page palette\'s path coding'],
+  'path-mobilizon': ['oklch(51% 0.11 145)', 'hue moved 105 -> 145: the ink occupies 81.4, 24 degrees from 105 — round 20: the logo\'s Byrne green (the pole dot), retired from the page palette\'s path coding'],
   gold: ['oklch(65% 0.14 75', "solved round 27 (design/grill/round27/report.json): the approved hue 75 at chroma 0.14 (operator, 2026-12-02). L 65 is the palest lightness in round 23's gold window that clears the 3.0 graphic bar EXACTLY: 3.07 against paper, 3.23 against a panel, 5.58 against ink. Round 24's L 65.5 ROUNDS to 3.00 but measures 2.9996 - on the bar is not over it, and a token sitting on a bar is a bar waiting to fail."],
   'gold-on-ink': ['oklch(60% 0.14 75', "the same hue and chroma solved for the ink side: 4.59 against ink, 3.74 against paper. One gold cannot serve both grounds (round 27's `windows`), which is why the logo's colour table is keyed per ground at all (D483)."],
-  'path-calendar-on-ink': ['oklch(64% 0.11 205)', "the band's own lightness: one step (L 64) for all four paths"],
-  'path-meetup-on-ink': ['oklch(64% 0.15 315)', "the band's own lightness: one step (L 64) for all four paths"],
-  'path-discord-on-ink': ['oklch(64% 0.15 262)', "the band's own lightness: one step (L 64) for all four paths"],
-  'path-mobilizon-on-ink': ['oklch(64% 0.11 145)', "the band's own lightness: one step (L 64) for all four paths"],
+  'path-calendar-on-ink': ['oklch(64% 0.11 205)', "the band's own lightness (L 64) — round 20: the logo's blue on the ink ground (the share card)"],
+  'path-mobilizon-on-ink': ['oklch(64% 0.11 145)', "the band's own lightness (L 64) — round 20: the logo's green on the ink ground (the share card)"],
 };
 
 // The pairs that must clear a bar. `text` = 4.5, `graphic` = 3.0 for a boundary or keyline,
 // `layer` = 1.35 for "this is a separate surface", `flat` = must STAY under 1.35 (a tint is not a layer).
 const PAIRS_ = [
   ['ink on paper', 'ink', 'paper', 'text'],
-  ['ink on panel', 'ink', 'panel', 'text'],
   ['ink-2 on paper', 'ink-2', 'paper', 'text'],
   ['ink-2 on tint', 'ink-2', 'tint', 'text'],
   ['ink-3 on paper', 'ink-3', 'paper', 'text'],
@@ -72,38 +69,21 @@ const PAIRS_ = [
   ['band-text on accent-strong', 'band-text', 'accent-strong', 'text'],
   ['rule on paper', 'rule', 'paper', 'graphic'],
   ['rule on tint', 'rule', 'tint', 'graphic'],
-  ['rule on panel', 'rule', 'panel', 'graphic'],
   ['rule on ink', 'rule', 'ink', 'graphic'],
   ['accent-strong on paper', 'accent-strong', 'paper', 'graphic'],
   ['gold on paper', 'gold', 'paper', 'graphic'],
-  ['gold on panel', 'gold', 'panel', 'graphic'],
   ['gold-on-ink on ink', 'gold-on-ink', 'ink', 'graphic'],
   ['accent-strong vs ink', 'accent-strong', 'ink', 'layer'],
-  ['panel vs paper', 'panel', 'paper', 'flat'],
   ['tint vs paper', 'tint', 'paper', 'flat'],
+  // Round 20 left four path tokens in @theme — the two the logo's Byrne colouring names (D483, D546),
+  // on both grounds. The pairs stay at the text bar they were solved at (4.90 / 5.09 / 5.78 / 5.77);
+  // the logo's painted pixels are held to the graphic bar by check:render and check:favicon, which is
+  // the stricter test for a line. The meetup/discord pairs, the four chip tints and the eight chip
+  // pairs left with the tokens they measured.
   ['path-calendar on paper', 'path-calendar', 'paper', 'text'],
-  ['path-meetup on paper', 'path-meetup', 'paper', 'text'],
-  ['path-discord on paper', 'path-discord', 'paper', 'text'],
   ['path-mobilizon on paper', 'path-mobilizon', 'paper', 'text'],
   ['path-calendar-on-ink on ink', 'path-calendar-on-ink', 'ink', 'text'],
-  ['path-meetup-on-ink on ink', 'path-meetup-on-ink', 'ink', 'text'],
-  ['path-discord-on-ink on ink', 'path-discord-on-ink', 'ink', 'text'],
   ['path-mobilizon-on-ink on ink', 'path-mobilizon-on-ink', 'ink', 'text'],
-  ['calendar tint vs paper', 'path-calendar-tint', 'paper', 'flat'],
-  ['meetup tint vs paper', 'path-meetup-tint', 'paper', 'flat'],
-  ['discord tint vs paper', 'path-discord-tint', 'paper', 'flat'],
-  ['mobilizon tint vs paper', 'path-mobilizon-tint', 'paper', 'flat'],
-  // A chip is `ink-2` on its own path tint with a `rule` ring (DESIGN.md "Buttons and chips"), so the
-  // chip ground pair is a text pair and the chip edge is a graphic pair. These were not in the table
-  // because round 4 solved them against the old tints.
-  ['chip label on calendar tint', 'ink-2', 'path-calendar-tint', 'text'],
-  ['chip label on meetup tint', 'ink-2', 'path-meetup-tint', 'text'],
-  ['chip label on discord tint', 'ink-2', 'path-discord-tint', 'text'],
-  ['chip label on mobilizon tint', 'ink-2', 'path-mobilizon-tint', 'text'],
-  ['chip edge on calendar tint', 'rule', 'path-calendar-tint', 'graphic'],
-  ['chip edge on meetup tint', 'rule', 'path-meetup-tint', 'graphic'],
-  ['chip edge on discord tint', 'rule', 'path-discord-tint', 'graphic'],
-  ['chip edge on mobilizon tint', 'rule', 'path-mobilizon-tint', 'graphic'],
 ];
 
 // Pairs the design grammar deliberately forbids. Two kinds, and the difference matters to the gate:
@@ -136,16 +116,14 @@ if (import.meta.main && process.argv.includes('--solve')) {
     ['band-text on ink >= 4.5', 88, 0.012, 'ink', 4.5],
     ['band-text on accent-strong >= 4.5', 88, 0.012, 'accent-strong', 4.5],
     ['path-calendar on paper >= 4.5', 205, 0.11, 'paper', 4.5],
-    ['path-discord on paper >= 4.5', 262, 0.15, 'paper', 4.5],
     ['path-mobilizon on paper >= 4.5', 145, 0.11, 'paper', 4.5],
-    ['path-meetup on paper >= 4.5', 315, 0.15, 'paper', 4.5],
   ];
   for (const [what, H, C, ground, bar] of cases) {
     const clears = [];
     for (let L = 5; L <= 99; L += 0.1) if (contrastTriple(`oklch(${L.toFixed(1)}% ${C} ${H})`, S[ground]) >= bar) clears.push(L);
     console.log(`${what.padEnd(38)} clears L ${clears[0].toFixed(1)}..${clears.at(-1).toFixed(1)}  (chosen: ${ADOPTED[what.split(' ')[0]]?.[0] ?? '-'})`);
   }
-  const reserved = { ink: S.ink, accent: S.accent, calendar: S['path-calendar'], meetup: S['path-meetup'], discord: S['path-discord'], mobilizon: S['path-mobilizon'] };
+  const reserved = { ink: S.ink, accent: S.accent, calendar: S['path-calendar'], mobilizon: S['path-mobilizon'] };
   const w = hueWindows(reserved, 40);
   console.log('\nhue geometry after the remap (min gap 40 deg):');
   for (const [k, v] of Object.entries(reserved)) console.log(`  ${k.padEnd(10)} hue ${polar(v).H}`);

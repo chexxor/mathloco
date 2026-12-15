@@ -1,6 +1,5 @@
 token (as written)                              rendered
 paper = oklch(97.35% 0.0139 88.7)          #faf6ec rgba(250,246,236,1)
-panel = oklch(99.09% 0.0123 91.5)          #fffcf3 rgba(255,252,243,1)
 tint = oklch(91.92% 0.0285 74.3)           #f0e2d0 rgba(240,226,208,1)
 ink = oklch(18.92% 0.0149 81.4)            #17130c rgba(23,19,12,1)
 hoverFill = oklch(42.22% 0.109 35.35)      #7e3320 rgba(126,51,32,1)
@@ -14,16 +13,8 @@ band = oklch(18.92% 0.0149 81.4)           #17130c rgba(23,19,12,1)
 e1stop = rgba(23, 19, 12, 0.165)           #17130c rgba(23,19,12,0.165)
 e2stop = rgba(23, 19, 12, 0.22)            #17130c rgba(23,19,12,0.22)
 p_calendar = oklch(51% 0.11 205)           #007784 rgba(0,119,132,1)
-p_calendar_tint = oklch(93% 0.03 205)      #d2eef1 rgba(210,238,241,1)
 p_calendar_onink = oklch(64% 0.11 205)     #009fac rgba(0,159,172,1)
-p_meetup = oklch(49% 0.15 315)             #7f409a rgba(127,64,154,1)
-p_meetup_tint = oklch(93% 0.03 315)        #f0e2f6 rgba(240,226,246,1)
-p_meetup_onink = oklch(64% 0.15 315)       #ae6dca rgba(174,109,202,1)
-p_discord = oklch(52% 0.15 262)            #3664be rgba(54,100,190,1)
-p_discord_tint = oklch(93% 0.03 262)       #dde8fd rgba(221,232,253,1)
-p_discord_onink = oklch(64% 0.15 262)      #5889e6 rgba(88,137,230,1)
 p_mobilizon = oklch(51% 0.11 145)          #38763c rgba(56,118,60,1)
-p_mobilizon_tint = oklch(93% 0.03 145)     #dceedc rgba(220,238,220,1)
 p_mobilizon_onink = oklch(64% 0.11 145)    #5f9e61 rgba(95,158,97,1)
 white = #ffffff                            #ffffff rgba(255,255,255,1)
 red50 = oklch(97.1% .013 17.38)            #fef2f2 rgba(254,242,242,1)
@@ -37,12 +28,8 @@ ink on paper                               text     #17130c      #faf6ec     17.
 ink-2 on paper (secondary text, chip label, cancelled title) text     #5c5546      #faf6ec     6.84   4.5   PASS
 ink-3 on paper (meta, dated line, "time not set") text     #6c6451      #faf6ec     5.44   4.5   PASS
 REFUSED gold as text on paper: gold is a line, not a sentence text     #c08000      #faf6ec     3.07   4.5   FAIL
-REFUSED gold on a panel fill (a notice word in gold) text     #c08000      #fffcf3     3.23   4.5   FAIL
 ink on tint (secondary hover fill) — tints carry INK text     #17130c      #f0e2d0     14.53  4.5   PASS
 ink-2 on tint                              text     #5c5546      #f0e2d0     5.8    4.5   PASS
-ink on a panel fill                        text     #17130c      #fffcf3     18.04  4.5   PASS
-ink-2 on a panel fill (a channel header row) text     #5c5546      #fffcf3     7.2    4.5   PASS
-ink-3 on a panel fill (the dated line on a quiet fill) text     #6c6451      #fffcf3     5.72   4.5   PASS
 primary hover: band-text on the accent-strong fill text     #f5f1e9      #7e3320     7.83   4.5   PASS
 primary hover fill vs the resting ink fill layer    #7e3320      #17130c     2.1    1.35  LAYERED
 focus ring on paper: gold                  keyline  #c08000      #faf6ec     3.07   3     PASS
@@ -51,24 +38,16 @@ band-text on the band                      text     #f5f1e9      #17130c     16.
 gold-on-ink as text on the band            text     #b07100      #17130c     4.59   4.5   PASS
 the paper gold on the band: AA-clear on its own text     #c08000      #17130c     5.58   4.5   PASS
 path-calendar on paper                     text     #007784      #faf6ec     4.9    4.5   PASS
-path-meetup on paper                       text     #7f409a      #faf6ec     6.27   4.5   PASS
-path-discord on paper                      text     #3664be      #faf6ec     5.23   4.5   PASS
 path-mobilizon on paper                    text     #38763c      #faf6ec     5.09   4.5   PASS
 path-calendar-on-ink on the band           text     #009fac      #17130c     5.78   4.5   PASS
-path-meetup-on-ink on the band             text     #ae6dca      #17130c     5.15   4.5   PASS
-path-discord-on-ink on the band            text     #5889e6      #17130c     5.41   4.5   PASS
 path-mobilizon-on-ink on the band          text     #5f9e61      #17130c     5.77   4.5   PASS
-path keyline on paper (chip edge)          keyline  #007784      #faf6ec     4.9    3     PASS
-path keyline on the band                   keyline  #5889e6      #17130c     5.41   3     PASS
-chip track vs paper — FLAT on purpose, the hue keyline + word carry it layer    #f0e2f6      #faf6ec     1.15   1.35  FLAT (decoration)
-chip label ink-2 on a chip track           text     #5c5546      #f0e2f6     5.95   4.5   PASS
+path-calendar as a line on paper (the logo's meridian) keyline  #007784      #faf6ec     4.9    3     PASS
+path-mobilizon-on-ink as a line on the band keyline  #5f9e61      #17130c     5.77   3     PASS
 rule on paper                              keyline  #8b7f65      #faf6ec     3.66   3     PASS
 rule on the band                           keyline  #8b7f65      #17130c     4.69   3     PASS
 notice: rule keyline on paper              keyline  #8b7f65      #faf6ec     3.66   3     PASS
-rule keyline on a panel fill               keyline  #8b7f65      #fffcf3     3.85   3     PASS
 the logo body as a keyline on paper        keyline  #c08000      #faf6ec     3.07   3     PASS
 the logo body as a keyline on the band     keyline  #b07100      #17130c     4.59   3     PASS
-panel vs paper                             layer    #fffcf3      #faf6ec     1.05   1.35  FLAT (decoration)
 tint vs paper                              layer    #f0e2d0      #faf6ec     1.18   1.35  FLAT (decoration)
 elevation level 1 contact edge             shadow   #17130c      #d5d1c7     1.42   1.35  LAYERED  [label on the composite: 12.09]
 elevation level 2 first stop               shadow   #17130c      #c8c4bb     1.61   1.35  LAYERED  [label on the composite: 10.64]

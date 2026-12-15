@@ -53,7 +53,9 @@ const shadowStop = (name) => {
 // Names only. This object used to carry its own copy of the four path colours; a second copy of a
 // palette inside a probe is a second source of truth, and these four values were already 1 lightness
 // step away from the ones @theme ships.
-const PATHS = ['calendar', 'meetup', 'discord', 'mobilizon'];
+// Round 20 retired `panel` (work-order item 4) and the meetup/discord path hues (item 5): their rows
+// left with the tokens they measured, and PATHS holds the two the logo's Byrne colouring names (D483 row C, D546).
+const PATHS = ['calendar', 'mobilizon'];
 
 // TWO STALE NAMES, fixed in the commit that measures them (D282's rule: a probe that reads a token the
 // block no longer has is a probe that cannot run). `ink-hover` was retired by D316 - the primary button's
@@ -61,7 +63,7 @@ const PATHS = ['calendar', 'meetup', 'discord', 'mobilizon'];
 // the two bars the retired token was solved against are the same two bars, so the rows below keep their
 // kind and their bar and take the current token's measured numbers.
 const tokens = {
-  paper: colour('paper'), panel: colour('panel'), tint: colour('tint'),
+  paper: colour('paper'), tint: colour('tint'), // `panel` left @theme in round 20 (work-order item 4)
   ink: colour('ink'), hoverFill: colour('accent-strong'), ink2: colour('ink-2'), ink3: colour('ink-3'),
   rule: colour('rule'), gold: colour('gold'), goldOnInk: colour('gold-on-ink'),
   bandText: colour('band-text'), band: colour('ink'), // D89: the band ground IS ink
@@ -69,7 +71,6 @@ const tokens = {
 };
 for (const p of PATHS) {
   tokens[`p_${p}`] = colour(`path-${p}`);
-  tokens[`p_${p}_tint`] = colour(`path-${p}-tint`);
   tokens[`p_${p}_onink`] = colour(`path-${p}-on-ink`);
 }
 
@@ -117,14 +118,10 @@ const pairs = [
   // text bar @measured 2026-12-03 by `npm run round27` (design/grill/round27/report.json, `gold.bytes`).
   // The numbers this file carried (4.82 / 4.61) belong to the PRE-D316 gold, which became `accent`.
   T('REFUSED gold as text on paper: gold is a line, not a sentence', '@gold', '@paper', 'fail', 'the logo paints gold as a drawn line; a gold sentence would fail AA (D546) — the number this row prints is the reason gold is not a text role'),
-  T('REFUSED gold on a panel fill (a notice word in gold)', '@gold', '@panel', 'fail', 'same reason, one step further under the bar'),
   T('ink on tint (secondary hover fill) — tints carry INK', '@ink', '@tint'),
   T('ink-2 on tint', '@ink2', '@tint'),
-  // apply landed these three: every text role on a `panel` fill, because the site puts meta and
-  // channel headers on panel and the ratio drops slightly against paper.
-  T('ink on a panel fill', '@ink', '@panel'),
-  T('ink-2 on a panel fill (a channel header row)', '@ink2', '@panel'),
-  T('ink-3 on a panel fill (the dated line on a quiet fill)', '@ink3', '@panel'),
+  // The three `panel`-fill text rows left in round 20 (work-order item 4): `panel` left @theme with
+  // its last paint site, so the ground these pairs were solved against is gone with it.
 
   // ---- the primary hover fill (D316: the accent family is the only hue allowed on a control, so the
   // fill is `accent-strong`, #7e3320) --------
@@ -140,30 +137,25 @@ const pairs = [
   T('gold-on-ink as text on the band', '@goldOnInk', '@band'),
   T('the paper gold on the band: AA-clear on its own', '@gold', '@band', 'pass', "so the two golds are not a legibility fix - they are the ground-keyed table (D116). The TEXT bar is what no single gold can satisfy: no hue-75 chroma-0.14 lightness clears 4.5 against BOTH grounds (L 55 = 4.59 paper / 3.74 ink; L 60 = 3.74 / 4.59) @measured 2026-12-03 by design/grill/okcolor.mjs --solve-style windows, printed in design/grill/round27/report.json"),
 
-  // ---- join paths, paper side and band side (round 2 + D99) ----
+  // ---- the logo's two Byrne primaries, paper side and band side (round 2 + D99; round 20 kept only
+  // these two and retired the chip construction with the hues it was reserved for) ----
   T('path-calendar on paper', '@p_calendar', '@paper'),
-  T('path-meetup on paper', '@p_meetup', '@paper'),
-  T('path-discord on paper', '@p_discord', '@paper'),
   T('path-mobilizon on paper', '@p_mobilizon', '@paper'),
   T('path-calendar-on-ink on the band', '@p_calendar_onink', '@band'),
-  T('path-meetup-on-ink on the band', '@p_meetup_onink', '@band'),
-  T('path-discord-on-ink on the band', '@p_discord_onink', '@band'),
   T('path-mobilizon-on-ink on the band', '@p_mobilizon_onink', '@band'),
-  K('path keyline on paper (chip edge)', '@p_calendar', '@paper'),
-  K('path keyline on the band', '@p_discord_onink', '@band'),
-  L('chip track vs paper — FLAT on purpose, the hue keyline + word carry it', '@p_meetup_tint', '@paper', 'flat'),
-  T('chip label ink-2 on a chip track', '@ink2', '@p_meetup_tint'),
+  K('path-calendar as a line on paper (the logo\'s meridian)', '@p_calendar', '@paper'),
+  K('path-mobilizon-on-ink as a line on the band', '@p_mobilizon_onink', '@band'),
 
   // ---- boundaries: ONE rule role, two grounds (D99) ----
   K('rule on paper', '@rule', '@paper'),
   K('rule on the band', '@rule', '@band'),
   K('notice: rule keyline on paper', '@rule', '@paper'),
-  K('rule keyline on a panel fill', '@rule', '@panel', 'pass', 'NOT a ban any more: the rule token was solved (oklch 60% 0.04 86.6) precisely so it clears the 3.0 boundary bar on every ground it is drawn on - paper, tint, panel and ink are all in design/grill/palette-remap.mjs PAIRS_ (D99). The old #DFD6C2 read measured 1.34 here, which is why the token exists at all.'),
+  // The `rule keyline on a panel fill` row left in round 20: `panel` left @theme (work-order item 4),
+  // and the grounds `rule` clears are paper, tint and the band - all three are in design/grill/palette-remap.mjs PAIRS_.
   K('the logo body as a keyline on paper', '@gold', '@paper'),
   K('the logo body as a keyline on the band', '@goldOnInk', '@band'),
 
   // ---- fills and elevation against the 1.35 layer bar ----
-  L('panel vs paper', '@panel', '@paper', 'flat', 'a tint, not a layer — this row is here to keep it flat: a panel that drifted to a real layer would restyle every card silently'),
   L('tint vs paper', '@tint', '@paper', 'flat', 'a hover fill, not a layer'),
   S('elevation level 1 contact edge', '@e1stop', '@paper', '@ink', 'layered', 'solved to clear the bar (D105)'),
   S('elevation level 2 first stop', '@e2stop', '@paper', '@ink', 'layered', 'solved to clear the bar (D105)'),

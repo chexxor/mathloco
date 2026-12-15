@@ -279,12 +279,15 @@ const cases = [
   // 7. inset rings (D149-3c + record 0018). The `keylines` rule above cannot see this system's own hairline at
   //    all, because a ratified keyline is a 1px INSET box-shadow, not a border — so before these two cases the
   //    ring grammar had no counterfactual: nothing in the gate could fail on it.
-  //    7a. the shipped defect, planted: the hero secondary's fill moved to `panel` while it stands on `paper`, so
-  //        its ring reads 2.88 on one side and 3.01 on the other. That is what JoinCommunity's "Join the chat"
+  //    7a. the shipped defect, planted: a secondary control's fill moved off `paper` while it stands on `paper`,
+  //        so its ring reads against two different grounds. That is what JoinCommunity's "Join the chat"
   //        measured before the placement fix — and the single number printed next to such a control looks legal.
-  //        The mutation swaps a real class for a real class (`bg-panel` is in the built CSS because the join band
-  //        asks for it), so nothing about the harness is doing the painting here.
-  ['ring straddling two grounds', (h) => h.replace(/(<a[^>]*data-control="secondary"[^>]*class="[^"]*?)bg-paper/, '$1bg-panel'), /may not straddle two grounds/],
+  //        The mutation swaps a real class for a real class (`bg-accent` is in the built CSS — the palette's own
+  //        accent, scanned into the sheet), so nothing about the harness is doing the painting here. Round 20
+  //        re-pointed this case off `bg-panel`: the panel fill is retired (work-order item 4), and a planting
+  //        whose class no longer resolves paints nothing and proves nothing (the preflight only checks the string
+  //        moved, so the runtime "the gate PASSED" branch is what would have caught it).
+  ['ring straddling two grounds', (h) => h.replace(/(<a[^>]*data-control="secondary"[^>]*class="[^"]*?)bg-paper/, '$1bg-accent'), /may not straddle two grounds/],
   // 7b. a ring that is one-ground but on the WRONG ground: the boundary keeps its 1px inset ring and paints no
   //     fill of its own, and only the strip behind it is tinted. Both sides then read the same number, so the
   //     straddle rule is silent and only the graphic-bar branch can see it — which is why the rule is a pair of
@@ -329,7 +332,9 @@ const cases = [
   // see, so each is planted here. All three anchors are on `data-rsvp-cluster` / `data-rsvp-platform` rather
   // than on the class list, for the reason the cases above record (D190): a spacing ruling edits a class,
   // an attribute is what the component owns.
-  ['sign-up cluster given a fill', (h) => seedExit(h, null).replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1bg-panel $2$3 data-rsvp-cluster'), /sign-up cluster on .* paints a fill/, 'schedule'],
+  // The fill planting is re-pointed off `bg-panel` in round 20 (the panel fill is retired, work-order item 4):
+  // `bg-accent` is the fill the built CSS carries that is real, resolvable and unlike the page's own ground.
+  ['sign-up cluster given a fill', (h) => seedExit(h, null).replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1bg-accent $2$3 data-rsvp-cluster'), /sign-up cluster on .* paints a fill/, 'schedule'],
   ['sign-up cluster given its own ring', (h) => seedExit(h, null).replace(/(<div class=")([^"]*)(" data-rsvp-cluster)/, '$1inset-shadow-rule $2$3 data-rsvp-cluster'), /sign-up cluster on .* carries its own inset ring/, 'schedule'],
   ['sign-up label loses its 32px box', (h) => seedExit(h, MARK_16, (a) => a.replace('min-h-8 inline-flex items-center gap-1 text-label', 'inline-flex items-center gap-1 text-label')), /sign-up link .* is [\d.]+px tall — the quiet label reserves min-h-8/, 'schedule'],
   // 8a. the EMPTY standing cluster (D272), re-derived 2026-11-28 by S125 / D508. MS47 moved every club-wide

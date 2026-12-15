@@ -262,12 +262,14 @@ if (process.argv.includes('--selftest')) {
   const dir = path.join('.design', 'tmp-favicon-selftest');
   mkdirSync(dir, { recursive: true });
   // the bytes the adopted tokens paint (D316): ink #17130c, paper #faf6ec, rule #8b7f65, accent #a2432a,
-  // band-text #f5f1e9, path-calendar #007784, path-discord #3664be. A fixture that no longer matches a token
-  // tests the wrong thing, so these are read from @theme, not typed: `token('accent')`.
+  // band-text #f5f1e9, path-calendar #007784. A fixture that no longer matches a token
+  // tests the wrong thing, so these are read from @theme, not typed: `token('accent')`. The reserved-hue
+  // example is `path-calendar` since round 20 retired `path-discord` (the join-path hues left the page
+  // palette; the two the logo's Byrne colouring names stay — D483, D546).
   const tokens = themeTokens();
   const hexOfToken = (name) => `#${tokens[name].bytes.map((b) => b.toString(16).padStart(2, '0')).join('')}`;
   const ink = hexOfToken('ink'), paper = hexOfToken('paper'), rule = hexOfToken('rule'),
-        accent = hexOfToken('accent'), discord = hexOfToken('path-discord');
+        accent = hexOfToken('accent'), channel = hexOfToken('path-calendar');
   // WHY EVERY FIXTURE IS NOW EMITTED (D498). Rule 8 says a tab glyph must REGENERATE from the table. A
   // hand-typed fixture fails that rule for the reason that it is hand-typed, so a planted colour defect sitting on
   // a hand-typed document tests the wrong thing: the verdict is dominated by the provenance finding rather than by
@@ -311,7 +313,7 @@ if (process.argv.includes('--selftest')) {
     ['a Tailwind hex nobody ratified (D310, the original defect)', put('tailwind.svg', base.replace(lineHue, '#3b82f6')), ['not a token']],
     ['a token the logo never paints as a line (rule vs ink is 4.69 — it clears every bar, and is still not a line colour)', put('ruleline.svg', base.replace(lineHue, rule)), ['not a line the logo names']],
     ['a line under the graphic bar (accent on ink is 2.97 against the 3.0)', put('three.svg', base.replace(lineHue, accent)), ['under the 3.0 graphic bar']],
-    ['a reserved join-path hue as the PLATE', put('channel.svg', base.replace(plateRect, plateRect.replace(ink, discord))), ['the plate is', 'reserved']],
+    ['a reserved join-path hue as the PLATE', put('channel.svg', base.replace(plateRect, plateRect.replace(ink, channel))), ['the plate is', 'reserved']],
     ['a mark painted in its own ground (no ink at all)', put('blank.svg', base.split(lineHue).join(ink)), ['no ink at all']],
     ['two grounds painted over one frame', put('twoplates.svg', base.replace(plateRect, plateRect + plateRect.replace(ink, paper))), ['paints 2 grounds']],
     ['no plate at all — nothing to measure a line against', put('no-plate.svg', base.replace(plateRect, '')), ['no plate']],

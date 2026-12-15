@@ -3,7 +3,6 @@
  "width": 1240,
  "tokens": {
   "paper": "oklch(97.35% 0.0139 88.7)",
-  "panel": "oklch(99.09% 0.0123 91.5)",
   "tint": "oklch(91.92% 0.0285 74.3)",
   "ink": "oklch(18.92% 0.0149 81.4)",
   "hoverFill": "oklch(42.22% 0.109 35.35)",
@@ -17,16 +16,8 @@
   "e1stop": "rgba(23, 19, 12, 0.165)",
   "e2stop": "rgba(23, 19, 12, 0.22)",
   "p_calendar": "oklch(51% 0.11 205)",
-  "p_calendar_tint": "oklch(93% 0.03 205)",
   "p_calendar_onink": "oklch(64% 0.11 205)",
-  "p_meetup": "oklch(49% 0.15 315)",
-  "p_meetup_tint": "oklch(93% 0.03 315)",
-  "p_meetup_onink": "oklch(64% 0.15 315)",
-  "p_discord": "oklch(52% 0.15 262)",
-  "p_discord_tint": "oklch(93% 0.03 262)",
-  "p_discord_onink": "oklch(64% 0.15 262)",
   "p_mobilizon": "oklch(51% 0.11 145)",
-  "p_mobilizon_tint": "oklch(93% 0.03 145)",
   "p_mobilizon_onink": "oklch(64% 0.11 145)",
   "white": "#ffffff",
   "red50": "oklch(97.1% .013 17.38)",
@@ -75,16 +66,6 @@
   },
   {
    "kind": "text",
-   "name": "REFUSED gold on a panel fill (a notice word in gold)",
-   "bar": 4.5,
-   "expect": 3.23,
-   "must": "fail",
-   "note": "same reason, one step further under the bar",
-   "fg": "@gold",
-   "bg": "@panel"
-  },
-  {
-   "kind": "text",
    "name": "ink on tint (secondary hover fill) — tints carry INK",
    "bar": 4.5,
    "expect": 14.53,
@@ -100,33 +81,6 @@
    "must": "pass",
    "fg": "@ink2",
    "bg": "@tint"
-  },
-  {
-   "kind": "text",
-   "name": "ink on a panel fill",
-   "bar": 4.5,
-   "expect": 18.04,
-   "must": "pass",
-   "fg": "@ink",
-   "bg": "@panel"
-  },
-  {
-   "kind": "text",
-   "name": "ink-2 on a panel fill (a channel header row)",
-   "bar": 4.5,
-   "expect": 7.2,
-   "must": "pass",
-   "fg": "@ink2",
-   "bg": "@panel"
-  },
-  {
-   "kind": "text",
-   "name": "ink-3 on a panel fill (the dated line on a quiet fill)",
-   "bar": 4.5,
-   "expect": 5.72,
-   "must": "pass",
-   "fg": "@ink3",
-   "bg": "@panel"
   },
   {
    "kind": "text",
@@ -206,24 +160,6 @@
   },
   {
    "kind": "text",
-   "name": "path-meetup on paper",
-   "bar": 4.5,
-   "expect": 6.27,
-   "must": "pass",
-   "fg": "@p_meetup",
-   "bg": "@paper"
-  },
-  {
-   "kind": "text",
-   "name": "path-discord on paper",
-   "bar": 4.5,
-   "expect": 5.23,
-   "must": "pass",
-   "fg": "@p_discord",
-   "bg": "@paper"
-  },
-  {
-   "kind": "text",
    "name": "path-mobilizon on paper",
    "bar": 4.5,
    "expect": 5.09,
@@ -242,24 +178,6 @@
   },
   {
    "kind": "text",
-   "name": "path-meetup-on-ink on the band",
-   "bar": 4.5,
-   "expect": 5.15,
-   "must": "pass",
-   "fg": "@p_meetup_onink",
-   "bg": "@band"
-  },
-  {
-   "kind": "text",
-   "name": "path-discord-on-ink on the band",
-   "bar": 4.5,
-   "expect": 5.41,
-   "must": "pass",
-   "fg": "@p_discord_onink",
-   "bg": "@band"
-  },
-  {
-   "kind": "text",
    "name": "path-mobilizon-on-ink on the band",
    "bar": 4.5,
    "expect": 5.77,
@@ -269,7 +187,7 @@
   },
   {
    "kind": "keyline",
-   "name": "path keyline on paper (chip edge)",
+   "name": "path-calendar as a line on paper (the logo's meridian)",
    "bar": 3,
    "expect": 4.9,
    "must": "pass",
@@ -278,30 +196,12 @@
   },
   {
    "kind": "keyline",
-   "name": "path keyline on the band",
+   "name": "path-mobilizon-on-ink as a line on the band",
    "bar": 3,
-   "expect": 5.41,
+   "expect": 5.77,
    "must": "pass",
-   "fg": "@p_discord_onink",
+   "fg": "@p_mobilizon_onink",
    "bg": "@band"
-  },
-  {
-   "kind": "layer",
-   "name": "chip track vs paper — FLAT on purpose, the hue keyline + word carry it",
-   "bar": 1.35,
-   "expect": 1.15,
-   "must": "flat",
-   "fill": "@p_meetup_tint",
-   "ground": "@paper"
-  },
-  {
-   "kind": "text",
-   "name": "chip label ink-2 on a chip track",
-   "bar": 4.5,
-   "expect": 5.95,
-   "must": "pass",
-   "fg": "@ink2",
-   "bg": "@p_meetup_tint"
   },
   {
    "kind": "keyline",
@@ -332,16 +232,6 @@
   },
   {
    "kind": "keyline",
-   "name": "rule keyline on a panel fill",
-   "bar": 3,
-   "expect": 3.85,
-   "must": "pass",
-   "note": "NOT a ban any more: the rule token was solved (oklch 60% 0.04 86.6) precisely so it clears the 3.0 boundary bar on every ground it is drawn on - paper, tint, panel and ink are all in design/grill/palette-remap.mjs PAIRS_ (D99). The old #DFD6C2 read measured 1.34 here, which is why the token exists at all.",
-   "fg": "@rule",
-   "bg": "@panel"
-  },
-  {
-   "kind": "keyline",
    "name": "the logo body as a keyline on paper",
    "bar": 3,
    "expect": 3.07,
@@ -357,16 +247,6 @@
    "must": "pass",
    "fg": "@goldOnInk",
    "bg": "@band"
-  },
-  {
-   "kind": "layer",
-   "name": "panel vs paper",
-   "bar": 1.35,
-   "expect": 1.05,
-   "must": "flat",
-   "note": "a tint, not a layer — this row is here to keep it flat: a panel that drifted to a real layer would restyle every card silently",
-   "fill": "@panel",
-   "ground": "@paper"
   },
   {
    "kind": "layer",

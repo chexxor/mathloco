@@ -27,10 +27,13 @@
 //      cross-origin stylesheet"), so the cssText scan below is a union member, not the only reader: the
 //      path-token NAMES are the family this gate contracts on (the values stay live-read, never typed),
 //      and getPropertyValue resolves them whether or not cssRules answers.
+// Round 20 (work-order item 5) shrank the family: the join-path hues left the page palette, and the four
+// names left are the logo's Byrne primaries on both grounds (D483, D546). The cssText scan below still
+// reads EVERY --color-path-* the stylesheet declares, so a future path token is caught by the regex even
+// before this list learns its name.
 const PATH_TOKEN_NAMES = [
-  '--color-path-calendar', '--color-path-meetup', '--color-path-discord', '--color-path-mobilizon',
-  '--color-path-calendar-tint', '--color-path-meetup-tint', '--color-path-discord-tint', '--color-path-mobilizon-tint',
-  '--color-path-calendar-on-ink', '--color-path-meetup-on-ink', '--color-path-discord-on-ink', '--color-path-mobilizon-on-ink',
+  '--color-path-calendar', '--color-path-mobilizon',
+  '--color-path-calendar-on-ink', '--color-path-mobilizon-on-ink',
 ];
 (() => {
   const out = { done: false, errors: [], vw: innerWidth, fills: [], pathText: [], tokens: 0 };

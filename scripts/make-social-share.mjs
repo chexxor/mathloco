@@ -32,12 +32,14 @@
 //      `document.fonts.load()` result, which the generator refuses to ignore.
 //   3. the layout is one screen of the site at the site's desktop width: kicker `text-label`, club name
 //      `text-display-4` (the one display step, on the locator — D112), invitation line `text-micro` in the
-//      sans, paths row in the footer's grammar (D115) with the path hues naming the services (D106). Sizes
-//      are read out of `@theme`, never typed here.
+//      sans, paths row in the footer's grammar (D115) — word plus hairline, the platforms named by their
+//      words in the band's own ink (MS47/S125 stopped the footer painting platform hues; round 20's palette
+//      ruling, "the paths go to ink + wordmark", brings the card in line with it), the domain the one hue
+//      word at `accent-on-ink`. Sizes are read out of `@theme`, never typed here.
 //   4. `scripts/check-social-card.mjs` then measures the written JPEG's painted bytes (D116): ground dark,
-//      no amber anywhere, every band's ink clear of the 4.5 text bar (3.0 for drawn line art), each path word
-//      painted at the hue its token's bytes produce, and the ink extent in the pixels matching the run width
-//      the page laid out — the guard against firefox screenshotting before a webfont applies, which is a
+//      no amber anywhere, every band's ink clear of the 4.5 text bar (3.0 for drawn line art), the domain
+//      word painted at the hue its token's bytes produce, and the ink extent in the pixels matching the run
+//      width the page laid out — the guard against firefox screenshotting before a webfont applies, which is a
 //      real race whose failure mode is a card that looks fine and is set in DejaVu.
 //
 // Copy rules: no cadence word. `src/config.json`'s description says "Monthly meetups" while the hero says
@@ -177,17 +179,21 @@ body { color: var(--color-band-text); font-family: var(--font-sans); position: r
     <text x="${LOGO.meet.x}" y="17" text-anchor="middle" font-size="8.5" fill="currentColor">meet here</text>
   </svg>
 
-  <!-- The paths, in the footer's order and grammar (D115: the band is the site's exit, and paths are named
-       by word plus hue - D106). Built as HTML with hairline rules, not as spans inside an <svg>: measured
+  <!-- The paths, in the footer's order and grammar (D115: the band is the site's exit). The platforms are
+       named by their words in the band's own ink: MS47/S125 stopped the footer painting platform hues (a
+       colour one exit has and another does not is a rank), and round 20's palette ruling — the paths go to
+       ink + wordmark, the palette becomes paper/ink/rust — brings this row in line with it. The domain is
+       the one hue word, at accent-on-ink: the accent is the card's single shout, as it is the page's.
+       Built as HTML with hairline rules, not as spans inside an <svg>: measured
        here, SVG treats an unknown element's subtree as foreign content, so firefox painted the rule and the
        first shape but silently dropped every shape wrapped in a <span> inside the svg. -->
   <div class="run paths" data-band="paths">
-    <span class="word" data-band="path-meetup" style="color: var(--color-path-meetup-on-ink)">
+    <span class="word" data-band="path-meetup" style="color: var(--color-band-text)">
       <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 C6 3.4 3.6 5.9 3.6 9 a4.4 4.4 0 0 0 8.8 0 C12.4 5.9 10 3.4 8 1 Z M8 11.6 a2.2 2.2 0 0 1-2.2-2.2 c0-1.4 1.1-2.8 2.2-4.1 1.1 1.3 2.2 2.7 2.2 4.1 a2.2 2.2 0 0 1-2.2 2.2 Z" fill="currentColor" fill-rule="evenodd"/></svg>
       Join on Meetup
     </span>
     <span class="hair"></span>
-    <span class="word" data-band="path-discord" style="color: var(--color-path-discord-on-ink)">
+    <span class="word" data-band="path-discord" style="color: var(--color-band-text)">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6c-1.5-1-3-1.6-4.7-1.8l-.6 1.2c1.4.5 2.6 1.2 3.6 2-2.4-1-4.9-1.6-7.6-1.6s-5.2.6-7.6 1.6c1-.8 2.2-1.5 3.6-2L6 4.2C4.4 4.4 2.9 5 1.4 6 .2 8-.5 10.3-.4 12.8c.9 1.6 2.3 2.8 4 3.4l.8-1.4c-1-.4-1.9-1-2.6-1.8 1.7.8 3.5 1.3 5.4 1.5l.6-1.3c-.9-.2-1.7-.5-2.4-1 .6.1 1.3.2 1.9.2s1.3-.1 1.9-.2c-.7.5-1.5.8-2.4 1l.6 1.3c1.9-.2 3.7-.7 5.4-1.5-.7.8-1.6 1.4-2.6 1.8l.8 1.4c1.7-.6 3.1-1.8 4-3.4.1-2.5-.6-4.8-1.8-6.8Zm-9.6 4.4c-.7 0-1.3-.6-1.3-1.4s.6-1.4 1.3-1.4 1.3.6 1.3 1.4-.6 1.4-1.3 1.4Zm4.4 0c-.7 0-1.3-.6-1.3-1.4s.6-1.4 1.3-1.4 1.3.6 1.3 1.4-.6 1.4-1.3 1.4Z" fill="currentColor"/></svg>
       Chat on Discord
     </span>

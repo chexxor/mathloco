@@ -11,7 +11,8 @@
 //
 // What a share card is, design-wise: one screen of the site, shown at ~1200 in a feed and often a quarter
 // that. So the checks are the site's checks — one dark band (D93), one display step per screen (D112), text
-// at the 4.5 bar (D101), drawn logo lines at 3.0, paths named by word plus hue on the band (D106/D115), and the
+// at the 4.5 bar (D101), drawn logo lines at 3.0, paths named by word on the band (D115; round 20 retired
+// the path-hue grammar — the platform words are `band-text`, the domain the one hue word), and the
 // retired amber absent (D82/D88).
 import fs from 'node:fs';
 import sharp from 'sharp';
@@ -77,8 +78,11 @@ const dotR = LOGO.dot.r * mscale;
 // Bands to measure, in canvas px. The composer centres its runs inside these same boxes.
 // min: text bar 4.5 (D101), graphic bar 3.0. washout 'fail' means that run has to survive a feed
 // thumbnail, so a majority of its ink sitting under the bar is a failure rather than a note.
-// words: runs inside this band that the path-hue grammar (D106) says must be a specific hue — checked
-// against the hue the browser itself paints for the token that run asked for, so no hue is hardcoded here.
+// words: runs inside this band that must be painted at a specific hue — checked against the hue the browser
+// itself paints for the token that run asked for, so no hue is hardcoded here. Round 20 (work-order item 5,
+// the operator's palette ruling) retired the path-hue grammar for platform words — the paths go to ink +
+// wordmark — so the domain is the only hue word left on the card; the Meetup and Discord words are
+// `band-text`, whose 4.5-on-ink guarantee comes from check:contrast's PAIRS (16.43), not from this pass.
 export const BANDS = [
   { name: 'kicker', y0: 76, y1: 100, min: 4.5 },
   { name: 'title', y0: 120, y1: 196, min: 4.5, washout: 'fail' },
@@ -87,9 +91,11 @@ export const BANDS = [
   {
     // min 3.0 at band level because this row legitimately contains 1px hairline rules (`--color-rule`,
     // 4.69 on the band @measured 2026-11-14 by node design/grill/palette-remap.mjs) whose bar is the graphic
-    // bar, not the text bar. Each word is held to 4.5 individually by the `words` pass below.
+    // bar, not the text bar. The platform words are `band-text` since round 20 (the card follows the footer's
+    // MS47 grammar: word + hairline, no platform hue), so the `words` pass below holds the one hue word — the
+    // domain at `accent-on-ink` — and the band-text words' contrast is check:contrast's pair, not a pixel run.
     name: 'paths', y0: 494, y1: 530, min: 3.0,
-    words: ['path-meetup', 'path-discord', 'path-domain'],
+    words: ['path-domain'],
   },
   { name: 'motif-dot', x0: Math.round(dotX - dotR - 5), x1: Math.round(dotX + dotR + 5), y0: Math.round(dotY - dotR - 5), y1: Math.round(dotY + dotR + 5), min: 3.0 },
   { name: 'motif-paths', x0: MOTIF.left + 8, x1: MOTIF.left + MOTIF.width - 8, y0: MOTIF.top + 8, y1: Math.round(MOTIF.top + MOTIF.vbH * mscale) - 8, min: 3.0 },
@@ -254,8 +260,9 @@ export async function checkCard(file, { page = null } = {}) {
       else note(msg);
     }
 
-    // The path-hue grammar (D106): on a dark band, hue names the service. For each word the band declares,
-    // the expected hue is the hue the browser itself paints for the colour that word asked for — nothing is
+    // The hue-word grammar, as round 20 left it: the platform words are ink (the footer's MS47 grammar, now
+    // the card's too), and the domain is the one word with a hue. For each word the band declares, the
+    // expected hue is the hue the browser itself paints for the colour that word asked for — nothing is
     // hardcoded — and the observed hue is the most chromatic ink in that word's own box.
     for (const w of b.words ?? []) {
       const wr = page?.runs?.find((r) => r.band === w);
@@ -426,8 +433,10 @@ export async function selfTest() {
     // blurple landed 9deg from the token's own hue — under the 25deg hue bar, so the case still failed but on
     // the contrast branch, not the hue branch it exists to exercise (@measured 2026-11-24 by
     // `npm run check:social:selftest`: "gap 9 … pair 3.35"). A fixture that has to be re-chosen every palette
-    // round is a fixture that quietly stops testing its own reason.
-    const word = (wrongHue.painted['path-discord'] = rotHue(real.painted['path-discord'], 180));
+    // round is a fixture that quietly stops testing its own reason. Round 20 retired the platform words' hue
+    // (they are `band-text` now), so the planting moves to the one hue word left: the domain at
+    // `accent-on-ink` (hue 35.7, rotated 180 is ~215.7 — far past the 25deg bar).
+    const word = (wrongHue.painted['path-domain'] = rotHue(real.painted['path-domain'], 180));
     cases.push(['path word in the wrong hue', 'public/matheapolis-social-share.jpg', wrongHue, /different hue than the path grammar/]);
     void word;
 

@@ -49,8 +49,16 @@ const ALLOWED_COLLISIONS = new Set([
 // went in apply batch 3, so its return to @theme would be a regression, not a typo. Round 20 added
 // the two dead Round-9 masthead steps: measured no paint site (.notes/ROUND20-VERIFICATION.md), the
 // ramp ends on-scale at display-4, and a step returning to @theme without a slot that paints it is
-// the defect their own reservation text said they would leave with.
-const RETIRED_GONE = ['--color-book-theme', '--color-book-gray', '--breakpoint-nav-narrow', '--color-ink-hover', '--text-display-5', '--text-display-6'];
+// the defect their own reservation text said they would leave with. Round 20's palette ruling added
+// eleven more: the panel fill and the join-path hues the paths went to ink + wordmark (the two the
+// logo's Byrne colouring names — path-calendar/path-mobilizon on both grounds — stay declared, and
+// their retirement is recorded inline in global.css; everything else left with its paint sites and
+// its reservations).
+const RETIRED_GONE = ['--color-book-theme', '--color-book-gray', '--breakpoint-nav-narrow', '--color-ink-hover', '--text-display-5', '--text-display-6',
+  '--color-panel', '--color-path-meetup', '--color-path-discord',
+  '--color-path-calendar-tint', '--color-path-meetup-tint', '--color-path-discord-tint', '--color-path-mobilizon-tint',
+  '--color-path-meetup-on-ink', '--color-path-discord-on-ink',
+  '--inset-shadow-path-calendar', '--inset-shadow-path-meetup', '--inset-shadow-path-discord', '--inset-shadow-path-mobilizon'];
 const collisions = declared.filter((d) => twDefaults.has(d) && !ALLOWED_COLLISIONS.has(d));
 console.log('\n== token block: declared keys, collisions with Tailwind defaults ==');
 console.log(`  ${declared.length} keys declared; ${new Set(declared).size} distinct`);
@@ -291,14 +299,15 @@ else {
 // ---------------- 2. every utility DESIGN.md promises must resolve ----------------------------
 const ds = await __unstable__loadDesignSystem(css, { base: ROOT });
 const promised = [
-  'bg-paper', 'bg-panel', 'bg-tint', 'bg-ink', 'bg-path-mobilizon-tint',
+  // Round 20 (work-order items 4-5) retired `panel` and the join-path chip classes; the classes they
+  // promised left with the tokens they resolved from (RETIRED_GONE below asserts the tokens stay gone).
+  'bg-paper', 'bg-tint', 'bg-ink',
   'bg-accent-strong', 'hover:bg-accent-strong', 'hover:bg-tint',
   'focus-visible:outline-accent', 'focus-visible:outline-band-text', 'focus-visible:outline-2', 'focus-visible:outline-offset-2',
   'text-ink', 'text-ink-2', 'text-ink-3', 'text-accent', 'text-accent-on-ink', 'text-band-text',
-  'text-path-calendar', 'text-path-meetup-on-ink', 'text-path-discord-on-ink',
+  'text-path-calendar',
   'hover:text-accent-on-ink', 'hover:underline', 'gap-x-6', 'gap-y-2', 'flex-wrap',
-  'inset-shadow-rule', 'inset-shadow-accent', 'inset-shadow-path-calendar', 'inset-shadow-path-meetup',
-  'inset-shadow-path-discord', 'inset-shadow-path-mobilizon',
+  'inset-shadow-rule', 'inset-shadow-accent',
   'shadow-e1', 'shadow-e2',
   'text-micro', 'text-label', 'text-body', 'text-lede', 'text-subhead', 'text-heading',
   'text-display-1', 'text-display-2', 'text-display-3', 'text-display-4',
@@ -313,6 +322,9 @@ const promised = [
   // `stroke-rule` stopped existing the logo would paint nothing and only check:render would catch it, at
   // the cost of a firefox run. Asserted here too because this gate takes a second.
   'stroke-rule', 'stroke-ink', 'stroke-accent', 'stroke-none', 'fill-accent', 'fill-none', 'w-full', 'h-auto', 'block',
+  // the nav mark's Byrne primaries (LogoMark.astro): the two path tokens round 20 kept, resolved here
+  // because a mark that asks for a token the block no longer has paints nothing, and only check:render sees it.
+  'stroke-path-calendar', 'fill-path-mobilizon',
   // text-micro is the kickers' and the footer's small print. The nav's narrow tier is retired (D117),
   // and --breakpoint-nav-narrow is asserted ABSENT with the other retired tokens.
   // The share card is composed from @theme by scripts/make-social-share.mjs (D118) and ships as a JPEG, so

@@ -105,7 +105,11 @@ button:focus-visible {
      implementation, D101) and re-checked on painted bytes by check:render and check:ground. The hex in
      each comment is the byte the token paints, so a reader can compare it with the read's table. ---- */
   --color-paper: oklch(97.35% 0.0139 88.7); /* #faf6ec — the page ground (the read's --paper) */
-  --color-panel: oklch(99.09% 0.0123 91.5);  /* #fffcf3 — 1.05 vs paper = a tint, NOT a layer (layer bar is 1.35) */
+  /* RETIRED (round 20, work-order item 4, operator ruling 2026-12-15): --color-panel left @theme with its
+     last paint site — WhyJoinUs.astro's band fill. The critic read it as "a documented lie": the token's own
+     comment said 1.05 against paper, under the 1.35 layer bar, a tint that could not read as a surface, used
+     as one anyway. The ruling was the second remedy — delete the fill and let the section's heading carry the
+     section — not the first (raise it past the bar). The grounds a token clears are paper, tint and the band. */
   --color-tint: oklch(91.92% 0.0285 74.3);   /* #f0e2d0 — hover fill; carries ink (14.53), never the accent (the pair reads 4.89, which is why the ban is grammar, not legibility: D102) */
   --color-ink: oklch(18.92% 0.0149 81.4);    /* #17130c — 17.15 on paper; also the ONE dark band per screen (D89) */
   /* the primary button's hover fill. It used to be `ink-hover`, a lighter chalkboard green solved in the
@@ -121,16 +125,18 @@ button:focus-visible {
      is lighter too); two controls moving in opposite directions is two grammars. */
   --color-accent-strong: oklch(42.22% 0.109 35.35); /* #7e3320 — 7.83 under band-text; 2.10 over ink */
   --color-ink-2: oklch(45.17% 0.0252 85.9);  /* #5c5546 — 6.84; secondary text, chip label, cancelled title (the read's --ink-muted) */
-  --color-ink-3: oklch(50.5% 0.03 86);       /* #6c6451 — 5.44 on paper, 5.72 on a panel, 4.61 on a tint; meta, the dated freshness line,
+  --color-ink-3: oklch(50.5% 0.03 86);       /* #6c6451 — 5.44 on paper, 4.61 on a tint; meta, the dated freshness line,
                                              "time not set". The read names only one muted step. Solved so the role clears 4.5 on every
                                              ground it is ever printed on, not just paper: the window ends at L 54.9 on paper but only
                                              L 51.3 on a tint, and a meta line that reads on the page and fails on a hover fill is the
-                                             same class of defect the `rule` re-solve closed (D316). */
+                                             same class of defect the `rule` re-solve closed (D316). (It also cleared panel at 5.72 while
+                                             --color-panel existed; round 20 retired that ground, so the pair leaves with it.) */
   --color-rule: oklch(60% 0.04 86.6);        /* #8b7f65 — the read's --rule #dfd6c2 measures 1.34 against paper: under the 3.0
                                              boundary bar AND under the 1.35 layer bar, so it is not a line at all. Same hue family,
                                              solved so one boundary role clears 3.0 on every ground it is ever drawn on: 3.66 paper,
-                                             3.10 tint, 3.85 panel, 4.69 ink (D99). That retires round 4's finding that a keylined
-                                             control may never sit on a panel (rule on panel was 2.88; it is 3.85 now). */
+                                             3.10 tint, 4.69 ink (D99). Round 4's finding that a keylined control may never sit on a
+                                             panel (rule measured 2.88 there) died with the panel itself — round 20 retired
+                                             --color-panel — and the grounds this ring is drawn on are paper, tint and the band. */
   --color-accent: oklch(50.57% 0.1321 35.7);   /* #a2432a — 5.77 as text and as keyline; the role `gold` held. D316 renames it,
                                              because a name a future agent can trust is worth the class churn: every `text-gold`
                                              write in src/ moved in this commit. */
@@ -149,36 +155,30 @@ button:focus-visible {
      Its identity is lightness against the plate, and `check:contrast` rule 3 measures that directly. It is
      also 0.067 OKLab from Amazon deep orange, inside D88's 0.135 brand bar — a RECORDED deviation carried in
      BRAND_ALLOW and escalated to the operator, exactly like the accent's 0.091 from Target red. ---- */
-  --color-gold: oklch(65% 0.14 75);           /* #c08000 — 3.07 on paper, 3.23 on a panel, 5.58 on ink: the sphere body on a light ground */
+  --color-gold: oklch(65% 0.14 75);           /* #c08000 — 3.07 on paper, 5.58 on ink: the sphere body on a light ground */
   --color-gold-on-ink: oklch(60% 0.14 75);    /* #b07100 — 4.59 on ink, 3.74 on paper: the sphere body on the band, the card and the tab plate */
 
-  /* ---- Join-path hues: one hue per real path, reserved, never reassigned (round 2). The rules are
-     >= 4.5 as text on the ground it is printed on, and >= 40 degrees from every other reserved hue
-     (round 3b). The new ink sits at hue 81.4 and the new accent at 35.7, so two paths had to move:
-     mobilizon's olive (105) is now 24 degrees from the ink — a tint of the ink, not a channel — and
-     discord's orange (35) is the accent's hue exactly. Discord takes its own brand's blue (262), which
-     is 134 degrees from the accent and 57 from the calendar. `check:contrast` prints every gap.
-     S219/D619 (2026-12-09): the round-9 goal's `--color-path-facebook`-or-removal disjunction is
-     withdrawn by ruling — no brand-true hue clears the 40° bar (brand blue sits ~3° from Discord's
-     262) and S217/D613 keeps the club-wide marks; every nearby social position is verified
-     hue-less, so no platform reads as the deactivated one. The palette keeps four hues. ---- */
-  --color-path-calendar: oklch(51% 0.11 205);  /* #007784 — 4.90 on paper — OUR OWN /events.ics: painted by
-      `text-path-calendar` on both "Add to a calendar" anchors (src/components/Schedule.astro, src/components/SignUpLinks.astro,
-      MS36 D444), so the hue round 2 reserved for this route now marks the route it was reserved for. */
-  --color-path-meetup: oklch(49% 0.15 315);    /* #7f409a — 6.27 */
-  --color-path-discord: oklch(52% 0.15 262);   /* #3664be — 5.23 */
-  --color-path-mobilizon: oklch(51% 0.11 145); /* #38763c — 5.09 */
-  /* chip tracks: 1.13 vs paper = flat on purpose. The hue keyline + the word carry the chip; a
-     track is never the only cue (tints alone measure 1.02-1.13, all under the 1.35 layer bar). */
-  --color-path-calendar-tint: oklch(93% 0.03 205);
-  --color-path-meetup-tint: oklch(93% 0.03 315);
-  --color-path-discord-tint: oklch(93% 0.03 262);
-  --color-path-mobilizon-tint: oklch(93% 0.03 145);
-  /* the same four hues on the ink band: the paper set measures ~2.1 there, so the band needs its own
-     lightness. One lightness for all four (L 64), each clearing 4.5 with margin (D99). */
+  /* ---- The logo's Byrne primaries — the join-path hues retired (round 20, work-order item 5, operator
+     ruling 2026-12-15). Round 2 reserved one hue per join path; the critic read the four as a chart legend
+     on the page — "equal lightness, equal chroma, evenly spaced hue... the palette every charting library
+     ships" — and the ruling was the second remedy it priced: the paths go to ink + wordmark, and the page
+     palette becomes paper / ink / rust. RETIRED with the ruling: --color-path-meetup, --color-path-discord,
+     --color-path-calendar-tint, --color-path-meetup-tint, --color-path-discord-tint,
+     --color-path-mobilizon-tint, --color-path-meetup-on-ink, --color-path-discord-on-ink (the footer stopped
+     painting platform hues at MS47/S125, and the share card's paths row moved to the band's own ink in this
+     round), plus the four `--inset-shadow-path-*` chip keylines, which never shipped (the chip construction
+     leaves with the hues it was reserved for). What stays is what the logo's ratified colouring names
+     (D483 row C, D546): the calendar blue and the mobilizon green are the Byrne primaries the sphere's right
+     meridian and pole dot paint, on the paper ground and on the ink ground. No page element paints them as a
+     path any more — a join path is an ink word — and `check:colour-priority`'s path-hue-text rule and
+     `check:favicon`'s rule 5 (a channel hue may name a line, never a ground) hold the family to that. ---- */
+  --color-path-calendar: oklch(51% 0.11 205);  /* #007784 — 4.90 on paper — the logo's right meridian on the
+      paper ground (src/components/LogoMark.astro, the share card, the tab); retired from the page palette's
+      path coding by the ruling above. */
+  --color-path-mobilizon: oklch(51% 0.11 145); /* #38763c — 5.09 — the logo's pole dot on the paper ground. */
+  /* the same two hues on the ink ground: the paper set measures ~2.1 there, so the band needs its own
+     lightness (L 64), each clearing 4.5 with margin (D99). The share card's logo is the only painter. */
   --color-path-calendar-on-ink: oklch(64% 0.11 205); /* 5.78 */
-  --color-path-meetup-on-ink: oklch(64% 0.15 315);   /* 5.15 */
-  --color-path-discord-on-ink: oklch(64% 0.15 262);  /* 5.41 */
   --color-path-mobilizon-on-ink: oklch(64% 0.11 145); /* 5.77 */
 
   /* ---- Keylines are inset shadows, never borders: a border adds 2px and silently breaks the
@@ -195,10 +195,11 @@ button:focus-visible {
      every other boundary stays `inset-shadow-rule`. */
   --inset-shadow-rule-b: inset 0 -1px 0 0 var(--color-rule);
   --inset-shadow-accent: inset 0 0 0 1px var(--color-accent);
-  --inset-shadow-path-calendar: inset 0 0 0 1px var(--color-path-calendar);
-  --inset-shadow-path-meetup: inset 0 0 0 1px var(--color-path-meetup);
-  --inset-shadow-path-discord: inset 0 0 0 1px var(--color-path-discord);
-  --inset-shadow-path-mobilizon: inset 0 0 0 1px var(--color-path-mobilizon);
+  /* RETIRED (round 20, work-order item 5): the four `--inset-shadow-path-*` chip keylines left @theme with
+     the join-path hues they ringed — they never shipped (git log -S 'inset-shadow-path-' returns only the
+     token block and the prose rounds), and a chip on a hue tint was exactly the chart-legend reading the
+     ruling retires. The chip construction they were reserved for leaves with them (DESIGN.md "Buttons and
+     chips"). */
 
   /* ---- Elevation: hairline = part of the page, shadow = above the page (D105). Stops are
      ink-tinted and solved so the contact edge clears the 1.35 layer bar (.165 ink / .13 black);

@@ -40,13 +40,19 @@ stylesheet copy sits outside `/_astro/*`.
 ## Colour — named roles only
 
 **Ground** is the plain word for the surface a colour sits on: the colour *behind* a word, a ring, a button or a
-fill. `paper` is the page's ground, `ink` is the ground inside the one dark band, `panel` is a card's ground.
-Every contrast number in this file is a **pair** — a role against the ground it is painted on — and a number
-quoted without its ground is not a fact. That is why the palette carries `-on-ink` twins (D116) and why a tint
-(`panel`, 1.05 against `paper`) is not a layer (the layer bar is 1.35).
+fill. `paper` is the page's ground, `ink` is the ground inside the one dark band, and the palette's headline
+is the trio every ruling names: **paper / ink / rust** (`accent`). Round 20 (work-order items 4–5, operator
+ruling 2026-12-15) retired the third ground and the chart legend: `panel` left @theme with its last paint site
+— a 1.05-against-paper tint the critic read as a documented surface that cannot read as one — and the
+join-path hues went to ink + wordmark. Every contrast number in this file is a **pair** — a role against the
+ground it is painted on — and a number quoted without its ground is not a fact. That is why the palette carries
+`-on-ink` twins (D116) and why a tint (`tint`, 1.18 against `paper` @measured 2026-12-15 by
+`design/grill/palette-remap.mjs`) is not a layer (the layer bar is 1.35).
 
 The table below is the 2026-11-14 palette (D316): the commissioned read's hexes (docs/design-critique-2026-11-14.md
-§3) mapped onto these role names, re-solved wherever a role's own bar disagreed. Every number is printed by
+§3) mapped onto these role names, re-solved wherever a role's own bar disagreed. Round 20 (2026-12-15) retired
+`panel` and four of the six path rows from it — the paths go to ink + wordmark — and what stays of the path
+family is the logo's Byrne colouring (D483 row C, D546). Every number is printed by
 `npm run check:contrast`, which reads the tokens out of `src/styles/global.css` and runs them through
 `design/grill/okcolor.mjs` @measured 2026-11-14 — the same arithmetic the renderer agreed with to ±0.15 in the
 rounds that chose them (D101), and the same file `design/grill/palette-remap.mjs` used to solve them.
@@ -54,23 +60,21 @@ rounds that chose them (D101), and the same file `design/grill/palette-remap.mjs
 | Role | Value | Means | Measured |
 |---|---|---|---|
 | `paper` | `oklch(97.35% .0139 88.7)` `#faf6ec` | the page ground | — |
-| `panel` | `oklch(99.09% .0123 91.5)` `#fffcf3` | a quiet fill, **not** a layer | 1.05 vs paper |
-| `tint` | `oklch(91.92% .0285 74.3)` `#f0e2d0` | hover fill, chip ground; carries ink | ink on tint 14.53 |
+| `tint` | `oklch(91.92% .0285 74.3)` `#f0e2d0` | hover fill; carries ink | ink on tint 14.53 |
 | `ink` | `oklch(18.92% .0149 81.4)` `#17130c` | text, and the ground of the one dark band | 17.15 on paper |
 | `accent-strong` | `oklch(42.22% .109 35.35)` `#7e3320` | the primary button's hover fill (the role `ink-hover` held) | 7.83 under `band-text`, 2.10 over `ink` |
-| `ink-2` | `oklch(45.17% .0252 85.9)` `#5c5546` | secondary text, chip label, cancelled title | 6.84 |
-| `ink-3` | `oklch(50.5% .03 86)` `#6c6451` | meta, the dated line, "time not set" | 5.44 paper, 5.72 panel, 4.61 tint |
-| `rule` | `oklch(60% .04 86.6)` `#8b7f65` | the only boundary role | 3.66 paper, 3.85 panel, 3.10 tint, 4.69 ink |
+| `ink-2` | `oklch(45.17% .0252 85.9)` `#5c5546` | secondary text, cancelled title | 6.84 |
+| `ink-3` | `oklch(50.5% .03 86)` `#6c6451` | meta, the dated line, "time not set" | 5.44 paper, 4.61 tint |
+| `rule` | `oklch(60% .04 86.6)` `#8b7f65` | the only boundary role | 3.66 paper, 3.10 tint, 4.69 ink |
 | `accent` | `oklch(50.57% .1321 35.7)` `#a2432a` | quiet action, notice word, focus ring, caution keyline | 5.77 text and keyline |
 | `accent-on-ink` | `oklch(66% .10 35.7)` `#c77b67` | the accent as the band may paint it | 5.69 on ink |
 | `band-text` | `oklch(96% .012 88)` `#f5f1e9` | text on ink; also the primary button label | 16.43 on ink |
-| `path-calendar` / `-meetup` / `-discord` / `-mobilizon` | `51/.11/205`, `49/.15/315`, `52/.15/262`, `51/.11/145` | one reserved hue per join path | 4.90 / 6.27 / 5.23 / 5.09 on paper |
-| `path-*-tint` | `93% .03 <hue>` | chip track, deliberately flat | 1.12–1.15 vs paper |
-| `path-*-on-ink` | `64/.11/205`, `64/.15/315`, `64/.15/262`, `64/.11/145` | the same four paths on the dark band | 5.78 / 5.15 / 5.41 / 5.77 |
-| `gold` | `oklch(65% .14 75)` `#c08000` | the logo's sphere body on a paper ground: ring and both equator arcs (D546) | 3.07 paper, 3.23 panel, **2.61 tint** — a gold line on a tint is a smudge, so the body is painted only on paper or ink |
+| `path-calendar` / `path-mobilizon` | `51/.11/205`, `51/.11/145` | the logo's Byrne primaries — the sphere's right meridian and the pole dot — on the paper ground (D483 row C, D546); **retired from the page palette's path coding** in round 20 (the paths go to ink + wordmark) | 4.90 / 5.09 on paper |
+| `path-calendar-on-ink` / `path-mobilizon-on-ink` | `64/.11/205`, `64/.11/145` | the same two hues on the ink ground; the share card's logo is their only painter | 5.78 / 5.77 |
+| `gold` | `oklch(65% .14 75)` `#c08000` | the logo's sphere body on a paper ground: ring and both equator arcs (D546) | 3.07 paper, **2.61 tint** — a gold line on a tint is a smudge, so the body is painted only on paper or ink |
 | `gold-on-ink` | `oklch(60% .14 75)` `#b07100` | the same body solved for the ink ground (the tab plate, the share card) | 4.59 ink, 3.74 paper, 3.17 tint |
 
-Two rows are new since that table was written: `gold` and `gold-on-ink`, the logo's sphere body, solved by round 27 and asserted by the same gate @measured 2026-12-03 by `npm run check:contrast` (**25 colour tokens, 42 asserted pairs**).
+Two rows are new since that table was written: `gold` and `gold-on-ink`, the logo's sphere body, solved by round 27 and asserted by the same gate. The table now holds **16 colour tokens, 22 asserted pairs** @measured 2026-12-15 by `npm run check:contrast` — round 20 retired `panel` and the four join-path rows with them, and every pair that left is recorded in `design/grill/palette-remap.mjs`.
 
 Two things the round had to change rather than adopt. The read's `--rule #dfd6c2` measures **1.34** against
 paper — under the 3.0 boundary bar and under the 1.35 layer bar, so it is not a line, it is a smudge; `rule` is
@@ -78,8 +82,10 @@ the same hue family solved to clear 3.0 on every ground it is ever drawn on. The
 **not adopted**: 1.95 against paper is a band, not a tint, and it is 0.043 OKLab from Amazon orange, inside this
 repo's own 0.05 same-colour bar (D88). And the hues moved: the new ink sits at hue 81.4, so mobilizon's olive
 (105) was 24 degrees from it — one channel, not two — and discord's orange (35) was the accent's hue. Discord
-takes its own brand's blue (262), 134 degrees from the accent and 57 from the calendar. `check:contrast` prints
-every gap and fails one under 40 degrees (round 3b).
+takes its own brand's blue (262), 134 degrees from the accent and 57 from the calendar. Round 20 retired
+meetup and discord from the page palette (the paths go to ink + wordmark); the two that stay — calendar 205 and
+mobilizon 145 — are the logo's Byrne primaries, and `check:contrast` still prints every gap and still fails one
+under 40 degrees (round 3b).
 
 **Never** use a Tailwind palette colour (`text-gray-600`, `bg-blue-100`, `text-red-600`) where a role
 exists; use the role, and never write a hex — `check:contrast` fails any paint literal in `src/` outside
@@ -87,9 +93,11 @@ exists; use the role, and never write a hex — `check:contrast` fails any paint
 carried by the notice's keyline and word (D102). **Never** put `accent` on a `tint` — the pair reads (4.89),
 which is exactly why it is a grammar rule rather than a legibility one: tints carry ink, the accent carries
 paper (D102). **Never** put `accent` on `ink` (2.97): an invisible ring, and the band takes `accent-on-ink`
-instead (D116). The round-4 rule that a keylined control may never sit on a `panel` is **retired** — `rule`
-against the new panel measures 3.85, above the 3.0 boundary bar (D316). **Never** let a coloured fill express
-a state (every shipped state fill measures 1.05–1.18 = flat).
+instead (D116). The round-4 rule that a keylined control may never sit on a `panel` is moot twice over — D316 re-solved
+`rule` to clear 3.0 on every ground it is drawn on, and round 20 retired `panel` itself: the grounds a ring is
+drawn on are paper, tint and the band. **Never** let a coloured fill express a state (every shipped fill is
+flat — the hover tint measures 1.18 against paper @measured 2026-12-15 by `design/grill/palette-remap.mjs`,
+under the 1.35 layer bar).
 
 Bars, non-negotiable: **4.5** text (3.0 for text at/below the `display-2` step), **3.0** for a boundary
 or graphic, **1.35** for "this is a separate layer", **24px** minimum target, **44px** for every pressable
@@ -279,10 +287,9 @@ thing to enforce. **Never** use `rounded-lg`/`rounded-md` (Tailwind's ramp) on a
 
 | Token | Value | Use |
 |---|---|---|
-| `inset-shadow-rule` | `inset 0 0 0 1px` `rule` | every boundary, on paper, on a panel, on a tint and on the band |
+| `inset-shadow-rule` | `inset 0 0 0 1px` `rule` | every boundary, on paper, on a tint and on the band |
 | `inset-shadow-rule-b` | `inset 0 -1px 0 0` `rule` | the ONE bottom-edge hairline: the header's separation from the page (round 19, **S229**/**D664**, superseding S027/D295's four-sided ring — a ring at the page's top edge draws a closed box where the page asks for a boundary, and the top edge is already the window's) and a column's opening rule under a micro-caps group name (round 9 §6, "/chat: group names micro caps with a rule"). A ring where a line is asked for draws a box; every other boundary stays the full ring |
 | `inset-shadow-accent` | `inset 0 0 0 1px` `accent` | the caution variant of a notice, and the only edge that is legal on a tint |
-| `inset-shadow-path-*` | 1px of the path hue | chip and tag keylines |
 | `shadow-e1` | `0 1px 2px rgba(23,19,12,.165)` | something that floats: a menu |
 | `shadow-e2` | `0 2px 5px -1px …,.22 + 0 12px 28px -6px …,.30` | something that floats over content |
 
@@ -314,25 +321,26 @@ instrument that still reports it.
 **A keyline is a PAIR, and D316 re-solved `rule` for every ground, not just two.** The old `rule` measured
 **3.01** on `paper`, **4.00** on the `ink` band, **2.88** on `panel` and **2.74** on `tint` @measured 2026-11-03
 by check:ground and check:render — which is why round 4 banned a keylined control on a panel. The adopted rule
-(`oklch(60% .04 86.6)`, `#8b7f65`) clears **3.66** paper, **3.85** panel, **3.10** tint, **4.69** ink
-@measured 2026-11-14 by `npm run check:contrast`, so the ban is retired and a ring may sit on any ground the
-palette has.
+(`oklch(60% .04 86.6)`, `#8b7f65`) clears **3.66** paper, **3.10** tint, **4.69** ink @measured 2026-12-15 by
+`npm run check:contrast` (the 3.85 panel figure left with the ground — round 20 retired `panel`), so the ban is
+retired twice over and a ring may sit on any ground the palette has.
 
 A ring is drawn ON A BOUNDARY, so it has two neighbours: the fill inside it (its own background, or
 whatever shows through an unfilled box) and the ground it stands on. The operator's ruling
 (D149-3c, 2026-11-03) is **a keyline may not straddle two grounds, and the fix is the placement, not
 the number**. What that means when choosing a token:
 
-- a `rule`-ringed box may now sit on `paper`, `panel`, `tint` or inside the band — the boundary role clears
-  3.0 on all four (D316). It still may not *straddle* two different grounds: a ring has two neighbours and
+- a `rule`-ringed box may now sit on `paper`, `tint` or inside the band — the boundary role clears
+  3.0 on all three (D316; the panel ground left with round 20). It still may not *straddle* two different grounds: a ring has two neighbours and
   the weaker side is what the reader sees (D149-3c);
 - a control that paints its own fill is ringed only where that fill **equals the ground it stands on**.
   `bg-paper inset-shadow-rule` is the shipped secondary for exactly that reason;
 - a box on a tint that needs a caution edge takes `inset-shadow-accent`: **5.77** on paper and **4.89** on a
   tint @measured 2026-11-14 by `npm run check:contrast`, both over the 4.5 text bar — and the state has to
   actually be a caution, because using the accent to rescue a missing ring would be colour as decoration;
-- `panel` is 1.05 against `paper` (a tint, not a layer: the layer bar is 1.35), so a tint was never doing the
-  separation a ring does. Taking the ring off a tinted box costs no readable edge.
+- `tint` is 1.18 against `paper` (a tint, not a layer: the layer bar is 1.35 @measured 2026-12-15 by
+  `design/grill/palette-remap.mjs`), so a tint is never doing the separation a ring does. Taking the ring off a
+  tinted box costs no readable edge. (`panel` was the same shape — 1.05 — and left with round 20.)
 
 `check:render` measures both sides of every inset ring on every route the build emits and fails a straddle or a
 ring under the bar (`design/emitted-routes.mjs` derives the set, so a new page is measured without being added to a
@@ -404,7 +412,7 @@ owns one primary.
 | primary | `ink` fill, `band-text` label, 48px | 16.43, hover 7.83 |
 | secondary | `paper` fill, `inset-shadow-rule`, `ink` label, **48px** (D139 — same height as primary; the difference is the fill), hover fill `tint`, and **on `paper` only** — a ringed control inside a tinted card straddles two grounds (D149-3c) | 17.15 label, 3.66 ring, 14.53 hover |
 | quiet | `accent` label, 32px standalone; **no keyline inside a notice** | 5.77 |
-| chip | **reserved, not shipped** — nothing on any page is a chip. What the join paths carry their hue in is the **word** (`text-path-calendar` on the two "Add to a calendar" anchors, `text-path-meetup-on-ink` and `text-path-discord-on-ink` on the band); the one surface ever called a chip — the nav's date chip, D311 (2026-11-14), reshaped by round-10 D1 (2026-12-09) into a 20px pill — was removed on 2026-12-14 by operator ruling, and it never carried this construction's ground, keyline or 24px box: the string era was hidden text with a date in it that an assistive tech read as the label, the pill era an accent-filled circle. The `ink-2` label on `path-*-tint` with an `inset-shadow-path-*` ring at 24px stays **defined and reserved** (MS36, D444): `node scripts/check-token-usage.mjs` reports the four tints and the four path keylines as `reserved`, with 0 class writes for any of them @measured 2026-11-18 by `node scripts/check-token-usage.mjs`, and `git log --all -S 'inset-shadow-path-'` returns only the token block and the round that wrote it, so the ring has never shipped. It stays in the token file because the machinery it needs is derived, not chosen: the track is a hue at 93% lightness flat against paper on purpose (1.12–1.15 vs paper, under the 1.35 layer bar, so a track is never the only cue), and the keyline is an inset shadow because a border adds 2px and silently breaks the control-height arithmetic (D98). A chip inside a tinted card would also straddle two grounds (D149-3c) — the placement is priced in its own round, never assumed. | 5.95–6.09 label, 3.18–3.25 edge (token pairs the palette solved; no page paints them yet) |
+| chip | **retired with the join-path hues** (round 20, work-order item 5, operator ruling 2026-12-15). The construction — an `ink-2` label on a `path-*-tint` track with an `inset-shadow-path-*` keyline at 24px (MS36, D444) — never shipped: `git log --all -S 'inset-shadow-path-'` returns only the token block and the round that wrote it. The four tints, the four keylines and their reservations left @theme and the allowlist with the hues the critic read as a chart legend, and the chip is no longer a reserved construction — a join path is an ink word: "Add to a calendar" (SignUpLinks.astro), the band's exit links, the card's paths row. The one surface ever called a chip — the nav's date chip, D311 (2026-11-14), reshaped by round-10 D1 (2026-12-09) into a 20px pill — was removed on 2026-12-14 by operator ruling, and it never carried this construction's ground, keyline or 24px box: the string era was hidden text with a date in it that an assistive tech read as the label, the pill era an accent-filled circle. | — |
 
 Every number in that table is a token pair, @measured 2026-11-14 by `node design/grill/palette-remap.mjs` — the
 same table `npm run check:contrast` prints, and the same one the gate fails on.
@@ -417,15 +425,17 @@ second colour.
 
 ## Notices, status words, freshness
 
-- A notice = **word + keyline** on the page's own ground: edge `inset-shadow-rule` (3.66 paper / 3.85 panel /
-  3.10 tint / 4.69 band @measured 2026-11-14 by `node design/grill/palette-remap.mjs`), word `ink`, body
+- A notice = **word + keyline** on the page's own ground: edge `inset-shadow-rule` (3.66 paper /
+  3.10 tint / 4.69 band @measured 2026-12-15 by `node design/grill/palette-remap.mjs`), word `ink`, body
   `ink-2`, meta `ink-3`, padding 12/16. One-line notice **48px**, two-line body **64px**. Caution variant:
   `accent` keyline and word (5.77 on paper, 4.89 on a tint); on the band, `accent-on-ink` (5.69). No fill.
   **A notice may sit on any ground whose ring does not straddle two grounds** (D149-3c). Round 4 banned a
-  keylined notice on `panel` because `rule` measured 2.88 there; D316 re-solved `rule` to clear 3.0 on paper,
-  panel, tint and band, so that ban is **retired** and the straddle is what the gate checks. `WhyJoinUs.astro`'s
-  empty-thread list is the case the caution grammar exists for: the whole section is a tint, there is no paper
-  to move it onto, and an empty list is a fact about the page's wiring rather than about the club.
+  keylined notice on `panel` because `rule` measured 2.88 there; the ban died twice — D316 re-solved `rule`
+  over every ground, and round 20 retired `panel` itself — and the straddle is what the gate checks.
+  `WhyJoinUs.astro`'s empty-thread list is where the caution grammar lives: an empty list is a fact about the
+  page's wiring rather than about the club, and the notice keeps its accent edge for that reason — round 20
+  deleted the section's fill, so it sits on paper now, where a rule ring would pass (3.66) and the accent word
+  reads 5.77 over the 4.5 bar.
   `check:render` measures every `role="status"` / `role="alert"` block in the built page and fails on a
   fill, on an inset other than 1px, on a keyline under the 3.0 graphic bar (the token pair is 3.66 on paper;
   the harness reads painted bytes, never the authored triple — D101/D116), on text under the 4.5 bar, or on a
@@ -542,8 +552,9 @@ it freshness.
   - It must contain **pressable paths**. `check:render` fails a band with no link in it (D115); the band
     that used to sit here was a sentence with a pulsing glyph and zero links.
   - **No fill buttons on the band.** The primary control is an `ink` fill, and ink on ink is invisible,
-    so band paths are links named by hue instead: `text-path-meetup-on-ink` (5.15) and
-    `text-path-discord-on-ink` (5.41), the variants the token block solved for this ground (D316).
+    so band paths are links named by word in the band's own `band-text` (16.43): MS47/S125 stopped the band
+    painting platform hues at all — a colour one exit has and another does not is a rank — and round 20's
+    palette ruling retired the path hues from the page palette, so the band's exits are words and hairlines.
   - **The focus ring on the band is `outline-band-text`.** `accent` on ink measures 2.97 and is banned, and a
     headless screenshot cannot focus anything, so `check:render` cannot see a focus ring at all —
     `ratify-check` greps `Footer.astro` for the rings and fails if an `outline-accent` one comes back.
@@ -1144,8 +1155,9 @@ stock crowd shot with a scrim and `#f59e0b` type over it.
 - **The ramp is the site's**, read out of the block, never typed into the script: kicker `text-label`
   uppercase, club name `text-display-4` (the one display step per screen, on the locator — D112), lede
   `text-heading` in PT Serif 400, focus line `text-micro` uppercase, paths row `text-lede`.
-- **The paths row is the footer's grammar** (D115, D106): word plus hue, in `path-meetup-on-ink` /
-  `path-discord-on-ink`, the domain in `accent-on-ink`, hairline `rule` between. No fill buttons on a band —
+- **The paths row is the footer's grammar** (D115): word plus hairline, the platforms in the band's own
+  `band-text` (MS47/S125; round 20's palette ruling — the paths go to ink + wordmark — brought the card in line
+  with it), the domain the one hue word at `accent-on-ink`, hairline `rule` between. No fill buttons on a band —
   `ink` on `ink` is invisible.
 - **The logo is the operator's sphere diagram** (geometry from the ratified round-4 specimen, corrected on
   the operator's rulings of 2026-11-02 — see *Graphics* below). The two curves arriving at the meeting point
@@ -1433,8 +1445,8 @@ and the screen can disagree.
   `inset-shadow-accent` and **no fill**: a `rule` ring over a `tint` fill puts the ring on two grounds at once
   (D149-3c, record 0024 measured 2.74 inside / 3.01 outside on the pre-D316 palette; `rule` now reads 3.10 on
   tint and 3.66 on paper, so the straddle is the only half of that rule left standing). The accent reads 5.77 on
-  paper and 6.07 on panel @measured 2026-11-14 by `npm run check:contrast`, and with no fill the ring has one
-  ground on both sides.
+  paper @measured 2026-12-15 by `npm run check:contrast` (the 6.07-on-panel figure left with the ground — round
+  20 retired `panel`), and with no fill the ring has one ground on both sides.
   No browser gate can see this state on the shipped page, so it has to be right by construction; the review-build
   recipe (`src/content.local/` + `check:render:dist`) is in record 0024.
 - **No image filename contains a date, and an asset shared by more than one event is named by media UID and
