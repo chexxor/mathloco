@@ -31,6 +31,17 @@ const FILL_MIN = 0.5; // the brief's coverage bar
 const SIDE_MAX = 0.4; // the brief's side-empty bar
 const SIDE_RUN = 3; // consecutive same-side bands over the bar
 
+// Ruled band exemptions, each naming its authority — the repo's EXEMPT idiom (check-measure-scope's
+// handle tables). S235 (operator letter 2026-12-15, overriding the round-13 brief's bar for this band):
+// the 50% painted bar yields to S234/D669's paper-band ruling where the operator deleted a section's
+// panel fill and the heading carries the section. Keyed `route:section-handle`; a band whose dominant
+// section is exempt is skipped by the band-under-fill rule. The side-empty rule still judges it, and the
+// entry names the ruling that un-parks it — a band that moves to a non-exempt section reddens again.
+
+const EXEMPT_BANDS = {
+  '/:what-we-take-up': 'S235 — the WhyJoinUs band: S234/D669 deleted the panel fill, the heading carries the section; the round-13 50% bar yields to S234 here (operator letter 2026-12-15)',
+};
+
 /**
  * Pure verdict over `[{route, bands, overflow, errors, ...}]` (one measurement report per route),
  * so the selftest needs no disk and no browser (D118's rule, the check:axis pattern).
@@ -49,9 +60,10 @@ export const fillFindings = (reports) => {
     if (r.overflow && r.overflow.scrollW > r.overflow.vw + 1) {
       fails.push({ rule: 'overflow', route: r.route, detail: `document scrollWidth ${r.overflow.scrollW} > viewport ${r.overflow.vw} at the measured width — the fill question is moot while the page runs sideways` });
     }
-    // the brief's rule 1: every band >= 50% ink, judged on the painted union (header above)
+    // the brief's rule 1: every band >= 50% ink, judged on the painted union (header above).
+    // A band whose dominant section carries a ruled exemption (EXEMPT_BANDS, S235) is skipped here.
     for (const b of r.bands) {
-      if (b.painted < FILL_MIN) {
+      if (b.painted < FILL_MIN && !EXEMPT_BANDS[`${r.route}:${b.section}`]) {
         fails.push({ rule: 'band-under-fill', route: r.route, detail: `band @${b.y}: painted ink ${Math.round(b.painted * 100)}% of the box (text+image ${Math.round(b.cov * 100)}%), bar ${FILL_MIN * 100}% — widen what this band carries or what it composes` });
       }
     }
@@ -88,7 +100,7 @@ const measureRoute = (route) => {
   return parseReport(out);
 };
 
-const band = (y, cov, painted, side, sidePct, pSide, pSidePct) => ({ y, h: BAND, cov, painted, side, sidePct, pSide, pSidePct });
+const band = (y, cov, painted, side, sidePct, pSide, pSidePct, section = null) => ({ y, h: BAND, cov, painted, side, sidePct, pSide, pSidePct, section });
 
 const runSelftest = () => {
   const cases = [
@@ -142,6 +154,15 @@ const runSelftest = () => {
       { route: '/', bands: [band(0, 0.6, 0.7, 'right', 0.4, 'right', 0.3), band(600, 0.8, 0.9, 'left', 0.2, 'left', 0.1)] },
       { route: '/past', bands: [band(0, 0.7, 0.7, 'right', 0.3, 'right', 0.3)] },
     ], want: [] },
+    { name: 'S235: the ruled band is skipped — the exempt section paints 40% but the ruling carries it', rep: [
+      { route: '/', bands: [band(1200, 0.4, 0.4, 'right', 0.5, 'right', 0.3, 'what-we-take-up')] },
+    ], want: [] },
+    { name: 'the bar still holds where no ruling exempts: a 40% band in a non-exempt section is red', rep: [
+      { route: '/', bands: [band(1200, 0.4, 0.4, 'right', 0.5, 'right', 0.3, 'some-other-section')] },
+    ], want: ['band-under-fill'] },
+    { name: 'the exemption is route-scoped: the same section handle on another route is red', rep: [
+      { route: '/dates', bands: [band(1200, 0.4, 0.4, 'right', 0.5, 'right', 0.3, 'what-we-take-up')] },
+    ], want: ['band-under-fill'] },
   ];
   let bad = 0;
   for (const c of cases) {

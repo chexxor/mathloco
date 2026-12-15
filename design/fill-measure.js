@@ -132,6 +132,25 @@
         if (!m.length) return { left: cw, right: cw };
         return { left: m[0][0] - x0, right: x1 - m[m.length - 1][1] };
       };
+      // Ruled-surface identity for N2's band exemptions (S235): the handle of the section landmark each
+      // band sits mostly in, by document-relative vertical overlap. A section's handle is its `id`, or the
+      // id its `aria-labelledby` names (D331 names a section by its heading reference), so the exemption
+      // keys to a stable handle rather than to a y position that a content shift would move.
+      const sectionHandles = [...document.querySelectorAll('section[id], section[aria-labelledby]')]
+        .filter((el) => visible(el))
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          const handle = el.id || el.getAttribute('aria-labelledby');
+          return { handle, top: r.top + scrollY, bottom: r.bottom + scrollY };
+        });
+      const dominantSection = (y0, y1) => {
+        let best = null, bestOv = 0;
+        for (const s of sectionHandles) {
+          const ov = Math.min(y1, s.bottom) - Math.max(y0, s.top);
+          if (ov > bestOv) { bestOv = ov; best = s.handle; }
+        }
+        return best;
+      };
       const nb = Math.max(1, Math.ceil(out.docH / BAND));
       for (let i = 0; i < nb; i++) {
         const y0 = i * BAND, y1 = Math.min(y0 + BAND, out.docH);
@@ -145,6 +164,7 @@
           sidePct: R(Math.max(tg.left, tg.right) / cw),
           pSide: pg.left >= pg.right ? 'left' : 'right',
           pSidePct: R(Math.max(pg.left, pg.right) / cw),
+          section: dominantSection(y0, y1),
         });
       }
 
