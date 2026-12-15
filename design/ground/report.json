@@ -1,6 +1,6 @@
 {
- "measuredAt": "2026-12-14T23:01:51.759Z",
- "siteFp": "a8aa91956f",
+ "measuredAt": "2026-12-15T09:07:30.816Z",
+ "siteFp": "7441211828",
  "widths": [
   1240,
   390,
@@ -23,10 +23,10 @@
     246,
     236
    ],
-   "groundExact": 3537257,
-   "groundPct": 85.36,
-   "span": 14,
-   "sd": 2.15,
+   "groundExact": 4107764,
+   "groundPct": 85.19,
+   "span": 8,
+   "sd": 0.18,
    "flat": {
     "x": 224,
     "y": 0,
@@ -41,15 +41,7 @@
       246,
       236
      ],
-     "pct": 72.4
-    },
-    {
-     "rgb": [
-      255,
-      252,
-      243
-     ],
-     "pct": 12.8
+     "pct": 85.1
     },
     {
      "rgb": [
@@ -57,7 +49,7 @@
       19,
       12
      ],
-     "pct": 12.4
+     "pct": 12.5
     },
     {
      "rgb": [
@@ -66,15 +58,23 @@
       208
      ],
      "pct": 0.2
+    },
+    {
+     "rgb": [
+      92,
+      85,
+      70
+     ],
+     "pct": 0.2
     }
    ],
-   "distinct": 1941,
+   "distinct": 1589,
    "hairlines": 8,
    "runs": 8,
    "notKeyline": [],
    "hairlineMin": 3.66,
    "hairlineMedian": 3.66,
-   "hairlineMax": 3.85,
+   "hairlineMax": 3.66,
    "weakest": {
     "y": 79,
     "x": 38,
@@ -117,7 +117,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 672,
+     "y": 667,
      "x": 402,
      "len": 55,
      "core": [
@@ -134,7 +134,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 2249,
+     "y": 2208,
      "x": 41,
      "len": 188,
      "core": [
@@ -142,16 +142,16 @@
       127,
       101
      ],
-     "aboveSpan": 12,
-     "belowSpan": 12,
+     "aboveSpan": 14,
+     "belowSpan": 14,
      "rule": true,
-     "own": 3.85,
-     "other": 3.85,
-     "ownGround": "panel",
-     "otherGround": "panel"
+     "own": 3.66,
+     "other": 3.66,
+     "ownGround": "paper",
+     "otherGround": "paper"
     },
     {
-     "y": 2296,
+     "y": 2255,
      "x": 41,
      "len": 188,
      "core": [
@@ -159,16 +159,16 @@
       127,
       101
      ],
-     "aboveSpan": 12,
-     "belowSpan": 12,
+     "aboveSpan": 14,
+     "belowSpan": 14,
      "rule": true,
-     "own": 3.85,
-     "other": 3.85,
-     "ownGround": "panel",
-     "otherGround": "panel"
+     "own": 3.66,
+     "other": 3.66,
+     "ownGround": "paper",
+     "otherGround": "paper"
     },
     {
-     "y": 3428,
+     "y": 3383,
      "x": 41,
      "len": 156,
      "core": [
@@ -185,7 +185,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3428,
+     "y": 3383,
      "x": 215,
      "len": 137,
      "core": [
@@ -202,7 +202,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3475,
+     "y": 3430,
      "x": 41,
      "len": 156,
      "core": [
@@ -219,7 +219,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3475,
+     "y": 3430,
      "x": 215,
      "len": 137,
      "core": [
@@ -240,7 +240,7 @@
     3.66,
     3.66,
     3.66,
-    3.85
+    3.66
    ],
    "bytesMinusCss": 0
   },
@@ -252,12 +252,12 @@
     246,
     236
    ],
-   "groundExact": 912910,
-   "groundPct": 72.82,
-   "span": 14,
-   "sd": 2.58,
+   "groundExact": 1187271,
+   "groundPct": 72.7,
+   "span": 8,
+   "sd": 0.34,
    "flat": {
-    "x": 288,
+    "x": 304,
     "y": 0,
     "size": 64,
     "span": 0,
@@ -270,7 +270,7 @@
       246,
       236
      ],
-     "pct": 55.2
+     "pct": 72.3
     },
     {
      "rgb": [
@@ -282,30 +282,30 @@
     },
     {
      "rgb": [
-      255,
-      252,
-      243
-     ],
-     "pct": 17.1
-    },
-    {
-     "rgb": [
       0,
       0,
       0
      ],
      "pct": 3.1
+    },
+    {
+     "rgb": [
+      240,
+      226,
+      208
+     ],
+     "pct": 0.6
     }
    ],
-   "distinct": 1910,
+   "distinct": 1557,
    "hairlines": 8,
    "runs": 8,
    "notKeyline": [],
    "hairlineMin": 3.66,
    "hairlineMedian": 3.66,
-   "hairlineMax": 3.85,
+   "hairlineMax": 3.66,
    "weakest": {
-    "y": 71,
+    "y": 75,
     "x": 16,
     "len": 346,
     "core": [
@@ -329,7 +329,7 @@
    },
    "pairs": [
     {
-     "y": 71,
+     "y": 75,
      "x": 16,
      "len": 346,
      "core": [
@@ -346,7 +346,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 798,
+     "y": 795,
      "x": 36,
      "len": 55,
      "core": [
@@ -363,7 +363,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 2450,
+     "y": 2433,
      "x": 19,
      "len": 188,
      "core": [
@@ -371,16 +371,16 @@
       127,
       101
      ],
-     "aboveSpan": 12,
-     "belowSpan": 12,
+     "aboveSpan": 14,
+     "belowSpan": 14,
      "rule": true,
-     "own": 3.85,
-     "other": 3.85,
-     "ownGround": "panel",
-     "otherGround": "panel"
+     "own": 3.66,
+     "other": 3.66,
+     "ownGround": "paper",
+     "otherGround": "paper"
     },
     {
-     "y": 2497,
+     "y": 2480,
      "x": 19,
      "len": 188,
      "core": [
@@ -388,16 +388,16 @@
       127,
       101
      ],
-     "aboveSpan": 12,
-     "belowSpan": 12,
+     "aboveSpan": 14,
+     "belowSpan": 14,
      "rule": true,
-     "own": 3.85,
-     "other": 3.85,
-     "ownGround": "panel",
-     "otherGround": "panel"
+     "own": 3.66,
+     "other": 3.66,
+     "ownGround": "paper",
+     "otherGround": "paper"
     },
     {
-     "y": 3606,
+     "y": 3583,
      "x": 19,
      "len": 156,
      "core": [
@@ -414,7 +414,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3606,
+     "y": 3583,
      "x": 193,
      "len": 137,
      "core": [
@@ -431,7 +431,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3653,
+     "y": 3630,
      "x": 19,
      "len": 156,
      "core": [
@@ -448,7 +448,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3653,
+     "y": 3630,
      "x": 193,
      "len": 137,
      "core": [
@@ -469,7 +469,7 @@
     3.66,
     3.66,
     3.66,
-    3.85
+    3.66
    ],
    "bytesMinusCss": 0
   },
@@ -481,12 +481,12 @@
     246,
     236
    ],
-   "groundExact": 803278,
-   "groundPct": 74.45,
-   "span": 14,
-   "sd": 2.65,
+   "groundExact": 1073632,
+   "groundPct": 74.32,
+   "span": 8,
+   "sd": 0.35,
    "flat": {
-    "x": 192,
+    "x": 0,
     "y": 80,
     "size": 64,
     "span": 0,
@@ -499,15 +499,7 @@
       246,
       236
      ],
-     "pct": 54.9
-    },
-    {
-     "rgb": [
-      255,
-      252,
-      243
-     ],
-     "pct": 19
+     "pct": 73.9
     },
     {
      "rgb": [
@@ -515,7 +507,7 @@
       19,
       12
      ],
-     "pct": 18.4
+     "pct": 18.3
     },
     {
      "rgb": [
@@ -524,17 +516,25 @@
       208
      ],
      "pct": 0.7
+    },
+    {
+     "rgb": [
+      92,
+      85,
+      70
+     ],
+     "pct": 0.6
     }
    ],
-   "distinct": 1905,
+   "distinct": 1553,
    "hairlines": 8,
    "runs": 8,
    "notKeyline": [],
    "hairlineMin": 3.66,
    "hairlineMedian": 3.66,
-   "hairlineMax": 3.85,
+   "hairlineMax": 3.66,
    "weakest": {
-    "y": 71,
+    "y": 75,
     "x": 16,
     "len": 288,
     "core": [
@@ -558,7 +558,7 @@
    },
    "pairs": [
     {
-     "y": 71,
+     "y": 75,
      "x": 16,
      "len": 288,
      "core": [
@@ -575,7 +575,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 794,
+     "y": 791,
      "x": 139,
      "len": 55,
      "core": [
@@ -592,7 +592,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 2536,
+     "y": 2517,
      "x": 19,
      "len": 188,
      "core": [
@@ -600,16 +600,16 @@
       127,
       101
      ],
-     "aboveSpan": 12,
-     "belowSpan": 12,
+     "aboveSpan": 14,
+     "belowSpan": 14,
      "rule": true,
-     "own": 3.85,
-     "other": 3.85,
-     "ownGround": "panel",
-     "otherGround": "panel"
+     "own": 3.66,
+     "other": 3.66,
+     "ownGround": "paper",
+     "otherGround": "paper"
     },
     {
-     "y": 2583,
+     "y": 2564,
      "x": 19,
      "len": 188,
      "core": [
@@ -617,16 +617,16 @@
       127,
       101
      ],
-     "aboveSpan": 12,
-     "belowSpan": 12,
+     "aboveSpan": 14,
+     "belowSpan": 14,
      "rule": true,
-     "own": 3.85,
-     "other": 3.85,
-     "ownGround": "panel",
-     "otherGround": "panel"
+     "own": 3.66,
+     "other": 3.66,
+     "ownGround": "paper",
+     "otherGround": "paper"
     },
     {
-     "y": 3719,
+     "y": 3693,
      "x": 19,
      "len": 156,
      "core": [
@@ -643,7 +643,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3766,
+     "y": 3740,
      "x": 19,
      "len": 156,
      "core": [
@@ -660,7 +660,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3779,
+     "y": 3753,
      "x": 19,
      "len": 136,
      "core": [
@@ -677,7 +677,7 @@
      "otherGround": "paper"
     },
     {
-     "y": 3826,
+     "y": 3800,
      "x": 19,
      "len": 136,
      "core": [
@@ -698,7 +698,7 @@
     3.66,
     3.66,
     3.66,
-    3.85
+    3.66
    ],
    "bytesMinusCss": 0
   }
