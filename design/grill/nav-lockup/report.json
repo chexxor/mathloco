@@ -1,6 +1,6 @@
 {
   "instrument": "design/nav-lockup.mjs",
-  "measuredAt": "2026-12-14T02:33:12.383Z",
+  "measuredAt": "2026-12-15T04:54:29.448Z",
   "os": "Linux native (D131: the OS is named in every measurement)",
   "node": "v24.22.1",
   "browser": "Firefox (design/grill/dist-measure.mjs), faces settled before the row is measured",
@@ -76,7 +76,7 @@
       "gap": 16,
       "rung": "floor",
       "rungFrom": 0,
-      "nameWidth": 129,
+      "nameWidth": 136,
       "mark": {
         "present": true,
         "w": 24,
@@ -111,10 +111,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 266,
+          "needed": 273,
           "available": 276,
-          "slack": 10,
-          "verdict": "fits by 10.0px"
+          "slack": 3,
+          "verdict": "fits by 3.0px"
         },
         {
           "id": "C1",
@@ -122,10 +122,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 234,
+          "needed": 241,
           "available": 276,
-          "slack": 42,
-          "verdict": "fits by 42.0px"
+          "slack": 35,
+          "verdict": "fits by 35.0px"
         },
         {
           "id": "M16",
@@ -133,10 +133,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 258,
+          "needed": 265,
           "available": 276,
-          "slack": 18,
-          "verdict": "fits by 18.0px"
+          "slack": 11,
+          "verdict": "fits by 11.0px"
         },
         {
           "id": "M20",
@@ -144,10 +144,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 262,
+          "needed": 269,
           "available": 276,
-          "slack": 14,
-          "verdict": "fits by 14.0px"
+          "slack": 7,
+          "verdict": "fits by 7.0px"
         },
         {
           "id": "M24",
@@ -155,10 +155,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 266,
+          "needed": 273,
           "available": 276,
-          "slack": 10,
-          "verdict": "fits by 10.0px"
+          "slack": 3,
+          "verdict": "fits by 3.0px"
         },
         {
           "id": "M28",
@@ -166,10 +166,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 270,
+          "needed": 277,
           "available": 276,
-          "slack": 6,
-          "verdict": "fits by 6.0px"
+          "slack": -1,
+          "verdict": "OVERFLOWS by 1.0px"
         },
         {
           "id": "M32",
@@ -177,10 +177,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 274,
+          "needed": 281,
           "available": 276,
-          "slack": 2,
-          "verdict": "fits by 2.0px"
+          "slack": -5,
+          "verdict": "OVERFLOWS by 5.0px"
         },
         {
           "id": "X20",
@@ -228,7 +228,7 @@
       "gap": 16,
       "rung": "floor",
       "rungFrom": 0,
-      "nameWidth": 129,
+      "nameWidth": 136,
       "mark": {
         "present": true,
         "w": 24,
@@ -263,10 +263,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 266,
+          "needed": 273,
           "available": 346,
-          "slack": 80,
-          "verdict": "fits by 80.0px"
+          "slack": 73,
+          "verdict": "fits by 73.0px"
         },
         {
           "id": "C1",
@@ -274,10 +274,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 234,
+          "needed": 241,
           "available": 346,
-          "slack": 112,
-          "verdict": "fits by 112.0px"
+          "slack": 105,
+          "verdict": "fits by 105.0px"
         },
         {
           "id": "M16",
@@ -285,10 +285,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 258,
+          "needed": 265,
           "available": 346,
-          "slack": 88,
-          "verdict": "fits by 88.0px"
+          "slack": 81,
+          "verdict": "fits by 81.0px"
         },
         {
           "id": "M20",
@@ -296,10 +296,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 262,
+          "needed": 269,
           "available": 346,
-          "slack": 84,
-          "verdict": "fits by 84.0px"
+          "slack": 77,
+          "verdict": "fits by 77.0px"
         },
         {
           "id": "M24",
@@ -307,10 +307,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 266,
+          "needed": 273,
           "available": 346,
-          "slack": 80,
-          "verdict": "fits by 80.0px"
+          "slack": 73,
+          "verdict": "fits by 73.0px"
         },
         {
           "id": "M28",
@@ -318,10 +318,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 270,
+          "needed": 277,
           "available": 346,
-          "slack": 76,
-          "verdict": "fits by 76.0px"
+          "slack": 69,
+          "verdict": "fits by 69.0px"
         },
         {
           "id": "M32",
@@ -329,10 +329,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 274,
+          "needed": 281,
           "available": 346,
-          "slack": 72,
-          "verdict": "fits by 72.0px"
+          "slack": 65,
+          "verdict": "fits by 65.0px"
         },
         {
           "id": "X20",
@@ -380,7 +380,7 @@
       "gap": 16,
       "rung": "scale",
       "rungFrom": 420,
-      "nameWidth": 148,
+      "nameWidth": 157,
       "mark": {
         "present": true,
         "w": 24,
@@ -415,10 +415,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": null,
-          "needed": 303,
+          "needed": 360,
           "available": 376,
-          "slack": 73,
-          "verdict": "fits by 73.0px"
+          "slack": 16,
+          "verdict": "fits by 16.0px"
         },
         {
           "id": "C1",
@@ -426,10 +426,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 271,
+          "needed": 328,
           "available": 376,
-          "slack": 105,
-          "verdict": "fits by 105.0px"
+          "slack": 48,
+          "verdict": "fits by 48.0px"
         },
         {
           "id": "M16",
@@ -437,10 +437,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 295,
+          "needed": 352,
           "available": 376,
-          "slack": 81,
-          "verdict": "fits by 81.0px"
+          "slack": 24,
+          "verdict": "fits by 24.0px"
         },
         {
           "id": "M20",
@@ -448,10 +448,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 299,
+          "needed": 356,
           "available": 376,
-          "slack": 77,
-          "verdict": "fits by 77.0px"
+          "slack": 20,
+          "verdict": "fits by 20.0px"
         },
         {
           "id": "M24",
@@ -459,10 +459,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 303,
+          "needed": 360,
           "available": 376,
-          "slack": 73,
-          "verdict": "fits by 73.0px"
+          "slack": 16,
+          "verdict": "fits by 16.0px"
         },
         {
           "id": "M28",
@@ -470,10 +470,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 307,
+          "needed": 364,
           "available": 376,
-          "slack": 69,
-          "verdict": "fits by 69.0px"
+          "slack": 12,
+          "verdict": "fits by 12.0px"
         },
         {
           "id": "M32",
@@ -481,10 +481,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 311,
+          "needed": 368,
           "available": 376,
-          "slack": 65,
-          "verdict": "fits by 65.0px"
+          "slack": 8,
+          "verdict": "fits by 8.0px"
         },
         {
           "id": "X20",
@@ -532,7 +532,7 @@
       "gap": 16,
       "rung": "wide",
       "rungFrom": 640,
-      "nameWidth": 175,
+      "nameWidth": 186,
       "mark": {
         "present": true,
         "w": 28,
@@ -567,10 +567,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": null,
-          "needed": 352,
+          "needed": 411,
           "available": 580,
-          "slack": 228,
-          "verdict": "fits by 228.0px"
+          "slack": 169,
+          "verdict": "fits by 169.0px"
         },
         {
           "id": "C1",
@@ -578,10 +578,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 316,
+          "needed": 375,
           "available": 580,
-          "slack": 264,
-          "verdict": "fits by 264.0px"
+          "slack": 205,
+          "verdict": "fits by 205.0px"
         },
         {
           "id": "M16",
@@ -589,10 +589,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 340,
+          "needed": 399,
           "available": 580,
-          "slack": 240,
-          "verdict": "fits by 240.0px"
+          "slack": 181,
+          "verdict": "fits by 181.0px"
         },
         {
           "id": "M20",
@@ -600,10 +600,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 344,
+          "needed": 403,
           "available": 580,
-          "slack": 236,
-          "verdict": "fits by 236.0px"
+          "slack": 177,
+          "verdict": "fits by 177.0px"
         },
         {
           "id": "M24",
@@ -611,10 +611,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 348,
+          "needed": 407,
           "available": 580,
-          "slack": 232,
-          "verdict": "fits by 232.0px"
+          "slack": 173,
+          "verdict": "fits by 173.0px"
         },
         {
           "id": "M28",
@@ -622,10 +622,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 352,
+          "needed": 411,
           "available": 580,
-          "slack": 228,
-          "verdict": "fits by 228.0px"
+          "slack": 169,
+          "verdict": "fits by 169.0px"
         },
         {
           "id": "M32",
@@ -633,10 +633,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 356,
+          "needed": 415,
           "available": 580,
-          "slack": 224,
-          "verdict": "fits by 224.0px"
+          "slack": 165,
+          "verdict": "fits by 165.0px"
         },
         {
           "id": "X20",
@@ -684,7 +684,7 @@
       "gap": 16,
       "rung": "wide",
       "rungFrom": 640,
-      "nameWidth": 175,
+      "nameWidth": 186,
       "mark": {
         "present": true,
         "w": 28,
@@ -719,10 +719,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": null,
-          "needed": 352,
+          "needed": 411,
           "available": 1164,
-          "slack": 812,
-          "verdict": "fits by 812.0px"
+          "slack": 753,
+          "verdict": "fits by 753.0px"
         },
         {
           "id": "C1",
@@ -730,10 +730,10 @@
           "mark": 0,
           "thinnestPx": null,
           "thickestPx": null,
-          "needed": 316,
+          "needed": 375,
           "available": 1164,
-          "slack": 848,
-          "verdict": "fits by 848.0px"
+          "slack": 789,
+          "verdict": "fits by 789.0px"
         },
         {
           "id": "M16",
@@ -741,10 +741,10 @@
           "mark": 16,
           "thinnestPx": 0.668,
           "thickestPx": 0.72,
-          "needed": 340,
+          "needed": 399,
           "available": 1164,
-          "slack": 824,
-          "verdict": "fits by 824.0px"
+          "slack": 765,
+          "verdict": "fits by 765.0px"
         },
         {
           "id": "M20",
@@ -752,10 +752,10 @@
           "mark": 20,
           "thinnestPx": 0.835,
           "thickestPx": 0.899,
-          "needed": 344,
+          "needed": 403,
           "available": 1164,
-          "slack": 820,
-          "verdict": "fits by 820.0px"
+          "slack": 761,
+          "verdict": "fits by 761.0px"
         },
         {
           "id": "M24",
@@ -763,10 +763,10 @@
           "mark": 24,
           "thinnestPx": 1.002,
           "thickestPx": 1.079,
-          "needed": 348,
+          "needed": 407,
           "available": 1164,
-          "slack": 816,
-          "verdict": "fits by 816.0px"
+          "slack": 757,
+          "verdict": "fits by 757.0px"
         },
         {
           "id": "M28",
@@ -774,10 +774,10 @@
           "mark": 28,
           "thinnestPx": 1.169,
           "thickestPx": 1.259,
-          "needed": 352,
+          "needed": 411,
           "available": 1164,
-          "slack": 812,
-          "verdict": "fits by 812.0px"
+          "slack": 753,
+          "verdict": "fits by 753.0px"
         },
         {
           "id": "M32",
@@ -785,10 +785,10 @@
           "mark": 32,
           "thinnestPx": 1.336,
           "thickestPx": 1.439,
-          "needed": 356,
+          "needed": 415,
           "available": 1164,
-          "slack": 808,
-          "verdict": "fits by 808.0px"
+          "slack": 749,
+          "verdict": "fits by 749.0px"
         },
         {
           "id": "X20",

@@ -243,7 +243,7 @@ const cases = [
   //   browser paints, and a case that passes for a reason other than the rule it names is not a detector (D555).
   ['nav label takes no rung at all', (h) => h.replace(' nav-scale:text-nav-label nav-wide:text-nav-label-wide', ''), /nav link .* renders 13\.3px at 1240px, want 19\.2px/],
   ['nav label stops at the first rung', (h) => h.replace(' nav-wide:text-nav-label-wide', ''), /nav link .* renders 16px at 1240px, want 19\.2px/],
-  ['nav wordmark left on the body rung', (h) => h.replace(' nav-scale:text-nav-wordmark nav-wide:text-nav-wordmark-wide', ''), /nav wordmark renders 17\.6px at 1240px, want 25\.3px/],
+  ['nav wordmark left on the body rung', (h) => h.replace(' nav-scale:text-nav-wordmark', '').replace(' nav-wide:text-nav-wordmark-wide', ''), /nav wordmark renders 17\.6px at 1240px, want 25\.3px/],
   ['nav wordmark stops at the first rung', (h) => h.replace(' nav-wide:text-nav-wordmark-wide', ''), /nav wordmark renders 21\.1px at 1240px, want 25\.3px/],
   // 5h. the mark's second box (MS72): the wide rung is declared in src/lib/logo.mjs as NAV_MARK_WIDE.size = 28,
   //   so a mark that stays 24px at 1240 is the row's width priced against a figure the page is not painting.

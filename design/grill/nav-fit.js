@@ -61,6 +61,16 @@
     if (!row || !mark) { send({ error: 'the nav has no flex row or no mark link' }); return; }
 
     const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    // Round 20 (work-order item 10): the wordmark anchor carries `nav-scale:me-12` — 48px of protected
+    // space on its trailing edge from the nav-scale step up — and scrollWidth excludes margin, so a probe
+    // that sums scrollWidths prices a row the visitor does not get (D481 §c's class). The anchor's
+    // horizontal margins join `needed` once, here; links keep their bare scrollWidth because the first
+    // link's `margin-inline-start: auto` (>=800) resolves to the row's own free space, and counting that
+    // used value would price the container as needing itself.
+    const markMargins = (() => {
+      const cs = getComputedStyle(mark);
+      return (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0);
+    })();
     // The shipped labels are kept as node references, not as a markup string: re-parsing HTML into the
     // artifact being measured is the class of thing check:sanitize exists for, and the nodes are what the
     // row had before the probe touched it.
@@ -71,7 +81,7 @@
     // visitor actually gets. No entry in CANDIDATES is the shipped label set, so until this row existed every
     // "the shipped nav costs N px" figure quoted from this probe in prose was a candidate, not the artifact.
     const shippedLeaves = [mark, ...shipped];
-    const shippedNeeded = shippedLeaves.reduce((s, l) => s + l.scrollWidth, 0) + gap * Math.max(0, shippedLeaves.length - 1);
+    const shippedNeeded = shippedLeaves.reduce((s, l, i) => s + l.scrollWidth + (i === 0 ? markMargins : 0), 0) + gap * Math.max(0, shippedLeaves.length - 1);
     const shippedRow = {
       labels: ['SHIPPED', ...shipped.map((a) => a.textContent.trim())],
       shipped: true,
@@ -98,7 +108,7 @@
         return a;
       });
       const leaves = [...navEl.querySelectorAll('a')];
-      const needed = leaves.reduce((s, l) => s + l.scrollWidth, 0) + gap * Math.max(0, leaves.length - 1);
+      const needed = leaves.reduce((s, l, i) => s + l.scrollWidth + (i === 0 ? markMargins : 0), 0) + gap * Math.max(0, leaves.length - 1);
       rows.push({
         labels: labels.map((l) => l[1]),
         needed: +needed.toFixed(1),
@@ -123,7 +133,7 @@
     const markText = mark.textContent;
     const lockups = LOCKUPS.map((t) => {
       mark.textContent = t;
-      const needed = mark.scrollWidth + gap * shipped.length + shipped.reduce((s, a) => s + a.scrollWidth, 0);
+      const needed = mark.scrollWidth + markMargins + gap * shipped.length + shipped.reduce((s, a) => s + a.scrollWidth, 0);
       return { text: t, mark: mark.scrollWidth, needed: +needed.toFixed(1), slack: +(row.clientWidth - needed).toFixed(1) };
     });
     mark.textContent = markText;

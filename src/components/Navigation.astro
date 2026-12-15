@@ -16,10 +16,13 @@
 // **234**, 42px inside the floor @measured 2026-11-28 by `node design/nav-fit.mjs --no-build` (Linux native,
 // Node 24.22.1, Firefox, faces settled). It is history, not the control: the sphere joined the anchor on
 // 2026-12-03 (MS45, S155, D549) and MS70 (S157, D551) took the lockup one rung up the ramp above 420px, so
-// the row `node design/nav-lockup.mjs --no-build` prints as its CONTROL today needs **266 of 276** at 320,
-// **303 of 376** at 420 and **352 of 580** at 640 @measured 2026-12-14 (Linux native, Node 24.22.1, Firefox,
-// faces settled) — the removal re-measured the row in the same commit; the 2026-12-03 figures (351 at 420, 409 at
-// 640) carried the date chip, and the floor's 266 is unchanged because the chip was hidden there.
+// the row `node design/nav-lockup.mjs --no-build` prints as its CONTROL today needs **273 of 276** at 320,
+// **360 of 376** at 420 and **411 of 580** at 640 @measured 2026-12-15 (Linux native, Node 24.22.1, Firefox,
+// faces settled) — re-measured in the same commit as round 20 item 10, which took the wordmark to PT Serif 700
+// (+7px at the floor, +9px at the scale step, +11px at the wide step) and gave the identity anchor 48px of
+// protected space from the nav-scale step up (+48 at 420 and 640, absorbed at >=800 by the right-aligned
+// links); the 2026-12-14 figures (266 / 303 / 352) are the pre-item-10 row, and the 2026-12-03 figures
+// (351 at 420, 409 at 640) carried the date chip, hidden at the floor.
 //
 // Headroom, as it was measured before the schedule page existed, kept so a later reader does not re-argue it:
 // the row was the wordmark plus `Chat` (171px of the 276 the floor offers), and `Schedule` at 57.6px would have
@@ -31,10 +34,11 @@
 // and `Schedule` came down to `Dates` to pay for it, because the floor cannot hold both words and the shorter
 // candidates (`Join` 24, `Visit` 28, `Meet` 32, `Attend` 42 at 1px of margin) say less than the page does.
 // Every label behind it is a page the build emits (D117), and `check:render` holds the shipped row inside the
-// floor: **266 needed of 276 offered** at 320 @measured 2026-12-14 by `node design/nav-lockup.mjs --no-build`
-// — 129 for the identity anchor (24 mark + 8 gap + 97 wordmark), 36 + 29 + 24 for the labels and three 16px
-// gaps. Above `--breakpoint-nav-scale` (420px) the same row needs **303** against the 376 that width offers
-// (anchor 148 + 43 + 35 + 29 + three 16px gaps) @measured 2026-12-14 by the same probe.
+// floor: **273 needed of 276 offered** at 320 @measured 2026-12-15 by `node design/nav-lockup.mjs --no-build`
+// — 136 for the identity anchor (24 mark + 8 gap + 104 wordmark, PT Serif 700 since round 20 item 10),
+// 36 + 29 + 24 for the labels and three 16px gaps. Above `--breakpoint-nav-scale` (420px) the same row needs
+// **360** against the 376 that width offers (anchor 157 + 48 protected space + 43 + 35 + 29 + three 16px
+// gaps) @measured 2026-12-15 by the same probe.
 // The subordinate date chip is REMOVED — operator ruling, 2026-12-14: "The '19' in the Nav by the Dates nav
 // item makes me think there are 19 upcoming events it counts, not that the next event is on the 19th." The day
 // numeral beside `Dates` read as a count; the meeting card at the top of `/`, `/dates`, `/chat` and `/join`
@@ -113,10 +117,25 @@ const navItems = [
          `check:render` fails the row if the sum stops fitting (D100: the row is nowrap, so it overflows rather
          than wraps) and fails a nav that mixes tiers or leaves the wordmark on the rung this viewport is not in,
          with both steps and both rungs read out of `src/styles/global.css` rather than remembered here. -->
+      {/* Round 20 (work-order item 10, the critic's Sin 5): the wordmark is a masthead by WEIGHT and by
+          PROTECTED SPACE. The critic measured it 1.32x its menu items in the same face at what reads as the
+          same weight — "a masthead that is 32% larger than its navigation is not a masthead; it's a list item
+          with a picture next to it" — and wordmarks separate themselves by weight, tracking or cap-height
+          scale; this one took weight: `font-bold`, PT Serif 700, one of the two weights the face ships
+          (DESIGN.md "Type": never 500/600 on serif — and the links keep the chrome's 500, so the pair differs
+          in family AND weight at every rung). The 16px gap to the first link made the wordmark read as the
+          row's first item; from the nav-scale step (420px) up the anchor carries `nav-scale:me-12`, 48px of
+          protected space on its trailing edge — the row's 16px gap still applies, so the first link sits 64px
+          away, the protected space being the floor the remedy named, not a target. Below 420px the anchor
+          keeps the ratified 16px gap: the floor row fits by 3px @measured 2026-12-15 by
+          `node design/nav-lockup.mjs --no-build` (273 of 276 at 320, the bold wordmark's 7px widening
+          included), and D100 prices the row as shipped — the masthead reading at phone widths is carried
+          by the weight. At >=800 the links right-align
+          (`data-nav-first`'s auto margin) and the protected space is absorbed. */}
       <a
         href="/"
         data-wordmark
-        class="flex flex-shrink-0 items-center gap-2 whitespace-nowrap py-2 font-body text-body nav-scale:text-nav-wordmark nav-wide:text-nav-wordmark-wide text-ink"
+        class="flex flex-shrink-0 items-center gap-2 whitespace-nowrap py-2 font-body font-bold text-body nav-scale:text-nav-wordmark nav-scale:me-12 nav-wide:text-nav-wordmark-wide text-ink"
         aria-label="Matheapolis, home"
       >
         <LogoMark />

@@ -59,6 +59,16 @@
     // The row's needed width from the identity anchor's own extent: the mark is INSIDE that anchor, so its
     // scrollWidth already carries the sphere and the space between it and the name.
     const rowNeeded = (identityWidth, sum = labelSum) => +(identityWidth + sum + gap * labels.length).toFixed(1);
+    // Round 20 (work-order item 10): the identity anchor carries `nav-scale:me-12` — 48px of protected
+    // space on its trailing edge from the nav-scale step up — and scrollWidth excludes margin, so every
+    // variant that keeps the anchor pays it here. A probe that cannot see the row's own geometry prices a
+    // row the visitor does not get (D481 §c's class). The refused no-name variants replace the anchor with
+    // the bare image and carry no margin; links keep their bare scrollWidth because the first link's
+    // `margin-inline-start: auto` (>=800) resolves to the row's own free space.
+    const idMargins = (() => {
+      const cs = getComputedStyle(idLink);
+      return (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0);
+    })();
 
     const markEl = idLink.querySelector('svg[data-logo="navMark"]');
     const variants = [];
@@ -84,7 +94,7 @@
       };
     })() : { present: false };
 
-    push('C0', 'shipped: the sphere and the name in one anchor', rowNeeded(idLink.scrollWidth),
+    push('C0', 'shipped: the sphere and the name in one anchor', rowNeeded(idLink.scrollWidth + idMargins),
       { mark: shipped.w, thinnestPx: shipped.strokeStats ? shipped.strokeStats.thinnest : null });
 
     // N0 prices the DATE CHIP at the rung being measured (D311): the same row with the `data-nav-date`
@@ -98,7 +108,7 @@
       chipEl.style.display = 'none';
       const sumNoChip = labels.reduce((s, a) => s + a.scrollWidth, 0);
       chipEl.style.display = restore;
-      push('N0', visible ? 'the shipped row with the date chip hidden' : 'the shipped row; the date chip is already hidden at this width', rowNeeded(idLink.scrollWidth, sumNoChip), { mark: shipped.w });
+      push('N0', visible ? 'the shipped row with the date chip hidden' : 'the shipped row; the date chip is already hidden at this width', rowNeeded(idLink.scrollWidth + idMargins, sumNoChip), { mark: shipped.w });
     }
 
     if (markEl) {
@@ -107,7 +117,7 @@
       // The counterfactual: the row before the mark existed. Without it the row's delta is an assumption, and
       // a priced row that cannot reproduce what ships measures nothing (D481 §c).
       markEl.style.display = 'none';
-      const nameOnly = idLink.scrollWidth;
+      const nameOnly = idLink.scrollWidth + idMargins;
       markEl.style.display = '';
       push('C1', 'the same row with the sphere removed (the row before MS45)', rowNeeded(nameOnly), { mark: 0 });
 
@@ -122,14 +132,13 @@
         markEl.style.height = `${size}px`;
         const stats = strokeStats(markEl);
         const painted = markEl.getBoundingClientRect().width;
-        const identityWidth = idLink.scrollWidth;
+        const identityWidth = idLink.scrollWidth + idMargins;
         markEl.setAttribute('width', before.w);
         markEl.setAttribute('height', before.h);
         markEl.style.width = '';
         markEl.style.height = '';
         push(`M${size}`, `sphere ${size}px beside the name`, rowNeeded(identityWidth), {
           painted: painted,
-          mark: size,
           mark: size,
           thinnestPx: stats ? stats.thinnest : null,
           thickestPx: stats ? stats.thickest : null,
@@ -141,7 +150,7 @@
       // re-argue with evidence later. The label set is unchanged; only the identity anchor is replaced.
       for (const size of [20, 24, 32]) {
         const img = document.createElement('img');
-        img.src = 'data:image/svg+xml;base64,' + btoa(markEl.outerHTML.replace(/width="\d+"/, `width="${size}"`).replace(/height="\d+"/, `height="${size}"`));
+        img.src = `data:image/svg+xml;base64,${btoa(markEl.outerHTML.replace(/width="\d+"/, `width="${size}"`).replace(/height="\d+"/, `height="${size}"`))}`;
         img.width = size; img.height = size; img.alt = NAME; img.className = 'flex-shrink-0';
         row.insertBefore(img, idLink);
         const needed = +(img.scrollWidth + gap + labelSum + gap * (labels.length - 1)).toFixed(1);
