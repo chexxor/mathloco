@@ -1,6 +1,20 @@
 ---
 /**
- * Meeting.astro — the one `<Meeting>` module, every route (round 10 D2, critique 2026-12-09, S222/D622).
+ * Meeting.astro — the dark meeting card, on `/` only (round 20 item 11, the critic's work order routed
+ * through the operator's goal letter of 2026-12-15). It was the one `<Meeting>` on every route (round 10 D2,
+ * critique 2026-12-09, S222/D622); the demotion left `/chat` and `/join` a one-line pointer
+ * (`MeetingPointer.astro`), and the card stays where it is topically correct — inside `HeroSection`'s hero
+ * card on `/`, with `/dates` drawing its own dark row (Schedule's row 0, `EventCard`), never this file.
+ *
+ * WHY THE DEMOTION (round 20, the critic's Sin 6). "On `/chat`, a visitor who came for the chat receives a
+ * bakery address at roughly ten times the visual weight of the chat link below it… It is topically correct on
+ * exactly one page and it is promoted to first position on all four. The card should be on `/` and `/dates`,
+ * and a one-line text link on `/chat` and `/join`." The operator's letter took that remedy. The card keeps its
+ * invariant drawing where it stays; the two card-free routes take the pointer. The band's zero state left with
+ * the band: a pointer prints no date, so it has no state to name, and an empty calendar is answered where the
+ * calendar lives — `/dates`' designed empty window and `/`'s hero ring (`HeroSection`'s
+ * `data-surface="no-next-meeting"`, which `/` owes at a zero clock, not this file). `Notice.astro` left with
+ * the null branch that was its only call site.
  *
  * WHY THIS COMPONENT EXISTS. Round 9 gave the two card-free routes (`/join`, `/chat`) a tonal band, and
  * round 10's critique read the result as two renderings of one element: the stamp form (`Dec / 9 / Wed`)
@@ -38,7 +52,8 @@
  * (three shared content words, `check:content`) once kept the three-word label apart from `/join`'s
  * "When you're ready to come, see the dates." pointer sentence on the same page - round-13 critique §4.3
  * (2026-12-11) deleted that pointer (the critique rules "see the dates" to once per page, and this control
- * is the invariant one), so the band's control is now `/join`'s single carrier of the phrase.
+ * is the invariant one). Round 20 item 11 moved the phrase to the pointer on `/chat` and `/join`; the card's
+ * own control stays on `/`, the one route the card paints on.
  *
  * THE HANDLES ARE THE INTERFACE (D173). `data-surface="meeting"`, `data-date`, `data-venue-key`,
  * `data-venue-name`, `data-venue-address` and `data-cta-block="dates-page"` are what `check:tonal-mass`,
@@ -58,7 +73,6 @@ import { zoneWord } from '../lib/event-item.mjs';
 import { mapHref } from '../lib/venue-geo.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
 import EventLeaf from './EventLeaf.astro';
-import Notice from './Notice.astro';
 
 const meeting = headlineMeeting(upcoming(), todayIn(), clockNow());
 // The zone word rides the hour exactly as the card's does (MS76 F6, S178/D574): the feed's own TZID,
@@ -162,36 +176,4 @@ const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting
       >
     </p>
   </div>
-)
-/* Round-11 critique §1 (2026-12-10, operator-routed): the module's null branch is a DESIGNED state, not
-   silence. `/chat`'s critique row — "'The live channel' with nothing scheduled" — is the hole the band left
-   when `headlineMeeting` answered null: the page's one date anchor vanished and nothing said so. The state
-   names itself in the notice grammar (`role="status"`, the ring's one boundary — `inset-shadow-rule`, not a
-   border, D98/D103), carries the hero's ruled state line ("No date is set yet.", round-11 §1.2 — the same
-   sentence the hero ring paints, one idea in the club's own words) and keeps the module's one control.
-   Deliberately NOT `tonal-band`: G4's mass is the dated band (round 9 §4), and `check:tonal-mass` holds the
-   ruled routes to a band with a date, a venue and an accent control — a zero-state band wearing that class
-   would fail the gate the critique's own round built. The zero state answers in the notice voice instead;
-   `check:tonal-mass` only ever runs against a build that holds a date. The notice grammar this block
-   paints is `Notice.astro` (graduated from `src/components/draft/` under the round20-ds-followups goal,
-   2026-12-14): the wiring is byte-identical — the SSR body of this branch is the same 527 bytes it was
-   before, proved by the empty-feed fixture render before and after — so every handle above (`role`,
-   the ring, `data-surface`, `data-cta-block`) and every sentence ships unchanged, and the module
-   owns the sentences (D238: a module that takes its words per route is two modules) while the
-   component owns the box. */}
-{
-  !meeting && (
-    <Notice live="status" box="lg" surface="meeting" ctaBlock="dates-page">
-      <p class="kicker">Dates</p>
-      <h2 class="mt-1 text-lede font-bold text-ink font-body">No date is set yet.</h2>
-      <p class="mt-4 text-label">
-        <a
-          href="/dates"
-          data-cta="dates-page"
-          class="text-label font-semibold text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
-          >see the dates</a
-        >
-      </p>
-    </Notice>
-  )
-}
+)}

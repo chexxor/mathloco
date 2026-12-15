@@ -84,16 +84,14 @@ export const RULED = new Map([
   ['/dates', "D218 — the page of record: every open date inside the window. Since D306 it was the ONLY one until D374 gave it a sibling `/past`; its route moved from `/schedule` to `/dates` on the round-5 read's Batch D (the nav, the band and the page's own h1 all said `Dates`), and its entry here moved in the same commit that moved the file (D155's rule). The homepage's one-date band was removed on the operator's `/join` objective, and its entry here was deleted in the same commit that stopped printing the date (2026-11-14)."],
   ['/past', "D374 — the page of record for dates that have **finished** (round-5 read Batch D half 2, q24 'Can I look for a specific past meetup?', which was UNANSWERED on every surface the probe read). It is the other half of one calendar: `pastWindow` in src/lib/event-window.mjs keeps a row whose day has finished and that was not announced cancelled, so the cancellations D72 keeps in the data are not painted as meetings that happened. What owns that decision is `scripts/check-rsvp-page.mjs`'s rule 10, which reads the built bytes and refuses a date no row of data/events.json carries, a date still to come, and a cancelled one. Its entry here landed in the SAME commit that emitted the page: a RULED route the build does not emit is `dated-surface-missing`, and the day this page starts listing a date, that date needs a `data-date` handle like every other painted one (D173)."],
   ['/', "D340 — one computed next meeting in the home hero, from the same scheduleWindow(upcoming(), todayIn()) call the nav chip makes (round-4 §5, D-A). This reverses D306's blanket \"`/schedule` is the only surface that prints dates\": D306 removed a band that DUPLICATED the page of record's five dates; this is one date, stated as the answer to \"when is the next meeting?\", and gated against the page of record by `next-meeting-mismatch` so it cannot drift into a second calendar. (`/schedule` in that quote is the route as ruled on 2026-11-14; it is `/dates` now — D373.)"],
-  // Round 9 (composition brief 2026-12-09 §4, operator-confirmed goal): one tonal mass per route — the
-  // D89 band as the anchor it was reserved to be — carrying the next date, the venue and one
-  // accent-on-ink control. `/` draws it as the hero card and `/dates` as the first row's stamp (their
-  // rows above); `/join` and `/chat` draw no card, so they carry `Meeting.astro`'s ruled band (round 10 D2 renamed the module).
-  // This supersedes the date-FREE half of round 8's D409 for exactly this one band: the band is a teaser
-  // for the page of record, computed by the same `headlineMeeting` call the hero and the nav chip make,
-  // so it cannot name a date the record does not print — and `check:freshness`'s date-claim pair now
-  // holds on both routes with it. The row's handle is `data-surface="meeting"` (round 10 D2 renamed the module; the ruling is round 9 §4).
-  ['/join', "Round 9 §4 (composition brief 2026-12-09, operator-confirmed) — the tonal band: the next date, its venue and one accent-on-ink control, from `headlineMeeting(upcoming(), todayIn(), clockNow())` — the hero's own call (D340/MS77). One band, one date, the page of record one click away; the row it points at is ruled above and this row does not widen it."],
-  ['/chat', "Round 9 §4 (composition brief 2026-12-09, operator-confirmed) — the tonal band: the next date, its venue and one accent-on-ink control, from `headlineMeeting(upcoming(), todayIn(), clockNow())` — the hero's own call (D340/MS77). Supersedes the date-free half of round 8's D409 for this one band; the rest of the page stays date-free."],
+  // Round 9 (composition brief 2026-12-09 §4, operator-confirmed goal) gave `/join` and `/chat` rows here:
+  // `Meeting.astro`'s ruled tonal band carried the next date on both. Round 20 item 11 (the critic's Sin 6,
+  // operator-routed 2026-12-15) demoted both routes to `MeetingPointer.astro`'s one-line link, which paints
+  // no date, and the footer's date clause left with the band — so the rows left with it too. The routes stay
+  // UNRULED on purpose: `dated-surface-unruled` fires if a date ever returns to either without a new ruling
+  // naming one, which is the regression rule the demotion wants. (The selftest's fixtures key on their own
+  // maps, so removing the live rows moves nothing there — and the cases that plant a date on `/chat` and
+  // `/join` were always written against unruled fixtures.)
 ]);
 
 /** ---------- the instrument's own denominator ---------- */

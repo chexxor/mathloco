@@ -40,7 +40,7 @@
    "callSites": [
     "src/pages/404.astro:55",
     "src/pages/404.astro:63",
-    "src/pages/chat.astro:103"
+    "src/pages/chat.astro:109"
    ]
   },
   {
@@ -52,7 +52,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/pages/chat.astro:141"
+    "src/pages/chat.astro:147"
    ]
   },
   {
@@ -109,7 +109,7 @@
    "callSites": [
     "src/components/EventCard.astro:202",
     "src/components/EventRow.astro:187",
-    "src/components/Meeting.astro:113"
+    "src/components/Meeting.astro:127"
    ]
   },
   {
@@ -164,7 +164,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/Navigation.astro:122"
+    "src/components/Navigation.astro:141"
    ]
   },
   {
@@ -174,9 +174,18 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:469",
-    "src/pages/chat.astro:81",
-    "src/pages/join.astro:109"
+    "src/components/HeroSection.astro:469"
+   ]
+  },
+  {
+   "name": "MeetingPointer",
+   "file": "src/components/MeetingPointer.astro",
+   "kind": "astro",
+   "props": [],
+   "restSpread": false,
+   "callSites": [
+    "src/pages/chat.astro:87",
+    "src/pages/join.astro:115"
    ]
   },
   {
@@ -187,25 +196,6 @@
    "restSpread": false,
    "callSites": [
     "src/layouts/Layout.astro:127"
-   ]
-  },
-  {
-   "name": "Notice",
-   "file": "src/components/Notice.astro",
-   "kind": "astro",
-   "props": [
-    "word",
-    "title",
-    "caution",
-    "live",
-    "announce",
-    "box",
-    "surface",
-    "ctaBlock"
-   ],
-   "restSpread": false,
-   "callSites": [
-    "src/components/Meeting.astro:184"
    ]
   },
   {
@@ -292,7 +282,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/chat.astro:129"
+    "src/pages/chat.astro:135"
    ]
   },
   {

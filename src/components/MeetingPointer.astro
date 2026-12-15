@@ -1,0 +1,38 @@
+---
+// MeetingPointer.astro — the one-line meeting pointer on the two routes that are not the page of record
+// (round 20, work-order item 11, the critic's Sin 6, routed through the operator's goal letter of 2026-12-15).
+//
+// WHAT THIS REPLACED, AND WHY ONE LINE. The dark meeting band (`Meeting.astro`) sat in first position on all
+// four routes; the critic read it against the page it sat on: "on `/chat`, a visitor who came for the chat
+// receives a bakery address at roughly ten times the visual weight of the chat link below it… It is topically
+// correct on exactly one page and it is promoted to first position on all four. The card should be on `/` and
+// `/dates`, and a one-line text link on `/chat` and `/join`." The operator's letter took that remedy. The card
+// stays on `/` (HeroSection's hero card) and `/dates` (Schedule's row 0); this pointer is what `/chat` and
+// `/join` render in its place — wayfinding to the page of record, not a second calendar.
+//
+// WHY THE LINE PAINTS NO DATE. These routes are prerendered, so a printed day is a day the feed has already
+// moved past by the time a visitor reads it. `check:join`'s `join-date-painted` refuses a date on `/join`
+// outside the meeting surface for exactly this reason, and `/chat`'s date-free ruling (round 8 D409) returns
+// with the band: the pointer names the path, the record names the date. The footer's date clause left with
+// the band too (MS81 A13's rule, S212/D607 — the clause stands behind a date claim, and there is none), so
+// `check:freshness`'s two-direction rule holds: no dates behind the clause, no clause over dates.
+//
+// WHY IT IS ONE ANCHOR AND NOT A DECLARED CONTROL. The label opens on a noun, not on the page's one ask, and
+// carries no `data-cta`: this is wayfinding — "where the dates live" — not the page's primary, secondary or
+// control. The registry's own phrase rides inside the label ("see the dates", the `dates-page` row's
+// vocabulary, once per page as round-13 critique §4.3 ruled), and the module owns the bytes: a module that
+// takes its words per route is two modules (D238), so both routes render the same anchor from this one file.
+// The near-duplicate floor reads sentences inside `<p>` and headings; a line of furniture beside the section
+// is not a second statement of the section's claim.
+//
+// The handles this module does NOT carry are deliberate: `data-surface="meeting"`, `data-date`,
+// `data-venue-*`, `data-copy` and the band's accent control belonged to the card. The pointer keys on nothing
+// because it claims nothing a gate would have to compare.
+---
+
+<a
+  href="/dates"
+  data-lane="measure"
+  class="mt-8 inline-flex min-h-8 items-center text-label font-medium text-ink-2 underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+  >Next meeting — see the dates</a
+>

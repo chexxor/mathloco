@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-14",
+ "measuredAt": "2026-12-15",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -1579,7 +1579,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Every date on it was copied from the club's schedule when the build ran.",
-     "onPages": 5
+     "onPages": 3
     }
    ],
    "fragmentsFound": [],
@@ -1943,17 +1943,13 @@
      "fragment": "8100 minnetonka boulevard, saint louis park",
      "on": [
       "/",
-      "/chat",
-      "/dates",
-      "/join"
+      "/dates"
      ]
     }
    ],
    "on": [
     "/",
-    "/chat",
-    "/dates",
-    "/join"
+    "/dates"
    ],
    "undeclared": []
   },

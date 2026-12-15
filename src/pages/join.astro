@@ -1,17 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import config from '../config.json';
-import Meeting from '../components/Meeting.astro';
+import MeetingPointer from '../components/MeetingPointer.astro';
 import { JOIN_KIND_COPY, joinChannels, paintedKinds, PLATFORMS } from '../lib/rsvp.mjs';
 import { answers, content, value } from '../lib/content.ts';
 import { newTabQualifier } from '../lib/links.mjs';
-// Round 9 §4 (composition brief 2026-12-09): the page's tonal mass is a ruled band carrying the next
-// date, its venue and one accent-on-ink control. The band's own component owns the window call
-// (`headlineMeeting`); this file reads the SAME call for the footer's date clause, so the claim and
-// the band can never disagree (MS81 A13's rule, S212/D607, extended to this route by round 9: the
-// clause is painted exactly when the band paints a date, and `check:freshness` is the detector).
-import { upcoming } from '../lib/content.ts';
-import { headlineMeeting, clockNow, todayIn } from '../lib/events.mjs';
+// Round 9 §4 (composition brief 2026-12-09) ruled this route's tonal mass as a band carrying the next
+// date, and this file read the band's window call (`headlineMeeting`) for the footer's date clause so
+// the claim and the band could never disagree (MS81 A13's rule, S212/D607). Round 20 item 11 (the
+// critic's Sin 6, operator-routed 2026-12-15) demoted the band to `MeetingPointer.astro`'s one-line
+// pointer, and the pointer paints no date: the page is date-free again (round 8 D409's ruling returns
+// with the band), there is no date claim for the footer's clause to stand behind, and the clause leaves
+// with it.
+// The band's date RULED this route onto `check:dated-surfaces`' list in round 9; the ruling left with
+// the band, and the gate's `dated-surface-unruled` and `join-date-painted` fire if a date ever returns
+// without a ruling.
 
 // One action on the homepage lands here (S033, D303): the page's job is the commitment decision — which
 // KIND of relationship the visitor wants — so the rows are grouped by kind and the platforms are values
@@ -62,11 +65,9 @@ const rhythmClaim = value(content.rhythmClaim);
 // so the two surfaces cannot be edited apart (D524's carry pattern for I11, the `answers()` pattern for
 // cost and membershipRule, extended).
 const bring = value(content.bring);
-// Round 9 §4: true exactly when the band below paints a date. Same call, same window, one fact.
-const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()));
 ---
 
-<Layout title="Join the club - Matheapolis, a Minneapolis math club" path="/join" datesPainted={datesPainted}>
+<Layout title="Join the club - Matheapolis, a Minneapolis math club" path="/join">
   <main id="main" class="py-8">
     {/* The eyebrow is deleted rather than moved: this page's h1 is its name and the paragraph under it is
        already the subtitle the read asks for. S040, second design read §1, 2026-11-14; `check:naming` now
@@ -105,8 +106,13 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         come, see the dates." pointer (the label carries two). The band's date RULES this route onto
         `check:dated-surfaces`' list (round 9 supersedes the date-free half of round 8's D409 for this
         one band), and `check:join-page`'s `join-date-painted` exempts the band's element for the same
-        ruling — both citations live in those files. */}
-    <Meeting />
+        ruling — both citations live in those files.
+        Round 20 item 11 (the critic's Sin 6, operator-routed 2026-12-15) demoted the band on this route:
+        the visitor choosing a door no longer opens on a card that outranks the page's own subject — the
+        route now renders `MeetingPointer.astro`, the one-line pointer to the page of record; the dark card
+        stays on `/` and `/dates`, and the line paints no date (`join-date-painted` stands as the regression
+        rule; D409's date-free page returns, and the footer's date clause left with it). */}
+    <MeetingPointer />
 
     {/* The pitch, promoted (2026-11-19, **S076**, **D450**) — and round 9 §6 (composition brief 2026-12-09)
         re-presents it: "cost/people/bring as one particulars list". The three claims the promotion carried
@@ -133,7 +139,11 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
         leaves with the pointer it existed for - a block whose ask is gone is dead structure, and the band is the
         page's dates-page block now (`check:cta-context` and `check:primary-action` read blocks off the anchors
         inside them, so a declaration without an anchor is noise, not context). The section's prose rows keep their
-        `design/section-scope.json` rows; the pointer's row moved to that region's `movedOut`. */}
+        `design/section-scope.json` rows; the pointer's row moved to that region's `movedOut`.
+        Round 20 item 11 (operator-routed 2026-12-15): the band left this route too - the module is the
+        one-line pointer now - so "the band is the page's dates-page block" is history, not the page's
+        shape; the pointer is wayfinding furniture, not a declared control, and this section's declaration
+        stays gone. */}
     {/* Round 9 §2: the section break is a macro step, not a ladder number — `check:macro-space` (G2) reads
         the breaks off the painted page and requires {96, 128, 160} at >= 3x the within-section rhythm. */}
     <section class="mt-(--space-section)" aria-labelledby="join-what-we-do" data-lane="measure">
@@ -262,7 +272,11 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
           above already names the next date and carries the module's own `see the dates` control, so this pointer
           was the page's second occurrence of the phrase; the sentence is deleted, quoted in I64 (status missing)
           so a letter can ask it back verbatim, and the section's `data-cta-block="dates-page"` declaration left
-          with it (MS41's block named this pointer; the band is the page's dates-page block now). */}
+          with it (MS41's block named this pointer; the band is the page's dates-page block now).
+          SUPERSEDED (round 20 item 11, operator-routed 2026-12-15): the band left this route - the module is
+          the one-line pointer now - so the "the band is the page's dates-page block" state this ledger keeps
+          quoting is history. The pointer sentence stays deleted; the one-line pointer names the path once,
+          the way round-13 priced it. */}
     </section>
 
     {/* Round 9 §6 (composition brief 2026-12-09): "two clusters, not five" and "the three doors as three
@@ -407,9 +421,7 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
   {/* The exit band on the join page: the ways in are the whole subject of the page, so the band repeats the
      paths a reader reached by scrolling past them, and it is the same band every other emitted page carries
      (D115, check:page-exit). */}
-  {/* Round 9 §4: this route DOES paint a calendar date now — the tonal band above, ruled onto
-     `check:dated-surfaces`' list — so the footer's date clause is painted with it, from the same call the
-     band's component makes (MS81 A13's rule, S212/D607; `check:freshness` holds the pair). What stays
-     true is the reason the clause exists: the date's provenance is the club's schedule, and the band says
-     so wherever the band paints one. */}
+  {/* Round 20 item 11: this route paints no calendar date — the band became the one-line pointer and
+     the footer's date clause left with it (the clause stands behind a date claim, and there is none).
+     The rebuilt-on key stays: `check:freshness` holds it on every emitted page. */}
 </Layout>
