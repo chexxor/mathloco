@@ -236,7 +236,7 @@ const leader = value(content.leadership);
     <div data-cta-block="calendar-feed conduct-page meetup-group discord-server facebook-group">
     <nav
       aria-label="Where to next"
-      class="justify-end flex flex-wrap items-center gap-x-6 gap-y-2"
+      class="justify-end flex flex-wrap items-start gap-x-12 gap-y-4"
     >
       {/* Round-6 review (2026-11-16), `/dates`/Remove: "the footer nav that repeats the header nav verbatim"
           (D395). Dates, Chat and Ways in are deleted from the band rather than reworded: every page the build
@@ -247,6 +247,15 @@ const leader = value(content.leadership);
           and a new rule `exit-band-nav-repeat` fails a band that starts repeating the header nav again.
           D309's band-name-drift rule in `check:naming` is untouched; with these links gone it is simply never
           asked. The band's identity line (`href="/"`) is not part of this nav, so the page still links home. */}
+    {/* Operator letter 2026-12-16 (follow-up): "the links in the footer don't fit horizontally, the 'join'
+        links should be stacked vertically. Make each group stack vertically." Each purpose group is a
+        vertical stack now - the club's own surfaces, then the club's platforms - right-aligned to keep the
+        band's exit character. 8px between a stack's links (the nav's own gap-y rhythm, ladder step 2); 48px
+        between the stacks: the band's own section air (DESIGN.md, "Section air is one step at every
+        width"), which carries the category now that the middot separator is gone - two columns separated by
+        the band's own spacing read as two groups without a glyph between them. On narrow widths the nav's
+        flex-wrap puts the second stack below the first with 16px of air (gap-y-4, the between-rows rhythm). */}
+    <span class="flex flex-col items-end gap-y-2">
       <a
         href='/events.ics'
         data-cta="calendar-feed"
@@ -269,13 +278,11 @@ const leader = value(content.leadership);
       >
         Conduct<span class="sr-only">, what the club asks at its table</span>
       </a>
-      {/* Operator letter 2026-12-16: the band's exits are organized by shared purpose - the club's own
-          surfaces first (the calendar feed, the conduct page), then the club's platforms in the order
-          `EXIT_BAND_PLATFORMS` declares (Meetup, Discord, Facebook; rule 6c of `check:rsvp-page` holds that
-          order, D584). The separator is the site's own middot idiom between peers (PhotoSlot, EventCardTitle),
-          at 40% opacity so it reads as air between the two categories and not as a sixth link. No heading:
-          D335 forbids the label over this nav, so the separator carries the category. */}
-      <span aria-hidden="true" class="opacity-40">·</span>
+    </span>
+    {/* The platforms group, in the order `EXIT_BAND_PLATFORMS` declares (Meetup, Discord, Facebook; rule
+        6c of `check:rsvp-page` holds that order, D584) - a vertical stack like the first, and the two
+        stacks' separation is the 48px gap above, not a separator glyph. */}
+    <span class="flex flex-col items-end gap-y-2">
       <!-- Round-4 brief §9b (2026-11-15, D346): this href used to be `${config.URLs.meetupGroup}/join` - still
            readable at `git show 5cd128f:src/components/Footer.astro:81` - so the site addressed one group two ways
            from the band every page ends with. §9b asks for one survivor and the other deleted; the survivor is the
@@ -339,6 +346,7 @@ const leader = value(content.leadership);
         >
         Join the Facebook group<span class="sr-only">{newTabQualifier('Join the Facebook group', PLATFORMS.facebook)}</span>
       </a>
+    </span>
     </nav>
 
     {/* Round 10 D6 (critique 2026-12-09, S222/D622): the feed's explainer sentence is deleted, not reworded.
