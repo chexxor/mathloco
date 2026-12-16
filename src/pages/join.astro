@@ -2,9 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import config from '../config.json';
 import MeetingPointer from '../components/MeetingPointer.astro';
-import { JOIN_KIND_COPY, joinChannels, paintedKinds, PLATFORMS } from '../lib/rsvp.mjs';
+import { JOIN_KIND_COPY, joinChannels, paintedKinds } from '../lib/rsvp.mjs';
 import { answers, content, value } from '../lib/content.ts';
-import { newTabQualifier } from '../lib/links.mjs';
 // Round 9 §4 (composition brief 2026-12-09) ruled this route's tonal mass as a band carrying the next
 // date, and this file read the band's window call (`headlineMeeting`) for the footer's date clause so
 // the claim and the band could never disagree (MS81 A13's rule, S212/D607). Round 20 item 11 (the
@@ -389,29 +388,18 @@ const bring = value(content.bring);
           );
         })}
       </div>
-      {/* The ask-before-you-come paragraph, moved here from "Your first one" with it (§6 dissolves that
-          section): it is the chat door's own answer to "what if I have a question first", and it keeps the
-          declared block MS41 gave it (S090, D467) — the promise "a place to ask" is checkable because the
-          block says so. Round-7's broken-door fix (D432) travels with it: the anchor lands on the invite,
-          where a question can actually be typed, because the mailto is declined with evidence (**D403**). */}
-      <p class="mt-6 max-w-measure text-body text-ink-2 font-body" data-cta-block="discord-server">
-        Want to ask something before you turn up? Somebody from the club reads the channel, and the place to
-        ask is{' '}
-        <a
-          href={config.URLs.discordInvite}
-          data-cta="discord-server"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >the club&#x2019;s Discord server<span class="sr-only">{newTabQualifier('the club\u2019s Discord server', PLATFORMS.discord)}</span></a
-        > — the invite joins you to it.
-      </p>
+      {/* The ask-before-you-come paragraph stood here and left on the operator's letter of 2026-12-16
+          ("remove this: 'Want to ask something before you turn up?…'"): /join's one Discord ask is the chat
+          door's control, and the paragraph was the page's second Discord link - the repeat the dedup ask
+          named. The sentence is parked as intent I35 (`missing`, quoted there), the D432 broken-door fix and
+          the D403 mailto decline travel with it, and a letter can ask the sentence back verbatim. */}
     </section>
 
     {/* Round 9 §6 (composition brief 2026-12-09): "Your first one" is dissolved into the two clusters, not
         deleted with its sentences. The room rules it carried ("Walk in, find a table…", "Nothing is expected
         of you…") and its *when* pointer ("When you're ready to come, see the dates.", S214/D610) are in
-        "What we do"; the ask-before-you-come paragraph is the chat door's in "Three ways in". The section's
+        "What we do"; the ask-before-you-come paragraph was the chat door's in "Three ways in" and left on
+        the operator's letter of 2026-12-16 (I35 parks it). The section's
         history stays where its sentences now live: the round-6 prediction grammar (D392, D388), the round-8
         rewordings, the D393 deletions (the front-desk line, the directions paragraph, the legal line to the
         colophon), the D403 mailto decline with its trigger, and the D432 broken-door fix all travel with the

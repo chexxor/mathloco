@@ -27,12 +27,12 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 56,
-  "claimed": 56,
+  "bodySentences": 55,
+  "claimed": 55,
   "intents": 69,
-  "shipped": 58,
+  "shipped": 57,
   "drafted": 0,
-  "missing": 11,
+  "missing": 12,
   "duplicateIntentIds": 13,
   "sentencesOnWrongPage": 0,
   "labelLines": 12,
@@ -1392,26 +1392,17 @@
    "id": "I35",
    "intent": "you can ask something before you turn up",
    "owner": "/join",
-   "status": "shipped",
-   "ruling": "D523",
-   "needles": [
-    "want to ask something before you turn up"
-   ],
+   "status": "missing",
+   "ruling": "operator letter 2026-12-16 (\"remove this: 'Want to ask something before you turn up?…'\")",
+   "note": "Operator letter 2026-12-16, the /join dedup ask: the paragraph was the page's second Discord link (the chat door's control is the first), so it left with the ask. The sentence is quoted here so a letter can ask it back verbatim: \"Want to ask something before you turn up? Somebody from the club reads the channel, and the place to ask is the club's Discord server — the invite joins you to it.\" The D432 broken-door fix (the anchor landed on the invite because the mailto is declined, D403) travels with the paragraph. Status missing, not deleted: ids are never reused (I23/I63/I64 set the pattern). The trigger to re-price it is the next round that touches /join's \"Three ways in\" cluster or an operator letter.",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/join",
-     "section": "Follow the club",
-     "text": "Want to ask something before you turn up?"
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/join"
-   ],
+   "on": [],
    "undeclared": []
   },
   {

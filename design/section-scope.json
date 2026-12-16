@@ -724,11 +724,6 @@
           "needle": "the club's own public facebook group",
           "about": "the ways in",
           "source": "lib/rsvp.mjs joinChannels() gives clause (the Facebook group row); moved with 'The feeds' (D614)"
-        },
-        {
-          "needle": "want to ask something before you turn up",
-          "about": "the ways in",
-          "source": "pages/join.astro — the ask-before-you-come paragraph, the chat door's answer to 'what if I have a question first' (D432 travels with it); moved out of the dissolved 'Your first meeting' section (D614)"
         }
       ]
     },

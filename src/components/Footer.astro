@@ -269,6 +269,13 @@ const leader = value(content.leadership);
       >
         Conduct<span class="sr-only">, what the club asks at its table</span>
       </a>
+      {/* Operator letter 2026-12-16: the band's exits are organized by shared purpose - the club's own
+          surfaces first (the calendar feed, the conduct page), then the club's platforms in the order
+          `EXIT_BAND_PLATFORMS` declares (Meetup, Discord, Facebook; rule 6c of `check:rsvp-page` holds that
+          order, D584). The separator is the site's own middot idiom between peers (PhotoSlot, EventCardTitle),
+          at 40% opacity so it reads as air between the two categories and not as a sixth link. No heading:
+          D335 forbids the label over this nav, so the separator carries the category. */}
+      <span aria-hidden="true" class="opacity-40">·</span>
       <!-- Round-4 brief §9b (2026-11-15, D346): this href used to be `${config.URLs.meetupGroup}/join` - still
            readable at `git show 5cd128f:src/components/Footer.astro:81` - so the site addressed one group two ways
            from the band every page ends with. §9b asks for one survivor and the other deleted; the survivor is the
