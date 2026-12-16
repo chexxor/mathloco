@@ -1056,6 +1056,101 @@
           "note": "The needle is the typed fragment, not the count: the count comes from the snapshot and changes with the harvest, so a needle carrying it goes stale the day the publisher posts another cancellation (D540s lesson)."
         }
       ]
+    },
+    {
+      "page": "/conduct",
+      "tag": "main",
+      "attrs": [
+        [
+          "id",
+          "main"
+        ]
+      ],
+      "region": "conduct",
+      "subject": "the behaviour the club asks at its table",
+      "rows": [
+        {
+          "needle": "no membership is needed",
+          "about": "the behaviour the club asks at its table",
+          "source": "pages/conduct.astro §1 (the draft's §1, signed off D673)",
+          "note": "One subject per section (R1): the conduct page is one policy, so the whole of <main> is one region and every paragraph registers to it. The needle is §1's typed opening; the RSVP sentence in the same paragraph is I10's membership rule (D673 adds /conduct to I10's alsoOn) and the no-membership restatement near-duplicates /join's value slot, which design/copy-duplicates.json carries as ruled."
+        },
+        {
+          "needle": "people bring textbooks",
+          "about": "the behaviour the club asks at its table",
+          "source": "pages/conduct.astro §2 (the draft's §2, signed off D673, framing clause dropped)",
+          "note": "The study sentence in this paragraph is I29's rule; the restatement is carried as ruled in design/copy-duplicates.json."
+        },
+        {
+          "needle": "hostile or harassing behaviour",
+          "about": "the behaviour the club asks at its table",
+          "source": "pages/conduct.astro §3 (the draft's §3, signed off D673; adapted from ACM model bylaws Article IX clause 1, @retrieved 2026-12-04)",
+          "note": "This sentence is also the chat coverage the operator ruled: 'at a meeting or in the club's chat' - no separate variant (D673)."
+        },
+        {
+          "needle": "tell whoever is running the evening",
+          "about": "the behaviour the club asks at its table",
+          "source": "pages/conduct.astro §4 (the draft's §4, signed off D673; bracket filled by the concerns-to-Alex-Berg ruling, consequence 4a named)"
+        },
+        {
+          "needle": "the club's leadership sets this conduct",
+          "about": "the behaviour the club asks at its table",
+          "source": "pages/conduct.astro, the 'Who sets it' line (added from the draft's own sub-heading; the MS75 row defines the page as the behaviour policy, who sets it, and how a reader raises a concern)",
+          "note": "The line's lead-in 'Who sets it.' is three words - under the paragraph floor's label rule it is not a sentence of its own; the registered needle is the sentence that follows it."
+        }
+      ]
+    },
+    {
+      "page": "/conduct",
+      "tag": "footer",
+      "attrs": [
+        [
+          "class",
+          "bg-ink text-band-text"
+        ]
+      ],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        {
+          "needle": "ask anyone at the table",
+          "about": "the club in its own words",
+          "source": "src/content.json hostLine"
+        },
+        {
+          "needle": "the club’s first year was 2019",
+          "about": "the club in its own words",
+          "source": "src/content.json pastLine"
+        },
+        {
+          "needle": "formerly the minneapolis mathematics book club",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon"
+        },
+        {
+          "needle": "meetup, discord and facebook are the platforms’ own names",
+          "about": "the club in its own words",
+          "source": "Footer.astro small print"
+        },
+        {
+          "needle": "© 2026 matheapolis",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon line",
+          "note": "the mark line is the closing block speaking as itself, not a source claim."
+        },
+        {
+          "needle": "this page was rebuilt on",
+          "about": "the club in its own words",
+          "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
+          "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+        },
+        {
+          "needle": "the club's named contact",
+          "about": "the club in its own words",
+          "source": "src/content.json leadership slot, composed in Footer.astro",
+          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
+        }
+      ]
     }
   ],
   "exemptions": [

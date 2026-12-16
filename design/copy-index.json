@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-15",
+ "measuredAt": "2026-12-16",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -22,18 +22,18 @@
   "missing": "the site has no sentence for this idea and needs one; the drafted text sits in docs/copy-index-plan-2026-11-30.md"
  },
  "totals": {
-  "routes": 6,
+  "routes": 7,
   "metadataClaims": 1,
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 43,
-  "claimed": 43,
-  "intents": 68,
-  "shipped": 57,
+  "bodySentences": 56,
+  "claimed": 56,
+  "intents": 69,
+  "shipped": 58,
   "drafted": 0,
   "missing": 11,
-  "duplicateIntentIds": 12,
+  "duplicateIntentIds": 13,
   "sentencesOnWrongPage": 0,
   "labelLines": 12,
   "labelLinesUnclaimed": 0,
@@ -332,7 +332,7 @@
   "claims": [
    {
     "intent": "I61",
-    "phrase": "a Minneapolis math club",
+    "phrase": "A Minneapolis math club with a shared table — no membership, no testing.",
     "slots": [
      "title",
      "og:description",
@@ -344,10 +344,11 @@
      "/chat",
      "/dates",
      "/join",
-     "/past"
+     "/past",
+     "/conduct"
     ],
-    "ruling": "D564",
-    "why": "The descriptor the artifact already carries in every route's metadata. It is not the club's tagline sentence - the club has never written one (D247, D461) - it is the phrase that answers 'what is this?' to a reader arriving from a search result or a share card. A1 chose metadata over a painted line because a painted line costs 65-73 px of page height and reaches a reader who is already on the page @measured 2026-12-03 by `node design/ms45-variations.mjs`. When the club writes its own tagline, THIS is the row the phrase goes in, and the same rule holds: in the slots, painted nowhere.",
+    "ruling": "D564, D673",
+    "why": "The club's tagline sentence 1a, ruled 2026-12-16 (D673) - it REPLACES the descriptor this row carried ('a Minneapolis math club'), because 1a already subsumes 'a Minneapolis math club' and a join would print the descriptor twice. The row this claim always said the phrase would go in (the why below, answered). A1's shape is unchanged (S169, D564; wired S174, D569): the phrase lives in <title>, og:description and name=description on every route the claim names - /conduct added to that set by D673 - and is painted on no page. The hero's locator lane keeps the short form 'Minneapolis math club' (D673); the lane is not a slot this claim names. Original why, kept as provenance: 'The descriptor the artifact already carries in every route's metadata... A1 chose metadata over a painted line because a painted line costs 65-73 px of page height and reaches a reader who is already on the page @measured 2026-12-03 by `node design/ms45-variations.mjs`. When the club writes its own tagline, THIS is the row the phrase goes in, and the same rule holds: in the slots, painted nowhere.'",
     "carriers": [
      {
       "route": "/",
@@ -363,6 +364,12 @@
      },
      {
       "route": "/chat",
+      "title": true,
+      "og:description": true,
+      "description": true
+     },
+     {
+      "route": "/conduct",
       "title": true,
       "og:description": true,
       "description": true
@@ -754,6 +761,11 @@
      "text": "No membership needed — you just come; an RSVP with your name is all the club asks."
     },
     {
+     "page": "/conduct",
+     "section": "Anyone can come",
+     "text": "You just come; an RSVP with your name is all the club asks."
+    },
+    {
      "page": "/join",
      "section": "What we do",
      "text": "No membership needed — you just come; an RSVP with your name is all the club asks."
@@ -762,6 +774,7 @@
    "fragmentsFound": [],
    "on": [
     "/",
+    "/conduct",
     "/join"
    ],
    "undeclared": []
@@ -1210,15 +1223,21 @@
    "owner": "/join",
    "status": "shipped",
    "ruling": "D529",
-   "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested').",
+   "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested'). D673 (MS75): the conduct policy states the same rule as its own §2 sentence ('Nobody is teaching and nobody is being tested.'), so the second needle claims it on /conduct and D673 adds /conduct to this row's alsoOn.",
    "needles": [
-    "people bring textbooks, problem sets, and half-finished projects"
+    "people bring textbooks, problem sets, and half-finished projects",
+    "nobody is teaching and nobody is being tested"
    ],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [
+    {
+     "page": "/conduct",
+     "section": "The table is shared",
+     "text": "Nobody is teaching and nobody is being tested."
+    },
     {
      "page": "/join",
      "section": "What we do",
@@ -1227,6 +1246,7 @@
    ],
    "fragmentsFound": [],
    "on": [
+    "/conduct",
     "/join"
    ],
    "undeclared": []
@@ -1573,7 +1593,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "This page was rebuilt on",
-     "onPages": 6
+     "onPages": 7
     },
     {
      "page": "site-band",
@@ -1609,13 +1629,13 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Ask anyone at the table — the host is usually the one with a math book.",
-     "onPages": 6
+     "onPages": 7
     },
     {
      "page": "site-band",
      "section": "exit band",
      "text": "Or Alex Berg, the club’s named contact, on the club’s chat.",
-     "onPages": 6
+     "onPages": 7
     }
    ],
    "fragmentsFound": [],
@@ -1642,7 +1662,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "The club's first year was 2019.",
-     "onPages": 6
+     "onPages": 7
     }
    ],
    "fragmentsFound": [],
@@ -1669,7 +1689,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Formerly the Minneapolis Mathematics Book Club.",
-     "onPages": 6
+     "onPages": 7
     }
    ],
    "fragmentsFound": [],
@@ -1696,7 +1716,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored or endorsed by any of them.",
-     "onPages": 6
+     "onPages": 7
     }
    ],
    "fragmentsFound": [],
@@ -1727,6 +1747,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1737,6 +1758,7 @@
     "/",
     "/404",
     "/chat",
+    "/conduct",
     "/dates",
     "/join",
     "/past"
@@ -1769,6 +1791,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1781,6 +1804,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1793,6 +1817,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1805,6 +1830,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1815,6 +1841,7 @@
     "/",
     "/404",
     "/chat",
+    "/conduct",
     "/dates",
     "/join",
     "/past"
@@ -1864,6 +1891,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1876,6 +1904,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1888,6 +1917,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1900,6 +1930,7 @@
       "/",
       "/404",
       "/chat",
+      "/conduct",
       "/dates",
       "/join",
       "/past"
@@ -1910,6 +1941,7 @@
     "/",
     "/404",
     "/chat",
+    "/conduct",
     "/dates",
     "/join",
     "/past"
@@ -2443,10 +2475,10 @@
    "intent": "what the club is, in the one phrase a search result and a share card carry",
    "owner": "/",
    "status": "shipped",
-   "ruling": "D564",
-   "note": "A1 (S169, D564): the phrase lives in <title>, og:description and name=description and is painted nowhere on any page, which is why this row has no body needles and no body evidence - its evidence is the metadata itself, derived by design/copy-index.mjs's `metadataOnly` facts and enforced by `check:copy-index` R8. The club's own tagline sentence does not exist yet (D247, D461); when it is written it replaces the phrase in this row's claim, and R8 holds the shape then exactly as it holds it now @measured 2026-12-04 by `node design/copy-index.mjs --report`.",
+   "ruling": "D564, D673",
+   "note": "A1 (S169, D564): the phrase lives in <title>, og:description and name=description and is painted nowhere on any page, which is why this row has no body needles and no body evidence - its evidence is the metadata itself, derived by design/copy-index.mjs's `metadataOnly` facts and enforced by `check:copy-index` R8. The club's own tagline sentence was written and signed on 2026-12-16 (D673): tagline 1a replaces the phrase in this row's claim, R8 holds the shape exactly as it held it before @measured 2026-12-04 by `node design/copy-index.mjs --report`, and /conduct joins the claim's route set in the same ruling. The hero's locator lane keeps the short form 'Minneapolis math club' (D673) - the lane is not a slot the claim names.",
    "needles": [
-    "a Minneapolis math club"
+    "A Minneapolis math club with a shared table — no membership, no testing."
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -2619,6 +2651,97 @@
    ],
    "on": [
     "/chat"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I70",
+   "intent": "the club's conduct: who may come, what the shared table asks, what is not welcome, what happens when something goes wrong, and who sets it",
+   "owner": "/conduct",
+   "status": "shipped",
+   "ruling": "D673",
+   "note": "D673 (MS75, operator sign-off 2026-12-16): the conduct policy the club signed. The copy is the four sections of docs/conduct-draft-2026-12-04.md as assembled and signed - the §4 reporting bracket filled by Alex Berg ('A concern reaches Alex Berg, who sets the club's dates and reads the chat.'), the §2 framing clause dropped, and a one-line 'Who sets it' added. Two sentences on the page restate rules this index already owns elsewhere and are NOT claimed here: §1's 'You just come; an RSVP with your name is all the club asks.' is I10's (the membership rule; its 'you just come' needle reaches /conduct, so D673 adds /conduct to I10's alsoOn), and §2's 'Nobody is teaching and nobody is being tested.' is I29's (the study rule; D673 adds it as I29's second needle and /conduct to I29's alsoOn). The eleven needles here are the conduct policy's own sentences. Status is drafted with the sign-off recorded; design/copy-index.mjs derives it to shipped once the artifact carries the copy. soleSurface: the conduct policy is stated on /conduct alone - the band's 'Conduct' link is chrome and the tagline is metadata (R8), neither a body surface.",
+   "signoff": {
+    "by": "operator",
+    "on": "2026-12-16"
+   },
+   "needles": [
+    "nobody at the table is chosen by age",
+    "people bring textbooks, problem sets and half-finished projects",
+    "the person working on the problem in front of you is using the table too",
+    "the three ways a shared table stops being shared",
+    "hostile or harassing behaviour is not welcome at a meeting or in the club's chat",
+    "is not an answer to any of them",
+    "tell whoever is running the evening",
+    "a concern reaches alex berg",
+    "the club asks the behaviour to stop",
+    "the person may not be invited back",
+    "the club's leadership sets this conduct"
+   ],
+   "soleSurface": true,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/conduct",
+     "section": "Anyone can come",
+     "text": "Nobody at the table is chosen by age, how long they have done math, what they study, or whether they have come before."
+    },
+    {
+     "page": "/conduct",
+     "section": "The table is shared",
+     "text": "People bring textbooks, problem sets and half-finished projects."
+    },
+    {
+     "page": "/conduct",
+     "section": "The table is shared",
+     "text": "The person working on the problem in front of you is using the table too."
+    },
+    {
+     "page": "/conduct",
+     "section": "The table is shared",
+     "text": "Talking over them, taking the board, or explaining a result to the room instead of answering the question asked are the three ways a shared table stops being shared."
+    },
+    {
+     "page": "/conduct",
+     "section": "What is not welcome",
+     "text": "Hostile or harassing behaviour is not welcome at a meeting or in the club's chat: abusive or degrading language, intimidation, stalking, photographing or recording someone without asking, inappropriate physical contact, sexual imagery, unwelcome sexual attention, and remarks about a person's age, race, religion, gender, disability, nationality, sexual orientation, economic situation, veteran status or family status."
+    },
+    {
+     "page": "/conduct",
+     "section": "What is not welcome",
+     "text": "\"I was just joking\" is not an answer to any of them."
+    },
+    {
+     "page": "/conduct",
+     "section": "What happens when something goes wrong",
+     "text": "Tell whoever is running the evening, or say it in the club's chat, where the people who set the dates read it."
+    },
+    {
+     "page": "/conduct",
+     "section": "What happens when something goes wrong",
+     "text": "A concern reaches Alex Berg, who sets the club's dates and reads the chat."
+    },
+    {
+     "page": "/conduct",
+     "section": "What happens when something goes wrong",
+     "text": "The club asks the behaviour to stop."
+    },
+    {
+     "page": "/conduct",
+     "section": "What happens when something goes wrong",
+     "text": "If it does not, the person may not be invited back."
+    },
+    {
+     "page": "/conduct",
+     "section": "What happens when something goes wrong",
+     "text": "The club's leadership sets this conduct."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/conduct"
    ],
    "undeclared": []
   }

@@ -182,6 +182,47 @@
       ]
     },
     {
+      "route": "/conduct",
+      "audience": "first-visitor",
+      "sections": [
+        {
+          "section": "Conduct",
+          "audience": "first-visitor",
+          "goal": "a visitor who has never attended can tell, before deciding whether the room is for them, that this page is the club's own statement of what the table asks - who may come, how the table is shared, what is not welcome, what happens when something goes wrong, and who sets it (MS75). The heading is the plain word because the tagline is metadata-only (R8, D673) and the band link, the h1 and the route carry one name (D309)",
+          "style": "club-voice",
+          "settledBy": "the page and its heading are the operator's sign-off of the assembled conduct text, 2026-12-16 (D673, goal mxpnxa9s); the audience is the site's standing reader (operator's letter of 2026-11-19); style is a delegate draft in the club-voice register the chat and problems rows already carry, changeable in one edit"
+        },
+        {
+          "section": "Anyone can come",
+          "audience": "first-visitor",
+          "goal": "a visitor who has never attended knows the door is open: no membership, no RSVP beyond a name, nobody chosen by age, experience or field of study - the draft's §1 as signed, with the membership rule the index owns elsewhere (I10) stated in the page's own words",
+          "style": "club-voice",
+          "settledBy": "the draft's §1, signed off 2026-12-16 (D673); the goal's reading is a delegate summary of the signed sentences, changeable in one edit"
+        },
+        {
+          "section": "The table is shared",
+          "audience": "first-visitor",
+          "goal": "a visitor can picture the room before arriving: people work on what they brought, nobody teaches and nobody tests, and the shared table has three named ways it stops being shared - the draft's §2 as signed, framing clause dropped, with the study rule the index owns elsewhere (I29) stated in the page's own words",
+          "style": "club-voice",
+          "settledBy": "the draft's §2, signed off 2026-12-16 (D673); the goal's reading is a delegate summary of the signed sentences, changeable in one edit"
+        },
+        {
+          "section": "What is not welcome",
+          "audience": "first-visitor",
+          "goal": "a visitor knows the behaviour that is not welcome at a meeting or in the club's chat, and that 'I was just joking' is not a defence - the draft's §3 as signed, which is also the chat coverage the operator ruled (no separate variant: the existing sentence reaches the chat)",
+          "style": "club-voice",
+          "settledBy": "the draft's §3, signed off 2026-12-16 (D673); the chat-coverage reading is the operator's third ruling of 2026-12-15 carried by D673; the goal's phrasing is a delegate summary, changeable in one edit"
+        },
+        {
+          "section": "What happens when something goes wrong",
+          "audience": "first-visitor",
+          "goal": "a visitor - or a member who needs to raise something - knows the reporting route (whoever runs the evening, the chat, or Alex Berg, who sets the club's dates and reads the chat) and the consequence the club asks: the behaviour stops, or the person may not be invited back - the draft's §4 as signed, bracket filled by the operator's concerns-to-Alex-Berg ruling, with consequence 4a named",
+          "style": "club-voice",
+          "settledBy": "the draft's §4, signed off 2026-12-16 (D673); the bracket fill and consequence 4a are the operator's rulings of 2026-12-15 carried by D673; the goal's phrasing is a delegate summary, changeable in one edit"
+        }
+      ]
+    },
+    {
       "route": "/past",
       "audience": "first-visitor",
       "sections": [
@@ -213,6 +254,16 @@
       "signature": "our bot writes this section from recent channel activity",
       "ruled": "the round-8 letter's Keep register (MS37, D446)",
       "why": "the one sentence on /chat naming how the summary gets written, kept by the letter rather than cut. It is about the machinery, and that is the point: it tells a reader which words are machine-written and which are the club's."
+    },
+    {
+      "signature": "is not an answer to any of them",
+      "ruled": "the operator's sign-off on the assembled conduct text (**D673**, 2026-12-16)",
+      "why": "/conduct §3's own closing sentence, verbatim from `docs/conduct-draft-2026-12-04.md` and signed as assembled. It carries a fact a reader can use - that 'just joking' is not a defence to any item on the list - but the detector's ratified nouns are place, time, price, platform, person, number and action, and an excuse-that-is-not-one is none of them. The sentence is the club's, not the delegate's (D247), and D461 puts its editing back with the operator."
+    },
+    {
+      "signature": "leadership sets this conduct",
+      "ruled": "the operator's sign-off on the assembled conduct text (**D673**, 2026-12-16)",
+      "why": "the one-line 'Who sets it' D673 quotes verbatim as part of the signed assembled text. It names the actor that sets the conduct - the club's leadership - which is a person fact the detector's noun list does not carry ('leadership' is in none of its alternations). Kept as signed rather than rewritten: the rewrite would be a new sentence the operator has not seen."
     }
   ],
   "hollow": {

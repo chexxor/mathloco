@@ -92,6 +92,28 @@
       "surfaces": "section:What we do (/join, the sentence under the two format names) <> section:Your first one (/join, the third of the three arrival rules - D392's rule, 'Expect nothing. People work on what they brought, and nobody sets an agenda.')",
       "why": "Two claims that answer different questions on one page: what a person carries into a study session (the round-7 review's reassurance about the uneven bars, shipped as the operator-granted slot `studySessionShape`), and what the room does with nobody's help (D392's first-meeting rule). `check:content`'s near-duplicate rule is a content-word detector, not a semantic one, and this pair sits at its floor - 3 shared content words, jaccard 0.214, overlap exactly 0.5 - so it is registered here rather than reworded, because the review's words are the reviewer's draft and D415 keeps them correctable in the slot instead of edited to satisfy a detector. A re-word that drops the shared words below 3 retires this row on its own, per the gate's own note.",
       "measuredAt": "2026-11-18"
+    },
+    {
+      "signature": "hostile or harassing behaviour is not welcome at a meeting or in the club's chat abusive or degrading language intimidation stalking photographing or recording someone without asking inappropriat <> or alex berg the club's named contact on the club's chat",
+      "shared": 3,
+      "jaccard": 0.073,
+      "overlap": 0.5,
+      "status": "open",
+      "ruled": null,
+      "surfaces": "#main:What is not welcome (/conduct §3's list, signed as assembled in D673) <> footer:the closing block's named-route line on every built page (D616)",
+      "why": "A vocabulary collision, not a repeated claim: the shared content words are club, chat and contact, and contact means physical contact on one side and the club's named contact on the other (jaccard 0.073 - the page's longest sentence against a micro line, at the rule's overlap floor). Both sentences are the club's: §3 is the draft's own and signed (D673); the footer line is the standing named route (D616). Registered open because neither side can be deleted without a ruling, and the detector is a content-word one, not a semantic one - this is its floor case. @measured 2026-12-16 by `node scripts/check-content.mjs --print-baseline`.",
+      "measuredAt": "2026-12-16"
+    },
+    {
+      "signature": "a concern reaches alex berg who sets the club's dates and reads the chat <> or alex berg the club's named contact on the club's chat",
+      "shared": 4,
+      "jaccard": 0.364,
+      "overlap": 0.667,
+      "status": "open",
+      "ruled": null,
+      "surfaces": "#main:What happens when something goes wrong (/conduct §4's reporting route - the sentence the operator's letter of 2026-12-15 routed to Alex Berg and D673 signed) <> footer:the closing block's named-route line on every built page (D616: \"Or Alex Berg, the club's named contact, on the club's chat.\")",
+      "why": "A real repeat of one fact on one page: both sentences say Alex Berg reads the club's chat. Both sides are operator-owned and neither exit is the delegate's - the §4 sentence is the reporting route the operator's letter ruled ('Concerns go to Alex Berg') and signed as assembled (D673); the footer line is the standing named-route furniture (D616) that paints on every built page. The repeat is the one-name discipline (D309) working - the site names one contact - but whether /conduct pays for it twice is the operator's copy decision: accept it (rule this row), or reword one side. @measured 2026-12-16 by `node scripts/check-content.mjs --print-baseline`.",
+      "measuredAt": "2026-12-16"
     }
   ]
 }

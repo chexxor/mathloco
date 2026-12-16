@@ -233,7 +233,7 @@ const leader = value(content.leadership);
         `signUpPaths()` already prints "Join the Meetup group", and `check:join-page` already pins "Join the Meetup
         group" on `/join`. `check:rsvp-page` and `check:page-exit` read the `data-rsvp-platform` handles and the
         hrefs, not these words, so relabelling moves no gate. */}
-    <div data-cta-block="calendar-feed meetup-group discord-server facebook-group">
+    <div data-cta-block="calendar-feed conduct-page meetup-group discord-server facebook-group">
     <nav
       aria-label="Where to next"
       class="justify-end flex flex-wrap items-center gap-x-6 gap-y-2"
@@ -253,6 +253,21 @@ const leader = value(content.leadership);
         class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
       >
         Add to a calendar
+      </a>
+      {/* MS75 (**D673**, MS75 row of 2026-12-04, **S173**, **D568**): the conduct page's only route. The label
+          is the destination word itself - D309's one-name rule holds band, h1 and route to one word, and the
+          fifth nav label stays refused (335px against the 276px the 320 floor offers). The band block is the
+          map MS41 declared (one element, every standing exit), so the link joins it rather than standing
+          alone; the sr-only span is the same disclosure mechanism the off-site rows' new-tab qualifier wears
+          (S041): the registry's ask word rides the accessible name, because the label carries no verb and the
+          shared block carries no prose of this destination's own. Internal, so no hue, no target, no tab
+          qualifier - the band's own text colour, the same class list the other exits share. */}
+      <a
+        href='/conduct'
+        data-cta="conduct-page"
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+      >
+        Conduct<span class="sr-only">, what the club asks at its table</span>
       </a>
       <!-- Round-4 brief §9b (2026-11-15, D346): this href used to be `${config.URLs.meetupGroup}/join` - still
            readable at `git show 5cd128f:src/components/Footer.astro:81` - so the site addressed one group two ways

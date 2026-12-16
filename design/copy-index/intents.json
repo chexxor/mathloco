@@ -12,6 +12,7 @@
     "/",
     "/404",
     "/chat",
+    "/conduct",
     "/dates",
     "/join",
     "/past",
@@ -93,7 +94,7 @@
     "claims": [
       {
         "intent": "I61",
-        "phrase": "a Minneapolis math club",
+        "phrase": "A Minneapolis math club with a shared table — no membership, no testing.",
         "slots": [
           "title",
           "og:description",
@@ -105,10 +106,11 @@
           "/chat",
           "/dates",
           "/join",
-          "/past"
+          "/past",
+          "/conduct"
         ],
-        "ruling": "D564",
-        "why": "The descriptor the artifact already carries in every route's metadata. It is not the club's tagline sentence - the club has never written one (D247, D461) - it is the phrase that answers 'what is this?' to a reader arriving from a search result or a share card. A1 chose metadata over a painted line because a painted line costs 65-73 px of page height and reaches a reader who is already on the page @measured 2026-12-03 by `node design/ms45-variations.mjs`. When the club writes its own tagline, THIS is the row the phrase goes in, and the same rule holds: in the slots, painted nowhere."
+        "ruling": "D564, D673",
+        "why": "The club's tagline sentence 1a, ruled 2026-12-16 (D673) - it REPLACES the descriptor this row carried ('a Minneapolis math club'), because 1a already subsumes 'a Minneapolis math club' and a join would print the descriptor twice. The row this claim always said the phrase would go in (the why below, answered). A1's shape is unchanged (S169, D564; wired S174, D569): the phrase lives in <title>, og:description and name=description on every route the claim names - /conduct added to that set by D673 - and is painted on no page. The hero's locator lane keeps the short form 'Minneapolis math club' (D673); the lane is not a slot this claim names. Original why, kept as provenance: 'The descriptor the artifact already carries in every route's metadata... A1 chose metadata over a painted line because a painted line costs 65-73 px of page height and reaches a reader who is already on the page @measured 2026-12-03 by `node design/ms45-variations.mjs`. When the club writes its own tagline, THIS is the row the phrase goes in, and the same rule holds: in the slots, painted nowhere.'"
       }
     ],
     "exemptions": [
@@ -373,6 +375,11 @@
           "why": "MS69 (S156, D550): same two slots, painted in the empty-state 'How a meeting works' block",
           "ruling": "D550",
           "state": "the surface has no rows to print"
+        },
+        {
+          "page": "/conduct",
+          "why": "D673 (MS75): the conduct policy restates the membership rule; the signed §1 sentence 'You just come; an RSVP with your name is all the club asks.' carries this row's 'you just come' needle, so the membership idea is declared on /conduct too.",
+          "ruling": "D673"
         }
       ]
     },
@@ -606,10 +613,18 @@
       "owner": "/join",
       "status": "shipped",
       "needles": [
-        "people bring textbooks, problem sets, and half-finished projects"
+        "people bring textbooks, problem sets, and half-finished projects",
+        "nobody is teaching and nobody is being tested"
       ],
       "ruling": "D529",
-      "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested')."
+      "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested'). D673 (MS75): the conduct policy states the same rule as its own §2 sentence ('Nobody is teaching and nobody is being tested.'), so the second needle claims it on /conduct and D673 adds /conduct to this row's alsoOn.",
+      "alsoOn": [
+        {
+          "page": "/conduct",
+          "why": "D673 (MS75): the conduct policy's §2 states the shared-table rule this row owns; the signed sentence 'Nobody is teaching and nobody is being tested.' is the studySessionShape slot's own clause, so the needle and the ownership extend to /conduct.",
+          "ruling": "D673"
+        }
+      ]
     },
     {
       "id": "I30",
@@ -1010,10 +1025,10 @@
       "status": "shipped",
       "metadataOnly": true,
       "needles": [
-        "a Minneapolis math club"
+        "A Minneapolis math club with a shared table — no membership, no testing."
       ],
-      "ruling": "D564",
-      "note": "A1 (S169, D564): the phrase lives in <title>, og:description and name=description and is painted nowhere on any page, which is why this row has no body needles and no body evidence - its evidence is the metadata itself, derived by design/copy-index.mjs's `metadataOnly` facts and enforced by `check:copy-index` R8. The club's own tagline sentence does not exist yet (D247, D461); when it is written it replaces the phrase in this row's claim, and R8 holds the shape then exactly as it holds it now @measured 2026-12-04 by `node design/copy-index.mjs --report`."
+      "ruling": "D564, D673",
+      "note": "A1 (S169, D564): the phrase lives in <title>, og:description and name=description and is painted nowhere on any page, which is why this row has no body needles and no body evidence - its evidence is the metadata itself, derived by design/copy-index.mjs's `metadataOnly` facts and enforced by `check:copy-index` R8. The club's own tagline sentence was written and signed on 2026-12-16 (D673): tagline 1a replaces the phrase in this row's claim, R8 holds the shape exactly as it held it before @measured 2026-12-04 by `node design/copy-index.mjs --report`, and /conduct joins the claim's route set in the same ruling. The hero's locator lane keeps the short form 'Minneapolis math club' (D673) - the lane is not a slot the claim names."
     },
     {
       "id": "I55",
@@ -1114,6 +1129,32 @@
       ],
       "ruling": "D670 (round-20 work-order item 13, operator goal mxo0csdd, 2026-12-15)",
       "note": "Round-20 work-order item 13 (critique 2026-12-15, operator-routed): the figcaption under the thread list described the drawing's TECHNIQUE ('ink hairlines, no fills, not a scan of a book') and said nothing about what it depicts. The caption now carries the subject - the thread 'Steps you can undo' - with a short provenance tail ('The site's own drawing') because D312 puts provenance in the caption (D670, which supersedes D412's keep-the-sentence on the wording). Carried as a FRAGMENT, not a needle (the I68 precedent): a <figcaption> is furniture to design/copy-reading.mjs's prose reading - figcaption spans are dropped - so a needle matches no sentence anywhere, while the fragments list is checked against the full page text. The phrase must survive the build verbatim or this row goes stale: the caption's wording is D670's, and a re-word that drops 'a wire you can walk back' is a new copy decision, not an edit this row pre-authorises. The aria-label keeps describing the shape (what it IS, for a screen reader); the caption answers what it is ABOUT (D670)."
+    },
+    {
+      "id": "I70",
+      "intent": "the club's conduct: who may come, what the shared table asks, what is not welcome, what happens when something goes wrong, and who sets it",
+      "owner": "/conduct",
+      "status": "drafted",
+      "signoff": {
+        "by": "operator",
+        "on": "2026-12-16"
+      },
+      "needles": [
+        "nobody at the table is chosen by age",
+        "people bring textbooks, problem sets and half-finished projects",
+        "the person working on the problem in front of you is using the table too",
+        "the three ways a shared table stops being shared",
+        "hostile or harassing behaviour is not welcome at a meeting or in the club's chat",
+        "is not an answer to any of them",
+        "tell whoever is running the evening",
+        "a concern reaches alex berg",
+        "the club asks the behaviour to stop",
+        "the person may not be invited back",
+        "the club's leadership sets this conduct"
+      ],
+      "ruling": "D673",
+      "note": "D673 (MS75, operator sign-off 2026-12-16): the conduct policy the club signed. The copy is the four sections of docs/conduct-draft-2026-12-04.md as assembled and signed - the §4 reporting bracket filled by Alex Berg ('A concern reaches Alex Berg, who sets the club's dates and reads the chat.'), the §2 framing clause dropped, and a one-line 'Who sets it' added. Two sentences on the page restate rules this index already owns elsewhere and are NOT claimed here: §1's 'You just come; an RSVP with your name is all the club asks.' is I10's (the membership rule; its 'you just come' needle reaches /conduct, so D673 adds /conduct to I10's alsoOn), and §2's 'Nobody is teaching and nobody is being tested.' is I29's (the study rule; D673 adds it as I29's second needle and /conduct to I29's alsoOn). The eleven needles here are the conduct policy's own sentences. Status is drafted with the sign-off recorded; design/copy-index.mjs derives it to shipped once the artifact carries the copy. soleSurface: the conduct policy is stated on /conduct alone - the band's 'Conduct' link is chrome and the tagline is metadata (R8), neither a body surface.",
+      "soleSurface": true
     }
   ]
 }

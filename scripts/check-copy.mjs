@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// check-copy.mjs — the copy slots that carry the club's descriptor stay the same phrase, in the same dash,
+// check-copy.mjs — the copy slots that carry the club's tagline stay the same phrase, in the same dash,
 // in the slots a search result and a social card read.
 //
 //   npm run check:copy             # the three slots against each other, and against the descriptor rulings
 //   npm run check:copy:selftest    # plant each defect this gate exists to catch; each must go red
 //   node scripts/check-copy.mjs --list-rules
 //
-// Why a gate and not a comment. The descriptor is not one string, it is one phrase in three slots that live in
-// three files: the hero's label lane (`src/components/HeroSection.astro`, the words a visitor reads), `seo.title`
+// Why a gate and not a comment. The phrase is not one string, it is one phrase in slots that live in three
+// files: the hero's label lane (`src/components/HeroSection.astro`, the words a visitor reads), `seo.title`
 // (`src/config.json`, which becomes `og:title` and `twitter:title`, i.e. the words a search result bolds and a
 // link card prints), and the homepage's own `<Layout title=...>` (`src/pages/index.astro`, the `<title>` a crawler
 // is given). They are coupled by ruling, not by code: `index.astro` deliberately duplicates `config.seo.title`
@@ -15,6 +15,15 @@
 // when only two of the three carried the 2026-11-08 ruling (the lane said one thing, the metadata another, and
 // the drift survived a whole green `verify` because nothing read the three together). This gate is the thing that
 // reads them together: it fails on the class, not on this one instance of it.
+//
+// **D673 (2026-12-16)** moved the coupling, and this file moved with it in the same commit. The club wrote its
+// tagline sentence ("A Minneapolis math club with a shared table — no membership, no testing."), and it
+// REPLACED the plain descriptor in the title slots: `seo.title` and the page `<title>` now carry the tagline,
+// and the hero lane keeps the short form 'Minneapolis math club' — the lane is not a slot the metadata-only
+// claim names (R8, D569), so `slot-coupling` no longer equates the lane to the title's descriptor half. What
+// stays coupled is the pair D247 is about: `seo.title` and the page `<title>`, which the page duplicates on
+// purpose. The phrase itself is held by `check:copy-index` R8 (the metadataOnly claim reads the built slots);
+// this gate holds the shape, the city and the dash.
 //
 // What it does NOT fix, and says so out loud: the ARTICLE. The lane drops the article because it is a label; a
 // title keeps it because a title is read as a sentence fragment ("Matheapolis - a Minneapolis math club"). Both
@@ -93,16 +102,19 @@ function titleDescriptor(title, name) {
 const RULES = [
   {
     name: 'slot-coupling',
-    why: 'the hero lane, seo.title and the page <title> are the same phrase (D247: two of three is this defect class)',
+    why: 'seo.title and the page <title> carry the club\'s tagline in one shape (D247: two of the title slots is this defect class; D673 moved the coupling off the hero lane, which keeps the short form)',
     check: ({ lane, titleConfig, titlePage, name }) => {
-      if (!lane) return `hero lane not found in ${SLOTS[0].file} — the lane is the phrase's reader-facing half`;
+      // The lane is still read here, and a null lane still fails: a slot that reads null is the drift D247
+      // records, and this rule is the one that reads all three slots together. What D673 moved is the
+      // EQUATION — the lane no longer has to equal the title's descriptor half, because the tagline replaced
+      // the descriptor in the title slots and the lane keeps the short form 'Minneapolis math club'.
+      if (!lane) return `hero lane not found in ${SLOTS[0].file} — the lane is the descriptor's reader-facing half, and a slot that reads null is the defect class`;
       const dConfig = titleDescriptor(titleConfig, name);
       const dPage = titleDescriptor(titlePage, name);
-      if (dConfig === null) return `seo.title is not "<name> - a <descriptor>": ${JSON.stringify(titleConfig)}`;
-      if (dPage === null) return `<Layout title> is not "<name> - a <descriptor>": ${JSON.stringify(titlePage)}`;
+      if (dConfig === null) return `seo.title is not "<name> - <tagline>": ${JSON.stringify(titleConfig)}`;
+      if (dPage === null) return `<Layout title> is not "<name> - <tagline>": ${JSON.stringify(titlePage)}`;
       const problems = [];
       if (dConfig !== dPage) problems.push(`seo.title ${JSON.stringify(dConfig)} vs page <title> ${JSON.stringify(dPage)} — the page duplicates config on purpose, so a difference is a one-file edit`);
-      if (dConfig !== lane) problems.push(`hero lane ${JSON.stringify(lane)} vs descriptor ${JSON.stringify(dConfig)} — the lane carries the phrase without its article`);
       return problems.length ? problems.join('; ') : null;
     },
   },
@@ -216,25 +228,27 @@ const MUTATIONS = [
     name: 'lane loses the phrase (the 2026-11-08 drift, planted)',
     file: 'src/components/HeroSection.astro',
     apply: (t) => t.replace("const locator = 'Minneapolis math club';", "const locator = 'math club';"),
-    expect: ['slot-coupling', 'city-named'],
+    // D673: the lane is no longer equated to the title's descriptor half, so the drift this planting stands
+    // for is now named by city-named alone - the lane stops naming the city the pun sits in.
+    expect: ['city-named'],
   },
   {
     name: 'a title keeps the superseded metro pair',
     file: 'src/config.json',
-    apply: (t) => t.replace(`"title": "Matheapolis - a Minneapolis math club"`, `"title": "Matheapolis - a Minneapolis${EN_DASH}St. Paul math club"`),
+    apply: (t) => t.replace(`"title": "Matheapolis - A Minneapolis math club with a shared table — no membership, no testing."`, `"title": "Matheapolis - A Minneapolis${EN_DASH}St. Paul math club with a shared table — no membership, no testing."`),
     expect: ['slot-coupling', 'metro-pair'],
   },
   {
     name: 'a title goes back to the region word',
     file: 'src/pages/index.astro',
-    apply: (t) => t.replace("title='Matheapolis - a Minneapolis math club'", "title='Matheapolis - a Twin Cities math club'"),
+    apply: (t) => t.replace("title='Matheapolis - A Minneapolis math club with a shared table — no membership, no testing.'", "title='Matheapolis - a Twin Cities math club with a shared table — no membership, no testing.'"),
     expect: ['slot-coupling', 'region-word'],
   },
   {
     name: 'the descriptor stops naming the city the pun sits in',
     file: 'src/components/HeroSection.astro',
     apply: (t) => t.replace("const locator = 'Minneapolis math club';", "const locator = 'math club for the region';"),
-    expect: ['slot-coupling', 'city-named'],
+    expect: ['city-named'],
   },
   {
     name: 'the lane goes back to a next-date (D239)',
@@ -258,13 +272,13 @@ const MUTATIONS = [
   {
     name: 'a metro pair reappears joined with a hyphen',
     file: 'src/config.json',
-    apply: (t) => t.replace(`"title": "Matheapolis - a Minneapolis math club"`, `"title": "Matheapolis - a Minneapolis-St. Paul math club"`),
+    apply: (t) => t.replace(`"title": "Matheapolis - A Minneapolis math club with a shared table — no membership, no testing."`, `"title": "Matheapolis - A Minneapolis-St. Paul math club with a shared table — no membership, no testing."`),
     expect: ['slot-coupling', 'metro-pair', 'dash-discipline'],
   },
   {
     name: 'the page stops duplicating the config title',
     file: 'src/pages/index.astro',
-    apply: (t) => t.replace("title='Matheapolis - a Minneapolis math club'", "title='Matheapolis'"),
+    apply: (t) => t.replace("title='Matheapolis - A Minneapolis math club with a shared table — no membership, no testing.'", "title='Matheapolis'"),
     expect: ['slot-coupling'],
   },
   {
