@@ -30,10 +30,10 @@
         {
           "section": "We work through math together",
           "audience": "first-visitor",
-          "goal": "they can name the club, place it in a city, see the next date and the place it is at, and start by signing up for that date or reading the chat - and believe, from the proof line at the card, that the club is established and active (its rating and its founding year, each fetched and dated; the member count is fetched and dated in the snapshot, and D265 keeps it off the page), that people like them are welcome at the table, and that a named person answers a question before they turn up",
+          "goal": "they can name the club, place it in a city, see the next date and the place it is at, and start by signing up for that date or reading the chat - and believe, from the proof line at the card, that the club is established and active (its rating and its founding year, each fetched and dated; the member count is fetched and dated in the snapshot, and D265 keeps it off the page), that people like them are welcome at the table, and that a named person answers a question before they turn up, that they can find the table once inside (people with math books out, or a table tent naming the group), and that the venues the club has used have no steps",
           "ms44": "MS44 R4 (S119, the operator's walk of 2026-11-26): this block answers and does not explain. As of 2026-11-27 the meeting block is a two-zone card (`data-event-rail` before `data-event-copy`, the grammar /dates rows already carry) and the 'There is no syllabus...' paragraph sits under 'How it works' instead; design/section-scope.json is the record check:section-scope reads.",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; section renamed with the h1 under S221/D621 (2026-12-09): the masthead now carries the claim, the wordmark stays in the header nav and footer, and the lede's first sentence names the club; MS86 (D679, the service audit's P1-1, 2026-12-17) adds the three beliefs the proof cluster carries - fetched standing proof, audience, named contact - to the goal as a delegate draft pending the operator's ratification, the goal's own workflow listing new sentences in the session report"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; section renamed with the h1 under S221/D621 (2026-12-09): the masthead now carries the claim, the wordmark stays in the header nav and footer, and the lede's first sentence names the club; MS86 (D679, the service audit's P1-1, 2026-12-17) adds the three beliefs the proof cluster carries - fetched standing proof, audience, named contact - to the goal as a delegate draft pending the operator's ratification, the goal's own workflow listing new sentences in the session report; MS86 logistics (D680, the operator's answers of 2026-12-17) add the finding-the-table and step-free beliefs as a delegate draft pending ratification"
         },
         {
           "section": "What we take up",
@@ -264,6 +264,11 @@
       "signature": "leadership sets this conduct",
       "ruled": "the operator's sign-off on the assembled conduct text (**D673**, 2026-12-16)",
       "why": "the one-line 'Who sets it' D673 quotes verbatim as part of the signed assembled text. It names the actor that sets the conduct - the club's leadership - which is a person fact the detector's noun list does not carry ('leadership' is in none of its alternations). Kept as signed rather than rewritten: the rewrite would be a new sentence the operator has not seen."
+    },
+    {
+      "signature": "no steps in the venues",
+      "ruled": "the operator's answers of 2026-12-17 (**D680**), listed for ratification in the 2026-12-17 session report",
+      "why": "MS86 logistics field 3, the operator's fact scoped exactly as given: a reader who learns the venues the club has used have no steps knows something they can use before committing to come in. The detector's ratified nouns carry no accessibility class, and rewriting the sentence to carry one would change the operator's scoped wording - the same scoping that defers transit to MS89. Kept as the operator gave it; if ratification retracts the sentence, the slot returns to null and this row leaves with it (rule of exit: an exemption for a defect that is no longer there is itself a defect)."
     }
   ],
   "hollow": {

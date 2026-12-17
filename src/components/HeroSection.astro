@@ -104,6 +104,13 @@ const focus = value(content.focus);
 // read, never typed: no figure and no name is a literal in this file.
 const proof = readProof();
 const leader = value(content.leadership);
+// MS86 logistics (the operator's answers of 2026-12-17, D680): the two venue facts the operator
+// has given - how to find the table inside the venue, and the access fact of the venues the club
+// has used. Each paints only while its slot carries a value (value() returns null otherwise, D415:
+// a cleared slot paints nothing); the transit slot stays null by ruling (deferred to MS89), so
+// nothing paints for it.
+const findingTheTable = value(content.findingTheTable);
+const stepFree = value(content.stepFree);
 // MS51 (S131, D515) put the notification sentence inside the meeting card; MS78 (S194, D589) took it out, so
 // this file no longer reads `schedule.notifyLine` at all. The slot still feeds `/dates`'s lede
 // (`src/components/Schedule.astro`), which is where the fact about how a date change reaches a reader lives -
@@ -593,6 +600,18 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
               Ask {leader} in the club's chat before you turn up.
             </p>
           )}
+        </div>
+      )}
+      {/* MS86 logistics (D680): the operator's venue facts, beside the proof cluster. State-bound
+          like the cluster - logistics answer how a visitor gets in once they are there, so they
+          print in the hero's with-date state - but guarded by `nextMeeting` ALONE, not by the
+          proof snapshot: these are the operator's facts, not fetched figures, and a tombstoned
+          Meetup snapshot must not erase them. Each <p> paints only while its slot carries a
+          value (Rule 0's shape: omit, never default). */}
+      {(findingTheTable !== null || stepFree !== null) && (
+        <div data-venue-logistics class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
+          {findingTheTable !== null && <p>{findingTheTable}</p>}
+          {stepFree !== null && <p>{stepFree}</p>}
         </div>
       )}
       {/* MS50 (S130, D514) made the hero's "no date ahead" state visible; MS69 (S156, D550) made it answer.

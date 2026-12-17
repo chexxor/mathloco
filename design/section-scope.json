@@ -56,6 +56,18 @@
           "about": "the club and its next meeting",
           "source": "HeroSection.astro proof cluster (MS86, D679): the named contact, composed from the leadership slot (D415), never typed",
           "note": "State-bound by design (D679), and by the slot: the sentence paints only while the leadership slot carries a name (value() returns null for an empty slot, so a cleared slot paints no line and this row goes stale with it - the D540 rule). The needle is \"before you turn up\", never the name: the name is data (D415), and a row that typed it would go stale the day the operator corrected it."
+        },
+        {
+          "needle": "table tent naming the group",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro venue-logistics block (MS86, D680): how to find the table inside the venue, the operator's answer of 2026-12-17",
+          "note": "State-bound by design (D680), like the proof cluster: logistics answer how a visitor gets in once they are there, so they print in the hero's with-date state, but guarded by nextMeeting alone - the operator's fact, not a fetched figure, so a tombstoned proof snapshot does not erase it. The row goes stale with the slot (D540): a cleared slot paints no sentence."
+        },
+        {
+          "needle": "no steps in the venues",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro venue-logistics block (MS86, D680): the access fact of the venues the club has used, the operator's answer of 2026-12-17",
+          "note": "State-bound as above (D680). The claim keeps the operator's scoping - 'the venues we have used', never an absolute accessibility promise - because the venue changes semi-regularly (the same fact that defers transit to MS89)."
         }
       ],
       "movedOut": [

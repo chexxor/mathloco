@@ -1186,6 +1186,28 @@
       ],
       "ruling": "D679",
       "note": "MS86 (D679, 2026-12-17): 'Ask <leadership slot> in the club's chat before you turn up.' — the named human and the place to ask, near the card, and the footer's named-contact line ('Or <name>, the club's named contact, on the club's chat.') retires in the same commit (I39's note records the retirement; the closing-block region's row for it left design/section-scope.json there too, or R1-row-stale would read the retirement as a defect). ONE sentence on purpose: the split form ('Questions before you turn up? Ask <name> in the club's chat.') left the second sentence needing a name-free needle, and the only phrase it could carry ('in the club's chat') collides with WhyJoinUs's 'Threads that are open in the club's chat' on the same page — one sentence, one needle, this row's 'before you turn up', which the sentence keeps at its end. The needle is the stable phrase, never the name: the name is composed from `src/content.json`'s `leadership` slot at render (D415: one home, a correction is a one-line edit), so a corrected name does not orphan this row. I54's no-date-state sentence ('<name> sets the club's dates and reads its chat', /dates) is a different idea on a different surface and stays. Shipped under the 2026-12-17 goal grant; listed for operator ratification in the session report."
+    },
+    {
+      "id": "I74",
+      "intent": "how a visitor finds the table inside the venue once through the door: people with math books out, or a table tent naming the group",
+      "owner": "/",
+      "status": "shipped",
+      "needles": [
+        "table tent naming the group"
+      ],
+      "ruling": "D680",
+      "note": "MS86 logistics field 1 (the operator's answer of 2026-12-17, D680): 'You'll find the table by looking for people with math books out, or a table tent naming the group.' - the operator's words shaped minimally into the club's voice and listed for ratification. Paints in the hero's `data-venue-logistics` block beside the proof cluster on `/`, state-bound to the with-date state but guarded by `nextMeeting` alone (D680: an operator fact, not a fetched figure - a tombstoned proof snapshot must not erase it); the slot is `findingTheTable` in `src/content.json`, sourced and dated (D415: one home). The needle is the stable phrase; a rejection retracts the sentence and returns the slot to null."
+    },
+    {
+      "id": "I75",
+      "intent": "the venues the club has used have no steps - the access fact a visitor needs before committing to come in",
+      "owner": "/",
+      "status": "shipped",
+      "needles": [
+        "no steps in the venues"
+      ],
+      "ruling": "D680",
+      "note": "MS86 logistics field 3 (the operator's answer of 2026-12-17, D680): 'No steps in the venues we have used.' - the access fact, scoped exactly as the operator gave it and promising no more, because the venue changes semi-regularly (the same fact that defers transit to MS89). Paints in the hero's `data-venue-logistics` block beside the proof cluster on `/`, guarded as I74 (D680); the slot is `stepFree` in `src/content.json`, sourced and dated. Field 2 (transit) is deferred by the operator's ruling to MS89 with its trigger named - no sentence ships for it (D148)."
     }
   ]
 }

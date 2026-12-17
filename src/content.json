@@ -17,25 +17,20 @@
     "note": "Painted on the two calendar surfaces that have no date to print (src/components/CalendarAnswer.astro's `contact` block), as the route to a person: the sentence points at /chat, which is the channel the club actually answers in. Since MS86 (D679) the name is ALSO composed near the meeting card on `/` (I73's sentence) - one home (D415); the sentence is prose, not a chat control, and adds no anchor (S163, D558 untouched). The footer's named-contact line retired in the same commit (I73)."
   },
   "findingTheTable": {
-    "value": null,
-    "placeholder": "[OPERATOR: confirm: how a visitor finds the table inside the venue, once through the door]",
-    "source": null,
-    "asOf": null,
-    "note": "MS86 logistics field: the operator's fact, never invented; wiring is a follow-up session (record 0010)."
+    "value": "You'll find the table by looking for people with math books out, or a table tent naming the group.",
+    "source": "the operator's answers of 2026-12-17 (D680)",
+    "asOf": "2026-12-17"
   },
   "transit": {
     "value": null,
-    "placeholder": "[OPERATOR: confirm: transit in two lines - how a visitor who is not driving reaches the venue]",
     "source": null,
     "asOf": null,
-    "note": "MS86 logistics field: the operator's fact, never invented; wiring is a follow-up session (record 0010)."
+    "note": "DEFERRED by the operator's ruling of 2026-12-17 (D680): the venue changes semi-regularly, so transit is per-venue, never a global sentence. Trigger (D148): MS89 - per-venue facts replace this slot."
   },
   "stepFree": {
-    "value": null,
-    "placeholder": "[OPERATOR: confirm: whether the venue is step-free or has stairs, and how many]",
-    "source": null,
-    "asOf": null,
-    "note": "MS86 logistics field: the operator's fact, never invented; wiring is a follow-up session (record 0010)."
+    "value": "No steps in the venues we have used.",
+    "source": "the operator's answers of 2026-12-17 (D680)",
+    "asOf": "2026-12-17"
   },
   "focus": {
     "value": null,

@@ -27,10 +27,10 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 57,
-  "claimed": 57,
-  "intents": 72,
-  "shipped": 60,
+  "bodySentences": 59,
+  "claimed": 59,
+  "intents": 74,
+  "shipped": 62,
   "drafted": 0,
   "missing": 12,
   "duplicateIntentIds": 13,
@@ -2794,6 +2794,60 @@
      "page": "/",
      "section": "We work through math together",
      "text": "Ask Alex Berg in the club's chat before you turn up."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I74",
+   "intent": "how a visitor finds the table inside the venue once through the door: people with math books out, or a table tent naming the group",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D680",
+   "note": "MS86 logistics field 1 (the operator's answer of 2026-12-17, D680): 'You'll find the table by looking for people with math books out, or a table tent naming the group.' - the operator's words shaped minimally into the club's voice and listed for ratification. Paints in the hero's `data-venue-logistics` block beside the proof cluster on `/`, state-bound to the with-date state but guarded by `nextMeeting` alone (D680: an operator fact, not a fetched figure - a tombstoned proof snapshot must not erase it); the slot is `findingTheTable` in `src/content.json`, sourced and dated (D415: one home). The needle is the stable phrase; a rejection retracts the sentence and returns the slot to null.",
+   "needles": [
+    "table tent naming the group"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "We work through math together",
+     "text": "You'll find the table by looking for people with math books out, or a table tent naming the group."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I75",
+   "intent": "the venues the club has used have no steps - the access fact a visitor needs before committing to come in",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D680",
+   "note": "MS86 logistics field 3 (the operator's answer of 2026-12-17, D680): 'No steps in the venues we have used.' - the access fact, scoped exactly as the operator gave it and promising no more, because the venue changes semi-regularly (the same fact that defers transit to MS89). Paints in the hero's `data-venue-logistics` block beside the proof cluster on `/`, guarded as I74 (D680); the slot is `stepFree` in `src/content.json`, sourced and dated. Field 2 (transit) is deferred by the operator's ruling to MS89 with its trigger named - no sentence ships for it (D148).",
+   "needles": [
+    "no steps in the venues"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "We work through math together",
+     "text": "No steps in the venues we have used."
     }
    ],
    "fragmentsFound": [],
