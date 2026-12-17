@@ -69,6 +69,12 @@
  *                                        `data-surface="no-next-meeting"` wrapper, `/chat` and `/join` owe
  *                                        the `role="status"` null branch of `Meeting.astro`. Silence is not
  *                                        a state (record 0010, DESIGN.md "States").
+ *   FAIL  zero-answer-unposted         the calendar is at zero and the surface's answer never names where
+ *                                        the next date will be posted — the service audit's P0-3 (2026-
+ *                                        12-17): a state designed to answer "no date is set" still owes the
+ *                                        reader the one fact that follows it — where the next date lands
+ *                                        (S238/D676: Meetup announces; the round-11 copy already says "the
+ *                                        next date is posted here, and on Meetup").
  *
  * Deliberately NOT enforced here: the feed's stamps and cancelled rows (`check:feed-truth`, W7), the exit
  * weights and platform pairs of the empty notice (`check:empty-window`), the notice grammar at every clock
@@ -189,6 +195,24 @@ const visibleText = (html) => html
 const HEADINGS = (html) => [...html.matchAll(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/g)]
   .map((m) => m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
 
+/** The zero surface's own bytes: the element carrying `data-surface="no-next-meeting"`, to its matching
+ *  close. A rule that read the whole page would pass a silent answer whose footer happens to mention the
+ *  channel; the answer is what the reader sees beside the state's name, so the rule reads the answer. */
+const zeroRegion = (html) => {
+  const open = html.match(/<([\w-]+)[^>]*data-surface="no-next-meeting"[^>]*>/);
+  if (!open) return null;
+  const tag = open[1];
+  const scan = new RegExp(`<${tag}(?=[\\s>])|</${tag}>`, 'g');
+  scan.lastIndex = open.index + open[0].length;
+  let depth = 1;
+  let m;
+  while ((m = scan.exec(html)) !== null) {
+    depth += m[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) return html.slice(open.index, scan.lastIndex);
+  }
+  return html.slice(open.index);
+};
+
 const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
 
 /** The count a `/dates` masthead headline carries, or null when it carries none (the frame phrase
@@ -291,6 +315,20 @@ export function verdict(html, route, ctx) {
     }
     if ((route === '/chat' || route === '/join') && !/role="status"/.test(html)) {
       fails.push(`zero-surface-silent: ${route} at clock ${today} holds a zero calendar and paints no role="status" null branch - the meeting module's zero state (round-11 §1) is the page's answer`);
+    }
+  }
+
+  // 8. The zero answer names where the next date WILL be posted (the service audit's P0-3, 2026-12-17:
+  //    "nobody has designed that page"). A state that says "no date is set" and never says where the next
+  //    one lands leaves the reader with the audit's exact complaint. The announcement channel is named by
+  //    S238/D676 - Meetup is where the club announces - and the round-11 copy already carries it; this
+  //    rule holds the answer to that sentence, so a copy edit cannot quietly drop the one fact the zero
+  //    state owes the visitor. The channel must be in the answer's OWN visible text: a footer mention is
+  //    not the state answering.
+  if (zero && (route === '/' || route === '/dates')) {
+    const region = zeroRegion(html);
+    if (region !== null && !/meetup/i.test(visibleText(region))) {
+      fails.push(`zero-answer-unposted: ${route} at clock ${today} answers the zero calendar without naming where the next date will be posted - the state owes the announcement channel (S238/D676: Meetup; the copy says "the next date is posted here, and on Meetup")`);
     }
   }
   return fails;
@@ -429,6 +467,7 @@ if (selftest) {
     { name: 'the words "Next meeting" painted over a zero calendar', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('</main>', `<p>Next meeting · ${anchorDate}</p></main>`), expect: 'next-label-on-zero-calendar' },
     { name: `the hero card re-dated behind the clock (t-1d card -> ${addDays(zeroInst.today, -1)})`, route: '/', page: pages[instants[0].name]['/'], mutate: (h) => h.replace(/(data-surface="next-meeting"[^>]*data-date=")[^"]*(")/, `$1${addDays(pages[instants[0].name]['/'].ctx.today, -1)}$2`), expect: 'past-next-label' },
     { name: 'the zero-state answer block renamed out of existence (the zero calendar)', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('data-surface="no-next-meeting"', 'data-surface="calendar-mystery"'), expect: 'zero-surface-silent' },
+    { name: `the zero answer renamed so it never names where the next date is posted (the article's P0-3)`, route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace(/The club announces every date in its Meetup group[^<]*/, 'The club will post again when it has a date.'), expect: 'zero-answer-unposted' },
   ];
 
   let bad = 0;
