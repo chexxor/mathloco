@@ -17,6 +17,8 @@
     "check:link-ceiling:selftest": "node scripts/check-link-ceiling.mjs --selftest",
     "check:link-integrity": "node scripts/check-link-integrity.mjs",
     "check:link-integrity:selftest": "node scripts/check-link-integrity.mjs --selftest",
+    "check:calendar-parity": "node scripts/check-calendar-parity.mjs",
+    "check:calendar-parity:selftest": "node scripts/check-calendar-parity.mjs --selftest",
     "prebuild": "node scripts/build-origin.mjs --write",
     "build": "astro build && node scripts/build-origin.mjs --stamp-sitemap && node scripts/publish-stable-stylesheet.mjs && node scripts/tokens-dump.mjs --write",
     "check:build-origin": "node scripts/check-build-origin.mjs",

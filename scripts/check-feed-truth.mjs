@@ -137,7 +137,7 @@ const verdict = (text, dates, todayDate) => {
   return out;
 };
 
-export { verdict };
+export { verdict, eventsOf, propValue, icsDateToIso };
 
 if (IS_MAIN && selftest) {
   // Plantings are byte mutations of the shipped artifact (or of a synthetic feed when the artifact is absent,

@@ -542,6 +542,12 @@ const DEPLOY = [
   // D73 class, reason in AGENTS.md); this fixture selftest is offline and rides verify, so the
   // detector cannot quietly stop being able to fail.
   { name: 'check:link-integrity:selftest', desc: 'the link-integrity gate can still fail (6 cases, 0 wrong @measured 2026-12-17 by `node scripts/check-link-integrity.mjs --selftest` (6 cases, 0 wrong): 4 plantings each named — the ghost record (the page renders 19 Dec, the destination holds 9 Dec), an RSVP path with no date context, an unreachable destination reported unverified rather than mocked green, and an empty denominator — plus 2 clean controls (a past event whose destination still holds its date, and the shipped shape of matching links)' },
+  // The service audit of 2026-12-17 (the reviewer's Round 20) P0-2 instrument: the article-named
+  // count view (`feed: N, rendered: M`) over check-feed-truth's imported verdict — the rule's home
+  // stays W7(d)/(e) there (one home per rule); this gate adds the sample size a reviewer's
+  // acceptance item asks for. Offline: the feed artifact + the rendered page + the zone clock.
+  { name: 'check:calendar-parity', desc: 'the page and the feed answer with one count (the service audit\u2019s P0-2, MS84): the rendered upcoming count equals the feed\u2019s upcoming VEVENT count, sample size printed (`feed: N, rendered: M`); the set-level rule is held by check:feed-truth W7(d)/(e), imported not reimplemented (S238/D676 name the source of truth)', needs: ['build', 'render:snapshot'] },
+  { name: 'check:calendar-parity:selftest', desc: 'the parity gate can still fail (6 cases, 0 wrong @measured 2026-12-17 by `node scripts/check-calendar-parity.mjs --selftest` (6 cases, 0 wrong): 4 plantings each named — the feed ahead of the page, the page ahead of the feed, a past VEVENT excluded from the count and named, an unreadable page red rather than skipped — plus 2 clean controls (equal counts, and the zero state))', needs: ['build', 'render:snapshot'] },
   // The page half of the join rule (S033, D303): every channel the resolver lists is painted on /join, in
   // canonical order, under a heading for its kind, at a URL its platform can have, with a stamp under 60 days;
   // nothing is painted that the resolver does not have. It reads `dist/`, so it waits for `build` (D118).
