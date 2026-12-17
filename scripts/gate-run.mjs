@@ -536,6 +536,12 @@ const DEPLOY = [
   // renders these numbers and counts nothing (S209).
   { name: 'check:link-ceiling', desc: 'no served page paints more than 6 destinations (hosts) outside its own exit band; the denominator is the served routes (/, /dates read their render snapshot), the boundary is the footer, and a page with no band or a short denominator is refused as instrument-blind (S181, D577, S199, D594; S191/D586, S203/D598)', needs: ['build', 'render:snapshot'] },
   { name: 'check:link-ceiling:selftest', desc: 'the ceiling gate can still fail (10 cases @measured 2026-12-08 by `npm run check:link-ceiling:selftest`: a 7th host, a planted host whose href is not the first attribute, a page with no exit band, a denominator short by a Worker-rendered route, a denominator with no absolute anchor, and 5 clean controls - reused hosts, a repeated URL, band-internal hosts, same-origin anchors, the shipped artifact)', needs: ['check:link-ceiling'] },
+  // The service audit of 2026-12-17 (the reviewer's Round 20) P0-1 detector: every rendered RSVP
+  // destination, fetched over the network, holds the date the page prints. The live half is OUTSIDE
+  // verify (it cannot answer without the network; verify must run offline on a fresh clone — the
+  // D73 class, reason in AGENTS.md); this fixture selftest is offline and rides verify, so the
+  // detector cannot quietly stop being able to fail.
+  { name: 'check:link-integrity:selftest', desc: 'the link-integrity gate can still fail (6 cases, 0 wrong @measured 2026-12-17 by `node scripts/check-link-integrity.mjs --selftest` (6 cases, 0 wrong): 4 plantings each named — the ghost record (the page renders 19 Dec, the destination holds 9 Dec), an RSVP path with no date context, an unreachable destination reported unverified rather than mocked green, and an empty denominator — plus 2 clean controls (a past event whose destination still holds its date, and the shipped shape of matching links)' },
   // The page half of the join rule (S033, D303): every channel the resolver lists is painted on /join, in
   // canonical order, under a heading for its kind, at a URL its platform can have, with a stamp under 60 days;
   // nothing is painted that the resolver does not have. It reads `dist/`, so it waits for `build` (D118).
