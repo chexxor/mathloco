@@ -468,6 +468,13 @@ const DEPLOY = [
   // rebrand defect no other gate sees (D261): robots.txt named the apex being retired while the sitemap
   // itself was correct.
   { name: 'check:site-host', desc: 'the artifact names one host about itself: robots, sitemap locs, canonical, og, twitter', needs: ['build'] },
+  // The D672 seam (ADR-0014): the per-host og:image rewrite lives in a POST-BUILD wrapper around the
+  // adapter-generated entry plus assets.run_worker_first in the generated config. Both halves die
+  // silently otherwise — the adapter regenerates the entry and the seam is gone, or a route is added
+  // prerendered while the worker-first list keeps the remembered list — and either death ships a card
+  // naming the build-time host on a host that is not it. This gate reads the seam against the manifest.
+  { name: 'check:ogimage-rewrite', desc: 'the per-host og:image seam survived the build: wrapper present with the canonical host config asserts, run_worker_first covering every prerendered route read from the build manifest (D672 pull, ADR-0014)', needs: ['build'] },
+  { name: 'check:ogimage-rewrite:selftest', desc: 'the ogimage-rewrite gate can still fail (4 plantings: the seam lost to an adapter regeneration, a stamped canonical host config has since retired, run_worker_first gone from the generated config, a prerendered route the worker-first list no longer covers; plus the clean control — the shipped seam)', needs: ['build'] },
   // One claim, two machines: D404 put a `noindex,nofollow` meta tag on `/past` while its shelf is empty, and
   // the sitemap still published a `<loc>` for it @measured 2026-11-18 — `grep -c past dist/client/sitemap-0.xml`
   // printed 1 beside a page printing noindex. `check:site-host` compares the host of every `<loc>`, not which
