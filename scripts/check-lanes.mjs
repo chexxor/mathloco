@@ -41,7 +41,7 @@ const WIDTHS = [
   { w: 390, h: 844 },
 ];
 const TOL = 2; // px — the axis gate's seam tolerance, the same one edges.json uses
-const CAP = 8; // lanes per route — the letter’s six, yielded for /join’s seven honest names by S227 (2a, 2026-12-13), yielded again for the full-bleed band’s eighth name on every route by S230 (2026-12-14)
+const CAP = 10; // lanes per route — the letter’s six, yielded for /join’s seven honest names by S227 (2a, 2026-12-13), yielded again for the full-bleed band’s eighth name on every route by S230 (2026-12-14), yielded a third and fourth time for the stacked exits’ two columns on every route by the operator’s letter 2026-12-17
 const LANES_PATH = 'design/lanes.json'; // the operator's file; this gate READS it, never writes it
 
 // The in-page probe, embedded so the round adds exactly ONE script file (the check:fingerprint pattern).
@@ -216,7 +216,7 @@ const runReal = () => {
  *    remove it`. The gate cannot invent a name.
  *  - lane-cap: a route names more than CAP lanes. The letter’s cap was six; operator ruling S227
  *    (2a, 2026-12-13) yields it for /join’s seven honest names; round-19’s full-bleed band adds an
- *    eighth honest name on every route (operator ruling S230, 2026-12-14), so the constant is 8 — a
+ *    eighth honest name on every route (operator ruling S230, 2026-12-14); the stacked exits add two more on every route (the operator’s letter 2026-12-17, option (a) of the 2026-12-16 lanes ratify request), so the constant is 10 — a
  *    composition that needs more names than that is not a composition.
  */
 export const laneFindings = (reports, lanes) => {
@@ -227,7 +227,7 @@ export const laneFindings = (reports, lanes) => {
   }
   for (const route of Object.keys(lanes.routes)) {
     if (!Array.isArray(lanes.routes[route]) || lanes.routes[route].length > CAP) {
-      fails.push({ rule: 'lane-cap', route, width: lanes.at, detail: `route names ${Array.isArray(lanes.routes[route]) ? lanes.routes[route].length : 'a non-array'} lanes; the gate caps a route at ${CAP} (the letter’s six, yielded for /join by S227/2a, for the band by S230)` });
+      fails.push({ rule: 'lane-cap', route, width: lanes.at, detail: `route names ${Array.isArray(lanes.routes[route]) ? lanes.routes[route].length : 'a non-array'} lanes; the gate caps a route at ${CAP} (the letter’s six, yielded for /join by S227/2a, for the band by S230, for the stacked exits’ columns by the operator’s 2026-12-17 letter)` });
     }
     for (const name of Array.isArray(lanes.routes[route]) ? lanes.routes[route] : []) {
       if (typeof lanes.lanes[name] !== 'number') {
@@ -281,7 +281,8 @@ const runSelftest = () => {
     { name: 'the tolerance is pinned from both sides: +2px passes, +3px is unnamed', lanes: LANES, rep: [mk('/', 1920, [380]), mk('/join', 1920, [500])], want: [] },
     { name: 'the tolerance is pinned from both sides: +3px fails on both routes', lanes: LANES, rep: [mk('/', 1920, [381]), mk('/join', 1920, [501])], want: ['unnamed-lane'] },
     { name: 'clean control: a seven-name route is the shape S227 ratified for /join, not a defect', lanes: { ...LANES, routes: { '/': ['origin', 'rail', 'prose-end', 'a', 'b', 'c', 'd'], '/join': ['origin', 'rail'] }, lanes: { ...LANES.lanes, a: 1, b: 2, c: 3, d: 4 } }, rep: [mk('/', 1920, [378])], want: [] },
-    { name: 'lane-cap: a route naming nine lanes is the file\u2019s defect, not the page\u2019s (the cap after S230)', lanes: { ...LANES, routes: { '/': ['origin', 'rail', 'prose-end', 'a', 'b', 'c', 'd', 'e', 'f'], '/join': ['origin', 'rail'] }, lanes: { ...LANES.lanes, a: 1, b: 2, c: 3, d: 4, e: 5, f: 6 } }, rep: [mk('/', 1920, [378])], want: ['lane-cap'] },
+    { name: 'clean control: a ten-name route is the shape the operator\u2019s 2026-12-17 letter ratified for /join, not a defect', lanes: { ...LANES, routes: { '/': ['origin', 'rail', 'prose-end', 'a', 'b', 'c', 'd', 'e', 'f', 'g'], '/join': ['origin', 'rail'] }, lanes: { ...LANES.lanes, a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7 } }, rep: [mk('/', 1920, [378])], want: [] },
+    { name: 'lane-cap: a route naming eleven lanes is the file\u2019s defect, not the page\u2019s (the cap after the operator\u2019s 2026-12-17 letter)', lanes: { ...LANES, routes: { '/': ['origin', 'rail', 'prose-end', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], '/join': ['origin', 'rail'] }, lanes: { ...LANES.lanes, a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8 } }, rep: [mk('/', 1920, [378])], want: ['lane-cap'] },
     { name: 'a route whose value is not an array is lane-cap (the shape is wrong before the page is)', lanes: { ...LANES, routes: { '/': 'origin', '/join': ['origin', 'rail'] } }, rep: [], want: ['lane-cap'] },
     { name: 'a route naming a lane the file does not define is lanes-malformed', lanes: { ...LANES, routes: { '/': ['origin', 'ghost'], '/join': ['origin', 'rail'] } }, rep: [], want: ['lanes-malformed'] },
     { name: 'a file without `at` is lanes-malformed', lanes: { lanes: LANES.lanes, routes: LANES.routes }, rep: [], want: ['lanes-malformed'] },

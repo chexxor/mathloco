@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="3895" viewBox="0 0 1920 3895" font-family="monospace" font-size="11">
 <rect width="1920" height="3895" fill="#faf9f6"/>
-<text x="8" y="16" fill="#333">check:fingerprint box evidence — / @1920 (layout viewport corrected from --window-size 1920) — 45 leaves, shell 378-&gt;1542</text>
+<text x="8" y="16" fill="#333">check:fingerprint box evidence — / @1920 (layout viewport corrected from --window-size 1920) — 46 leaves, shell 378-&gt;1542</text>
 <rect x="378" y="16" width="194" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Matheapolis [378-572]</title></rect>
 <rect x="1380" y="20" width="53" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Dates [1380-1433]</title></rect>
 <rect x="1449" y="20" width="43" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Chat [1449-1491]</title></rect>
@@ -34,7 +34,7 @@
 <rect x="378" y="3383" width="164" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the club [378-542]</title></rect>
 <rect x="554" y="3383" width="146" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the chat on Discord, opens in a new tab [554-700]</title></rect>
 <rect x="378" y="3443" width="563" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club keeps its own Discord server, and the invite adds y [378-941]</title></rect>
-<rect x="378" y="3559" width="563" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: This page was rebuilt on Dec 15, 2026. Every date on it was  [378-941]</title></rect>
+<rect x="378" y="3559" width="563" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: This page was rebuilt on Dec 17, 2026. Every date on it was  [378-941]</title></rect>
 <rect x="378" y="3675" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Ask anyone at the table — the host is usually the one with a [378-941]</title></rect>
 <rect x="378" y="3695" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Or Alex Berg, the club’s named contact, on the club’s chat. [378-941]</title></rect>
 <rect x="378" y="3715" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club's first year was 2019. [378-941]</title></rect>
@@ -42,18 +42,19 @@
 <rect x="378" y="3775" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Formerly the Minneapolis Mathematics Book Club. [378-941]</title></rect>
 <rect x="378" y="3795" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: © 2026 Matheapolis [378-941]</title></rect>
 <rect x="378" y="3815" width="563" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Meetup, Discord and Facebook are the platforms’ own names; t [378-941]</title></rect>
-<rect x="1096" y="3551" width="112" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Add to a calendar [1096-1208]</title></rect>
-<rect x="1232" y="3551" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1232-1375]</title></rect>
-<rect x="1399" y="3551" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Discord server, opens in a new tab [1399-1542]</title></rect>
-<rect x="1388" y="3591" width="154" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [1388-1542]</title></rect>
+<rect x="1228" y="3551" width="112" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Add to a calendar [1228-1340]</title></rect>
+<rect x="1287" y="3591" width="53" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Conduct, what the club asks at its table [1287-1340]</title></rect>
+<rect x="1399" y="3551" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1399-1542]</title></rect>
+<rect x="1399" y="3591" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Discord server, opens in a new tab [1399-1542]</title></rect>
+<rect x="1388" y="3631" width="154" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [1388-1542]</title></rect>
 <line x1="378" y1="24" x2="378" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="381" y="36" fill="#dc2626">start 378</text>
 <line x1="402" y1="24" x2="402" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="405" y="36" fill="#dc2626">start 402</text>
 <line x1="418" y1="24" x2="418" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="421" y="36" fill="#dc2626">start 418</text>
 <line x1="498" y1="24" x2="498" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="501" y="36" fill="#dc2626">start 498</text>
 <line x1="538" y1="24" x2="538" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="541" y="36" fill="#dc2626">start 538</text>
 <line x1="554" y1="24" x2="554" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="557" y="36" fill="#dc2626">start 554</text>
-<line x1="1096" y1="24" x2="1096" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1099" y="36" fill="#dc2626">start 1096</text>
-<line x1="1232" y1="24" x2="1232" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1235" y="36" fill="#dc2626">start 1232</text>
+<line x1="1228" y1="24" x2="1228" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1231" y="36" fill="#dc2626">start 1228</text>
+<line x1="1287" y1="24" x2="1287" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1290" y="36" fill="#dc2626">start 1287</text>
 <line x1="1380" y1="24" x2="1380" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1383" y="36" fill="#dc2626">start 1380</text>
 <line x1="1388" y1="24" x2="1388" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1391" y="36" fill="#dc2626">start 1388</text>
 <line x1="1399" y1="24" x2="1399" y2="3895" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1402" y="36" fill="#dc2626">start 1399</text>
@@ -71,8 +72,7 @@
 <line x1="1050" y1="24" x2="1050" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1047" y="3887" fill="#059669" text-anchor="end">end 1050</text>
 <line x1="1076" y1="24" x2="1076" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1073" y="3887" fill="#059669" text-anchor="end">end 1076</text>
 <line x1="1193" y1="24" x2="1193" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1190" y="3887" fill="#059669" text-anchor="end">end 1193</text>
-<line x1="1208" y1="24" x2="1208" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1205" y="3887" fill="#059669" text-anchor="end">end 1208</text>
-<line x1="1375" y1="24" x2="1375" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1372" y="3887" fill="#059669" text-anchor="end">end 1375</text>
+<line x1="1340" y1="24" x2="1340" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1337" y="3887" fill="#059669" text-anchor="end">end 1340</text>
 <line x1="1433" y1="24" x2="1433" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1430" y="3887" fill="#059669" text-anchor="end">end 1433</text>
 <line x1="1491" y1="24" x2="1491" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1488" y="3887" fill="#059669" text-anchor="end">end 1491</text>
 <line x1="1542" y1="24" x2="1542" y2="3895" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1539" y="3887" fill="#059669" text-anchor="end">end 1542</text>

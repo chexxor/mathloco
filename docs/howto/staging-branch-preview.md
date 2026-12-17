@@ -71,6 +71,16 @@ git branch --show-current && npm run preview:deploy                # verify runs
 #   Unique Deployment:  https://8cb9fff2-minneapolis-math-book-club.chexxor.workers.dev
 ```
 
+**Updated 2026-12-17 (D674, the operator's letter):** pushing `staging` deploys automatically on the
+remote server environment — "that's automatic on the remote server environment on receiving new commits
+to the staging branch". So the staging review flow is: the delegate merges an approved branch into
+`staging` and pushes it on the operator's explicit grant (this letter's words: "Merge and push"); no one
+runs `preview:deploy` for the review, and no preview URL is reported from the delegate — the remote
+deploys whatever it receives. `preview:deploy` remains the manual instrument (it runs `verify` first,
+then a hand Worker Preview) for anything that is not `staging`. The protocol above stands as history:
+its "the operator pushes" line and its local `preview:deploy` step are superseded on the push/deploy
+hand, while every isolation fact still holds (preview D1/KV, apex untouched, `workers.dev` noindex).
+
 Then, the first time only (a Preview does **not** inherit production settings —
 `workers/previews/configuration`). **Check before you change anything** (measured 2026-11-03, first `staging`
 deploy): `npm run cf:secrets:list:preview-base` already showed `DISCORD_TOKEN` and `CLAUDE_API_KEY` here, and
@@ -126,6 +136,10 @@ Pages form and does nothing for this Worker (`deploy-and-secrets.md`).
    should be scoped to the Worker's edit + the preview D1/KV, not account-wide
    (`.pi/npm/node_modules/pi-cloudflare/skills/cloudflare-api-token/SKILL.md`). Until then, the staging
    deploy is a local command run by a human — which is also where the browser gates belong.
+   **Superseded on the deploy hand 2026-12-17 (D674, the operator's letter):** the remote server
+   environment deploys automatically on receiving new commits to `staging` — the staging deploy is no
+   longer a local command run by a human. The credentials point above still describes `preview:deploy`
+   as the manual instrument it remains for everything that is not `staging`.
 3. **The staging URL is public by default**, but the `workers.dev` preview hostname sends
    `X-Robots-Tag: noindex` (`workers/previews`), so it does not pollute search the way a `www` variant
    would. If the operator wants it not-guessable, Cloudflare Access can gate the preview hostname

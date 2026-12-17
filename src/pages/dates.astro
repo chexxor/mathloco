@@ -41,7 +41,7 @@ export const prerender = false;   // ADR-0012, D512 — the window is computed a
 const datesPainted = scheduleWindow(upcoming(), todayIn()).shown.length > 0;
 ---
 
-<Layout title="Dates - Matheapolis, a Minneapolis math club" path="/dates" datesPainted={datesPainted}>
+<Layout title="Dates - Matheapolis, A Minneapolis math club with a shared table — no membership, no testing." path="/dates" datesPainted={datesPainted}>
   <main id="main">
     <Schedule />
     {/* The sibling the window names but does not hold (D374) — **unlinked by D404, and the route noindexed**.

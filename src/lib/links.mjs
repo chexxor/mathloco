@@ -264,6 +264,21 @@ export const CALL_TO_ACTION = {
     href: '/',
     says: '',
   },
+  // The club's own conduct page, /conduct (MS75, **D673**): the behaviour the table asks, reached only from
+  // the band (S173/D568 priced the band link and refused the fifth nav label). The label is the destination
+  // word itself (D309's one-name rule: band, h1 and route carry one word), so the row's ask is the word the
+  // link's own sr-only disclosure carries - "what the club asks at its table" - the same mechanism the
+  // off-site rows' new-tab qualifier wears (S041), and grounded in the signed page's own vocabulary (§4's
+  // "The club asks the behaviour to stop", §2's "The table is shared"). The block is the band's shared map
+  // (MS41), whose prose belongs to the platform exits, so this row says '' and the accessible name carries
+  // the ask.
+  'conduct-page': {
+    where: 'the club’s own /conduct, which states the behaviour the table asks of everyone',
+    names: ['conduct'],
+    asks: ['ask'],
+    href: '/conduct',
+    says: '',
+  },
   // The club's own past-dates page, /past. Round-11 critique §1.2 (2026-12-10) gives it the hero's
   // zero-state second exit - "See past dates" - because a calendar with nothing ahead still carries the
   // dates it has held, and the state's only honest promise is about the next one, not the last one.

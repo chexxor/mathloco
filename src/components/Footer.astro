@@ -233,10 +233,10 @@ const leader = value(content.leadership);
         `signUpPaths()` already prints "Join the Meetup group", and `check:join-page` already pins "Join the Meetup
         group" on `/join`. `check:rsvp-page` and `check:page-exit` read the `data-rsvp-platform` handles and the
         hrefs, not these words, so relabelling moves no gate. */}
-    <div data-cta-block="calendar-feed meetup-group discord-server facebook-group">
+    <div data-cta-block="calendar-feed conduct-page meetup-group discord-server facebook-group">
     <nav
       aria-label="Where to next"
-      class="justify-end flex flex-wrap items-center gap-x-6 gap-y-2"
+      class="justify-end flex flex-wrap items-start gap-x-12 gap-y-4"
     >
       {/* Round-6 review (2026-11-16), `/dates`/Remove: "the footer nav that repeats the header nav verbatim"
           (D395). Dates, Chat and Ways in are deleted from the band rather than reworded: every page the build
@@ -247,6 +247,15 @@ const leader = value(content.leadership);
           and a new rule `exit-band-nav-repeat` fails a band that starts repeating the header nav again.
           D309's band-name-drift rule in `check:naming` is untouched; with these links gone it is simply never
           asked. The band's identity line (`href="/"`) is not part of this nav, so the page still links home. */}
+    {/* Operator letter 2026-12-16 (follow-up): "the links in the footer don't fit horizontally, the 'join'
+        links should be stacked vertically. Make each group stack vertically." Each purpose group is a
+        vertical stack now - the club's own surfaces, then the club's platforms - right-aligned to keep the
+        band's exit character. 8px between a stack's links (the nav's own gap-y rhythm, ladder step 2); 48px
+        between the stacks: the band's own section air (DESIGN.md, "Section air is one step at every
+        width"), which carries the category now that the middot separator is gone - two columns separated by
+        the band's own spacing read as two groups without a glyph between them. On narrow widths the nav's
+        flex-wrap puts the second stack below the first with 16px of air (gap-y-4, the between-rows rhythm). */}
+    <span class="flex flex-col items-end gap-y-2">
       <a
         href='/events.ics'
         data-cta="calendar-feed"
@@ -254,6 +263,26 @@ const leader = value(content.leadership);
       >
         Add to a calendar
       </a>
+      {/* MS75 (**D673**, MS75 row of 2026-12-04, **S173**, **D568**): the conduct page's only route. The label
+          is the destination word itself - D309's one-name rule holds band, h1 and route to one word, and the
+          fifth nav label stays refused (335px against the 276px the 320 floor offers). The band block is the
+          map MS41 declared (one element, every standing exit), so the link joins it rather than standing
+          alone; the sr-only span is the same disclosure mechanism the off-site rows' new-tab qualifier wears
+          (S041): the registry's ask word rides the accessible name, because the label carries no verb and the
+          shared block carries no prose of this destination's own. Internal, so no hue, no target, no tab
+          qualifier - the band's own text colour, the same class list the other exits share. */}
+      <a
+        href='/conduct'
+        data-cta="conduct-page"
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+      >
+        Conduct<span class="sr-only">, what the club asks at its table</span>
+      </a>
+    </span>
+    {/* The platforms group, in the order `EXIT_BAND_PLATFORMS` declares (Meetup, Discord, Facebook; rule
+        6c of `check:rsvp-page` holds that order, D584) - a vertical stack like the first, and the two
+        stacks' separation is the 48px gap above, not a separator glyph. */}
+    <span class="flex flex-col items-end gap-y-2">
       <!-- Round-4 brief §9b (2026-11-15, D346): this href used to be `${config.URLs.meetupGroup}/join` - still
            readable at `git show 5cd128f:src/components/Footer.astro:81` - so the site addressed one group two ways
            from the band every page ends with. §9b asks for one survivor and the other deleted; the survivor is the
@@ -317,6 +346,7 @@ const leader = value(content.leadership);
         >
         Join the Facebook group<span class="sr-only">{newTabQualifier('Join the Facebook group', PLATFORMS.facebook)}</span>
       </a>
+    </span>
     </nav>
 
     {/* Round 10 D6 (critique 2026-12-09, S222/D622): the feed's explainer sentence is deleted, not reworded.

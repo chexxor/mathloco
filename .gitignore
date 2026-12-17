@@ -95,3 +95,12 @@ rendered-*.html
 # Machine-local pi agent state: a local-model endpoint (and its key) can land
 # here, so it is host-specific like durig.config.json and never committed.
 .pi/
+
+# Editor swap files are transient editor state, never repo content - and an untracked one makes
+# `git status --porcelain` non-empty, so scripts/build-origin.mjs stamps the tree `-dirty` and
+# check:build-origin reds the deploy set on a file no visitor and no gate should ever see
+# (@measured 2026-12-16: a vi session idle since the previous day held
+# docs/.conduct-draft-2026-12-04.md.swp, and the tip's verify read 2 failed of 178 on exactly
+# that; the editor was left alone - the ignore is the fix, not the kill).
+*.swp
+*.swo
