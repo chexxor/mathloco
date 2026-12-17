@@ -15,7 +15,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:639",
+    "src/components/HeroSection.astro:640",
     "src/components/Schedule.astro:516",
     "src/pages/past.astro:170"
    ]
@@ -227,7 +227,7 @@
    "restSpread": false,
    "callSites": [
     "src/components/EventArt.astro:51",
-    "src/components/HeroSection.astro:754"
+    "src/components/HeroSection.astro:755"
    ]
   },
   {

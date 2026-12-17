@@ -578,11 +578,12 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             a declared handle; glued is silent), and the spans carry the date the goal names. The wrapper
             carries the text classes and the paragraphs inherit them (font-size, color and family are
             inherited properties), with `[&_p+p]:mt-4` spacing the paragraphs - this round's additions leave
-            the server bundle within 100 B of the cold-start budget (check-deploy-target's 900,000 B), so
-            every byte the markup can shed goes to the budget, not to a class list repeated three times.
+            the server bundle under the cold-start budget (check-deploy-target's ceiling is 950,000 B
+            since D682, 2026-12-17; the bundle measures 900,087 B), so the markup sheds what bytes it
+            can rather than repeating a class list three times.
           scripts/check-proof-line.mjs holds this line to the snapshot.
-          The audience sentence is the club's own words from its Meetup group description (@fetched
-          2026-12-17) plus the site's established open-door fact; the contact sentence is ONE sentence - the
+          The audience sentence is the operator's own wording of 2026-12-17 (D683), replacing the first
+          draft's Meetup-description words; the contact sentence is ONE sentence - the
           split form left "Ask <name> in the club's chat." needing a name-free needle that collides with
           WhyJoinUs's "Threads that are open in the club's chat" on the same page - and composes the
           `leadership` slot's name (D415). All three are listed for the operator's ratification in the
@@ -593,7 +594,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             We are <span data-fetched={proof.fetchedAt}>rated {proof.rating}</span> on Meetup, and have been <span data-fetched={proof.fetchedAt}>meeting since {proof.founded}</span>.
           </p>
           <p>
-            We are a group of people interested in mathematics, and anyone is welcome at the table.
+            We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join.
           </p>
           {leader !== null && (
             <p>

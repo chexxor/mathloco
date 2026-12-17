@@ -46,10 +46,10 @@
           "note": "State-bound by design (D679): the cluster paints only in the hero's with-date state, beside the meeting card - the reader returns null unless both painted figures and the date are present, so a tombstoned snapshot paints no line and this row goes stale with it (the D540 rule: the record follows the state). The figures are the club's standing proof - the rating and the founding year - fetched and dated by scripts/meetup-proof-harvest.mjs; the member count is fetched and dated in the same snapshot and D265 (check:rsvp-page rule 8) keeps it off the page. The founding year is a standing-proof figure, not the club-history narrative that pastLine carries in the closing block. scripts/check-proof-line.mjs holds the line to the snapshot."
         },
         {
-          "needle": "group of people interested in mathematics",
+          "needle": "socializing around logic, games, and solving problems",
           "about": "the club and its next meeting",
-          "source": "HeroSection.astro proof cluster (MS86, D679): the audience sentence, the club's own words from its Meetup group description (@fetched 2026-12-17) plus the site's open-door fact",
-          "note": "State-bound by design (D679), as the proof line above. The sentence answers \"who is this for\" - the hero's job - and is the club's own voice, not Meetup's marketing."
+          "source": "HeroSection.astro proof cluster (MS86, D679; amended by the operator's letter of 2026-12-17, D683): the audience sentence, the operator's own wording - the club socializes around logic, games, and solving problems, and anyone is welcome to join",
+          "note": "State-bound by design (D679), as the proof line above. The sentence answers \"who is this for\" - the hero's job - and carries the operator's own wording of 2026-12-17 (D683); the first draft drew near-verbatim words from the club's Meetup description."
         },
         {
           "needle": "before you turn up",

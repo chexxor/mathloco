@@ -2750,13 +2750,13 @@
   },
   {
    "id": "I72",
-   "intent": "the club is for people interested in mathematics, and anyone interested is welcome at the table",
+   "intent": "the club is for people who socialize around logic, games, and solving problems, and anyone is welcome to join",
    "owner": "/",
    "status": "shipped",
-   "ruling": "D679",
-   "note": "MS86 (D679, 2026-12-17): the audience sentence, in the club's own voice and not Meetup's — the club's own Meetup group description carries the near-verbatim words ('We are a group of people interested in mathematics. Feel free to use our group to find other people with the same interest as you!', @fetched 2026-12-17), and the open-door half is the site's established fact (`/join`: 'No membership needed — you just come'; I39: 'ask anyone at the table'), not an invented promise (D92). Same cluster as I71 and I73, below the card on `/`, state-bound to the hero's with-date state. Shipped under the 2026-12-17 goal grant; listed for operator ratification in the session report.",
+   "ruling": "D683",
+   "note": "MS86 (D679, 2026-12-17) placed the audience sentence in the proof cluster; the operator amended its wording in-session on 2026-12-17 (D683): the club socializes around logic, games, and solving problems, and anyone is welcome to join — the source is the operator's own letter of 2026-12-17, not the Meetup group description the first draft drew from (its near-verbatim words were 'We are a group of people interested in mathematics. Feel free to use our group to find other people with the same interest as you!', @fetched 2026-12-17; the open-door half was the site's established fact, `/join`: 'No membership needed — you just come', D92). Same cluster as I71 and I73, below the card on `/`, state-bound to the hero's with-date state. Ratified by the operator with this amendment in the 2026-12-17 session report.",
    "needles": [
-    "group of people interested in mathematics"
+    "socializing around logic, games, and solving problems"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -2766,7 +2766,7 @@
     {
      "page": "/",
      "section": "We work through math together",
-     "text": "We are a group of people interested in mathematics, and anyone is welcome at the table."
+     "text": "We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join."
     }
    ],
    "fragmentsFound": [],

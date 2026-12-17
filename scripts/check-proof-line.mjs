@@ -132,7 +132,7 @@ function selftest() {
     const sd = o.undated ? '' : ` data-fetched="${d}"`;
     const cls = 'mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4';
     const members = o.members ? `<p><span${sd}>${o.members} members</span> on Meetup.</p>` : '';
-    return `<div${attrs} class="${cls}">${members}<p>We are <span${sd}>${r}</span> on Meetup, and have been <span${sd}>${f}</span>.</p><p>We are a group of people interested in mathematics, and anyone is welcome at the table.</p><p>Ask Alex Berg in the club's chat before you turn up.</p></div>`;
+    return `<div${attrs} class="${cls}">${members}<p>We are <span${sd}>${r}</span> on Meetup, and have been <span${sd}>${f}</span>.</p><p>We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join.</p><p>Ask Alex Berg in the club's chat before you turn up.</p></div>`;
   };
   const page = (body) => `<html><body><nav><a href="/dates">Dates</a></nav>${body}<footer>The club's chat.</footer></body></html>`;
 
