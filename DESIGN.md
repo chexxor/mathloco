@@ -26,10 +26,13 @@ class). The artifact's `dist/client/_headers` rule covers `/_astro/*` only; the 
 stays the cache-invariant home; the copy is derived, never edited.
 
 **Fetching the tokens as data.** Round 11 §9 asked for the tokens in a form a reviewer can read without
-parsing CSS. `npm run tokens:dump` prints the `@theme` registry as JSON — **83 tokens @measured 2026-12-14
-by `npm run check:token-usage --census`** (round 13 §2 added `--container-content` and `--breakpoint-layout`;
-the 84th, `--breakpoint-xs`, retired with the nav's date chip on 2026-12-14, **S228**/**D663** — it existed for
-that chip alone, and its retirement comment in `src/styles/global.css` keeps the reason) — and every build writes the served twin at **`/tokens.json`**
+parsing CSS. `npm run tokens:dump` prints the `@theme` registry as JSON — **65 tokens @measured 2026-12-17
+by `npm run check:token-usage --census`** (the registry shrank in one week under named rulings: the 84th,
+`--breakpoint-xs`, retired with the nav's date chip on 2026-12-14, **S228**/**D663**; round 20's gutter/ramp/H1
+round took it to 78 (`ca45ef5`); the operator's ruling **S234**/**D669** (2026-12-14) took the panel fill and
+the four path hues — paper/ink/rust — and left 65. The "83" this line carried until 2026-12-17 was the count at
+`3443835`, measured before the same-day cuts, and a service-audit article repeating it was reading a stale
+registry; the served twin and the census agree at 65) — and every build writes the served twin at **`/tokens.json`**
 (`dist/client/tokens.json`; `scripts/tokens-dump.mjs --write`, run by `npm run build` after the stylesheet
 copy). The dump reads the registry through `check:token-usage`'s own exported `themeTokens`, so the
 published set cannot drift from the set the gate enforces, and an empty registry is a refusal, not an empty
