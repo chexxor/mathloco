@@ -44,6 +44,8 @@
     "check:copy-index": "node scripts/check-copy-index.mjs",
     "check:copy-index:selftest": "node scripts/check-copy-index.mjs --selftest",
     "check:proof-line": "node scripts/check-proof-line.mjs",
+    "check:proof-line:selftest": "node scripts/check-proof-line.mjs --selftest",
+    "meetup-proof-harvest:selftest": "node scripts/meetup-proof-harvest.mjs --selftest",
     "check:census-rows": "node scripts/check-census-rows.mjs",
     "check:census-rows:selftest": "node scripts/check-census-rows.mjs --selftest",
     "check:content": "node scripts/check-content.mjs",
