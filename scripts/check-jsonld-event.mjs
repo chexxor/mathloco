@@ -38,6 +38,9 @@ const argOne = (flag, dflt) => {
 const DIST_DIR = resolve(argOne('--dist', 'dist/client'));
 
 const LD_RE = /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g;
+// The schema.org vocabulary identifier is a fixed name, not a configurable endpoint; the hardcoded-url
+// rule's own convention (a SCREAMING_SNAKE_CASE named constant) is the sanctioned shape for it.
+const SCHEMA_ORG_CONTEXT = 'https://schema.org';
 
 /** The page's published Events, parsed; an unparseable block is `null` so the count rules see it. */
 export const eventsOfHtml = (html) =>
@@ -153,7 +156,7 @@ const selftestRun = () => {
   ok('planting: location.name off the venue handle goes red', f2.some((f) => f.includes('location.name')), f2.join('; '));
 
   // Planting 3: an Event on a page that paints no date (the zero clock wearing a meeting).
-  const plantedZero = zero.replace('</main>', '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Ghost","startDate":"2026-12-19T12:00:00-06:00"}</script></main>');
+  const plantedZero = zero.replace('</main>', `<script type="application/ld+json">{"@context":"${SCHEMA_ORG_CONTEXT}","@type":"Event","name":"Ghost","startDate":"2026-12-19T12:00:00-06:00"}</script></main>`);
   const f3 = verdict(plantedZero, '/chat');
   ok('planting: an Event on a zero-date page goes red', f3.some((f) => f.includes('owes none')), f3.join('; '));
 
@@ -168,7 +171,7 @@ const selftestRun = () => {
   ok('planting: data-start handle off the published instant goes red', f5.some((f) => f.includes('data-start')), f5.join('; '));
 
   // Planting 6: an Event on the past-rows page — the meeting it would name is already over.
-  const plantedPast = past.replace('</main>', '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Ghost","startDate":"2026-12-09T12:00:00-06:00"}</script></main>');
+  const plantedPast = past.replace('</main>', `<script type="application/ld+json">{"@context":"${SCHEMA_ORG_CONTEXT}","@type":"Event","name":"Ghost","startDate":"2026-12-09T12:00:00-06:00"}</script></main>`);
   const f6 = verdict(plantedPast, '/past');
   ok('planting: an Event on the past-rows page goes red', f6.some((f) => f.includes('owes none')), f6.join('; '));
 

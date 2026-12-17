@@ -12,7 +12,7 @@
 // THE FIVE FAMILIES (the critique §6 W1 list, measured against the live artifact before this gate was written):
 //   camel-join         [a-z][A-Z]            "CostFree", "PeopleUsually" — a label welded to its value
 //   digit-unit-join    [0-9][A-Za-z]         "13threads" — a numeral welded to its unit (unit/ordinal suffixes
-//                                            ms px gb kb mb tb st nd rd th are units, not welds — round-11 §3)
+//                                            ms, px, gb, kb, mb, tb, st, nd, rd, th are units, not welds — round-11 §3)
 //   letter-digit-join  [A-Za-z][0-9]         "Dates19" — the mirror (round-11 §3: the nav badge weld)
 //   colon-letter       :[A-Za-z]             "RSVP on:See this date…" — the round-12 find. A label ending in a
 //                                            colon, welded to the link it introduces, in the text stream.
@@ -96,9 +96,15 @@ function applyColon(route, where, t, findings) {
 const scanFlow = (route, where, rawText, findings) => applyFlow(route, where, decode(rawText), findings);
 /** Concatenated stream: decode, then the colon family. */
 const scanConcat = (route, where, rawText, findings) => applyColon(route, where, decode(rawText), findings);
-/** A plain string (ICS value, JSON-LD string, og content, alt): URLs stripped, then all five families. */
+/** An ISO 8601 instant (extended or the compact ICS form) is machine format: the `T` is the standard
+ *  date/time separator and the digits around it are calendar fields, not a prose weld — the same
+ *  exemption class as a URL's opaque letters-and-digits. @measured 2026-12-17: the MS87-c Event block's
+ *  startDate/endDate read as four findings ("9T", "T1") on / and /dates until the instant was masked. */
+const ISO_INSTANT = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?|\d{8}T\d{6}Z?/g;
+
+/** A plain string (ICS value, JSON-LD string, og content, alt): URLs and instants stripped, then all five families. */
 function scanPlain(route, where, raw, findings) {
-  const t = decode(raw).replace(/(?:https?:\/\/|mailto:|tel:|irc:|sms:|urn:)\S+/gi, ' ');
+  const t = decode(raw).replace(/(?:https?:\/\/|mailto:|tel:|irc:|sms:|urn:)\S+/gi, ' ').replace(ISO_INSTANT, ' ');
   applyFlow(route, where, t, findings);
   applyColon(route, where, t, findings);
 }
@@ -133,9 +139,14 @@ function unfoldIcs(text) {
 
 /** Every string value inside a parsed JSON value (JSON-LD nests arbitrarily). */
 function walkStrings(o, fn) {
-  if (typeof o === 'string') fn(o);
-  else if (Array.isArray(o)) o.forEach((x) => walkStrings(x, fn));
-  else if (o && typeof o === 'object') Object.values(o).forEach((x) => walkStrings(x, fn));
+  if (typeof o === 'string') { fn(o); return; }
+  if (Array.isArray(o)) {
+    for (const x of o) walkStrings(x, fn);
+    return;
+  }
+  if (o && typeof o === 'object') {
+    for (const x of Object.values(o)) walkStrings(x, fn);
+  }
 }
 
 /** The pure verdict over collected artifacts. `pages` = [{route, html}]; `icsText` = events.ics bytes or null.
@@ -254,6 +265,9 @@ function selftest() {
     [{ route: '/x', html: page('<meta property="og:title" content="CostFree math"><p>clean</p>') }], null, 'camel-join');
   plant('camel-join in an alt',
     [{ route: '/x', html: page('<img src="/a.svg" alt="CostFree plate"><p>clean</p>') }], null, 'camel-join');
+  // The instant mask must not blind the gate: a weld ADJACENT to a masked instant still fires.
+  plant('letter-digit-join beside a masked ISO instant',
+    [{ route: '/x', html: page('<script type="application/ld+json">{"startDate":"2026-12-19T12:00:00-06:00","name":"Social1"}</script><p>clean</p>') }], null, 'letter-digit-join');
 
   // --- controls: the same sentences with the boundary a reader needs, and the exceptions ---
   control('a dt and a dd separated by whitespace',
@@ -274,6 +288,9 @@ function selftest() {
     [], 'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:1\r\nDESCRIPTION:Join us at https://discord.com/invite/wx5S7YJSkU today\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n');
   control('a JSON-LD URL string',
     [{ route: '/x', html: page('<script type="application/ld+json">{"url":"https://mathloco.org/dates","name":"Matheapolis"}</script><p>clean</p>') }], null);
+  // The MS87-c shape itself: a schema.org Event block's instants are machine data, not prose welds.
+  control('a JSON-LD Event block reads clean (the MS87-c shape)',
+    [{ route: '/x', html: page('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Social","startDate":"2026-12-19T12:00:00-06:00","endDate":"2026-12-19T13:00:00-06:00","location":{"name":"Angel Food Bakery"}}</script><p>clean</p>') }], null);
 
   let wrong = 0;
   for (const c of cases) {
