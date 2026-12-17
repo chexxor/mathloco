@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Schedule from '../components/Schedule.astro';
+import EventJsonLd from '../components/EventJsonLd.astro';
 import { upcoming } from '../lib/content.ts';
 import { todayIn } from '../lib/events.mjs';
 import { scheduleWindow } from '../lib/event-window.mjs';
@@ -38,12 +39,19 @@ import { scheduleWindow } from '../lib/event-window.mjs';
  */
 export const prerender = false;   // ADR-0012, D512 — the window is computed at request time, see MS50
 
-const datesPainted = scheduleWindow(upcoming(), todayIn()).shown.length > 0;
+// One window read, two answers (D238): the band's claim and the page's published Event come off the same
+// call, so a row the band hides cannot be the row the JSON-LD block names (MS87-c).
+const win = scheduleWindow(upcoming(), todayIn());
+const datesPainted = win.shown.length > 0;
 ---
 
 <Layout title="Dates - Matheapolis, A Minneapolis math club with a shared table — no membership, no testing." path="/dates" datesPainted={datesPainted}>
   <main id="main">
     <Schedule />
+    {/* MS87-c (the service audit's P1-2c, 2026-12-17): the page's next meeting, published as schema.org
+        `Event` beside the rows it describes. The block and the page's `data-start` handle come off the same
+        read, and `scripts/check-jsonld-event.mjs` holds them to agreeing on the built bytes. */}
+    <EventJsonLd meeting={win.shown[0] ?? null} />
     {/* The sibling the window names but does not hold (D374) — **unlinked by D404, and the route noindexed**.
         Round-6 review (2026-11-16), `/dates`/Remove: "Never link to an empty shelf". @measured 2026-11-17
         against `data/events.json`: 8 rows, two of them dated before today (2026-11-07 and 2026-11-11), and

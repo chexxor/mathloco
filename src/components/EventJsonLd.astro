@@ -1,0 +1,41 @@
+---
+// EventJsonLd.astro — the dated page's schema.org `Event` for its next meeting, in one home.
+//
+// MS87-c (the service audit's P1-2c, 2026-12-17): "Add JSON-LD Event for the next meeting. Gate: parse it,
+// assert startDate equals the date rendered on the page (±0 minutes), assert location.name equals the venue
+// rendered. Same build, two sources, must agree." The two sources are this block and the page's own handles
+// (`data-date`, `data-start`, `data-venue-name`); both are emitted from the same `meeting` read, and
+// `scripts/check-jsonld-event.mjs` compares them on the built bytes. A page that publishes no confirmed hour
+// (D169) ships no block — the module answers null and nothing here paints.
+import { eventJsonLdBytes, meetingInstants } from '../lib/jsonld-event.mjs';
+import { clubZone } from '../lib/events.mjs';
+
+interface Props {
+  /** The same `headlineMeeting`/window row the surface paints; null at a zero clock. */
+  meeting?: {
+    date: string;
+    time?: string | null;
+    endTime?: string | null;
+    title: string;
+    status?: string | null;
+    venueName?: string | null;
+    venueAddress?: string | null;
+  } | null;
+}
+
+const { meeting = null } = Astro.props;
+const tz = clubZone();
+const bytes = eventJsonLdBytes(meeting, tz);
+// The handles ride the same read as the block, so a surface can publish its instant without a second call
+// (D173: a handle is the interface; the gate reads it off the built bytes and compares).
+const instants = meetingInstants(meeting, tz);
+---
+
+{meeting && (
+  <>
+    {instants.start && (
+      <span data-start={instants.start} data-end={instants.end ?? undefined} hidden></span>
+    )}
+    {bytes && <script type="application/ld+json" set:html={bytes}></script>}
+  </>
+)}

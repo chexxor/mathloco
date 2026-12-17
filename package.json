@@ -76,6 +76,8 @@
     "check:harvest-stamp:selftest": "node scripts/check-harvest-stamp.mjs --selftest",
     "check:zero-state": "node scripts/check-zero-state.mjs",
     "check:zero-state:selftest": "node scripts/check-zero-state.mjs --selftest",
+    "check:jsonld-event": "node scripts/check-jsonld-event.mjs",
+    "check:jsonld-event:selftest": "node scripts/check-jsonld-event.mjs --selftest",
     "check:cadence-claim": "node scripts/check-cadence-claim.mjs",
     "check:cadence-claim:selftest": "node scripts/check-cadence-claim.mjs --selftest",
     "check:rsvp": "node scripts/check-rsvp.mjs",
