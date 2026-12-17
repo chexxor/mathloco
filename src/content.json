@@ -14,7 +14,28 @@
     "source": "the operator's letter of 2026-12-03: 'Another idea is to recommend they contact the group leadership via a chat platform or social platform, and provide a name and links to get them started. Ask them to contact Alex Berg on those platforms.' The name is the operator's word, not a fact the delegate inferred; D558 records the ruling.",
     "asOf": "2026-12-03",
     "correction": "Edit this value - the name a visitor is told to ask is data, not markup (D415), so a correction is a one-line change here rather than a component edit",
-    "note": "Painted only on the two calendar surfaces that have no date to print (src/components/CalendarAnswer.astro's `contact` block), as the route to a person: the sentence points at /chat, which is the channel the club actually answers in. It is deliberately not painted in the exit band or on a page that has rows: check:cta-context requires every action to sit in a block that names its destination, and one chat path per state is the rule check:empty-window already holds (S163, D558)."
+    "note": "Painted on the two calendar surfaces that have no date to print (src/components/CalendarAnswer.astro's `contact` block), as the route to a person: the sentence points at /chat, which is the channel the club actually answers in. Since MS86 (D679) the name is ALSO composed near the meeting card on `/` (I73's sentence) - one home (D415); the sentence is prose, not a chat control, and adds no anchor (S163, D558 untouched). The footer's named-contact line retired in the same commit (I73)."
+  },
+  "findingTheTable": {
+    "value": null,
+    "placeholder": "[OPERATOR: confirm: how a visitor finds the table inside the venue, once through the door]",
+    "source": null,
+    "asOf": null,
+    "note": "MS86 logistics field: the operator's fact, never invented; wiring is a follow-up session (record 0010)."
+  },
+  "transit": {
+    "value": null,
+    "placeholder": "[OPERATOR: confirm: transit in two lines - how a visitor who is not driving reaches the venue]",
+    "source": null,
+    "asOf": null,
+    "note": "MS86 logistics field: the operator's fact, never invented; wiring is a follow-up session (record 0010)."
+  },
+  "stepFree": {
+    "value": null,
+    "placeholder": "[OPERATOR: confirm: whether the venue is step-free or has stairs, and how many]",
+    "source": null,
+    "asOf": null,
+    "note": "MS86 logistics field: the operator's fact, never invented; wiring is a follow-up session (record 0010)."
   },
   "focus": {
     "value": null,

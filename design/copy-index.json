@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-16",
+ "measuredAt": "2026-12-17",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -27,10 +27,10 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 55,
-  "claimed": 55,
-  "intents": 69,
-  "shipped": 57,
+  "bodySentences": 57,
+  "claimed": 57,
+  "intents": 72,
+  "shipped": 60,
   "drafted": 0,
   "missing": 12,
   "duplicateIntentIds": 13,
@@ -1605,11 +1605,10 @@
    "owner": "site-band",
    "status": "shipped",
    "ruling": "D523",
-   "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558). Round 9 §9 A1 (**S218**/**D616**, 2026-12-09): the critique names \"'ask the host' with no name\" as live, and this row's own trigger (\"the name stays unshipped until the operator writes it, D558\") fired — the operator's letter of 2026-12-03 wrote the name into the `leadership` slot, signed the same day. The closing block now paints one further line, \"Or <name>, the club's named contact, on the club's chat.\", composed in `Footer.astro` from the `leadership` slot so one home holds one name (D415); the needle is the stable phrase, not the name, so a corrected name does not orphan the row. The line claims the slot's own fact — the person a visitor can ask — and does not claim the person hosts the meeting.",
+   "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558). Round 9 §9 A1 (**S218**/**D616**, 2026-12-09): the critique names \"'ask the host' with no name\" as live, and this row's own trigger (\"the name stays unshipped until the operator writes it, D558\") fired — the operator's letter of 2026-12-03 wrote the name into the `leadership` slot, signed the same day. The closing block now paints one further line, \"Or <name>, the club's named contact, on the club's chat.\", composed in `Footer.astro` from the `leadership` slot so one home holds one name (D415); the needle is the stable phrase, not the name, so a corrected name does not orphan the row. The line claims the slot's own fact — the person a visitor can ask — and does not claim the person hosts the meeting. MS86 (D679, 2026-12-17): the closing block's 'Or <name>, the club's named contact, on the club's chat.' line is RETIRED — the named contact is stated once, near the meeting card on `/` (I73), in the same commit — so the needle 'the club's named contact' left with it and this row keeps the two needles the band still paints. A future round that returns a named-contact line to the band re-adds the needle here, not in I73 (one home per rule).",
    "needles": [
     "ask anyone at the table",
-    "the host is usually the one with a math book",
-    "the club's named contact"
+    "the host is usually the one with a math book"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1620,12 +1619,6 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Ask anyone at the table — the host is usually the one with a math book.",
-     "onPages": 7
-    },
-    {
-     "page": "site-band",
-     "section": "exit band",
-     "text": "Or Alex Berg, the club’s named contact, on the club’s chat.",
      "onPages": 7
     }
    ],
@@ -2733,6 +2726,79 @@
    "fragmentsFound": [],
    "on": [
     "/conduct"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I71",
+   "intent": "the club's earned standing: its Meetup rating and the year it started meeting, fetched from the group page and printed where the meeting card is; the member count is fetched and dated in the snapshot, and D265 keeps it off the page",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D679",
+   "note": "MS86 (the service audit article's P1-1, D678 + D679, 2026-12-17): the proof line prints where the meeting card is, below it on `/`, and every figure is fetched — `data/meetup-proof.json`, written by `scripts/meetup-proof-harvest.mjs` from `https://www.meetup.com/minneapolis-mathematics-book-club/` (@fetched 2026-12-17: 286 members, 4.9, founded 2019-04-19 — ledger rows 14-16, re-fetched the same day, HTTP 200), read by `src/lib/meetup-proof.mjs`, omitted whole when a painted figure or the date is missing (Rule 0: a failed fetch omits, never defaults). The member count is fetched, dated and held in the snapshot, and painted NOWHERE: D265 (check:rsvp-page rule 8) forbids a headcount reaching a page and its selftest plants 'N members' prose as the failure, and the plan's own 'no constant in source' forbids parking the figure in a slot to walk past that gate — so the count is a fetched fact this round records, not one it paints; `scripts/check-proof-line.mjs` holds the omission in both directions. If the operator ever rules to paint it, the ruling, both gates and this row change in the same commit. The review count (59) and the past-meetings count (129) are UNVERIFIED in the static fetch (ledger rows 15, 17) and are printed nowhere (Rule 0). The needles are digit-free on purpose: `norm()` folds every integer to `<n>`, and a needle carrying 4.9 or 2019 would go stale the day the rating moves or the year is read as a range — 'meeting since' survives both, and it is the one phrase no other page carries ('on meetup' was tried and belongs to /join's 'the club announces dates on Meetup.'). Status shipped under the 2026-12-17 goal grant, the same standing-grant shape I39 ships under (S052/D381); the sentence is listed for operator ratification in the 2026-12-17 session report per the goal's workflow, and a rejection retracts it in a follow-up commit. State-bound: the line paints with the hero's card (the with-date state), and the D540 rule applies if the feed runs out.",
+   "needles": [
+    "meeting since"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [],
+   "fragmentsFound": [],
+   "on": [],
+   "undeclared": []
+  },
+  {
+   "id": "I72",
+   "intent": "the club is for people interested in mathematics, and anyone interested is welcome at the table",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D679",
+   "note": "MS86 (D679, 2026-12-17): the audience sentence, in the club's own voice and not Meetup's — the club's own Meetup group description carries the near-verbatim words ('We are a group of people interested in mathematics. Feel free to use our group to find other people with the same interest as you!', @fetched 2026-12-17), and the open-door half is the site's established fact (`/join`: 'No membership needed — you just come'; I39: 'ask anyone at the table'), not an invented promise (D92). Same cluster as I71 and I73, below the card on `/`, state-bound to the hero's with-date state. Shipped under the 2026-12-17 goal grant; listed for operator ratification in the session report.",
+   "needles": [
+    "group of people interested in mathematics"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "We work through math together",
+     "text": "We are a group of people interested in mathematics, and anyone is welcome at the table."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I73",
+   "intent": "a named human and a place to ask a question before turning up, near the meeting card",
+   "owner": "/",
+   "status": "shipped",
+   "ruling": "D679",
+   "note": "MS86 (D679, 2026-12-17): 'Ask <leadership slot> in the club's chat before you turn up.' — the named human and the place to ask, near the card, and the footer's named-contact line ('Or <name>, the club's named contact, on the club's chat.') retires in the same commit (I39's note records the retirement; the closing-block region's row for it left design/section-scope.json there too, or R1-row-stale would read the retirement as a defect). ONE sentence on purpose: the split form ('Questions before you turn up? Ask <name> in the club's chat.') left the second sentence needing a name-free needle, and the only phrase it could carry ('in the club's chat') collides with WhyJoinUs's 'Threads that are open in the club's chat' on the same page — one sentence, one needle, this row's 'before you turn up', which the sentence keeps at its end. The needle is the stable phrase, never the name: the name is composed from `src/content.json`'s `leadership` slot at render (D415: one home, a correction is a one-line edit), so a corrected name does not orphan this row. I54's no-date-state sentence ('<name> sets the club's dates and reads its chat', /dates) is a different idea on a different surface and stays. Shipped under the 2026-12-17 goal grant; listed for operator ratification in the session report.",
+   "needles": [
+    "before you turn up"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "We work through math together",
+     "text": "Ask Alex Berg in the club's chat before you turn up."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/"
    ],
    "undeclared": []
   }
