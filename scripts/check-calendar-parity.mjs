@@ -100,7 +100,7 @@ if (IS_MAIN && selftest) {
       'X-WR-CALDESC:The club’s dates', ...events, 'END:VCALENDAR', ''].join('\r\n');
   };
   const cases = [];
-  const ok = (name, cond, detail) => cases.push({ name, pass: !!cond, detail });
+  const ok = (name, cond, detail) => cases.push({ name, pass: cond, detail });
 
   // 1. the article's defect shape: the feed holds a date the page does not print — red through the
   //    imported W7(d) verdict, and the counts print the divergence (feed 2, rendered 1).

@@ -40,8 +40,15 @@ const ARTIFACT = resolve(DIST_DIR, 'events.ics');
 const unfold = (text) => text.replace(/\r\n[ \t]/g, '');
 const eventsOf = (text) => unfold(text).match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g) ?? [];
 const propValue = (block, name) => {
-  const m = new RegExp(`^${name}([^:]*):([^\r]*)`, 'm').exec(block);
-  return m ? m[2] : null;
+  // A line scan, not a RegExp built from the property name: the pattern stays hardcoded and the read
+  // is the same `^NAME<params>:<value>` the property grammar carries.
+  for (const line of block.split(/\r\n|\n/)) {
+    if (!line.startsWith(name)) continue;
+    const colon = line.indexOf(':', name.length);
+    if (colon === -1) continue;
+    return line.slice(colon + 1);
+  }
+  return null;
 };
 
 /** The dates the `/dates` page renders, off its own `data-date` handles — the same handles the row gates read,

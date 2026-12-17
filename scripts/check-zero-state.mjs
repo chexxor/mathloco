@@ -114,13 +114,21 @@ const ONLY = argOne('--only', null)?.split(',').map((s) => s.trim()).filter(Bool
 /** The snapshot as the build saw it: the tracked file, then the gitignored overlays in filename order —
  *  the same read `check:empty-window` and `check:calendar-degradation` perform. */
 const readSnapshot = (trackedPath) => {
-  let snap = JSON.parse(readFileSync(resolve(trackedPath), 'utf8'));
+  let snap;
   const overlaid = [];
-  if (existsSync(resolve('src/content.local'))) {
-    for (const f of readdirSync(resolve('src/content.local')).filter((n) => /^events-.*\.json$/.test(n)).sort()) {
-      snap = { ...snap, ...JSON.parse(readFileSync(resolve('src/content.local', f), 'utf8')) };
-      overlaid.push(f);
+  try {
+    snap = JSON.parse(readFileSync(resolve(trackedPath), 'utf8'));
+    if (existsSync(resolve('src/content.local'))) {
+      for (const f of readdirSync(resolve('src/content.local')).filter((n) => /^events-.*\.json$/.test(n)).sort()) {
+        snap = { ...snap, ...JSON.parse(readFileSync(resolve('src/content.local', f), 'utf8')) };
+        overlaid.push(f);
+      }
     }
+  } catch (err) {
+    // A gate that audits a snapshot which never parsed invents findings from a broken file; name the
+    // file and stop, the way every other red state in this script does.
+    console.error(`check:zero-state: ${trackedPath} (or a src/content.local overlay) is not readable JSON: ${err.message}`);
+    process.exit(1);
   }
   return { snap, overlaid };
 };
@@ -166,8 +174,8 @@ export const deriveInstants = (rows, tz) => {
   if (!dated.length) return [];
   const real = todayInZone(tz);
   const open = dated.filter((x) => isOpen(x.r, real));
-  const anchor = open[0] ?? dated[dated.length - 1];
-  const last = dated[dated.length - 1];
+  const anchor = open[0] ?? dated.at(-1);
+  const last = dated.at(-1);
   const hhmm = (anchor.r.timeConfirmed === true && String(anchor.r.start ?? '').slice(11, 16)) || '12:00';
   const mk = (name, today, wall, why) => ({ name, today, wall, at: instantFor(wall, tz), why });
   const anchorDate = anchor.d;
@@ -202,13 +210,24 @@ const zeroRegion = (html) => {
   const open = html.match(/<([\w-]+)[^>]*data-surface="no-next-meeting"[^>]*>/);
   if (!open) return null;
   const tag = open[1];
-  const scan = new RegExp(`<${tag}(?=[\\s>])|</${tag}>`, 'g');
-  scan.lastIndex = open.index + open[0].length;
+  // No RegExp built from the tag name: a literal-pattern scan over indexOf keeps the pattern hardcoded
+  // (the ReDoS audit rule's concern) and the boundary test keeps `<divider>` from reading as `<div>`.
+  const openPat = `<${tag}`;
+  const closePat = `</${tag}>`;
+  let i = open.index + open[0].length;
   let depth = 1;
-  let m;
-  while ((m = scan.exec(html)) !== null) {
-    depth += m[0].startsWith('</') ? -1 : 1;
-    if (depth === 0) return html.slice(open.index, scan.lastIndex);
+  for (;;) {
+    const openAt = html.indexOf(openPat, i);
+    const closeAt = html.indexOf(closePat, i);
+    if (openAt === -1 && closeAt === -1) break;
+    if (openAt !== -1 && (closeAt === -1 || openAt < closeAt)) {
+      if (/[\s>]/.test(html[openAt + openPat.length] ?? '')) depth += 1;
+      i = openAt + openPat.length;
+      continue;
+    }
+    depth -= 1;
+    i = closeAt + closePat.length;
+    if (depth === 0) return html.slice(open.index, i);
   }
   return html.slice(open.index);
 };
@@ -448,7 +467,7 @@ if (selftest) {
     }
   }
   const zeroInst = instants.find((i) => i.name === 'zero-upcoming');
-  const anchorDate = dateOf(rows.filter((r) => isOpen(r, todayInZone(tz)))[0] ?? rows[rows.length - 1]);
+  const anchorDate = dateOf(rows.find((r) => isOpen(r, todayInZone(tz))) ?? rows.at(-1));
   // The badge planting needs a date to plant. The chip left the artifact on 2026-12-14, so the date comes
   // off the artifact's own next-date claim at the t-1d clock - the hero card's `data-date`, the same date a
   // nav chip would have carried - never a literal (D265).

@@ -82,7 +82,7 @@ export const renderedDateFor = (html, anchorIndex, tag) => {
   if (own) return { date: own[1], source: 'anchor' };
   const before = html.slice(0, anchorIndex);
   const all = [...before.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"/g)];
-  if (all.length) return { date: all[all.length - 1][1], source: 'card-handle' };
+  if (all.length) return { date: all.at(-1)[1], source: 'card-handle' };
   return { date: null, source: 'none' };
 };
 
@@ -149,7 +149,7 @@ export const verdict = (rows, fetched) => {
       continue;
     }
     if (f.date !== row.renderedDate) {
-      const wd = (d) => new Intl.DateTimeFormat('en-US', { timeZone: CLUB_ZONE, weekday: 'short' }).format(new Date(d + 'T12:00:00Z'));
+      const wd = (d) => new Intl.DateTimeFormat('en-US', { timeZone: CLUB_ZONE, weekday: 'short' }).format(new Date(`${d}T12:00:00Z`));
       findings.push({
         kind: 'stale-event-page', route: row.route, url: row.url,
         renderedDate: row.renderedDate, fetchedDate: f.date, fetchedRaw: f.raw,
@@ -192,7 +192,8 @@ const report = (findings, sample) => {
 const liveRun = async () => {
   let files;
   try {
-    files = (await readdir(RENDERED_DIR)).filter((f) => f.endsWith('.html')).sort();
+    const entries = await readdir(RENDERED_DIR);
+    files = entries.filter((f) => f.endsWith('.html')).sort();
   } catch {
     console.log('FAIL  rendered-dir-missing: .design/rendered/ does not exist — run `node scripts/render-snapshot.mjs` (after `npm run build`) first; this gate reads the rendered artifact, not dist/client');
     return 1;
@@ -200,7 +201,7 @@ const liveRun = async () => {
   const rows = [];
   for (const file of files) {
     const html = await readFile(join(RENDERED_DIR, file), 'utf8');
-    const route = file === 'index.html' ? '/' : '/' + file.replace(/\.html$/, '');
+    const route = file === 'index.html' ? '/' : `/${file.replace(/\.html$/, '')}`;
     rows.push(...scanPage(route, html));
   }
   const distinct = [...new Set(rows.map((r) => r.url))];
