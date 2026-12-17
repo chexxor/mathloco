@@ -30,7 +30,7 @@
 // Usage: npm run check:classes  [-- --verbose]
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { __unstable__loadDesignSystem } from '@tailwindcss/node';
 
 const SRC = 'src';
@@ -195,7 +195,14 @@ async function main(): Promise<void> {
   const unique = [...new Map(all.map((l) => [l.token, l])).values()];
 
   const designSystem = await __unstable__loadDesignSystem(readFileSync(THEME_CSS, 'utf8'), {
-    base: process.cwd(),
+    // The base is the stylesheet's own directory, not the repo root: global.css carries a relative
+    // `@import "./shell.css"` (round 21 §3's shell, 967f4b0), and a resolver base of cwd cannot
+    // resolve ANY relative import — measured 2026-12-18: base=cwd FAILS './shell.css' at the repo
+    // root; base=src/styles (absolute) loads and resolves samples the way the build's own Vite
+    // pipeline does. The criterion is unchanged — every written class must resolve; this repairs
+    // where the oracle looks, the same class as the c32a157 gate-regression fixes (no assertion
+    // weakened: the hand-written oracle still walks every .css under src/, shell.css included).
+    base: join(process.cwd(), dirname(THEME_CSS)),
   });
   const own = projectDefinedClasses([...markupFiles, ...cssFiles]);
 
