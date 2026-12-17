@@ -40,8 +40,15 @@ const ARTIFACT = resolve(DIST_DIR, 'events.ics');
 const unfold = (text) => text.replace(/\r\n[ \t]/g, '');
 const eventsOf = (text) => unfold(text).match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g) ?? [];
 const propValue = (block, name) => {
-  const m = new RegExp(`^${name}([^:]*):([^\r]*)`, 'm').exec(block);
-  return m ? m[2] : null;
+  // A line scan, not a RegExp built from the property name: the pattern stays hardcoded and the read
+  // is the same `^NAME<params>:<value>` the property grammar carries.
+  for (const line of block.split(/\r\n|\n/)) {
+    if (!line.startsWith(name)) continue;
+    const colon = line.indexOf(':', name.length);
+    if (colon === -1) continue;
+    return line.slice(colon + 1);
+  }
+  return null;
 };
 
 /** The dates the `/dates` page renders, off its own `data-date` handles — the same handles the row gates read,
@@ -137,7 +144,7 @@ const verdict = (text, dates, todayDate) => {
   return out;
 };
 
-export { verdict };
+export { verdict, eventsOf, propValue, icsDateToIso };
 
 if (IS_MAIN && selftest) {
   // Plantings are byte mutations of the shipped artifact (or of a synthetic feed when the artifact is absent,
@@ -179,12 +186,33 @@ if (IS_MAIN && selftest) {
     return text.replace('END:VCALENDAR', `${block}END:VCALENDAR`);
   };
 
+  // The disagreement planting needs a date in NEITHER set: the rule compares SETS, so planting a date the
+  // feed or the page already carries changes neither set and the gate correctly says nothing. The literal
+  // dayShift(2) collided with 2026-12-19 once the feed carried that row and the page painted it
+  // @measured 2026-12-17 by this selftest (the planting read silent). Derive an absent day off the actual
+  // bytes instead of assuming one; a window that fills 60 consecutive days is an instrument failure, not
+  // a silent pass (D265's class: a silent planting is a rule that stopped being tested).
+  const feedDatesOf = (text) => eventsOf(text)
+    .map((b) => icsDateToIso(String(propValue(b, 'DTSTART') ?? '')))
+    .filter(Boolean);
+  const baseText = artifact ?? synth([{ uid: 'a-a-a-a', date: T }]);
+  const taken = new Set([...baseDates, ...feedDatesOf(baseText)]);
+  let plantDate = null;
+  for (let n = 1; n <= 60 && plantDate === null; n += 1) {
+    const d = dayShift(n);
+    if (!taken.has(d)) plantDate = d;
+  }
+  if (!plantDate) {
+    console.error('check:feed-truth:selftest: every day within 60 days is already in the feed or on the page - the disagreement planting has no premise left; re-derive it rather than trusting a literal (D265).');
+    process.exit(1);
+  }
+
   const plantings = [
     { name: 'a-cancelled-row-in-the-feed', text: withEvent({ date: dayShift(1), status: 'CANCELLED' }), extraDates: [], rule: 'cancelled-in-feed' },
     { name: 'a-stamp-older-than-a-day', text: withEvent({ date: dayShift(1) }, `${dayShift(-3).replace(/-/g, '')}T120000Z`), extraDates: [dayShift(1)], rule: 'dtstamp-fresh' },
     { name: 'a-date-range-in-the-caldesc', text: (artifact ?? synth([], {})).replace(/^X-WR-CALDESC:[^\r]*$/m, 'X-WR-CALDESC:The club\u2019s dates run from Nov 7, 2026 through Dec 19, 2026.'), rule: 'caldesc-no-range' },
     { name: 'a-vevent-before-the-build-date', text: withEvent({ date: dayShift(-1) }), extraDates: [], rule: 'no-past-vevent' },
-    { name: 'the-feed-and-the-page-disagree', text: withEvent({ date: dayShift(2) }), extraDates: [], rule: 'rows-match-page' },
+    { name: 'the-feed-and-the-page-disagree', text: withEvent({ date: plantDate }), extraDates: [], rule: 'rows-match-page' },
   ];
   let missed = 0;
   for (const p of plantings) {

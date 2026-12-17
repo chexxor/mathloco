@@ -155,7 +155,7 @@ each of those and requires a named failure. Both are in `verify`.
    `.design/tmp-gate-logs/<set>/<step>.txt`: every step's full output is kept from the last run, pass or
    fail (D144). `npm run check:discord` and
    `npm run check:ai` need real credentials (`check:ai` also spends one model call) and are deliberately
-   not in `verify`. Thirteen scripts sit outside `verify` on purpose, and each now has its reason written
+   not in `verify`. Fourteen scripts sit outside `verify` on purpose, and each now has its reason written
    down rather than left to inference (D269): `check:deploy-parity` and `check:deploy-parity:selftest` read the
    **live edge** against `dist/`, so they can only run where a ship just happened - they ride **after** `wrangler`
    in `npm run deploy` and `npm run preview:deploy`, which still run `verify` first, and they stay out of every set
@@ -166,7 +166,13 @@ each of those and requires a named failure. Both are in `verify`.
    that tool; `check:rsvp:links` is the network probe that *writes* the dated
    `_verified` stamps `check:rsvp` reads - a deploy gate cannot depend on a live third-party page answering
    (D73's topology, same class as `check:discord`), so it is run by hand before a milestone review and the
-   stamp is what the gate sees; `review:render` plants placeholder states, builds, measures them
+   stamp is what the gate sees; `check:link-integrity` fetches the club calendar's event pages over the
+   network to prove every rendered RSVP destination still holds the date the page prints (the 2026-12-17
+   service audit's P0-1 detector — the ghost-record class: the organizer replaced an event under a new UID
+   and the harvest kept the old URL), so like `check:rsvp:links` it is run by hand before a milestone review
+   and at acceptance with the output pasted — `verify` must stay offline on a fresh clone; its fixture
+   selftest does ride `verify`, so the detector cannot quietly stop being able to fail; `review:render`
+   plants placeholder states, builds, measures them
    with the browser gates and restores - it mutates the tree, so it is an instrument for the missing-content
    state (record 0024 found its defects there), not a gate; `demo:calendar-states` is that same class in a
 different dress - it plants a dated overlay in gitignored `src/content.local/`, rebuilds 13 times and opens

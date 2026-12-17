@@ -22,6 +22,13 @@ import config from '../config.json';
 import { content, value, upcoming } from '../lib/content.ts'; // timeSpan came out with the hero card's own drawing (MS49, S128): EventCard.astro renders the hour sentence, and an import nothing reads is a claim this file no longer makes. formatDate came out with round 9 §9 A1 (D616): the control no longer carries a date, so nothing here formats one.
 import { todayIn, headlineMeeting, clockNow } from '../lib/events.mjs'; // relativeWord came out with the role word when round-18 task-5's fix moved the card's title into Meeting.astro (ONE home, D238): an import nothing reads is a claim this file no longer makes.
 import { scheduleWindow, heroStackCount } from '../lib/event-window.mjs';
+// MS86 (service audit P1-1): the club's standing proof - its Meetup rating and founding year - read from the
+// committed Meetup snapshot through its one reader (D678). The module returns null unless both painted figures
+// and the date are present, so a tombstoned or partial snapshot paints no line (Rule 0: omit, never default).
+// The snapshot also carries the member count (fetched, dated), and D265 keeps it off the page: check:rsvp-page
+// rule 8 forbids a headcount reaching a page, and the plan's own "no constant in source" forbids parking the
+// figure in a slot to walk past that gate. The count is a fetched fact the round records, not one it paints.
+import { readProof } from '../lib/meetup-proof.mjs';
 // The primary control's destination is the resolver's answer for the date the hero prints, so the hero cannot
 // point at a page the row under it disagrees with (D384). One call to the same `signUpPaths()` the rows use.
 // MS42 (S092, D471): the per-date page lists come from `EVENT_PAGES` in the resolver, and it is empty until the
@@ -91,6 +98,19 @@ const locator = 'Minneapolis math club';
 // sourced slot says, and an empty slot renders no line — the section below (What we take up) is what carries
 // a subject on the page now, undated by design (src/content.json `threads._rule`).
 const focus = value(content.focus);
+// MS86 (service audit P1-1): the proof cluster's two data inputs. `proof` is the snapshot reader's answer
+// (an object or null - D678), and `leader` is the named human the contact sentence composes from the
+// `leadership` slot (D415: one home, a correction is a one-line edit here, never a component edit). Both are
+// read, never typed: no figure and no name is a literal in this file.
+const proof = readProof();
+const leader = value(content.leadership);
+// MS86 logistics (the operator's answers of 2026-12-17, D680): the two venue facts the operator
+// has given - how to find the table inside the venue, and the access fact of the venues the club
+// has used. Each paints only while its slot carries a value (value() returns null otherwise, D415:
+// a cleared slot paints nothing); the transit slot stays null by ruling (deferred to MS89), so
+// nothing paints for it.
+const findingTheTable = value(content.findingTheTable);
+const stepFree = value(content.stepFree);
 // MS51 (S131, D515) put the notification sentence inside the meeting card; MS78 (S194, D589) took it out, so
 // this file no longer reads `schedule.notifyLine` at all. The slot still feeds `/dates`'s lede
 // (`src/components/Schedule.astro`), which is where the fact about how a date change reaches a reader lives -
@@ -532,6 +552,67 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
               still holds: one anchor carries the plates and the count, the plates are `aria-hidden`, the count
               comes from `heroStackCount()`, and `data-event-stack` is still the handle `check:card-size` measures
               the block's bottom through (D173). */}
+        </div>
+      )}
+      {/* MS86 (service audit P1-1): the club's standing proof, one line at the meeting card. The rating and
+          founding year the Meetup group page carries - fetched and dated by
+          scripts/meetup-proof-harvest.mjs into data/meetup-proof.json, read here through
+          src/lib/meetup-proof.mjs (D678). Four rules shape this block:
+          - It is a SIBLING of the next-meeting wrapper, not a child: check:freshness R1 rejects a
+            provenance line inside [data-event-card], and the wrapper carries that handle. Every figure
+            carries its own data-fetched (the goal's words: each figure carries the date), one harvest
+            behind all of them. The handle is a data attribute, not a class: a class no stylesheet or
+            utility generates is a defect check:classes names, and a structural handle is a data
+            attribute everywhere else in this tree.
+          - It prints in the WITH-DATE state only (D679), guarded by a comparison (check:falsy-render,
+            S216/D612 - Astro paints 0 when a numeric guard is 0, so the guard compares). The reader
+            returns null unless both painted figures and the date are present, so a failed fetch omits the
+            whole line, never defaults it (Rule 0).
+          - The member count is fetched and dated in the snapshot and painted NOWHERE: D265
+            (check:rsvp-page rule 8) forbids a headcount reaching a page, and its selftest plants "N members"
+            prose as the failure. The figure is a fetched fact this round records, not one it paints; if the
+            operator rules to paint it, that ruling and both gates change in the same commit.
+          - The review-count (59) and past-meetings (129) shapes are NOT here: both are UNVERIFIED in the
+            static fetch (service-audit ledger rows 15, 17), and Rule 0 renders a fetch or omits. The
+            figures are glued to their words in figure spans (check:stray-number: a bare integer span needs
+            a declared handle; glued is silent), and the spans carry the date the goal names. The wrapper
+            carries the text classes and the paragraphs inherit them (font-size, color and family are
+            inherited properties), with `[&_p+p]:mt-4` spacing the paragraphs - this round's additions leave
+            the server bundle under the cold-start budget (check-deploy-target's ceiling is 950,000 B
+            since D682, 2026-12-17; the bundle measures 900,087 B), so the markup sheds what bytes it
+            can rather than repeating a class list three times.
+          scripts/check-proof-line.mjs holds this line to the snapshot.
+          The audience sentence is the operator's own wording of 2026-12-17 (D683), replacing the first
+          draft's Meetup-description words; the contact sentence is ONE sentence - the
+          split form left "Ask <name> in the club's chat." needing a name-free needle that collides with
+          WhyJoinUs's "Threads that are open in the club's chat" on the same page - and composes the
+          `leadership` slot's name (D415). All three are listed for the operator's ratification in the
+          2026-12-17 session report (D679), per the goal's workflow. */}
+      {nextMeeting && proof !== null && (
+        <div data-proof-line class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
+          <p>
+            We are <span data-fetched={proof.fetchedAt}>rated {proof.rating}</span> on Meetup, and have been <span data-fetched={proof.fetchedAt}>meeting since {proof.founded}</span>.
+          </p>
+          <p>
+            We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join.
+          </p>
+          {leader !== null && (
+            <p>
+              Ask {leader} in the club's chat before you turn up.
+            </p>
+          )}
+        </div>
+      )}
+      {/* MS86 logistics (D680): the operator's venue facts, beside the proof cluster. State-bound
+          like the cluster - logistics answer how a visitor gets in once they are there, so they
+          print in the hero's with-date state - but guarded by `nextMeeting` ALONE, not by the
+          proof snapshot: these are the operator's facts, not fetched figures, and a tombstoned
+          Meetup snapshot must not erase them. Each <p> paints only while its slot carries a
+          value (Rule 0's shape: omit, never default). */}
+      {(findingTheTable !== null || stepFree !== null) && (
+        <div data-venue-logistics class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
+          {findingTheTable !== null && <p>{findingTheTable}</p>}
+          {stepFree !== null && <p>{stepFree}</p>}
         </div>
       )}
       {/* MS50 (S130, D514) made the hero's "no date ahead" state visible; MS69 (S156, D550) made it answer.

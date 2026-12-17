@@ -38,6 +38,36 @@
           "about": "the club and its next meeting",
           "source": "HeroSection.astro locator under the wordmark",
           "note": "R4: a name is a label, not an explanation, so it stays in the answer block."
+        },
+        {
+          "needle": "on meetup",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro proof cluster (MS86, D678/D679): the proof line reads data/meetup-proof.json through src/lib/meetup-proof.mjs",
+          "note": "State-bound by design (D679): the cluster paints only in the hero's with-date state, beside the meeting card - the reader returns null unless both painted figures and the date are present, so a tombstoned snapshot paints no line and this row goes stale with it (the D540 rule: the record follows the state). The figures are the club's standing proof - the rating and the founding year - fetched and dated by scripts/meetup-proof-harvest.mjs; the member count is fetched and dated in the same snapshot and D265 (check:rsvp-page rule 8) keeps it off the page. The founding year is a standing-proof figure, not the club-history narrative that pastLine carries in the closing block. scripts/check-proof-line.mjs holds the line to the snapshot."
+        },
+        {
+          "needle": "socializing around logic, games, and solving problems",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro proof cluster (MS86, D679; amended by the operator's letter of 2026-12-17, D683): the audience sentence, the operator's own wording - the club socializes around logic, games, and solving problems, and anyone is welcome to join",
+          "note": "State-bound by design (D679), as the proof line above. The sentence answers \"who is this for\" - the hero's job - and carries the operator's own wording of 2026-12-17 (D683); the first draft drew near-verbatim words from the club's Meetup description."
+        },
+        {
+          "needle": "before you turn up",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro proof cluster (MS86, D679): the named contact, composed from the leadership slot (D415), never typed",
+          "note": "State-bound by design (D679), and by the slot: the sentence paints only while the leadership slot carries a name (value() returns null for an empty slot, so a cleared slot paints no line and this row goes stale with it - the D540 rule). The needle is \"before you turn up\", never the name: the name is data (D415), and a row that typed it would go stale the day the operator corrected it."
+        },
+        {
+          "needle": "table tent naming the group",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro venue-logistics block (MS86, D680): how to find the table inside the venue, the operator's answer of 2026-12-17",
+          "note": "State-bound by design (D680), like the proof cluster: logistics answer how a visitor gets in once they are there, so they print in the hero's with-date state, but guarded by nextMeeting alone - the operator's fact, not a fetched figure, so a tombstoned proof snapshot does not erase it. The row goes stale with the slot (D540): a cleared slot paints no sentence."
+        },
+        {
+          "needle": "no steps in the venues",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro venue-logistics block (MS86, D680): the access fact of the venues the club has used, the operator's answer of 2026-12-17",
+          "note": "State-bound as above (D680). The claim keeps the operator's scoping - 'the venues we have used', never an absolute accessibility promise - because the venue changes semi-regularly (the same fact that defers transit to MS89)."
         }
       ],
       "movedOut": [
@@ -294,12 +324,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
-        },
-        {
-          "needle": "the club's named contact",
-          "about": "the club in its own words",
-          "source": "src/content.json leadership slot, composed in Footer.astro",
-          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -395,12 +419,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
-        },
-        {
-          "needle": "the club's named contact",
-          "about": "the club in its own words",
-          "source": "src/content.json leadership slot, composed in Footer.astro",
-          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -602,12 +620,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
-        },
-        {
-          "needle": "the club's named contact",
-          "about": "the club in its own words",
-          "source": "src/content.json leadership slot, composed in Footer.astro",
-          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -770,12 +782,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
-        },
-        {
-          "needle": "the club's named contact",
-          "about": "the club in its own words",
-          "source": "src/content.json leadership slot, composed in Footer.astro",
-          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -857,12 +863,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
-        },
-        {
-          "needle": "the club's named contact",
-          "about": "the club in its own words",
-          "source": "src/content.json leadership slot, composed in Footer.astro",
-          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -933,12 +933,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
-        },
-        {
-          "needle": "the club's named contact",
-          "about": "the club in its own words",
-          "source": "src/content.json leadership slot, composed in Footer.astro",
-          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     },
@@ -1138,12 +1132,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
           "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
-        },
-        {
-          "needle": "the club's named contact",
-          "about": "the club in its own words",
-          "source": "src/content.json leadership slot, composed in Footer.astro",
-          "note": "Round 9 §9 A1 (S218, D616): the named route the critique asked for — I39's trigger (operator writes the name, D558) fired 2026-12-03; the name is data in `leadership`, never typed here or in hostLine."
         }
       ]
     }

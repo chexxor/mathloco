@@ -69,6 +69,12 @@
  *                                        `data-surface="no-next-meeting"` wrapper, `/chat` and `/join` owe
  *                                        the `role="status"` null branch of `Meeting.astro`. Silence is not
  *                                        a state (record 0010, DESIGN.md "States").
+ *   FAIL  zero-answer-unposted         the calendar is at zero and the surface's answer never names where
+ *                                        the next date will be posted — the service audit's P0-3 (2026-
+ *                                        12-17): a state designed to answer "no date is set" still owes the
+ *                                        reader the one fact that follows it — where the next date lands
+ *                                        (S238/D676: Meetup announces; the round-11 copy already says "the
+ *                                        next date is posted here, and on Meetup").
  *
  * Deliberately NOT enforced here: the feed's stamps and cancelled rows (`check:feed-truth`, W7), the exit
  * weights and platform pairs of the empty notice (`check:empty-window`), the notice grammar at every clock
@@ -108,13 +114,21 @@ const ONLY = argOne('--only', null)?.split(',').map((s) => s.trim()).filter(Bool
 /** The snapshot as the build saw it: the tracked file, then the gitignored overlays in filename order —
  *  the same read `check:empty-window` and `check:calendar-degradation` perform. */
 const readSnapshot = (trackedPath) => {
-  let snap = JSON.parse(readFileSync(resolve(trackedPath), 'utf8'));
+  let snap;
   const overlaid = [];
-  if (existsSync(resolve('src/content.local'))) {
-    for (const f of readdirSync(resolve('src/content.local')).filter((n) => /^events-.*\.json$/.test(n)).sort()) {
-      snap = { ...snap, ...JSON.parse(readFileSync(resolve('src/content.local', f), 'utf8')) };
-      overlaid.push(f);
+  try {
+    snap = JSON.parse(readFileSync(resolve(trackedPath), 'utf8'));
+    if (existsSync(resolve('src/content.local'))) {
+      for (const f of readdirSync(resolve('src/content.local')).filter((n) => /^events-.*\.json$/.test(n)).sort()) {
+        snap = { ...snap, ...JSON.parse(readFileSync(resolve('src/content.local', f), 'utf8')) };
+        overlaid.push(f);
+      }
     }
+  } catch (err) {
+    // A gate that audits a snapshot which never parsed invents findings from a broken file; name the
+    // file and stop, the way every other red state in this script does.
+    console.error(`check:zero-state: ${trackedPath} (or a src/content.local overlay) is not readable JSON: ${err.message}`);
+    process.exit(1);
   }
   return { snap, overlaid };
 };
@@ -160,8 +174,8 @@ export const deriveInstants = (rows, tz) => {
   if (!dated.length) return [];
   const real = todayInZone(tz);
   const open = dated.filter((x) => isOpen(x.r, real));
-  const anchor = open[0] ?? dated[dated.length - 1];
-  const last = dated[dated.length - 1];
+  const anchor = open[0] ?? dated.at(-1);
+  const last = dated.at(-1);
   const hhmm = (anchor.r.timeConfirmed === true && String(anchor.r.start ?? '').slice(11, 16)) || '12:00';
   const mk = (name, today, wall, why) => ({ name, today, wall, at: instantFor(wall, tz), why });
   const anchorDate = anchor.d;
@@ -188,6 +202,35 @@ const visibleText = (html) => html
 
 const HEADINGS = (html) => [...html.matchAll(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/g)]
   .map((m) => m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+
+/** The zero surface's own bytes: the element carrying `data-surface="no-next-meeting"`, to its matching
+ *  close. A rule that read the whole page would pass a silent answer whose footer happens to mention the
+ *  channel; the answer is what the reader sees beside the state's name, so the rule reads the answer. */
+const zeroRegion = (html) => {
+  const open = html.match(/<([\w-]+)[^>]*data-surface="no-next-meeting"[^>]*>/);
+  if (!open) return null;
+  const tag = open[1];
+  // No RegExp built from the tag name: a literal-pattern scan over indexOf keeps the pattern hardcoded
+  // (the ReDoS audit rule's concern) and the boundary test keeps `<divider>` from reading as `<div>`.
+  const openPat = `<${tag}`;
+  const closePat = `</${tag}>`;
+  let i = open.index + open[0].length;
+  let depth = 1;
+  for (;;) {
+    const openAt = html.indexOf(openPat, i);
+    const closeAt = html.indexOf(closePat, i);
+    if (openAt === -1 && closeAt === -1) break;
+    if (openAt !== -1 && (closeAt === -1 || openAt < closeAt)) {
+      if (/[\s>]/.test(html[openAt + openPat.length] ?? '')) depth += 1;
+      i = openAt + openPat.length;
+      continue;
+    }
+    depth -= 1;
+    i = closeAt + closePat.length;
+    if (depth === 0) return html.slice(open.index, i);
+  }
+  return html.slice(open.index);
+};
 
 const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
 
@@ -291,6 +334,20 @@ export function verdict(html, route, ctx) {
     }
     if ((route === '/chat' || route === '/join') && !/role="status"/.test(html)) {
       fails.push(`zero-surface-silent: ${route} at clock ${today} holds a zero calendar and paints no role="status" null branch - the meeting module's zero state (round-11 §1) is the page's answer`);
+    }
+  }
+
+  // 8. The zero answer names where the next date WILL be posted (the service audit's P0-3, 2026-12-17:
+  //    "nobody has designed that page"). A state that says "no date is set" and never says where the next
+  //    one lands leaves the reader with the audit's exact complaint. The announcement channel is named by
+  //    S238/D676 - Meetup is where the club announces - and the round-11 copy already carries it; this
+  //    rule holds the answer to that sentence, so a copy edit cannot quietly drop the one fact the zero
+  //    state owes the visitor. The channel must be in the answer's OWN visible text: a footer mention is
+  //    not the state answering.
+  if (zero && (route === '/' || route === '/dates')) {
+    const region = zeroRegion(html);
+    if (region !== null && !/meetup/i.test(visibleText(region))) {
+      fails.push(`zero-answer-unposted: ${route} at clock ${today} answers the zero calendar without naming where the next date will be posted - the state owes the announcement channel (S238/D676: Meetup; the copy says "the next date is posted here, and on Meetup")`);
     }
   }
   return fails;
@@ -410,7 +467,7 @@ if (selftest) {
     }
   }
   const zeroInst = instants.find((i) => i.name === 'zero-upcoming');
-  const anchorDate = dateOf(rows.filter((r) => isOpen(r, todayInZone(tz)))[0] ?? rows[rows.length - 1]);
+  const anchorDate = dateOf(rows.find((r) => isOpen(r, todayInZone(tz))) ?? rows.at(-1));
   // The badge planting needs a date to plant. The chip left the artifact on 2026-12-14, so the date comes
   // off the artifact's own next-date claim at the t-1d clock - the hero card's `data-date`, the same date a
   // nav chip would have carried - never a literal (D265).
@@ -429,6 +486,7 @@ if (selftest) {
     { name: 'the words "Next meeting" painted over a zero calendar', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('</main>', `<p>Next meeting · ${anchorDate}</p></main>`), expect: 'next-label-on-zero-calendar' },
     { name: `the hero card re-dated behind the clock (t-1d card -> ${addDays(zeroInst.today, -1)})`, route: '/', page: pages[instants[0].name]['/'], mutate: (h) => h.replace(/(data-surface="next-meeting"[^>]*data-date=")[^"]*(")/, `$1${addDays(pages[instants[0].name]['/'].ctx.today, -1)}$2`), expect: 'past-next-label' },
     { name: 'the zero-state answer block renamed out of existence (the zero calendar)', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('data-surface="no-next-meeting"', 'data-surface="calendar-mystery"'), expect: 'zero-surface-silent' },
+    { name: `the zero answer renamed so it never names where the next date is posted (the article's P0-3)`, route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace(/The club announces every date in its Meetup group[^<]*/, 'The club will post again when it has a date.'), expect: 'zero-answer-unposted' },
   ];
 
   let bad = 0;

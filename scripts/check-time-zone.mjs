@@ -34,6 +34,12 @@
  *   FAIL clock-unreadable         a `<time>` whose `datetime` attribute names an hour its painted text
  *                                 contradicts - the machine and the reader are told different things
  *
+ * Machine data is not painted text: `<script>`, `<style>` and `<template>` contents are stripped before
+ * every rule, so an instant in machine format never reads as a prose clock — a schema.org `Event` block
+ * (MS87-c, 2026-12-17) inside a dated card painted "12:00" into the handle rule's text read and tripped
+ * `time-handle-missing` on a card whose only painted text was "Next meeting Dec 19 Sat"
+ * @measured 2026-12-17 by this gate. The denominator stays "painted clocks and nothing else".
+ *
  * Deliberately NOT enforced: which venue the hour belongs to (that is `check:venue-map`'s and
  * `check:row-geometry`'s handle rule); the wording of the sentence the clock sits in (copy rules,
  * `check:copy-contract`). The denominator is printed clocks and nothing else.
@@ -145,8 +151,17 @@ const handleRuleFails = (html, route) => {
   return fails;
 };
 
+/** Raw-text elements carry machine data, not painted text: a screen reader, a reader and this gate's
+ *  denominator all skip them. Stripped once, here, so every rule reads the same stream. */
+const stripMachineData = (html) => html
+  .replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<!--[\s\S]*?-->/g, ' ');
+
 /** Pure verdict over one page's HTML. */
-const verdict = (html, route) => timeRuleFails(html, route).concat(proseRuleFails(html, route), handleRuleFails(html, route));
+const verdict = (html, route) => {
+  const painted = stripMachineData(html);
+  return timeRuleFails(painted, route).concat(proseRuleFails(painted, route), handleRuleFails(painted, route));
+};
 
 const htmlOf = (dist, route) => {
   const f = pageFile(route, dist);
@@ -196,7 +211,7 @@ const DATES_HTML = htmlOf(DIST, '/dates');
  * §1a (critique 2026-12-09, S222/D622) moved the relative word to the FRONT of the <time>, so the card now
  * paints TWO `text-label text-ink-3` spans — the word ("Today, ") and the hour+zone — and a first-match read
  * planted into the word span, which carries neither clock nor zone: two plantings went silent and the hour
- * control mis-priced @measured 2026-12-09 by `npm run check:time-zone:selftest` (D265's silent-planting class,
+ * control read a wrong price @measured 2026-12-09 by `npm run check:time-zone:selftest` (D265's silent-planting class,
  * caught by the selftest's own throw). The clock-bearing span is the one the plantings mean. */
 const CARD_TIME = [...DATES_HTML.matchAll(/<span class="text-label text-ink-3">[^<]+<\/span>/g)]
   .map((m) => m[0])

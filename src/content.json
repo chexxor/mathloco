@@ -14,7 +14,23 @@
     "source": "the operator's letter of 2026-12-03: 'Another idea is to recommend they contact the group leadership via a chat platform or social platform, and provide a name and links to get them started. Ask them to contact Alex Berg on those platforms.' The name is the operator's word, not a fact the delegate inferred; D558 records the ruling.",
     "asOf": "2026-12-03",
     "correction": "Edit this value - the name a visitor is told to ask is data, not markup (D415), so a correction is a one-line change here rather than a component edit",
-    "note": "Painted only on the two calendar surfaces that have no date to print (src/components/CalendarAnswer.astro's `contact` block), as the route to a person: the sentence points at /chat, which is the channel the club actually answers in. It is deliberately not painted in the exit band or on a page that has rows: check:cta-context requires every action to sit in a block that names its destination, and one chat path per state is the rule check:empty-window already holds (S163, D558)."
+    "note": "Painted on the two calendar surfaces that have no date to print (src/components/CalendarAnswer.astro's `contact` block), as the route to a person: the sentence points at /chat, which is the channel the club actually answers in. Since MS86 (D679) the name is ALSO composed near the meeting card on `/` (I73's sentence) - one home (D415); the sentence is prose, not a chat control, and adds no anchor (S163, D558 untouched). The footer's named-contact line retired in the same commit (I73)."
+  },
+  "findingTheTable": {
+    "value": "You'll find the table by looking for people with math books out, or a table tent naming the group.",
+    "source": "the operator's answers of 2026-12-17 (D680)",
+    "asOf": "2026-12-17"
+  },
+  "transit": {
+    "value": null,
+    "source": null,
+    "asOf": null,
+    "note": "DEFERRED by the operator's ruling of 2026-12-17 (D680): the venue changes semi-regularly, so transit is per-venue, never a global sentence. Trigger (D148): MS89 - per-venue facts replace this slot."
+  },
+  "stepFree": {
+    "value": "No steps in the venues we have used.",
+    "source": "the operator's answers of 2026-12-17 (D680)",
+    "asOf": "2026-12-17"
   },
   "focus": {
     "value": null,

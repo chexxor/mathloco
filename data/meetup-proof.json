@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://www.meetup.com/minneapolis-mathematics-book-club/",
+    "harvestedBy": "scripts/meetup-proof-harvest.mjs"
+  },
+  "fetchedAt": "2026-12-17",
+  "members": {
+    "ok": true,
+    "value": 286
+  },
+  "rating": {
+    "ok": true,
+    "value": "4.9"
+  },
+  "founded": {
+    "ok": true,
+    "value": "2019"
+  }
+}

@@ -73,6 +73,10 @@ import { zoneWord } from '../lib/event-item.mjs';
 import { mapHref } from '../lib/venue-geo.mjs';
 import { newTabQualifier } from '../lib/links.mjs';
 import EventLeaf from './EventLeaf.astro';
+// MS87-c (the service audit's P1-2c, 2026-12-17): the card's meeting, published beside it as schema.org
+// `Event`. The block and the page's `data-start` handle come off the same `meeting` read below, and
+// `scripts/check-jsonld-event.mjs` holds them to agreeing on the built bytes - same build, two sources.
+import EventJsonLd from './EventJsonLd.astro';
 
 const meeting = headlineMeeting(upcoming(), todayIn(), clockNow());
 // The zone word rides the hour exactly as the card's does (MS76 F6, S178/D574): the feed's own TZID,
@@ -93,6 +97,8 @@ const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting
 // No `max-w-measure` on the band (round 9 §3/§7): it lives in `main`'s 563px prose column, which IS the
 // measure. The band fills the column on both routes that carry it.
 ---
+
+{meeting && <EventJsonLd meeting={meeting} />}
 
 {meeting && (
   <div

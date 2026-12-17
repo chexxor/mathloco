@@ -139,6 +139,16 @@ export type Content = {
    * `scripts/check-content.mjs` can see the source behind a named person.
    */
   leadership?: Slot;
+  /**
+   * MS86 logistics (**D680**): the operator's venue facts, answered 2026-12-17. `findingTheTable` and
+   * `stepFree` paint in the hero's `data-venue-logistics` block beside the proof cluster, each guarded by
+   * its slot alone (Rule 0's shape: omit, never default). `transit` stays `null` by the operator's ruling -
+   * the venue changes semi-regularly, so transit is per-venue data, never a global sentence - deferred to
+   * MS89 with its trigger named in the slot's note (**D148**).
+   */
+  findingTheTable?: Slot;
+  transit?: Slot;
+  stepFree?: Slot;
   membership: Slot;
   /**
    * What a meeting costs (q05). D376 shipped a refusal here because no source in the tree carried the answer;

@@ -49,8 +49,14 @@ const KV_ID = /^[0-9a-f]{32}$/;
 // (@discordjs/rest + @anthropic-ai/sdk + discord-api-types), and a cold summary call measured
 // cpu=13ms wall=1973ms in `wrangler tail` - over the ceiling. These ceilings exist so the cost
 // cannot creep back in through a dependency someone adds later.
+// Raised 900,000 -> 950,000 B on the operator's ruling of 2026-12-17 (D682, option 1a): the
+// 87 B overage that forced the ruling was club copy (the MS86 logistics tail), the bundle
+// measured 900,087 B @2026-12-17T18:42Z by this gate + the build's own .mjs walk, and a 50 KB
+// raise still catches the next dependency accident at SDK scale (100 KB - 1.4 MB). 950 KB
+// evaluates in ~5.6 ms against the 10 ms per-request budget (the 2.2 MB accident measured
+// ~169 KB/ms). The measurement that would flip the raise: probe:cpu reading approaching 10 ms.
 const BUDGET = {
-  totalBytes: 900_000,
+  totalBytes: 950_000,
   largestChunkBytes: 400_000,
 } as const;
 
