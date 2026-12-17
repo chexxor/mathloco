@@ -260,11 +260,14 @@ Then execute on that resulting promp.
    `.notes/PITFALLS.md` is where its detail lives.
 8. Consider the parts of your work that took a lot of wall-clock time to execute on, and propose solutions to hasten future efforts that are likely to also take a lot of wall-clock time, without sacrificing quality of the project.
 9. Ensure you commit your changes to a feature branch, so the operator can review it before merging to main.
-10. If the operator has **approved the item** and a `staging` branch exists, merge the item into `staging`,
-   push it, and report the preview URL (`npm run preview:deploy` - it runs `verify` first, then deploys a
-   Worker Preview). `staging` is a review environment, not the site: it gets the preview D1 and preview KV,
-   and it never touches the apex triggers. Protocol and gotchas: `docs/howto/staging-branch-preview.md`
-   (D124). `staging` -> `main`, and any production deploy, stay the operator's.
+10. If the operator has **approved the item** and a `staging` branch exists, merge the item into `staging`
+   and push it on the operator's explicit grant - pushing `staging` deploys automatically on the remote
+   server environment on receiving new commits, so do **NOT** run `preview:deploy` for the staging review
+   (**D674**, operator letter 2026-12-17); `preview:deploy` remains the manual instrument for anything that
+   is not `staging` (it runs `verify` first, then deploys a Worker Preview). `staging` is a review
+   environment, not the site: it gets the preview D1 and preview KV, and it never touches the apex
+   triggers. Protocol and gotchas: `docs/howto/staging-branch-preview.md` (D124, D674). `staging` ->
+   `main`, and any production deploy, stay the operator's.
 
 ## How we work (practices that earned their place)
 
