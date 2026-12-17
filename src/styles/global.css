@@ -1,3 +1,6 @@
+/* Round 21 §3 (brief 2026-12-17): the composition file goes first — "imported before any other
+   stylesheet" (the brief's words); shell.css's header carries the adaptations and their reasons. */
+@import "./shell.css";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -352,14 +355,14 @@ button:focus-visible {
   --font-numeral: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ---- Round 16 (one-origin brief 2026-12-11): ONE origin. Round 15 made the shell the one box;
-   this round makes column 1 the one start. The prose column (563px) is where every heading, panel,
-   card row, figure and chrome row begins; the shell's right edge is the one wide end; the 200px
-   hiato is the vacancy between prose and apparatus; apparatus spans 1 / -1. The <dl> rail (96 + 24,
-   created inside `.row`'s own grid, not by the page) is the only legal second start. Below 800 the
-   shell is one column and the grid is inert — the composition is a desktop one. `check:fingerprint`
-   is the detector: every route's rendered text boxes share the same two starts and two ends at
-   1440/1920/390. ---- */
+/* ---- Round 21 (§3, brief 2026-12-17): the composition moved to `src/styles/shell.css`, imported
+   ahead of every other rule in this bundle. The `--layout-*` tokens below stay because the take-up
+   list and the footer's chrome rules still read them; the shell's own numbers now live in
+   shell.css's `:root` (`--measure`, `--gap`, `--rail-label`, `--rail-gap`). The round-16 lane
+   system — the subgrid regions, the placement contracts, the `[data-lane]` rules, the padding
+   ladder — is gone with the old composition; `check:fingerprint` reads the operator's edges.json,
+   and the frozen geometry those files hold is the reason shell.css's adaptations are shaped the
+   way they are. ---- */
 :root {
   --layout-spine: 96px;
   --layout-measure: 563px;
@@ -370,133 +373,28 @@ button:focus-visible {
      gutter; the shape (a gap, not a track) is round 18's and stands. */
   --layout-column-gap: 48px;
 }
-.shell {
-  display: grid;
-  /* Round 18 §4a (letter 2026-12-12): the 200px middle track is deleted and its 200px returned as the
-     gutter — `column-gap`, not a track. A column no rule can place anything in was a gap, not a grid
-     line; now it is the gap between the two lanes it always was. Round 20 (work-order item 1) moves
-     the number: at 200px the gutter was 36% of the prose column and half the column it separated from
-     it — aligned to nothing, a hole, and the apparatus column (401px) narrower than the prose column
-     (563px). At 48px the apparatus measures 553px — within 10px of the prose column — and the page is
-     a balanced spread. The subgrid consumers inherit the gap (the nav row sets `gap: 0` itself, as its
-     comment says it must); below 800 the shell is block and the gap is inert. */
-  grid-template-columns: minmax(0, var(--layout-measure)) minmax(0, 1fr);
-  column-gap: var(--layout-column-gap);
-  /* The subgrid consumers (header/main/footer and the footer's row) inherit the gutter as the gap
-     between the shell's tracks; the nav row is a flex row spanning 1 / -1 and is not a track consumer
-     (round 18 §6 item 11 deleted its subgrid). Below 800 the shell is block and the gap is inert. */
-  max-inline-size: var(--container-content); /* round 13 §2: the page box is a token now, not a literal */
-  margin-inline: auto;
-}
-/* The regions are items of the one grid and subgrid its columns, so their children land in the
-   same lanes the body does. `/` also renders three sections beside `main` (HeroSection owns the page's
-   `main`); they take the shell's full width and keep their own block layout — the band ground paints
-   across the shell, and the shell owns the box around them.
-   Round 19 (S229, D664): the footer left this list. The band is the site's EXIT and reads as a floating
-   card when its ground stops at the shell's margins, so Layout renders it after the shell, full-bleed;
-   the footer's inner wrapper carries the shell's own class, so its content lands on the same box. The
-   selector keeps matching nothing for the footer — it is removed here because the comment above must not
-   claim the footer is a shell region any more. */
-.shell > header,
-.shell > main {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-}
-.shell > section {
-  grid-column: 1 / -1;
-}
-/* `main` keeps the box token so its computed `max-inline-size` stays the page box (the brief's
-   criterion 9); the columns now come from the shell's subgrid, not a grid of its own. */
-main {
-  max-inline-size: var(--container-content);
-  margin-inline: auto;
-}
-/* Placement contracts — round 16 §2: one origin. Column 1 IS the prose column, so an undeclared or
-   `measure`-declared region child lands at the page's single start; round 18 §3 deleted the `spine`
-   lane — the name meant two numbers (96px inside `.row`, a full 563px column in the shell), and the
-   96px rail is now geometry of `.row`'s own grid, not a lane anything declares (`.row > measure` keeps
-   3/4 for the fact column); `margin` died with §4a (it was the 200px track's declaration, and the track
-   is a gutter now); `bleed` and `.apparatus` span the shell. There is still no plausible default: an
-   undeclared child of a region paints in the 563px prose column — visibly too narrow for a panel and
-   red in `check:fingerprint`, which is the point. A design system fails quietly when the default is
-   plausible. */
-/* Round 16 §2's default that CANNOT be plausible — and the reason it must be WRITTEN, not assumed:
-   bare auto-placement does not stack undeclared children in column 1, it FLOWS them across columns
-   1→2→3 (measured 2026-12-11 on /specimen: the h1 landed in the hiato, the subtitle in apparatus).
-   Every element class the site ships undeclared is named here — the brief's list (h1-h3, p, ul, ol,
-   figure, dl, header, [data-lane]; `footer` left the list with the round-19 re-home, S229/D664 — the
-   band is no longer a shell region) plus section/article/h4/blockquote/table/aside, the
-   element classes this tree actually leaves undeclared. Specificity: :where contributes zero, so
-   every contract below it wins by order, and `.row > [data-lane="measure"]` (0,2,0) wins over all
-   of them inside the dl rail.
-
-   Round 17 (2026-12-12): the binding is scoped to DIRECT children of a region, and the round-16
-   claim "grid-column binds grid items only, so the rule is inert on descendants" is corrected here
-   because a measurement contradicted it: a component that owns its own grid makes its children grid
-   items TOO, and the unscoped rule bound those as well — this stylesheet is unlayered while Tailwind
-   4's utilities are layered, so the binding beat every utility on the element. Measured on the
-   built `/` hero card @1932: the H2's `lg:col-span-2` computed to grid-column 1/2 (one 112px
-   track, not two), the card's `<dl>` was pulled into the stamp rail (112px box, its own
-   `lg:grid-cols-[auto_1fr]` tracks computing 42.9/102.2px and overflowing), the address wrapped at
-   4-11 characters, and check:card-size went red with 7 findings (copy-squeeze +
-   card-taller-than-wide on `/` and `/dates`). The same binding on `/dates`' row kept the Where
-   lane's min-content colliding with the action lane. A region's children are the grid items the
-   subgrid creates; a nested component's children belong to the component's own grid and answer to
-   the component's own utilities. The column track (minmax(0, 563px)) is still the cap for the
-   children this rule binds. */
-.shell > :where(header, main) > :where(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, table, aside, section, article, header, [data-lane]) {
-  grid-column: 1 / 2;
-}
-[data-lane="measure"] { grid-column: 1 / 2; }
-.row > [data-lane="measure"] { grid-column: 3 / 4; }
-[data-lane="bleed"] { grid-column: 1 / -1; }
-.apparatus { grid-column: 1 / -1; }
+/* Round 21 §3: the old `.shell` grid declaration, the subgrid region rules, the `main` box rule,
+   the placement contracts and the `[data-lane]` / `.apparatus` rules are DELETED — the composition
+   they carried now lives in `src/styles/shell.css` (one file, imported first), and the lane
+   vocabulary they spoke is gone with them. What the tree keeps from this block: the `--layout-*`
+   tokens (the take-up list and the footer chrome rules still read them), and the frozen geometry
+   `design/edges.json` and `design/lanes.json` hold — shell.css's adaptations are shaped to keep
+   every measured start and end those two operator files name. */
 /* Round 18 §4a: the `/` "What we take up" list's second column lands on the apparatus lane. The ul
    mirrors the shell's two tracks and its gap at the widths where the shell is a grid, so the list's
    column 2 starts where the apparatus column starts (989 @1920 by the shell's own geometry: 378
    margin + 563 measure + 48 gap; round 18's comment carried 1141 under the 200px gutter — the number
-   moves with `--layout-column-gap`, the shape does not). Below 800 the shell is block and the ul keeps
-   its stacked `grid-cols-1`. */
+   moves with `--layout-column-gap`, the shape does not). Below 900 the shell is one column and the
+   ul keeps its stacked `grid-cols-1`. */
 @media (min-width: 800px) {
   .take-up-list {
     grid-template-columns: minmax(0, var(--layout-measure)) minmax(0, 1fr);
     column-gap: var(--layout-column-gap);
   }
 }
-/* The shell's own breathing room at the widths where `margin-inline: auto` gives none (the box is
-   narrower than the viewport below 1164). The values mirror the ladder the deleted containers wore:
-   16px below 640, 24px to 1024, 32px to 1163. At >= 1164 the auto margins are the breathing room and
-   the padding stays off, so the measured lanes (138/258 at 1440) are untouched. 1163 is
-   `--container-content` minus one pixel; a media query cannot read the token. */
-@media (max-width: 1163px) {
-  .shell { padding-inline: 1rem; }
-}
-@media (min-width: 640px) and (max-width: 1163px) {
-  .shell { padding-inline: 1.5rem; }
-}
-@media (min-width: 1024px) and (max-width: 1163px) {
-  .shell { padding-inline: 2rem; }
-}
-/* The particulars row (`/` and `/join`): the label hangs in the 96px spine lane, the fact sits in the
-   measure. Round 18 §4b Option A (S227/4a): the dl is always placed at page width, so this row's
-   geometry is the page's own — one rail position, not one per container — and a rail dl is never
-   rendered inside a padded panel or a 563 card; the per-container repetition of this geometry was the
-   six-round `<dl>` parity defect's cause. The `dt` needs no lane attribute: it auto-places in column 1,
-   and `spine` as a lane name meant two numbers (96 here, 563 in the shell), which the round deletes —
-   the lint is the grep for the spine lane attribute outside `.row` lines (round 18 §3), and it reads 0
-   because the attribute is gone from the markup, not because a filter hides it. Below `md` the label
-   stacks over the fact, as it always has. */
-@media (min-width: 768px) {
-  .row {
-    display: grid;
-    grid-template-columns: var(--layout-spine) var(--layout-gutter) minmax(0, 1fr);
-    align-items: baseline;
-  }
-  .row > dt {
-    text-align: right;
-  }
-}
+/* Round 21 §3: the shell's padding ladder and the particulars-row grid are DELETED — the padding is
+   `--shell-pad` in shell.css (24px, off at ≥1212) and the rail is shell.css's `.row` (96 + 24, the
+   same two numbers, one home now). */
 /* Chrome sits on the same origin (round 16 §3): the wordmark takes the shell's left edge, the nav
    links exit on the shell's right edge, the footer's body fills the prose column and its exits exit
    right — no chrome padding writes a second start (the brief: chrome needs no inset token the shell
@@ -511,9 +409,9 @@ main {
    the row measures ONE start (378) and ONE end (1542). Below 800 the row was already this flex row, and
    it stays untouched there: the auto margin is written only at the widths where the shell is a grid. */
 @media (min-width: 800px) {
-  header [data-nav-row] {
-    grid-column: 1 / -1;
-  }
+  /* Round 21 §3: the nav row's `grid-column: 1 / -1` span is deleted with the lane system — the
+     shell no longer subgrids its regions, so the row is a flex row inside a block header, and the
+     first link's auto margin is what right-aligns the link group on the shell's right edge. */
   header [data-nav-row] > [data-nav-first] {
     margin-inline-start: auto;
   }
@@ -556,8 +454,7 @@ main {
 /* Round-14 closeout (operator report, 2026-12-11): Astro ships its own inline
    `astro-island { display: contents }` in every page that hydrates an island, and `contents` unboxes
    the wrapper — so the island's root stops being a grid item AND stops being a direct child of
-   `main`: it matches no lane contract here (the `main > *` rule above reaches direct children only)
-   and auto-placement puts it in the FIRST column, the 96px label lane. The /chat summary notice then
+   `main`, and the placement rules of the old lane system never reached it. The /chat summary notice then
    measured 96px wide at 1440x900 with its text one word per line (.design/tmp-widget-diag.js:
    .space-y-6 96px at x=148 while the prose column starts at 268), and `check:axis` could not see it:
    axis-measure counts direct children with a real box, and a `contents` island's box is zero while
@@ -575,7 +472,6 @@ main {
    placed mid-page overrides this margin with its own placement. */
 main > astro-island {
   display: block;
-  grid-column: 1 / 2;
   margin-top: var(--space-section);
 }
 /* The nav's date pill (`.nav-badge`, round 10 D1, S222/D622) is REMOVED with the chip itself — operator
@@ -601,17 +497,9 @@ main > .bleed {
    the /dates row into column 1 at 563px, superseding D636's margin-lane reach. A dead contract
    naming columns 5/6 would create implicit tracks in the three-column grid if it ever came back. */
 @media (max-width: 799px) {
-  /* Below 800 the shell is one column: every region stacks, the nav row keeps its nowrap flex row
-     (the 320 floor is priced against it), and the hanging label is hidden — the grid is a desktop
-     composition, not a phone one. */
-  .shell {
-    display: block;
-  }
-  .shell > header,
-  .shell > main,
-  .shell > section {
-    display: block;
-  }
+  /* Round 21 §3: the shell's own stacking is shell.css's (one column below 900); what stays here is
+     the footer row's stack — the band keeps its own sub-800 composition, and the nav row keeps its
+     nowrap flex row (the 320 floor is priced against it). */
   footer [data-foot-row] {
     display: block;
   }
