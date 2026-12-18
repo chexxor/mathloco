@@ -79,7 +79,7 @@ import {
   HORIZON_WEEKS, addDays, dateOf, scheduleWindow, pastWindow, todayInZone, calendarDate, isOpen, isPast,
 } from '../src/lib/event-window.mjs';
 import { unreadableRows, publishableRows } from '../src/lib/event-groups.mjs';
-import { manifestPageRoutes } from '../design/emitted-routes.mjs';
+import { manifestPageRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -332,8 +332,15 @@ const pageAt = (dir, route) => {
  */
 const buildStamp = (distDir) => {
   for (const route of ['/past', '/chat', '/join', '/404']) {
-    const f = join(distDir, route === '/' ? 'index.html' : `${route.replace(/^\//, '')}.html`);
-    if (!existsSync(f)) continue;
+    // The file each route was WRITTEN to, resolved by the one helper that knows both emit shapes:
+    // `/past` lands at `past/index.html`, `/404` flat at `404.html` (design/emitted-routes' pageFile).
+    // Round 21 §1 made the footer key ride `datesPainted`, so the unconditional note on the flat `/404`
+    // route is gone by design; a stamp reader that only looked at flat paths lost its crutch and read
+    // null, auditing prerendered surfaces at simulated clocks they were never rendered at (the 16 spurious
+    // /past findings, @measured 2026-12-18). pageFile falls back to the render snapshot only when the
+    // snapshot was rendered from THIS artifact, so the stamp is always this build's.
+    const f = pageFile(route, distDir);
+    if (!f) continue;
     const m = readFileSync(f, 'utf8').match(/data-generated-on="([^"]*)"/);
     if (m) return m[1];
   }

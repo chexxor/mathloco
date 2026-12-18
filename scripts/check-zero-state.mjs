@@ -234,14 +234,16 @@ const zeroRegion = (html) => {
 
 const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
 
-/** The count a `/dates` masthead headline carries, or null when it carries none (the frame phrase
- *  "dates exist but none this year" states no count, and neither does any other heading). The forms are
- *  §1.3's composition: the zero sentence, a spelled 0-9 at the head, a numeral above nine. */
+/** The count a `/dates` masthead headline carries, or null when it carries none (any other heading states
+ *  no count). Round 21 §1 composes the count as "One date on the calendar." (singular), "{Word} dates on
+ *  the calendar." (2-9 spelled out), "{N} dates on the calendar." (numeral); the zero sentence counts
+ *  zero. The old "date(s) left this year" form retired with the deck, and the parser follows the copy in
+ *  the same commit (D413). */
 const headlineCount = (heading) => {
   if (/^Nothing is scheduled\./.test(heading)) return { n: 0 };
-  const word = /^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine)\s+dates?\s+left this year\b/i.exec(heading);
+  const word = /^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine)\s+dates?\s+on the calendar\b/i.exec(heading);
   if (word) return { n: NUMBER_WORDS[word[1].toLowerCase()] };
-  const numeral = /^(\d+)\s+dates?\s+left this year\b/.exec(heading);
+  const numeral = /^(\d+)\s+dates?\s+on the calendar\b/.exec(heading);
   if (numeral) return { n: Number(numeral[1]) };
   return null;
 };
@@ -289,11 +291,13 @@ export function verdict(html, route, ctx) {
     }
   }
 
-  // 3. No numeral zero in a headline. §1.3 composes 0-9 spelled out ("Nothing is scheduled..."), so a
-  //    "0 dates left" or "Zero dates left" is the substituted form returning.
+  // 3. No numeral zero in a headline. Round 21 §1 composes the zero with the club's sentence
+  //    ("Nothing is scheduled..."), so a "0 dates left" or "0 dates on the calendar" (or the spelled
+  //    "Zero dates ...") is the substituted form returning - in either the retired "left this year" form
+  //    or the deck's current "on the calendar" form.
   for (const h of HEADINGS(html)) {
-    if (/\b0\s+dates?\s+left\b/i.test(h) || /\bzero\s+dates?\s+left\b/i.test(h)) {
-      fails.push(`headline-zero-numeral: ${route} at clock ${today} headlines "${h}" - §1.3 composes the zero headline with the club's sentence, not a numeral. The zero state says what happens next`);
+    if (/\b(?:0|zero)\s+dates?\s+(?:left|on the calendar)\b/i.test(h)) {
+      fails.push(`headline-zero-numeral: ${route} at clock ${today} headlines "${h}" - round 21 §1 composes the zero headline with the club's sentence, not a numeral. The zero state says what happens next`);
     }
   }
 
@@ -480,8 +484,11 @@ if (selftest) {
 
   const cases = [
     { name: 'the nav badge re-planted on the zero calendar', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace(/(<a[^>]*href="\/dates"[^>]*>)Dates\s*(<\/a>)/, `$1Dates <span data-nav-date="${badgeDate}" aria-label="Next date" class="nav-badge hidden xs:inline-flex">${badgeDate.slice(8, 10)}</span>$2`), expect: 'badge-present-at-zero' },
-    { name: 'the /dates headline reverted to the numeral zero', route: '/dates', page: pages[zeroInst.name]['/dates'], mutate: (h) => h.replace(zeroSentence, '0 dates left this year, and what happens at each.'), expect: 'headline-zero-numeral' },
-    { name: `the headline count disagrees with the rows painted (t-1d: "${(HEADINGS(pages[instants[0].name]['/dates'].html)[0] ?? '').slice(0, 40)}" -> Two)`, route: '/dates', page: pages[instants[0].name]['/dates'], mutate: (h) => h.replace(/>(One) date left this year\.</, '>Two dates left this year, and what happens at each.<'), expect: 'headline-count-mismatch' },
+    // Both headline plantings re-anchored to round 21 §1's "on the calendar" form: the old "left this
+    // year" needles were silent no-ops against the deck's copy (the D413 class - an instrument whose
+    // needles must still be able to fail, re-anchored in the commit that moved the copy).
+    { name: 'the /dates headline reverted to the numeral zero', route: '/dates', page: pages[zeroInst.name]['/dates'], mutate: (h) => h.replace(zeroSentence, '0 dates on the calendar.'), expect: 'headline-zero-numeral' },
+    { name: `the headline count disagrees with the rows painted (t-1d: "${(HEADINGS(pages[instants[0].name]['/dates'].html)[0] ?? '').slice(0, 40)}" -> Two)`, route: '/dates', page: pages[instants[0].name]['/dates'], mutate: (h) => h.replace('>One date on the calendar.</h1>', '>Two dates on the calendar.</h1>'), expect: 'headline-count-mismatch' },
     { name: `a past date wearing the next-meeting handle (${anchorDate} at the zero calendar)`, route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('data-surface="no-next-meeting"', `data-surface="next-meeting" data-date="${anchorDate}"`), expect: 'past-next-label' },
     { name: 'the words "Next meeting" painted over a zero calendar', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('</main>', `<p>Next meeting · ${anchorDate}</p></main>`), expect: 'next-label-on-zero-calendar' },
     { name: `the hero card re-dated behind the clock (t-1d card -> ${addDays(zeroInst.today, -1)})`, route: '/', page: pages[instants[0].name]['/'], mutate: (h) => h.replace(/(data-surface="next-meeting"[^>]*data-date=")[^"]*(")/, `$1${addDays(pages[instants[0].name]['/'].ctx.today, -1)}$2`), expect: 'past-next-label' },

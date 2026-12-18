@@ -202,8 +202,11 @@ const CASES = [
   //    route that paints no topic row at all.
   ['prose-hyphen-dash', (h) => h.replace('buy a coffee if you want one — that is the rent', 'buy a coffee if you want one - that is the rent'), '/'],
   // 8. the same rule on the page of record: F14's second quote ("needed - you") came from a route the seam
-  //    rules can never see, so the dash rule's denominator has to reach it (**S190**, **D585**).
-  ['prose-hyphen-dash-on-a-route-with-no-topic-rows', (h) => h.replace('Dates can change — check here before you plan around one', 'Dates can change - check here before you plan around one'), '/dates', 'prose-hyphen-dash'],
+  //    rules can never see, so the dash rule's denominator has to reach it (**S190**, **D585**). The needle
+  //    follows the copy in the same commit (D413): the old "Dates can change - check here..." lede retired
+  //    with round 21 §1 (the closing block now carries §1's changeNote), and the planted sentence is the one
+  //    /dates paints today - read off the artifact @measured 2026-12-18.
+  ['prose-hyphen-dash-on-a-route-with-no-topic-rows', (h) => h.replace('change or be cancelled — check this page before you plan around one', 'change or be cancelled - check this page before you plan around one'), '/dates', 'prose-hyphen-dash'],
   // 9. guard: a tight hyphen inside a compound is furniture, not a seam, and must stay silent.
   ['control-tight-hyphen', (h) => h.replace('Walk in, find a table,', 'Walk in, find a table, sign up in real-time,'), '/'],
 ];

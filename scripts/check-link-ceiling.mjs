@@ -182,19 +182,26 @@ function selftest() {
   const reuseHosts = (n, href) =>
     Array.from({ length: n }, (_, i) => `<a href="${href}">reuse ${i + 1}</a>`).join('');
   const existingHref = (row) => [...row.urlCount.keys()][0];
+  // The over-ceiling plantings are sized off the ARTIFACT, not typed (D265): the ceiling is crossed when a
+  // page reaches CEILING + 1 hosts, and /dates' current count moves with the copy (round 21 §1 took its
+  // club-calendar sentence with it: 4 hosts -> 3 @measured 2026-12-18, which turned a typed `novelHosts(3)`
+  // into a silent no-op - 3 + 3 = 6, the ceiling, not over it). Plant exactly as many novel hosts as cross
+  // the line from wherever the page stands, and name the total the planting must produce.
+  const overCount = Math.max(1, CEILING + 1 - (base.hosts ?? 0));
+  const overWant = `reaching ${(base.hosts ?? 0) + overCount} different host(s)`;
 
   const cases = [];
   const add = (name, rows, want) => cases.push({ name, rows, want });
 
-  // 1. The defect the gate exists to catch: a page that reaches a 7th host.
-  add('seven new hosts on /dates (over-ceiling)', [plant('/dates', (h) => h.replace('</main>', `${novelHosts(3)}</main>`), 'novel hosts'), ...rest], ['over-ceiling', 'reaching 7 different host(s)']);
+  // 1. The defect the gate exists to catch: a page that reaches past the ruled ceiling.
+  add(`novel hosts past the ceiling on /dates (over-ceiling, ${overCount} planted onto ${base.hosts ?? 0})`, [plant('/dates', (h) => h.replace('</main>', `${novelHosts(overCount)}</main>`), 'novel hosts'), ...rest], ['over-ceiling', overWant]);
   // 2. The ruled denominator, proven the other way: anchors are not destinations.
   add('control: nine anchors to hosts the page already reaches', [plant('/dates', (h) => { const e = existingHref(base); return h.replace('</main>', `${reuseHosts(9, e)}</main>`); }, 'reused hosts'), ...rest], []);
   // 3. One URL painted four times is one destination (S181/D577).
   add('control: the same URL painted four more times', [plant('/dates', (h) => { const e = existingHref(base); return h.replace('</main>', `${reuseHosts(4, e)}</main>`); }, 'duplicate URL'), ...rest], []);
   // 4. Attribute order is not a condition of the count (the pre-D373 defect class): the planted anchors carry
   //    class and rel BEFORE href, which is how the shipped artifact already writes them.
-  add('a planted host whose href is NOT the first attribute (over-ceiling)', [plant('/dates', (h) => h.replace('</main>', `${novelHosts(3, 'class="planted" rel="noopener" ')} </main>`), 'attribute order'), ...rest], ['over-ceiling']);
+  add('a planted host whose href is NOT the first attribute (over-ceiling)', [plant('/dates', (h) => h.replace('</main>', `${novelHosts(overCount, 'class="planted" rel="noopener" ')} </main>`), 'attribute order'), ...rest], ['over-ceiling']);
   // 5. The boundary is the rule: the band's exits are not the page's spend (D307, R1(a)).
   add('control: eight new hosts inside the exit band', [plant('/dates', (h) => h.replace('</footer>', `${novelHosts(8)}</footer>`), 'inside the band'), ...rest], []);
   // 6. Same-origin is not an exit (R1(a), verbatim).

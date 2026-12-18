@@ -22,13 +22,24 @@
  * fails by name instead of quietly stopping measuring — the D413 class, an instrument whose needles must
  * still be able to fail.
  *
+ * **Round 21 §1 (letter 2026-12-17)** re-derived the claim this gate holds. The deck deleted the lede's
+ * calendar sentence ("Each date links to its own page on the club calendar, where you sign up." - false under
+ * the new row link, and the word "calendar" leaves the site's copy). The claim's new carriers are the row
+ * link itself ("RSVP on Meetup" - the resolver's per-date door) and the closing ("RSVP on Meetup and you will
+ * be told if it moves.", the `changeNote` slot, painted only where rows paint). The needle follows the new
+ * wording in the same commit (D413); intent I21's needle moves with it. The S179 backing rule is superseded:
+ * a row's per-date door is now the date's own Meetup page (`EVENT_PAGES.meetup`, matched on date) when the
+ * build holds one, and the club calendar's page (`sourceEventPage`) stays the fallback for a row with no
+ * Meetup page of its own - `rowExits()` in src/lib/rsvp.mjs is still the one call that decides, and this gate
+ * still re-runs the record side and compares it with the bytes.
+ *
  * What it fails on, each named with the fix:
- *   FAIL claim-not-held          the page prints the claim and a printed row carries no calendar-event exit
+ *   FAIL claim-not-held          the page prints the claim and a printed row carries no per-date door
  *   FAIL claim-without-rows      the claim is printed on a page that paints no dated rows at all
- *   FAIL row-page-not-the-record  a row's calendar exit is not the URL the snapshot carries for that date
+ *   FAIL row-page-not-the-record  a row's door is not the URL the record carries for that date
  *   FAIL rows-share-one-exit     two printed rows point at the same page (the F3 shape: the group page)
- *   FAIL exit-not-a-record       a row's exit is a page no publishable row carries
- *   FAIL claim-needle-stale      rows carry their own pages but no sentence on the page claims it
+ *   FAIL exit-not-a-record       a row's door is a page no record carries for that date
+ *   FAIL claim-needle-stale      rows carry their own doors but no sentence on the page claims it
  *   FAIL ask-names-no-one        a shipped sentence sends the reader to a role the site never names
  *
  * The second half of this gate is the same question asked of a different claim (MS76 **F11**, ruling **S187**,
@@ -43,7 +54,7 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { publishableRows } from '../src/lib/event-groups.mjs';
-import { sourceEventPage } from '../src/lib/rsvp.mjs';
+import { sourceEventPage, EVENT_PAGES } from '../src/lib/rsvp.mjs';
 import { CALL_TO_ACTION } from '../src/lib/links.mjs';
 import { pageFile, servedRoutes, fixtureArtifact } from '../design/emitted-routes.mjs';
 
@@ -62,7 +73,10 @@ const SCRATCH = resolve('.design/tmp-claim-link-selftest');
 // the page, and it read as pointing at Meetup or Facebook when the rows link to each date's own calendar page
 // (a Mobilizon event URL @measured 2026-12-13). The needle follows the new wording in the same commit, as this
 // file's own rule demands (D413: an instrument follows the copy); intent I21's needle moves with it.
-const CLAIM = 'each date links to its own page on the club calendar';
+// Round 21 §1 (letter 2026-12-17): the lede's calendar sentence is deleted, and the claim's carriers are the
+// row link ("RSVP on Meetup") and the closing ("RSVP on Meetup and you will be told if it moves.") - both
+// carry the needle "rsvp on meetup", which is the door's own name. The needle moves with them (D413).
+const CLAIM = 'rsvp on meetup';
 
 /** The person the club publishes, read from the slot that holds it - never from this file. An empty slot
  *  means no name exists to name, so every role-ask the artifact prints is unbacked. */
@@ -102,14 +116,20 @@ const askVerdict = (html, route) => {
   return out;
 };
 
-/** Every `data-surface="row"` block, in document order, with its date and its calendar exit.
+/** Every dated surface block, in document order, with its date and its per-date door.
  *
  *  The block is found by counting `<li>` depth, not by a lazy `</li>` match: a row is a card containing nested
  *  divs, so `data-surface="row"[\s\S]*?</(?:li|div)>` stops at the first nested `</div>` and never reaches the
- *  exits. `check-content.mjs`'s `rowRanges()` made the same call for the same reason (D173's re-anchor rule). */
+ *  exits. `check-content.mjs`'s `rowRanges()` made the same call for the same reason (D173's re-anchor rule).
+ *
+ *  Round 21 §1 reads the hero's `next-meeting` surface as a dated surface too: the hero paints one date with
+ *  one door (its primary IS the date's own page, S186/D581), and the claim's phrase ("RSVP on Meetup") sits on
+ *  `/` beside that door - a page whose claim has evidence on it is not claim-without-rows, and the door is
+ *  reconciled against the record the same way a row's is. `check:rsvp-page` 2b owns the hero's exit COUNT and
+ *  labels; this gate owns the door's URL against the record (D264: one question per home). */
 const rowBlocks = (html) => {
   const out = [];
-  for (const m of html.matchAll(/<(?:li|div)\b[^>]*data-surface="row"[^>]*>/g)) {
+  for (const m of html.matchAll(/<(?:li|div)\b[^>]*data-surface="(?:row|next-meeting)"[^>]*>/g)) {
     const tag = m[0].startsWith('<li') ? 'li' : 'div';
     const depthRe = new RegExp(`<${tag}\\b|</${tag}>`, 'g');
     depthRe.lastIndex = m.index + m[0].length;
@@ -123,14 +143,20 @@ const rowBlocks = (html) => {
   return out;
 };
 
+/** A row's per-date doors: the two anchors `rowExits()` emits as THE rsvp for a date - the date's own Meetup
+ *  page (round 21 §1: "RSVP on Meetup") or, when the build holds no Meetup page for the date, the club
+ *  calendar's page (the S179 fallback). The demoted platform links (facebook-group and friends) are not doors:
+ *  they carry `data-rsvp-platform` but their `data-cta` is the platform's standing one, and the claim is about
+ *  the door the row's link IS. */
 const rowsOf = (html) =>
   rowBlocks(html)
     .map((block) => {
       const date = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(block)?.[1];
       if (!date) return null;
-      const exits = [...block.matchAll(/<a\b[^>]*data-cta="calendar-event"[^>]*>/g)].map((a) => ({
+      const exits = [...block.matchAll(/<a\b[^>]*data-cta="(?:meetup-date|calendar-event)"[^>]*>/g)].map((a) => ({
         href: /href="([^"]+)"/.exec(a[0])?.[1] ?? '',
         rsvpDate: /data-rsvp-date="([^"]+)"/.exec(a[0])?.[1] ?? '',
+        cta: /data-cta="(meetup-date|calendar-event)"/.exec(a[0])?.[1] ?? '',
       }));
       return { date, exits };
     })
@@ -145,6 +171,21 @@ const recordPages = (data) => {
     if (!page) continue;
     if (!byDate.has(date)) byDate.set(date, new Set());
     byDate.get(date).add(page);
+  }
+  return byDate;
+};
+
+/** The registry's own Meetup pages per date (round 21 §1: the row's door when the build holds one). The
+ *  registry is the one home (src/lib/rsvp.mjs `EVENT_PAGES`, T0.3 provenance), so the gate reads it rather
+ *  than holding its own list - the same D264 rule the calendar side follows through `sourceEventPage`. */
+const recordMeetupPages = () => {
+  const byDate = new Map();
+  for (const entry of EVENT_PAGES.meetup ?? []) {
+    const date = String(entry.date ?? '').slice(0, 10);
+    const url = String(entry.url ?? '').trim();
+    if (!date || !url) continue;
+    if (!byDate.has(date)) byDate.set(date, new Set());
+    byDate.get(date).add(url);
   }
   return byDate;
 };
@@ -168,28 +209,31 @@ const verdict = (html, route, data) => {
   }
 
   const pages = recordPages(data);
+  const meetPages = recordMeetupPages();
   const seen = new Map();
   for (const row of rows) {
     if (!row.exits.length) {
       fails.push({
         rule: 'claim-not-held',
-        detail: `${route}: the row dated ${row.date} carries no data-cta="calendar-event" anchor, so the sentence above it promises a page this row does not link to (S179). rowExits() in src/lib/rsvp.mjs is the call that decides a row's exits (D264)`,
-      });
-      continue;
-    }
-    const want = pages.get(row.date);
-    if (!want) {
-      fails.push({
-        rule: 'exit-not-a-record',
-        detail: `${route}: the row dated ${row.date} links out, but data/events.json carries no publishable row for that date with a calendar page — the exit is a URL no record backs (docs/spec/event-data-handoff.md)`,
+        detail: `${route}: the row dated ${row.date} carries no per-date door (data-cta="meetup-date" or the "calendar-event" fallback), so the claim the page prints - the row link "RSVP on Meetup" and the closing - promises a page this row does not link to (round 21 §1). rowExits() in src/lib/rsvp.mjs is the call that decides a row's exits (D264)`,
       });
       continue;
     }
     for (const exit of row.exits) {
+      const want = exit.cta === 'meetup-date' ? meetPages.get(row.date) : pages.get(row.date);
+      if (!want) {
+        fails.push({
+          rule: 'exit-not-a-record',
+          detail: exit.cta === 'meetup-date'
+            ? `${route}: the row dated ${row.date} paints a meetup-date door, but the registry (EVENT_PAGES.meetup in src/lib/rsvp.mjs) carries no Meetup page for that date — the door is a URL no record backs (docs/spec/event-data-handoff.md §"The change request")`
+            : `${route}: the row dated ${row.date} links out, but data/events.json carries no publishable row for that date with a calendar page — the exit is a URL no record backs (docs/spec/event-data-handoff.md)`,
+        });
+        continue;
+      }
       if (!want.has(exit.href)) {
         fails.push({
           rule: 'row-page-not-the-record',
-          detail: `${route}: the row dated ${row.date} links to ${exit.href}, which is not the page the snapshot carries for that date (${[...want].join(' or ')}). sourceEventPage() in src/lib/rsvp.mjs is the resolver; a row that prints a different URL is a claim the page cannot back (MS76 F3)`,
+          detail: `${route}: the row dated ${row.date} links to ${exit.href}, which is not the page the record carries for that date (${[...want].join(' or ')}). ${exit.cta === 'meetup-date' ? 'EVENT_PAGES.meetup in src/lib/rsvp.mjs' : 'sourceEventPage() in src/lib/rsvp.mjs'} is the resolver; a row that prints a different URL is a claim the page cannot back (MS76 F3)`,
         });
       }
       if (exit.rsvpDate && exit.rsvpDate !== row.date) {
@@ -202,7 +246,7 @@ const verdict = (html, route, data) => {
       if (seen.has(key)) {
         fails.push({
           rule: 'rows-share-one-exit',
-          detail: `${route}: the rows dated ${seen.get(key)} and ${row.date} both point at ${key}. Each printed date has its own page on the club calendar (S179); two rows on one URL is the group page wearing a per-date label (MS76 F3)`,
+          detail: `${route}: the rows dated ${seen.get(key)} and ${row.date} both point at ${key}. Each printed date has its own door (round 21 §1; S179's rule for the calendar fallback); two rows on one URL is the group page wearing a per-date label (MS76 F3)`,
         });
       } else seen.set(key, row.date);
     }
@@ -211,7 +255,7 @@ const verdict = (html, route, data) => {
   if (claims === false && rows.some((r) => r.exits.length)) {
     fails.push({
       rule: 'claim-needle-stale',
-      detail: `${route}: ${rows.filter((r) => r.exits.length).length} row(s) carry their own calendar page, but no sentence on the page says so. Either the copy was reworded and this gate's needle is stale, or the promise went unspoken — both mean the reader is not told where to sign up (D413: an instrument follows the copy, so its needles must be able to fail)`,
+      detail: `${route}: ${rows.filter((r) => r.exits.length).length} row(s) carry their own per-date door, but no sentence on the page says so. Either the copy was reworded and this gate's needle is stale, or the promise went unspoken — both mean the reader is not told where to sign up (D413: an instrument follows the copy, so its needles must be able to fail)`,
     });
   }
 
@@ -258,10 +302,12 @@ function plant(name, mutator, route) {
   return verdict(readFileSync(file, 'utf8'), route, snapshot).map((f) => f.rule);
 }
 
-/** The first row's calendar exit, rewritten. Every planting below edits exactly one attribute. */
-const firstCalendarExit = (h) => {
-  const m = /<a\b[^>]*data-cta="calendar-event"[^>]*>/.exec(h);
-  if (!m) throw new Error('no calendar-event anchor in the built page - the rows lost their exits (D265)');
+/** The first row's per-date door, rewritten. Every planting below edits exactly one attribute. Round 21 §1:
+ *  the door is the meetup-date anchor when the build holds one, the calendar-event fallback otherwise - the
+ *  planting reads whichever the page actually paints (D265). */
+const firstPerDateExit = (h) => {
+  const m = /<a\b[^>]*data-cta="(?:meetup-date|calendar-event)"[^>]*>/.exec(h);
+  if (!m) throw new Error('no per-date door anchor in the built page - the rows lost their exits (D265)');
   return m[0];
 };
 
@@ -279,60 +325,36 @@ if (!BAND_ASK) {
 const CASES = [
   // The shipped artifact is the clean control (D265).
   ['control-shipped-page', null, '/dates'],
-  // 1. the F3 shape: a row whose exit is the group page rather than its own event page.
-  ['row-page-not-the-record', (h) => h.replace(firstCalendarExit(h), (a) => a.replace(/href="[^"]+"/, 'href="https://www.meetup.com/minneapolis-mathematics-book-club/join"')), '/dates'],
-  // 2. the exit deleted: the promise with nothing under it.
-  ['claim-not-held', (h) => h.replace(firstCalendarExit(h), ''), '/dates'],
-  // 3. two rows, one URL: the same page printed twice under two dates. A window with one upcoming date
-  // legitimately paints one row, and one row cannot share an exit with itself, so when the build paints a
-  // single calendar exit the planting synthesizes the second row: it clones the painted row and advances
-  // its date (derived from the row's own `data-date` handle, never typed - D265, and the typed-date trap
-  // the round-10 clock crossing paid for). The clone keeps the same calendar URL, which IS the F3 shape:
-  // two printed rows, one page.
+  // 1. the F3 shape: a row whose door is the group page rather than its own event page.
+  ['row-page-not-the-record', (h) => h.replace(firstPerDateExit(h), (a) => a.replace(/href="[^"]+"/, 'href="https://www.meetup.com/minneapolis-mathematics-book-club/join"')), '/dates'],
+  // 2. the door deleted: the promise with nothing under it.
+  ['claim-not-held', (h) => h.replace(firstPerDateExit(h), ''), '/dates'],
+  // 3. two rows, one URL: the same page printed twice. The clone keeps the painted row's own date (derived
+  // from the row's `data-date` handle, never typed - D265): two printed rows for one date, one door between
+  // them - the F3 shape without depending on a second snapshot date the registry may not carry a Meetup page
+  // for (the registry holds one date @measured 2026-12-18, and a clone re-dated off it would fall through to
+  // exit-not-a-record instead of the sharing rule).
   ['rows-share-one-exit', (h) => {
-    let page = h;
-    const exits = [...page.matchAll(/<a\b[^>]*data-cta="calendar-event"[^>]*>/g)];
-    if (exits.length < 2) {
-      const rows = [...page.matchAll(/<li\b[^>]*data-surface="row"[\s\S]*?<\/li>/g)];
-      if (!rows.length) throw new Error('planting rows-share-one-exit found no row to clone (D265)');
-      const first = rows[0][0];
-      const dm = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(first);
-      if (!dm) throw new Error('the painted row carries no data-date handle to derive a clone date from (D265)');
-      // The clone's date must be one the snapshot carries a publishable row for: the verdict's `want`
-      // lookup sends a row dated off the record down exit-not-a-record, and its `continue` skips the
-      // sharing rule entirely @measured 2026-12-10. Derived from the snapshot's own publishable rows -
-      // a date plus a week is a clock reading, and the round-10 crossing proved the feed does not move
-      // on demand.
-      const other = publishableRows(snapshot.events ?? []).rows
-        .filter((r) => String(r.start ?? '').slice(0, 10) !== dm[1] && sourceEventPage(r));
-      if (!other.length) throw new Error('the snapshot carries no second publishable date to re-date the clone to (D265)');
-      const next = String(other[0].start).slice(0, 10);
-      page = page.replace(first, first + first.split(dm[1]).join(next));
-    }
-    const anchor = firstCalendarExit(page);
-    const href = /href="([^"]+)"/.exec(anchor)[1];
-    const second = /<a\b[^>]*data-cta="calendar-event"[^>]*>/g;
-    let count = 0;
-    return page.replace(second, (a) => {
-      count += 1;
-      if (count === 1) return a;
-      return a.replace(/href="[^"]+"/, `href="${href}"`);
-    });
+    const rows = [...h.matchAll(/<li\b[^>]*data-surface="row"[\s\S]*?<\/li>/g)];
+    if (!rows.length) throw new Error('planting rows-share-one-exit found no row to clone (D265)');
+    const first = rows[0][0];
+    return h.replace(first, first + first);
   }, '/dates'],
-  // 4. a row dated a day the snapshot carries no record for: the exit points at a page no record backs.
+  // 4. a row dated a day the registry carries no page for: the door points at a page no record backs.
   ['exit-not-a-record', (h) => {
     const rows = rowsOf(h);
     const target = rows.find((r) => r.exits.length);
     if (!target) throw new Error('no row with an exit to edit (D265)');
-    const anchor = firstCalendarExit(h);
+    const anchor = firstPerDateExit(h);
     const newAnchor = anchor.replace(/data-rsvp-date="[^"]+"/, 'data-rsvp-date="2027-06-06"');
     let out = h.replace(`<li data-surface="row" data-date="${target.date}"`, '<li data-surface="row" data-date="2027-06-06"');
     out = out.replace(anchor, newAnchor);
     if (out === h) throw new Error('planting exit-not-a-record changed nothing (D265)');
     return out;
   }, '/dates'],
-  // 5. the claim sentence is reworded and the gate's needle no longer matches.
-  ['claim-needle-stale', (h) => h.replace('Each date links to its own page on the club calendar, where you sign up.', 'Every date has its own thing about it.'), '/dates'],
+  // 5. the claim's words leave the page and the gate's needle no longer matches: every "RSVP on Meetup" -
+  // the row link's label and the closing's - becomes "Sign up", so the doors stay and the claim goes.
+  ['claim-needle-stale', (h) => h.replace(/RSVP on Meetup/g, 'Sign up'), '/dates'],
   // 6. the promise kept, the rows gone: a claim printed on a page with nothing to back it.
   ['claim-without-rows', (h) => {
     const ul = /<ul[^>]*data-row-list[\s\S]*?<\/ul>/.exec(h);
