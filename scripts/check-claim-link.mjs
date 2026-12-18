@@ -313,7 +313,7 @@ const firstPerDateExit = (h) => {
 
 /* The band's own host sentence, read off the built `/` rather than typed into this file (D265). It was a
  * literal here until 2026-12-06, when MS78 (S194, D589) reworded the slot in src/content.json and the three
- * band plantings silently became no-ops: `npm run check:claim-link:selftest` printed three ERRORs, which is
+ * band plantings silently became no-ops: `npm run check:claim-link:selftest` printed three ERROR lines, which is
  * the gate saying "I am no longer testing anything". Every band planting below edits whatever the page
  * actually prints, so a copy edit cannot turn the detector off by changing the sentence it edits. */
 const BAND_ASK = (readFileSync(pageFile('/', DIST), 'utf8').match(/Ask anyone at the table[^<]*/)?.[0]) ?? '';

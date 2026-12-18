@@ -128,18 +128,20 @@ const clockStates = (rows, tz) => {
   const todayPlan = scheduleWindow(rows, real);
   const openDates = todayPlan.shown.map(dateOf).sort();
   const first = dates[0] ?? real;
-  const last = dates[dates.length - 1] ?? real;
+  const last = dates.at(-1) ?? real;
   const lastOpen = dateOf(todayPlan.shown.at(-1));
-  return [
+  // Flat spreads, not a nested ternary: last-open rides inside meeting-day's spread in the original shape,
+  // but lastOpen truthy implies shown non-empty implies openDates non-empty, so the two spreads paint the
+  // same six states in the same order for every input (the selftest's clocks prove it).
+  const states = [
     { name: 'real', today: real, why: 'the clock the Worker has' },
-    ...(openDates.length ? [
-      { name: 'meeting-day', today: openDates[0], why: 'the day a meeting is happening' },
-      ...(lastOpen ? [{ name: 'last-open', today: lastOpen, why: 'the last date still inside the window' }] : []),
-    ] : []),
+    ...(openDates.length ? [{ name: 'meeting-day', today: openDates[0], why: 'the day a meeting is happening' }] : []),
+    ...(lastOpen ? [{ name: 'last-open', today: lastOpen, why: 'the last date still inside the window' }] : []),
     { name: 'day-after', today: addDays(last, 1), why: 'every date the snapshot holds is behind the clock' },
     { name: 'beyond-window', today: addDays(first, -(HORIZON_WEEKS * 7 + 1)), why: 'every date is past the 8-week horizon' },
     { name: 'young', today: first, why: 'no held date has finished yet, so /past lists nothing' },
   ];
+  return states;
 };
 
 /* ----------------------------------------------------------- reading what a page painted --------------- */
@@ -216,10 +218,19 @@ const noticeParts = (block) => {
  * reads "nothing painted" for the other - the same failure `check:thread-groups` hit when a topic row
  * gained a nested gloss and its `([^<]+)</li>` pattern found 0 rows (D539).
  */
+/** Which surface a painted data-date handle sits on: the nav chip marks itself, an explicit data-surface
+ *  wins, and an unmarked handle is read off the event card it sits in (flat branches, not nested ternaries). */
+const surfaceOf = (m) => {
+  if (m[1]) return 'nav-chip';
+  const marked = m[0].match(/data-surface="([^"]*)"/);
+  if (marked) return marked[1];
+  return m[0].includes('data-event-card') ? 'event-card' : 'unmarked';
+};
+
 const paintedDates = (html) =>
   [...html.matchAll(/<[^>]*\bdata-(nav-)?date="(\d{4}-\d{2}-\d{2})"[^>]*>/g)].map((m) => ({
     date: m[2],
-    surface: m[1] ? 'nav-chip' : (m[0].match(/data-surface="([^"]*)"/) ?? [null, m[0].includes('data-event-card') ? 'event-card' : 'unmarked'])[1],
+    surface: surfaceOf(m),
   }));
 
 /**

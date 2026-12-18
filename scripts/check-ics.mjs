@@ -70,7 +70,13 @@ const artifactBuild = () => {
   return m ? m[1] : null;
 };
 const GATE_BUILD = artifactBuild();
-const renderOpts = () => ({ stamp: GATE_STAMP, ...(GATE_BUILD ? { build: GATE_BUILD } : {}) });
+// Explicit if/else, not a conditional spread (the runner's no-conditional-empty-object-spread hint):
+// with no artifact the render carries no build line, which is the field omitted, not spread empty.
+const renderOpts = () => {
+  const opts = { stamp: GATE_STAMP };
+  if (GATE_BUILD) opts.build = GATE_BUILD;
+  return opts;
+};
 
 // Textual helpers shared by several rules: unfolding joins a folded line back together, so an assertion sees
 // one property per line no matter how the renderer wrapped it.
@@ -254,7 +260,7 @@ const RULES = [
   // measures determinism with the stamp pinned, which is the assertion the old semantics made differently.
   // A file with no VEVENTs (the zero state — every row past) states no stamp, which is not a defect: W7(b)
   // holds shipped bytes to the build date, and the runway rules own the empty feed.
-  (data, text) => {
+  (_data, text) => {
     const out = [];
     const want = dtstamp(GATE_STAMP);
     const stamps = unfold(text).match(/^DTSTAMP:(\S+)$/gm) ?? [];
@@ -961,7 +967,7 @@ if (IS_MAIN && selftest) {
     // harvest re-dates rows (D174's confirmed instants), so a date-keyed planting stops measuring the day the
     // feed moves - which is exactly how this one went silent on 2026-11-13. The planting copies whichever
     // DTSTART the renderer emits first into that row's own DTEND, so the span is zero whatever the row is.
-    { name: 'zero-length-instant-span', text: (t) => t.replace(/DTSTART;TZID=America\/Chicago:(\d{8}T\d{6})\r\nDTEND;TZID=America\/Chicago:\d{8}T\d{6}/, (_m, start) => 'DTSTART;TZID=America/Chicago:' + start + '\r\nDTEND;TZID=America/Chicago:' + start), rule: 'date-span' },
+    { name: 'zero-length-instant-span', text: (t) => t.replace(/DTSTART;TZID=America\/Chicago:(\d{8}T\d{6})\r\nDTEND;TZID=America\/Chicago:\d{8}T\d{6}/, (_m, start) => `DTSTART;TZID=America/Chicago:${start}\r\nDTEND;TZID=America/Chicago:${start}`), rule: 'date-span' },
     { name: 'artifact-drift', text: (t) => `${t}BEGIN:VEVENT\r\nUID:ghost\r\nEND:VEVENT\r\n`, rule: 'envelope' },
     // The runway gate (A8, D188). Each of these is a way a published calendar goes quietly stale; the last is
     // an assertion of SILENCE, because a hatch that never works is as wrong as a gate that never fires.

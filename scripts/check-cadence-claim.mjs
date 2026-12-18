@@ -154,7 +154,8 @@ if (!selftest) {
   const horizon = String(JSON.parse(readFileSync(resolve(ROOT_CONTENT), 'utf8'))?.datesAhead?.value ?? '');
   const fails = verdict(html, { today, horizon });
   const named = [...new Set((p.claim.toLowerCase().match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/g) ?? []))];
-  console.log(`clock ${today}  claim: ${p.claim ? `"${p.claim.slice(0, 90)}${p.claim.length > 90 ? '…' : ''}"` : '(none painted)'}`);
+  const clip = (s) => (s.length > 90 ? `${s.slice(0, 90)}…` : s);
+  console.log(`clock ${today}  claim: ${p.claim ? `"${clip(p.claim)}"` : '(none painted)'}`);
   console.log(`   named weekdays: ${named.join(', ') || '-'}   rows within 28d: ${p.rows.filter((d) => d <= addDays(today, 28)).join(' ') || 'none'}   pause: ${p.pause ? 'painted' : 'none'}   horizon: ${horizonPainted(html, horizon) ? 'painted' : 'none'}   heading: ${/Nothing is scheduled/.test(p.heading) ? 'zero state' : 'dated'}`);
   for (const x of fails) console.log(`FAIL  ${x}`);
   console.log(`check:cadence-claim: ${fails.length} finding(s) - ${fails.length ? 'FAIL' : 'the claim\u2019s weekdays are backed by the rows, or the page states the pause or the horizon'}`);

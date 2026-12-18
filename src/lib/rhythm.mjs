@@ -132,7 +132,7 @@ export const rhythmSentence = (rows) => {
     return what.length ? `${day} at ${when} for ${what.join(' or ')}` : `${day} at ${when}`;
   };
   // Capitalise the first letter rather than prepending one: the clauses are lowercase so the join reads as one
-  // sentence, and `charAt(0).toUpperCase() + sentence` would print "Eevery".
+  // sentence, and a prepended capital would stand over the clause's own first letter instead of replacing it.
   const sentence = parts.map(clause).join(', ');
   return `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
 };

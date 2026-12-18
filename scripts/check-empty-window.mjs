@@ -196,19 +196,24 @@ export function verdict(html, plan, today, page) {
   // rule) stays on /dates, which the critique does not spec; the weights rule is the platform pair's, and
   // the hero's pair is deliberately two weights because the critique names one of them secondary.
   const heroState = page === '/';
-  const want = s2
-    ? (heroState
-        ? [{ cta: 'dates-page', href: '/dates', label: 'See the dates' }]
-        : [
-            { cta: 'discord-server', href: CONFIG_URLS.discordInvite, label: 'Join the chat on Discord' },
-            { cta: 'meetup-group', href: CONFIG_URLS.meetupGroup, label: 'Join the Meetup group' },
-          ])
-    : heroState
-      ? [
+  // The four states as flat branches (the runner's nested-ternary finding): the state decides first, the
+  // page decides second - the same four combinations the nested form took, no more.
+  let want;
+  if (heroState) {
+    want = s2
+      ? [{ cta: 'dates-page', href: '/dates', label: 'See the dates' }]
+      : [
           { cta: 'chat-page', href: '/chat', label: 'Join the chat to hear first' },
           { cta: 'past-page', href: '/past', label: 'See past dates' },
+        ];
+  } else {
+    want = s2
+      ? [
+          { cta: 'discord-server', href: CONFIG_URLS.discordInvite, label: 'Join the chat on Discord' },
+          { cta: 'meetup-group', href: CONFIG_URLS.meetupGroup, label: 'Join the Meetup group' },
         ]
       : standingExits(CONFIG_URLS);
+  }
   // Only the exit anchors are this gate's business. The notice also carries an inline chat path on /dates,
   // which is deliberately prose-weight (DESIGN.md prices an in-sentence path at its 24px line; D139 retired
   // the 40px step for buttons), and `check:cta-context` already audits every anchor's declared block.
@@ -335,7 +340,6 @@ if (selftest) {
   // `String.prototype.replace` stringifies it as "[object Object]", matches nothing, and makes the planting a
   // silent no-op - the gate reports a clean control for a defect it was never given @measured 2026-12-03.
   const stripSpan = (html, needle) => { const s = divSpan(html, needle); return s ? html.slice(0, s.open) + html.slice(s.close) : html; };
-  const strip = (html, needle) => html.replace(needle, '');
   // Round 21 §2 (the operator's letter of 2026-12-17): at the all-past clock `/` and `/dates` answer with
   // the §2 block, so every planting that reached into the MS69 ring's markup is re-anchored onto the ruled
   // markup (D265 - a planting that matches nothing is a detector reporting clean), and the ring grammar's

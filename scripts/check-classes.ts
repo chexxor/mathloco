@@ -57,6 +57,13 @@ const NON_CLASS_CHARS = /[{}()[\];,<>=?|&$`\\'"]/;
 
 type Located = { token: string; file: string; line: number };
 
+/** Default string order, made explicit: the runner's no-sort-without-comparator warns on a bare .sort(),
+ *  and this comparator is byte-identical to it (UTF-16 code-unit order) - no ordering moves. */
+const byCodeUnit = (a: string, b: string): number => {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+};
+
 function sourceFiles(dir: string, extensions: Set<string>): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir)) {
@@ -64,7 +71,7 @@ function sourceFiles(dir: string, extensions: Set<string>): string[] {
     if (statSync(full).isDirectory()) out.push(...sourceFiles(full, extensions));
     else if (extensions.has(entry.slice(entry.lastIndexOf('.')))) out.push(full);
   }
-  return out.sort();
+  return out.sort(byCodeUnit);
 }
 
 /**
@@ -222,7 +229,7 @@ async function main(): Promise<void> {
 
   if (blindSpots.size > 0) {
     console.log('\nnot covered (dynamic class attributes: expressions, not literal strings):');
-    for (const spot of [...blindSpots].sort()) console.log(`  ${spot}`);
+    for (const spot of [...blindSpots].sort(byCodeUnit)) console.log(`  ${spot}`);
   }
 
   if (verbose) {
