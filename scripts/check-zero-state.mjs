@@ -286,8 +286,14 @@ export function verdict(html, route, ctx) {
     if (nextDated.some(({ via }) => via === 'hero card') || /data-surface="next-meeting"/.test(html)) {
       fails.push(`next-label-on-zero-calendar: ${route} at clock ${today} paints a next-meeting surface while the window holds no headline date - never render the last date as "Next" (round-11 §1.1)`);
     }
-    if (/next meeting/i.test(text)) {
-      fails.push(`next-label-on-zero-calendar: ${route} at clock ${today} says "Next meeting" in its visible text while the calendar holds no date ahead - the state answers with "No date is set yet.", not with the last date's label`);
+    // Round 21 §2 (the operator's letter of 2026-12-17) re-speccifies the zero answer on `/`: the meeting
+    // card becomes one line - "Next meeting — to be announced.  See the dates" - which names the state and
+    // carries NO date. The defect this rule existed for (round-11 §1.1) is the LAST DATE back in costume:
+    // "Next meeting · Dec 19". So the visible-text read now requires a date beside the phrase; a dateless
+    // "Next meeting — to be announced" is §2's answer, not the defect. The handles (above) are unchanged.
+    const DATED_NEXT = /next meeting\s*(?:[·|–—-]\s*)?(?:\d{4}-\d{2}-\d{2}|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b)/i;
+    if (DATED_NEXT.test(text)) {
+      fails.push(`next-label-on-zero-calendar: ${route} at clock ${today} says "Next meeting" beside a date in its visible text while the calendar holds no date ahead - never render the last date as "Next" (round-11 §1.1). §2's dateless answer ("Next meeting — to be announced." on /) is the state answering, not this defect`);
     }
   }
 
@@ -350,8 +356,18 @@ export function verdict(html, route, ctx) {
   //    not the state answering.
   if (zero && (route === '/' || route === '/dates')) {
     const region = zeroRegion(html);
-    if (region !== null && !/meetup/i.test(visibleText(region))) {
-      fails.push(`zero-answer-unposted: ${route} at clock ${today} answers the zero calendar without naming where the next date will be posted - the state owes the announcement channel (S238/D676: Meetup; the copy says "the next date is posted here, and on Meetup")`);
+    const regionText = region === null ? '' : visibleText(region);
+    // Round 21 §2 (the operator's letter of 2026-12-17): `/`'s zero answer is one line - "Next meeting —
+    // to be announced.  See the dates" - which points at the page of record rather than naming the channel
+    // inline. The rule's ask (the service audit's P0-3) is that the reader is led to where the next date
+    // lands; on `/` that is the link to /dates, the page that carries the channel. So `/` satisfies the
+    // rule by naming Meetup OR by linking to /dates; `/dates` IS the page of record and keeps the inline
+    // requirement (§2's own lede/body name Meetup there).
+    const namesMeetup = /meetup/i.test(regionText);
+    const linksToDates = region !== null && /href="\/dates"/.test(region);
+    const satisfies = route === '/' ? (namesMeetup || linksToDates) : namesMeetup;
+    if (region !== null && !satisfies) {
+      fails.push(`zero-answer-unposted: ${route} at clock ${today} answers the zero calendar without naming where the next date will be posted - the state owes the announcement channel (S238/D676: Meetup; on / the §2 line may instead link to /dates, the page of record that carries it)`);
     }
   }
   return fails;
@@ -476,7 +492,9 @@ if (selftest) {
   // off the artifact's own next-date claim at the t-1d clock - the hero card's `data-date`, the same date a
   // nav chip would have carried - never a literal (D265).
   const badgeDate = (pages[instants[0].name]['/'].html.match(/data-surface="next-meeting"[^>]*\bdata-date="(\d{4}-\d{2}-\d{2})"/) ?? [])[1] ?? '';
-  const zeroSentence = 'Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.';
+  // Round 21 §2: the /dates zero headline is now the `h1` slot ("No date is set yet."), not the retired
+  // MS48 sentence. The numeral-zero planting re-anchors to the new headline or it becomes a D265 no-op.
+  const zeroSentence = 'No date is set yet.';
   if (!badgeDate || !anchorDate) {
     console.error('check:zero-state:selftest: no next-meeting date handle is in the fixture artifact - re-derive the planting from the markup (D265).');
     process.exit(1);
@@ -493,7 +511,10 @@ if (selftest) {
     { name: 'the words "Next meeting" painted over a zero calendar', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('</main>', `<p>Next meeting · ${anchorDate}</p></main>`), expect: 'next-label-on-zero-calendar' },
     { name: `the hero card re-dated behind the clock (t-1d card -> ${addDays(zeroInst.today, -1)})`, route: '/', page: pages[instants[0].name]['/'], mutate: (h) => h.replace(/(data-surface="next-meeting"[^>]*data-date=")[^"]*(")/, `$1${addDays(pages[instants[0].name]['/'].ctx.today, -1)}$2`), expect: 'past-next-label' },
     { name: 'the zero-state answer block renamed out of existence (the zero calendar)', route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace('data-surface="no-next-meeting"', 'data-surface="calendar-mystery"'), expect: 'zero-surface-silent' },
-    { name: `the zero answer renamed so it never names where the next date is posted (the article's P0-3)`, route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace(/The club announces every date in its Meetup group[^<]*/, 'The club will post again when it has a date.'), expect: 'zero-answer-unposted' },
+    // Round 21 §2: `/`'s zero answer is the one line with the "See the dates" link; the old planting
+    // replaced the CalendarAnswer platformLine, which §2 no longer paints (a D265 no-op). The re-derived
+    // planting strips BOTH the channel and the page-of-record link, so the answer names neither.
+    { name: `the zero answer stripped of both the channel and the /dates link (the article's P0-3)`, route: '/', page: pages[zeroInst.name]['/'], mutate: (h) => h.replace(/<a href="\/dates"[^>]*>See the dates<\/a>/, 'the dates page'), expect: 'zero-answer-unposted' },
   ];
 
   let bad = 0;
