@@ -171,18 +171,18 @@ button:focus-visible {
      painting platform hues at MS47/S125, and the share card's paths row moved to the band's own ink in this
      round), plus the four `--inset-shadow-path-*` chip keylines, which never shipped (the chip construction
      leaves with the hues it was reserved for). What stays is what the logo's ratified colouring names
-     (D483 row C, D546): the calendar blue and the mobilizon green are the Byrne primaries the sphere's right
+     (D483 row C, D546): the calendar blue and the pole green are the Byrne primaries the sphere's right
      meridian and pole dot paint, on the paper ground and on the ink ground. No page element paints them as a
      path any more — a join path is an ink word — and `check:colour-priority`'s path-hue-text rule and
      `check:favicon`'s rule 5 (a channel hue may name a line, never a ground) hold the family to that. ---- */
   --color-path-calendar: oklch(51% 0.11 205);  /* #007784 — 4.90 on paper — the logo's right meridian on the
       paper ground (src/components/LogoMark.astro, the share card, the tab); retired from the page palette's
       path coding by the ruling above. */
-  --color-path-mobilizon: oklch(51% 0.11 145); /* #38763c — 5.09 — the logo's pole dot on the paper ground. */
+  --color-path-pole: oklch(51% 0.11 145); /* #38763c — 5.09 — the logo's pole dot on the paper ground. Renamed from the feed's platform name by operator ruling 7 (2026-12-18); the hue and its measurements are unchanged. */
   /* the same two hues on the ink ground: the paper set measures ~2.1 there, so the band needs its own
      lightness (L 64), each clearing 4.5 with margin (D99). The share card's logo is the only painter. */
   --color-path-calendar-on-ink: oklch(64% 0.11 205); /* 5.78 */
-  --color-path-mobilizon-on-ink: oklch(64% 0.11 145); /* 5.77 */
+  --color-path-pole-on-ink: oklch(64% 0.11 145); /* 5.77 */
 
   /* ---- Keylines are inset shadows, never borders: a border adds 2px and silently breaks the
      control-height arithmetic (D98). `rule` is the only boundary on paper and on the band; `accent`

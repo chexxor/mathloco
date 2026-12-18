@@ -15,8 +15,8 @@
       "why": "Round 20 (work-order item 5, operator ruling 2026-12-15) retired the join-path hues from the page palette; what stays is what the logo's ratified Byrne colouring names (D483 row C, D546). This is the logo's calendar blue on the ink ground — the share card's logo is its only painter (`src/lib/logo.mjs`'s LOGO_COLOURS.ink, read by `scripts/make-social-share.mjs`), and no class in src/ writes it, so it ships reserved. It was reserved before under a different reason (MS36's chip-on-the-band); the chip construction left with the hues."
     },
     {
-      "token": "color-path-mobilizon-on-ink",
-      "why": "The same reservation as `color-path-calendar-on-ink`: the logo's mobilizon green on the ink ground (the pole dot), painted only by the share card's logo (LOGO_COLOURS.ink, D483 row C), reserved because no class in src/ writes it."
+      "token": "color-path-pole-on-ink",
+      "why": "The same reservation as `color-path-calendar-on-ink`: the logo's pole green on the ink ground (the pole dot), painted only by the share card's logo (LOGO_COLOURS.ink, D483 row C), reserved because no class in src/ writes it. Renamed from the feed's platform name by operator ruling 7 (2026-12-18); the hue, the measurements and the reservation are unchanged."
     },
     {
       "token": "breakpoint-layout",

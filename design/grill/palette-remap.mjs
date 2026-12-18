@@ -47,11 +47,11 @@ const ADOPTED_ = {
   'accent-strong': ['oklch(42.22% 0.109 35.35)', 'adopted #7E3320 — the hover-fill role `ink-hover` held'],
   'band-text': ['oklch(96% 0.012 88)', 'solved: the lightest paper-white that keeps margin on the new ink'],
   'path-calendar': ['oklch(51% 0.11 205)', 'hue kept (205); lightness solved for the new ground — round 20: the logo\'s Byrne blue (D483 row C), retired from the page palette\'s path coding'],
-  'path-mobilizon': ['oklch(51% 0.11 145)', 'hue moved 105 -> 145: the ink occupies 81.4, 24 degrees from 105 — round 20: the logo\'s Byrne green (the pole dot), retired from the page palette\'s path coding'],
+  'path-pole': ['oklch(51% 0.11 145)', 'hue moved 105 -> 145: the ink occupies 81.4, 24 degrees from 105 — round 20: the logo\'s Byrne green (the pole dot), retired from the page palette\'s path coding; renamed from the feed\'s platform name by operator ruling 7 (2026-12-18) — the solved pair, unchanged'],
   gold: ['oklch(65% 0.14 75', "solved round 27 (design/grill/round27/report.json): the approved hue 75 at chroma 0.14 (operator, 2026-12-02). L 65 is the palest lightness in round 23's gold window that clears the 3.0 graphic bar EXACTLY: 3.07 against paper, 3.23 against a panel, 5.58 against ink. Round 24's L 65.5 ROUNDS to 3.00 but measures 2.9996 - on the bar is not over it, and a token sitting on a bar is a bar waiting to fail."],
   'gold-on-ink': ['oklch(60% 0.14 75', "the same hue and chroma solved for the ink side: 4.59 against ink, 3.74 against paper. One gold cannot serve both grounds (round 27's `windows`), which is why the logo's colour table is keyed per ground at all (D483)."],
   'path-calendar-on-ink': ['oklch(64% 0.11 205)', "the band's own lightness (L 64) — round 20: the logo's blue on the ink ground (the share card)"],
-  'path-mobilizon-on-ink': ['oklch(64% 0.11 145)', "the band's own lightness (L 64) — round 20: the logo's green on the ink ground (the share card)"],
+  'path-pole-on-ink': ['oklch(64% 0.11 145)', "the band's own lightness (L 64) — round 20: the logo's green on the ink ground (the share card); renamed with its paper twin by operator ruling 7 (2026-12-18)"],
 };
 
 // The pairs that must clear a bar. `text` = 4.5, `graphic` = 3.0 for a boundary or keyline,
@@ -81,9 +81,9 @@ const PAIRS_ = [
   // the stricter test for a line. The meetup/discord pairs, the four chip tints and the eight chip
   // pairs left with the tokens they measured.
   ['path-calendar on paper', 'path-calendar', 'paper', 'text'],
-  ['path-mobilizon on paper', 'path-mobilizon', 'paper', 'text'],
+  ['path-pole on paper', 'path-pole', 'paper', 'text'],
   ['path-calendar-on-ink on ink', 'path-calendar-on-ink', 'ink', 'text'],
-  ['path-mobilizon-on-ink on ink', 'path-mobilizon-on-ink', 'ink', 'text'],
+  ['path-pole-on-ink on ink', 'path-pole-on-ink', 'ink', 'text'],
 ];
 
 // Pairs the design grammar deliberately forbids. Two kinds, and the difference matters to the gate:
@@ -116,14 +116,14 @@ if (import.meta.main && process.argv.includes('--solve')) {
     ['band-text on ink >= 4.5', 88, 0.012, 'ink', 4.5],
     ['band-text on accent-strong >= 4.5', 88, 0.012, 'accent-strong', 4.5],
     ['path-calendar on paper >= 4.5', 205, 0.11, 'paper', 4.5],
-    ['path-mobilizon on paper >= 4.5', 145, 0.11, 'paper', 4.5],
+    ['path-pole on paper >= 4.5', 145, 0.11, 'paper', 4.5],
   ];
   for (const [what, H, C, ground, bar] of cases) {
     const clears = [];
     for (let L = 5; L <= 99; L += 0.1) if (contrastTriple(`oklch(${L.toFixed(1)}% ${C} ${H})`, S[ground]) >= bar) clears.push(L);
     console.log(`${what.padEnd(38)} clears L ${clears[0].toFixed(1)}..${clears.at(-1).toFixed(1)}  (chosen: ${ADOPTED[what.split(' ')[0]]?.[0] ?? '-'})`);
   }
-  const reserved = { ink: S.ink, accent: S.accent, calendar: S['path-calendar'], mobilizon: S['path-mobilizon'] };
+  const reserved = { ink: S.ink, accent: S.accent, calendar: S['path-calendar'], pole: S['path-pole'] };
   const w = hueWindows(reserved, 40);
   console.log('\nhue geometry after the remap (min gap 40 deg):');
   for (const [k, v] of Object.entries(reserved)) console.log(`  ${k.padEnd(10)} hue ${polar(v).H}`);

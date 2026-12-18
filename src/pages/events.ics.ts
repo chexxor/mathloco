@@ -16,7 +16,7 @@ import { buildOriginLine } from '../lib/build-origin.mjs';
  * Why `prerender = true` (measured on this tree, 2026-11-04): Astro writes the Response body out as
  * `dist/client/events.ics` — byte-exact, CRLF intact — and the asset layer answers it with
  * `content-type: text/calendar; charset=utf-8`. So serving the feed costs zero Worker CPU and zero upstream
- * fetch, which is the load-bearing half of D73: Mobilizon being unreachable must never be able to take the
+ * fetch, which is the load-bearing half of D73: the calendar feed being unreachable must never be able to take the
  * schedule off the site. A redeploy is what publishes a change.
  *
  * The cache posture is the site's existing one (the apex already answers `/` and its images with

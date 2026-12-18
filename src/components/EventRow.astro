@@ -41,7 +41,7 @@
  *
  * What is a claim and where it comes from:
  *   - the date, the hour, the title, the venue line and the art all come from `upcoming()`, which reads the
- *     committed snapshot of the club's own Mobilizon feed (`data/events.json`). Nothing in this file is typed
+ *     committed snapshot of the club's own calendar feed (`data/events.json`). Nothing in this file is typed
  *     by hand.
  *   - a `STATUS:CANCELLED` row never reaches this component: `isUpcoming` drops it from the list while
  *     `/events.ics` still publishes it with its UID and a raised SEQUENCE, so a subscriber's client retires its
@@ -125,8 +125,8 @@ const exits: Array<{ href: string; label: string; srOnly?: string; cta?: string;
 // page of its own the resolver's answer stands unchanged: the group doors ARE the row's sign-up action (the
 // fallback is the feature, S217), and the line paints them exactly as it does today.
 // Round 21 §1 generalises the pick: THE rsvp is the row's per-date exit, whatever platform holds the date's
-// page (the calendar exit of MS76 carried `perDate: true` too, and it stays the fallback for a row whose date
-// has no Meetup page of its own).
+// page (the calendar exit of MS76 carried `perDate: true` too; ruling 7 (2026-12-18) removed it, and a row
+// whose date has no Meetup page falls to the club-wide doors, S217).
 const perDateExit = exits.find((e) => e.perDate) ?? null;
 // The line's links: the per-date exit alone when it exists (THE rsvp), the whole resolver list when it does not.
 const lineExits = perDateExit ? [perDateExit] : exits;

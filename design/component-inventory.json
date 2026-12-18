@@ -17,7 +17,7 @@
    "callSites": [
     "src/components/HeroSection.astro:693",
     "src/components/Schedule.astro:526",
-    "src/pages/past.astro:170"
+    "src/pages/past.astro:163"
    ]
   },
   {

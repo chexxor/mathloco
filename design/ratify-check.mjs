@@ -51,7 +51,7 @@ const ALLOWED_COLLISIONS = new Set([
 // ramp ends on-scale at display-4, and a step returning to @theme without a slot that paints it is
 // the defect their own reservation text said they would leave with. Round 20's palette ruling added
 // eleven more: the panel fill and the join-path hues the paths went to ink + wordmark (the two the
-// logo's Byrne colouring names — path-calendar/path-mobilizon on both grounds — stay declared, and
+// logo's Byrne colouring names — path-calendar/path-pole on both grounds — stay declared, and
 // their retirement is recorded inline in global.css; everything else left with its paint sites and
 // its reservations).
 const RETIRED_GONE = ['--color-book-theme', '--color-book-gray', '--breakpoint-nav-narrow', '--color-ink-hover', '--text-display-5', '--text-display-6',
@@ -324,7 +324,7 @@ const promised = [
   'stroke-rule', 'stroke-ink', 'stroke-accent', 'stroke-none', 'fill-accent', 'fill-none', 'w-full', 'h-auto', 'block',
   // the nav mark's Byrne primaries (LogoMark.astro): the two path tokens round 20 kept, resolved here
   // because a mark that asks for a token the block no longer has paints nothing, and only check:render sees it.
-  'stroke-path-calendar', 'fill-path-mobilizon',
+  'stroke-path-calendar', 'fill-path-pole',
   // text-micro is the kickers' and the footer's small print. The nav's narrow tier is retired (D117),
   // and --breakpoint-nav-narrow is asserted ABSENT with the other retired tokens.
   // The share card is composed from @theme by scripts/make-social-share.mjs (D118) and ships as a JPEG, so

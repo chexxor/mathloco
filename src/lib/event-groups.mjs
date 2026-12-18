@@ -1,7 +1,7 @@
 /**
  * event-groups.mjs — when two rows of `data/events.json` are the same meeting.
  *
- * Why this module exists (D318, 2026-11-14). The club's Mobilizon instance is edited by hand, and on
+ * Why this module exists (D318, 2026-11-14). The club's calendar instance is edited by hand, and on
  * 2026-11-13 it held two rows for one evening: UID `649bf59a…` `STATUS:CONFIRMED` 2026-11-21T12:00 and UID
  * `99df9996…` `STATUS:CANCELLED` 2026-11-21T12:00, same venue string, same series name
  * (@measured 2026-11-14 by `node scripts/check-ics.mjs` reading `dist/client/events.ics`). A subscriber

@@ -106,7 +106,7 @@
     ]
   },
   "schedule": {
-    "source": "the club's own calendar: Mobilizon (self-hosted), read by social-event-publisher and handed to this repo as a commit at data/events.json, which is published as /events.ics (D70, D73; the fetch moved out of this repo on 2026-11-23, MS42, ADR-0010)",
+    "source": "the club's own calendar (self-hosted), read by social-event-publisher and handed to this repo as a commit at data/events.json, which is published as /events.ics (D70, D73; the fetch moved out of this repo on 2026-11-23, MS42, ADR-0010; the feed's platform name left the site with operator ruling 7, 2026-12-18)",
     "_source": "Corrected 2026-11-04: the earlier line here said the operator still had to provision a calendar and so 'no date on this page is knowable'. That stopped being true the day the group feed was harvested (D169) — the rows now live in data/events.json, which `src/lib/events.mjs` reads, and `upcoming` below is retired in favour of it. `src/content.json` keeps the words around the dates (the empty state), not the dates.",
     "changeNote": {
       "value": "A date can change or be cancelled — check this page before you plan around one. RSVP on Meetup and you will be told if it moves.",

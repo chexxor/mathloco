@@ -132,25 +132,18 @@ const olderText = win.hiddenCap > 0
           // per page. A finished date already gone from the window still has to be placeable on the reader's own
           // clock; `scripts/check-time-zone.mjs` reads these bytes and fails an hour with no zone beside it.
           const zone = when === 'time not set' ? '' : ` ${CLOCK_ZONE}`;
-          // The destination is the date's own page on the club's own calendar, which the snapshot already carries
-          // (`row.url`). No url means no link, and a row with no link is not a call to action, so the block
-          // declaration rides on the same condition rather than being painted empty.
-          const page = String(row.url ?? '').trim();
+          // Operator ruling (2026-12-18, ruling 7): the site names and links no calendar-feed page, so a finished
+          // date's row prints its name with no link — this template's existing no-link state (a row with no link
+          // is not a call to action), and the page's own Meetup-group sentence below is where a finished date is
+          // kept. MS64's per-row destination (S147/D539) was the date's calendar page; the ruling removes it —
+          // the time-and-place line under it stays.
           return (
-            <li data-surface="past-row" data-date={d} {...(page ? { 'data-cta-block': 'calendar-event' } : {})}>
+            <li data-surface="past-row" data-date={d}>
               {/* Astro trims the whitespace between tags written on separate lines, so the dash is a literal
                 string: `</time>` and `—` on different lines rendered "Nov 25, 2026— Study session" @measured
                 2026-12-02 by reading dist/client/past/index.html. */}
               <time class="tabular-nums lining-nums" datetime={d}>{plainDate(d)}</time>{' — '}
-              {page ? (
-                <a
-                  href={page}
-                  data-cta="calendar-event"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="underline text-ink-2 hover:text-accent"
-                >{publishedName(row)}<span class="sr-only">{newTabQualifier(publishedName(row), 'the club calendar')}</span></a>
-              ) : publishedName(row)}
+              {publishedName(row)}
               {whenWhere && <p class="mt-1 text-label text-ink-3">{`It met at ${whenWhere}${zone}.`}</p>}
             </li>
           );

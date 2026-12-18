@@ -2,9 +2,9 @@
  * The event snapshot, read once at build time.
  *
  * `data/events.json` is the derived copy of the club's own calendar (D70's contract: the URL and the row
- * shape are the durable part, the writer is separable; D73's topology: Mobilizon holds the events, this repo
- * keeps a snapshot, and the public site never fetches Mobilizon at request time — Mobilizon down must cost
- * editing, not serving).
+ * shape are the durable part, the writer is separable; D73's topology: the club's calendar feed holds the
+ * events, this repo keeps a snapshot, and the public site never fetches the feed at request time — the feed
+ * down must cost editing, not serving).
  *
  * This module answers "what is there, and when does it start". It never prints anything: `src/lib/ics.mjs`
  * is what turns the same rows into the `.ics` a subscriber reads, and `Schedule.astro` is what turns them
