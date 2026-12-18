@@ -146,7 +146,7 @@ export const PROBE_BLIND_KEYS = new Set(['facebookGroup']);
  *  `data/events.json` and nothing else has to change.
  *
  *  The entry's provenance (T0.3, @2026-12-18): HTTP 200, the page reads "Saturday, Dec 19" with the meeting's
- *  hour, 0 occurrences of "Event already passed", no login wall — the three checks the letter's RSVP note
+ *  hour, 0 occurrences of the passed-event banner, no login wall — the three checks the letter's RSVP note
  *  names. The end-time discrepancy stands (Meetup's 2:00 PM vs the feed's 1:00 pm): §1's date line is fixed by
  *  the letter, so it is reported, not changed (§6). The `time` key matches `hourOf(row)` exactly ('12:00', from
  *  the row's confirmed start), because `matchPages` settles on date + wall-clock hour (source contract §2).

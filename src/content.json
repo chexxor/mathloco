@@ -229,7 +229,7 @@
   },
   "datesAhead": {
     "value": "Dates are set a few weeks ahead.",
-    "source": "round 21 §1 (the operator's letter of 2026-12-17): the /dates lede's second sentence, verbatim. The lede's old second and third sentences (the cadence-pause gap claim) are deleted by §1, not reworded — the claim that study sessions 'are between dates right now' is false while the feed has one date, and the string is banned.",
+    "source": "round 21 §1 (the operator's letter of 2026-12-17): the /dates lede's second sentence, verbatim. The lede's old second and third sentences (the cadence-pause gap claim) are deleted by §1, not reworded — the old claim that study sessions happen between dates is false while the feed has one date, and that string is banned.",
     "asOf": "2026-12-17",
     "note": "Paints in the /dates masthead lede, immediately after the rhythmClaim sentence (Schedule.astro). I76 owns the idea. A slot rather than markup for the same reason rhythmClaim is one (the D381 mechanism): the author can re-word how far ahead the calendar is set without touching a component."
   },
