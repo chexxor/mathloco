@@ -77,7 +77,31 @@ export const clockNow = (tz = clubZone()) => nowInZone(tz);
 export const events = () =>
   [...(snapshot.events ?? [])].sort((a, b) => `${a.start} ${a.uid}`.localeCompare(`${b.start} ${b.uid}`));
 
-export const upcomingEvents = (today = todayIn()) => events().filter((e) => isUpcoming(e, today));
+/**
+ * Round 21 §2 (the operator's letter of 2026-12-17) build flag — `EVENTS=none`.
+ *
+ * A test hook, not a route (the brief's T3.1): it makes the data layer answer ZERO upcoming events so the
+ * zero state can be built and photographed without waiting for the feed's last held date (2026-12-19) to
+ * finish on the morning of 2026-12-20. The tracked snapshot is untouched — only the upcoming view empties,
+ * which is exactly what the `/dates` and `/` zero states read (`upcoming()` -> `asUpcomingItems()` -> here).
+ * `events()` keeps every row, so `/past` and the `.ics` feed are not touched by the flag.
+ *
+ * Read at module load, off `process.env`: the SSR bundle keeps `process.env` as a runtime global (the same
+ * one `NODE_ENV` rides), and `scripts/render-snapshot.mjs` imports the built `entry.mjs` in-process, so
+ * `EVENTS=none node scripts/render-snapshot.mjs ...` reaches it. `/` and `/dates` are `prerender = false`
+ * (ADR-0012), so the state is a request-time render, never a build file — the §2 acceptance greps run on
+ * the render snapshot, not on `dist/` (the documented SSR trap).
+ */
+const EVENTS_NONE = (() => {
+  try {
+    return typeof process !== 'undefined' && process.env?.EVENTS === 'none';
+  } catch {
+    return false;
+  }
+})();
+
+export const upcomingEvents = (today = todayIn()) =>
+  EVENTS_NONE ? [] : events().filter((e) => isUpcoming(e, today));
 
 /**
  * The row -> item shape a page is handed. The arithmetic lives in `event-item.mjs`; this wrapper only

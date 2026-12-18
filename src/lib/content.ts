@@ -108,6 +108,12 @@ export type Content = {
     // surface is in, not a fact to tell the reader, and `scripts/check-empty-window.mjs` now fails any
     // emptiness phrasing a calendar surface paints. What is left is the one sentence the state still needs:
     // the line naming the two groups that announce a date, painted by src/components/CalendarAnswer.astro.
+    //
+    // Round 21 §2 (the operator's letter of 2026-12-17) re-specced the zero state on the two surfaces it
+    // names, and the strings are slots for the D415 reason (a claim about the club carries a source, an
+    // `asOf` and a correction path): `h1` is the naming headline on `/dates`, `lede` the cadence + where the
+    // next dates are posted, `body` what the reader can do meanwhile, `homeLine` the one line `/` paints where
+    // the meeting card was. `/past` keeps the MS69 grammar (§2 does not touch it).
     empty: {
       platformLine: Slot;
       /**
@@ -117,6 +123,12 @@ export type Content = {
        * `unsourcedSlots` walks ancestors.
        */
       platformIntros?: { source?: string | null; asOf?: string | null; meetup?: Slot; facebook?: Slot };
+      /** Round 21 §2 (letter 2026-12-17): the four zero-state strings. Optional so a surface whose slot is
+       *  emptied paints a designed hole (record 0010) rather than a bracket; §2 ships all four. */
+      h1?: Slot;
+      lede?: Slot;
+      body?: Slot;
+      homeLine?: Slot;
     };
     /**
      * MS48 (S126, D509): the sentence that a printed date is the date as of the last read, not a promise.

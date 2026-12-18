@@ -335,8 +335,17 @@ const datesAhead = value(content.datesAhead);
 // Round-11 critique §1.3 house rule survives for the word forms: spell out 0-9 at the head of a headline,
 // numerals from 10.
 const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+// Round 21 §2 (the operator's letter of 2026-12-17): the zero state is re-speccified. The H1 is the `h1`
+// slot ("No date is set yet."), the lede is the `lede` slot, the body is the `body` slot - the §2 strings
+// read from src/content.json with their source (the D415 reason: a claim about the club carries a source,
+// an `asOf` and a correction path). The MS48 sentence that used to headline the empty calendar leaves with
+// §2; a cleared slot paints a designed hole (record 0010), never the retired sentence.
+const zeroState = content.schedule?.empty ?? {};
+const zeroH1 = value(zeroState.h1);
+const zeroLede = value(zeroState.lede);
+const zeroBody = value(zeroState.body);
 const headline = all.length === 0
-  ? 'Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.'
+  ? (zeroH1 ?? '')
   : all.length <= 9
     ? `${NUMBER_WORDS[all.length]} ${all.length === 1 ? 'date' : 'dates'} on the calendar.`
     : `${all.length} dates on the calendar.`;
@@ -450,9 +459,11 @@ const lede = compact
               §1 (the operator's letter of 2026-12-17): the lede is the claim plus §1's second sentence
               ("Dates are set a few weeks ahead.", the `datesAhead` slot, I76); the cadence pause that used to
               ride here left with §1 (the banned gap claim). */}
-          {rhythm && rhythmClaim && (
+          {all.length === 0 ? (
+            zeroLede && <p class="mt-4 text-lede text-ink-2 font-body">{zeroLede}</p>
+          ) : (rhythm && rhythmClaim && (
             <p class="mt-4 text-lede text-ink-2 font-body">{rhythmClaim}{datesAhead ? ` ${datesAhead}` : null}</p>
-          )}
+          ))}
         </div>
       )}
       {/* D340 (2026-11-15): the compact band has no lede while it has rows, so the paragraph is conditional —
@@ -476,13 +487,44 @@ const lede = compact
           reason on 2026-11-15 (D340). The compact band keeps its lede, its "How it works" card and its join
           machinery; the answer lives in the hero. */}
       {!compact && items.length === 0 && (
-        // MS69 (S156, D550): the state keeps the notice grammar round 7 chose (status word, `--lede` title, body,
-        // then the paths out) and the operator's boundary ruling of 2026-11-03 (the ring is the notice's only
-        // edge), but its content is no longer a statement that the calendar is empty. `CalendarAnswer.astro`
-        // paints the cadence, the two groups that announce a date, the venue record and the threads the club
-        // takes up; `check:empty-window` fails this block if an emptiness sentence ever gets painted back.
-        <div class="max-w-measure" data-surface="no-next-meeting" data-cta-block="meetup-group facebook-group chat-page">
-          <CalendarAnswer surface="dates" state={emptyState} />
+        // Round 21 §2 (the operator's letter of 2026-12-17): the zero state. With zero upcoming events the
+        // page answers with §2's own structure - the body line and §2's two Links (Join the chat on Discord
+        // primary, Join the Meetup group secondary) - in the same shell, eyebrow position, H1 size and left
+        // edge the with-one-date page has; only the block below the lede changes. The MS69 CalendarAnswer
+        // ring stays for the beyond-window state (dates exist, all past the horizon), which §2 does not
+        // re-specify; `check:empty-window` still fails an emptiness sentence painted back into this block.
+        <div role="status" class="max-w-measure" data-surface="no-next-meeting" data-cta-block={all.length === 0 ? 'discord-server meetup-group' : 'meetup-group facebook-group chat-page'}>
+          {all.length === 0 ? (
+            <>
+              {zeroBody && <p class="mt-2 text-body text-ink-2 font-body">{zeroBody}</p>}
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={config.URLs.discordInvite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="discord-server"
+                  data-answer-block="discord-server"
+                  data-control="primary"
+                  class="inline-flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+                >
+                  Join the chat on Discord<span class="sr-only">{newTabQualifier('Join the chat on Discord', PLATFORMS.discord)}</span>
+                </a>
+                <a
+                  href={config.URLs.meetupGroup}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="meetup-group"
+                  data-answer-block="meetup-group"
+                  data-control="secondary"
+                  class="inline-flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-ink bg-paper inset-shadow-rule hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+                >
+                  Join the Meetup group<span class="sr-only">{newTabQualifier('Join the Meetup group', PLATFORMS.meetup)}</span>
+                </a>
+              </div>
+            </>
+          ) : (
+            <CalendarAnswer surface="dates" state={emptyState} />
+          )}
           {/* D306: an empty calendar still renders this block on both widths, so it must not print a date either -
               that was the 2026-11-14 audit's third finding (with no open date, `/` would have painted "built Nov 14,
               2026" and `/schedule` a provenance date with no `data-date` handle). Ages carry the same freshness. */}

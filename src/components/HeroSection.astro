@@ -111,6 +111,12 @@ const proof = readProof();
 // nothing paints for it.
 const findingTheTable = value(content.findingTheTable);
 const stepFree = value(content.stepFree);
+// Round 21 §2 (the operator's letter of 2026-12-17): the zero state's one line. Where the meeting card
+// was, `/` now paints a single line of text - not a card - that names the state and points at the page
+// of record: "Next meeting — to be announced.  See the dates". The slot carries the sentence with its
+// source (D415); the "See the dates" link is the markup's, and §2's two spaces between the sentences
+// are the markup's too (HTML paints one).
+const homeLine = value(content.schedule?.empty?.homeLine);
 // MS51 (S131, D515) put the notification sentence inside the meeting card; MS78 (S194, D589) took it out, so
 // this file no longer reads `schedule.notifyLine` at all. The slot still feeds `/dates`'s lede
 // (`src/components/Schedule.astro`), which is where the fact about how a date change reaches a reader lives -
@@ -670,9 +676,22 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
       {/* Round 17 (critic 2026-12-12, work order b): the no-date state carries the same `--layout-measure`
           cap as the with-meeting state above — one component, one construction, and the fallback cannot
           reintroduce the ~505px collapse the 512px `max-w-measure` cap produced. */}
+      {/* Round 21 §2 (the operator's letter of 2026-12-17): the zero state. With zero upcoming events the
+          hero's meeting card is replaced by ONE line of text, not a card: the `homeLine` sentence
+          ("Next meeting — to be announced.") and the "See the dates" path into the page of record. No
+          dark object above the footer - the page's single dark mass is the footer. The beyond-window
+          state (dates exist, all past the horizon) keeps the CalendarAnswer ring, which §2 does not
+          re-specify. */}
       {noDate && (
-        <div data-surface="no-next-meeting" data-cta-block="chat-page past-page" class="mt-6 sm:mt-8 max-w-(--layout-measure)">
-          <CalendarAnswer surface="hero" state={noDate.state} />
+        <div role="status" data-surface="no-next-meeting" data-cta-block={noDate.state === 'no-dates' ? 'dates-page' : 'chat-page past-page'} class="mt-6 sm:mt-8 max-w-(--layout-measure)">
+          {noDate.state === 'no-dates' ? (
+            <p class="text-body text-ink-2 font-body">
+              {homeLine}{' '}
+              <a href="/dates" data-cta="dates-page" data-answer-block="dates-page" class="text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">See the dates</a>
+            </p>
+          ) : (
+            <CalendarAnswer surface="hero" state={noDate.state} />
+          )}
         </div>
       )}
 

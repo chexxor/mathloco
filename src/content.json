@@ -123,7 +123,7 @@
     "upcoming": [],
     "_upcoming": "Retired: the rows moved to data/events.json so the page and /events.ics cannot disagree about a date. This stays an empty array on purpose — if anything ever reads it again, the gate would then be auditing a second source of truth.",
     "empty": {
-      "_rule": "MS69 (S156, D550): only the platform line survives here. The three sentences this slot used to hold - \"Nothing scheduled\", \"No date is on the calendar yet.\" and \"Dates are set in the club's Discord and posted on Meetup, where the calendar and the sign-up live\" - were DELETED, not reworded: an empty calendar is a state the surface is in, not a fact a reader can use, and the surfaces now answer with the club's own record instead (the cadence, the venue, the threads the club takes up). `scripts/check-empty-window.mjs` fails any emptiness phrasing that reaches a calendar surface, so a re-worded version of the same idea cannot come back through this slot.",
+      "_rule": "MS69 (S156, D550): the platform line answers for the surfaces that still carry it. Round 21 §2 (the operator's letter of 2026-12-17) re-specced the zero state on the two surfaces it names: `/dates` answers with the §2 lede/body/links below (the naming headline is `h1`, the cadence + where-the-next-dates-are-posted is `lede`, what the reader can do meanwhile is `body`, the two ways in are the resolver's own chat + Meetup rows), and `/` replaces the meeting card with the one §2 line (`homeLine`). `platformLine` and `platformIntros` survive for `/past`, which §2 does not touch. `scripts/check-empty-window.mjs` fails any emptiness phrasing that reaches a calendar surface outside the ruled state line (`h1`), so a re-worded version of the same idea cannot come back through this slot.",
       "platformIntros": {
         "source": "the operator's letter of 2026-12-03: 'an idea would be to introduce the event platforms we use and briefly introduce each of them'. The two roles are the ones `RSVP_PLATFORMS` in src/lib/rsvp.mjs names (Meetup and Facebook, S021/D280) and the `gives` clauses src/pages/join.astro already prints under each link (D531), so the sentences introduce a platform the tree already records rather than a new claim about the club.",
         "asOf": "2026-12-03",
@@ -139,6 +139,26 @@
         "value": "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
         "source": "MS50 (S130, D514). The two platforms are the ones `RSVP_PLATFORMS` in src/lib/rsvp.mjs names (Meetup and Facebook, MS49 ask 1, S021/D280), and the two URLs are the ones src/config.json declares with dated stamps: `meetupGroup` answered 200 @verified 2026-11-10, `facebookGroup` is operator-confirmed @confirmed 2026-11-11 and is probe-blind (PROBE_BLIND_KEYS). Written as a slot so the author can re-word it without touching a component (the D381 mechanism).",
         "asOf": "2026-11-30"
+      },
+      "h1": {
+        "value": "No date is set yet.",
+        "source": "round 21 §2 (the operator's letter of 2026-12-17): the zero state, verbatim. The state goes live the morning of 2026-12-20, when the feed's last held date (2026-12-19) has finished.",
+        "asOf": "2026-12-17"
+      },
+      "lede": {
+        "value": "Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session. The next dates are posted here, on Meetup, and in the chat as soon as they are set.",
+        "source": "round 21 §2 (the operator's letter of 2026-12-17): the zero state, verbatim. The state goes live the morning of 2026-12-20, when the feed's last held date (2026-12-19) has finished.",
+        "asOf": "2026-12-17"
+      },
+      "body": {
+        "value": "In the meantime the chat is open, and the Meetup group will tell you when a date is posted.",
+        "source": "round 21 §2 (the operator's letter of 2026-12-17): the zero state, verbatim. The state goes live the morning of 2026-12-20, when the feed's last held date (2026-12-19) has finished.",
+        "asOf": "2026-12-17"
+      },
+      "homeLine": {
+        "value": "Next meeting — to be announced.",
+        "source": "round 21 §2 (the operator's letter of 2026-12-17): the zero state, verbatim. The state goes live the morning of 2026-12-20, when the feed's last held date (2026-12-19) has finished. The line links to /dates ('See the dates'); the two spaces the brief shows between the sentences are the markup's, and HTML paints one.",
+        "asOf": "2026-12-17"
       }
     }
   },
