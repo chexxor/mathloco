@@ -127,7 +127,7 @@ const pastLine = value(content.pastLine);
         `scripts/check-freshness.mjs`'s DATE_CLAUSE re-derivation is the follow-on hygiene commit (the round's
         four work commits stay four); the one-commit red it carries is documented in the session report. */}
     {datesPainted && (
-      <p id="data-note" data-freshness-note class="mt-2 text-micro max-w-measure">
+      <p id="data-note" data-freshness-note class="mt-2 text-micro">
         Dates on this page were copied from the club's schedule on <span data-generated-on={buildDate} class="tabular-nums lining-nums">{buildStamp(buildDate)}</span>.
       </p>
     )}
@@ -165,7 +165,7 @@ const pastLine = value(content.pastLine);
      subject ("the club itself") and fails the build if either is painted anywhere else.
      `value()` returns null for an empty slot, so a cleared slot paints no line and no hole (record 0010). -->
     {(hostLine || pastLine) && (
-      <div class="mt-6 max-w-measure">
+      <div class="mt-6">
         {hostLine && <p class="text-micro">{hostLine}</p>}
         {pastLine && <p class="mt-1 text-micro" data-proof-tenure>{pastLine}</p>}
       </div>
@@ -207,7 +207,7 @@ const pastLine = value(content.pastLine);
          Round 21 §1 (the operator's letter of 2026-12-17) merges the copyright line into it - §1's legal row
          is ONE string - and carries the deck's straight apostrophes: §1 is the final string, and the tree's
          curly ones go with it. The year stays derived (`year`, the build's own). -->
-    <p class="mt-1 text-micro max-w-measure">
+    <p class="mt-1 text-micro">
       &#169; {year} Matheapolis. Meetup, Discord and Facebook are the platforms' own names; this site is the club's, and is not sponsored
       or endorsed by any of them.
     </p>

@@ -324,18 +324,18 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
       box — instead of living inside the 563px prose column, where the meeting card's copy zone measured
       143px and wrapped the venue address to 3 lines (check:card-size's copy-squeeze @measured 2026-12-09).
       Round 15: the hero no longer carries its own 1280px container — the shell owns the box, and the
-      prose inside keeps its measure cap (`md:max-w-2xl`) without a centring write, so the bleed moves
+      prose inside keeps the ruled 2xl measure cap without a centring write, so the bleed moves
       the box, not the line length. */}
   {/* Round 18 §3 (letter 2026-12-12, ruling S227/3a): the hero is ONE column, not twelve. The 12-column
       grid put the Byrne plate in columns 9-12 — a container start at 1175 that no lane on `/` names, and
       the ruling hangs both the plate (611, centred) and this figure (1175) from the origin instead. The
-      grid classes go with the ruling: the copy keeps its `md:max-w-2xl` cap (the bleed still moves the
+      grid classes go with the ruling: the copy keeps the ruled 2xl cap (the bleed still moves the
       box, not the line length — the Round 9 §3 contract above is untouched) and the plate hangs from the
-      origin below it, capped at the `sm:max-w-lg` the figure already wore at 640-1023 — the same width at
+      origin below it, capped at the ruled lg width the figure already wore at 640-1023 — the same width at
       every width now, no new value. The reference-image round may re-open the composition (S227/3a's own
       words); until it does, the plate is on a lane. */}
   <div class='bleed'>
-    <div class='mb-12 md:max-w-2xl'>
+    <div class='mb-12'>
       {/* 2026-11-14 (S040, second design read §1): nothing sits ABOVE a page's h1 any more. The descriptor used
           to sit here as an eyebrow; the words are the same ones D243 settled, and `check:copy` still asserts this
           string against `seo.title`, so only the position moved - the name first, then what it is, the way a
@@ -484,7 +484,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             coming back inside a `[data-event-card]`, and it now also fails a footer key that explains a glyph
             no page paints. */}
       {/* Round 17 (critic 2026-12-12, work order b): the card is capped at `--layout-measure` (563px, the
-          prose column) — it used to carry `max-w-measure` (32em ≈ 512px), and that cap is the ~505px
+          prose column) — it used to carry the measure cap (32em ≈ 512px), and that cap is the ~505px
           collapse the critic measured: the facts lane squeezed to ~165px, the time on six lines. The hero's
           copy column is its OWN wider grid (lg:col-span-8), not the shell's 563px lane, so the cap is what
           puts the card back on the prose band. Measured @1920: card content [402-917], facts lane
@@ -492,7 +492,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           construction chosen). The no-date state below carries the same cap: one component, one
           construction. */}
       {nextMeeting && (
-                <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8 max-w-(--layout-measure)">
+                <div data-surface="next-meeting" data-date={nextMeeting.date} data-event-card data-venue-key={nextMeeting.venueName ?? undefined} data-cta-block={heroCardBlock} class="mt-6 sm:mt-8">
           {/* Round 18 §5 (critique 2026-12-13, operator-forwarded): the card IS the one `<Meeting>`, and the
               card's role word is the module's own computation (`Meeting.astro`'s `roleWord`, off the same
               feed-clock read MS77/S193/D588 names) - the module's ONE optional slot takes its default, so the
@@ -585,7 +585,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           /join and /conduct carry); the deck rules both forms final, and the rewrite round that cuts the
           repeated statements is the one the index's own note names. */}
       {nextMeeting && (
-        <p class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body">
+        <p class="mt-4 text-body text-ink-2 font-body">
           People bring textbooks, problem sets, and half-finished projects. Nobody is teaching and nobody is being tested.
         </p>
       )}
@@ -623,7 +623,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           without the name, below the logistics block. Both are listed for the operator's ratification in
           the 2026-12-17 session report (D679), per the goal's workflow. */}
       {nextMeeting && proof !== null && (
-        <div data-proof-line class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
+        <div data-proof-line class="mt-4 text-body text-ink-2 font-body [&_p+p]:mt-4">
           <p>
             We are <span data-fetched={proof.fetchedAt}>rated {proof.rating}</span> on Meetup, and have been <span data-fetched={proof.fetchedAt}>meeting since {proof.founded}</span>.
           </p>
@@ -639,7 +639,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           Meetup snapshot must not erase them. Each <p> paints only while its slot carries a
           value (Rule 0's shape: omit, never default). */}
       {(findingTheTable !== null || stepFree !== null) && (
-        <div data-venue-logistics class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
+        <div data-venue-logistics class="mt-4 text-body text-ink-2 font-body [&_p+p]:mt-4">
           {findingTheTable !== null && <p>{findingTheTable}</p>}
           {stepFree !== null && <p>{stepFree}</p>}
         </div>
@@ -651,7 +651,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           (31/13/14/4) — the observation is on record in the row, and the next harvest's staleness is named
           there too. */}
       {nextMeeting && (
-        <div class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
+        <div class="mt-4 text-body text-ink-2 font-body [&_p+p]:mt-4">
           <p>Questions before you come? Ask in the club's chat.</p>
           <p>What the club is working on — 31 threads in the chat: 13 problems, 14 ideas, 4 tools. Read the threads.</p>
         </div>
@@ -675,7 +675,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             elsewhere on the same page, and putting them here would trip `check:content`'s near-duplicate rule. */}
       {/* Round 17 (critic 2026-12-12, work order b): the no-date state carries the same `--layout-measure`
           cap as the with-meeting state above — one component, one construction, and the fallback cannot
-          reintroduce the ~505px collapse the 512px `max-w-measure` cap produced. */}
+          reintroduce the ~505px collapse the 512px measure cap produced. */}
       {/* Round 21 §2 (the operator's letter of 2026-12-17): the zero state. With zero upcoming events the
           hero's meeting card is replaced by ONE line of text, not a card: the `homeLine` sentence
           ("Next meeting — to be announced.") and the "See the dates" path into the page of record. No
@@ -683,7 +683,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           state (dates exist, all past the horizon) keeps the CalendarAnswer ring, which §2 does not
           re-specify. */}
       {noDate && (
-        <div role="status" data-surface="no-next-meeting" data-cta-block={noDate.state === 'no-dates' ? 'dates-page' : 'chat-page past-page'} class="mt-6 sm:mt-8 max-w-(--layout-measure)">
+        <div role="status" data-surface="no-next-meeting" data-cta-block={noDate.state === 'no-dates' ? 'dates-page' : 'chat-page past-page'} class="mt-6 sm:mt-8">
           {noDate.state === 'no-dates' ? (
             <p class="text-body text-ink-2 font-body">
               {homeLine}{' '}
@@ -793,14 +793,14 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
     </div>
     <div
       data-slot="PS-1"
-      class='mt-12 relative sm:max-w-lg'
+      class='mt-12 relative'
     >
       <!-- PS-1, the hero media slot. It WAS a column — columns 9-12 of the hero's 12-column grid, a 376-wide
            box the round-13 survey measured at 376x702 @measured 2026-12-03 by `node design/
            whitespace-survey.mjs --routes / --widths 1240`, filled option C way (plate above, logo below,
            S159 taking the logo off the page) — and its box start at 1175 was the unnamed container start
            round 18 §3 names. Ruling S227/3a hangs it from the origin (378): the grid is gone, the plate sits
-           below the copy, and its width is the `sm:max-w-lg` cap (512) it already wore at 640-1023 — the
+           below the copy, and its width is the ruled lg cap (512) it already wore at 640-1023 — the
            same figure at every width, no new value. The leaf stays whole: `src/assets/photos/hero.png` is the
            scan's own 688x1005 (record 0023's rule, never pixels the source does not have), so a 512x748 box
            renders it downscaled — the old 367 box and the new one are both honest; the crop keeps 100% of

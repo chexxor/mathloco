@@ -747,6 +747,40 @@ is the same class as the duplicate the round named first. The organizer's own `M
 field the publisher already reads and 0 of 8 rows write it**, so the question is which one list of published
 series names the site owns — the same grant as N1's rename.
 
+## §17 Ruling 9 (the operator's letter of 2026-12-18): the 52 cap writes, landed
+
+The reading-band findings this read raised (D313, MS04) bought their caps as utility writes on the
+markup, and they accumulated: 52 `mx-auto|max-w-` writes by the branch tip of 2026-12-18. The
+operator ruled them "(b) land now, own commit, before merge — no waiver", and the three carried
+letters took the recommendations on 2026-12-18 ~21:40Z ("Go with your recommendations": 1a/2a/3a).
+**This is the commit carrying that landing** — the self-reference the disposition owes.
+
+- **The count: 52 → 0.** `grep -rcE 'mx-auto|max-w-' src/ --include='*.astro' --include='*.svelte'
+  --include='*.ts' --include='*.mjs'` reads no line at this commit @measured 2026-12-18. The 36
+  markup writes left the class lists; the 16 comment lines that named the tokens were reworded so
+  the grep is the whole gate — no class renamed, and no new markup (the ruling's own words).
+- **Where the caps went.** `src/styles/shell.css`'s Ruling-9 block: the two ruled composition caps
+  keep their values and their breakpoints (672px at 48rem — D614/S227/3a; 512px at 40rem —
+  S227/3a), and the measure (`var(--measure)`) sits on the handles the writes sat on, or the
+  structures they sat in. `--measure: 563px` in the built sheet @measured 2026-12-18 by grep of
+  `dist/client`.
+- **The geometry did not move.** The before/after census over the seven served routes @1440
+  @measured 2026-12-18: 35 rendered write instances change class only — max, left, right and width
+  identical on every element of every route, zero edges moved; the 1440 PNG pair is byte-identical.
+  The zero-state surfaces (the hero's and the schedule's no-date blocks) measure 563px on the same
+  rail. The census pair rides the session record (`.ai-work/round-21-2026-12-17/pre-ruling9/`).
+- **The frozen geometry stayed frozen.** `design/edges.json` is untouched per D690: the census moved
+  no box, so no amendment is owed. The `check:fingerprint` finding (the ratified record predates
+  C2's strings) is a known finding riding the browser set — not this commit's, and not an edit to
+  make.
+- **The gates that keyed the markup were re-derived in this commit** — a gate made stale by its own
+  round is fixed in the same commit (the repo's rule): `check:row-geometry` (the rule now reads the
+  sheet's `[data-copy-prose]` rule beside the cap class — ruling 2a), `check:prose-repeat` (two
+  selftest anchors), `check:card-size` (the wide-short planting overrides the sheet rule when the
+  tag carries no token), `check:calendar-degradation` (the /past notice planting keys on the
+  handle). Each selftest re-run green @2026-12-18; `check:token-usage`'s allowlist carries the
+  retired `container-measure` reservation, and tokens stay at 64.
+
 
 ## Appendix A — `src/styles/global.css`, verbatim
 

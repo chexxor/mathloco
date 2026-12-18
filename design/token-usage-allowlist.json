@@ -21,6 +21,10 @@
     {
       "token": "breakpoint-layout",
       "why": "Round 13 §2 (docs/brief-round-13-2026-12-11.md, 2026-12-11) — 960px, the first width at which a second column exists for the round-13 wide apparatus (brief §3). The page's existing second columns compose at Tailwind's md/lg (768/1024px, measured on the built pages); this rung is the token home for the widths the brief prices its wide objects at. Reserved until the first `layout:` class paints it — the reservation leaves with the paint (the text-display-6 precedent above)."
+    },
+    {
+      "token": "container-measure",
+      "why": "Ruling 9 (operator letter 2026-12-18) moved every prose cap off utility classes and onto src/styles/shell.css's [data-*] selectors, so no class in src/ writes the token's class any more — the 36 writes left the markup in the fix commit, and the acceptance grep reads 0. The declaration stays for two live reasons: scripts/check-row-geometry.mjs's measure-band rule reads --container-measure off the emitted sheet (the 40-75 character band DESIGN.md's measure round set), and the token is the measure band's home — 563px = --layout-measure, the number the shell's --measure mirrors. The reservation leaves when that rule is re-derived onto the shell's --measure token, or when the utility comes back to paint."
     }
   ],
   "_retired": [

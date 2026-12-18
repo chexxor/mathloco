@@ -95,3 +95,58 @@
 
 /* pictures: never a letterbox */
 img{ max-inline-size: 100%; height: auto; }
+
+/* ── Ruling 9 (operator letter 2026-12-18): the caps move here ──────────────
+   The 52 `mx-auto|max-w-` writes left the markup; every rendered one was case 2 —
+   the direct-child rule above never reaches them (they sit nested, or inside the
+   footer's own shell, D664) — so each cap is reproduced here on a selector that
+   owns the element with no new markup. Values unchanged: the measure for the
+   thirty-four, the two ruled composition caps for the hero. Re-measured before/after
+   @1440 on all served routes: no right edge moves (Ruling-9 fix, 2026-12-18). */
+
+/* The ruled composition caps keep their values and their breakpoints (D614, S227/3a):
+   the shell carries them; the operator's letters rule them. */
+@media (min-width: 48rem){
+  .shell .bleed > div.mb-12{ max-inline-size: 672px; }  /* hero copy column */
+}
+@media (min-width: 40rem){
+  .shell [data-slot="PS-1"]{ max-inline-size: 512px; }  /* hero plate */
+}
+
+/* The measure, on the handles the writes sat on, or the structures they sat in.
+   Every selector here owns only an element that carried a cap before this block —
+   the census over the seven served routes @1440 (pre-ruling9/census-before vs
+   census-after, 35 write instances) shows no other element's max-inline-size or
+   edges moving, and no write left uncapped. Three exclusions keep same-shaped
+   neighbours off: the footer's last-child p is the copyright write and its twin
+   ("Formerly the Minneapolis Mathematics Book Club.") never carried a cap; the
+   answer wrapper (data-answer-block="answer") never carried one either — its six
+   inner blocks did; and the hero card's own p.mt-4s (the exit line, the "See the
+   dates" kicker) are not writes, so the p.mt-4 rule paths through the hero copy
+   column. The latent-branch selectors (no-next-meeting, calendar-answer, the
+   answer blocks, standing-count, inset-shadow-accent) are source-level best
+   effort: their states render nowhere on the served routes @measured 2026-12-18,
+   and inset-shadow-accent also names PhotoSlot's frame, which the photo-free site
+   (D86/D94) never paints. */
+.shell [data-surface="next-meeting"],
+.shell [data-surface="no-next-meeting"],
+.shell [data-surface="calendar-answer"],
+.shell [data-proof-line],
+.shell [data-venue-logistics],
+.shell [data-copy-prose],
+.shell [data-line-art],
+.shell [data-answer-block]:not([data-answer-block="answer"]),
+.shell [data-freshness-note],
+.shell [data-role="how-it-works"] dl,
+.shell [data-cta-block] > div[class*="[&_p+p]"],
+.shell [data-cta-block] > p.mt-3,
+.shell .bleed > div.mb-12 > div[data-cta-block] > p.mt-4,
+.shell [data-foot-body] > div.mt-6,
+.shell [data-foot-body] > p.mt-1.text-micro:last-child,
+.shell main section > p,
+.shell main section.py-8 > div > div.mt-6 > p,
+.shell > section.py-8 > div > div:not([class]),
+.shell main section.py-8 > div > div:not([class]),
+.shell .inset-shadow-accent,
+.shell div[data-standing-count] ~ p
+{ max-inline-size: var(--measure); }

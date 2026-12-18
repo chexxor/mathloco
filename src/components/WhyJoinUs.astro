@@ -103,7 +103,7 @@ const rest = items.length - shown.length;
       documented surface that cannot read as one — and the section's heading carries the section. Schedule's
       "How it works" card, which this note used to cite as the inset alternative, paints no fill at all. */}
   <div>
-    <div class="max-w-measure">
+    <div>
       <h2 id="what-we-take-up" class="text-heading font-extrabold text-ink">
         What we take up
       </h2>
@@ -184,7 +184,7 @@ const rest = items.length - shown.length;
         // for a control (`rounded-control` + `inset-shadow-rule` + the label register), and it is 3x cheaper in
         // page height than the button-shaped one. The words and the href are untouched - `check:threads` pins
         // `the rest of the list` and `/chat#threads`, and nothing here is allowed to rename them.
-        // Round 13 (brief 2026-12-11 §5 N1, D639): the block's `max-w-measure` is gone — the section lives
+        // Round 13 (brief 2026-12-11 §5 N1, D639): the block's measure cap is gone — the section lives
         // in the 563px prose lane, so the cap only trimmed 51px off the lane for a block whose words are
         // prose. The flex row and the control are unchanged.
         // Round 18 (letter 2026-12-12, `/` manifest): the block is a COLUMN, not a row — the control was
@@ -229,7 +229,7 @@ const rest = items.length - shown.length;
       // this one slot do not sit on different grids. The notice's own px-4 py-3 stays: DESIGN.md puts notice
       // padding at 12/16, and R6 ruled about rows, not notices. Nothing in the pair's measurement covers this
       // branch — the shipped page always has threads — so it is a consistency edit, declared as one.
-      <div class="mt-2 inset-shadow-accent rounded-control px-4 py-3 max-w-measure">
+      <div class="mt-2 inset-shadow-accent rounded-control px-4 py-3">
         <p class="text-body font-medium text-accent">Nothing is on the list right now.</p>
         <p class="mt-1 text-body text-ink-2">
           What the club is pulling on is decided in its chat, so an empty list here means the page has not

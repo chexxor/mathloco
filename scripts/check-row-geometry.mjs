@@ -16,7 +16,9 @@
 //
 // What is checkable without a browser is the STRUCTURE, and structure is exactly what regresses:
 //   row-head-missing            the row's date sentence and title are not grouped
-//   row-prose-uncapped          prose paragraphs sit in the copy lane with no `max-w-measure` wrapper
+//   row-prose-uncapped          prose paragraphs sit in the copy lane with no capped wrapper: neither a cap
+//                               class on the wrapper nor the shell's [data-copy-prose] rule in the sheet
+//                               (Ruling 9, 2026-12-18, moved the cap to the shell; the handle stays the contract)
 //   row-date-out-of-head        the date sentence is not inside the head, or comes after the title **inside the
 //                               head** (the row then shows the date twice with the title between, which is the
 //                               stack the read flagged). MS78 (S194, D589) moved the row's title out of `data-head`
@@ -96,6 +98,13 @@ const ROW = /<li\b[^>]*data-surface="row"[\s\S]*?<\/li>/g;
 const LABEL = /<(p|h\d)\b[^>]*data-row-label/;
 const HEAD = /<div data-head>([\s\S]*?)<\/div>/
 const PROSE = /<div data-copy-prose([^>]*)>([\s\S]*?)<\/div>/;
+// Ruling 9 (operator letter 2026-12-18): the prose cap left the markup — the shell's
+// [data-copy-prose] rule in src/styles/shell.css carries the measure now, and the wrapper
+// keeps the handle. The rule fails a wrapper that carries NEITHER half: the cap class OR the
+// sheet's rule. The regex reads the BUILT sheet, so it must match the minified form — the
+// minifier may rewrite the property or split the selector list; both property spellings are
+// read here, and the selftest pins the shape the shipped bytes carry.
+const SHELL_PROSE_CAP = /\[data-copy-prose\][^{}]*\{[^}]*(max-inline-size|max-width)/;
 const DATE_SENTENCE = /<span class="text-label text-ink-3">/;
 const TIME_EL = /<time\b[^>]*datetime="(\d{4}-\d{2}-\d{2})"/;
 const DATA_DATE = /data-date="(\d{4}-\d{2}-\d{2})"/;
@@ -142,10 +151,10 @@ export const rowFindings = (rows, css) => {
         detail: `row ${i + 1} has no data-head: the date sentence and the title are separate stacked elements again (D313). Group them, or the row is the seven-element stack the commissioned read flagged.`,
       });
     }
-    if (hasProse && !(prose && /max-w-measure/.test(prose[1] || ''))) {
+    if (hasProse && !(prose && (/max-w-measure/.test(prose[1] || '') || SHELL_PROSE_CAP.test(css)))) {
       fails.push({
         rule: 'row-prose-uncapped',
-        detail: `row ${i + 1} paints prose with no max-w-measure wrapper, so it runs the whole copy lane — 633px at 1240, ~145 characters of serif prose (D313). Wrap the series and venue lines in <div data-copy-prose class="max-w-measure">.`,
+        detail: `row ${i + 1} paints prose with no capped copy zone: the wrapper carries neither a cap class nor the sheet's [data-copy-prose] rule, so it runs the whole copy lane — 633px at 1240, ~145 characters of serif prose (D313; Ruling 9, 2026-12-18, moved the cap to the shell). Give the wrapper data-copy-prose — the shell's rule caps it — or restore a cap class.`,
       });
     }
     if (head && DATE_SENTENCE.test(row)) {
@@ -313,6 +322,10 @@ if (selftest) {
       <a href="https://www.meetup.com/g/events/1/" target="_blank" rel="noopener noreferrer" data-rsvp-platform="Meetup" data-rsvp-date="2026-11-21" class="text-label">Sign up on Meetup</a>
     </div>`, '2026-11-21', 'Angel Food Bakery');
   const CSS = '--container-measure:32em';
+  // Ruling 9 (operator letter 2026-12-18): the prose cap lives in the shell's sheet rule now.
+  // The shipped-bytes cases below pair the artifact's rows with that rule, because that is
+  // what ships: the artifact's wrappers carry the handle and no cap class.
+  const SHIPPED_CSS = CSS + '.shell [data-copy-prose]{max-inline-size:var(--measure)}';
   // Round 10 (S223/D627): the two-column row's shape as a fixture — the label `<p>` above the stamp, the
   // facts in a two-column `<dl>`, the head inside the When lane. Round-12 item 4 (S225/D636) moved the
   // shipped row to three lanes, so this fixture is no longer the shipped shape — it stays because the rules
@@ -372,6 +385,11 @@ if (selftest) {
     { name: 'the prose wrapper loses max-w-measure', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><span class="text-label text-ink-3">Nov 21 Central</span><h2>Title</h2></div><div data-copy-prose><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-prose-uncapped', 'row-date-not-time'] },
+    // Ruling 9: the wrapper carries the handle only and the sheet carries the shell's rule —
+    // the cap moved to the shell, and the handle is what its rule keys on.
+    { name: 'the wrapper carries the handle only, and the sheet carries the shell rule', rows: [row(`
+      <div data-leaf></div>
+      <div data-copy>${head('2026-11-21')}<div data-copy-prose><p class="text-body">venue</p></div></div>`) ], css: SHIPPED_CSS, want: [] },
     { name: 'the date sentence moves below the title', rows: [row(`
       <div data-leaf></div>
       <div data-copy><div data-head><h2>Title</h2><time datetime="2026-11-21"><span class="text-label text-ink-3">Nov 21 Central</span></time></div><div data-copy-prose class="max-w-measure"><p class="text-body">venue</p></div></div>`) ], css: CSS, want: ['row-date-out-of-head'] },
@@ -429,8 +447,8 @@ if (selftest) {
     // The shipped-bytes cases (S223 2a, re-keyed from MS81's A11 plantings): the clean control is the row the
     // build ships today - label above the stamp, then the date drawn and said - and the planting is the
     // regression the re-derived rule names, made by moving that row's real label below its real date column.
-    { name: 'clean control: every row the shipped artifact paints', rows: artifactRows, css: CSS, want: [] },
-    { name: 'a shipped row label moved below its whole date column', rows: artifactRows.map(moveRowLabelBelow), css: CSS, want: ['row-label-after-stamp'] },
+    { name: 'clean control: every row the shipped artifact paints', rows: artifactRows, css: SHIPPED_CSS, want: [] },
+    { name: 'a shipped row label moved below its whole date column', rows: artifactRows.map(moveRowLabelBelow), css: SHIPPED_CSS, want: ['row-label-after-stamp'] },
   ];
 
   let bad = 0;

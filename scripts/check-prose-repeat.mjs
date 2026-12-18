@@ -197,12 +197,14 @@ function plantPages(name, target, fn) {
  *  `<dl>` with hanging-label grids inside it — the card is read whole, to its own `</dl>`, because a
  *  non-greedy read to the first `</div>` would stop inside the first label row. Round 18 §4b (S227/4a)
  *  ended the padded card and the dl stands on the section's own ground, so the class the regex anchors on
- *  is the one the page ships NOW (`mt-4 max-w-measure space-y-3`, the reading-band cap) — a fixture of the
- *  old card's class would keep the selftest honest about a page that no longer ships (D265). */
+ *  is the one the page ships NOW — re-derived 2026-12-18 (Ruling 9, operator letter 2026-12-18): the
+ *  reading-band cap left the class list for the shell's [data-role="how-it-works"] dl rule, and the page
+ *  ships `mt-4 space-y-3` now; a fixture of the old card's class would keep the selftest honest about a
+ *  page that no longer ships (D265). */
 const howItWorksCard = (() => {
   const home = pageFile('/', DIST);
   if (!home) throw new Error('the built home page is not on disk (D265)');
-  const m = /<dl class="mt-4 max-w-measure space-y-3[^"]*"[^>]*>([\s\S]*?)<\/dl>/.exec(readFileSync(home, 'utf8'));
+  const m = /<dl class="mt-4 space-y-3[^"]*"[^>]*>([\s\S]*?)<\/dl>/.exec(readFileSync(home, 'utf8'));
   if (!m) throw new Error('the how-it-works paragraph is not in the built / (D265)');
   return m[0];
 })();
@@ -214,9 +216,11 @@ const CASES = [
   // 1. MS76's actual defect: the whole policy card painted on /dates as well as /.
   // Round 20 item 12 removed PS-2 (the venue strip) from /dates, so the planting anchors on the lede's own
   // close - the one deterministic point between the rows and the page's closing furniture - instead of the
-  // `</p><div data-slot="PS-2">` seam the card used to be injected into.
+  // `</p><div data-slot="PS-2">` seam the card used to be injected into. The class anchor re-derived
+  // 2026-12-18 (Ruling 9): the lede's cap class left the markup for the shell's rule; D265 says the
+  // anchor is the class the page ships NOW (the string reads 1 on the built /dates @2026-12-18).
   ['the-how-it-works-card-back-on-dates', '/dates', (raw) => {
-    const lede = /<p class="mt-6 max-w-measure text-body text-ink-2 font-body">[\s\S]*?<\/p>/.exec(raw);
+    const lede = /<p class="mt-6 text-body text-ink-2 font-body">[\s\S]*?<\/p>/.exec(raw);
     if (!lede) throw new Error('the /dates lede slot is not in the built page (D265)');
     const at = lede.index + lede[0].length;
     const injected = '<h2 class="text-subhead font-semibold text-ink">How it works</h2>' + howItWorksCard;
