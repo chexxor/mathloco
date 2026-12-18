@@ -46,11 +46,11 @@
         ],
         "intent": "I56",
         "needles": [
-          "<weekday>, <month> <n> at",
-          "<n>:<n> pm - <n>:<n> pm",
-          "<month> <n> <weekday>"
+          "<weekday>, <month> <n>",
+          "<month> <n> <weekday>",
+          "<n>:<n> pm – <n>:<n> pm"
         ],
-        "ruling": "D541",
+        "ruling": "D541; round 21 §1 (letter 2026-12-17)",
         "why": "the hero card and every /dates row are the same EventCard (D515), so the when-line cannot be edited on one surface alone; the fact is stated once and owned by the page whose purpose is picking a date."
       },
       {
@@ -76,7 +76,7 @@
           "<month> <n>, <n>"
         ],
         "ruling": "D541",
-        "why": "a past row's only printed fact before MS64 was its date; the row that says /past lists every finished date owns that line."
+        "why": "a past row's only printed fact before MS64 was its date; the row that says /past lists every finished date owns that line. Round 21 §1 does not govern /past: the past-row date line keeps the 'Dec 9, 2026' shape, so this claim keeps the needle that matches it (the round-21 re-derivation belonged to I56's /,/dates claim alone)."
       }
     ],
     "exemptions": [],
@@ -101,16 +101,13 @@
           "description"
         ],
         "routes": [
-          "/",
           "/404",
-          "/chat",
-          "/dates",
-          "/join",
           "/past",
           "/conduct"
         ],
         "ruling": "D564, D673",
-        "why": "The club's tagline sentence 1a, ruled 2026-12-16 (D673) - it REPLACES the descriptor this row carried ('a Minneapolis math club'), because 1a already subsumes 'a Minneapolis math club' and a join would print the descriptor twice. The row this claim always said the phrase would go in (the why below, answered). A1's shape is unchanged (S169, D564; wired S174, D569): the phrase lives in <title>, og:description and name=description on every route the claim names - /conduct added to that set by D673 - and is painted on no page. The hero's locator lane keeps the short form 'Minneapolis math club' (D673); the lane is not a slot this claim names. Original why, kept as provenance: 'The descriptor the artifact already carries in every route's metadata... A1 chose metadata over a painted line because a painted line costs 65-73 px of page height and reaches a reader who is already on the page @measured 2026-12-03 by `node design/ms45-variations.mjs`. When the club writes its own tagline, THIS is the row the phrase goes in, and the same rule holds: in the slots, painted nowhere.'"
+        "why": "The club's tagline sentence 1a, ruled 2026-12-16 (D673) - it REPLACES the descriptor this row carried ('a Minneapolis math club'), because 1a already subsumes 'a Minneapolis math club' and a join would print the descriptor twice. The row this claim always said the phrase would go in (the why below, answered). A1's shape is unchanged (S169, D564; wired S174, D569): the phrase lives in <title>, og:description and name=description on every route the claim names - /conduct added to that set by D673 - and is painted on no page. The hero's locator lane keeps the short form 'Minneapolis math club' (D673); the lane is not a slot this claim names. Original why, kept as provenance: 'The descriptor the artifact already carries in every route's metadata... A1 chose metadata over a painted line because a painted line costs 65-73 px of page height and reaches a reader who is already on the page @measured 2026-12-03 by `node design/ms45-variations.mjs`. When the club writes its own tagline, THIS is the row the phrase goes in, and the same rule holds: in the slots, painted nowhere.'",
+        "note": "Round 21 §1 (letter 2026-12-17) moves the titles and meta descriptions of /, /dates, /join and /chat to page-specific strings, so those routes leave the claim; the phrase survives only on the three routes §1 does not govern. Verified before narrowing @measured 2026-12-18 by a metadata census of dist/client/404.html + .design/rendered/conduct.html + dist/client/past/index.html: all three carry the phrase in the slots (the /404 title exemption D569 stands). The new §1 metas are page-specific, not the A1 one-liner — they carry no intent row and no metadataOnly claim (claiming them risks R8 painted-phrase collisions); listed for operator ratification in the session report."
       }
     ],
     "exemptions": [
@@ -138,11 +135,10 @@
       "owner": "/",
       "status": "shipped",
       "needles": [
-        "coffee shop or a brewery in the twin cities",
-        "coffee shops, bakeries and breweries in the twin cities"
+        "meets around a table at a bakery, a coffee shop, or a brewery in the twin cities"
       ],
-      "ruling": "D523",
-      "note": "The venue TYPE, not a venue. A named venue is a different intent (I46). The second needle is the operator's own character line, `src/content.json venues.value`, which MS69 (S156, D550) paints on the surfaces that have no rows to print - the sentence is one idea in the club's own words, not a second claim about where it meets.",
+      "ruling": "D523; round 21 §1 (letter 2026-12-17)",
+      "note": "The venue TYPE, not a venue. A named venue is a different intent (I46). The second needle is the operator's own character line, `src/content.json venues.value`, which MS69 (S156, D550) paints on the surfaces that have no rows to print - the sentence is one idea in the club's own words, not a second claim about where it meets. Round 21 §1 (letter 2026-12-17) replaces the lede: \"Matheapolis meets around a table at a bakery, a coffee shop, or a brewery in the Twin Cities.\" The old needle (venue-type list) dies with the old wording. The alsoOn /dates venue record (MS69) is untouched.",
       "alsoOn": [
         {
           "page": "/dates",
@@ -433,11 +429,12 @@
       "owner": "/dates",
       "status": "shipped",
       "needles": [
-        "dates can change",
-        "check here before you plan around one"
+        "a date can change or be cancelled",
+        "check this page before you plan around one",
+        "rsvp on meetup and you will be told if it moves"
       ],
-      "ruling": "D524",
-      "note": "MS76 (S182, D578): `/dates` gets this from the page lede, not from the 'How it works' card, because `/dates` no longer paints that card. The needle is written in two pieces so it survives both the em-dash fix (F14) and any rewording of the clause in between. Round 10 D4 (S222/D622, 2026-12-09): the Changes row left `/`'s particulars list — the critique names a risk disclosure at equal weight to 'Cost: Free' as hedging that suppresses action — so the `/` alsoOn entry comes off in the same commit that deletes the markup, and `/dates`' lede is the one surface the caveat ships on now. The closing band's data-note (I38) states the build's relationship to the schedule on every route.",
+      "ruling": "D524; round 21 §1 (letter 2026-12-17)",
+      "note": "MS76 (S182, D578): `/dates` gets this from the page lede, not from the 'How it works' card, because `/dates` no longer paints that card. The needle is written in two pieces so it survives both the em-dash fix (F14) and any rewording of the clause in between. Round 10 D4 (S222/D622, 2026-12-09): the Changes row left `/`'s particulars list — the critique names a risk disclosure at equal weight to 'Cost: Free' as hedging that suppresses action — so the `/` alsoOn entry comes off in the same commit that deletes the markup, and `/dates`' lede is the one surface the caveat ships on now. The closing band's data-note (I38) states the build's relationship to the schedule on every route. Round 21 §1 replaces the /dates closing: \"A date can change or be cancelled — check this page before you plan around one. RSVP on Meetup and you will be told if it moves.\"",
       "alsoOn": []
     },
     {
@@ -529,10 +526,10 @@
       "owner": "/dates",
       "status": "shipped",
       "needles": [
-        "each date links to its own page on the club calendar"
+        "rsvp on meetup"
       ],
       "ruling": "D523",
-      "note": "Round 18 (letter 2026-12-12, /dates manifest): the sentence was revised — 'Each one' had no antecedent on the page, and it read as pointing at Meetup or Facebook when the rows link to each date's own calendar page (a Mobilizon event URL @measured 2026-12-13). The idea is unchanged (D523); the needle follows the new wording."
+      "note": "Round 18 (letter 2026-12-12, /dates manifest): the sentence was revised — 'Each one' had no antecedent on the page, and it read as pointing at Meetup or Facebook when the rows link to each date's own calendar page (a Mobilizon event URL @measured 2026-12-13). The idea is unchanged (D523); the needle follows the new wording. Round 21 §1 (letter 2026-12-17) deletes the sentence this row's needle owned: the /dates closing REPLACE (\"A date can change or be cancelled — …\") removes \"Each date links to its own page on the club calendar, where you sign up.\" from Schedule.astro. The idea survives as the row link itself (RSVP on Meetup — a data-slot destination, the sign-up page) and inside I14's closing (\"RSVP on Meetup and you will be told if it moves.\"), so the needle moves with the claim at C2 (D413: an instrument follows the copy) to \"rsvp on meetup\" — the phrase both carriers share, and the door's own name. `scripts/check-claim-link.mjs` holds the same needle and re-derives its backing rule in the same commit: a row's per-date door is the date's own Meetup page (EVENT_PAGES.meetup) when the build holds one, the club calendar's page (sourceEventPage) as the fallback (S179's rule, superseded by §1 for the Meetup door)."
     },
     {
       "id": "I22",
@@ -558,11 +555,10 @@
       "id": "I24",
       "intent": "the tools section is written by the club's bot from recent channel activity",
       "owner": "/chat",
-      "status": "shipped",
-      "needles": [
-        "our bot writes this section from recent channel activity"
-      ],
-      "ruling": "D523"
+      "status": "missing",
+      "needles": [],
+      "ruling": "D523",
+      "note": "Round 21 §1's /chat empty-state REPLACE (\"No summary this week. The summary covers the channel's last seven days, and is written once the week settles.\") drops the bot naming from the pending state — the server-rendered surface this row's needle owned — so the needle leaves the artifact at C2 and the row goes missing (ids are never reused). The bot attribution survives on /chat in wording §1 does not list (the live branch's \"Written by our bot from recent channel activity.\" and the browser-established empty branch's \"This page shows summaries our bot writes from recent channel activity.\"): those are a deck-exhaustiveness gap, listed as a finding in the session report, not changed (§6). The new empty state is owned by I78."
     },
     {
       "id": "I25",
@@ -616,13 +612,18 @@
         "people bring textbooks, problem sets, and half-finished projects",
         "nobody is teaching and nobody is being tested"
       ],
-      "ruling": "D529",
-      "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested'). D673 (MS75): the conduct policy states the same rule as its own §2 sentence ('Nobody is teaching and nobody is being tested.'), so the second needle claims it on /conduct and D673 adds /conduct to this row's alsoOn.",
+      "ruling": "D529; round 21 §1 (letter 2026-12-17)",
+      "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested'). D673 (MS75): the conduct policy states the same rule as its own §2 sentence ('Nobody is teaching and nobody is being tested.'), so the second needle claims it on /conduct and D673 adds /conduct to this row's alsoOn. Round 21 §1 keeps the /join body-2 semicolon form and adds the / period form; both are ruled final by the deck, so the row claims both surfaces.",
       "alsoOn": [
         {
           "page": "/conduct",
           "why": "D673 (MS75): the conduct policy's §2 states the shared-table rule this row owns; the signed sentence 'Nobody is teaching and nobody is being tested.' is the studySessionShape slot's own clause, so the needle and the ownership extend to /conduct.",
           "ruling": "D673"
+        },
+        {
+          "page": "/",
+          "why": "Round 21 §1's / \"Who it is for\" row carries the period form of the same idea (\"People bring textbooks, problem sets, and half-finished projects. Nobody is teaching and nobody is being tested.\"); the deck rules both forms final",
+          "ruling": "round 21 §1 (letter 2026-12-17)"
         }
       ]
     },
@@ -632,20 +633,19 @@
       "owner": "/join",
       "status": "shipped",
       "needles": [
-        "pick a date that works and sign up for that one"
+        "pick a date that works and rsvp for that one"
       ],
-      "ruling": "D523"
+      "ruling": "D523; round 21 §1 (letter 2026-12-17)",
+      "note": "Round 21 §1: card 1 body becomes \"Pick a date that works and RSVP for that one.\" — sign up becomes RSVP."
     },
     {
       "id": "I31",
       "intent": "the dates page lists each date and whatever the club has posted for it",
       "owner": "/join",
-      "status": "shipped",
-      "needles": [
-        "the dates page lists each date and whatever the club has posted for it"
-      ],
+      "status": "missing",
+      "needles": [],
       "ruling": "D530",
-      "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule). Round 18 (letter 2026-12-12, /join manifest) deleted the sentence as one of the three 'see the dates' affordances and a description of a page that links neither; the deletion collides with S033's visibility rule (the clause is the row's only visible platform name) and is NOT shipped this round — the clause stays verbatim pending the operator's ruling, and this row stays `shipped` with it (S141: the record and the sentence move together). Round 19 §4 (letter 2026-12-14) ruled: option (c), author the replacement — the clause states I21's calendar fact in its own words (the verbatim needle would trip check:claim-link's within-page claim-without-rows on a page that paints no rows) and still names Meetup for S033; the opening, this row's needle, ships verbatim, so the row and its evidence do not move."
+      "note": "D530: /join describes /dates because the reader is choosing a route. The claim belongs on /join as a pointer; /dates does not describe itself (I06's rule). Round 18 (letter 2026-12-12, /join manifest) deleted the sentence as one of the three 'see the dates' affordances and a description of a page that links neither; the deletion collides with S033's visibility rule (the clause is the row's only visible platform name) and is NOT shipped this round — the clause stays verbatim pending the operator's ruling, and this row stays `shipped` with it (S141: the record and the sentence move together). Round 19 §4 (letter 2026-12-14) ruled: option (c), author the replacement — the clause states I21's calendar fact in its own words (the verbatim needle would trip check:claim-link's within-page claim-without-rows on a page that paints no rows) and still names Meetup for S033; the opening, this row's needle, ships verbatim, so the row and its evidence do not move. Round 21 §1 (letter 2026-12-17) DELETEs card 1's footnote — \"The dates page lists each date…\" is a banned string. The idea dies with the row: /dates no longer needs describing from /join, and the dates-page pointer survives as the card button (\"See the dates\", KEEP). Ids are never reused; status missing, not deleted (I23/I63/I64 pattern)."
     },
     {
       "id": "I32",
@@ -670,14 +670,11 @@
       "owner": "/join",
       "status": "shipped",
       "needles": [
-        "meetup is where the club announces dates and keeps its rsvp list",
-        "where the club announces dates, and keeps the rsvp list",
-        "the club's own public facebook group",
-        "meetup is where the club announces its dates and keeps the rsvp list",
-        "facebook is the club's own public facebook group"
+        "meetup carries the dates and the rsvp list",
+        "facebook is the public group"
       ],
-      "ruling": "D531",
-      "note": "D531: the platform roles are stated twice on the same page - once as prose, once as the gloss under each link. The glosses stay (they are the link's accessible context, which check:cta-context requires); the prose sentence goes. MS73 (S163, D558) carries the same two roles onto `/dates` in the empty state, as two punctuated sentences under 'Where the club posts its dates', which is what the operator's letter of 2026-12-03 asked for ('introduce the event platforms we use and briefly introduce each of them')."
+      "ruling": "D531; round 21 §1 (letter 2026-12-17)",
+      "note": "D531: the platform roles are stated twice on the same page - once as prose, once as the gloss under each link. The glosses stay (they are the link's accessible context, which check:cta-context requires); the prose sentence goes. MS73 (S163, D558) carries the same two roles onto `/dates` in the empty state, as two punctuated sentences under 'Where the club posts its dates', which is what the operator's letter of 2026-12-03 asked for ('introduce the event platforms we use and briefly introduce each of them'). Round 21 §1: card 3 body becomes \"Meetup carries the dates and the RSVP list. Facebook is the public group.\" Both micro-labels (\"Where the club announces dates, and keeps the RSVP list.\" / \"The club's own public Facebook group.\") are DELETEd by §1, so their needles leave the row with them."
     },
     {
       "id": "I34",
@@ -692,10 +689,15 @@
       "id": "I35",
       "intent": "you can ask something before you turn up",
       "owner": "/join",
-      "status": "missing",
-      "needles": [],
-      "ruling": "operator letter 2026-12-16 (\"remove this: 'Want to ask something before you turn up?…'\")",
-      "note": "Operator letter 2026-12-16, the /join dedup ask: the paragraph was the page's second Discord link (the chat door's control is the first), so it left with the ask. The sentence is quoted here so a letter can ask it back verbatim: \"Want to ask something before you turn up? Somebody from the club reads the channel, and the place to ask is the club's Discord server — the invite joins you to it.\" The D432 broken-door fix (the anchor landed on the invite because the mailto is declined, D403) travels with the paragraph. Status missing, not deleted: ids are never reused (I23/I63/I64 set the pattern). The trigger to re-price it is the next round that touches /join's \"Three ways in\" cluster or an operator letter."
+      "status": "shipped",
+      "needles": [
+        "want to ask something before you turn up?",
+        "somebody from the club reads the channel",
+        "the place to ask is the club's discord server",
+        "the invite joins you to it"
+      ],
+      "ruling": "round 21 §1 (letter 2026-12-17)",
+      "note": "Operator letter 2026-12-16, the /join dedup ask: the paragraph was the page's second Discord link (the chat door's control is the first), so it left with the ask. The sentence is quoted here so a letter can ask it back verbatim: \"Want to ask something before you turn up? Somebody from the club reads the channel, and the place to ask is the club's Discord server — the invite joins you to it.\" The D432 broken-door fix (the anchor landed on the invite because the mailto is declined, D403) travels with the paragraph. Status missing, not deleted: ids are never reused (I23/I63/I64 set the pattern). The trigger to re-price it is the next round that touches /join's \"Three ways in\" cluster or an operator letter. ROUND 21 §1 (letter 2026-12-17) restores the paragraph: the /join table's Closing row is a KEEP row carrying the very sentence this note quotes, so the wait the note named (\"a letter can ask it back verbatim\") has been answered. The superseded ruling (operator letter 2026-12-16 removal) stays as history above. The D432 broken-door fix travels with the paragraph."
     },
     {
       "id": "I36",
@@ -714,11 +716,10 @@
       "owner": "/dates",
       "status": "shipped",
       "needles": [
-        "<weekday>, <month> <n> at",
-        "<n>:<n> pm - <n>:<n> pm",
+        "<weekday>, <month> <n>",
         "<month> <n> <weekday>"
       ],
-      "ruling": "D541",
+      "ruling": "D541; round 21 §1 (letter 2026-12-17)",
       "alsoOn": [
         {
           "page": "/",
@@ -726,7 +727,7 @@
           "ruling": "D541"
         }
       ],
-      "note": "Before MS65 the index had no row for the WHEN line at all: the leaf's 'Dec 5 Sat' and the hour span '12:00 pm - 1:00 pm Central' are label-shaped, so design/copy-reading.mjs's sentence filter never saw them @measured 2026-12-02 by `node design/copy-label-coverage.mjs`. The needles are shapes, not values: norm() folds months, weekday names and numbers, so this row does not go stale when the feed moves the date (D541)."
+      "note": "Before MS65 the index had no row for the WHEN line at all: the leaf's 'Dec 5 Sat' and the hour span '12:00 pm - 1:00 pm Central' are label-shaped, so design/copy-reading.mjs's sentence filter never saw them @measured 2026-12-02 by `node design/copy-label-coverage.mjs`. The needles are shapes, not values: norm() folds months, weekday names and numbers, so this row does not go stale when the feed moves the date (D541). Round 21 §1 moves the time format to \"noon – 1:00 pm Central\" (en dash, noon not 12:00 pm) and the separator to \"·\" — the shape needles re-derive to the new form (norm() folds months/weekdays/numbers, so \"<weekday>, <month> <n>\" survives the next harvest whatever hour the card prints; the old \"<weekday>, <month> <n> at\" needle died with the old separator). The D169/D172 \"time not set\" states survive: zoneWord rides only when there is an hour. CORRECTED 2026-12-18 (the gate as corrector, open note A): the en-dash time-shape needle \"<n>:<n> pm – <n>:<n> pm\" matched /past's body prose (\"It met at Kowalski's Market, 6:00 pm – 8:00 pm Central.\" — copy owned by I49/I50), so it left the ROW. The row's needles never matched body prose anyway (the checked-in record showed I56 on: [] at 416be0f); the time fact is owned by the labelFloor date claim, which is route-scoped to /,/dates and keeps the full shape set. The two date-shape needles stay (they match the card line's date half on both floored routes)."
     },
     {
       "id": "I57",
@@ -761,11 +762,10 @@
       "owner": "site-band",
       "status": "shipped",
       "needles": [
-        "this page was rebuilt on",
-        "every date on it was copied from the club's schedule when the build ran"
+        "dates on this page were copied from the club's schedule"
       ],
-      "ruling": "D527",
-      "note": "D527: the provenance line is the band's, not each page's. I20 duplicates it on /dates. MS81 (S212, D607) splits the two needles by what each one is a claim about, and changes no wording: 'this page was rebuilt on' is a fact about the artifact, so it stands on every route; 'every date on it was copied from the club's schedule when the build ran' is a claim about the dates on the page, so the band paints it only where the build paints a data-date handle. The detector is scripts/check-freshness.mjs (date-claim-without-dates, date-claim-missing-where-dated), which reads the clause and the handles off the built bytes, so a page cannot claim dates it does not print and cannot go silent where it prints them."
+      "ruling": "D527; round 21 §1 (letter 2026-12-17)",
+      "note": "D527: the provenance line is the band's, not each page's. I20 duplicates it on /dates. MS81 (S212, D607) splits the two needles by what each one is a claim about, and changes no wording: 'this page was rebuilt on' is a fact about the artifact, so it stands on every route; 'every date on it was copied from the club's schedule when the build ran' is a claim about the dates on the page, so the band paints it only where the build paints a data-date handle. The detector is scripts/check-freshness.mjs (date-claim-without-dates, date-claim-missing-where-dated), which reads the clause and the handles off the built bytes, so a page cannot claim dates it does not print and cannot go silent where it prints them. Round 21 §1 replaces the freshness slot: \"Dates on this page were copied from the club's schedule on {build date}.\" The \"this page was rebuilt on\" sentence leaves the footer (§1 lists no such slot). Carried UNCHANGED per S212/D607: the clause paints only where the page paints a date (datesPainted prop). FOLLOW-ON: check:freshness's DATE_CLAUSE constant re-derives to the new clause in a hygiene commit after C2 (gate re-derivation class, S211/S212 precedent) — one-commit intermediate red on check:freshness is expected and documented in the session report."
     },
     {
       "id": "I39",
@@ -774,10 +774,12 @@
       "status": "shipped",
       "needles": [
         "ask anyone at the table",
-        "the host is usually the one with a math book"
+        "the host is usually the one with a math book",
+        "or alex berg, the club's named contact",
+        "in the club's chat"
       ],
-      "ruling": "D523",
-      "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558). Round 9 §9 A1 (**S218**/**D616**, 2026-12-09): the critique names \"'ask the host' with no name\" as live, and this row's own trigger (\"the name stays unshipped until the operator writes it, D558\") fired — the operator's letter of 2026-12-03 wrote the name into the `leadership` slot, signed the same day. The closing block now paints one further line, \"Or <name>, the club's named contact, on the club's chat.\", composed in `Footer.astro` from the `leadership` slot so one home holds one name (D415); the needle is the stable phrase, not the name, so a corrected name does not orphan the row. The line claims the slot's own fact — the person a visitor can ask — and does not claim the person hosts the meeting. MS86 (D679, 2026-12-17): the closing block's 'Or <name>, the club's named contact, on the club's chat.' line is RETIRED — the named contact is stated once, near the meeting card on `/` (I73), in the same commit — so the needle 'the club's named contact' left with it and this row keeps the two needles the band still paints. A future round that returns a named-contact line to the band re-adds the needle here, not in I73 (one home per rule)."
+      "ruling": "D523; round 21 §1 (letter 2026-12-17)",
+      "note": "The operator's letter of 2026-12-06 changed the identifying detail (**S194**, **D589**): the club reads mathematics, so the thing a stranger can see on the table is a book, not a laptop. MS76 (F11, S187, D582) reworded the sentence on 2026-12-05: the band may not instruct the reader to ask for a role nobody names, so the ask is now the table rather than the host. check:claim-link's band-ask-names-no-one rule holds that. The name stays unshipped until the operator writes it (D558). Round 9 §9 A1 (**S218**/**D616**, 2026-12-09): the critique names \"'ask the host' with no name\" as live, and this row's own trigger (\"the name stays unshipped until the operator writes it, D558\") fired — the operator's letter of 2026-12-03 wrote the name into the `leadership` slot, signed the same day. The closing block now paints one further line, \"Or <name>, the club's named contact, on the club's chat.\", composed in `Footer.astro` from the `leadership` slot so one home holds one name (D415); the needle is the stable phrase, not the name, so a corrected name does not orphan the row. The line claims the slot's own fact — the person a visitor can ask — and does not claim the person hosts the meeting. MS86 (D679, 2026-12-17): the closing block's 'Or <name>, the club's named contact, on the club's chat.' line is RETIRED — the named contact is stated once, near the meeting card on `/` (I73), in the same commit — so the needle 'the club's named contact' left with it and this row keeps the two needles the band still paints. A future round that returns a named-contact line to the band re-adds the needle here, not in I73 (one home per rule). Round 21 §1 (letter 2026-12-17) writes the named contact: the footer contact slot becomes \"Ask anyone at the table — the host is usually the one with a math book. Or Alex Berg, the club's named contact, in the club's chat.\" This fires D558's trigger — the note above says \"Naming a person here is the operator's letter … and stays unshipped until they write it\"; §1 writes it. The slot value moves in src/content.json (hostLine) in the same commit."
     },
     {
       "id": "I40",
@@ -785,9 +787,10 @@
       "owner": "site-band",
       "status": "shipped",
       "needles": [
-        "the club's first year was"
+        "meeting since 2019"
       ],
-      "ruling": "D523"
+      "ruling": "D523; round 21 §1 (letter 2026-12-17)",
+      "note": "Round 21 §1: \"Meeting since 2019.\" replaces \"The club's first year was 2019.\" Near-duplicate class: on `/` the proof line (I71) also contains \"meeting since 2019\"; §1 binds both strings, so both rows claim both surfaces and the duplication is the deck's, listed for the operator in the session report."
     },
     {
       "id": "I41",
@@ -896,7 +899,14 @@
         "4 threads"
       ],
       "ruling": "D522",
-      "note": "Count labels, derived by src/lib/thread-groups.mjs from the ratified record. Round-14 §4a (2026-12-11): the count is now the link - '13 threads →' opens that group's full list on the same route (#thread-group-list-{slug}, expanded only when it is the hash target; the other 27 rows stay in the artifact, hidden until then). The words are unchanged, the arrow is aria-hidden as on the home page's 'the rest of the list →', and no new sentence ships."
+      "note": "Count labels, derived by src/lib/thread-groups.mjs from the ratified record. Round-14 §4a (2026-12-11): the count is now the link - '13 threads →' opens that group's full list on the same route (#thread-group-list-{slug}, expanded only when it is the hash target; the other 27 rows stay in the artifact, hidden until then). The words are unchanged, the arrow is aria-hidden as on the home page's 'the rest of the list →', and no new sentence ships. Round 21 §1 (letter 2026-12-17) adds the home-surface carrier below.",
+      "alsoOn": [
+        {
+          "page": "/",
+          "why": "Round 21 §1 (letter 2026-12-17) ADD line: the hero's working-on sentence states the chat's bucket counts on / ('What the club is working on — 31 threads in the chat: 13 problems, 14 ideas, 4 tools.'), so the topic-list idea reaches the home surface. The index found it there by fragment: '13 threads' normalises to '<n> threads' and the sentence's '31 threads' matches it - the count figure rides src/lib/thread-groups.mjs's record and moves with the harvest (D540), so the row's needle stays the fragments' family, not one count. section-scope.json registers the sentence's lead as a hero row in the same commit.",
+          "ruling": "round 21 §1 (letter 2026-12-17)"
+        }
+      ]
     },
     {
       "id": "I48",
@@ -987,7 +997,7 @@
           "state": "the calendar window holds no rows"
         }
       ],
-      "note": "Before 2026-12-03 the band's host line (I39) was the only human contact anywhere in the artifact, and it describes a person at a table rather than a way to reach one. The operator's letter of 2026-12-03 named the name and the route: 'recommend they contact the group leadership via a chat platform or social platform, and provide a name and links to get them started. Ask them to contact Alex Berg on those platforms.' The name is a Slot in src/content.json (`leadership`), not markup, so a change is a one-line edit (D415).",
+      "note": "Before 2026-12-03 the band's host line (I39) was the only human contact anywhere in the artifact, and it describes a person at a table rather than a way to reach one. The operator's letter of 2026-12-03 named the name and the route: 'recommend they contact the group leadership via a chat platform or social platform, and provide a name and links to get them started. Ask them to contact Alex Berg on those platforms.' The name is a Slot in src/content.json (`leadership`), not markup, so a change is a one-line edit (D415). Round 21 verification (open note C, @measured 2026-12-18): the needle \"alex berg sets the club's dates and reads its chat\" matches 0 lines in the built artifact — a dead needle, D282 class. The closest painted text is /conduct's \"A concern reaches Alex Berg, who sets the club's dates and reads the chat.\" (different wording, different page — /conduct is outside this row's route set). Round 21 §1 moves the named contact to the footer contact slot (I39), which paints on every route. Left untouched in C2; flagged for the next copy round to re-home or retire.",
       "signoff": {
         "by": "operator",
         "on": "2026-12-03"
@@ -999,7 +1009,7 @@
       "owner": "/dates",
       "status": "shipped",
       "needles": [
-        "<age>, <weekday>, <month> <n> at",
+        "<age>, <weekday>, <month> <n>",
         "<age>, <n>:<n> pm – <n>:<n> pm"
       ],
       "fragments": [
@@ -1013,8 +1023,8 @@
           "state": "only on the meeting's own day; on every other day the hero reads 'Next meeting'"
         }
       ],
-      "ruling": "D588",
-      "note": "MS77 (S193, D588): the word in front of the hour and the hero card's title are one decision, not two decorations - a card that prints '12:00 pm - 1:00 pm' under the heading 'Next meeting' four hours after the meeting ended states a fact the artifact contradicts. The needles are SHAPES, like I56's: norm() folds 'today' to <age> (design/copy-reading.mjs), so the row survives the harvest that moves the date. They match nothing in an artifact rendered on a non-meeting day, which is the state this file was regenerated in, so the evidence is a pinned render: `node scripts/render-snapshot.mjs --at 2026-12-05T17:00:00Z` prints 'Today, Saturday, Dec 5 at' / 'Today, 12:00 pm – 1:00 pm Central' and titles the hero 'Today's meeting', while `--at 2026-12-05T19:00:00Z` prints 'Earlier today, ...' on the Dec 5 row and 'Next meeting' on the Dec 9 hero @measured 2026-12-06 (Linux native, Node 24.22.1) by that command; `scripts/check-dated-surfaces.mjs`'s relative-word rules are the live detector, keyed on the render clock the snapshot records."
+      "ruling": "D588; round 21 §1 (letter 2026-12-17)",
+      "note": "MS77 (S193, D588): the word in front of the hour and the hero card's title are one decision, not two decorations - a card that prints '12:00 pm - 1:00 pm' under the heading 'Next meeting' four hours after the meeting ended states a fact the artifact contradicts. The needles are SHAPES, like I56's: norm() folds 'today' to <age> (design/copy-reading.mjs), so the row survives the harvest that moves the date. They match nothing in an artifact rendered on a non-meeting day, which is the state this file was regenerated in, so the evidence is a pinned render: `node scripts/render-snapshot.mjs --at 2026-12-05T17:00:00Z` prints 'Today, Saturday, Dec 5 at' / 'Today, 12:00 pm – 1:00 pm Central' and titles the hero 'Today's meeting', while `--at 2026-12-05T19:00:00Z` prints 'Earlier today, ...' on the Dec 5 row and 'Next meeting' on the Dec 9 hero @measured 2026-12-06 (Linux native, Node 24.22.1) by that command; `scripts/check-dated-surfaces.mjs`'s relative-word rules are the live detector, keyed on the render clock the snapshot records. Round 21 §1 moves the separator (\"·\", not \"at\") and the time format; the shape needles re-derive. The fragment \"today's meeting\" is verifiable only on a meeting day — 0 matches @measured 2026-12-18 (meeting 2026-12-19) is expected, not a dead needle."
     },
     {
       "id": "I61",
@@ -1049,15 +1059,14 @@
     },
     {
       "id": "I65",
-      "intent": "the dates page opens with the claim of how many dates the year still holds, and the cadence as its lede",
+      "intent": "the dates page opens with how many dates are on the calendar",
       "owner": "/dates",
       "status": "shipped",
       "needles": [
-        "left this year",
-        "Nothing is scheduled"
+        "dates on the calendar"
       ],
-      "ruling": "D614",
-      "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is the cadence the masthead carries (I07 owns the cadence idea; this row owns the masthead). CORRECTED in the same commit that makes it stale (round 10 D5, S222/D622): the lede is the ratified rhythmClaim string from src/content.json, not rhythmSentence's generated sentence — the generated sentence's emptiness is still the trigger, so the lede stands only while the rows show the gap. COMPOSED in round-11 §1.3 (critique 2026-12-10, operator-routed): the headline is no longer a substituted numeral - 0-9 are spelled out at the head of the headline (\"One date left this year.\", \"Two dates left this year, and what happens at each.\"), \"each\" pluralises only when n > 1, ten and above stay numerals, and the zero-scheduled state carries the critique's sentence verbatim (\"Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.\"). The old n=0 frame phrase survives for the state where dates exist but none falls in the current year."
+      "ruling": "D614; round 21 §1 (letter 2026-12-17)",
+      "note": "Round 9 §1 (the operator's composition brief 2026-12-09, D614): the H1 slot carries a claim, not the page's category word — the nav's word 'Dates' moves up into the kicker, and the headline counts the dates left this year from the same upcoming() call the rows read. The count is derived, never typed (a typed 'Two' is stale with the next harvest, the class rhythmSentence/D383 refuses). The n=0 fallback phrase 'The next dates, and what happens at each' is a delegate frame for the state the brief did not name; the operator may strike it by ruling. The lede under the headline is the cadence the masthead carries (I07 owns the cadence idea; this row owns the masthead). CORRECTED in the same commit that makes it stale (round 10 D5, S222/D622): the lede is the ratified rhythmClaim string from src/content.json, not rhythmSentence's generated sentence — the generated sentence's emptiness is still the trigger, so the lede stands only while the rows show the gap. COMPOSED in round-11 §1.3 (critique 2026-12-10, operator-routed): the headline is no longer a substituted numeral - 0-9 are spelled out at the head of the headline (\"One date left this year.\", \"Two dates left this year, and what happens at each.\"), \"each\" pluralises only when n > 1, ten and above stay numerals, and the zero-scheduled state carries the critique's sentence verbatim (\"Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.\"). The old n=0 frame phrase survives for the state where dates exist but none falls in the current year. Round 21 §1 replaces the H1 with count forms: \"One date on the calendar.\" / \"Two dates on the calendar.\" / \"{N} dates on the calendar.\" The old needle \"left this year\" is a banned string and dies; \"Nothing is scheduled\" (the old zero-state H1, Schedule.astro:370) does not paint while the feed holds a date and leaves with C3's zero state — the count-0 H1 \"No date is set yet.\" stays owned by I66."
     },
     {
       "id": "I66",
@@ -1090,24 +1099,24 @@
       "id": "I67",
       "intent": "when the rows the page prints do not back a weekday the cadence claim names, the page says so in the claim's own voice and points at where the next date lands",
       "owner": "/dates",
-      "status": "shipped",
-      "needles": [
-        "between dates right now"
-      ],
+      "status": "missing",
+      "needles": [],
       "ruling": "round-11 critique §4 W8 (2026-12-10, operator-routed)",
-      "note": "Round-11 critique §4 (2026-12-10): the rhythm sentence names weekdays; the rendered /dates rows must contain at least one of each named weekday within the next 28 days, OR the page must carry a stated pause. Today the claim names Wednesdays and the list has none (the last study session was 2026-12-09), so the pause paints: Schedule.astro composes it from the formats the missing weekdays actually carry (rhythm.mjs's pauseSentence, over the same rhythmParts the claim's trigger reads) and rides it in the claim's own paragraph, in a span scripts/check-cadence-claim.mjs reads by handle. The sentence is conditional by construction - when a harvest carries the weekday back, the pause leaves the page on its own and the gate stays green - so like I66 it may carry empty evidence on a day its state does not hold. The zero state carries no pause: there the headline already says 'the next date is posted here, and on Meetup', and the pause beside it is the fact twice on one page."
+      "note": "Round-11 critique §4 (2026-12-10): the rhythm sentence names weekdays; the rendered /dates rows must contain at least one of each named weekday within the next 28 days, OR the page must carry a stated pause. Today the claim names Wednesdays and the list has none (the last study session was 2026-12-09), so the pause paints: Schedule.astro composes it from the formats the missing weekdays actually carry (rhythm.mjs's pauseSentence, over the same rhythmParts the claim's trigger reads) and rides it in the claim's own paragraph, in a span scripts/check-cadence-claim.mjs reads by handle. The sentence is conditional by construction - when a harvest carries the weekday back, the pause leaves the page on its own and the gate stays green - so like I66 it may carry empty evidence on a day its state does not hold. The zero state carries no pause: there the headline already says 'the next date is posted here, and on Meetup', and the pause beside it is the fact twice on one page. Round 21 §1 (letter 2026-12-17) deletes the lede's gap-state claim: \"between dates right now\" is false while the feed has one date and is a banned string. The caller (Schedule.astro's pauseSentence use) AND the generator (rhythm.mjs pauseSentence) are deleted in the same commit — a function that exists only to generate a banned string is a banned string with a build step. Ids are never reused."
     },
     {
       "id": "I68",
       "intent": "the date is also announced on the club's platform pages, which are where the rsvp lives, not the rsvp itself",
       "owner": "/",
       "status": "shipped",
-      "needles": [],
+      "needles": [
+        "the date is also announced on meetup and facebook"
+      ],
       "fragments": [
         "the date is also announced on"
       ],
-      "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed); verb moved round-12 §1 (2026-12-10, operator-routed)",
-      "note": "Round-11 critique §5 D4 (2026-12-10): 'RSVP on: Meetup group · Facebook group' pointed at group-join pages, not the Dec 19 event; the critique chooses the calendar event as THE rsvp and demotes the platform links to a plain sentence. The sentence rides inside the card's one data-exit-line element on / (the hero's EventCard, whenever the ask points at the date's own page) and on /dates (the row's EventRow, whenever the resolver produced a calendar exit); when there is no own page the resolver's group doors stay the ways in exactly as S217 requires and the sentence does not paint. The anchors keep every byte check:rsvp-page judges them on. The sentence is the row's own sentence: the hero and the rows print the same date and its ways in, and the two surfaces may not word them apart (D273's shared-words rule with the repeat as the point). Carried as a FRAGMENT, not a needle (the I46/I44/I63 precedent): the sentence carries inline <a> elements, which design/copy-reading.mjs splits - the out-of-anchor unit 'The date is also posted on' is five words but no sentence shape, so a needle matches no sentence anywhere and the fragment is what matches the page's normalised text on both pages this row names. Round-12 §1 (critique 2026-12-10, operator-routed): the verb moved from 'posted' to 'announced' because the 'RSVP on:' label that carried the ask word was deleted from the exit lines (I63) - S195/D590 rules the ask word lives in the line, not the label, so with the label gone the sentence must carry it, and 'announced' is already in CALL_TO_ACTION['meetup-group'].asks and in the registry's own 'where' ('the club's standing group on Meetup, where its dates are announced'); the tail 'follow the club's dates' stays the ask word for facebook-group. check:cta-context's block-names-no-ask is the gate that names this.",
+      "ruling": "round-11 critique §5 D4 (2026-12-10, operator-routed); verb moved round-12 §1 (2026-12-10, operator-routed); round 21 §1 (letter 2026-12-17)",
+      "note": "Round-11 critique §5 D4 (2026-12-10): 'RSVP on: Meetup group · Facebook group' pointed at group-join pages, not the Dec 19 event; the critique chooses the calendar event as THE rsvp and demotes the platform links to a plain sentence. The sentence rides inside the card's one data-exit-line element on / (the hero's EventCard, whenever the ask points at the date's own page) and on /dates (the row's EventRow, whenever the resolver produced a calendar exit); when there is no own page the resolver's group doors stay the ways in exactly as S217 requires and the sentence does not paint. The anchors keep every byte check:rsvp-page judges them on. The sentence is the row's own sentence: the hero and the rows print the same date and its ways in, and the two surfaces may not word them apart (D273's shared-words rule with the repeat as the point). Carried as a FRAGMENT, not a needle (the I46/I44/I63 precedent): the sentence carries inline <a> elements, which design/copy-reading.mjs splits - the out-of-anchor unit 'The date is also posted on' is five words but no sentence shape, so a needle matches no sentence anywhere and the fragment is what matches the page's normalised text on both pages this row names. Round-12 §1 (critique 2026-12-10, operator-routed): the verb moved from 'posted' to 'announced' because the 'RSVP on:' label that carried the ask word was deleted from the exit lines (I63) - S195/D590 rules the ask word lives in the line, not the label, so with the label gone the sentence must carry it, and 'announced' is already in CALL_TO_ACTION['meetup-group'].asks and in the registry's own 'where' ('the club's standing group on Meetup, where its dates are announced'); the tail 'follow the club's dates' stays the ask word for facebook-group. check:cta-context's block-names-no-ask is the gate that names this. Round 21 §1: \"The date is also announced on Meetup and Facebook.\" on `/`, `/dates` rows and the hero — the banned tail \"where you can follow the club's dates\" dies with the old wording (EventCard, EventRow, HeroSection). The alsoOn /dates entry stands: §1 carries the same line on both surfaces.",
       "alsoOn": [
         {
           "page": "/dates",
@@ -1121,12 +1130,13 @@
       "intent": "the drawing under the topic list carries the subject it depicts - a computation you can retrace - and not the technique it was drawn with",
       "owner": "/chat",
       "status": "shipped",
-      "needles": [],
-      "fragments": [
+      "needles": [
+        "steps you can undo",
         "a wire you can walk back"
       ],
-      "ruling": "D670 (round-20 work-order item 13, operator goal mxo0csdd, 2026-12-15)",
-      "note": "Round-20 work-order item 13 (critique 2026-12-15, operator-routed): the figcaption under the thread list described the drawing's TECHNIQUE ('ink hairlines, no fills, not a scan of a book') and said nothing about what it depicts. The caption now carries the subject - the thread 'Steps you can undo' - with a short provenance tail ('The site's own drawing') because D312 puts provenance in the caption (D670, which supersedes D412's keep-the-sentence on the wording). Carried as a FRAGMENT, not a needle (the I68 precedent): a <figcaption> is furniture to design/copy-reading.mjs's prose reading - figcaption spans are dropped - so a needle matches no sentence anywhere, while the fragments list is checked against the full page text. The phrase must survive the build verbatim or this row goes stale: the caption's wording is D670's, and a re-word that drops 'a wire you can walk back' is a new copy decision, not an edit this row pre-authorises. The aria-label keeps describing the shape (what it IS, for a screen reader); the caption answers what it is ABOUT (D670)."
+      "fragments": [],
+      "ruling": "D670 (round-20 work-order item 13, operator goal mxo0csdd, 2026-12-15); round 21 §1 (letter 2026-12-17)",
+      "note": "Round-20 work-order item 13 (critique 2026-12-15, operator-routed): the figcaption under the thread list described the drawing's TECHNIQUE ('ink hairlines, no fills, not a scan of a book') and said nothing about what it depicts. The caption now carries the subject - the thread 'Steps you can undo' - with a short provenance tail ('The site's own drawing') because D312 puts provenance in the caption (D670, which supersedes D412's keep-the-sentence on the wording). Carried as a FRAGMENT, not a needle (the I68 precedent): a <figcaption> is furniture to design/copy-reading.mjs's prose reading - figcaption spans are dropped - so a needle matches no sentence anywhere, while the fragments list is checked against the full page text. The phrase must survive the build verbatim or this row goes stale: the caption's wording is D670's, and a re-word that drops 'a wire you can walk back' is a new copy decision, not an edit this row pre-authorises. The aria-label keeps describing the shape (what it IS, for a screen reader); the caption answers what it is ABOUT (D670). Round 21 §1: the diagram caption becomes \"Steps you can undo: a wire you can walk back.\" — the sentence ending \"The site's own drawing.\" is deleted (banned string). Home: ThreadFigure.astro CAPTION constant. The fragment folds into the needles."
     },
     {
       "id": "I70",
@@ -1162,8 +1172,8 @@
       "needles": [
         "meeting since"
       ],
-      "ruling": "D679",
-      "note": "MS86 (the service audit article's P1-1, D678 + D679, 2026-12-17): the proof line prints where the meeting card is, below it on `/`, and every figure is fetched — `data/meetup-proof.json`, written by `scripts/meetup-proof-harvest.mjs` from `https://www.meetup.com/minneapolis-mathematics-book-club/` (@fetched 2026-12-17: 286 members, 4.9, founded 2019-04-19 — ledger rows 14-16, re-fetched the same day, HTTP 200), read by `src/lib/meetup-proof.mjs`, omitted whole when a painted figure or the date is missing (Rule 0: a failed fetch omits, never defaults). The member count is fetched, dated and held in the snapshot, and painted NOWHERE: D265 (check:rsvp-page rule 8) forbids a headcount reaching a page and its selftest plants 'N members' prose as the failure, and the plan's own 'no constant in source' forbids parking the figure in a slot to walk past that gate — so the count is a fetched fact this round records, not one it paints; `scripts/check-proof-line.mjs` holds the omission in both directions. If the operator ever rules to paint it, the ruling, both gates and this row change in the same commit. The review count (59) and the past-meetings count (129) are UNVERIFIED in the static fetch (ledger rows 15, 17) and are printed nowhere (Rule 0). The needles are digit-free on purpose: `norm()` folds every integer to `<n>`, and a needle carrying 4.9 or 2019 would go stale the day the rating moves or the year is read as a range — 'meeting since' survives both, and it is the one phrase no other page carries ('on meetup' was tried and belongs to /join's 'the club announces dates on Meetup.'). Status shipped under the 2026-12-17 goal grant, the same standing-grant shape I39 ships under (S052/D381); the sentence is listed for operator ratification in the 2026-12-17 session report per the goal's workflow, and a rejection retracts it in a follow-up commit. State-bound: the line paints with the hero's card (the with-date state), and the D540 rule applies if the feed runs out."
+      "ruling": "D679; round 21 §1 (letter 2026-12-17) (listing only)",
+      "note": "MS86 (the service audit article's P1-1, D678 + D679, 2026-12-17): the proof line prints where the meeting card is, below it on `/`, and every figure is fetched — `data/meetup-proof.json`, written by `scripts/meetup-proof-harvest.mjs` from `https://www.meetup.com/minneapolis-mathematics-book-club/` (@fetched 2026-12-17: 286 members, 4.9, founded 2019-04-19 — ledger rows 14-16, re-fetched the same day, HTTP 200), read by `src/lib/meetup-proof.mjs`, omitted whole when a painted figure or the date is missing (Rule 0: a failed fetch omits, never defaults). The member count is fetched, dated and held in the snapshot, and painted NOWHERE: D265 (check:rsvp-page rule 8) forbids a headcount reaching a page and its selftest plants 'N members' prose as the failure, and the plan's own 'no constant in source' forbids parking the figure in a slot to walk past that gate — so the count is a fetched fact this round records, not one it paints; `scripts/check-proof-line.mjs` holds the omission in both directions. If the operator ever rules to paint it, the ruling, both gates and this row change in the same commit. The review count (59) and the past-meetings count (129) are UNVERIFIED in the static fetch (ledger rows 15, 17) and are printed nowhere (Rule 0). The needles are digit-free on purpose: `norm()` folds every integer to `<n>`, and a needle carrying 4.9 or 2019 would go stale the day the rating moves or the year is read as a range — 'meeting since' survives both, and it is the one phrase no other page carries ('on meetup' was tried and belongs to /join's 'the club announces dates on Meetup.'). Status shipped under the 2026-12-17 goal grant, the same standing-grant shape I39 ships under (S052/D381); the sentence is listed for operator ratification in the 2026-12-17 session report per the goal's workflow, and a rejection retracts it in a follow-up commit. State-bound: the line paints with the hero's card (the with-date state), and the D540 rule applies if the feed runs out. Round 21 §1 lists a proof-line string as WRONG — \"{members} members · {rating} from {ratingCount} reviews on Meetup · meeting since 2019\": {members} is barred from paint (D276; check:rsvp-page fails a headcount in the artifact) and {ratingCount} has never been fetched (Rule 0 — a figure is fetched and dated or omitted). MS86's fetched line (data-fetched stamped) stands per §6; the listing is reversible by one operator word. Needles HOLD."
     },
     {
       "id": "I72",
@@ -1174,18 +1184,19 @@
         "socializing around logic, games, and solving problems"
       ],
       "ruling": "D683",
-      "note": "MS86 (D679, 2026-12-17) placed the audience sentence in the proof cluster; the operator amended its wording in-session on 2026-12-17 (D683): the club socializes around logic, games, and solving problems, and anyone is welcome to join — the source is the operator's own letter of 2026-12-17, not the Meetup group description the first draft drew from (its near-verbatim words were 'We are a group of people interested in mathematics. Feel free to use our group to find other people with the same interest as you!', @fetched 2026-12-17; the open-door half was the site's established fact, `/join`: 'No membership needed — you just come', D92). Same cluster as I71 and I73, below the card on `/`, state-bound to the hero's with-date state. Ratified by the operator with this amendment in the 2026-12-17 session report."
+      "note": "MS86 (D679, 2026-12-17) placed the audience sentence in the proof cluster; the operator amended its wording in-session on 2026-12-17 (D683): the club socializes around logic, games, and solving problems, and anyone is welcome to join — the source is the operator's own letter of 2026-12-17, not the Meetup group description the first draft drew from (its near-verbatim words were 'We are a group of people interested in mathematics. Feel free to use our group to find other people with the same interest as you!', @fetched 2026-12-17; the open-door half was the site's established fact, `/join`: 'No membership needed — you just come', D92). Same cluster as I71 and I73, below the card on `/`, state-bound to the hero's with-date state. Ratified by the operator with this amendment in the 2026-12-17 session report. Round 21 §1's deck omits this sentence while claiming exhaustiveness (\"Every visible string in the site appears below exactly once\") — a deck gap, listed as a finding in the session report, not a change: the sentence keeps shipping on the operator's same-day ratification (D683)."
     },
     {
       "id": "I73",
-      "intent": "a named human and a place to ask a question before turning up, near the meeting card",
+      "intent": "a place to ask a question before coming, in the club's chat",
       "owner": "/",
       "status": "shipped",
       "needles": [
-        "before you turn up"
+        "questions before you come",
+        "ask in the club's chat"
       ],
-      "ruling": "D679",
-      "note": "MS86 (D679, 2026-12-17): 'Ask <leadership slot> in the club's chat before you turn up.' — the named human and the place to ask, near the card, and the footer's named-contact line ('Or <name>, the club's named contact, on the club's chat.') retires in the same commit (I39's note records the retirement; the closing-block region's row for it left design/section-scope.json there too, or R1-row-stale would read the retirement as a defect). ONE sentence on purpose: the split form ('Questions before you turn up? Ask <name> in the club's chat.') left the second sentence needing a name-free needle, and the only phrase it could carry ('in the club's chat') collides with WhyJoinUs's 'Threads that are open in the club's chat' on the same page — one sentence, one needle, this row's 'before you turn up', which the sentence keeps at its end. The needle is the stable phrase, never the name: the name is composed from `src/content.json`'s `leadership` slot at render (D415: one home, a correction is a one-line edit), so a corrected name does not orphan this row. I54's no-date-state sentence ('<name> sets the club's dates and reads its chat', /dates) is a different idea on a different surface and stays. Shipped under the 2026-12-17 goal grant; listed for operator ratification in the session report."
+      "ruling": "D679; round 21 §1 (letter 2026-12-17)",
+      "note": "MS86 (D679, 2026-12-17): 'Ask <leadership slot> in the club's chat before you turn up.' — the named human and the place to ask, near the card, and the footer's named-contact line ('Or <name>, the club's named contact, on the club's chat.') retires in the same commit (I39's note records the retirement; the closing-block region's row for it left design/section-scope.json there too, or R1-row-stale would read the retirement as a defect). ONE sentence on purpose: the split form ('Questions before you turn up? Ask <name> in the club's chat.') left the second sentence needing a name-free needle, and the only phrase it could carry ('in the club's chat') collides with WhyJoinUs's 'Threads that are open in the club's chat' on the same page — one sentence, one needle, this row's 'before you turn up', which the sentence keeps at its end. The needle is the stable phrase, never the name: the name is composed from `src/content.json`'s `leadership` slot at render (D415: one home, a correction is a one-line edit), so a corrected name does not orphan this row. I54's no-date-state sentence ('<name> sets the club's dates and reads its chat', /dates) is a different idea on a different surface and stays. Shipped under the 2026-12-17 goal grant; listed for operator ratification in the session report. Round 21 §1: the hero's \"Before you come\" line becomes \"Questions before you come? Ask in the club's chat.\" It replaces \"Ask {leader} in the club's chat before you turn up.\" (no §1 DELETE row; §1's exhaustiveness moves the named contact to the footer contact slot, I39)."
     },
     {
       "id": "I74",
@@ -1208,6 +1219,43 @@
       ],
       "ruling": "D680",
       "note": "MS86 logistics field 3 (the operator's answer of 2026-12-17, D680): 'No steps in the venues we have used.' - the access fact, scoped exactly as the operator gave it and promising no more, because the venue changes semi-regularly (the same fact that defers transit to MS89). Paints in the hero's `data-venue-logistics` block beside the proof cluster on `/`, guarded as I74 (D680); the slot is `stepFree` in `src/content.json`, sourced and dated. Field 2 (transit) is deferred by the operator's ruling to MS89 with its trigger named - no sentence ships for it (D148)."
+    },
+    {
+      "id": "I76",
+      "intent": "dates are set a few weeks ahead — the lede says so, so a reader knows the calendar is not empty of intent",
+      "owner": "/dates",
+      "status": "shipped",
+      "needles": [
+        "dates are set a few weeks ahead"
+      ],
+      "ruling": "round 21 §1 (letter 2026-12-17)",
+      "note": "Round 21 §1's /dates lede second sentence: \"Dates are set a few weeks ahead.\" The old lede's second and third sentences are deleted by §1, not reworded (the gap-state claim is false while the feed has one date — I67)."
+    },
+    {
+      "id": "I77",
+      "intent": "what the club is working on, in the chat's own bucket counts",
+      "owner": "/",
+      "status": "shipped",
+      "needles": [
+        "what the club is working on",
+        "threads in the chat",
+        "read the threads"
+      ],
+      "ruling": "round 21 §1 (letter 2026-12-17)",
+      "note": "Round 21 §1's / ADD row: \"What the club is working on — 31 threads in the chat: 13 problems, 14 ideas, 4 tools. Read the threads.\" NOTE: the row types the derived counts (31/13/14/4) against content.ts's derive-don't-type principle; correct today (31 topics, D464) — an observation for the next harvest's staleness check, not a change."
+    },
+    {
+      "id": "I78",
+      "intent": "the chat's summary is a weekly thing, and a week without one says so",
+      "owner": "/chat",
+      "status": "shipped",
+      "needles": [
+        "no summary this week",
+        "covers the channel's last seven days",
+        "written once the week settles"
+      ],
+      "ruling": "round 21 §1 (letter 2026-12-17)",
+      "note": "Round 21 §1's /chat empty-state REPLACE: \"No summary this week. The summary covers the channel's last seven days, and is written once the week settles.\" A plain paragraph — no border, no fill, no box (§1 + §4 r4). The pending state is what the server paints; the browser-established branches keep their own grammar (I24's note)."
     }
   ]
 }

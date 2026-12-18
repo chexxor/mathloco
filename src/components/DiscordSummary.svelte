@@ -146,9 +146,13 @@
             goes with the ring, because `check:render` styles every role=status block as a notice and demands
             its 1px inset ring (D102), and an empty state is not a notice. The failed state below keeps its
             alert grammar unchanged. The sentence that says how the section is
-            made is the round's Keep row, kept byte for byte. -->
-        No summary this week. Our bot writes this section from recent channel
-        activity, after the noise settles.
+            made is the round's Keep row, kept byte for byte. **Round 21 §1 (the operator's letter of
+            2026-12-17) replaces both sentences**: "No summary this week. The summary covers the channel's
+            last seven days, and is written once the week settles." — the bot attribution leaves the
+            pending/SSR surface (I24 moves to `missing`; the live and empty branches keep their bot
+            wording, a deck-exhaustiveness finding the session report carries), and §1's two sentences are
+            the state's own answer: what the summary is, and when it arrives. -->
+        No summary this week. The summary covers the channel's last seven days, and is written once the week settles.
       </p>
     </div>
   {:else if phase === 'failed'}

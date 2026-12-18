@@ -35,7 +35,7 @@ import { readProof } from '../lib/meetup-proof.mjs';
 // handoff carries a per-platform link set — so today this control falls back to the group's join page, and the
 // label below says what it is.
 import { EVENT_PAGES, signUpPaths, rowExits, cardExits } from '../lib/rsvp.mjs';
-import { newTabQualifier, JOIN_CLUB_LABEL } from '../lib/links.mjs';
+import { newTabQualifier } from '../lib/links.mjs';
 import CalendarAnswer from './CalendarAnswer.astro';
 
 // This column used to hold a stock crowd photograph (`src/assets/math-group-image.jpg`, 6000x4000,
@@ -98,12 +98,12 @@ const locator = 'Minneapolis math club';
 // sourced slot says, and an empty slot renders no line — the section below (What we take up) is what carries
 // a subject on the page now, undated by design (src/content.json `threads._rule`).
 const focus = value(content.focus);
-// MS86 (service audit P1-1): the proof cluster's two data inputs. `proof` is the snapshot reader's answer
-// (an object or null - D678), and `leader` is the named human the contact sentence composes from the
-// `leadership` slot (D415: one home, a correction is a one-line edit here, never a component edit). Both are
-// read, never typed: no figure and no name is a literal in this file.
+// MS86 (service audit P1-1): the proof cluster's data input. `proof` is the snapshot reader's answer (an
+// object or null - D678), read, never typed: no figure is a literal in this file. Round 21 §1 (the operator's
+// letter of 2026-12-17) took the named-contact sentence ("Ask {leader}…") out of the cluster - "Before you
+// come" asks the same question without the name - so `leader` goes with it; the `leadership` slot still
+// paints in CalendarAnswer.astro, the slot's other reader (D415).
 const proof = readProof();
-const leader = value(content.leadership);
 // MS86 logistics (the operator's answers of 2026-12-17, D680): the two venue facts the operator
 // has given - how to find the table inside the venue, and the access fact of the venues the club
 // has used. Each paints only while its slot carries a value (value() returns null otherwise, D415:
@@ -179,9 +179,9 @@ const stackCount = heroStackCount(upcoming(), todayIn());
 // Round-6 review (2026-11-16), Home/Revise + "what to do this week" item 3: the primary control sends a
 // visitor who has already decided two clicks from the sign-up. The destination is the one `signUpPaths()`
 // returns for the date the hero prints — the same call every row under it makes — so the hero's button and
-// the row for that date can never name different pages (D384). When the calendar holds no date, or no
-// sign-up page exists for it, the control falls back to `/join`, the club's own route, and the label says
-// what it is: a way in, not a sign-up for a date that does not exist.
+// the row for that date can never name different pages (D384). Round 21 §1 (the operator's letter of
+// 2026-12-17) changed what happens when no sign-up page exists: the control is DROPPED, not fallen back to
+// `/join` — the deck's primary button is the date's own Meetup page or nothing (see `heroPrimary` below).
 const signUpFor = nextMeeting
   ? rowExits(signUpPaths(nextMeeting, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.discord), config.URLs)[0] ?? null
   : null;
@@ -252,10 +252,19 @@ const heroSprite = spriteFor(Astro.locals, markPlatforms(heroExits));
    owns the ask. The ask word survives the cut (`sign up` is in CALL_TO_ACTION['calendar-event'].asks,
    src/lib/links.mjs), and the sr-only name still carries the destination via newTabQualifier().
    Supersedes the dated-label wording of S194/D589's placement, recorded in D616. */
-const heroPrimaryLabel = signUpFor?.perDate ? 'Sign up for this meeting' : JOIN_CLUB_LABEL;
-const heroPrimary = signUpFor?.perDate
-  ? { href: signUpFor.href, cta: signUpFor.cta, label: heroPrimaryLabel, destination: 'the club calendar', external: true, srOnly: newTabQualifier(heroPrimaryLabel, 'the club calendar') }
-  : { href: '/join', cta: 'join-page', label: heroPrimaryLabel, destination: null, external: false, srOnly: null };
+/* Round 21 §1 (the operator's letter of 2026-12-17): the primary control is the deck's string - "RSVP on
+   Meetup" - and the deck supersedes MS49 ask 1's "the visible primary never names a platform" for this one
+   control: the operator's own letter writes the string, and it names the platform because the destination IS
+   the platform's page for this date. §1's drop rule: when no per-date Meetup destination exists, the button
+   is DROPPED and "See the dates" stays - the /join fallback ("Join the club") is gone, because the deck
+   rules the button's destination a slot from the date's own data. `signUpFor?.cta === 'meetup-date'` is the
+   resolver's own name for "the date's own Meetup page" (ctaIdFor, S090); the href still comes from the
+   resolver, so D384's coupling between this button and the row for that date is intact, and
+   `newTabQualifier` (S041) hears the platform in the label, so the accessible name takes only the tab mode.
+   `null` is the drop state: the ask row and the block declaration guard on it (`heroPrimary !== null`). */
+const heroPrimary = signUpFor?.cta === 'meetup-date'
+  ? { href: signUpFor.href, cta: signUpFor.cta, platform: signUpFor.platform, label: 'RSVP on Meetup', destination: "that date's own page on Meetup", external: true, srOnly: newTabQualifier('RSVP on Meetup', 'Meetup') }
+  : null;
 /* MS50 (S130, D514, docs/adr/0012-request-time-date-window.md): the state the window can be IN, and the one
    this page used to paint nothing for.
    Before MS50 the hero painted `{nextMeeting && …}`, so a calendar with nothing ahead of today rendered an empty
@@ -381,7 +390,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
         We work through math together
       </h1>
       <p class='mt-3 text-lede text-ink-2 sm:mt-6 font-body'>
-        Matheapolis meets around a table in a coffee shop or a brewery in the Twin Cities.
+        Matheapolis meets around a table at a bakery, a coffee shop, or a brewery in the Twin Cities.
       </p>
 
       {/* The operator's rulings letter of 2026-11-16 (R9, D357) is what put one sentence HERE, between the
@@ -437,7 +446,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
         `scripts/check-rsvp-page.mjs` compares this button's painted bytes with the resolver's answer (D384), and
         the `w-full` step and the `data-rsvp-date` handle are the hero's own. The idiom is the id and the declared
         block, which the gate reads off the artifact - not the component. */}
-      <div data-cta-block={`${heroPrimary.cta} dates-page`}>
+      <div data-cta-block={[heroPrimary?.cta, 'dates-page'].filter(Boolean).join(' ')}>
       {/* MS44 (S119, R3 — the operator's 2026-11-26 walk: "make the 'Next meeting' block on the root page look
           more like a calendar event, and bring back that stack of cards look to show that there are more events
           that they can view"). The block was three prose paragraphs; a visitor read a sentence, not an event.
@@ -498,16 +507,21 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
               check:falsy-render reads as a number this file binds (S216, D612 — Astro paints 0 when a number
               guard is 0); the comparison shape is the repo's own (`{items.length > 0 && (}`) and says what it
               tests at the use site. */}
-          {heroExits.length > 0 && heroPrimary.cta !== 'join-page' && (
+          {/* Round 21 §1 (the operator's letter of 2026-12-17): the sentence names the date's own RSVP
+              platform in plain text when the ask IS that platform's per-date page (S186/D581 — the door
+              above is the button, and a second Meetup action is the fact twice on one page and the
+              single-page state's resolver does not offer it, D-B round-4 §6); the demoted platforms keep
+              their anchors. The platform is the resolver's own (`signUpFor.platform`), not a typed word. */}
+          {heroExits.length > 0 && (
             <p data-exit-line class="mt-4 text-body text-ink-2 font-body">
-              The date is also announced on{' '}
+              The date is also announced on {heroPrimary !== null ? `${signUpFor.platform} and ` : ''}
               {heroExits.map((e, i) => (
                 <>
                   {i > 0 && <>{i === heroExits.length - 1 ? ' and ' : ', '}</>}
                   <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={nextMeeting.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
                 </>
               ))}
-              , where you can follow the club's dates.
+              .
             </p>
           )}
           {/* MS78 (S194, D589): the ask row — the page's one primary control and the "N more dates" pointer,
@@ -517,7 +531,13 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
               anchor carries the plates and the count (the comment where the pointer's drawing is explained
               below still governs it). */}
           <div data-ask class="mt-4 flex flex-wrap items-center gap-3">
-            <a href={heroPrimary.href} target={heroPrimary.external ? '_blank' : undefined} rel={heroPrimary.external ? 'noopener noreferrer' : undefined} data-cta={heroPrimary.cta} data-control="primary" class="flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">{heroPrimary.label}{heroPrimary.srOnly && <span class="sr-only">{heroPrimary.srOnly}</span>}</a>
+            {/* Round 21 §1 (the operator's letter of 2026-12-17): the primary control IS the date's own
+                sign-up page (S186/D581), so it carries the sign-up handles like every door on a printed
+                date (D173: a handle is part of the interface) - `check:rsvp-page` counts it as the hero's
+                Meetup door, and `check:card-parity` reads the card's answer off the same handles. */}
+            {heroPrimary !== null && (
+              <a href={heroPrimary.href} target={heroPrimary.external ? '_blank' : undefined} rel={heroPrimary.external ? 'noopener noreferrer' : undefined} data-cta={heroPrimary.cta} data-rsvp-platform={heroPrimary.platform} data-rsvp-date={nextMeeting.date} data-control="primary" class="flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">{heroPrimary.label}{heroPrimary.srOnly && <span class="sr-only">{heroPrimary.srOnly}</span>}</a>
+            )}
             {stackCount > 0 && (
               <a href="/dates" data-cta="dates-page" data-control="secondary" data-event-stack class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink tabular-nums lining-nums hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition">
                 <span class="event-stack__deck" aria-hidden="true">
@@ -554,6 +574,15 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
               the block's bottom through (D173). */}
         </div>
       )}
+      {/* Round 21 §1 (the operator's letter of 2026-12-17): the "Who it is for" row, between the primary
+          button and the proof line — §1's own order. I29 owns the idea (the period form of the sentence
+          /join and /conduct carry); the deck rules both forms final, and the rewrite round that cuts the
+          repeated statements is the one the index's own note names. */}
+      {nextMeeting && (
+        <p class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body">
+          People bring textbooks, problem sets, and half-finished projects. Nobody is teaching and nobody is being tested.
+        </p>
+      )}
       {/* MS86 (service audit P1-1): the club's standing proof, one line at the meeting card. The rating and
           founding year the Meetup group page carries - fetched and dated by
           scripts/meetup-proof-harvest.mjs into data/meetup-proof.json, read here through
@@ -583,11 +612,10 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             can rather than repeating a class list three times.
           scripts/check-proof-line.mjs holds this line to the snapshot.
           The audience sentence is the operator's own wording of 2026-12-17 (D683), replacing the first
-          draft's Meetup-description words; the contact sentence is ONE sentence - the
-          split form left "Ask <name> in the club's chat." needing a name-free needle that collides with
-          WhyJoinUs's "Threads that are open in the club's chat" on the same page - and composes the
-          `leadership` slot's name (D415). All three are listed for the operator's ratification in the
-          2026-12-17 session report (D679), per the goal's workflow. */}
+          draft's Meetup-description words. The contact sentence that used to close this cluster left with
+          round 21 §1 (the operator's letter of 2026-12-17): "Before you come" asks the same question
+          without the name, below the logistics block. Both are listed for the operator's ratification in
+          the 2026-12-17 session report (D679), per the goal's workflow. */}
       {nextMeeting && proof !== null && (
         <div data-proof-line class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
           <p>
@@ -596,11 +624,6 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           <p>
             We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join.
           </p>
-          {leader !== null && (
-            <p>
-              Ask {leader} in the club's chat before you turn up.
-            </p>
-          )}
         </div>
       )}
       {/* MS86 logistics (D680): the operator's venue facts, beside the proof cluster. State-bound
@@ -613,6 +636,18 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
         <div data-venue-logistics class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
           {findingTheTable !== null && <p>{findingTheTable}</p>}
           {stepFree !== null && <p>{stepFree}</p>}
+        </div>
+      )}
+      {/* Round 21 §1 (the operator's letter of 2026-12-17): "Before you come" and "What the club is working
+          on", in §1's order (step-free → before-you-come → working-on → plate). I73 owns the ask sentence —
+          the named-contact line ("Ask {leader}…") left the proof cluster with it, the sentence asking the
+          same question without the name. I77 owns the working-on line; §1 types the derived counts
+          (31/13/14/4) — the observation is on record in the row, and the next harvest's staleness is named
+          there too. */}
+      {nextMeeting && (
+        <div class="mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4">
+          <p>Questions before you come? Ask in the club's chat.</p>
+          <p>What the club is working on — 31 threads in the chat: 13 problems, 14 ideas, 4 tools. Read the threads.</p>
         </div>
       )}
       {/* MS50 (S130, D514) made the hero's "no date ahead" state visible; MS69 (S156, D550) made it answer.
@@ -756,7 +791,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
         slot="hero"
         ratio="376 / 549"
         alt="A hexagon inscribed in a circle, with its diameters drawn"
-        provenance="A coloured engraving after John Byrne’s 1847 Euclid, Book IV, proposition XV — the whole leaf"
+        provenance="A coloured engraving after John Byrne's 1847 Euclid, Book IV, proposition XV — the whole leaf."
         caption="the Byrne leaf, whole (376x549 crop)"
       />
     </div>

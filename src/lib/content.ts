@@ -58,7 +58,7 @@ export type UpcomingItem = {
   time?: string | null;
   /**
    * The other end of the span, same rule as `time`: present only when the organizer confirmed the hour (D172), so a
-   * row can print "12:00 pm - 2:00 pm" without ever printing a defaulted hour.
+   * row can print "noon – 2:00 pm" without ever printing a defaulted hour.
    */
   endTime?: string | null;
   title: string;
@@ -212,6 +212,12 @@ export type Content = {
    * `check:content`'s cadence rule is licensed by `cadence.source`, which names "every other week".
    */
   rhythmClaim: Slot;
+  /**
+   * Round 21 §1 (the operator's letter of 2026-12-17): the /dates lede's second sentence — "Dates are set a
+   * few weeks ahead." — painted right after `rhythmClaim` in the masthead lede. I76 owns the idea; the lede's
+   * old gap-state sentences (the cadence pause) died with it (§1 deletes, does not reword).
+   */
+  datesAhead: Slot;
   /**
    * MS44 (S119, the operator's 2026-11-26 walk, §A item 4): "There is no syllabus...". It moved from the hero
    * to the "How it works" card because R4 says the hero answers and this paragraph explains, and it is a SLOT
@@ -376,10 +382,15 @@ export const dateParts = (iso: string): { month: string; day: string; weekday: s
   return { month: at({ month: 'short' }), day: at({ day: 'numeric' }), weekday: at({ weekday: 'short' }) };
 };
 
-/** "7:30 pm", or null — an unset time is stated as "time not set", never defaulted (DESIGN.md, Notices). */export const formatTime = (hhmm: string): string | null => {
+/** "7:30 pm", or null — an unset time is stated as "time not set", never defaulted (DESIGN.md, Notices).
+ *  Round 21 §1 (the operator's letter of 2026-12-17): noon is written `noon`, never `12:00 pm` — the deck's
+ *  own house rule ("Time is written `noon – 1:00 pm Central` … noon, not 12:00 pm"). Every other hour keeps
+ *  the `h:mm am/pm` shape the deck's example carries. */
+export const formatTime = (hhmm: string): string | null => {
   const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(hhmm);
   if (!m) return null;
   const h = Number(m[1]);
+  if (h === 12 && m[2] === '00') return 'noon';
   const suffix = h < 12 ? 'am' : 'pm';
   const hour = h % 12 === 0 ? 12 : h % 12;
   return `${hour}:${m[2]} ${suffix}`;

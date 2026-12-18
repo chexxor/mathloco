@@ -28,12 +28,6 @@
           "note": "R4: a name is a label, not an explanation, so it stays in the answer block."
         },
         {
-          "needle": "matheapolis meets around a table in a coffee shop or a brewery",
-          "about": "the club and its next meeting",
-          "source": "HeroSection.astro, lede",
-          "note": "R9/D357 put this sentence above the meeting block so the page says what it is before it says come. S221/D621 (2026-12-09) re-spoke the subject — \"Matheapolis meets\" — so the name stays in check:naming's opening window with the wordmark out of the h1."
-        },
-        {
           "needle": "minneapolis math club",
           "about": "the club and its next meeting",
           "source": "HeroSection.astro locator under the wordmark",
@@ -52,12 +46,6 @@
           "note": "State-bound by design (D679), as the proof line above. The sentence answers \"who is this for\" - the hero's job - and carries the operator's own wording of 2026-12-17 (D683); the first draft drew near-verbatim words from the club's Meetup description."
         },
         {
-          "needle": "before you turn up",
-          "about": "the club and its next meeting",
-          "source": "HeroSection.astro proof cluster (MS86, D679): the named contact, composed from the leadership slot (D415), never typed",
-          "note": "State-bound by design (D679), and by the slot: the sentence paints only while the leadership slot carries a name (value() returns null for an empty slot, so a cleared slot paints no line and this row goes stale with it - the D540 rule). The needle is \"before you turn up\", never the name: the name is data (D415), and a row that typed it would go stale the day the operator corrected it."
-        },
-        {
           "needle": "table tent naming the group",
           "about": "the club and its next meeting",
           "source": "HeroSection.astro venue-logistics block (MS86, D680): how to find the table inside the venue, the operator's answer of 2026-12-17",
@@ -68,6 +56,30 @@
           "about": "the club and its next meeting",
           "source": "HeroSection.astro venue-logistics block (MS86, D680): the access fact of the venues the club has used, the operator's answer of 2026-12-17",
           "note": "State-bound as above (D680). The claim keeps the operator's scoping - 'the venues we have used', never an absolute accessibility promise - because the venue changes semi-regularly (the same fact that defers transit to MS89)."
+        },
+        {
+          "needle": "matheapolis meets around a table at a bakery, a coffee shop, or a brewery",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro, lede - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "The operator’s final string adds the bakery to the list (\"at a bakery, a coffee shop, or a brewery in the Twin Cities\"); it replaces the lede row retired in the same commit, whose needle died with the old wording (the needle follows the copy in the commit that changes it, D413). Static copy - the needle carries no figure the harvest moves."
+        },
+        {
+          "needle": "people bring textbooks, problem sets, and half-finished projects",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro, who-it-is-for line - round 21 §1 (letter 2026-12-17) ADD",
+          "note": "The deck’s ADD line; /join’s \"What we do\" carries the same sentence in a semicolon form and check:content’s near-duplicate rule holds the pair. Static copy."
+        },
+        {
+          "needle": "questions before you come? ask in the club's chat",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro, before-you-come line - round 21 §1 (letter 2026-12-17) ADD",
+          "note": "Replaces the \"before you turn up\" sentence the retired row named: the question now routes to the club’s Discord server, the same destination the chat slot feeds. The row follows the state (D540) - it goes stale the day the sentence leaves the hero. Static copy."
+        },
+        {
+          "needle": "what the club is working on",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro, working-on line - round 21 §1 (letter 2026-12-17) ADD",
+          "note": "States the chat’s bucket counts on / so the topic-list idea (intent I47) gains its alsoOn row on the home surface in the same commit. The needle is the sentence’s lead, not its figures: the counts ride src/lib/thread-groups.mjs’s record and move with the harvest (D540)."
         }
       ],
       "movedOut": [
@@ -298,12 +310,6 @@
           "note": "MS44 §C step 2: re-homed from the threads band to the closing block, priced by the NYC Resistor precedent in roadmap-home-sections §D."
         },
         {
-          "needle": "the club’s first year was 2019",
-          "about": "the club in its own words",
-          "source": "src/content.json pastLine",
-          "note": "Same move as hostLine."
-        },
-        {
           "needle": "formerly the minneapolis mathematics book club",
           "about": "the club in its own words",
           "source": "Footer.astro colophon"
@@ -320,10 +326,16 @@
           "note": "the mark line is the closing block speaking as itself, not a source claim."
         },
         {
-          "needle": "this page was rebuilt on",
+          "needle": "meeting since 2019",
           "about": "the club in its own words",
-          "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
-          "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
+        },
+        {
+          "needle": "dates on this page were copied from the club's schedule on",
+          "about": "the club in its own words",
+          "source": "Footer.astro, freshness note - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "Replaces the \"this page was rebuilt on\" row retired in the same commit. The clause paints only on surfaces that paint dates (Footer.astro rides datesPainted), so the row is registered on /, /dates and /past only; the build date rides the clause and the needle is its lead. check:freshness holds the literal in one home."
         }
       ]
     },
@@ -350,10 +362,10 @@
           "source": "ctaSays('discord-server')"
         },
         {
-          "needle": "no summary this week. our bot writes this section",
+          "needle": "no summary this week",
           "about": "the chat",
-          "source": "HorizonBand empty state",
-          "note": "Record 0024 found the empty-state defects in this band; the sentence is the designed empty state, not a hole."
+          "source": "DiscordSummary.svelte, empty state - round 21 §1 (letter 2026-12-17)",
+          "note": "The empty state replaces the old bot sentence (\"our bot writes this section from recent channel activity\") the retired row named; the record follows the state (D540) - the row goes stale the day a summary paints over it."
         }
       ]
     },
@@ -394,11 +406,6 @@
           "source": "src/content.json hostLine"
         },
         {
-          "needle": "the club’s first year was 2019",
-          "about": "the club in its own words",
-          "source": "src/content.json pastLine"
-        },
-        {
           "needle": "formerly the minneapolis mathematics book club",
           "about": "the club in its own words",
           "source": "Footer.astro colophon"
@@ -415,10 +422,10 @@
           "note": "the mark line is the closing block speaking as itself, not a source claim."
         },
         {
-          "needle": "this page was rebuilt on",
+          "needle": "meeting since 2019",
           "about": "the club in its own words",
-          "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
-          "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
         }
       ]
     },
@@ -459,22 +466,16 @@
           "note": "Anchored by the HANDLE for the same reason as the venue name (D540): the address is a function of the render clock, and the row that carries it changes with the window."
         },
         {
-          "needle": "each date links to its own page on the club calendar",
-          "about": "the club's dates",
-          "source": "Schedule.astro lede",
-          "note": "MS76 (round 6, **F4**, ruling **S179**): the sentence is a claim the page has to earn. `scripts/check-claim-link.mjs` reads it off the artifact and then requires every [data-surface=\"row\"] on the page to carry an anchor whose href is that row’s own event page in data/events.json. F3/F4 @measured 2026-12-05: three identical `.../join` hrefs printed under a sentence promising each date its own page. Round 18 (letter 2026-12-12, `/dates` manifest) revised the sentence — \"Each one\" had no antecedent and read as pointing at Meetup or Facebook when the rows link to each date's own calendar page; the needle, the gate's CLAIM and intent I21 moved with it in the same commit (D413/D540), and the claim's work is unchanged."
-        },
-        {
-          "needle": "join and rsvp on meetup or facebook",
-          "about": "the club's dates",
-          "source": "src/content.json schedule.notifyLine, painted in the section lede by Schedule.astro (MS51, S131, D515)",
-          "note": "The same slot the hero meeting card reads, so the two date surfaces state the fact in one voice and a copy edit reaches both (D247's defect class inverted). It is NOT painted per row: three rows printing it beside the lede is the duplication check:content's near-duplicate rule refuses, and row furniture is exempt only when the identical string stays inside rows."
-        },
-        {
           "needle": "also announced on",
           "about": "the club's dates",
           "source": "EventRow.astro's demoted exit sentence - round-11 critique §5 D4 (2026-12-10, operator-routed): the row's first exit is the date's own page (MS76, S179, D575) and is THE rsvp; the platform links ride a plain sentence under it; intent I68",
           "note": "State-bound like the hero's row: the sentence paints only while the resolver returned a calendar exit for the row and every demoted label is the platform's own name (the resolver's 'several' state labels an exit with the event's title, and a sentence naming a title as a platform would be a claim the resolver did not make). The data this paints over is the same: every event the club has posted carries its own page @measured 2026-12-10. Same rule if the state changes: the record follows the fact in the commit that changes it (D540)."
+        },
+        {
+          "needle": "a date can change or be cancelled",
+          "about": "the club's dates",
+          "source": "Schedule.astro, closing sentence - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "The deck’s closing sentence replaces the two retired rows: \"each date links to its own page on the club calendar\" (§1 removes the word \"calendar\"; check-claim-link re-derives to the row link’s own-page door in the same round, D413) and \"join and rsvp on meetup or facebook\" (the notifyLine slot’s last surface; the follow sentence under each row names the platforms instead). Static copy."
         }
       ],
       "movedOut": [
@@ -595,11 +596,6 @@
           "source": "src/content.json hostLine"
         },
         {
-          "needle": "the club’s first year was 2019",
-          "about": "the club in its own words",
-          "source": "src/content.json pastLine"
-        },
-        {
           "needle": "formerly the minneapolis mathematics book club",
           "about": "the club in its own words",
           "source": "Footer.astro colophon"
@@ -616,10 +612,16 @@
           "note": "the mark line is the closing block speaking as itself, not a source claim."
         },
         {
-          "needle": "this page was rebuilt on",
+          "needle": "meeting since 2019",
           "about": "the club in its own words",
-          "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
-          "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
+        },
+        {
+          "needle": "dates on this page were copied from the club's schedule on",
+          "about": "the club in its own words",
+          "source": "Footer.astro, freshness note - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "Replaces the \"this page was rebuilt on\" row retired in the same commit. The clause paints only on surfaces that paint dates (Footer.astro rides datesPainted), so the row is registered on /, /dates and /past only; the build date rides the clause and the needle is its lead. check:freshness holds the literal in one home."
         }
       ]
     },
@@ -708,34 +710,27 @@
       "subject": "the ways in",
       "rows": [
         {
-          "needle": "pick a date that works and sign up for that one",
-          "about": "the ways in",
-          "source": "lib/rsvp.mjs JOIN_KIND_COPY.rsvp.line — the rsvp door card's own line; moved out of the dissolved 'Signing up' section in round 9 §6 (D614)"
-        },
-        {
-          "needle": "the dates page lists each date and whatever the club has posted",
-          "about": "the ways in",
-          "source": "lib/rsvp.mjs joinChannels() gives clause (the rsvp kind's Meetup row); moved with 'Signing up' (D614)"
-        },
-        {
           "needle": "the conversation, on an ordinary day, in the club’s own discord server",
           "about": "the ways in",
           "source": "lib/rsvp.mjs JOIN_KIND_COPY.chat.line — the chat door card's own line; moved out of the dissolved 'The chat' section (D614)"
         },
         {
-          "needle": "meetup is where the club announces dates and keeps its rsvp list; facebook is the club’s public group",
+          "needle": "pick a date that works and rsvp for that one",
           "about": "the ways in",
-          "source": "lib/rsvp.mjs JOIN_KIND_COPY.social.line — the feeds door card's own line; moved out of the dissolved 'The feeds' section (D614)"
+          "source": "join.astro, card 1 body - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "Replaces \"pick a date that works and sign up for that one\"; the card’s footnote - the route’s only Meetup mention - is deleted by §1, and the per-date door is the card’s \"See the dates\" button. The S033 join-row-names-platform question is answered at the gate (hygiene re-derivation), not here. Static copy."
         },
         {
-          "needle": "where the club announces dates, and keeps the rsvp list",
+          "needle": "meetup carries the dates and the rsvp list",
           "about": "the ways in",
-          "source": "lib/rsvp.mjs joinChannels() gives clause (the Meetup group row); moved with 'The feeds' (D614)"
+          "source": "join.astro, card 3 body - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "Replaces the long \"meetup is where the club announces dates...\" body and the two deleted micro-labels; the card’s two links keep the platforms’ own names, so the fact stays traceable to the links below it. Static copy."
         },
         {
-          "needle": "the club's own public facebook group",
+          "needle": "want to ask something before you turn up",
           "about": "the ways in",
-          "source": "lib/rsvp.mjs joinChannels() gives clause (the Facebook group row); moved with 'The feeds' (D614)"
+          "source": "join.astro, closing paragraph - round 21 §1 (letter 2026-12-17) KEEP",
+          "note": "The deck keeps the string; the row registers it because the gate found it painted with no row. Static copy."
         }
       ]
     },
@@ -757,11 +752,6 @@
           "source": "src/content.json hostLine"
         },
         {
-          "needle": "the club’s first year was 2019",
-          "about": "the club in its own words",
-          "source": "src/content.json pastLine"
-        },
-        {
           "needle": "formerly the minneapolis mathematics book club",
           "about": "the club in its own words",
           "source": "Footer.astro colophon"
@@ -778,10 +768,10 @@
           "note": "the mark line is the closing block speaking as itself, not a source claim."
         },
         {
-          "needle": "this page was rebuilt on",
+          "needle": "meeting since 2019",
           "about": "the club in its own words",
-          "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
-          "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
         }
       ]
     },
@@ -838,11 +828,6 @@
           "source": "src/content.json hostLine"
         },
         {
-          "needle": "the club’s first year was 2019",
-          "about": "the club in its own words",
-          "source": "src/content.json pastLine"
-        },
-        {
           "needle": "formerly the minneapolis mathematics book club",
           "about": "the club in its own words",
           "source": "Footer.astro colophon"
@@ -859,10 +844,16 @@
           "note": "the mark line is the closing block speaking as itself, not a source claim."
         },
         {
-          "needle": "this page was rebuilt on",
+          "needle": "meeting since 2019",
           "about": "the club in its own words",
-          "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
-          "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
+        },
+        {
+          "needle": "dates on this page were copied from the club's schedule on",
+          "about": "the club in its own words",
+          "source": "Footer.astro, freshness note - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "Replaces the \"this page was rebuilt on\" row retired in the same commit. The clause paints only on surfaces that paint dates (Footer.astro rides datesPainted), so the row is registered on /, /dates and /past only; the build date rides the clause and the needle is its lead. check:freshness holds the literal in one home."
         }
       ]
     },
@@ -908,11 +899,6 @@
           "source": "src/content.json hostLine"
         },
         {
-          "needle": "the club’s first year was 2019",
-          "about": "the club in its own words",
-          "source": "src/content.json pastLine"
-        },
-        {
           "needle": "formerly the minneapolis mathematics book club",
           "about": "the club in its own words",
           "source": "Footer.astro colophon"
@@ -929,10 +915,10 @@
           "note": "the mark line is the closing block speaking as itself, not a source claim."
         },
         {
-          "needle": "this page was rebuilt on",
+          "needle": "meeting since 2019",
           "about": "the club in its own words",
-          "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
-          "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
         }
       ]
     },
@@ -1107,11 +1093,6 @@
           "source": "src/content.json hostLine"
         },
         {
-          "needle": "the club’s first year was 2019",
-          "about": "the club in its own words",
-          "source": "src/content.json pastLine"
-        },
-        {
           "needle": "formerly the minneapolis mathematics book club",
           "about": "the club in its own words",
           "source": "Footer.astro colophon"
@@ -1128,10 +1109,10 @@
           "note": "the mark line is the closing block speaking as itself, not a source claim."
         },
         {
-          "needle": "this page was rebuilt on",
+          "needle": "meeting since 2019",
           "about": "the club in its own words",
-          "source": "Footer.astro freshness key (MS49 ask 3, replaced by ask 4: the glyph and its definition are gone, the key states the build date and the source of the dates)",
-          "note": "Two facts about the artifact, not about the moment of reading: when the page was built and where its dates came from. `check:freshness` is the detector for the stamp and its handle."
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
         }
       ]
     }

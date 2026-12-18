@@ -66,7 +66,8 @@ import { formatDate, filled, timeSpan } from '../lib/content.ts';
 import EventLeaf from './EventLeaf.astro';
 import EventCardTitle from './EventCardTitle.astro';
 import { mapHref } from '../lib/venue-geo.mjs';
-import { newTabQualifier } from '../lib/links.mjs';
+import { newTabQualifier, ctaIdFor } from '../lib/links.mjs';
+import { PLATFORMS } from '../lib/rsvp.mjs';
 import { zoneWord } from '../lib/event-item.mjs';
 // MS77 (S193, D588): the card's own answer to "is this meeting today?". It is read from `src/lib/event-window.mjs`
 // through `events.mjs` - the same module the hero, the nav and `scripts/check-dated-surfaces.mjs` import - so the
@@ -155,6 +156,16 @@ const sprite = spriteFor(Astro.locals, markPlatforms(exits));
 // is the feature, and the line paints as it does today. The sentence is the row's own sentence (I68): the
 // hero and the rows print the same date and its ways in, and the two surfaces may not word them apart.
 const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.primary?.cta !== 'join-page';
+// Round 21 §1 (the operator's letter of 2026-12-17): the follow line names the date's own RSVP platform in
+// plain text — that platform's door IS the card's ask above (S186/D581: the hero's primary control is the
+// per-date page), and naming it a second time as a link would be the fact twice on one page and a second
+// Meetup action the resolver's single-page state does not offer (D-B round-4 §6). The platform is read from
+// the registry, not typed: `ctaIdFor(PLATFORMS.x, true)` is the registry's own name for "the date's own
+// page" ('meetup-date', 'discord-date'), so the card resolves the ask's platform the way every surface does
+// (D264). When the ask is not a per-date page there is no plain platform and the sentence keeps its old form.
+const perDatePlatform = ask?.primary?.cta === ctaIdFor(PLATFORMS.meetup, true) ? PLATFORMS.meetup
+  : ask?.primary?.cta === ctaIdFor(PLATFORMS.discord, true) ? PLATFORMS.discord
+  : null;
 ---
 
 {sprite.length > 0 && <PlatformMarks platforms={sprite} />}
@@ -304,23 +315,22 @@ const demoteExits = exits.length > 0 && Boolean(ask?.primary?.cta) && ask?.prima
           MS76 F12/S186 reads the ways in off the element, not its tag). The sentence is copy the index owns:
           intent I68, fragment "the date is also announced on" (the verb moved from "posted" in round-12 §1 —
           with the "RSVP on:" label gone, the sentence carries the ask word itself, S195/D590), and the
-          section-scope row for it rides in the same commit. The sentence names the ask
-          (`check:cta-context`'s block-names-no-ask: the demoted links are still
-          calls to action, and a block that names where they lead without naming what the visitor does there
-          fails - S090/D467) — "announced" is meetup-group's ask word, "follow the club's dates" is
-          facebook-group's, and the reading is count-safe for the single-platform state the resolver can
-          also return. The sentence carries NO `mt-2` of its own: the card's `gap-4` is the spacing between
+          section-scope row for it rides in the same commit. Round 21 §1 (the operator's letter of 2026-12-17)
+          ends the sentence at the platforms: "The date is also announced on Meetup and Facebook." — the old
+          tail "where you can follow the club's dates" is a banned string and leaves; `check:cta-context`'s
+          block-names-no-ask (S090/D467) reads the ask off the card's own control in the same block. The
+          sentence carries NO `mt-2` of its own: the card's `gap-4` is the spacing between
           every child, and this sentence was the one child paying a second 8px on top of it — at the 320
           floor that extra margin cost the block 8px of R4 allowance (see the fold figures above). */
       <p data-exit-line class="lg:col-span-2 text-body text-ink-2 font-body">
-        The date is also announced on{' '}
+        The date is also announced on {perDatePlatform ? `${perDatePlatform} and ` : ''}
         {exits.map((e, i) => (
           <>
             {i > 0 && <>{i === exits.length - 1 ? ' and ' : ', '}</>}
             <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
           </>
         ))}
-        , where you can follow the club's dates.
+        .
       </p>
     ) : (
     <div data-exit-line class="lg:col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1">

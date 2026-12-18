@@ -21,6 +21,20 @@ export interface Props {
 
 const { title = seo.title, noindex = false, path = '', datesPainted = false } = Astro.props;
 const canonical = seo.canonical.replace(/\/$/, '') + path;
+// Round 21 §1 (letter 2026-12-17): the four governed routes carry a page-specific meta description in
+// `name=description`. The map is keyed on the `path` prop Layout already receives for canonical, so no new
+// prop is added (the round's fence: no new component props). The ungoverned routes (/404, /past, /conduct)
+// keep `seo.description`, which carries the A1 tagline phrase — I61's metadataOnly claim names those three
+// routes, and §1 moves the other four to page-specific strings. og:description and twitter:description stay
+// bound to `seo.description` on every route: §1 names the "meta description" slot, and the tagline living in
+// the unfurl metadata is R8-consistent (metadata, painted nowhere).
+const PAGE_DESCRIPTIONS: Record<string, string> = {
+  '/': 'A Minneapolis math club that meets around a table at a bakery or coffee shop. No membership, no testing — bring a question if you have one.',
+  '/dates': "The club's next dates, where they are, and how to RSVP.",
+  '/join': "Three ways in: a meeting, the chat, or the club's feeds.",
+  '/chat': "The club's Discord server, and the threads worth reading.",
+};
+const description = PAGE_DESCRIPTIONS[path] ?? seo.description;
 const robots = noindex ? 'noindex,nofollow' : 'index,follow';
 // Round-6 review (2026-11-16), Site-wide/Add: "page titles with the category and the city". Only the home page's
 // title said what the site is, and every other page's title was its own name alone (D396). The share card and a
@@ -57,7 +71,7 @@ import Footer from '../components/Footer.astro';
     <meta name="robots" content={robots} />
     <meta name="googlebot" content={robots} />
     <meta name="build" content={buildOriginLine} />
-    <meta name="description" content={seo.description} />
+    <meta name="description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={seo.description} />
