@@ -300,14 +300,18 @@ button:focus-visible {
      It is `em`-free and not `ch`: `ch` is the advance of the "0" glyph, not an average character. ---- */
   --container-measure: var(--layout-measure);
 
-  /* ---- Round 13 §2 (brief 2026-12-11): the page box gets a name. The brief asked for
-     `--container-content: 1192px`; 1192px is the venue photo's INTRINSIC width (the file is 1192x320,
-     ruled by S223/D627), not the box it paints in — the photo renders 1164x313 at 1240
-     (src/assets/photos/README.md, @measured 2026-11-25 by design/whitespace-survey.mjs) and `main` has
-     carried `max-inline-size: 1164px` since round 9 (D614). The token takes the measured box, so the
-     brief's fill arithmetic reads 563 of 1164 (48%), not 563 of 1192 (47%) — the finding stands on either
-     number. One home: `main` reads this token and no other rule carries the number (D264). ---- */
-  --container-content: 1164px;
+  /* ---- RETIRED (round 21 ruling 6 / D684, 2026-12-18): `--container-content: 1164px` — the page box's
+     name (round 13 §2, brief 2026-12-11; the brief asked for 1192px, the venue photo's intrinsic width,
+     S223/D627, but the token took the measured box the photo paints in at 1240 — 1164x313, @measured
+     2026-11-25 by design/whitespace-survey.mjs; `main` carried `max-inline-size: 1164px` since round 9,
+     D614; one home, D264) — left when C1 (967f4b0, round 21 §3's shell) deleted the old page-box rules,
+     its only two `var()` consumers. `check:token-usage` named the orphan at the C1 tip; the other two
+     exits are fenced — painting the class back contradicts §3's composition, and an allowlist line
+     reserves a consumerless token with no live ruling. The operator approved the retirement and waived
+     T5.2's "tokens.json count unchanged by C1–C4" for this one token (65 -> 64). `scripts/check-fill.mjs`
+     still quotes the number as the brief's fill-arithmetic history; that gate measures painted bands and
+     never read the token. D316's grammar keeps the reason here rather than in the deletion. Re-declaring
+     it is a design decision: add it with a new D-id and a live consumer. ---- */
 
   /* ---- Radius: 6px base (round 2 — fits 3/3 candidate radii; 8px risks the candy reading the
      operator ruled out). One base, two roles, so a future change is one line. No pill role: chips
