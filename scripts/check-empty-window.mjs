@@ -176,9 +176,17 @@ export function verdict(html, plan, today, page) {
   if (hit) {
     fails.push(`emptiness-phrasing: ${page}'s calendar state says "${hit[0]}" - the operator's ruling (2026-12-03) is that a surface with no date to print answers with the club's record (cadence, venue, threads, the two groups that announce a date), not with a statement that it has nothing. Delete the sentence; the blocks around the ring are the answer (MS69, S156, D550)`);
   }
+  // Round 21 §2 (the operator's letter of 2026-12-17): when the snapshot holds NO open date
+  // (`plan.total === 0`), `/` and `/dates` answer with the §2 block, not the MS69 ring, and the MS69 exit
+  // grammar (the hero's chat+past pair; /dates's meetup+facebook pair at one weight) is retired on those two
+  // surfaces. The ruled answer: on `/` one line carrying its link to /dates (prose-weight by the letter's own
+  // shape - a line of text, not a control); on `/dates` the §2 body plus §2's two links, Discord primary and
+  // Meetup secondary, ranked by the letter itself. The beyond-window state (`plan.total > 0`: dates exist,
+  // all past the horizon) keeps the ring and every MS69 rule below.
+  const s2 = (plan.total ?? 0) === 0;
   const blocks = [...notice.text.matchAll(/data-answer-block="([^"]*)"/g)].map((m) => m[1]);
-  if (blocks.length < 2) {
-    fails.push(`answer-blocks-thin: ${page}'s empty-calendar state paints ${blocks.length} answer block(s) (${blocks.join(', ') || 'none'}); the ring alone is a notice, not an answer (MS69 requires 2 or more)`);
+  if (blocks.length < (s2 && page === '/' ? 1 : 2)) {
+    fails.push(`answer-blocks-thin: ${page}'s empty-calendar state paints ${blocks.length} answer block(s) (${blocks.join(', ') || 'none'}); ${s2 && page === '/' ? "§2's answer is the ruled line carrying its way into /dates - the state owes at least that one way" : 'the ring alone is a notice, not an answer (MS69 requires 2 or more)'}`);
   }
 
   // 5-7. The exits. Round-11 critique §1.2 (2026-12-10, operator-routed) re-specced the HERO's pair: the
@@ -188,12 +196,19 @@ export function verdict(html, plan, today, page) {
   // rule) stays on /dates, which the critique does not spec; the weights rule is the platform pair's, and
   // the hero's pair is deliberately two weights because the critique names one of them secondary.
   const heroState = page === '/';
-  const want = heroState
-    ? [
-        { cta: 'chat-page', href: '/chat', label: 'Join the chat to hear first' },
-        { cta: 'past-page', href: '/past', label: 'See past dates' },
-      ]
-    : standingExits(CONFIG_URLS);
+  const want = s2
+    ? (heroState
+        ? [{ cta: 'dates-page', href: '/dates', label: 'See the dates' }]
+        : [
+            { cta: 'discord-server', href: CONFIG_URLS.discordInvite, label: 'Join the chat on Discord' },
+            { cta: 'meetup-group', href: CONFIG_URLS.meetupGroup, label: 'Join the Meetup group' },
+          ])
+    : heroState
+      ? [
+          { cta: 'chat-page', href: '/chat', label: 'Join the chat to hear first' },
+          { cta: 'past-page', href: '/past', label: 'See past dates' },
+        ]
+      : standingExits(CONFIG_URLS);
   // Only the exit anchors are this gate's business. The notice also carries an inline chat path on /dates,
   // which is deliberately prose-weight (DESIGN.md prices an in-sentence path at its 24px line; D139 retired
   // the 40px step for buttons), and `check:cta-context` already audits every anchor's declared block.
@@ -204,7 +219,9 @@ export function verdict(html, plan, today, page) {
   for (const a of anchors) {
     const cta = (a.match(/data-cta="([^"]*)"/) ?? [])[1];
     seen.add(cta);
-    if (!controlWeight(a)) {
+    // §2's hero line is prose-weight by the letter's own shape (one line of text, not a control); every
+    // other exit anchor on a state this gate owns still owes its control treatment.
+    if (!controlWeight(a) && !(s2 && heroState)) {
       fails.push(`exit-not-control: ${page}'s notice links ${cta} as prose, not as a control (no rounded-control, inset-shadow-* or data-control)`);
     }
     if (!ctaBlock.split(/\s+/).includes(cta)) {
@@ -216,7 +233,9 @@ export function verdict(html, plan, today, page) {
       fails.push(`exit-missing: ${page}'s empty-window state paints ${seen.size} of ${want.length} exits; ${e.cta} (${e.href}) is absent — the notice offers its exits and paints fewer`);
     }
   }
-  if (!heroState) {
+  // The one-weight rule is the platform pair's (MS49 ask 1, S128); §2 ranks its two links by the letter
+  // itself (Discord primary, Meetup secondary), so the rule does not apply to the §2 state.
+  if (!heroState && !s2) {
     const weights = anchors
       .filter((a) => /data-cta="(meetup-group|facebook-group)"/.test(a))
       .map((a) => (a.match(/data-control="([^"]*)"/) ?? [null, 'none'])[1]);
@@ -297,36 +316,56 @@ if (selftest) {
   const hero = realPage('/');
   const dates = realPage('/dates');
 
+  // The ring state needs a clock the MS69 grammar still owns: dates exist but all sit past the 8-week
+  // horizon, so `plan.total > 0` and the §2 branch does not fire. @measured 2026-12-18: at 2026-09-11 the
+  // snapshot's first held date (2026-11-21) is past the horizon, shown=0, total=5.
+  const RING = '2026-09-11';
+  const ringPlan = scheduleWindow(rows, RING);
+  const ringOut = resolve('.design/rendered-ring-selftest');
+  const ringRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', RING, '--out', ringOut, '--quiet'], { capture: true, text: true });
+  if (ringRender.status !== 0) {
+    console.error(`check:empty-window:selftest: could not render the beyond-window snapshot (exit ${ringRender.status}): ${ringRender.stderr || ringRender.stdout}`);
+    process.exit(1);
+  }
+  const ringPage = (route) => readFileSync(join(ringOut, route === '/' ? 'index.html' : `${route.replace(/^\//, '')}.html`), 'utf8');
+  const ringHero = ringPage('/');
+  const ringDates = ringPage('/dates');
+
   // `divSpan` returns {open, close, text}, so the removal is a slice, not a `replace`: passing the object to
   // `String.prototype.replace` stringifies it as "[object Object]", matches nothing, and makes the planting a
   // silent no-op - the gate reports a clean control for a defect it was never given @measured 2026-12-03.
   const stripSpan = (html, needle) => { const s = divSpan(html, needle); return s ? html.slice(0, s.open) + html.slice(s.close) : html; };
   const strip = (html, needle) => html.replace(needle, '');
+  // Round 21 §2 (the operator's letter of 2026-12-17): at the all-past clock `/` and `/dates` answer with
+  // the §2 block, so every planting that reached into the MS69 ring's markup is re-anchored onto the ruled
+  // markup (D265 - a planting that matches nothing is a detector reporting clean), and the ring grammar's
+  // plantings move to the beyond-window render, the state §2 does not re-specify.
   const cases = [
     { name: 'clean control — the real all-past render', html: hero, expect: 'clean' },
     { name: 'clean control — /dates in the same state', html: dates, expect: 'clean' },
-    { name: '/dates: all dates past, no platform exit at all', html: dates.replace(/<a href="https:\/\/www\.meetup\.com[^>]*>[\s\S]*?<\/a>/g, '').replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/g, ''), expect: 'exit-missing' },
-    { name: '/dates: the Facebook exit deleted', html: dates.replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/, ''), expect: 'exit-missing' },
-    { name: '/dates: the Meetup exit kept, its sibling demoted to prose', html: dates.replace(/data-cta="facebook-group"\s+data-control="secondary"\s+class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink[^"]*"/, 'data-cta="facebook-group" class="text-ink underline"'), expect: 'exit-not-control' },
-    { name: '/dates: one exit made primary, the other left secondary — a ranking', html: dates.replace('data-cta="meetup-group" data-control="secondary"', 'data-cta="meetup-group" data-control="primary"'), expect: 'exit-weights-differ' },
-    // Round-11 §1.2: the hero's exits are the chat + past pair; each planting takes one of THEM.
-    { name: 'the hero\'s chat exit deleted', html: hero.replace(/<a href="\/chat"[^>]*data-cta="chat-page"[^>]*>[\s\S]*?<\/a>/, ''), expect: 'exit-missing' },
-    { name: 'the hero\'s past exit demoted to prose', html: hero.replace(/data-cta="past-page"\s+data-control="secondary"\s+class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink[^"]*"/, 'data-cta="past-page" class="text-ink underline"'), expect: 'exit-not-control' },
-    { name: 'the notice loses its block declaration', html: strip(hero, ' data-cta-block="chat-page past-page"'), expect: 'exit-undeclared' },
+    { name: "/dates: the §2 state's Discord exit deleted", html: dates.replace(/<a[^>]*data-cta="discord-server"[\s\S]*?<\/a>/, ''), expect: 'exit-missing' },
+    { name: "/dates: the §2 state's Meetup exit kept, its sibling demoted to prose", html: dates.replace(/data-control="primary"\s+class="[^"]*"/, 'class="text-ink underline"'), expect: 'exit-not-control' },
+    { name: '/dates: the §2 state cut back to the notice alone - both links gone', html: dates.replace(/<a[^>]*data-answer-block="discord-server"[\s\S]*?<\/a>/, '').replace(/<a[^>]*data-answer-block="meetup-group"[\s\S]*?<\/a>/, ''), expect: 'answer-blocks-thin' },
+    { name: "the §2 hero line's link to /dates deleted - the state owes one way in", html: hero.replace(/<a[^>]*data-answer-block="dates-page"[\s\S]*?<\/a>/, ''), expect: 'answer-blocks-thin' },
+    { name: 'the §2 hero line reverted to an old emptiness sentence', html: hero.replace('Next meeting — to be announced.', 'No date is on the calendar yet.'), expect: 'emptiness-phrasing' },
+    { name: 'an emptiness clause slipped into the §2 /dates body', html: dates.replace('<p class="mt-2 text-body text-ink-2 font-body">In the meantime', '<p class="mt-2 text-body text-ink-2 font-body">Nothing is listed right now. In the meantime'), expect: 'emptiness-phrasing' },
     { name: 'the empty-window block is deleted outright', html: stripSpan(hero, HANDLE), expect: 'empty-window-silent' },
-    { name: 'the status word reverts to "Nothing scheduled"', html: hero.replace('How the club keeps its dates', 'Nothing scheduled'), expect: 'emptiness-phrasing' },
-    { name: 'the hero\'s ruled state line reverted to an old emptiness sentence', html: hero.replace('No date is set yet.', 'No date is on the calendar yet.'), expect: 'emptiness-phrasing' },
-    { name: 'an emptiness clause slipped into the /dates platform introduction', html: dates.replace('<p class="mt-2 text-body text-ink-2 font-body">Meetup is where', '<p class="mt-2 text-body text-ink-2 font-body">Nothing is listed right now. Meetup is where'), expect: 'emptiness-phrasing' },
-    { name: 'the answer blocks cut back to the ring alone', html: stripSpan(hero, 'data-answer-block="exits"'), expect: 'answer-blocks-thin' },
-    { name: 'the /dates state cut back to the ring only - platforms, venue, contact and exits all gone', html: stripSpan(stripSpan(stripSpan(stripSpan(dates, 'data-answer-block="platforms"'), 'data-answer-block="venue"'), 'data-answer-block="contact"'), 'data-answer-block="exits"'), expect: 'answer-blocks-thin' },
     { name: 'a past date painted on the page in the same state', html: hero.replace('data-surface="no-next-meeting"', 'data-surface="no-next-meeting" data-date="2026-12-12"'), expect: 'notice-prints-a-date' },
     { name: 'a row printed behind the clock', html: dates.replace(/<section class="bg-paper py-8[^"]*"/, (m) => `${m} data-surface="row" data-date="2026-11-07"`), expect: 'past-date-painted' },
     { name: 'the notice painted while a date is ahead (the contradiction)', html: hero, plan: scheduleWindow(rows, '2026-12-01'), expect: 'notice-contradicts-the-window' },
+    // The MS69 grammar's plantings, on the state that still owns it (beyond-window: dates past the horizon).
+    { name: 'clean control — the ring hero at the beyond-window clock', html: ringHero, today: RING, plan: ringPlan, expect: 'clean' },
+    { name: 'clean control — the ring /dates at the same clock', html: ringDates, today: RING, plan: ringPlan, expect: 'clean' },
+    { name: "the ring hero's chat exit deleted", html: ringHero.replace(/<a href="\/chat"[^>]*data-cta="chat-page"[^>]*>[\s\S]*?<\/a>/, ''), today: RING, plan: ringPlan, expect: 'exit-missing' },
+    { name: "the ring hero's past exit demoted to prose", html: ringHero.replace(/data-cta="past-page"\s+data-control="secondary"\s+class="inline-flex items-center gap-2 px-6 py-4 rounded-control inset-shadow-rule text-label font-semibold text-ink[^"]*"/, 'data-cta="past-page" class="text-ink underline"'), today: RING, plan: ringPlan, expect: 'exit-not-control' },
+    { name: 'the ring /dates: one exit made primary, the other left secondary — a ranking', html: ringDates.replace('data-cta="meetup-group" data-control="secondary"', 'data-cta="meetup-group" data-control="primary"'), today: RING, plan: ringPlan, expect: 'exit-weights-differ' },
+    { name: 'the ring /dates: the Facebook exit deleted', html: ringDates.replace(/<a href="https:\/\/www\.facebook\.com[^>]*>[\s\S]*?<\/a>/, ''), today: RING, plan: ringPlan, expect: 'exit-missing' },
+    { name: 'the ring hero\'s status word reverts to "Nothing scheduled"', html: ringHero.replace('How the club keeps its dates', 'Nothing scheduled'), today: RING, plan: ringPlan, expect: 'emptiness-phrasing' },
   ];
 
   let bad = 0;
   for (const c of cases) {
-    const fails = verdict(c.html, c.plan ?? plan, TODAY, c.name.includes('/dates') ? '/dates' : '/');
+    const fails = verdict(c.html, c.plan ?? plan, c.today ?? TODAY, c.name.includes('/dates') ? '/dates' : '/');
     if (c.expect === 'clean') {
       if (fails.length) { bad++; console.log(`FAIL  ${c.name} is the clean control but the gate says: ${fails[0]}`); }
       else console.log(`ok    ${c.name}`);
