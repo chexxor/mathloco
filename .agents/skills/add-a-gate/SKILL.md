@@ -5,8 +5,14 @@ description: Adds a check to `npm run verify` the way this repo's gates are buil
 
 # Add a gate
 
-A gate in this repo is not a script that prints a warning. It is a mechanism that fails, on purpose, on
-the branch that introduces the defect. Five parts, and the fifth is the one people skip.
+A gate in this repo is a mechanism that fails, on purpose, on the branch that introduces the defect —
+and since **S240** (the operator's letter of 2026-12-19, **D696**) a failure has a severity, so the
+founding sentence is amended rather than kept: a gate is not *only* a script that blocks. **RED** (hard
+gate): a finding fails the run, blocks its needs-children, blocks merge. **YELLOW** (soft gate): a
+finding passes the run and merge but is named in the manifest and the session report; a persistent yellow
+carries a written waiver with a named trigger; no auto-escalation. **BLUE** (informational): passes and
+is named. A yellow nobody reads is still the defect class D245 punished — every yellow is named, and the
+session report pastes the warn count beside them. Five parts, and the fifth is the one people skip.
 
 ## The anatomy
 
@@ -21,7 +27,11 @@ the branch that introduces the defect. Five parts, and the fifth is the one peop
    decisions log, no NEXT.md. A gate that reads those must fall back to the tracked projection and say so
    (`check:plan` and `decision-index.mjs --check` both do), and the selftest must plant the clone case.
 5. **Wiring, in the same commit.** `package.json` + `scripts/gate-run.mjs`. A gate that is not in the
-   runner runs only when a human remembers it, which is not a gate.
+   runner runs only when a human remembers it, which is not a gate. The step row also **declares its tier**
+   (`tier: 'red' | 'yellow' | 'blue'`): every step in every set carries one explicitly, a missing tier
+   defaults to red, and `node scripts/gate-run.mjs --audit` refuses a silent default — the re-tally counts
+   tags, not defaults. The verdict arithmetic itself lives in `scripts/gate-verdict.mjs` and is proven by
+   `npm run gate:selftest`, which runs that module's selftest and the audit together.
 
 ## Run it
 
@@ -42,13 +52,23 @@ gate reports a file missing that is sitting beside it (`.notes/PITFALLS.md`, mea
 
 ## Scheduling, and why it matters
 
-| The gate reads | Put it | Because |
-|---|---|---|
-| source or config only | `DEPLOY`, before `build` | D118: a gate that can go red before anyone builds catches the defect on the branch that introduced it |
-| `dist/` | `DEPLOY` with `needs: ['build']` | the artifact does not exist yet |
-| a rendered page | `BROWSER`, `needs: ['check:render:dist']` | the browser set does not build; it stands or falls on `dist/` being fresh (`design/dist-fresh.mjs`) |
-| its own pool of browsers | `BROWSER` + `alone: true` | two browser pools in one wave flaked here: `check:logo` alone is 10s, beside the others it took 152s and failed twice |
-| files in `.notes/` | anywhere, with clone mode | see above |
+The tier is not decided by where the gate reads — it is decided by what a finding MEANS (the finding
+test, S240): "a visitor gets a broken page, wrong/missing information, a security or privacy hole, or
+the deploy fails" is **red**; "the composition, voice, or design record drifted from the ratified
+picture" is **yellow**; "here are the numbers, this is a report" is **blue**. Selftests inherit the tier
+of the gate they serve.
+
+| The gate reads | Put it | Because | Declare a tier |
+|---|---|---|---|
+| source or config only | `DEPLOY`, before `build` | D118: a gate that can go red before anyone builds catches the defect on the branch that introduced it | the finding test: a product-breaking or record-lying finding is red; composition/voice drift is yellow; a report is blue |
+| `dist/` | `DEPLOY` with `needs: ['build']` | the artifact does not exist yet | the same finding test — reading the artifact decides *when* it runs, not what a finding means |
+| a rendered page | `BROWSER`, `needs: ['check:render:dist']` | the browser set does not build; it stands or falls on `dist/` being fresh (`design/dist-fresh.mjs`) | composition probes are yellow against the ratified picture (S240); a truth finding on a page stays red |
+| its own pool of browsers | `BROWSER` + `alone: true` | two browser pools in one wave flaked here: `check:logo` alone is 10s, beside the others it took 152s and failed twice | same finding test |
+| files in `.notes/` | anywhere, with clone mode | see above | rig trust is red (S240 keeps the rig set red) |
+
+A persistent yellow carries its waiver on the step row — `waiver: { trigger: "..." }`, a named trigger,
+not a date — and when the operator rules on it, the ruling's D-id fills the waiver's `recorded` field in
+the same commit. No auto-escalation: a yellow stays yellow until a ruling moves it (S240 ruling 4a).
 
 A mutating selftest runs **after** the read-only probes that measure the same artifact — otherwise a
 planted page gets measured by a probe that reports a defect that never happened.

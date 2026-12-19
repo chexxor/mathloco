@@ -337,6 +337,16 @@ information-gathering in which a guess would cost the project a wrong number or 
   `check:rsvp-preference:selftest`, `check:ground:selftest`, `check:ics` - each plants the defect the check
   exists to catch and requires a named failure, plus a clean control so a green run means the check is not
   merely always green. A check without a selftest is an assertion, not a detector.
+- **Every gate carries a severity tier (S240, D696).** RED (hard gate): a finding fails the run, blocks its
+  needs-children, blocks merge. YELLOW (soft gate): a finding passes the run and merge but is named in the
+  manifest and the session report; a persistent yellow carries a written waiver with a named trigger; no
+  auto-escalation - a yellow stays yellow until a ruling moves it. BLUE (informational): passes and is
+  named - the probe class given a tier instead of an unlabelled exception. Selftests inherit the tier of
+  the gate they serve; the rig set stays red. The tier table lives in `scripts/gate-run.mjs` (one home per
+  rule), every step carries it explicitly, and `npm run gate:selftest` re-counts it: the audit
+  (`node scripts/gate-run.mjs --audit`) refuses a silent default, and the ruling's tally is 112 red /
+  112 yellow / 0 blue @measured 2026-12-19 by that audit. The truth class - calendar/feed/privacy/
+  deployability, the service-audit P0 class - stays red by construction; demotion never touches it.
 - **Before adding a check to `verify`, read** `.agents/skills/add-a-gate/SKILL.md`; its `--audit` lists the
   scripts that have drifted out of the runner, and every script deliberately outside `verify` carries its
   reason (D269).
