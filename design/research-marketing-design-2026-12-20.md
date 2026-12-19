@@ -362,6 +362,38 @@ milestones, skills, gates, copy, tokens, or markup is made here.
    unchanged. *Ranking changes if* a second surface besides status text
    signals by colour alone.
 
+## G. Decision notes — pros, cons, recommendation (for the operator; none taken)
+
+1. **Fluid type (E1).** Adopt `clamp()` interpolation: pro — one adaptive design,
+   no per-breakpoint type debt (Rutter); con — re-measures every heading size
+   and risks the ratified fingerprint. Recommendation: **adopt, but as its own
+   milestone after the merge chain** — do not bundle with the R1 fix.
+2. **Nav 32 px targets (E2).** Rule the exception: pro — keeps the @320 floor
+   that R1 just fixed; con — below the 44 px phone bar DESIGN.md sets.
+   Recommendation: **rule the exception explicitly** (it is already de facto
+   ruled by the R1 ruling; write it down).
+3. **Leading bands (E3).** Retune companions: pro — meets Decanter's 1.2–1.5
+   band; con — display 1.08 is a deliberate tight-display choice, not an error.
+   Recommendation: **leave as-is**; record this site's ≥1.2 rule as the
+   authority over Decanter's band.
+4. **Body 17.6 px (E4).** Raise to 20 px: pro — Decanter's long-form floor;
+   con — Rutter's own @min body was 17 px, and 17.6 is on the ×1.2 ramp.
+   Recommendation: **leave as-is**.
+5. **Button-state probe (E5).** Add a gate: pro — closes an unmeasured A1
+   lesson; con — new gate cost in `verify` for a surface already ruled by
+   DESIGN.md's hover rule. Recommendation: **defer** until a second state
+   surface ships.
+6. **Stand-alone label census (E6).** Manual census: pro — cheap, one pass;
+   con — judgement call, not automatable cleanly. Recommendation: **do the
+   manual pass at the next copy round**; no gate.
+7. **Social-proof effect (E7).** No action available in scope. Recommendation:
+   **record as a known unknown**; revisit only with a usability study.
+8. **Baseline rhythm (E8).** Add a probe: pro — closes B3; con — per-step px
+   leading makes a true baseline grid a redesign, not a check.
+   Recommendation: **defer**.
+9. **Colour-alone census (E9).** One manual audit: pro — cheap; con — likely
+   clean (status is also verbal). Recommendation: **do it with E6**.
+
 ## F. What was deliberately not done
 
 No PLAN.md, milestone, skill, gate, copy, token, or markup change; no A/B
