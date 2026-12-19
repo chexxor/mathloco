@@ -146,7 +146,7 @@ const heroExits = [
 </div>
 
 {show('platforms') && platformIntros.length > 0 && (
-  <div class="mt-4 max-w-measure" data-answer-block="platforms">
+  <div class="mt-4" data-answer-block="platforms">
     <p class="text-label font-medium text-ink-3">Where the club posts its dates</p>
     {/* One `<p>` per platform, punctuated, so `design/copy-reading.mjs` reads each as a sentence and
        `check:content`'s near-duplicate scan can see it: an inline `<span>` would split the unit and start the
@@ -156,7 +156,7 @@ const heroExits = [
 )}
 
 {show('topics') && topicList.length > 0 && (
-  <div class="mt-4 max-w-measure" data-answer-block="topics">
+  <div class="mt-4" data-answer-block="topics">
     <p class="text-label font-medium text-ink-3">What the club takes up</p>
     {/* No terminal punctuation on purpose: these are labels, not sentences, so `check:copy-index`'s sentence
        filter and `check:content`'s near-duplicate scan read them as furniture rather than as prose competing
@@ -170,7 +170,7 @@ const heroExits = [
 )}
 
 {show('venue') && venueLine && (
-  <div class="mt-4 max-w-measure" data-answer-block="venue">
+  <div class="mt-4" data-answer-block="venue">
     <p class="text-label font-medium text-ink-3">Where the club sits</p>
     {/* Painted only on the surfaces that do not already say it: on `/` the hero lede carries the same venue
        type, and `check:content`'s `near-duplicate-surface` rule fails a same-page repeat the moment it ships. */}
@@ -179,14 +179,14 @@ const heroExits = [
 )}
 
 {show('how') && howLines.length > 0 && (
-  <div class="mt-4 max-w-measure" data-answer-block="how">
+  <div class="mt-4" data-answer-block="how">
     <p class="text-label font-medium text-ink-3">How a meeting works</p>
     <p class="mt-2 text-body text-ink-2 font-body">{howLines.join(' ')}</p>
   </div>
 )}
 
 {show('note') && closedOff > 0 && (
-  <div class="mt-4 max-w-measure" data-answer-block="note">
+  <div class="mt-4" data-answer-block="note">
     {/* Generated from the count the page already computes, so the line cannot go stale on the next harvest the
        way a typed sentence did (D320). It names why a date is not on this list without calling the calendar
        empty, which is what `check:empty-window` now enforces. */}
@@ -197,7 +197,7 @@ const heroExits = [
 )}
 
 {show('contact') && leader && (
-  <div class="mt-4 max-w-measure" data-answer-block="contact" data-cta-block="chat-page">
+  <div class="mt-4" data-answer-block="contact" data-cta-block="chat-page">
     {/* The route to a person, in the operator's own terms ("recommend they contact the group leadership via a
        chat platform or social platform, and provide a name and links to get them started"). The name is data,
        not markup (D415): `content.leadership` holds it with its source, so a change is a one-line edit.

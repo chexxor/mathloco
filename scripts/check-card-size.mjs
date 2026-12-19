@@ -521,8 +521,16 @@ CASES.push({ id: 'control-stacked-short-copy', expect: 'clean', run: () =>
     const short = parts.length > 1 ? parts[parts.length - 1] : full;
     return tag.replace(/data-venue-address="[^"]*">[^<]*<\/p>/, `data-venue-address="${short}">${short}</p>`);
   })) });
+// Re-derived 2026-12-18 (Ruling 9, operator letter 2026-12-18): the cap left the markup for the shell's
+// [data-surface="next-meeting"] rule, so the tag carries no `max-w-` token to remove — the planting threw
+// "changed nothing" @measured 2026-12-18 by `npm run check:card-size:selftest` (1 of 54 wrong), the same
+// anchor-rot class the 2026-12-14 note above names. The mutator now removes the token when a tag carries
+// one and overrides the sheet rule (`max-inline-size:none` on the tag) when it does not: both end at an
+// uncapped card — the shape this control measures — and the case survives either home for the cap (D265).
 CASES.push({ id: 'control-wide-short-card', expect: 'clean', run: () =>
-  plant('wide-short', (h) => h.replace(WRAPPER_RE, (m) => m.replace(/\bmax-w-[^"\s]+/, ''))) });
+  plant('wide-short', (h) => h.replace(WRAPPER_RE, (m) => (/\bmax-w-[^"\s]+/.test(m)
+    ? m.replace(/\bmax-w-[^"\s]+/, '')
+    : m.replace(/>$/, ' style="max-inline-size:none">')))) });
 
 // The thresholds, pinned from BOTH sides (D471, the pitfall register's "a selftest that stays green when a
 // threshold constant is mutated"): the plantings above are all far below the bars, so nothing in them proves

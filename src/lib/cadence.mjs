@@ -15,7 +15,7 @@
  * by accident.
  *
  * Nothing here decides whether a word is *true*. `series.config.mjs` holds the real spacing (two 14-day
- * series, D175) and Mobilizon 5.2.4 has no series object at all (D189), so any cadence word on a page is a
+ * series, D175) and the calendar software (5.2.4) has no series object at all (D189), so any cadence word on a page is a
  * claim our artifact makes about a rhythm the source cannot confirm.
  */
 

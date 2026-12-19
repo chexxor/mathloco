@@ -114,10 +114,17 @@ function readPages(distRoot) {
  *  they can use - and the alternative was raising `hollow.count` to carry a sentence the author supplied, which
  *  is the defect this floor exists to prevent. D92's own words are the reason a year is a fact and a frequency
  *  word is not: publish series names and real dates.
+ *
+ *  The relative durations (week/weeks/month/months) landed 2026-12-18 with round 21 §1's publication horizon
+ *  (`datesAhead` = "Dates are set a few weeks ahead.", the /dates lede's second sentence). Same precedent: the
+ *  sentence tells the reader the horizon the schedule is published on - a missing row is not a denial, which is
+ *  a thing a reader can use - and the alternative was raising `hollow.count` to carry a sentence the deck
+ *  supplied. check-cadence-claim's third backer reads the same sentence as the horizon (STATE turn-4 item 8).
  */
 const FACT_RE = new RegExp([
   '\\b(19|20)\\d{2}\\b',
   '\\b(january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|noon|midnight|morning|evening|afternoon)\\b',
+  '\\b(week|weeks|month|months)\\b',
   '\\b\\d{1,2}(:\\d{2})?\\s*(am|pm)\\b',
   '\\b(minneapolis|twin cities|saint paul|coffee shop|coffee|bakery|bakeries|brewery|breweries|cafe|market|table|lounge|chat)\\b',
   '\\b(meetup|discord|facebook|booking|eventbrite)\\b',

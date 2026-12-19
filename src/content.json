@@ -106,11 +106,11 @@
     ]
   },
   "schedule": {
-    "source": "the club's own calendar: Mobilizon (self-hosted), read by social-event-publisher and handed to this repo as a commit at data/events.json, which is published as /events.ics (D70, D73; the fetch moved out of this repo on 2026-11-23, MS42, ADR-0010)",
+    "source": "the club's own calendar (self-hosted), read by social-event-publisher and handed to this repo as a commit at data/events.json, which is published as /events.ics (D70, D73; the fetch moved out of this repo on 2026-11-23, MS42, ADR-0010; the feed's platform name left the site with operator ruling 7, 2026-12-18)",
     "_source": "Corrected 2026-11-04: the earlier line here said the operator still had to provision a calendar and so 'no date on this page is knowable'. That stopped being true the day the group feed was harvested (D169) — the rows now live in data/events.json, which `src/lib/events.mjs` reads, and `upcoming` below is retired in favour of it. `src/content.json` keeps the words around the dates (the empty state), not the dates.",
     "changeNote": {
-      "value": "Dates can change — check here before you plan around one.",
-      "source": "MS48 (S126, D509). Derived from what this build already does, not from an opinion: `data/events.json` is a snapshot handed to this repo by social-event-publisher (ADR-0010, D471) and `/events.ics` publishes a raised SEQUENCE when a date moves (`scripts/check-ics.mjs`, D72), so every date on a page is the date as of the last read, never a promise. The sentence's whole job is to say that out loud to a visitor, which is why it is a slot rather than markup: the operator can re-word it from a phone without touching a component (the D381 mechanism).",
+      "value": "A date can change or be cancelled — check this page before you plan around one. RSVP on Meetup and you will be told if it moves.",
+      "source": "round 21 §1 (the operator's letter of 2026-12-17): the /dates closing, verbatim. It replaces the MS48 sentence and absorbs notifyLine's role — the second sentence is where a date change reaches the reader. MS48 (S126, D509). Derived from what this build already does, not from an opinion: `data/events.json` is a snapshot handed to this repo by social-event-publisher (ADR-0010, D471) and `/events.ics` publishes a raised SEQUENCE when a date moves (`scripts/check-ics.mjs`, D72), so every date on a page is the date as of the last read, never a promise. The sentence's whole job is to say that out loud to a visitor, which is why it is a slot rather than markup: the operator can re-word it from a phone without touching a component (the D381 mechanism).",
       "asOf": "2026-11-28",
       "note": "MS76 (round 6, **F5**, **S178**): `/dates` takes this from the page lede now, not from the 'How it works' card, because that card ships on `/` only (**S182**). It does NOT sit in the hero meeting card: MS48's fold gate measures that card at 320x844 with a 40px headroom bar, and one more line in it is 24px @measured 2026-11-28 by `npm run check:card-size` (D509)."
     },
@@ -123,7 +123,7 @@
     "upcoming": [],
     "_upcoming": "Retired: the rows moved to data/events.json so the page and /events.ics cannot disagree about a date. This stays an empty array on purpose — if anything ever reads it again, the gate would then be auditing a second source of truth.",
     "empty": {
-      "_rule": "MS69 (S156, D550): only the platform line survives here. The three sentences this slot used to hold - \"Nothing scheduled\", \"No date is on the calendar yet.\" and \"Dates are set in the club's Discord and posted on Meetup, where the calendar and the sign-up live\" - were DELETED, not reworded: an empty calendar is a state the surface is in, not a fact a reader can use, and the surfaces now answer with the club's own record instead (the cadence, the venue, the threads the club takes up). `scripts/check-empty-window.mjs` fails any emptiness phrasing that reaches a calendar surface, so a re-worded version of the same idea cannot come back through this slot.",
+      "_rule": "MS69 (S156, D550): the platform line answers for the surfaces that still carry it. Round 21 §2 (the operator's letter of 2026-12-17) re-specced the zero state on the two surfaces it names: `/dates` answers with the §2 lede/body/links below (the naming headline is `h1`, the cadence + where-the-next-dates-are-posted is `lede`, what the reader can do meanwhile is `body`, the two ways in are the resolver's own chat + Meetup rows), and `/` replaces the meeting card with the one §2 line (`homeLine`). `platformLine` and `platformIntros` survive for `/past`, which §2 does not touch. `scripts/check-empty-window.mjs` fails any emptiness phrasing that reaches a calendar surface outside the ruled state line (`h1`), so a re-worded version of the same idea cannot come back through this slot.",
       "platformIntros": {
         "source": "the operator's letter of 2026-12-03: 'an idea would be to introduce the event platforms we use and briefly introduce each of them'. The two roles are the ones `RSVP_PLATFORMS` in src/lib/rsvp.mjs names (Meetup and Facebook, S021/D280) and the `gives` clauses src/pages/join.astro already prints under each link (D531), so the sentences introduce a platform the tree already records rather than a new claim about the club.",
         "asOf": "2026-12-03",
@@ -139,6 +139,26 @@
         "value": "The club announces every date in its Meetup group and posts it in its Facebook group, and joining either one is how a person hears about the next one.",
         "source": "MS50 (S130, D514). The two platforms are the ones `RSVP_PLATFORMS` in src/lib/rsvp.mjs names (Meetup and Facebook, MS49 ask 1, S021/D280), and the two URLs are the ones src/config.json declares with dated stamps: `meetupGroup` answered 200 @verified 2026-11-10, `facebookGroup` is operator-confirmed @confirmed 2026-11-11 and is probe-blind (PROBE_BLIND_KEYS). Written as a slot so the author can re-word it without touching a component (the D381 mechanism).",
         "asOf": "2026-11-30"
+      },
+      "h1": {
+        "value": "No date is set yet.",
+        "source": "round 21 §2 (the operator's letter of 2026-12-17): the zero state, verbatim. The state goes live the morning of 2026-12-20, when the feed's last held date (2026-12-19) has finished.",
+        "asOf": "2026-12-17"
+      },
+      "lede": {
+        "value": "Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session. The next dates are posted here, on Meetup, and in the chat as soon as they are set.",
+        "source": "round 21 §2 (the operator's letter of 2026-12-17): the zero state, verbatim. The state goes live the morning of 2026-12-20, when the feed's last held date (2026-12-19) has finished.",
+        "asOf": "2026-12-17"
+      },
+      "body": {
+        "value": "In the meantime the chat is open, and the Meetup group will tell you when a date is posted.",
+        "source": "round 21 §2 (the operator's letter of 2026-12-17): the zero state, verbatim. The state goes live the morning of 2026-12-20, when the feed's last held date (2026-12-19) has finished.",
+        "asOf": "2026-12-17"
+      },
+      "homeLine": {
+        "value": "Next meeting — to be announced.",
+        "source": "round 21 §2 (the operator's letter of 2026-12-17): the zero state, verbatim. The state goes live the morning of 2026-12-20, when the feed's last held date (2026-12-19) has finished. The line links to /dates ('See the dates'); the two spaces the brief shows between the sentences are the markup's, and HTML paints one.",
+        "asOf": "2026-12-17"
       }
     }
   },
@@ -187,16 +207,16 @@
     "_note": "true draws measured shot-cards in the reserved photo places (PS-1, PS-3) so a preview shows the geometry a real photograph will take. It is only ever true in src/content.local.json: check:content fails a build whose HTML carries a placeholder fill."
   },
   "hostLine": {
-    "value": "Ask anyone at the table — the host is usually the one with a math book.",
-    "source": "round-8 review, 2026-11-18, Home/Add 'one sentence naming a human' + copy line 'Ask for [host name]; they're usually the one with the laptop open.' The standing grant S052/D381 is what lets reviewer-drafted copy ship marked, same as studySessionShape (D432). This tree holds no roster of hosts and no name for one, so the shipped sentence says 'the host' rather than inventing one (D415 forbids shipping a literal bracket).",
-    "asOf": "2026-12-06",
+    "value": "Ask anyone at the table — the host is usually the one with a math book. Or Alex Berg, the club's named contact, in the club's chat.",
+    "source": "round 21 §1 (the operator's letter of 2026-12-17): the footer contact string, verbatim. The first sentence is the round-8 line (S052/D381, 'the host' rather than an invented name, D415); the second names Alex Berg, which is the operator's own letter writing the name — D558's trigger ('the name stays unshipped until the operator writes it') fired on 2026-12-17.",
+    "asOf": "2026-12-17",
     "correction": "docs/reply-to-the-communication-review-round-8-2026-11-18.md §4 ledger C7 — the operator supplies a host name here; the sentence then names them. Keep the sentence in this slot: a name in markup is a claim no source can follow.",
-    "note": "The operator's letter of 2026-12-06 changed the identifying detail from 'the laptop open' to 'a math book' (**S194**/**D589**): the club is a math book club, and the object a stranger can see on the table is the book, not a screen. MS76 (F11, **S187**/**D582**) reworded the sentence on 2026-12-05: `check:claim-link`'s `band-ask-names-no-one` rule fails a closing-band instruction that tells the reader to ask for a role nobody names. This tree still holds no roster of hosts, so the ask moved from an unnameable role ('ask for the host') to something a reader can actually do at the meeting (ask anyone seated), with the laptop as how to spot the host. Naming a person here is the operator's letter (**D558** supplies the name for the calendar states; the band is a different surface) and stays unshipped until they write it."
+    "note": "The operator's letter of 2026-12-06 changed the identifying detail from 'the laptop open' to 'a math book' (**S194**/**D589**): the club is a math book club, and the object a stranger can see on the table is the book, not a screen. MS76 (F11, **S187**/**D582**) reworded the sentence on 2026-12-05: `check:claim-link`'s `band-ask-names-no-one` rule fails a closing-band instruction that tells the reader to ask for a role nobody names. This tree still holds no roster of hosts, so the ask moved from an unnameable role ('ask for the host') to something a reader can actually do at the meeting (ask anyone seated), with the laptop as how to spot the host. Naming a person here was the operator's letter (**D558** supplies the name for the calendar states; the band is a different surface) and stayed unshipped until they wrote it — round 21 §1 (2026-12-17) wrote it: the footer contact now names Alex Berg, in the club's chat."
   },
   "pastLine": {
-    "value": "The club's first year was 2019.",
+    "value": "Meeting since 2019.",
     "source": "the operator's vision letter of 2026-11-19, docs/the-authors-vision-2026-11-19.md §3: 'The first year wwas 2019' (read as: the first year was 2019). The year is the author's; the sentence's wording is the delegate's. It closes the emptiness this slot carried because no record in this tree names a first meeting - `data/events.json` starts at 2026-11-07 and the apex's own page is not in this tree (**D245**).",
-    "asOf": "2026-11-19",
+    "asOf": "2026-12-17",
     "correction": "docs/the-authors-vision-2026-11-19.md §3 - the operator rewords the sentence here; docs/reply-to-the-communication-review-round-8-2026-11-18.md §4 ledger C8 is the row whose trigger this non-empty value meets. WhyJoinUs.astro paints it on `/`, beside the host sentence.",
     "note": "One year, one sentence. A round that turns it into an age ('over seven years of mathematics') is a derived count with no source, which is D92's defect; the year and the age are different claims, and only the first has a hand behind it. `check:dated-surfaces` does not read a bare year as a calendar date (its DATE_TEXT needs a month name or an ISO date @measured 2026-11-19 by reading its own pattern), so this sentence adds no date string and the ruled set of dated surfaces is unchanged - 5 built pages, 2 printing a date (`/` carries one already, the hero's next date under D340) @measured 2026-11-19 by `npm run check:dated-surfaces`."
   },
@@ -206,6 +226,12 @@
     "asOf": "2026-12-09",
     "correction": "the operator corrects this claim by editing this value; the slot is the one home of the words, and a cleared slot paints no row (record 0010). The trigger that decides WHEN the claim paints stays rhythmSentence's - the published rows showing the gap (D383) - so a rhythm the rows stop supporting leaves the page with or without this slot.",
     "note": "Round 10 D5 (S222/D622): repetition builds memory only if the words are the same, so the rhythm claim renders identically on / (the particulars list's Rhythm row), /dates (the masthead lede) and /join (the particulars list's Rhythm row), all from this slot. The generated sentence (comma-joined) was the previous wording; the critique's semicolon is the ratified one. I07 owns the idea; check:content's cadence rule is licensed by cadence.source, which names \"every other week\" and therefore the gap word \"every other\"."
+  },
+  "datesAhead": {
+    "value": "Dates are set a few weeks ahead.",
+    "source": "round 21 §1 (the operator's letter of 2026-12-17): the /dates lede's second sentence, verbatim. The lede's old second and third sentences (the cadence-pause gap claim) are deleted by §1, not reworded — the old claim that study sessions happen between dates is false while the feed has one date, and that string is banned.",
+    "asOf": "2026-12-17",
+    "note": "Paints in the /dates masthead lede, immediately after the rhythmClaim sentence (Schedule.astro). I76 owns the idea. A slot rather than markup for the same reason rhythmClaim is one (the D381 mechanism): the author can re-word how far ahead the calendar is set without touching a component."
   },
   "noSyllabus": {
     "value": "There is no syllabus, no reading list to keep up with, and no current focus. Nobody sets an agenda. People bring what they are curious about, and the conversation runs in the club's chat.",

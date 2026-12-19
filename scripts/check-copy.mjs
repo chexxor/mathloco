@@ -25,6 +25,11 @@
 // purpose. The phrase itself is held by `check:copy-index` R8 (the metadataOnly claim reads the built slots);
 // this gate holds the shape, the city and the dash.
 //
+// **Round 21 §1 (letter 2026-12-17)** re-spoke the pair's wording: the title is the short form
+// "Matheapolis — a Minneapolis math club" with an em-dash joiner, `seo.title` followed it in the same commit,
+// and `titleDescriptor` takes the em-dash form alongside the hyphen and colon ones. The gate holds the shape
+// (coupling, city, dash discipline); the wording lives in the slots, and the slots are what the deck rules (D413).
+//
 // What it does NOT fix, and says so out loud: the ARTICLE. The lane drops the article because it is a label; a
 // title keeps it because a title is read as a sentence fragment ("Matheapolis - a Minneapolis math club"). Both
 // forms were measured in the lane's own face and case: 243.7px without the article and 257px with it, in a
@@ -93,7 +98,11 @@ function wordmark(root) {
 // A title slot is "<wordmark> - a <descriptor>". Returns the descriptor half, or null if the shape is not that.
 function titleDescriptor(title, name) {
   if (!title || !name) return null;
-  const prefixes = [`${name} - a `, `${name} - `, `${name}: `];
+  // Round 21 §1 (letter 2026-12-17) re-spoke the title with an em-dash joiner ("Matheapolis — a Minneapolis
+  // math club"); the gate's needle follows the copy (D413), so the em-dash form is a title slot's shape too.
+  // The hyphen and colon forms stay: the slot's history carries them, and a planting that reverts to either
+  // still reads the slot instead of crashing the reader.
+  const prefixes = [`${name} \u2014 a `, `${name} - a `, `${name} \u2014 `, `${name} - `, `${name}: `];
   for (const p of prefixes) if (title.startsWith(p)) return title.slice(p.length);
   return null;
 }
@@ -235,13 +244,16 @@ const MUTATIONS = [
   {
     name: 'a title keeps the superseded metro pair',
     file: 'src/config.json',
-    apply: (t) => t.replace(`"title": "Matheapolis - A Minneapolis math club with a shared table — no membership, no testing."`, `"title": "Matheapolis - A Minneapolis${EN_DASH}St. Paul math club with a shared table — no membership, no testing."`),
+    // Re-derived for round 21 §1's short title (the old planting's string no longer exists in the tree, and a
+    // planting whose replace() is a no-op plants nothing - D265).
+    apply: (t) => t.replace(`"title": "Matheapolis — a Minneapolis math club"`, `"title": "Matheapolis — a Minneapolis${EN_DASH}St. Paul math club"`),
     expect: ['slot-coupling', 'metro-pair'],
   },
   {
     name: 'a title goes back to the region word',
     file: 'src/pages/index.astro',
-    apply: (t) => t.replace("title='Matheapolis - A Minneapolis math club with a shared table — no membership, no testing.'", "title='Matheapolis - a Twin Cities math club with a shared table — no membership, no testing.'"),
+    // Re-derived for round 21 §1's short title (D265).
+    apply: (t) => t.replace("title='Matheapolis — a Minneapolis math club'", "title='Matheapolis — a Twin Cities math club'"),
     expect: ['slot-coupling', 'region-word'],
   },
   {
@@ -272,13 +284,15 @@ const MUTATIONS = [
   {
     name: 'a metro pair reappears joined with a hyphen',
     file: 'src/config.json',
-    apply: (t) => t.replace(`"title": "Matheapolis - A Minneapolis math club with a shared table — no membership, no testing."`, `"title": "Matheapolis - A Minneapolis-St. Paul math club with a shared table — no membership, no testing."`),
+    // Re-derived for round 21 §1's short title (D265).
+    apply: (t) => t.replace(`"title": "Matheapolis — a Minneapolis math club"`, `"title": "Matheapolis — a Minneapolis-St. Paul math club"`),
     expect: ['slot-coupling', 'metro-pair', 'dash-discipline'],
   },
   {
     name: 'the page stops duplicating the config title',
     file: 'src/pages/index.astro',
-    apply: (t) => t.replace("title='Matheapolis - A Minneapolis math club with a shared table — no membership, no testing.'", "title='Matheapolis'"),
+    // Re-derived for round 21 §1's short title (D265).
+    apply: (t) => t.replace("title='Matheapolis — a Minneapolis math club'", "title='Matheapolis'"),
     expect: ['slot-coupling'],
   },
   {

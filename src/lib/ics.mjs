@@ -37,8 +37,8 @@
  *     (round-11 §1.5): a stamp that moves with the build is honest about a file the build regenerates, and the
  *     byte-identity assertion became "the same snapshot rendered with the same stamp and clock twice" — which
  *     `scripts/check-ics.mjs` plants that way.
- *   - instants carry `TZID=America/Chicago` with a `VTIMEZONE`, never a bare `Z` (D169: Mobilizon 5.2.4's
- *     exporter writes wall-clock numbers wearing a `Z`, and read literally that puts a bakery social at 06:00).
+ *   - instants carry `TZID=America/Chicago` with a `VTIMEZONE`, never a bare `Z` (D169: the calendar software's
+ *     (5.2.4) exporter writes wall-clock numbers wearing a `Z`, and read literally that puts a bakery social at 06:00).
  *
  * Node/Vite only: `src/` is build-time and Worker code, so this module uses no `node:` built-ins.
  */
@@ -50,13 +50,11 @@ import { scheduleWindow, todayInZone, calendarDate } from './event-window.mjs';
 // decides it per date (`feedUrl()`), and the gate that reads the shipped bytes (`scripts/check-ics.mjs`) re-runs
 // the same lookup, so a feed whose URL field and the lookup disagree go red rather than shipping two surfaces
 // that promise "the page for this date" and point at different platforms.
-// MS42 (S092, D471, ADR-0010): the lookup's page list is `EVENT_PAGES`, and it is empty until the handoff carries
-// a per-platform link set (docs/spec/event-data-handoff.md, §the change request). So today `feedUrl()` returns
-// null for every row and the `URL` is the row's **own** `url` — the club's own page for the date, which is the
-// one per-date page the handoff is required to carry (docs/spec/event-data-handoff.md, the row-field table).
-// That is a change in what a subscriber lands on, and it is written down rather than left quiet: the site's
-// pages name no Mobilizon link today, so the feed points at a page the page does not. The change request is what
-// closes the gap on both surfaces at once.
+// MS42 (S092, D471, ADR-0010): the lookup's page list is `EVENT_PAGES`, filled per platform as the handoff
+// carries links (docs/spec/event-data-handoff.md, §the change request); round 21 §1 (letter 2026-12-17) filled
+// the club's Meetup list. `feedUrl()` returns the date's own page when the build holds exactly one for it, and
+// the `URL` line is omitted when it does not (operator ruling 7, 2026-12-18: the feed names no link the site
+// does not paint — the row's own `url` is a calendar-feed page, and the feed sends no subscriber to one).
 import { EVENT_PAGES, feedUrl } from './rsvp.mjs';
 
 export const CRLF = '\r\n';
@@ -230,12 +228,12 @@ export const vevent = (row, calendar) => {
   lines.push(contentLine('DESCRIPTION', null, escapeText(feedDescription(row))));
   // D398 (round-6 review, feed/Revise): the URL a subscriber follows has to be the page this site means by
   // "the page for this date", not whichever page a scraper happened to read. `feedUrl()` returns one only when
-  // this build holds exactly one open page for the row's date and hour; when it does not, the row's own `url`
-  // stays, because that is the page the publisher says the date has (MS42: the lookup's list is empty until the
-  // change request lands, so this is the branch every published row takes today).
+  // this build holds exactly one open page for the row's date and hour; when it does not, the row carries no
+  // URL line (operator ruling 7, 2026-12-18: the feed names no link the site does not paint, and the row's own
+  // `url` is a calendar-feed page). The event image is not published either — the same ruling removes the
+  // feed's media links; the image URL stays a fact of the snapshot (`data/events.json`), not of the file.
   const own = feedUrl(row, EVENT_PAGES.meetup);
-  if (own || row.url) lines.push(contentLine('URL', null, own ?? row.url));
-  if (row.image) lines.push(contentLine('ATTACH', 'FMTTYPE=image/png', row.image));
+  if (own) lines.push(contentLine('URL', null, own));
   lines.push('END:VEVENT');
   return lines;
 };

@@ -52,7 +52,7 @@
  *
  * **An entry's `alt` is empty on purpose** when the frame has no sentence to quote (D324, 2026-11-14, superseding the
  *  strings this table used to carry: "The club's own event image for this social", 8 words that described the file
- *  rather than the picture). Nobody here has seen the frame — the session's model takes no images, and Mobilizon's
+ *  rather than the picture). Nobody here has seen the frame — the session's model takes no images, and the feed's
  *  `picture` objects are `{name, url, uuid}`, filenames rather than sentences — so D170 forbids inventing a description
  *  and the honest option was a declaration: WCAG's rule for an image whose information is already in the adjacent text
  *  is `alt=""`, and `scripts/check-alt.mjs` fails an empty alt that does not declare itself (`data-decorative="true"`

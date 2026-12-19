@@ -3,7 +3,9 @@
  *
  * Why this module exists (S019, D265, 2026-11-10). The operator's ruling is that the site does not need an
  * RSVP page of its own: "the website just needs functionality to make it easy for a user to rsvp at a site
- * that they prefer to rsvp on", and "only support RSVPs for what exists in mobilizon". So the affordance is
+ * that they prefer to rsvp on", and "only support RSVPs for what exists in the club's calendar" — the
+ * operator's 2026-11-10 words named the feed's platform then; ruling 7 (2026-12-18) takes the name off the
+ * site, and the decision record keeps the original quotation. So the affordance is
  * a per-date cluster of links sitting on the row that already prints the date, and the set of dates it may
  * appear on is exactly the set `src/lib/event-window.mjs` decides to print.
  *
@@ -30,8 +32,8 @@
  *      is how a bad URL reaches a page with every gate green).
  *   2. **`DISCORD_EVENT_URL_SHAPE`** — the same argument for the guild scheduled-event URL, so the reader of a
  *      page set and the page gate cannot disagree about what a Discord event page looks like (D274).
- *   3. **the match key** — date + wall-clock `HH:MM` (docs/spec/source-contract.md §2). Meetup and Mobilizon
- *      are two calendars (measured 2026-11-09: 4 Mobilizon rows, 26 Meetup records); attaching a sign-up link
+ *   3. **the match key** — date + wall-clock `HH:MM` (docs/spec/source-contract.md §2). Meetup and the club's
+ *      calendar are two calendars (measured 2026-11-09: 4 calendar rows, 26 Meetup records); attaching a sign-up link
  *      to a date whose hour the organizer has not settled would attach it to a meeting that may not be the
  *      one the page is describing.
  *
@@ -129,10 +131,39 @@ export const PROBE_BLIND_KEYS = new Set(['facebookGroup']);
  *  `SNAPSHOT_FRESH_DAYS`), so a frozen file would have failed its own gate the next day with no command left to
  *  run — D471's class exactly: a gate whose remedy nobody can perform.
  *
- *  What a visitor gets instead, per date: `signUpPaths()` falls back to the club's standing links — *Join the
- *  Meetup group*, *Join the Discord chat* — which are hand-declared in `src/config.json`, shape-checked, and
- *  re-measurable with `npm run check:rsvp:links`. The hole is a named state, not a blank (DESIGN.md "States"). */
-export const EVENT_PAGES = { meetup: [], discord: [] };
+ *  What a visitor gets per date when this list has no page for it: `signUpPaths()` falls back to the club's
+ *  standing links — *Join the Meetup group*, *Join the Discord chat* — which are hand-declared in
+ *  `src/config.json`, shape-checked, and re-measurable with `npm run check:rsvp:links`. The hole is a named
+ *  state, not a blank (DESIGN.md "States").
+ *
+ *  **Round 21 §1 (the operator's letter of 2026-12-17) fills the first entry.** The deck makes the date's own
+ *  Meetup sign-up page the RSVP for that date (the hero's primary button and the row link both carry it), and
+ *  it rules the destination a slot, not a URL typed into markup: "the next event's Meetup URL, from the same
+ *  data as the date line." The row cannot carry it — `check:ics`'s `sourced-rows` fails any non-`_` field
+ *  outside the D70 row shape @measured 2026-12-18 — so the entry lives here, in the seam MS42/D471 built for
+ *  exactly this: the day the publisher's per-platform link-set handoff
+ *  (docs/spec/event-data-handoff.md §"The change request") arrives, this constant becomes a projection of
+ *  `data/events.json` and nothing else has to change.
+ *
+ *  The entry's provenance (T0.3, @2026-12-18): HTTP 200, the page reads "Saturday, Dec 19" with the meeting's
+ *  hour, 0 occurrences of the passed-event banner, no login wall — the three checks the letter's RSVP note
+ *  names. The end-time discrepancy stands (Meetup's 2:00 PM vs the feed's 1:00 pm): §1's date line is fixed by
+ *  the letter, so it is reported, not changed (§6). The `time` key matches `hourOf(row)` exactly ('12:00', from
+ *  the row's confirmed start), because `matchPages` settles on date + wall-clock hour (source contract §2).
+ */
+export const EVENT_PAGES = {
+  meetup: [
+    {
+      id: '317522912',
+      url: 'https://www.meetup.com/minneapolis-mathematics-book-club/events/317522912/',
+      title: 'Matheapolis - Bimonthly Social',
+      date: '2026-12-19',
+      time: '12:00',
+      status: 'ACTIVE',
+    },
+  ],
+  discord: [],
+};
 
 /** A platform name, spelled one way, so the markup and the gate cannot disagree about it. The KEY (`meetup`) is
  *  what `LINK_KEYS` and this module index by; the VALUE (`Meetup`) is what a person reads, and it is what
@@ -447,14 +478,14 @@ const stateFor = (matching, discordMatching) => {
 /** The row's own sentence for the hole, written from what the snapshots prove rather than from an assumption.
  *  DESIGN.md's "States" rule: an absence is a named state, never a blank. A date with a Discord event page and
  *  no Meetup page has no hole to name, so it gets no sentence (D274). */
-const noteFor = (matching, onDate, discordMatching, ownPage) => {
+const noteFor = (matching, onDate, discordMatching) => {
   if (matching.length > 1) return 'Meetup has more than one page for this date.';
   if (matching.length === 1) return null;
   if (discordMatching.length) return null;
-  // MS76 (round 6, F10): the sentence names a hole, and the row above the standing row already fills it — the
-  // date's own page on the club's own calendar is painted on the row itself. A page that prints the date and
-  // its page and then says "no page for this date" contradicts itself in eight words.
-  if (ownPage) return null;
+  // MS76 (round 6, F10) silenced this sentence for a row whose own calendar page the row painted — a page
+  // that prints the date and its page and then says "no page for this date" contradicts itself in eight
+  // words. Operator ruling 7 (2026-12-18) removed the calendar exit from every row, so the premise is gone
+  // and the hole is named: DESIGN.md's States rule, an absence is a named state, never a blank.
   if (onDate.length) return 'Meetup has a page for this date at a different time.';
   return 'No sign-up page for this date yet — ask in the chat and the club will tell you when it is posted.';
 };
@@ -486,14 +517,14 @@ const noteFor = (matching, onDate, discordMatching, ownPage) => {
  *                      really is none, not when there is one at a different clock).
  *   destinations: ordered, primary first — Meetup, then Discord, then Facebook. Each is { platform, href,
  *                 label, srOnly, cta, perDate } — the strings the component paints plus the two facts it needs
- *                 to be honest about them. Since **MS79 (S195, D590)** the `label` on a destination with exactly
- *                 one page for this date is the PLATFORM'S NAME ('Meetup'), not a verb phrase: the card's exit
- *                 line says the doing in its own words ("RSVP on:") and the glyph next to the name already names
- *                 the platform, so a label that repeats "Join the ... group" on every row says nothing the line
- *                 has not said. `srOnly` carries the enrolment word the label gives up, from the registry's
- *                 `noun` (`enrolmentNoun()` in src/lib/links.mjs). A destination whose label is an event title
- *                 (more than one page for the date) is still the title, because a one-word label cannot tell two
- *                 pages of the same platform apart (D273).
+ *                 to be honest about them. **Round 21 §1 (the operator's letter of 2026-12-17)** supersedes
+ *                 MS79's platform-name label for the single page: the deck's control string is "RSVP on
+ *                 Meetup", and the deck homes it in the resolver — the verb belongs in the label, and
+ *                 `newTabQualifier` (S041) still hears the platform in the name, so the accessible name takes
+ *                 only the tab mode. `srOnly` carries the enrolment word from the registry's `noun`
+ *                 (`enrolmentNoun()` in src/lib/links.mjs) where the registry has one. A destination whose
+ *                 label is an event title (more than one page for the date) is still the title, because a
+ *                 one-word label cannot tell two pages of the same platform apart (D273).
  *                 `perDate` is whether this destination is a page *for this date*
  *                 (`…/events/317097578/`) or a standing club-wide link (`…/join`, the invite, the group): it is
  *                 the same boolean `ctaIdFor()` is called with, carried on the object so a surface cannot label a
@@ -507,7 +538,6 @@ export const signUpPaths = (item, meetupEvents = [], urls = {}, discordEvents = 
   const matching = matchPages(onDate, hour);
   const discordOnDate = openDiscordEvents(discordEvents).filter((e) => e.date === date);
   const discordMatching = matchPages(discordOnDate, hour);
-  const ownPage = sourceEventPage(item);
 
   const destinations = [];
   // A label that already names the platform needs only the mode of opening; a label that is an event title
@@ -523,11 +553,15 @@ export const signUpPaths = (item, meetupEvents = [], urls = {}, discordEvents = 
   const sr = (label, platform, cta) => newTabQualifier(label, platform, enrolmentNoun(cta));
 
   if (matching.length) {
-    // One page: the platform's own name, because the line above it already says what the click is for.
-    // Several: the event's own title, so a visitor is not asked to trust a guess about which of the two is
-    // the meeting — a label that cannot name the date cannot afford to be one word.
+    // Round 21 §1 (the operator's letter of 2026-12-17): the deck's control string is "RSVP on Meetup", and
+    // the deck homes it here — the resolver, not the component (D264). Several keeps the event's own title,
+    // because a one-word label cannot tell two pages of the same platform apart (D273). The standing group is
+    // NOT pushed beside the per-date page: D-B round-4 §6 lets only the "several" state offer more than one
+    // page for a date, and §1's follow line names the platforms in its own words ("The date is also announced
+    // on Meetup and Facebook.") — the sentence is copy, not the resolver's list (D264 reads the list, the deck
+    // reads the sentence).
     for (const e of matching) {
-      const label = matching.length === 1 ? PLATFORMS.meetup : e.title || PLATFORMS.meetup;
+      const label = matching.length === 1 ? 'RSVP on Meetup' : e.title || PLATFORMS.meetup;
       // `cta` names which destination this is in the registry (S090), on the same object that carries the label
       // and the qualifier — so the row, the hero and the island all paint the id from one call rather than each
       // keeping a mapping (D264), and a per-date page never gets labelled as the standing group.
@@ -569,17 +603,18 @@ export const signUpPaths = (item, meetupEvents = [], urls = {}, discordEvents = 
     discord: discordMatching,
     otherOnDate: onDate.length - matching.length,
     destinations,
-    eventPage: ownPage,
-    note: noteFor(matching, onDate, discordMatching, ownPage),
+    note: noteFor(matching, onDate, discordMatching),
   };
 };
 
 /** Every way out of one printed date, in the order the row paints it.
  *
- *  MS76 (round 6, F3, ruling S179, decision D575): a row's first exit is **the date's own page on the club's own
- *  calendar**, taken from the record the row came from (`sourceEventPage`), and the resolver's per-date platform
- *  half follows it. Before this round every row on `/dates` pointed at the same two club-wide group pages, so the
- *  page's claim that each date links to its sign-up page was false on the artifact and no gate could see it.
+ *  MS76 (round 6, F3, ruling S179, decision D575) put a row's first exit at **the date's own page**; round 21 §1
+ *  (the operator's letter of 2026-12-17) moved it to the date's own Meetup sign-up page when the build holds
+ *  one; and the operator's ruling of 2026-12-18 (ruling 7: remove mentions and links to the calendar feed from
+ *  the site) removed the MS76 calendar exit outright. A row whose date has no per-date Meetup page now falls to
+ *  the club-wide doors in `rowPart` (S217 — the fallback is the feature), never to the club's calendar page. An
+ *  absent destination is a named state, never a link to invent.
  *
  *  This is a function and not a line in `EventRow.astro` for the same reason `splitPaths` is one: the row, the
  *  hero card and `scripts/check-rsvp-page.mjs` all read one call, so a component cannot invent an exit the
@@ -589,25 +624,30 @@ export const signUpPaths = (item, meetupEvents = [], urls = {}, discordEvents = 
  *  make a club route look like a standing platform link.
  */
 export const rowExits = (paths, urls = {}) => {
-  const page = paths.eventPage ?? sourceEventPage({ url: paths.eventPage });
   const exits = [];
-  if (page) {
-    // MS76 (round 6, F12/F4; ruling S179, decision D575): the label carries the ask word. `check:cta-context`
-    // `block-names-no-ask` needs one of CALL_TO_ACTION['calendar-event'].asks in the label or its block, and
-    // "This date on the club calendar" names a destination without saying what the visitor does there.
-    const label = 'See this date on the club calendar';
-    exits.push({ href: page, label, srOnly: newTabQualifier(label, 'the club calendar'), cta: 'calendar-event', perDate: true });
+  // Round 21 §1 (the operator's letter of 2026-12-17): a row's link is THE rsvp for that date, and when the
+  // build holds the date's own Meetup sign-up page (`EVENT_PAGES.meetup`, matched on date + hour), THAT is the
+  // row's rsvp — the letter's "RSVP on Meetup" (the word "calendar" leaves this site's copy, and the row no
+  // longer points at the club's own calendar page). Ruling 7 (2026-12-18) removed the MS76 calendar exit that
+  // used to be the fallback: a row with no per-date Meetup page falls to the club-wide doors below, never to
+  // the club's calendar page. An absent destination is a named state, never a link to invent.
+  const perDateMeetup = paths.destinations.find((d) => d.perDate && d.platform === PLATFORMS.meetup) ?? null;
+  if (perDateMeetup) {
+    exits.push(perDateMeetup);
   }
-  return [...exits, ...splitPaths(paths, urls).row];
+  // The per-date exit is already in `exits`; the row half of the resolver's list follows it without it.
+  const rowPart = splitPaths(paths, urls).row.filter((d) => d !== perDateMeetup);
+  return [...exits, ...rowPart];
 };
 
 /** The ways out a **card** paints when the page already carries a control to that date's own page.
  *
  *  MS76 (round 6, F12; ruling **S186**, decision **D581**): the hero card and the hero's primary control sit in
- *  one declared block and both point at the same Mobilizon page - the shout and the quiet line under it are one
+ *  one declared block and both point at the same per-date page - the shout and the quiet line under it are one
  *  ask wearing two weights, which is what `check:primary-action` now names `meeting-block-asks-twice`
  *  @measured 2026-12-05 by `node scripts/check-primary-action.mjs` (1 finding, on `/`). A `/dates` row has no
- *  shout of its own, so a row keeps the calendar exit; the hero does not, because its primary IS that page. The
+ *  shout of its own, so a row keeps its per-date exit in the row's own line; the hero does not, because its
+ *  primary IS that page. The
  *  filter lives here and not in `HeroSection.astro` for the same reason `rowExits` does: the resolver is the only
  *  place that knows which exits are per-date (**D264**).
  */
@@ -692,11 +732,17 @@ export const JOIN_KIND_COPY = {
     // `src/content.json` membership), and the Facebook row's says "The club's own public Facebook group"
     // (S021, D280). Nothing new is asserted; the ordering is untouched (D304: `/join`'s shape must not move
     // under a returning visitor), and the exit band's markup is byte-unchanged.
-    line: 'Meetup is where the club announces dates and keeps its RSVP list; Facebook is the club’s public group.',
+    // Round 21 §1 (the operator's letter of 2026-12-17): the kind's line is §1's string, verbatim - the
+    // ranking question the round-8 fix answered is answered again in §1's own words, and the two `gives`
+    // clauses below (DELETE rows in §1) leave their micro-labels here: the kind's line now carries what each
+    // platform is for, and the rows carry no clause of their own.
+    line: 'Meetup carries the dates and the RSVP list. Facebook is the public group.',
   },
   rsvp: {
     heading: 'Come to a meeting',
-    line: 'Pick a date that works and sign up for that one.',
+    // Round 21 §1 (the operator's letter of 2026-12-17): §1's card-1 body, verbatim - "RSVP" replaces
+    // "sign up", the deck's own word for the action (§1's primary button is "RSVP on Meetup").
+    line: 'Pick a date that works and RSVP for that one.',
   },
   chat: {
     heading: 'Talk with us now',
@@ -712,7 +758,9 @@ export const JOIN_KIND_COPY = {
     // conversation runs in the club's chat", operator grant 2026-11-27), so the line names what the click is
     // for instead of describing a crowd. Q51 in the comparison asks which platform answers "has a date
     // changed?" - this line answers the other half: the talking is here, the dates are on /dates.
-    line: 'The conversation, on an ordinary day, in the club’s own Discord server.',
+    // Round 21 §1 (the operator's letter of 2026-12-17): §1's card-2 row is a KEEP whose bytes carry the
+    // deck's straight apostrophe (§1 is the final string; the tree's curly one goes).
+    line: 'The conversation, on an ordinary day, in the club\'s own Discord server.',
   },
 };
 
@@ -760,7 +808,10 @@ export const joinChannels = (urls = {}) => {
       // keeps both claims true at once. `check:join` compares this clause with the painted bytes byte for byte,
       // so the clause and the page it describes change in one edit; the source behind each half is unchanged
       // (the group is the club's list of members, and a date gets announced on it — `src/content.json` membership).
-      gives: 'Where the club announces dates, and keeps the RSVP list.',
+      // Round 21 §1 (the operator's letter of 2026-12-17): DELETE row - the micro-label leaves the row; the
+      // kind's line ("Meetup carries the dates and the RSVP list. Facebook is the public group.") now carries
+      // what each platform is for, in §1's own words, once per kind instead of once per row.
+      gives: '',
     },
     {
       kind: 'social',
@@ -774,7 +825,9 @@ export const joinChannels = (urls = {}) => {
       // clause states only what S021/D280 records - the operator named this group and it is public - because the
       // earlier draft ("where what gets posted here also gets posted") was a cross-posting claim with no source
       // behind it (2026-11-14 audit).
-      gives: 'The club\'s own public Facebook group.',
+      // Round 21 §1 (the operator's letter of 2026-12-17): DELETE row - same reason as the Meetup row above:
+      // the kind's line carries the claim once, in §1's words.
+      gives: '',
     },
     {
       kind: 'rsvp',
@@ -809,7 +862,7 @@ export const joinChannels = (urls = {}) => {
       // Round 18 (letter 2026-12-12, operator-forwarded; `/join` manifest) deleted this clause — it was one of
       // the three "see the dates" affordances on the page, and the letter's reason is factual: the sentence
       // describes `/dates` as linking to "a Meetup page or the chat", but the rows on `/dates` link to each
-      // date's own calendar page (a Mobilizon event URL @measured 2026-12-13 off the rendered page) — it
+      // date's own calendar page (a calendar-feed event URL @measured 2026-12-13 off the rendered page) — it
       // describes a page that links to neither.
       // The deletion is NOT shipped this round, and this is the record of why: the clause is the only visible
       // place the rsvp row names its platform, and S033's visibility rule (`check:join` 1b, 2026-11-14 audit:
@@ -823,7 +876,7 @@ export const joinChannels = (urls = {}) => {
       // Index row I31 stays `shipped` while the clause ships (S141: the record and the sentence move together).
       // Round 19 (§4, letter 2026-12-14) is the operator's ruling on that item: option (c) — author the
       // replacement clause. The false tail ("a Meetup page or the chat") is gone: the rows on /dates link to
-      // each date's own calendar page, a Mobilizon event URL (@measured 2026-12-13, and again off the tip
+      // each date's own calendar page, a calendar-feed event URL (@measured 2026-12-13, and again off the tip
       // build's .design/rendered/dates.html). The clause states the /dates sentence's fact — every date has
       // its own sign-up page on the club calendar — in the clause's OWN words, not I21's needle verbatim:
       // check:claim-link pairs the claim needle with dated rows WITHIN one page, and /join paints no rows,
@@ -832,7 +885,16 @@ export const joinChannels = (urls = {}) => {
       // Meetup, so S033's visibility rule (check:join-page 1b) keeps passing. The opening is I31's needle
       // verbatim, so the index row's evidence does not move; the announcement half is sourced by the Meetup
       // group row's own clause and the record above ("a date gets announced on it").
-      gives: 'The dates page lists each date and whatever the club has posted for it: every date has its own sign-up page on the club calendar — the club announces dates on Meetup.',
+      // Round 21 §1 (the operator's letter of 2026-12-17): DELETE row - the footnote is banned copy ("The
+      // dates page lists each date…" is on §1's banned list, and the claim it carries - every date has its
+      // own sign-up page on the club calendar - is false under the new row link: the rows now carry the
+      // date's own Meetup page, and §1 removes the word "calendar" from this site's copy). The S033
+      // collision it records is resolved the other way this round: §1 postdates the letter that restored the
+      // clause, and the letter is the later operator word, so the deletion ships and `check:join-page`'s
+      // 1b rule (join-row-names-platform) goes red on it as a documented carry - the gate is
+      // operator-routed, only the operator can amend it, and the session report carries the options with a
+      // recommendation. The clause does not come back.
+      gives: '',
     },
     {
       kind: 'chat',

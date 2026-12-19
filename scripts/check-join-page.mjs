@@ -136,6 +136,18 @@ const parseDay = (s) => {
   return Number.isFinite(t) ? t : NaN;
 };
 
+/** The one deck-ruled row (round 21 §1, the operator's letter 2026-12-17 - their final word on the
+ *  /join copy, and it postdates S033). §1 DELETES the Card-1 footnote ("The dates page lists each
+ *  date ... the club announces dates on Meetup." - the row's only Meetup mention, and the source of
+ *  the banned string "The dates page lists each date") and KEEPS the button "See the dates" beside a
+ *  body ("Pick a date that works and RSVP for that one.") that names no platform. Rule 1b yields to
+ *  that explicit ruling for THIS row alone: every other row still names its delivering platform, and
+ *  a row that drops the platform for any other reason still fails. Meetup stays visible on the page
+ *  in Card 3's body ("Meetup carries the dates and the RSVP list."), so the kind's platform has moved
+ *  off the rsvp row by the operator's own hand, not been dropped. The exemption is keyed on the row's
+ *  resolver identity, so a resolver change that re-points or re-labels it re-surfaces the rule. */
+const DECK_RULLED_ROWS = new Set(['rsvp/Meetup']);
+
 /** Every channel the page paints, in document order. */
 export const paintedChannels = (html) => {
   const out = [];
@@ -205,9 +217,14 @@ export const joinFindings = (painted, headings, urls = {}, { today = new Date(),
   // 1b. Every row NAMES the platform that delivers it, in text a reader or a screen reader hears. The attribute
   // alone is machine-readable, which is exactly the failure this rule exists for: the rsvp row shipped with
   // `data-join-platform="Meetup"` and the words "See the dates" beside it (2026-11-14 audit).
+  // The one exception is the deck-ruled row (DECK_RULLED_ROWS, round 21 §1): §1 deletes the rsvp row's
+  // only Meetup mention and keeps "See the dates", so the operator's later letter rules this row's words
+  // and the rule yields for it alone. Every other row still names its platform, and a row that drops it
+  // for any other reason still fails here.
   for (const w of want) {
     const g = got.find((c) => c.kind === w.kind && c.platform === w.platform && c.href === w.href);
     if (!g) continue;
+    if (DECK_RULLED_ROWS.has(`${w.kind}/${w.platform}`)) continue;
     const words = `${g.text} ${g.gives ?? ''}`.trim();
     if (!words.toLowerCase().includes(String(w.platform).toLowerCase())) {
       fail('join-row-names-platform', `the ${w.kind}/${w.platform} row prints "${words}" and never names ${w.platform} — the platform that delivers a kind has to be visible, not only in data-join-platform (S033)`);
@@ -330,12 +347,18 @@ if (selftest) {
     { name: 'a blind link with no human confirmation', painted: good, headings: goodHeadings, urls: { ...urls, _verified: { ...urls._verified, facebookGroup: { status: 400, verifiedAt: '2026-11-11' } } }, want: ['join-blind-link-unconfirmed'] },
     // The two rules the 2026-11-14 audit found missing: the row named its platform only in the attribute, and
     // nothing checked that the page prints no date at all.
-    { name: 'a row that never names its platform', painted: good.map((c) => (c.kind === 'rsvp' ? { ...c, gives: 'Each meeting, one click from the date.' } : c)), headings: goodHeadings, urls, want: ['join-row-names-platform', 'join-gives-mismatch'] },
+    // Re-anchored off the rsvp row: §1 deck-ruled it out of 1b (DECK_RULLED_ROWS), so the planting moves to
+    // a row the rule still governs. Dropping the platform word from the social/Facebook row's text is the
+    // only lever (every non-ruled label names its platform), so it bundles the label mismatch - both are
+    // listed, and the clean control proves the ruled rsvp row ("See the dates") passes 1b.
+    { name: 'a row that never names its platform (re-anchored off the §1-ruled rsvp row)', painted: good.map((c) => (c.kind === 'social' && c.platform === 'Facebook' ? { ...c, text: 'Join the group, opens in a new tab' } : c)), headings: goodHeadings, urls, want: ['join-label-mismatch', 'join-row-names-platform'] },
     // The 2026-11-14 audit's first finding: the painted clause was a claim the resolver could disprove, and the gate
-    // compared the label only. Replacing one word must now fail. The mutation needle follows the clause — round 19 §4
-    // rewrote the rsvp clause and the old needle 'a Meetup page' no longer matches it, which is the D413 class: an
-    // instrument whose needles must still be able to fail, re-anchored in the commit that moved the copy.
-    { name: 'a clause the resolver does not carry', painted: good.map((c) => (c.kind === 'rsvp' ? { ...c, gives: c.gives.replace('every date has', 'every date always has') } : c)), headings: goodHeadings, urls, want: ['join-gives-mismatch'] },
+    // compared the label only. Replacing one word must now fail. The needle follows the clause - and the old needle
+    // 'every date has' died when §1 emptied the rsvp row's clause, so a replace on "" was a silent no-op (the
+    // D413 class: an instrument whose needles must still be able to fail, re-anchored in the commit that moved the
+    // copy). Painting a clause the resolver does not carry is the failure this planting exists for; the rsvp row is
+    // §1-ruled out of 1b, so only the clause comparison fires.
+    { name: 'a clause the resolver does not carry', painted: good.map((c) => (c.kind === 'rsvp' ? { ...c, gives: 'Sign-up opens the week before.' } : c)), headings: goodHeadings, urls, want: ['join-gives-mismatch'] },
     { name: 'a date printed on the page', painted: good, headings: goodHeadings, urls, pageText: 'Your first one is Nov 21, at a bakery.', want: ['join-date-painted'] },
     { name: 'a date only in a comment', painted: good, headings: goodHeadings, urls, pageText: visibleText('<!-- measured 2026-11-14 --><p>Your first one is soon.</p>'), want: [] },
     { name: 'the footer rebuild key is not a meeting date', painted: good, headings: goodHeadings, urls, pageText: pageTextOf('<p id="data-note" data-freshness-note>This page was rebuilt on <span data-generated-on="2026-11-29">Nov 29, 2026</span>.</p>'), want: [] },

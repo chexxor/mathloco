@@ -175,7 +175,7 @@ for (const w of WASHES) {
 // on paper, and how far that colour is from a brand colour. This is a price, not a proposal — it is not a token
 // and nothing here adds one.
 const washSolve = [];
-for (const name of ['accent', 'path-mobilizon', 'path-calendar', 'rule', 'ink']) {
+for (const name of ['accent', 'path-pole', 'path-calendar', 'rule', 'ink']) {
   const t = tok(name);
   let top = null;
   for (let L = 5; L <= 99; L += 0.5) if (contrastTriple(`oklch(${L}% ${t.C} ${t.H})`, GROUNDS.paper.spec) >= BARS.layer) top = L;

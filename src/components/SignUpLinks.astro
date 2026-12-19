@@ -224,7 +224,7 @@ const standingSprite = standing.length ? spriteFor(Astro.locals, markPlatforms(s
     registry (`ctaSays`), not written here: the words a visitor reads and the words `scripts/check-cta-context.mjs`
     counts are one string. It sits inside the marked row, so the block the gate reads is the block the reader sees. */}
 {standingSay.length > 0 && (
-  <p class="mt-2 max-w-measure text-body text-ink-2 font-body">{standingSay.join(' ')}</p>
+  <p class="mt-2 text-body text-ink-2 font-body">{standingSay.join(' ')}</p>
 )}
 {/* Round-8 review (2026-11-18), `/dates` Remove "delete line 95 (repeated explanation)": this sentence and the
     band's copy beside it are the same explanation on one page twice. `check:page-exit`'s rule D407 keeps the

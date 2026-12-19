@@ -132,8 +132,8 @@
 //     right is the calendar blue, and "parallel" is a statement about a PAIR. Round 21 printed the tension
 //     (row C's own `reading` line) and the operator chose the row anyway.
 //   - Every pair still clears the 3.0 graphic bar (D101), on both grounds, @measured 2026-11-24 by npm run
-//     round21: paper ink 17.15, accent 5.77, path-calendar 4.90, accent-strong 8.17, path-mobilizon 5.09; on ink
-//     band-text 16.43, accent-on-ink 5.69, path-calendar-on-ink 5.78, path-mobilizon-on-ink 5.77.
+//     round21: paper ink 17.15, accent 5.77, path-calendar 4.90, accent-strong 8.17, path-pole 5.09; on ink
+//     band-text 16.43, accent-on-ink 5.69, path-calendar-on-ink 5.78, path-pole-on-ink 5.77.
 //
 // COLOUR IS HERE NOW. It used to not be: which token a shape took depended on the ground it sat on and the role
 // it meant — `accent` on paper (5.77) vs `accent-on-ink` on the band (5.69), because `accent` on ink is 2.97 and
@@ -270,14 +270,14 @@ export const LOGO_SHAPE_COUNT = LOGO.shapes.length + 1;   // + the filled meetin
 // 2026-12-02 ruling (D546, S153). Byrne's ink is red, yellow, blue and black on white; there is no legal yellow
 // in this palette (round 21 solved the window: at hue 60-105 the palest colour clearing 3.0 on paper is ochre-brown,
 // and at hue 60 with C >= 0.14 it falls inside the 0.05 same-colour bar against Amazon orange), so the primaries
-// here are the club's red `accent`, the calendar blue `path-calendar` and the mobilizon green `path-mobilizon`.
+// here are the club's red `accent`, the calendar blue `path-calendar` and the pole green `path-pole`.
 // Round 24 painted the RING gold (D503); the operator's answer was that a gold ring around a black equator is not
 // a gold logo, so round 27 prices the sphere's own body — silhouette and both equator arcs — as ONE paint, and
 // leaves the lines that NAME a part (meridians, right angles, pole) on their Byrne colours.
 //   paper: ring/rear/front gold (3.07) · left accent (5.77) · right path-calendar (4.90)
-//          angleL/angleR accent-strong (8.17) · dot path-mobilizon (5.09)
+//          angleL/angleR accent-strong (8.17) · dot path-pole (5.09)
 //   ink:   ring/rear/front gold-on-ink (4.59) · left accent-on-ink (5.69) · right path-calendar-on-ink (5.78)
-//          angleL/angleR accent-on-ink (5.69) · dot path-mobilizon-on-ink (5.77)
+//          angleL/angleR accent-on-ink (5.69) · dot path-pole-on-ink (5.77)
 //          — every pair @measured 2026-12-03 by `npm run round27` (design/grill/round27/report.json) and asserted
 //          against the shipped @theme bytes by `npm run check:contrast`.
 // The `-on-ink` twins are not decoration: `accent` on ink is 2.97 and banned (DESIGN.md "Colour", D316), and no
@@ -296,8 +296,8 @@ export const LOGO_SHAPE_COUNT = LOGO.shapes.length + 1;   // + the filled meetin
 // at import, so the build fails before any gate sees a slot with no token.
 /** @type {Record<'paper' | 'ink', Record<string, string>>} */
 export const LOGO_COLOURS = {
-  paper: { ring: 'gold', rear: 'gold', front: 'gold', left: 'accent', right: 'path-calendar', angleL: 'accent-strong', angleR: 'accent-strong', dot: 'path-mobilizon' },
-  ink: { ring: 'gold-on-ink', rear: 'gold-on-ink', front: 'gold-on-ink', left: 'accent-on-ink', right: 'path-calendar-on-ink', angleL: 'accent-on-ink', angleR: 'accent-on-ink', dot: 'path-mobilizon-on-ink' },
+  paper: { ring: 'gold', rear: 'gold', front: 'gold', left: 'accent', right: 'path-calendar', angleL: 'accent-strong', angleR: 'accent-strong', dot: 'path-pole' },
+  ink: { ring: 'gold-on-ink', rear: 'gold-on-ink', front: 'gold-on-ink', left: 'accent-on-ink', right: 'path-calendar-on-ink', angleL: 'accent-on-ink', angleR: 'accent-on-ink', dot: 'path-pole-on-ink' },
 };
 
 // The colour map and the slot table are the same eight names. A slot with no token paints nothing, and a token for

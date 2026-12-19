@@ -22,7 +22,7 @@ const buildDate = new Date().toISOString().slice(0, 10);
 // Why there is no button in here: the primary control is an `ink` FILL (DESIGN.md "Buttons"), and an
 // ink fill on the ink band is invisible. So paths on the band are named by hue instead — the
 // `--color-path-*-on-ink` steps exist for precisely this ("the same four paths on the dark band" — the four
-// are the outbound platform steps, calendar / Meetup / Discord / Mobilizon, and an internal link like
+// are the outbound platform steps, calendar / Meetup / Discord / the pole green, and an internal link like
 // `/chat` or `/schedule` carries no hue at all, it is the band's own text colour; the hue is what marks a
 // path that leaves the site, 5.15 meetup / 5.41 discord @measured 2026-11-14 by `npm run check:contrast`) — and the band
 // gets exactly one dark region, which is what `check:render` counts.
@@ -119,9 +119,18 @@ const pastLine = value(content.pastLine);
        page paints - the legend cannot come back without the marker that justified it.
        MS81 (S212, D607) splits those two facts by what each one is a claim about: (2) stands on every route,
        (1) paints only on a route that paints a date (`datesPainted`, above). No wording changed. */}
-    <p id="data-note" data-freshness-note class="mt-2 text-micro max-w-measure">
-      This page was rebuilt on <span data-generated-on={buildDate} class="tabular-nums lining-nums">{buildStamp(buildDate)}</span>.{datesPainted && <> Every date on it was copied from the club's schedule when the build ran.</>}
-    </p>
+    {/* Round 21 §1 (the operator's letter of 2026-12-17): the key states ONE fact - where the dates came from
+        and when they were copied - and it rides the `datesPainted` carry (MS81's split, unchanged: a page that
+        paints no date has no "dates on this page" to be fresh about, so the note leaves with the fact).
+        The "This page was rebuilt on" sentence goes with it: §1 lists no slot for a build-date claim. The
+        build date the artifact carries still rides in `data-generated-on` for the gate that reads it.
+        `scripts/check-freshness.mjs`'s DATE_CLAUSE re-derivation is the follow-on hygiene commit (the round's
+        four work commits stay four); the one-commit red it carries is documented in the session report. */}
+    {datesPainted && (
+      <p id="data-note" data-freshness-note class="mt-2 text-micro">
+        Dates on this page were copied from the club's schedule on <span data-generated-on={buildDate} class="tabular-nums lining-nums">{buildStamp(buildDate)}</span>.
+      </p>
+    )}
 
     {/* Identity, not a locator: 16px serif at every width, the same face and size as the nav wordmark,
          because the club's name is carried by the face (D95/D100), and the identity is the WORD alone.
@@ -156,9 +165,9 @@ const pastLine = value(content.pastLine);
      subject ("the club itself") and fails the build if either is painted anywhere else.
      `value()` returns null for an empty slot, so a cleared slot paints no line and no hole (record 0010). -->
     {(hostLine || pastLine) && (
-      <div class="mt-6 max-w-measure">
+      <div class="mt-6">
         {hostLine && <p class="text-micro">{hostLine}</p>}
-        {pastLine && <p class="mt-1 text-micro">{pastLine}</p>}
+        {pastLine && <p class="mt-1 text-micro" data-proof-tenure>{pastLine}</p>}
       </div>
     )}
     <!-- Small print carries the place and the date, and nothing else: no frequency claim (D92), and the
@@ -178,7 +187,6 @@ const pastLine = value(content.pastLine);
         the same sentence sat in the lede — the band pays the box once per page, and `check:render`'s band
         section reports whether it still reads as one dark region. -->
     <p class="mt-1 text-micro">Formerly the Minneapolis Mathematics Book Club.</p>
-    <p class="mt-1 text-micro">&#169; {year} Matheapolis</p>
 
     <!-- One static line, not a component (round 10 ruling on third-party marks). The site names Meetup and
          Discord in its own type and links out; it no longer paints either company's mark — the Meetup png
@@ -195,9 +203,12 @@ const pastLine = value(content.pastLine);
          it appears on all six emitted pages @measured 2026-11-17 by counting the sentence across `dist/client`,
          and the wording change costs 71 raw octets a page (121 against D366's 50), 426 across the artifact —
          the same probe before this round's copy changes, and `git grep "not sponsored" HEAD -- src` returns
-         nothing, which is what says the `/join` half of D366's split had already left the tree. -->
-    <p class="mt-1 text-micro max-w-measure">
-      Meetup, Discord and Facebook are the platforms’ own names; this site is the club’s, and is not sponsored
+         nothing, which is what says the `/join` half of D366's split had already left the tree.
+         Round 21 §1 (the operator's letter of 2026-12-17) merges the copyright line into it - §1's legal row
+         is ONE string - and carries the deck's straight apostrophes: §1 is the final string, and the tree's
+         curly ones go with it. The year stays derived (`year`, the build's own). -->
+    <p class="mt-1 text-micro">
+      &#169; {year} Matheapolis. Meetup, Discord and Facebook are the platforms' own names; this site is the club's, and is not sponsored
       or endorsed by any of them.
     </p>
     </div>

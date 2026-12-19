@@ -25,7 +25,7 @@
  * D188) — so the page cannot go empty for a reason that gate has not already flagged.
  *
  * **`MAX_ROWS = 8`** — the horizon alone does not bound a snapshot that stacks many dates into one week: a
- * Mobilizon host can create several events for one evening, and four rows at one instant is something that
+ * calendar host can create several events for one evening, and four rows at one instant is something that
  * already happened (D224). The cap is what makes the page length *bounded*; the horizon is what makes it *stable*.
  *
  * Both limits bind the **page**. `/events.ics` still publishes every row the source has, at any distance (D150,

@@ -70,7 +70,13 @@ const artifactBuild = () => {
   return m ? m[1] : null;
 };
 const GATE_BUILD = artifactBuild();
-const renderOpts = () => ({ stamp: GATE_STAMP, ...(GATE_BUILD ? { build: GATE_BUILD } : {}) });
+// Explicit if/else, not a conditional spread (the runner's no-conditional-empty-object-spread hint):
+// with no artifact the render carries no build line, which is the field omitted, not spread empty.
+const renderOpts = () => {
+  const opts = { stamp: GATE_STAMP };
+  if (GATE_BUILD) opts.build = GATE_BUILD;
+  return opts;
+};
 
 // Textual helpers shared by several rules: unfolding joins a folded line back together, so an assertion sees
 // one property per line no matter how the renderer wrapped it.
@@ -254,7 +260,7 @@ const RULES = [
   // measures determinism with the stamp pinned, which is the assertion the old semantics made differently.
   // A file with no VEVENTs (the zero state — every row past) states no stamp, which is not a defect: W7(b)
   // holds shipped bytes to the build date, and the runway rules own the empty feed.
-  (data, text) => {
+  (_data, text) => {
     const out = [];
     const want = dtstamp(GATE_STAMP);
     const stamps = unfold(text).match(/^DTSTAMP:(\S+)$/gm) ?? [];
@@ -644,10 +650,11 @@ const RULES = [
   // D398 (round-6 review, feed/Revise), re-ruled for the handoff era (MS42, S092, D471): the feed's URL field
   // and the site used to promise "the sign-up page" and disagree about where it is. The rule re-runs the
   // resolver's own lookup, so it cannot drift from the renderer any more than the renderer can drift from the
-  // page. `EVENT_PAGES` is empty until the handoff carries a per-platform link set, so the page this build holds
-  // for a date is the row's own `url` — the club's own page, which the contract requires on every row
-  // (docs/spec/event-data-handoff.md). A URL that is neither is a subscriber's click-through to a page this
-  // repo cannot name.
+  // page. Round 21 §1 (letter 2026-12-17) filled `EVENT_PAGES` for the club's Meetup, so the page this build
+  // holds for a date is that date's Meetup sign-up page; operator ruling 7 (2026-12-18) removed the row's own
+  // `url` from the answer — a calendar-feed page is not a link the site paints, and the feed sends no subscriber
+  // to one. A VEVENT whose date the build holds no page for carries no URL line, and that is the rule's clean
+  // state, not a defect.
   (data, text) => {
     const out = [];
     const rowsByUid = new Map((data.events ?? []).map((r) => [String(r.uid ?? ''), r]));
@@ -656,7 +663,7 @@ const RULES = [
       const uid = String(propOf(u, 'UID')?.value ?? '');
       const row = rowsByUid.get(uid);
       if (!row) continue;
-      const want = feedUrl(row, EVENT_PAGES.meetup) ?? row.url ?? null;
+      const want = feedUrl(row, EVENT_PAGES.meetup) ?? null;
       const url = propOf(u, 'URL');
       if (want && !url) {
         out.push({
@@ -666,7 +673,7 @@ const RULES = [
       } else if (want && url.value !== want) {
         out.push({
           rule: 'feed-url-shape',
-          detail: `${uid}: URL is ${url.value} while the page this build holds for this date is ${want} — the feed sends a subscriber to a page this repo cannot name and no surface of this site links (D398, re-ruled MS42: feedUrl() is the resolver's lookup, and the row's own url is the page the handoff contract requires)`,
+          detail: `${uid}: URL is ${url.value} while the page this build holds for this date is ${want} — the feed sends a subscriber to a page this repo cannot name and no surface of this site links (D398, re-ruled MS42 + ruling 7 2026-12-18: feedUrl() is the resolver's lookup, and the feed names no page the site does not paint)`,
         });
       }
     }
@@ -960,7 +967,7 @@ if (IS_MAIN && selftest) {
     // harvest re-dates rows (D174's confirmed instants), so a date-keyed planting stops measuring the day the
     // feed moves - which is exactly how this one went silent on 2026-11-13. The planting copies whichever
     // DTSTART the renderer emits first into that row's own DTEND, so the span is zero whatever the row is.
-    { name: 'zero-length-instant-span', text: (t) => t.replace(/DTSTART;TZID=America\/Chicago:(\d{8}T\d{6})\r\nDTEND;TZID=America\/Chicago:\d{8}T\d{6}/, (_m, start) => 'DTSTART;TZID=America/Chicago:' + start + '\r\nDTEND;TZID=America/Chicago:' + start), rule: 'date-span' },
+    { name: 'zero-length-instant-span', text: (t) => t.replace(/DTSTART;TZID=America\/Chicago:(\d{8}T\d{6})\r\nDTEND;TZID=America\/Chicago:\d{8}T\d{6}/, (_m, start) => `DTSTART;TZID=America/Chicago:${start}\r\nDTEND;TZID=America/Chicago:${start}`), rule: 'date-span' },
     { name: 'artifact-drift', text: (t) => `${t}BEGIN:VEVENT\r\nUID:ghost\r\nEND:VEVENT\r\n`, rule: 'envelope' },
     // The runway gate (A8, D188). Each of these is a way a published calendar goes quietly stale; the last is
     // an assertion of SILENCE, because a hatch that never works is as wrong as a gate that never fires.
@@ -982,9 +989,9 @@ if (IS_MAIN && selftest) {
     // D398 and D399 (round-6 review, feed): the two new rules. `feed-url-shape` plants the defect the review
     // found — the feed pointing at a page the club never mentions — by rewriting the URL line to a page this
     // build holds no record of, folded through the renderer's own contentLine so the planting is a legal line
-    // and only the URL changed. (Before MS42 this planting wrote the row's own `url`, because the rule's answer
-    // came from a scraped Meetup page; since MS42 the row's own url **is** the answer, so the planting had to
-    // move or it would have been a control wearing a planting.) The second planting is the half the review did
+    // and only the URL changed. (The rule's answer moved twice: at MS42 to the row's own url, and at ruling 7
+    // (2026-12-18) to feedUrl()'s lookup alone — the planting re-anchors with each move or it becomes a control
+    // wearing a planting.) The second planting is the half the review did
     // not name: a row whose page exists but whose URL was dropped, which leaves a subscriber with nothing to
     // click through to. Both directions get a control, because a rule that fires on the shipped snapshot is not
     // a detector.

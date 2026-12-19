@@ -94,7 +94,7 @@ const zone = meeting ? zoneWord(meeting) : '';
 // a second calendar waiting to happen. The slot stays - the module's ONE optional slot, the letter's interface -
 // with the computed word as its default; the three routes take the default, so the card renders one way.
 const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting` : 'Next meeting';
-// No `max-w-measure` on the band (round 9 §3/§7): it lives in `main`'s 563px prose column, which IS the
+// No measure cap on the band (round 9 §3/§7): it lives in `main`'s 563px prose column, which IS the
 // measure. The band fills the column on both routes that carry it.
 ---
 
@@ -172,13 +172,17 @@ const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting
     {/* The band's ONE control: the page of record, in the band's accent. Quiet by D139's rule (no
         `data-control`), accented by round 9 §4's (the band carries one), and the registry's own words —
         `check:ext-links` does not govern an internal anchor, and the block the band declares is the
-        words above it. */}
+        words above it. Round 21 §1 (the operator's letter of 2026-12-17): the card-link string is
+        "See the dates", sentence case — the deck's house rule ("Sentence case for headings, buttons and
+        links") and the form the /dates zero-state line carries. The band module renders one way on every
+        route it paints (D238), so /chat and /join move together and the parity gate keeps reading one
+        label on both. */}
     <p class="mt-4 text-label">
       <a
         href="/dates"
         data-cta="dates-page"
         class="text-label font-semibold text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text transition"
-        >see the dates</a
+        >See the dates</a
       >
     </p>
   </div>

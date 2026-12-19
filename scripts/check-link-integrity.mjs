@@ -17,14 +17,28 @@
  * What it measures (the article's instrument rule: the rendered page, a third-party page fetched
  * over the network, or a build with its data removed — this gate uses (a) and (b)):
  *
- *   (a) every served page in `.design/rendered/` (after `render:snapshot`), and every href it
- *       emits to the club calendar's event pages — host and path shape from the one registry,
- *       `CALL_TO_ACTION['calendar-event']` in `src/lib/links.mjs`, the same home the resolver
- *       (`sourceEventPage()` in `src/lib/rsvp.mjs`) and `check:cta-context` read (**D264**);
- *   (b) each destination, fetched over the network and read from its LD+JSON `Event` `startDate`
- *       (the Mobilizon page's static shell carries it; the SPA's own "Event already passed" line
- *       is client-rendered and absent from the static fetch — the DATE is the proof, and a finding
+ *   (a) every served page in `.design/rendered/` (after `render:snapshot`), and every per-date
+ *       door it emits — an anchor declaring a per-date registry id: `meetup-date` (the platform
+ *       that holds the dates since round 21 §1 moved the row's rsvp to the date's own Meetup
+ *       page) and `calendar-event` (the MS76 class, kept armed: operator ruling 7, 2026-12-18,
+ *       removed the calendar door from every row, and a calendar link that reappears is a
+ *       ghost-record candidate like any other). The id is the resolver's own declaration
+ *       (**S090**, **D467**, **D264**), so the scan reads the interface the tree rules rather
+ *       than a URL shape the copy could outgrow;
+ *   (b) each destination, fetched over the network and read from its static shell: the LD+JSON
+ *       `Event` `startDate` where the page carries one, else the page's `<time dateTime>` instants
+ *       — every one formatted in the club's zone, all agreeing on one date or the page names none
+ *       (the Meetup event shell carries exactly one `<time>` @measured 2026-12-18 against the
+ *       fetched shell of events/317522912; the calendar page's "Event already passed" line is
+ *       client-rendered and absent from the static fetch — the DATE is the proof, and a finding
  *       never claims to have fetched a string it did not).
+ *
+ * Re-derivation (operator ruling 7, 2026-12-18): the dated-destination class moved platforms with
+ * the copy — round 21 §1 moved the row's rsvp to the date's own Meetup page, and ruling 7 removed
+ * the club calendar's links from the site, so the href-shaped calendar scan had no denominator and
+ * the gate could only ever fail. The principle is unchanged (the rendered date equals the
+ * destination's date) and the instrument follows the artifact (**D413**). The empty-denominator
+ * rule is unchanged: a zero-door render measures nothing and is named, not passed.
  *
  * A link passes when the destination's date, formatted in the club's zone (America/Chicago —
  * the calendar's declared TZID), equals the date the page renders for it: the anchor's own
@@ -41,13 +55,14 @@
  *                              the ghost class: the record moved (or was replaced under a new
  *                              UID) after the harvest. Names the URL, both dates with weekday,
  *                              and the day mismatch (Site: … · Destination: …).
- *   FAIL  no-rendered-date     the page emits a calendar-event link with no date context to
+ *   FAIL  no-rendered-date     the page emits a per-date door with no date context to
  *                              judge it against — the anchor carries no `data-rsvp-date` and no
  *                              `data-date` handle precedes it.
- *   FAIL  no-event-links       the denominator is empty: no served page emits a calendar event
- *                              link. A build that prints dates links each date's own page
- *                              (**S179**, **D575**); a zero denominator means the gate measures
- *                              nothing (the **S192** class).
+ *   FAIL  no-event-links       the denominator is empty: no served page emits a per-date door.
+ *                              A build that prints dates links each date's own page
+ *                              (**S179**, **D575**; the door is the date's Meetup page since
+ *                              round 21 §1 + ruling 7); a zero denominator means the gate
+ *                              measures nothing (the **S192** class).
  *   SKIP  unverified           the destination could not be fetched — no verdict on it, exit 2.
  *
  * Topology: OUTSIDE `verify`, like `check:rsvp:links` (**D73**'s class) — `verify` must run
@@ -58,22 +73,10 @@
 
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { CALL_TO_ACTION } from '../src/lib/links.mjs';
-
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 const RENDERED_DIR = join(ROOT, '.design', 'rendered');
 const FETCH_TIMEOUT_MS = 20000;
 const CLUB_ZONE = 'America/Chicago';
-
-const reg = CALL_TO_ACTION['calendar-event'];
-
-/** Is this href one of the club calendar's event pages, per the registry? */
-export const isEventPageUrl = (url) => {
-  if (!reg) return false;
-  let host;
-  try { host = new URL(url).host; } catch { return false; }
-  return host === reg.host && url.includes(reg.pathContains);
-};
 
 /** The date a page renders for one anchor: the anchor's own `data-rsvp-date` when it carries one,
  *  else the nearest preceding `data-date` handle in the page. Null when neither exists. */
@@ -86,21 +89,29 @@ export const renderedDateFor = (html, anchorIndex, tag) => {
   return { date: null, source: 'none' };
 };
 
-/** Every calendar-event link on one rendered page, with the date the page renders for it. */
+/** Every per-date door on one rendered page, with the date the page renders for it. A door is an
+ *  anchor declaring a per-date registry id (`meetup-date` since round 21 §1; `calendar-event` is
+ *  the MS76 class, kept armed after ruling 7 removed it from every row). The id is the resolver's
+ *  own declaration (**S090**, **D467**, **D264**), read off the interface rather than a URL shape. */
 export const scanPage = (route, html) => {
   const rows = [];
   for (const m of html.matchAll(/<a\b[^>]*>/g)) {
     const tag = m[0];
+    const cta = tag.match(/data-cta="([^"]*)"/);
+    if (!cta || (cta[1] !== 'meetup-date' && cta[1] !== 'calendar-event')) continue;
     const href = tag.match(/href="([^"]*)"/);
-    if (!href || !isEventPageUrl(href[1])) continue;
+    if (!href) continue;
     const { date, source } = renderedDateFor(html, m.index, tag);
-    rows.push({ route, url: href[1], renderedDate: date, dateSource: source });
+    rows.push({ route, url: href[1], cta: cta[1], renderedDate: date, dateSource: source });
   }
   return rows;
 };
 
-/** The event's date in the club's zone, read from the page's LD+JSON `Event` block. The script
- *  may hold one object or an array; non-Event scripts are skipped, never fatal. */
+/** The event's date in the club's zone, read from the destination's static shell: the LD+JSON
+ *  `Event` `startDate` where the page carries one, else the page's `<time dateTime>` instants —
+ *  every one formatted in the club's zone; they must all agree on one date or the page names none
+ *  (the Meetup event shell carries exactly one `<time>` @measured 2026-12-18). The script may hold
+ *  one object or an array; non-Event scripts are skipped, never fatal. */
 export const eventDateFromHtml = (html) => {
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   for (const b of blocks) {
@@ -116,6 +127,20 @@ export const eventDateFromHtml = (html) => {
     }).format(d);
     return { date: local, raw: ev.startDate };
   }
+  // The Meetup shell's reader: every <time dateTime> instant, formatted in the club's zone. All
+  // agreeing is the page naming one date; disagreement names none rather than guessing the first.
+  const times = [...html.matchAll(/<time\b[^>]*dateTime="([^"]+)"/g)];
+  if (times.length) {
+    const dates = new Set();
+    for (const t of times) {
+      const d = new Date(t[1]);
+      if (Number.isNaN(d.getTime())) continue;
+      dates.add(new Intl.DateTimeFormat('en-CA', {
+        timeZone: CLUB_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+      }).format(d));
+    }
+    if (dates.size === 1) return { date: [...dates][0], raw: times[0][1] };
+  }
   return null;
 };
 
@@ -127,7 +152,7 @@ export const verdict = (rows, fetched) => {
   if (rows.length === 0) {
     findings.push({
       kind: 'no-event-links',
-      fix: 'no served page emits a calendar event link — a build that prints dates links each date’s own page (S179/D575); check the build actually rendered, or that the snapshot is of this tree',
+      fix: 'no served page emits a per-date sign-up door — a build that prints dates links each date’s own page (S179/D575; the door is the date’s Meetup page since round 21 §1 + ruling 7); check the build actually rendered, or that the snapshot is of this tree',
     });
     return findings;
   }
@@ -164,7 +189,7 @@ export const verdict = (rows, fetched) => {
 const report = (findings, sample) => {
   console.log(`check:link-integrity — ${sample}`);
   if (findings.length === 0) {
-    console.log('PASS — every calendar-event link resolves to a page whose date is the date the page renders for it.');
+    console.log('PASS — every per-date door resolves to a page whose date is the date the page renders for it.');
     return 0;
   }
   let exit = 1;
@@ -174,7 +199,7 @@ const report = (findings, sample) => {
     if (f.kind === 'stale-event-page') {
       console.log(`FAIL  stale-event-page${where}: ${f.url}`);
       console.log(`      ${f.mismatch} (destination raw: ${f.fetchedRaw})`);
-      console.log(`      a past record's Mobilizon page renders "Event already passed" — that string is SPA-rendered and absent from the static fetch; the date above is the proof.`);
+      console.log(`      a past record's page may render "Event already passed" client-side — that string is absent from the static fetch; the date above is the proof.`);
       console.log(`      fix: ${f.fix}`);
     } else if (f.kind === 'no-rendered-date') {
       console.log(`FAIL  no-rendered-date${where}: ${f.url}`);
@@ -222,7 +247,7 @@ const liveRun = async () => {
   }
   const findings = verdict(rows, fetched);
   const fetchedOk = distinct.filter((u) => fetched.get(u)?.ok).length;
-  return report(findings, `${files.length} rendered page(s), ${rows.length} calendar-event link(s), ${distinct.length} distinct destination(s), ${fetchedOk} fetched @${new Date().toISOString()}`);
+  return report(findings, `${files.length} rendered page(s), ${rows.length} per-date door(s), ${distinct.length} distinct destination(s), ${fetchedOk} fetched @${new Date().toISOString()}`);
 };
 
 /** Fixture plantings — offline, pure `verdict` calls. Each planting names the defect the gate
@@ -275,6 +300,37 @@ const selftest = () => {
     const fetched = new Map([['https://mobilizon.labradorius.com/events/c4003119-control', { ok: true, date: '2026-12-19', raw: '2026-12-19T18:00:00Z' }]]);
     const f = verdict(rows, fetched);
     ok('matching links are clean control', f.length === 0);
+  }
+
+  // 7. the scan reads the resolver's door declaration, not a URL shape: a Meetup door scans with its date.
+  {
+    const html = '<li data-surface="row" data-date="2026-12-19"><a href="https://www.meetup.com/minneapolis-mathematics-book-club/events/317522912/" data-cta="meetup-date" data-rsvp-date="2026-12-19">RSVP on Meetup</a></li>';
+    const rows = scanPage('/dates', html);
+    ok('a meetup-date door scans with its rendered date', rows.length === 1 && rows[0].url.includes('317522912') && rows[0].renderedDate === '2026-12-19' && rows[0].cta === 'meetup-date');
+  }
+  // 8. the MS76 class stays armed: a calendar-event door scans too (ruling 7 removed it from every row).
+  {
+    const rows = scanPage('/dates', '<a href="https://mobilizon.labradorius.com/events/e69a8833-x/" data-cta="calendar-event">See this date on the club calendar</a>');
+    ok('a calendar-event door still scans', rows.length === 1 && rows[0].cta === 'calendar-event');
+  }
+  // 9. a standing door is not a dated destination: the group link does not scan.
+  {
+    ok('a standing group door does not scan', scanPage('/join', '<a href="https://www.meetup.com/minneapolis-mathematics-book-club/" data-cta="meetup-group">Meetup</a>').length === 0);
+  }
+  // 10. the Meetup shell's reader: its one <time dateTime> names the date in the club's zone.
+  {
+    const d = eventDateFromHtml('<time dateTime="2026-12-19T12:00:00-06:00">Saturday, Dec 19</time>');
+    ok('a <time dateTime> shell reads its date', d !== null && d.date === '2026-12-19');
+  }
+  // 11. conflicting <time> instants name no date rather than guess one.
+  {
+    const html = '<time dateTime="2026-12-19T12:00:00-06:00">a</time><time dateTime="2026-12-26T12:00:00-06:00">b</time>';
+    ok('conflicting times name no date', eventDateFromHtml(html) === null);
+  }
+  // 12. the LD+JSON reader still reads (the calendar class's shape).
+  {
+    const d = eventDateFromHtml('<script type="application/ld+json">{"@type":"Event","startDate":"2026-12-19T18:00:00Z"}</script>');
+    ok('an LD+JSON Event block reads its date', d !== null && d.date === '2026-12-19');
   }
 
   const wrong = cases.filter((c) => !c.pass);

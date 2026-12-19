@@ -1,19 +1,61 @@
 {
   "$schema": "https://raw.githubusercontent.com/apmantza/pi-lens/master/docs/schema/pi-lens-config-v1.json",
-  "ignore": ["dist/**", ".design/**", ".ai-work/**"],
+  "ignore": [
+    "dist/**",
+    ".design/**",
+    ".ai-work/**"
+  ],
   "lsp": {
     "servers": {
       "astro": {
         "name": "Astro language server",
-        "extensions": [".astro"],
-        "command": ["node_modules/.bin/astro-ls", "--stdio"],
+        "extensions": [
+          ".astro"
+        ],
+        "command": [
+          "node_modules/.bin/astro-ls",
+          "--stdio"
+        ],
         "initializationOptions": {
-          "typescript": { "tsdk": "node_modules/typescript/lib" }
+          "typescript": {
+            "tsdk": "node_modules/typescript/lib"
+          }
         }
       }
     }
   },
-  "format": { "enabled": false },
-  "autofix": { "enabled": false },
-  "actionableWarnings": { "autoFix": { "enabled": false } }
+  "format": {
+    "enabled": false
+  },
+  "autofix": {
+    "enabled": false
+  },
+  "actionableWarnings": {
+    "autoFix": {
+      "enabled": false
+    }
+  },
+  "rules": {
+    "no-console-except-error-js": {
+      "ignorePaths": [
+        "design/ratify-check.mjs",
+        "design/round21.mjs",
+        "design/grill/palette-remap.mjs"
+      ]
+    },
+    "unchecked-throwing-call-js": {
+      "ignorePaths": [
+        "design/ratify-check.mjs",
+        "design/round21.mjs",
+        "design/grill/palette-remap.mjs"
+      ]
+    },
+    "nested-ternary-js": {
+      "ignorePaths": [
+        "design/ratify-check.mjs",
+        "design/round21.mjs",
+        "design/grill/palette-remap.mjs"
+      ]
+    }
+  }
 }

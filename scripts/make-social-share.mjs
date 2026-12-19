@@ -164,7 +164,7 @@ body { color: var(--color-band-text); font-family: var(--font-sans); position: r
        (the operator ruled the previous drawing an incorrect reading of it; the correction and how the source was
        measured are recorded in that file). Colour is row C of grill round 21 (D483): the surface is band-text,
        the left meridian accent-on-ink, the right path-calendar-on-ink, the right-angle marks accent-on-ink and
-       the pole path-mobilizon-on-ink — every one an -on-ink lightness, because accent on ink measures 2.97 and is
+       the pole path-pole-on-ink — every one an -on-ink lightness, because accent on ink measures 2.97 and is
        banned (DESIGN.md: Colour, D316) and no single colour serves both grounds. -->
   <svg class="motif" data-logo="card" viewBox="0 0 ${LOGO.vbW} ${LOGO.vbH}" role="img" aria-label="Two parallel lines leaving a sphere's equator and crossing at its pole, drawn like the club's sphere diagram">
     ${LOGO.shapes.map((s) => (s.tag === 'circle'

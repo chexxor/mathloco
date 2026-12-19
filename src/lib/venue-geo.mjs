@@ -12,7 +12,7 @@
  *
  * WHERE THE COORDINATES COME FROM — stated so a reader can re-take it, because a number typed from memory
  * is a number nobody can check (D92's defect class, `measure-a-claim`'s rule):
- *   - Source: the club's own Mobilizon feed. Every row of `data/events.json` carries a `geo` field written
+ *   - Source: the club's own calendar feed. Every row of `data/events.json` carries a `geo` field written
  *     by the organizer's calendar, in the form `lat;lon` (a semicolon, not a comma). @measured 2026-11-28 by
  *     `node design/venue-geo.mjs` reading `data/events.json`: 8 of 8 rows carry it; the two distinct venues
  *     in the current snapshot are Angel Food Bakery (44.9498412, -93.3824443) and Kowalski's Market

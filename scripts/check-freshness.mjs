@@ -19,7 +19,9 @@
 //   FAIL stamp-inside-card         a provenance phrase inside a `[data-event-card]`: the card states a date
 //                                  and points at the key; a stamp inside it is the per-card line the operator
 //                                  refused, and it is the line that cannot be made consistent across cards
-//   FAIL freshness-note-missing    an emitted page whose footer carries no `[data-freshness-note]`
+//   FAIL freshness-note-missing    a page that paints body dates but carries no `[data-freshness-note]` -
+//                                  round 21 §1 made the key ride `datesPainted`, so a page with no date has no
+//                                  key by design; only a page that paints dates owes the reader one
 //   FAIL generated-date-unhandled  the key names a build date in prose but carries no `data-generated-on`
 //                                  handle, so no gate or probe can read it (D173)
 //   FAIL generated-date-invalid    the handle is not a real calendar date
@@ -39,9 +41,9 @@
 //                                  a legend that names a glyph the artifact never paints is a sentence about a
 //                                  symbol the reader cannot find — the same vacuous-exemption class D118 learned
 //                                  to treat as a green light.
-//   FAIL date-claim-without-dates  (MS81 A13, S212, D607) the band's second freshness clause — "Every date on it
-//                                  was copied from the club's schedule when the build ran" — is painted on a
-//                                  page that paints no date. The clause is a claim about the dates on the page,
+//   FAIL date-claim-without-dates  (MS81 A13, S212, D607) the freshness clause — "Dates on this page were
+//                                  copied from the club's schedule on {build date}" (round 21 §1) — is painted on
+//                                  a page that paints no date. The clause is a claim about the dates on the page,
 //                                  so on `/chat`, `/join` and `/404` it promised dates the page does not print:
 //                                  @measured 2026-12-08 the clause was on all 6 served routes while body
 //                                  `data-date` handles were / 1, /dates 2, /past 3, /chat 0, /join 0, /404 0.
@@ -85,10 +87,12 @@ const GENERATED = /\bdata-generated-on="([^"]*)"/;
 const BARE_DATE = /\b([A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2})\b/;
 // The stamp line itself, in whichever order the surface writes it: "Last checked Dec 5, 2026" on /dates.
 const LAST_CHECKED = /Last checked\s+([A-Za-z]{3} \d{1,2}, \d{4}|\d{1,2} [A-Za-z]{3} \d{4}|\d{4}-\d{2}-\d{2})/gi;
-// The band's second freshness clause (I38, D527), read out of the component's own words. Both halves of the
+// The freshness clause, read out of the component's own words. Round 21 §1 merged the note and the date claim
+// into one element ("Dates on this page were copied from the club's schedule on {build date}."), so this is the
+// clause's fixed lead-in - the build date rides the `data-generated-on` span that follows it. Both halves of the
 // pair below are about this string, so D265's guard (the selftest refuses to plant against markup the artifact
 // no longer carries) is what stops a re-wording from turning the rules into no-ops.
-const DATE_CLAUSE = "Every date on it was copied from the club's schedule when the build ran.";
+const DATE_CLAUSE = "Dates on this page were copied from the club's schedule on ";
 /** The machine-readable handle every painted calendar date carries (D173). Global on purpose: `match` with a
  *  `g` pattern counts all of them rather than the first. */
 const DATE_HANDLE = /data-date="\d{4}-\d{2}-\d{2}"/g;
@@ -162,10 +166,17 @@ export const freshnessFindings = (pages, now = new Date()) => {
       }
     }
 
-    // R2-R5 - the footer key every page must carry, and the date it carries.
+    // The body date handles this page paints, counted once here and read by R2 and R9-R10 alike.
+    const painted = bodyDates(html);
+
+    // R2-R5 - the footer key and the date it carries. Round 21 §1 made the key ride `datesPainted`: it states
+    // one fact (where this page's dates were copied from) and paints only on a page that paints a date, so a
+    // page with no date has no key by design - only a page that paints dates owes the reader one.
     const note = NOTE.exec(html);
     if (!note) {
-      fails.push({ rule: 'freshness-note-missing', detail: `${route}: no element carries data-freshness-note, so nothing on the page explains the * beside a copied date. The footer key is the convention (MS49 ask 3); a page without it makes the marker a dead pointer.` });
+      if (painted > 0) {
+        fails.push({ rule: 'freshness-note-missing', detail: `${route}: this page paints ${painted} data-date handle(s) but carries no [data-freshness-note], so nothing on the page says where those dates were copied from. Round 21 §1 keeps the key on every page that paints a date (MS49 ask 3); a page with no date has no key by design.` });
+      }
     } else {
       const noteId = /\bid="([^"]*)"/.exec(note[0])?.[1];
       const handle = GENERATED.exec(note[0]);
@@ -235,7 +246,6 @@ export const freshnessFindings = (pages, now = new Date()) => {
     // a page and its band, and a page that has lost the key entirely must still be caught claiming dates it has
     // none of. The census prints the pair for every route, so the figure a session quotes comes out of the gate
     // rather than out of a grep somebody ran once.
-    const painted = bodyDates(html);
     const claims = html.includes(DATE_CLAUSE);
     census.push(`${route}: ${painted} body date handle(s) outside the band, date clause ${claims ? 'painted' : 'absent'}`);
     if (claims && painted === 0) {
@@ -274,7 +284,8 @@ if (!SELFTEST) {
 
 // ---------------- selftest: plant each defect in a copy of dist, require the named FAIL
 const SCRATCH = resolve('.design/tmp-freshness-selftest');
-const NOTE_LIT = 'This page was rebuilt on <span data-generated-on="';
+// The shipped key's opening, so the guard below refuses to plant against a footer that re-worded (D265).
+const NOTE_LIT = "Dates on this page were copied from the club's schedule on <span data-generated-on=\"";
 // Read out of the component's own words via DATE_CLAUSE above (one home for the literal), so a wording change
 // in Footer.astro stops the selftest instead of silently planting nothing (D265).
 const DELETED_LEGEND = "The * beside a date means the club's own schedule is where it came from.";
@@ -353,34 +364,35 @@ if (undated.length === 0) {
 }
 const DATE_TARGET = targetFor(datedClaim.route);
 const BARE_TARGETS = undated.map((p) => targetFor(p.route));
-// The same defect on both shapes of route the build emits: a nested one (`chat/index.html`) and the flat one the
-// walker exists to catch (`404.html`, not `404/index.html` - see design/emitted-routes.mjs).
+// The same defect on both shapes of route the build emits: a nested one and the flat one the walker exists to
+// catch (`404.html`, not `404/index.html` - see design/emitted-routes.mjs).
 //
-// Round 9 §4 (composition brief 2026-12-09) changed the artifact's shape: the tonal band gave `/join` and
-// `/chat` a date, so the routes that paint no body date may be the flat one alone. When no nested route
-// paints no date, the planting MODELS the state instead of finding it: take the body date handles off a
-// nested route that DOES paint one and carries the clause - the clause stays, the dates leave, which is
-// exactly the defect `date-claim-without-dates` names (MS81 A13). One mutation either way; only the target's
-// starting state differs. Both targets still prove the walker's nested and flat coverage.
-let NESTED_BARE = BARE_TARGETS.find((t) => t.endsWith('/index.html'));
-const NESTED_STRIP = (h) => h.replace(/data-date="\d{4}-\d{2}-\d{2}"/g, '');
-// Which mutator the nested planting carries: 'insert' when a bare nested route exists (the clause is what gets
-// added), 'strip' when the artifact gives one none and the dates leave instead (round 9 §4's shape).
-let NESTED_STRIP_MARKER = 'insert';
-if (!NESTED_BARE) {
-  const nestedDated = walked.find((p) => targetFor(p.route).endsWith('/index.html') && bodyDates(p.html) > 0 && p.html.includes(DATE_CLAUSE));
-  if (!nestedDated) {
-    console.error(`check:freshness:selftest: no route paints no body date in nested shape, and no nested route both paints a date and carries "${DATE_CLAUSE}" - the nested date-claim planting has neither a target nor a state to model. Re-read check-dated-surfaces.mjs (its RULED map) and design/emitted-routes.mjs (D265).`);
-    process.exit(1);
-  }
-  NESTED_BARE = targetFor(nestedDated.route);
-  NESTED_STRIP_MARKER = 'strip';
+// Round 21 §1 made the note ride `datesPainted`, so a route that paints no date has no note for the clause to
+// be appended to - the old 'insert'-onto-a-bare-route mode is retired. The nested planting models the defect by
+// stripping the date handles off a nested route that DOES paint dates and carry the clause: the note+clause
+// stay, the dates leave, which is exactly the defect `date-claim-without-dates` names (MS81 A13). The flat
+// planting (404.html) inserts the whole key instead, since a bare flat route has no note to append to. Both
+// targets still prove the walker's nested and flat coverage, and both are read off the artifact, never typed
+// (D265).
+const nestedDated = walked.find((p) => targetFor(p.route).endsWith('/index.html') && bodyDates(p.html) > 0 && p.html.includes(DATE_CLAUSE));
+if (!nestedDated) {
+  console.error(`check:freshness:selftest: no nested route both paints a data-date handle outside its footer and carries "${DATE_CLAUSE}" - the date-claim-without-dates planting has no target. Re-read Footer.astro and Schedule.astro (D265).`);
+  process.exit(1);
 }
+const NESTED_TARGET = targetFor(nestedDated.route);
+const NESTED_STRIP = (h) => h.replace(/data-date="\d{4}-\d{2}-\d{2}"/g, '');
 const FLAT_BARE = BARE_TARGETS.find((t) => !t.endsWith('/index.html'));
 if (!FLAT_BARE) {
   console.error(`check:freshness:selftest: the routes that paint no body date are ${BARE_TARGETS.join(', ')} - the flat date-claim planting has no target, and a flat target is the one the walker exists to catch. Re-read design/emitted-routes.mjs before trusting the walker half of this selftest (D265).`);
   process.exit(1);
 }
+// Post-§1 the flat route carries no note (it paints no date), so this planting inserts the whole key - clause
+// included - into the footer instead of appending to one that isn't there. The build date is computed at plant
+// time, so the planting never carries a stale literal and never trips generated-date-future (D265).
+const insertKey = (h) => {
+  const iso = new Date().toISOString().slice(0, 10);
+  return h.replace(/<\/footer>/, `<p id="data-note" data-freshness-note>Dates on this page were copied from the club's schedule on <span data-generated-on="${iso}">${iso}</span>.</p></footer>`);
+};
 
 // Append a sentence to the page's own freshness key, whichever route carries it. Used instead of editing the
 // date clause in place, because MS81 made that clause conditional (S212, D607) and a mutator keyed on the clause
@@ -391,6 +403,8 @@ const CASES = [
   ['control-shipped-artifact', null],
   // The per-card stamp the operator refused, put back inside the hero card.
   ['stamp-inside-card', (h) => h.replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3">Last checked Nov 13, 2026</p>`)],
+  // A dated page loses its whole key: §1 keeps the note on every page that paints a date, so this is the
+  // defect the gated freshness-note-missing rule names (the date-claim pair co-fires - the note IS the clause).
   ['freshness-note-missing', (h) => h.replace(/<p id="data-note"[^>]*>[\s\S]*?<\/p>/, '')],
   ['generated-date-unhandled', (h) => h.replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, 'Nov 29, 2026')],
   ['generated-date-invalid', (h) => h.replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2026-02-30"')],
@@ -404,8 +418,6 @@ const CASES = [
   ['legend-with-marker-clean', (h) => inNote(DELETED_LEGEND)(h).replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3"><a href="#data-note" data-freshness-marker aria-label="How current is this date?">*</a></p>`)],
   // A marker pointing at an id that does not exist on the page is a pointer into a wall (D205).
   ['marker-destination-dead', (h) => h.replace(ADDRESS_LIT, `${ADDRESS_LIT}<p class="mt-1 text-label text-ink-3"><a href="#not-here" data-freshness-marker aria-label="How current is this date?">*</a></p>`)],
-  // The key is on every page, including the one the build emits flat as `404.html`.
-  ['freshness-note-missing', (h) => h.replace(/<p id="data-note"[^>]*>[\s\S]*?<\/p>/, ''), '404.html'],
   // MS76 (round 6, F5, S178, D574): the stamp names the feed's harvest date instead of the build it sits on.
   // The page no longer paints one (operator, 2026-12-10), so the planting puts one back - the rule guards a
   // stamp wherever it appears, and a stamp painted back in the wrong register must go red.
@@ -415,13 +427,13 @@ const CASES = [
   ['stamp-date-moved-but-handle-moved-too-clean', (h) => injectStamp(h, 'Jan 9, 2026').replace(/data-generated-on="\d{4}-\d{2}-\d{2}"/, 'data-generated-on="2026-01-09"'), 'dates/index.html'],
   // The stamp with no handle anywhere on the page: nothing proves what it is a stamp of.
   ['stamp-no-handle', (h) => injectStamp(h, 'Nov 13, 2026').replace(/<span data-generated-on="[^"]*"[^>]*>[^<]*<\/span>/, ''), 'dates/index.html'],
-  // MS81 A13 (S212, D607), the defect this milestone exists to close: the band's date clause painted on a route
-  // the build gives no calendar date. Planted on a route that paints NO body date today - read off the artifact,
-  // not typed. Round 9 §4 gave `/join` and `/chat` dates, so when no nested route is bare the mutator strips the
-  // handles off a nested dated route instead (see NESTED_BARE above): the clause stays, the dates leave.
-  ['date-claim-without-dates', NESTED_STRIP_MARKER === 'strip' ? NESTED_STRIP : inNote(DATE_CLAUSE), NESTED_BARE],
+  // MS81 A13 (S212, D607), the defect this milestone exists to close: the date clause painted on a route the
+  // build gives no calendar date. Post-§1 a bare route has no note to append to, so the mutator strips the date
+  // handles off a nested route that DOES paint dates and carry the clause (see NESTED_TARGET above): the clause
+  // stays, the dates leave.
+  ['date-claim-without-dates', NESTED_STRIP, NESTED_TARGET],
   // The same defect on the flat-emitted route, so the walker's coverage is tested by the new rule as well.
-  ['date-claim-without-dates', inNote(DATE_CLAUSE), FLAT_BARE],
+  ['date-claim-without-dates', insertKey, FLAT_BARE],
   // ...and the pair from the other side: a page that DOES paint dates loses the clause.
   ['date-claim-missing-where-dated', (h) => h.replace(DATE_CLAUSE, ''), DATE_TARGET],
 ];

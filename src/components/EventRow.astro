@@ -41,7 +41,7 @@
  *
  * What is a claim and where it comes from:
  *   - the date, the hour, the title, the venue line and the art all come from `upcoming()`, which reads the
- *     committed snapshot of the club's own Mobilizon feed (`data/events.json`). Nothing in this file is typed
+ *     committed snapshot of the club's own calendar feed (`data/events.json`). Nothing in this file is typed
  *     by hand.
  *   - a `STATUS:CANCELLED` row never reaches this component: `isUpcoming` drops it from the list while
  *     `/events.ics` still publishes it with its UID and a raised SEQUENCE, so a subscriber's client retires its
@@ -114,23 +114,26 @@ const paths = signUpPaths(item, EVENT_PAGES.meetup, config.URLs, EVENT_PAGES.dis
 // S223 (D627) keeps that budget exactly: "one link per row" reads as one link per FACT row inside the `<dl>`
 // — the Where lane carries the map link, the When lane carries none — and the exit line below stays the row's
 // sign-up door, outside the `<dl>`.
-const exits: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string }> = rowExits(paths, config.URLs);
+const exits: Array<{ href: string; label: string; srOnly?: string; cta?: string; platform?: string; perDate?: boolean }> = rowExits(paths, config.URLs);
 // Round-11 §5 D4 (critique 2026-12-10, operator-routed): RSVP AUTHORITY. The critique: "`RSVP on: Meetup
 // group · Facebook group` points at group-join pages, not the Dec 19 event ... Choose the calendar event as
-// THE rsvp; demote the other two to a plain sentence." The row's first exit is the date's own page on the
-// club's calendar (MS76, S179, D575); when the resolver produced it, IT is the row's rsvp - the "RSVP on:"
-// label introduces that one link, and the platform links ride a plain sentence under it. The links stay
-// (S217/D613: the club-wide doors are what the resolver returns when the club has posted no per-date page,
-// and they stay on every row), but they stop being co-equal exits under one label. When the date has no page
-// of its own the resolver's answer stands unchanged: the group doors ARE the row's sign-up action (the
+// THE rsvp; demote the other two to a plain sentence." Round 21 §1 (the operator's letter of 2026-12-17) moved
+// THE rsvp: the row's first exit is the date's own Meetup sign-up page when the build holds one (`rowExits`
+// puts it first), and IT is the row's rsvp - the platform links ride the plain sentence under it. The links
+// stay (S217/D613: the club-wide doors are what the resolver returns when the club has posted no per-date
+// page, and they stay on every row), but they stop being co-equal exits under one label. When the date has no
+// page of its own the resolver's answer stands unchanged: the group doors ARE the row's sign-up action (the
 // fallback is the feature, S217), and the line paints them exactly as it does today.
-const calendarExit = exits.find((e) => e.cta === 'calendar-event') ?? null;
-// The line's links: the calendar exit alone when it exists (THE rsvp), the whole resolver list when it does not.
-const lineExits = calendarExit ? [calendarExit] : exits;
+// Round 21 §1 generalises the pick: THE rsvp is the row's per-date exit, whatever platform holds the date's
+// page (the calendar exit of MS76 carried `perDate: true` too; ruling 7 (2026-12-18) removed it, and a row
+// whose date has no Meetup page falls to the club-wide doors, S217).
+const perDateExit = exits.find((e) => e.perDate) ?? null;
+// The line's links: the per-date exit alone when it exists (THE rsvp), the whole resolver list when it does not.
+const lineExits = perDateExit ? [perDateExit] : exits;
 // The demoted platforms, in the resolver's order. The sentence form stands down when a demoted label is not
 // the platform's own name - the resolver's "several" state labels an exit with the event's title, and a
 // sentence naming a title as a platform would be a claim the resolver did not make; the list paints as before.
-const demoted = calendarExit ? exits.filter((e) => e !== calendarExit) : [];
+const demoted = perDateExit ? exits.filter((e) => e !== perDateExit) : [];
 const sentenceForm = demoted.length > 0 && demoted.every((e) => e.label === e.platform);
 // The declared context block names every destination the row prints: each exit, plus the venue's location
 // on a map. `check:cta-context` reads this list off the artifact, so an anchor painted without its block
@@ -248,12 +251,12 @@ const heading = filled(item.title) ? item.title : '';
           nested div, so the gate's non-greedy match reads the whole lane. */}
       <dt class="kicker">Where</dt>{'\n'}
       <dd>
-        {/* Round 13 (brief 2026-12-11 §5 N1, D639): this div KEEPS its `max-w-measure` cap. D313 requires the
+        {/* Round 13 (brief 2026-12-11 §5 N1, D639): this div KEEPS its measure cap. D313 requires the
             row's prose capped at the measure — `check:row-geometry` fails a row whose venue prose runs the lane
             (it measured 633px at 1240 without the cap) — and this is a TEXT-ONLY prose wrapper: every descendant
             a reading element, so N1's textOnly exemption (D639) covers the cap; the measure is the reading band
             working here, not leaking. `check:card-parity` reads text, not classes. */}
-        <div data-copy-prose class="max-w-measure">
+        <div data-copy-prose>
           {venueName && (
             <p class="text-label font-semibold text-ink" data-venue-name={venueName}>
               {item.geo ? (
@@ -297,21 +300,23 @@ const heading = filled(item.title) ? item.title : '';
             inside it. The sentence is copy the index owns: intent I68, fragment "the date is also
             announced on" (the verb moved from "posted" in round-12 §1 — with the "RSVP on:" label gone,
             the sentence carries the ask word itself, S195/D590), and the section-scope row for it rides
-            in the same commit. "Announced" is the ask `check:cta-context`'s block-names-no-ask (S090/D467)
-            reads for meetup-group; the tail "follow the club's dates" names the ask for facebook-group,
-            and both are count-safe for the single-platform state. The guard is a ternary, not `{sentenceForm && ...}`: the const reads a `.length` in its own
+            in the same commit. Round 21 §1 (the operator's letter of 2026-12-17) ends the sentence at the
+            platforms: "The date is also announced on Meetup and Facebook." — the old tail "where you can
+            follow the club's dates" is a banned string and leaves. `check:cta-context`'s block-names-no-ask
+            (S090/D467) reads "rsvp" off the row's own per-date link ("RSVP on Meetup"), which sits in the same
+            block. The guard is a ternary, not `{sentenceForm && ...}`: the const reads a `.length` in its own
             right-hand side, and `check:falsy-render` (S216/D612) refuses a name whose binding it can only read
             as a number - the ternary says what the guard is without the guess. */}
         {sentenceForm ? (
           <p class="w-full mt-1 text-body text-ink-2 font-body">
-            The date is also announced on{' '}
+            The date is also announced on {perDateExit ? `${perDateExit.platform} and ` : ''}
             {demoted.map((e, i) => (
               <>
                 {i > 0 && <>{i === demoted.length - 1 ? ' and ' : ', '}</>}
                 <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
               </>
             ))}
-            , where you can follow the club's dates.
+            .
           </p>
         ) : null}
       </div>

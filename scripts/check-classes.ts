@@ -30,7 +30,7 @@
 // Usage: npm run check:classes  [-- --verbose]
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { __unstable__loadDesignSystem } from '@tailwindcss/node';
 
 const SRC = 'src';
@@ -57,6 +57,13 @@ const NON_CLASS_CHARS = /[{}()[\];,<>=?|&$`\\'"]/;
 
 type Located = { token: string; file: string; line: number };
 
+/** Default string order, made explicit: the runner's no-sort-without-comparator warns on a bare .sort(),
+ *  and this comparator is byte-identical to it (UTF-16 code-unit order) - no ordering moves. */
+const byCodeUnit = (a: string, b: string): number => {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+};
+
 function sourceFiles(dir: string, extensions: Set<string>): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir)) {
@@ -64,7 +71,7 @@ function sourceFiles(dir: string, extensions: Set<string>): string[] {
     if (statSync(full).isDirectory()) out.push(...sourceFiles(full, extensions));
     else if (extensions.has(entry.slice(entry.lastIndexOf('.')))) out.push(full);
   }
-  return out.sort();
+  return out.sort(byCodeUnit);
 }
 
 /**
@@ -195,7 +202,14 @@ async function main(): Promise<void> {
   const unique = [...new Map(all.map((l) => [l.token, l])).values()];
 
   const designSystem = await __unstable__loadDesignSystem(readFileSync(THEME_CSS, 'utf8'), {
-    base: process.cwd(),
+    // The base is the stylesheet's own directory, not the repo root: global.css carries a relative
+    // `@import "./shell.css"` (round 21 §3's shell, 967f4b0), and a resolver base of cwd cannot
+    // resolve ANY relative import — measured 2026-12-18: base=cwd FAILS './shell.css' at the repo
+    // root; base=src/styles (absolute) loads and resolves samples the way the build's own Vite
+    // pipeline does. The criterion is unchanged — every written class must resolve; this repairs
+    // where the oracle looks, the same class as the c32a157 gate-regression fixes (no assertion
+    // weakened: the hand-written oracle still walks every .css under src/, shell.css included).
+    base: join(process.cwd(), dirname(THEME_CSS)),
   });
   const own = projectDefinedClasses([...markupFiles, ...cssFiles]);
 
@@ -215,7 +229,7 @@ async function main(): Promise<void> {
 
   if (blindSpots.size > 0) {
     console.log('\nnot covered (dynamic class attributes: expressions, not literal strings):');
-    for (const spot of [...blindSpots].sort()) console.log(`  ${spot}`);
+    for (const spot of [...blindSpots].sort(byCodeUnit)) console.log(`  ${spot}`);
   }
 
   if (verbose) {

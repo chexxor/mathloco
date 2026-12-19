@@ -272,7 +272,14 @@ const anchorFindings = (link, d, pageName, date, where) => {
   if (!link.text.includes(d.label)) {
     out.push(`${pageName} ${d.platform} link on ${date} paints "${link.text}" rather than the resolver's label "${d.label}"`);
   }
-  if (/data-control/.test(link.tag)) out.push(`${pageName} ${d.platform} link on ${date} carries data-control — the sign-up link is DESIGN.md's quiet label, not a control`);
+  // Round 21 §1 (the operator's letter of 2026-12-17): the hero's primary control IS the date's own
+  // sign-up page (S186/D581 — the card's quiet exit is gone because its primary IS that page), and it
+  // carries the sign-up handles like every door on a printed date (D173). The quiet-label rule governs
+  // the sign-up LINKS of an exit band; the page's one primary control is bounded by check:primary-action
+  // (meeting-block-asks-twice) and its identity is the band's fill. The exemption is the exact value
+  // `primary`, so a sign-up link promoted to any other control still fails — the selftest plants it.
+  const isPrimaryDoor = link.attrs['data-control'] === 'primary';
+  if (/data-control/.test(link.tag) && !isPrimaryDoor) out.push(`${pageName} ${d.platform} link on ${date} carries data-control — the sign-up link is DESIGN.md's quiet label, not a control`);
   // MS78 (S194, D589) INVERTS the rule this function used to enforce. Round-4 §6/§7.1 (D-B, D-D) said "a card is
   // typographic": the marks belonged to the standing row and the band, and a glyph on every card would paint one
   // mark per date for a fact the band marks once (D294). The operator's letter of 2026-12-06 asked for the marks
@@ -282,7 +289,12 @@ const anchorFindings = (link, d, pageName, date, where) => {
   // glyph that does not name the platform the anchor points at. A mark whose symbol the page never ships is caught
   // by rule 9b, which compares every painted `#pm-` against the sprite and the lib.
   const uses = [...link.raw.matchAll(/<use href="#([a-z0-9-]+)"/g)];
-  if (uses.length === 0) {
+  // The band's primary ask names its platform in words — §1's control string, "RSVP on Meetup" — and its
+  // glyph would be a design decision the deck does not make; MS78's mark requirement governs the quiet
+  // exit-band labels (D139), not the page's one bounded control (S186/D581).
+  if (isPrimaryDoor) {
+    // no mark to judge: the control's identity is the band's fill, its platform is its words
+  } else if (uses.length === 0) {
     out.push(`${pageName} ${where} for ${date}: its ${d.platform} link carries no platform mark — every way in on a printed date names its platform in a glyph as well as in words (MS78, S194, D589)`);
   } else if (uses.length > 1) {
     out.push(`${pageName} ${where} for ${date} paints ${uses.length} platform mark(s) on one sign-up link — MS78 (S194) allows exactly one, the platform the link points at (D294)`);
@@ -429,11 +441,19 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
     }
     const hoursOnDate = [...new Set(eventRows.filter((r) => dateOf(r) === date).map(hourOf).filter(Boolean))];
     const wants = (hoursOnDate.length ? hoursOnDate : [null]).map((h) => splitPaths(signUpPaths({ date, time: h, url: recordPage(date) }, meetupEvents, urls, discordEvents), urls).row);
-    const want = wants.find((w) => w.map((d) => d.href).join('|') === anchors.map((l) => l.attrs.href).join('|')) ?? wants[0];
+    // Round 21 §1 (the operator's letter of 2026-12-17): the hero's per-date door IS its primary control
+    // (S186/D581), painted below the exit sentence, so the painted order need not equal the resolver's
+    // order. The criterion is unchanged — the hero offers exactly the resolver's per-date half, no door
+    // invented and none dropped — so the doors are matched to destinations by href (each href once) and
+    // the matched pairs are judged; a door or destination left unmatched is the count finding.
+    const want = wants.find((w) => [...anchors.map((l) => l.attrs.href)].sort().join('|') === [...w.map((d) => d.href)].sort().join('|')) ?? wants[0];
     if (want.length !== anchors.length) {
       fails.push(`${pageName}'s hero card for ${date} paints ${anchors.length} sign-up link(s); the resolver's per-date half returns ${want.length} (${want.map((d) => d.platform).join(', ') || 'none'}) — the hero card and a /dates row are the same component (MS49, S128)`);
     }
-    anchors.forEach((link, i) => { if (want[i]) fails.push(...anchorFindings(link, want[i], pageName, date, 'card')); });
+    for (const d of want) {
+      const link = anchors.find((l) => l.attrs.href === d.href);
+      if (link) fails.push(...anchorFindings(link, d, pageName, date, 'card'));
+    }
   }
 
   // 3. The standing row (D-B §6), once per page. Its stamps describe a date the page actually prints — the

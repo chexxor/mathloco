@@ -79,7 +79,7 @@ import {
   HORIZON_WEEKS, addDays, dateOf, scheduleWindow, pastWindow, todayInZone, calendarDate, isOpen, isPast,
 } from '../src/lib/event-window.mjs';
 import { unreadableRows, publishableRows } from '../src/lib/event-groups.mjs';
-import { manifestPageRoutes } from '../design/emitted-routes.mjs';
+import { manifestPageRoutes, pageFile } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
 const selftest = args.includes('--selftest');
@@ -128,18 +128,20 @@ const clockStates = (rows, tz) => {
   const todayPlan = scheduleWindow(rows, real);
   const openDates = todayPlan.shown.map(dateOf).sort();
   const first = dates[0] ?? real;
-  const last = dates[dates.length - 1] ?? real;
+  const last = dates.at(-1) ?? real;
   const lastOpen = dateOf(todayPlan.shown.at(-1));
-  return [
+  // Flat spreads, not a nested ternary: last-open rides inside meeting-day's spread in the original shape,
+  // but lastOpen truthy implies shown non-empty implies openDates non-empty, so the two spreads paint the
+  // same six states in the same order for every input (the selftest's clocks prove it).
+  const states = [
     { name: 'real', today: real, why: 'the clock the Worker has' },
-    ...(openDates.length ? [
-      { name: 'meeting-day', today: openDates[0], why: 'the day a meeting is happening' },
-      ...(lastOpen ? [{ name: 'last-open', today: lastOpen, why: 'the last date still inside the window' }] : []),
-    ] : []),
+    ...(openDates.length ? [{ name: 'meeting-day', today: openDates[0], why: 'the day a meeting is happening' }] : []),
+    ...(lastOpen ? [{ name: 'last-open', today: lastOpen, why: 'the last date still inside the window' }] : []),
     { name: 'day-after', today: addDays(last, 1), why: 'every date the snapshot holds is behind the clock' },
     { name: 'beyond-window', today: addDays(first, -(HORIZON_WEEKS * 7 + 1)), why: 'every date is past the 8-week horizon' },
     { name: 'young', today: first, why: 'no held date has finished yet, so /past lists nothing' },
   ];
+  return states;
 };
 
 /* ----------------------------------------------------------- reading what a page painted --------------- */
@@ -216,10 +218,19 @@ const noticeParts = (block) => {
  * reads "nothing painted" for the other - the same failure `check:thread-groups` hit when a topic row
  * gained a nested gloss and its `([^<]+)</li>` pattern found 0 rows (D539).
  */
+/** Which surface a painted data-date handle sits on: the nav chip marks itself, an explicit data-surface
+ *  wins, and an unmarked handle is read off the event card it sits in (flat branches, not nested ternaries). */
+const surfaceOf = (m) => {
+  if (m[1]) return 'nav-chip';
+  const marked = m[0].match(/data-surface="([^"]*)"/);
+  if (marked) return marked[1];
+  return m[0].includes('data-event-card') ? 'event-card' : 'unmarked';
+};
+
 const paintedDates = (html) =>
   [...html.matchAll(/<[^>]*\bdata-(nav-)?date="(\d{4}-\d{2}-\d{2})"[^>]*>/g)].map((m) => ({
     date: m[2],
-    surface: m[1] ? 'nav-chip' : (m[0].match(/data-surface="([^"]*)"/) ?? [null, m[0].includes('data-event-card') ? 'event-card' : 'unmarked'])[1],
+    surface: surfaceOf(m),
   }));
 
 /**
@@ -259,33 +270,76 @@ export function verdict(html, plan, today, route) {
     return fails;
   }
   if (!dated.length && notice) {
-    // 3. The notice is the state, so it has to be a complete state.
-    if (!parts || !parts.status || !parts.title || !parts.body.length) {
-      const missing = [!parts ? 'no status box' : null, parts && !parts.status ? 'status word' : null, parts && !parts.title ? 'title' : null, parts && !parts.body.length ? 'body line' : null].filter(Boolean);
-      fails.push(`notice-thin: ${route} at clock ${today} is in the empty state but its notice is missing ${missing.join(', ')} (the notice grammar is status word + title + body)`);
-    }
-    if (!parts?.announced) {
-      fails.push(`notice-unannounced: ${route} at clock ${today} states an empty calendar in a block with no role="status", so assistive tech never announces the state the visitor is in (DESIGN.md "States")`);
-    }
-    // 4. The lie: the headline says there is no date, when the calendar holds dates further out. Only the
-    //    status word and the title are read - the body of the beyond-window notice legitimately names the
-    //    horizon, and a rule that read the whole block would flatter itself (D118's vacuous exemption).
-    if ((plan.total ?? 0) > 0 && dated.length === 0) {
-      const headline = `${parts?.statusText ?? ''} ${parts?.titleText ?? ''}`.toLowerCase();
-      if (/no date|nothing scheduled|nothing listed|no finished date/.test(headline)) {
-        fails.push(`notice-claims-no-dates: ${route} headlines "${headline.trim()}" while the snapshot holds ${plan.total} date(s) outside this page's window (first ${plan.firstOpen?.date ?? plan.first?.date ?? 'unknown'}) - the state is "past the window", not "nothing scheduled"`);
+    // Round 21 §2 (the operator's letter of 2026-12-17) re-speccifies the no-dates zero state on `/` and
+    // `/dates`: when the snapshot holds NO date at all (`plan.total === 0`), the MS69 ring (status word +
+    // title + 2+ answer blocks, S156/D550) is retired on those two surfaces and the ruled answer is the §2
+    // block - on `/dates` the page H1 names the state and the block carries the §2 body plus §2's two
+    // links; on `/` the block IS the ruled one line plus its link to the page of record. The beyond-window
+    // state (`plan.total > 0`: dates exist, all past the horizon) keeps the ring and the MS69 rules below.
+    const s2 = (route === '/' || route === '/dates') && (plan.total ?? 0) === 0;
+    if (s2) {
+      if (!parts?.announced) {
+        fails.push(`notice-unannounced: ${route} at clock ${today} states an empty calendar in a block with no role="status", so assistive tech never announces the state the visitor is in (DESIGN.md "States")`);
       }
-    }
-    // 4b. MS69 (S156, D550): the state answers with the club's record instead of announcing its own emptiness,
-    //     and the answer is the blocks, not the ring. Read the whole block, provenance line included.
-    const plain = notice.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    const empt = EMPTINESS.exec(plain);
-    if (empt) {
-      fails.push(`notice-emptiness: ${route} at clock ${today} says "${empt[0]}" in its calendar state - MS69 (S156, D550) rules that a surface with no date to print answers with the cadence, the venue, the threads and the two groups that announce a date, not with a statement that it has nothing`);
-    }
-    const blocks = [...notice.matchAll(/data-answer-block="([^"]*)"/g)].map((m) => m[1]);
-    if (blocks.length < 2) {
-      fails.push(`notice-not-an-answer: ${route} at clock ${today} paints ${blocks.length} answer block(s) (${blocks.join(', ') || 'none'}) around its ring; the ring is a notice, the blocks are the answer (MS69 requires 2 or more)`);
+      const h1Text = route === '/dates'
+        ? ((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+        : '';
+      if (route === '/dates') {
+        if (!h1Text || !parts.body.length) {
+          const missing = [!h1Text ? 'title (the ruled H1)' : null, !parts.body.length ? 'body line' : null].filter(Boolean);
+          fails.push(`notice-thin: ${route} at clock ${today} is in the empty state but its notice is missing ${missing.join(', ')} (§2's grammar: the ruled H1 names the state, the §2 body is the answer's prose)`);
+        }
+        const blocks = [...notice.matchAll(/data-answer-block="([^"]*)"/g)].map((m) => m[1]);
+        if (blocks.length < 2) {
+          fails.push(`notice-not-an-answer: ${route} at clock ${today} paints ${blocks.length} answer block(s) (${blocks.join(', ') || 'none'}); §2's answer is the two links - Join the chat on Discord primary, Join the Meetup group secondary`);
+        }
+      } else {
+        // `/`: the block is the ruled line itself - its prose is the title, and the answer is the way into
+        // the next date (the link to /dates, the page of record, or the channel named inline).
+        if (!parts.body.length) {
+          fails.push(`notice-thin: ${route} at clock ${today} is in the empty state but its notice is missing the ruled line (§2: "Next meeting — to be announced." plus its link to /dates)`);
+        }
+        const answers = (notice.match(/data-answer-block="/g) ?? []).length + (/href="\/dates"/.test(notice) ? 1 : 0) + (/meetup/i.test(notice) ? 1 : 0);
+        if (!answers) {
+          fails.push(`notice-not-an-answer: ${route} at clock ${today} paints its ruled line without a way into the next date (§2: the link to /dates, the page of record that carries the channel)`);
+        }
+      }
+      // 4b's emptiness rule still bites on the ruled surface: the §2 lines name the state on purpose and
+      // EMPTINESS does not match them; any OTHER emptiness sentence in the state is still the defect.
+      const plain = `${notice.replace(/<[^>]+>/g, ' ')} ${h1Text}`.replace(/\s+/g, ' ').trim();
+      const empt = EMPTINESS.exec(plain);
+      if (empt) {
+        fails.push(`notice-emptiness: ${route} at clock ${today} says "${empt[0]}" in its calendar state - MS69 (S156, D550) rules that a surface with no date to print answers with the cadence, the venue, the threads and the two groups that announce a date, not with a statement that it has nothing`);
+      }
+    } else {
+      // 3. The notice is the state, so it has to be a complete state.
+      if (!parts || !parts.status || !parts.title || !parts.body.length) {
+        const missing = [!parts ? 'no status box' : null, parts && !parts.status ? 'status word' : null, parts && !parts.title ? 'title' : null, parts && !parts.body.length ? 'body line' : null].filter(Boolean);
+        fails.push(`notice-thin: ${route} at clock ${today} is in the empty state but its notice is missing ${missing.join(', ')} (the notice grammar is status word + title + body)`);
+      }
+      if (!parts?.announced) {
+        fails.push(`notice-unannounced: ${route} at clock ${today} states an empty calendar in a block with no role="status", so assistive tech never announces the state the visitor is in (DESIGN.md "States")`);
+      }
+      // 4. The lie: the headline says there is no date, when the calendar holds dates further out. Only the
+      //    status word and the title are read - the body of the beyond-window notice legitimately names the
+      //    horizon, and a rule that read the whole block would flatter itself (D118's vacuous exemption).
+      if ((plan.total ?? 0) > 0 && dated.length === 0) {
+        const headline = `${parts?.statusText ?? ''} ${parts?.titleText ?? ''}`.toLowerCase();
+        if (/no date|nothing scheduled|nothing listed|no finished date/.test(headline)) {
+          fails.push(`notice-claims-no-dates: ${route} at clock ${today} headlines "${headline.trim()}" while the snapshot holds ${plan.total} date(s) outside this page's window (first ${plan.firstOpen?.date ?? plan.first?.date ?? 'unknown'}) - the state is "past the window", not "nothing scheduled"`);
+        }
+      }
+      // 4b. MS69 (S156, D550): the state answers with the club's record instead of announcing its own emptiness,
+      //     and the answer is the blocks, not the ring. Read the whole block, provenance line included.
+      const plain = notice.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const empt = EMPTINESS.exec(plain);
+      if (empt) {
+        fails.push(`notice-emptiness: ${route} at clock ${today} says "${empt[0]}" in its calendar state - MS69 (S156, D550) rules that a surface with no date to print answers with the cadence, the venue, the threads and the two groups that announce a date, not with a statement that it has nothing`);
+      }
+      const blocks = [...notice.matchAll(/data-answer-block="([^"]*)"/g)].map((m) => m[1]);
+      if (blocks.length < 2) {
+        fails.push(`notice-not-an-answer: ${route} at clock ${today} paints ${blocks.length} answer block(s) (${blocks.join(', ') || 'none'}) around its ring; the ring is a notice, the blocks are the answer (MS69 requires 2 or more)`);
+      }
     }
   }
 
@@ -332,8 +386,15 @@ const pageAt = (dir, route) => {
  */
 const buildStamp = (distDir) => {
   for (const route of ['/past', '/chat', '/join', '/404']) {
-    const f = join(distDir, route === '/' ? 'index.html' : `${route.replace(/^\//, '')}.html`);
-    if (!existsSync(f)) continue;
+    // The file each route was WRITTEN to, resolved by the one helper that knows both emit shapes:
+    // `/past` lands at `past/index.html`, `/404` flat at `404.html` (design/emitted-routes' pageFile).
+    // Round 21 §1 made the footer key ride `datesPainted`, so the unconditional note on the flat `/404`
+    // route is gone by design; a stamp reader that only looked at flat paths lost its crutch and read
+    // null, auditing prerendered surfaces at simulated clocks they were never rendered at (the 16 spurious
+    // /past findings, @measured 2026-12-18). pageFile falls back to the render snapshot only when the
+    // snapshot was rendered from THIS artifact, so the stamp is always this build's.
+    const f = pageFile(route, distDir);
+    if (!f) continue;
     const m = readFileSync(f, 'utf8').match(/data-generated-on="([^"]*)"/);
     if (m) return m[1];
   }
@@ -466,32 +527,32 @@ if (selftest) {
   const pastEmpty = () => ({ html: pastEmptyHtml, clock: pastPage.clock, plan: pastWindow(rows.filter((r) => String(r.status ?? '').toUpperCase() === 'CANCELLED'), pastPage.clock) });
 
   const cases = [
-    { name: 'the empty-window notice deleted outright', route: '/', page: empty, mutate: (h) => h.replace(/<div data-surface="no-next-meeting"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, ''), expect: 'surface-silent' },
-    { name: 'the notice keeps its title but loses its body line', route: '/', page: empty, mutate: (h) => h.replace(/<p class="mt-2 text-body text-ink-2 font-body">The club announces[^<]*<\/p>/, ''), expect: 'notice-thin' },
-    // MS69 (S156, D550): the ring's status word is no longer "Nothing scheduled" - it is the name of what the
-    // block answers - and the ring itself carries `data-answer-block="answer"`. Both plantings are re-anchored
-    // against that markup @measured 2026-12-03 by `npm run check:calendar-degradation:selftest`.
-    { name: 'the notice loses its status word', route: '/', page: empty, mutate: (h) => h.replace('<p class="text-label font-medium text-ink-3">How the club keeps its dates</p>', ''), expect: 'notice-thin' },
-    { name: 'the role="status" attribute dropped', route: '/', page: empty, mutate: (h) => h.replace('<div role="status" class="inset-shadow-rule rounded-control px-4 py-6" data-answer-block="answer">', '<div class="inset-shadow-rule rounded-control px-4 py-6" data-answer-block="answer">'), expect: 'notice-unannounced' },
-    // The MS69 pair (S156, D550): the state may not announce its own emptiness, and the answer has to be more
-    // than the ring. Both are planted on the real all-past render, not on a paraphrase (D118). Re-anchored in
-    // round-11 (critique §1.2, 2026-12-10): the hero's title is now the ruled state line "No date is set yet.",
-    // so the planting reverts THAT line to an old emptiness sentence - the ruled line is exempt from the rule
-    // because the ruling requires it; any other emptiness sentence in the block is still the defect.
-    { name: 'the empty-state title restored to a shipped emptiness sentence', route: '/', page: empty, mutate: (h) => h.replace('No date is set yet.', 'Nothing scheduled.'), expect: 'notice-emptiness' },
-    { name: 'the /past empty state says the list is empty - the surface check:empty-window never reads', route: '/past', page: pastEmpty(), mutate: (h) => h.replace('The club meets twice monthly in the Twin Cities.', 'No finished date on our calendar, so nothing is listed.'), expect: 'notice-emptiness' },
-    { name: 'the /past empty state answers with the ring only', route: '/past', page: pastEmpty(), mutate: (h) => h.replace(/data-answer-block="(platforms|topics|venue|how|note|contact|exits)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },
-    { name: 'the /dates answer keeps its ring while the platforms, venue, contact and exit blocks stop declaring themselves as answers', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/data-answer-block="(platforms|venue|contact|exits)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },
-    // MS73 moved the body prose out of the ring and into the blocks, so the re-scoped `notice-thin` has to be
-    // shown to go red when the whole state is stripped of sentences: five blocks standing, not one of them
-    // saying anything @measured 2026-12-03 by `node scripts/check-calendar-degradation.mjs --selftest`.
-    { name: 'the /dates empty state keeps its five blocks and deletes every sentence in them', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/<p class="mt-2 text-body text-ink-2 font-body">[\s\S]*?<\/p>/g, ''), expect: 'notice-thin' },
+    { name: 'the empty-window notice deleted outright', route: '/', page: empty, mutate: (h) => h.replace(/<div[^>]*data-surface="no-next-meeting"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, ''), expect: 'surface-silent' },
+    // Round 21 §2 (the operator's letter of 2026-12-17): at the day-after clock `/` and `/dates` answer with
+    // the §2 block, not the MS69 ring, so every planting that reached into the ring's markup is re-anchored
+    // onto the ruled markup (D265 - a planting that matches nothing is a detector reporting clean).
+    { name: 'the / zero line deleted - the state names nothing', route: '/', page: empty, mutate: (h) => h.replace(/<p class="text-body text-ink-2 font-body">\s*Next meeting[\s\S]*?<\/p>/, ''), expect: 'notice-thin' },
+    { name: 'the /dates zero state keeps its links and deletes its body sentence', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/<p class="mt-2 text-body text-ink-2 font-body">In the meantime[\s\S]*?<\/p>/, ''), expect: 'notice-thin' },
+    { name: 'the role="status" attribute dropped from the §2 block', route: '/', page: empty, mutate: (h) => h.replace('<div role="status" data-surface="no-next-meeting"', '<div data-surface="no-next-meeting"'), expect: 'notice-unannounced' },
+    // The MS69 emptiness pair (S156, D550), re-anchored in round 21: the ruled lines ("No date is set yet." on
+    // /dates, "Next meeting — to be announced." on /) name the state on purpose and EMPTINESS does not match
+    // them; the planting reverts the ruled H1 to a shipped emptiness sentence to prove the rule still bites.
+    { name: 'the empty-state title restored to a shipped emptiness sentence', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace('No date is set yet.', 'Nothing scheduled.'), expect: 'notice-emptiness' },
+    { name: 'the /past empty state says the list is empty - the surface check:empty-window never reads', route: '/past', page: pastEmpty(), mutate: (h) => h.replace('In the meantime the chat is open', 'No finished date on our calendar, so nothing is listed.'), expect: 'notice-emptiness' },
+    { name: 'the /past empty state answers with the notice only', route: '/past', page: pastEmpty(), mutate: (h) => h.replace(/data-answer-block="[^"]*"/g, 'data-block="x"'), expect: 'notice-not-an-answer' },
+    { name: "the /dates zero answer's two links stop declaring themselves as answers", route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/data-answer-block="(discord-server|meetup-group)"/g, 'data-block="$1"'), expect: 'notice-not-an-answer' },
+    // MS73 moved the body prose out of the ring and into the blocks; round 21 §2 makes the zero body a slot,
+    // and the same rule has to go red when the state keeps its links and says nothing: the §2 block standing,
+    // not one of them saying anything.
+    { name: 'the /dates zero state deletes every sentence in its block', route: '/dates', page: pages['day-after']['/dates'], mutate: (h) => h.replace(/<p class="mt-2 text-body text-ink-2 font-body">[\s\S]*?<\/p>/g, ''), expect: 'notice-thin' },
     { name: 'the hero title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/', page: pages['beyond-window']['/'], mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
     { name: 'the /dates title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/dates', page: beyond, mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
     { name: `a date that has not happened printed on /past (row dated ${PAST_ROW_DATE} re-dated 2027-06-01)`, route: '/past', page: pastPage, mutate: (h) => h.replace(`data-surface="past-row" data-date="${PAST_ROW_DATE}"`, 'data-surface="past-row" data-date="2027-06-01"'), expect: 'past-surface-prints-a-future' },
     { name: `a CANCELLED snapshot date printed on /past (${CANCELLED_DATE} - behind the clock, so the future rule alone cannot catch it)`, route: '/past', page: pastPage, mutate: (h) => h.replace(`data-surface="past-row" data-date="${PAST_ROW_DATE}"`, `data-surface="past-row" data-date="${CANCELLED_DATE}"`), expect: 'date-not-in-window' },
     { name: `a /dates row dated past the 8-week horizon (row dated ${DATES_ROW_DATE} re-dated 2027-06-01)`, route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2027-06-01"'), expect: 'date-not-in-window' },
-    { name: 'the /past empty notice deleted (the state /past held on 2026-11-16)', route: '/past', page: { html: pages['real']['/past'].html.replace(/<li data-surface="past-row"[\s\S]*?<\/li>/g, ''), clock: pastPage.clock, plan: pastWindow(rows.filter((r) => String(r.status ?? '').toUpperCase() === 'CANCELLED'), pastPage.clock) }, mutate: (h) => h.replace(/<div class="mt-6 max-w-measure"[\s\S]*?<\/div>\s*<\/div>/, ''), expect: 'surface-silent' },
+    // Re-anchored 2026-12-18 (Ruling 9): the notice's cap class left the markup for the shell's rule, so
+    // the deletion keys on the handle, not the class list — the handle is the contract (D265).
+    { name: 'the /past empty notice deleted (the state /past held on 2026-11-16)', route: '/past', page: { html: pages['real']['/past'].html.replace(/<li data-surface="past-row"[\s\S]*?<\/li>/g, ''), clock: pastPage.clock, plan: pastWindow(rows.filter((r) => String(r.status ?? '').toUpperCase() === 'CANCELLED'), pastPage.clock) }, mutate: (h) => h.replace(/<div[^>]*data-surface="calendar-answer"[^>]*>[\s\S]*?<\/div>\s*<\/div>/, ''), expect: 'surface-silent' },
     // The D545 pair: the shape of a date that is not a date, on the artifact and in the data.
     { name: `a /dates row printed with data-date="2026-13-45" (the row dated ${DATES_ROW_DATE})`, route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2026-13-45"'), expect: 'painted-date-not-a-real-date' },
     // The nav chip's 2026-02-29 planting left with the chip (operator ruling 2026-12-14): it mutated a

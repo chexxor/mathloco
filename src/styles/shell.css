@@ -1,0 +1,152 @@
+/* shell.css — Round 21 §3, the composition (docs/brief-round-21-2026-12-17.md, adopted verbatim:
+   "Put it in one file, `src/styles/shell.css`, imported before any other stylesheet. Change class
+   names to fit the codebase, but not values.").
+
+   Imported from global.css as its FIRST @import, ahead of Tailwind — every rule in this file
+   therefore precedes every other rule in the bundle except the @font-face declarations, and being
+   unlayered it outranks Tailwind's layered utilities wherever the two meet.
+
+   THE ADAPTATIONS, each with its reason (the values are unchanged; the brief allows class names and
+   selector fit, and two of these are selector fits the frozen operator files force):
+
+   1. The prose cap binds the REGIONS' children, not `.shell`'s direct children. The reference caps
+      `.shell > :where(p, h1, …, header, footer, section)` — in this codebase the prose sits one
+      level below the shell, inside `<header>`/`<main>`, and `.shell`'s direct children ARE those
+      regions plus, on `/`, the full-width "What we take up" section. Capping that section at the
+      measure would collapse `.take-up-list`'s second column off the frozen apparatus lane (989,
+      design/lanes.json) and off edges.json's ratified `/` end set, so the cap takes the same shape
+      the round-16 placement contract it replaces had — scoped to the region's children, same element
+      list, same 563 — and excludes the two declared wide blocks (`.apparatus`, `.bleed`) exactly as
+      the lane system excluded them (they spanned 1 / -1 there; here they are simply uncapped).
+
+   2. `dl.row` becomes `.row`: the markup's rail is `div.row` inside a `<dl>` (Schedule.astro's
+      particulars, join.astro's), never a `dl` wearing the class. The grid, the 96/24 rails, the
+      right-aligned `dt` and the `dd` placement are the reference's, unchanged — and the explicit
+      `dt`/`dd` placement is load-bearing: the data-lane rules this round deletes were what placed
+      the `dd` in the fact track, and without the placement it would auto-place into the gap.
+
+   3. The chrome rules (§3's `.site-header` / `.site-footer` block) are NOT restated here, because
+      this tree already paints exactly what they say, by ratified devices:
+        - "The header loses its four-sided ring. A bottom rule only." — the header carries
+          `inset-shadow-rule-b`, the bottom-edge-only hairline ruled in S017/B1 (D103: an inset ring
+          is not a border; a `border-block-end` write would double the line and trip check:design's
+          no-border rule). The four-sided ring died before this round; the bottom rule is the device.
+        - "The footer band spans the viewport; its contents sit in `.shell`." — Round 19 (S229,
+          D664) re-homed the footer full-bleed with the shell inside (Footer.astro's `data-foot-shell`
+          wrapper); its first text aligns with the page origin and its exits with the right edge
+          (the frozen footer lanes). Its ground and text are the ratified `bg-ink text-band-text`
+          pair (check:tonal-mass, check:page-exit) — repainting them to `--color-paper` would change
+          measured contrast pairs, so the band keeps its own.
+        - "Its first text aligns with the page origin, its last link with the right edge" + the
+          48px block padding — the footer row's `py-12` IS the 48px; restating `padding-block: 48px`
+          on the inner shell would double it.
+
+   4. The `dd { margin: 0 }` of the reference rail is carried as measured against the frozen files:
+      design/edges.json (ratified 2026-12-17, equality semantics — a measured start that is NOT in
+      the file fails check:fingerprint) holds 538 in the start sets of `/`, `/dates` and `/join`, and
+      538 is the fact column where the `dd`'s default 40px inline-start margin puts it (498 + 40).
+      `margin: 0` moves the fact column to 498 and retires that start. The operator's frozen files
+      outrank the reference (the brief forbids editing them), so the default margin stands and this
+      is the one declaration the reference carries that the tree does not. The measurement is in the
+      round-21 session report; if the operator ratifies new edges, the declaration returns with them.
+
+   `img { max-inline-size: 100%; height: auto; }` — "pictures: never a letterbox" — is carried
+   verbatim (Tailwind's preflight sets the same pair; the rule makes the composition's own claim). */
+
+:root{
+  --shell-max: 1164px;   /* 563 + 48 + 553 */
+  --shell-pad: 24px;
+  --measure: 563px;
+  --gap: 48px;           /* was 200px. The moat is closed. */
+  --rail-label: 96px;
+  --rail-gap: 24px;
+}
+
+.shell{
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+  column-gap: var(--gap);
+  max-inline-size: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+  box-sizing: border-box;
+}
+@media (min-width: 1212px){ .shell{ padding-inline: 0; } }   /* 1164 + 2*24 */
+@media (max-width: 900px){ .shell{ grid-template-columns: minmax(0, 1fr); } }
+
+/* every direct child shares the page's one left edge */
+.shell > *{ grid-column: 1 / -1; }
+
+/* prose is the default and it is never wider than the measure (adaptation 1) */
+.shell > :where(header, main) > :where(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, table, aside, article, section, header, [data-lane]):not(.apparatus):not(.bleed){
+  max-inline-size: var(--measure);
+}
+.shell .apparatus{ grid-column: 2; max-inline-size: none; }
+@media (max-width: 900px){ .shell .apparatus{ grid-column: 1 / -1; } }
+
+/* the only second start on the site: the definition rail (adaptation 2) */
+.row{
+  display: grid;
+  grid-template-columns: var(--rail-label) minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+}
+.row > dt{ grid-column: 1; text-align: right; }
+.row > dd{ grid-column: 2; }
+
+/* pictures: never a letterbox */
+img{ max-inline-size: 100%; height: auto; }
+
+/* ── Ruling 9 (operator letter 2026-12-18): the caps move here ──────────────
+   The 52 `mx-auto|max-w-` writes left the markup; every rendered one was case 2 —
+   the direct-child rule above never reaches them (they sit nested, or inside the
+   footer's own shell, D664) — so each cap is reproduced here on a selector that
+   owns the element with no new markup. Values unchanged: the measure for the
+   thirty-four, the two ruled composition caps for the hero. Re-measured before/after
+   @1440 on all served routes: no right edge moves (Ruling-9 fix, 2026-12-18). */
+
+/* The ruled composition caps keep their values and their breakpoints (D614, S227/3a):
+   the shell carries them; the operator's letters rule them. */
+@media (min-width: 48rem){
+  .shell .bleed > div.mb-12{ max-inline-size: 672px; }  /* hero copy column */
+}
+@media (min-width: 40rem){
+  .shell [data-slot="PS-1"]{ max-inline-size: 512px; }  /* hero plate */
+}
+
+/* The measure, on the handles the writes sat on, or the structures they sat in.
+   Every selector here owns only an element that carried a cap before this block —
+   the census over the seven served routes @1440 (pre-ruling9/census-before vs
+   census-after, 35 write instances) shows no other element's max-inline-size or
+   edges moving, and no write left uncapped. Three exclusions keep same-shaped
+   neighbours off: the footer's last-child p is the copyright write and its twin
+   ("Formerly the Minneapolis Mathematics Book Club.") never carried a cap; the
+   answer wrapper (data-answer-block="answer") never carried one either — its six
+   inner blocks did; and the hero card's own p.mt-4s (the exit line, the "See the
+   dates" kicker) are not writes, so the p.mt-4 rule paths through the hero copy
+   column. The latent-branch selectors (no-next-meeting, calendar-answer, the
+   answer blocks, standing-count, inset-shadow-accent) are source-level best
+   effort: their states render nowhere on the served routes @measured 2026-12-18,
+   and inset-shadow-accent also names PhotoSlot's frame, which the photo-free site
+   (D86/D94) never paints. */
+.shell [data-surface="next-meeting"],
+.shell [data-surface="no-next-meeting"],
+.shell [data-surface="calendar-answer"],
+.shell [data-proof-line],
+.shell [data-venue-logistics],
+.shell [data-copy-prose],
+.shell [data-line-art],
+.shell [data-answer-block]:not([data-answer-block="answer"]),
+.shell [data-freshness-note],
+.shell [data-role="how-it-works"] dl,
+.shell [data-cta-block] > div[class*="[&_p+p]"],
+.shell [data-cta-block] > p.mt-3,
+.shell .bleed > div.mb-12 > div[data-cta-block] > p.mt-4,
+.shell [data-foot-body] > div.mt-6,
+.shell [data-foot-body] > p.mt-1.text-micro:last-child,
+.shell main section > p,
+.shell main section.py-8 > div > div.mt-6 > p,
+.shell > section.py-8 > div > div:not([class]),
+.shell main section.py-8 > div > div:not([class]),
+.shell .inset-shadow-accent,
+.shell div[data-standing-count] ~ p
+{ max-inline-size: var(--measure); }

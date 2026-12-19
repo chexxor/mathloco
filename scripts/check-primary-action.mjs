@@ -30,7 +30,11 @@
 //                          the fold cannot be counted as one (MS76 F12, S186).
 //   FAIL  exit-not-on-the-line — a sign-up anchor inside a card that sits outside that card's `data-exit-line`
 //                          element, or a card that paints more than one exit line. The ways in are one line
-//                          or the fold cannot be counted (MS76 F12, S186).
+//                          or the fold cannot be counted (MS76 F12, S186). The card's bounded ask is exempt:
+//                          a sign-up anchor carrying the EXACT value `data-control="primary"` is the page's
+//                          one shout, bounded by pageRoleFindings and blockFindings, not an exit-band link -
+//                          round 21 §1's hero primary carries the platform handle because it IS the date's
+//                          own door (D173). Same exemption shape as check-rsvp-page's isPrimaryDoor.
 //   INFO  the role census — per page: primaries, secondaries, and each primary's words. The secondary count
 //                          is PRINTED, NOT BOUNDED, and that is now a ruling rather than a draft marker
 //                          (**S196**, **D591**, ratified 2026-12-07): the corpus that proposes "at most two
@@ -183,6 +187,13 @@ function cardExitFindings(route, html) {
     }
     const spans = lines.map((l) => [l.index, l.index + elementRegion(region, l.index).length]);
     for (const a of [...region.matchAll(SIGN_UP_ANCHOR)]) {
+      // The bounded ask is not an exit-band link (S186/D581; MS78's ask row owns the shout, and round 21 §1's
+      // hero primary carries `data-rsvp-platform` because it IS the date's own door - D173 makes the handle
+      // part of the interface, and check:rsvp-page rule 2b + check:card-parity read it there). The exit line
+      // counts the card's STANDING ways in under the ask; the ask itself is bounded once per page by
+      // pageRoleFindings. EXACT value `primary` - a sign-up anchor wearing any other control, or none, still
+      // has to live on the line (the same exemption shape check-rsvp-page's isPrimaryDoor uses).
+      if (/data-control="primary"/.test(a[0])) continue;
       if (!spans.some(([from, to]) => a.index >= from && a.index < to)) {
         fails.push({ rule: 'exit-not-on-the-line', detail: `${route}'s card carries a sign-up exit for ${a[1]} outside its data-exit-line element. A card whose ways in are not one line is a card the fold cannot count (MS76 F12, S186).` });
       }
@@ -323,6 +334,19 @@ const runSelftest = () => {
       name: 'one way in walks out of the exit line and back into the copy zone',
       pages: [{ route: '/', html: `<div data-cta-block="calendar-event dates-page">${MEETING_CARD(`<a href="https://www.facebook.com/groups/matheapolis" data-rsvp-platform="Facebook">Join the Facebook group</a>${ONE_LINE}`, ASK_ROW)}</div>` }],
       want: ['exit-not-on-the-line'],
+    },
+    // Round 21 §1's hero shape: the card's primary IS the date's own door, so it carries the platform handle
+    // (D173) and lives ABOVE the exit line - the line counts the standing ways in, the ask is the page's one
+    // shout. The exemption must not swallow the class below it.
+    {
+      name: 'clean control: the §1 hero shape - follow sentence carries the exit line, the primary door with its platform handle sits in the ask row',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event">${MEETING_CARD(`<p data-exit-line class="…">The date is also announced on Meetup and <a href="https://www.facebook.com/groups/matheapolis" target="_blank" rel="noopener noreferrer" data-cta="facebook-group" data-rsvp-platform="Facebook" data-rsvp-date="2026-12-19" class="…">Facebook</a>.</p>`, `<div data-ask><a href="${CAL_URL}" target="_blank" rel="noopener noreferrer" data-cta="meetup-date" data-rsvp-platform="Meetup" data-rsvp-date="2026-12-19" data-control="primary" class="…">RSVP on Meetup</a></div>`)}</div>` }],
+      want: [],
+    },
+    {
+      name: 'the exemption is the exact primary: a sign-up anchor wearing a secondary control still has to live on the line (and counts as a second secondary in the block)',
+      pages: [{ route: '/', html: `<div data-cta-block="calendar-event">${MEETING_CARD(`<a href="https://www.facebook.com/groups/matheapolis" target="_blank" rel="noopener noreferrer" data-cta="facebook-group" data-rsvp-platform="Facebook" data-control="secondary" class="…">Join the Facebook group</a><div data-exit-line><a href="https://www.meetup.com/minneapolis-mathematics-book-club/join" data-rsvp-platform="Meetup" class="…">Join the Meetup group</a></div>`, ASK_ROW)}</div>` }],
+      want: ['exit-not-on-the-line', 'meeting-block-overloaded'],
     },
     // The mutation that proves the rule reads the DECLARED block rather than "any two anchors on a page":
     // strip the declaration and the duplicated ask is invisible to the gate (D471). MS78 put the ask row INSIDE

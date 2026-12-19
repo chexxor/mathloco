@@ -15,9 +15,9 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:640",
-    "src/components/Schedule.astro:516",
-    "src/pages/past.astro:170"
+    "src/components/HeroSection.astro:693",
+    "src/components/Schedule.astro:526",
+    "src/pages/past.astro:163"
    ]
   },
   {
@@ -92,8 +92,8 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/EventCard.astro:187",
-    "src/components/EventRow.astro:185"
+    "src/components/EventCard.astro:198",
+    "src/components/EventRow.astro:188"
    ]
   },
   {
@@ -120,8 +120,8 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/EventCard.astro:202",
-    "src/components/EventRow.astro:187",
+    "src/components/EventCard.astro:213",
+    "src/components/EventRow.astro:190",
     "src/components/Meeting.astro:133"
    ]
   },
@@ -135,7 +135,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/Schedule.astro:559"
+    "src/components/Schedule.astro:570"
    ]
   },
   {
@@ -147,7 +147,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:130"
+    "src/layouts/Layout.astro:144"
    ]
   },
   {
@@ -187,7 +187,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:489"
+    "src/components/HeroSection.astro:504"
    ]
   },
   {
@@ -208,7 +208,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:127"
+    "src/layouts/Layout.astro:141"
    ]
   },
   {
@@ -227,7 +227,7 @@
    "restSpread": false,
    "callSites": [
     "src/components/EventArt.astro:51",
-    "src/components/HeroSection.astro:755"
+    "src/components/HeroSection.astro:809"
    ]
   },
   {
@@ -239,9 +239,9 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/EventCard.astro:160",
-    "src/components/EventRow.astro:169",
-    "src/components/HeroSection.astro:488",
+    "src/components/EventCard.astro:171",
+    "src/components/EventRow.astro:172",
+    "src/components/HeroSection.astro:503",
     "src/components/SignUpLinks.astro:181"
    ]
   },
@@ -269,7 +269,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/Schedule.astro:604"
+    "src/components/Schedule.astro:615"
    ]
   },
   {

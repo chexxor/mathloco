@@ -11,6 +11,14 @@
 //   it paints; if the operator ever rules to paint it, that ruling, this gate and
 //   check:rsvp-page change in the same commit.
 //
+// The one named exemption (round 21 §1, letter 2026-12-17): the FOOTER tenure slot. §1 rules
+// BOTH the proof line's "meeting since 2019" AND the footer's "Meeting since 2019." (its
+// Footer row), and the tenure is a static `src/content.json` slot (pastLine), not a fetched
+// figure - so the single-surface rule, which governs the fetched proof line, does not reach
+// it. The slot carries the `data-proof-tenure` handle (Footer.astro) and ONLY the founding-
+// year figure inside that handle is exempted: a rating or any other proof figure painted
+// inside the handle is still drift. The fetched figure keeps its one home in the cluster.
+//
 // The check is markup-shaped on purpose: the hero's proof cluster is static markup bound to
 // the snapshot at build time, so the shipped HTML is the only evidence. `/` is a Worker route
 // (ADR-0012), so the page is read through design/emitted-routes' resolver - the render snapshot
@@ -41,6 +49,15 @@ const CLUSTER_RE = /<div[^>]*data-proof-line[^>]*>[\s\S]*?<\/div>/;
 // paints. The member count has its own pattern below, because the line never prints it.
 const FIGURE_RE = /(rated\s*[\d.]+|meeting since\s*\d{4})/gi;
 const MEMBERS_RE = /\d+\s*members/gi;
+// The exempted surface: the footer tenure slot (round 21 §1). A <p> with no nested <p>, the
+// non-greedy walk stops at the first </p> - the same shape argument the cluster regex makes.
+const TENURE_RE = /<p[^>]*data-proof-tenure[^>]*>[\s\S]*?<\/p>/g;
+// Only the founding-year figure is exempted inside the handle; a rating painted there is drift.
+const FOUNDING_RE = /meeting since\s*\d{4}/gi;
+// Neutralise the exempted figures so a later matchAll(FIGURE_RE) cannot see them. matchAll
+// clones the regex and String.replace with /g resets lastIndex, so the module-level /g regexes
+// are safe to reuse.
+const stripTenure = (html) => html.replace(TENURE_RE, (region) => region.replace(FOUNDING_RE, 'tenure'));
 
 const figureOk = (f) => f && f.ok === true && f.value != null;
 
@@ -59,11 +76,13 @@ function verdict(html, snap) {
 
   if (!healthy) {
     // Tombstoned, partial, or absent snapshot: the line omits ENTIRELY (the reader returns
-    // null unless both painted figures and the date are present, D678).
+    // null unless both painted figures and the date are present, D678). The footer tenure is
+    // static copy and paints on a tombstone day too (§1 rules it unconditionally), so it is
+    // exempted here as everywhere.
     if (cluster) {
       findings.push('the snapshot is a tombstone (or proves no painted figure) but a proof line still paints on /');
     } else {
-      for (const m of html.matchAll(FIGURE_RE)) findings.push(`proof figure "${m[0]}" painted with a snapshot that cannot prove it`);
+      for (const m of stripTenure(html).matchAll(FIGURE_RE)) findings.push(`proof figure "${m[0]}" painted with a snapshot that cannot prove it`);
     }
     return findings;
   }
@@ -97,8 +116,9 @@ function verdict(html, snap) {
     }
   }
 
-  // 3. Single surface: no proof figure paints anywhere else on the page.
-  const rest = html.replace(clusterHtml, '');
+  // 3. Single surface: no proof figure paints anywhere else on the page - except the founding
+  //    year inside the footer tenure slot (§1's named exemption; see the header).
+  const rest = stripTenure(html.replace(clusterHtml, ''));
   for (const m of rest.matchAll(FIGURE_RE)) {
     findings.push(`proof figure "${m[0]}" painted outside the proof cluster`);
   }
@@ -134,7 +154,9 @@ function selftest() {
     const members = o.members ? `<p><span${sd}>${o.members} members</span> on Meetup.</p>` : '';
     return `<div${attrs} class="${cls}">${members}<p>We are <span${sd}>${r}</span> on Meetup, and have been <span${sd}>${f}</span>.</p><p>We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join.</p><p>Ask Alex Berg in the club's chat before you turn up.</p></div>`;
   };
-  const page = (body) => `<html><body><nav><a href="/dates">Dates</a></nav>${body}<footer>The club's chat.</footer></body></html>`;
+  const page = (body) => `<html><body><nav><a href="/dates">Dates</a></nav>${body}<footer>The club's chat.<p class="mt-1 text-micro" data-proof-tenure>Meeting since 2019.</p></footer></body></html>`;
+  // The fixture footer now mirrors the real tree's §1 tenure slot, so every clean control
+  // proves the exemption and every outside-the-cluster planting still has somewhere to look.
 
   let cases = 0, wrong = 0;
   const check = (name, findings, want, re) => {
@@ -157,6 +179,11 @@ function selftest() {
   check('planting: tombstone, no cluster, a stray figure', verdict(page('<p>rated 9.9 strong</p>'), tomb), 1, /cannot prove it/);
   check('planting: the member count painted inside the cluster (D265)', verdict(page(cluster({ members: '286' })), healthy), 1, /member count .* paints on \//);
   check('planting: the member count painted outside the cluster (D265)', verdict(page(`${cluster()}<p>286 members strong</p>`), healthy), 1, /member count .* paints on \//);
+  // Cases 1-2 above are the exemption's canaries now that the fixture footer carries the §1
+  // tenure slot: a broken exemption makes case 1 fire "outside the proof cluster". These two
+  // plantings are the new detections the exemption must NOT swallow.
+  check('planting: a founding figure outside the cluster AND outside the tenure handle', verdict(page(`${cluster()}<p>meeting since 2018 too</p>`), healthy), 1, /outside the proof cluster/);
+  check('planting: a rating inside the tenure handle is still drift (only the founding year is exempted)', verdict(page(`${cluster()}<footer><p data-proof-tenure>rated 4.9 and meeting since 2019.</p></footer>`), healthy), 1, /outside the proof cluster/);
 
   console.log(`check-proof-line --selftest: ${cases} cases, ${wrong} wrong`);
   return wrong ? 1 : 0;

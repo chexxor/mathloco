@@ -7,7 +7,7 @@ import {
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
 // can compare it against the same rule rather than a copy of it (D238).
 import { todayIn, snapshot } from '../lib/events.mjs';
-import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow, addDays, dateOf } from '../lib/event-window.mjs';
+import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow } from '../lib/event-window.mjs';
 // MS69 (S156, D550): the empty-calendar state is painted by one component, `CalendarAnswer.astro`, so the hero,
 // the page of record and `/past` answer with the same blocks and cannot be edited apart. The exits it paints
 // still come from `standingExits()` in the resolver, so a notice cannot name a platform `src/lib/rsvp.mjs`
@@ -23,7 +23,7 @@ import CalendarAnswer from './CalendarAnswer.astro';
 // call behind it is how a future session would re-add a sentence that no row owns.
 // The rhythm is generated from the rows this build publishes (D383), by the same module the home hero calls,
 // so `/dates`'s opening line and the hero's clause cannot be edited apart.
-import { rhythmSentence, weekdayLong, pauseSentence } from '../lib/rhythm.mjs';
+import { rhythmSentence } from '../lib/rhythm.mjs';
 // MS53 (S133, D517) imported the series groups from `src/lib/event-groups.mjs`; MS76 (round 6, F2; ruling
 // S177, decision D573) deleted that import, because the page no longer groups. The vocabulary a row's label
 // comes from still lives in that module, and `scripts/check-row-labels.mjs` is the gate that reads it (AGENTS.md:
@@ -53,7 +53,7 @@ import { newTabQualifier, ctaSays, JOIN_CLUB_LABEL } from '../lib/links.mjs';
  *     measured then: 305px, status word + title + two-line body + a 48px primary and a 40px secondary — D139
  *     has since retired the 40px step for buttons — + the dated line, "two paths out"), because a guaranteed
  *     condition of an upcoming-only feed is a gap between events.
- *   - **no source configured yet** (D132 rules the source is Mobilizon or an ICS feed, and the committed
+ *   - **no source configured yet** (D132 rules the source is the club's calendar or an ICS feed, and the committed
  *     snapshot says it was read from one) → the same block, with its own status line, and the bracketed
  *     `[venue blurb]` from `src/content.json` **not rendered**: a bracket is a hole in our knowledge, and
  *     DESIGN.md keeps brackets off the page until a source exists. `scripts/check-content.mjs` fails a
@@ -226,10 +226,10 @@ const bring = value(content.bring);
 // A slot for the same reason `noSyllabus` is one (D415): a claim about the club ships with a source, an
 // `asOf` and a correction path, and only a slot can carry those.
 const changeNote = value(content.schedule?.changeNote);
-// MS51 (S131, D515): the notification line, read from the same slot the hero meeting card reads. On `/dates`
-// it sits in the section lede, beside the sentence that says each date links to its sign-up page - the two
-// halves of the same fact: the page lists the dates, and the platforms are where a change to one is announced.
-const notifyLine = value(content.schedule?.notifyLine);
+// MS51 (S131, D515): the notification line left this page with round 21 §1 (the operator's letter of
+// 2026-12-17): §1's closing carries where a date change reaches the reader ("RSVP on Meetup and you will be
+// told if it moves."), and the slot's own sentence is absorbed by it. The slot keeps its record in
+// `src/content.json`; I17 moves to `missing` in the same commit (S141).
 // MS47 (S125, D508): the club's policy for an attendee - what it costs, whether you have to belong - is the
 // "How it works" card's material, not the hero's. One call, two surfaces (`/` and `/dates`), the same helper
 // `/join` reads, so the pair cannot be edited apart (D247 inverted).
@@ -319,60 +319,36 @@ const rhythm = rhythmSentence(snapshot.events);
 // claim ships exactly when the data corroborates it - D189's guard against a frequency word the rows can
 // disprove. A cleared slot paints no row and no hole (record 0010), the same hole-guard every slot carries.
 const rhythmClaim = value(content.rhythmClaim);
-// W8 (round-11 critique §4, 2026-12-10): the claim names weekdays; the rows this page prints must back each
-// named weekday within the next 28 days, or the page states the pause. The named weekdays are read off the
-// claim string itself - the one home of the words (S222/D622) - so the pause follows the claim the day it
-// changes, and the rows are the same `items` the page paints, filtered to the reach the critique names. The
-// weekdays the rows fall on are named by `rhythm.mjs`'s own `weekdayLong`, the function that names the
-// claim's weekdays, so a page cannot call a Wednesday a Tuesday and keep its row green (D264). The pause
-// rides the claim's paragraph - one registered sentence, one home - in a span `scripts/check-cadence-claim.mjs`
-// reads by handle. It stays off in the zero state: there the headline already carries the state and the
-// same "posted here, and on Meetup" answer, and the pause beside it is the fact twice on one page.
-const WEEKDAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const namedDays = WEEKDAY_NAMES.filter((d) => new RegExp(`\\b${d}s?\\b`, 'i').test(rhythmClaim ?? ''));
-const reach28 = addDays(todayIn(), 28);
-// One `dateOf` call per row, narrowed once: `dateOf` answers `string | null`, and a type checker cannot narrow
-// the same call written twice, so the reach filter reads the dates the map already produced (the round-11 W8
-// line, corrected in the commit that makes the set green: astro check's ts(2531) "Object is possibly 'null'"
-// landed on the second `dateOf(e)` of the pair @measured 2026-12-10).
-const shownDays = new Set(
-  items
-    .map((e) => dateOf(e))
-    .filter((d): d is string => d !== null && d <= reach28)
-    .map((d) => weekdayLong(d))
-    .filter(Boolean)
-);
-const missingDays = namedDays.filter((d) => !shownDays.has(d));
-// The formats the missing weekdays carry are read off the WHOLE snapshot, not the upcoming window: `all`
-// is future-only, and the Wednesday rows that make a Wednesday a study session are past rows (the last one
-// 2026-12-09) - the same source `rhythmSentence`'s trigger reads, so the pause names the format the claim
-// meant rather than falling back to "Dates".
-const pause = rhythmClaim && missingDays.length > 0 && items.length > 0 ? pauseSentence(snapshot.events, missingDays) : null;
-// Round 9 §1 (D614, the operator's composition brief 2026-12-09): the masthead headline carries a CLAIM,
-// not the page's category word — the nav's word moves up into the kicker. The brief's example count
-// ("Two dates left this year") is derived, never typed: a typed count is stale with the next harvest, the
-// class rhythmSentence (D383) and heroStackCount (S119) exist to refuse. The count reads the same
-// `upcoming()` call the rows below read (`all`), filtered to the snapshot zone's current year — upcoming()
-// is future-only, so "left this year" is exactly those rows. The n=0 fallback is a delegate frame phrase
-// for the state the brief did not name, registered as intent I65 so the operator can strike it.
-const yearPrefix = todayIn().slice(0, 4);
-const datesLeftThisYear = all.filter((e) => String(e.date ?? '').startsWith(yearPrefix)).length;
-// Round-11 critique §1.3 (2026-12-10, operator-routed): the headline is COMPOSED, not substituted. The old
-// form printed the numeral in every state - "0 dates left this year" was one harvest away from being the
-// H1, and "1 date" read as data where the voice says "One date". The critique's three cases, with its own
-// rule: spell out 0-9 at the head of a headline; pluralise "each" only when n > 1 (one date has no "each").
-// The zero state is the critique's sentence verbatim - it names the state, the cadence and where the next
-// date lands, because the page of record's whole job in that state is to say what happens next. The n=0 case
-// splits in two: NOTHING scheduled at all (the critique's sentence) versus dates that exist but all fall in
-// a later year (the frame phrase stays true and carries no count).
+// Round 21 §1 (the operator's letter of 2026-12-17): the /dates lede's second sentence - "Dates are set a
+// few weeks ahead." (I76) - paints right after the rhythm claim. The old gap-state sentences died with §1:
+// the old claim that study sessions happen between dates is false while the feed has one date, and that
+// string is banned. With them the whole W8 pause mechanism goes (round-11 critique §4): the weekdays the
+// rows must back, the 28-day reach, the pause sentence - §2's zero state replaces the pause concept, and the
+// cadence-claim gate's re-derivation is the follow-on hygiene commit (the round's four work commits stay
+// four). `notifyLine` leaves this page too: §1's closing carries where a date change reaches the reader.
+const datesAhead = value(content.datesAhead);
+// Round 21 §1 (the operator's letter of 2026-12-17): the headline counts the calendar's dates - `all`, the
+// window's rows, not a year-filtered subset - and the strings are the deck's: "One date on the calendar.",
+// "Two dates on the calendar.", "{N} dates on the calendar.". The year-filtered branch and "The next dates,
+// and what happens at each" die with it: §1 counts every date the calendar holds. The zero state stays on
+// the MS48 sentence until C3's zero state restructures this block around §1's "No date is set yet.". The
+// Round-11 critique §1.3 house rule survives for the word forms: spell out 0-9 at the head of a headline,
+// numerals from 10.
 const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+// Round 21 §2 (the operator's letter of 2026-12-17): the zero state is re-speccified. The H1 is the `h1`
+// slot ("No date is set yet."), the lede is the `lede` slot, the body is the `body` slot - the §2 strings
+// read from src/content.json with their source (the D415 reason: a claim about the club carries a source,
+// an `asOf` and a correction path). The MS48 sentence that used to headline the empty calendar leaves with
+// §2; a cleared slot paints a designed hole (record 0010), never the retired sentence.
+const zeroState = content.schedule?.empty ?? {};
+const zeroH1 = value(zeroState.h1);
+const zeroLede = value(zeroState.lede);
+const zeroBody = value(zeroState.body);
 const headline = all.length === 0
-  ? 'Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.'
-  : datesLeftThisYear === 0
-    ? 'The next dates, and what happens at each'
-    : datesLeftThisYear <= 9
-      ? `${NUMBER_WORDS[datesLeftThisYear]} ${datesLeftThisYear === 1 ? 'date left this year.' : 'dates left this year, and what happens at each.'}`
-      : `${datesLeftThisYear} dates left this year, and what happens at each.`;
+  ? (zeroH1 ?? '')
+  : all.length <= 9
+    ? `${NUMBER_WORDS[all.length]} ${all.length === 1 ? 'date' : 'dates'} on the calendar.`
+    : `${all.length} dates on the calendar.`;
 // Round-6 review, `/dates`/Revise (D405): "the format words are never defined on this page. A visitor arriving
 // from search learns what a 'Study session' is only by going to `/join`. Add five words at first use." The
 // first use on this page **is** the rhythm sentence above - it is what says "for a social", "for a study
@@ -420,13 +396,14 @@ const lede = compact
     // cadence above the rows, and MS71 had put the whole lede below them. What stays below is what the rows
     // need: the actionable sentences. The two format definitions moved to /join (§6), where the index already
     // prices them (intents I18/I19, D526's alsoOn) — see the deletion note above.
-    [...(items.length > 0
-      // Round 18 (letter 2026-12-12, `/dates` manifest): "Each one" had no antecedent on this page, and the
-      // sentence read as pointing at Meetup or Facebook when the rows link to each date's own calendar page
-      // (a Mobilizon event URL @measured 2026-12-13 off the rendered page). The revision names the antecedent
-      // and the destination; index row I21's needle follows in the same commit (S141).
-      ? ['Each date links to its own page on the club calendar, where you sign up.', notifyLine, changeNote]
-      : [])]
+    // Round 21 §1 (the operator's letter of 2026-12-17): the lede below the rows is §1's closing, verbatim -
+    // "A date can change or be cancelled — check this page before you plan around one. RSVP on Meetup and you
+    // will be told if it moves." (the `changeNote` slot). The two sentences that leave: "Each date links to
+    // its own page on the club calendar, where you sign up." (false under the new row link - the rows now
+    // carry the date's own Meetup page, and §1 removes the word "calendar" from this site's copy) and
+    // `notifyLine` (absorbed by §1's closing second sentence: where a date change reaches the reader). I21 and
+    // I17 move to `missing` in the same commit; the slots keep their records.
+    [...(items.length > 0 ? [changeNote] : [])]
       .filter((s) => s)
       .join(' ');
 ---
@@ -446,7 +423,7 @@ const lede = compact
     same for `check:classes`). */}
 <section class={`bg-paper py-8${compact ? ' mt-(--space-section)' : ' wide'}`} aria-labelledby={headingId}>
   <div>
-    {/* Round-12 item 4 (S225, D636): `max-w-measure` keeps the masthead's painted block where the prose
+    {/* Round-12 item 4 (S225, D636): the measure cap keeps the masthead's painted block where the prose
         column put it while the section itself reaches into the margin lane — the text block
         keeps the measure's width and the list below it takes the vacancy. Without the cap the section's
         widening would recenter the masthead over the whole lane, which is a composition change the
@@ -456,7 +433,7 @@ const lede = compact
         three routes. The cap stays: it is the reading-band rule (D313), not the centring. The
         round-12 rationale above survives the section's move into column 1 (round 16 §4) because the
         masthead is still prose-capped prose; what round 17 removed is the alignment, not the cap. */}
-    <div class="max-w-measure">
+    <div>
       {/* Written out rather than assembled with `class:list={[...]}`: `check:classes` reads the literal word
           `list` out of that syntax and reports it as a class that generates no CSS, so the assembled form
           buys a false failure. A conditional template string keeps every token literal in the source the
@@ -478,12 +455,15 @@ const lede = compact
           {/* Round 10 D5 (critique 2026-12-09, S222/D622): the lede is the ratified `rhythmClaim` string -
               the same words `/`'s particulars row and `/join`'s particulars row paint, from the same slot -
               and the generated sentence's emptiness is still the trigger: with no rows showing the gap there
-              is no lede, and the empty state answers through CalendarAnswer as before (D340/D514). */}
-          {rhythm && rhythmClaim && (
-            <p class="mt-4 text-lede text-ink-2 font-body">{rhythmClaim}{pause !== null && (
-              <>{' '}<span data-surface="cadence-pause">{pause}</span></>
-            )}</p>
-          )}
+              is no lede, and the empty state answers through CalendarAnswer as before (D340/D514). Round 21
+              §1 (the operator's letter of 2026-12-17): the lede is the claim plus §1's second sentence
+              ("Dates are set a few weeks ahead.", the `datesAhead` slot, I76); the cadence pause that used to
+              ride here left with §1 (the banned gap claim). */}
+          {all.length === 0 ? (
+            zeroLede && <p class="mt-4 text-lede text-ink-2 font-body">{zeroLede}</p>
+          ) : (rhythm && rhythmClaim && (
+            <p class="mt-4 text-lede text-ink-2 font-body">{rhythmClaim}{datesAhead ? ` ${datesAhead}` : null}</p>
+          ))}
         </div>
       )}
       {/* D340 (2026-11-15): the compact band has no lede while it has rows, so the paragraph is conditional —
@@ -507,13 +487,44 @@ const lede = compact
           reason on 2026-11-15 (D340). The compact band keeps its lede, its "How it works" card and its join
           machinery; the answer lives in the hero. */}
       {!compact && items.length === 0 && (
-        // MS69 (S156, D550): the state keeps the notice grammar round 7 chose (status word, `--lede` title, body,
-        // then the paths out) and the operator's boundary ruling of 2026-11-03 (the ring is the notice's only
-        // edge), but its content is no longer a statement that the calendar is empty. `CalendarAnswer.astro`
-        // paints the cadence, the two groups that announce a date, the venue record and the threads the club
-        // takes up; `check:empty-window` fails this block if an emptiness sentence ever gets painted back.
-        <div class="max-w-measure" data-surface="no-next-meeting" data-cta-block="meetup-group facebook-group chat-page">
-          <CalendarAnswer surface="dates" state={emptyState} />
+        // Round 21 §2 (the operator's letter of 2026-12-17): the zero state. With zero upcoming events the
+        // page answers with §2's own structure - the body line and §2's two Links (Join the chat on Discord
+        // primary, Join the Meetup group secondary) - in the same shell, eyebrow position, H1 size and left
+        // edge the with-one-date page has; only the block below the lede changes. The MS69 CalendarAnswer
+        // ring stays for the beyond-window state (dates exist, all past the horizon), which §2 does not
+        // re-specify; `check:empty-window` still fails an emptiness sentence painted back into this block.
+        <div role="status" data-surface="no-next-meeting" data-cta-block={all.length === 0 ? 'discord-server meetup-group' : 'meetup-group facebook-group chat-page'}>
+          {all.length === 0 ? (
+            <>
+              {zeroBody && <p class="mt-2 text-body text-ink-2 font-body">{zeroBody}</p>}
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={config.URLs.discordInvite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="discord-server"
+                  data-answer-block="discord-server"
+                  data-control="primary"
+                  class="inline-flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-band-text bg-ink hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+                >
+                  Join the chat on Discord<span class="sr-only">{newTabQualifier('Join the chat on Discord', PLATFORMS.discord)}</span>
+                </a>
+                <a
+                  href={config.URLs.meetupGroup}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="meetup-group"
+                  data-answer-block="meetup-group"
+                  data-control="secondary"
+                  class="inline-flex items-center justify-center px-8 py-4 text-label font-semibold rounded-control text-ink bg-paper inset-shadow-rule hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition"
+                >
+                  Join the Meetup group<span class="sr-only">{newTabQualifier('Join the Meetup group', PLATFORMS.meetup)}</span>
+                </a>
+              </div>
+            </>
+          ) : (
+            <CalendarAnswer surface="dates" state={emptyState} />
+          )}
           {/* D306: an empty calendar still renders this block on both widths, so it must not print a date either -
               that was the 2026-11-14 audit's third finding (with no open date, `/` would have painted "built Nov 14,
               2026" and `/schedule` a provenance date with no `data-date` handle). Ages carry the same freshness. */}
@@ -565,7 +576,7 @@ const lede = compact
               page, then sentence).
               The venue band moves with it: a 338px photograph was the largest thing between the title and the
               dates, and the strip is about the room the dates happen in, not about the dates themselves. */}
-          {lede && <p class="mt-6 max-w-measure text-body text-ink-2 font-body">{lede}</p>}
+          {lede && <p class="mt-6 text-body text-ink-2 font-body">{lede}</p>}
           {/* No `!compact` guard here: this whole fragment is painted only when `!compact && items.length > 0`,
               so a second test of the same condition reads as a second rule the reader has to verify. */}
           {/* PS-2, the venue strip — **REMOVED 2026-12-15** (round 20 item 12, the critic's Sin 7, routed
@@ -592,7 +603,7 @@ const lede = compact
           page's `data-generated-on` — its selftest now plants a stamp to prove the rule can still fire. */}
           {/* What the window hid, as its own paragraph now that the standing row owns the calendar path. */}
           {omittedText && (
-            <p class="mt-2 max-w-measure text-body text-ink-2 font-body">{omittedText}</p>
+            <p class="mt-2 text-body text-ink-2 font-body">{omittedText}</p>
           )}
           {/* Round-4 brief §6, ruling D-B (2026-11-15): the standing row, ONCE per page, after the last row.
               The chat, the group and the calendar file are properties of the club, not of a date, so they used to
@@ -650,7 +661,7 @@ const lede = compact
               six-round parity defect's cause. A card holding only its heading would be a label chip, not a
               composition, so the card goes and the heading and the list stand on the section's own ground —
               the shape `/join` has held since round 10 (heading, particulars, controls). The list carries
-              the reading-band cap itself (`max-w-measure`), so its rows land at the page's one rail: dt at
+              the reading-band cap itself, so its rows land at the page's one rail: dt at
               the origin (378), dd at the rail (498), the same geometry as `/join`'s — one rail position for
               the whole page. */}
           {compact && (
@@ -683,7 +694,7 @@ const lede = compact
                     register, right-aligned at `md` and up in the 96px label lane (`--layout-spine`) beside
                     the 24px gutter, the fact in the measure — the posture `main > .label` holds at the
                     page's measure, at the page's one position instead of one per container. */}
-                <dl class="mt-4 max-w-measure space-y-3 text-body text-ink-2 font-body">
+                <dl class="mt-4 space-y-3 text-body text-ink-2 font-body">
                   {/* MS47 ask 3 (the operator, 2026-11-28) moved the cadence sentence out of the hero meeting card
                       to sit beside it; S164 (the operator's letter of 2026-12-03, D559) deleted it from this card
                       outright: "this idea is still communicated in multiple places on the site, so whatever gate is
@@ -854,7 +865,7 @@ const lede = compact
               Join the chat<span class="sr-only">{newTabQualifier('Join the chat', PLATFORMS.discord)}</span>
             </a>
           </div>
-          <p class="mt-3 max-w-measure text-body text-ink-2 font-body">{ctaSays('discord-server')}</p>
+          <p class="mt-3 text-body text-ink-2 font-body">{ctaSays('discord-server')}</p>
           </div>
         </>
       )}
