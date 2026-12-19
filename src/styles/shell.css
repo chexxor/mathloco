@@ -96,6 +96,22 @@
 /* pictures: never a letterbox */
 img{ max-inline-size: 100%; height: auto; }
 
+/* ── R1 (operator ruling 1a, 2026-12-20): the @320 floor, fixed separately ──
+   §3's 24px minimum target stands verbatim (the nav links stay 32px tall, the
+   join controls 48px); what moved is the floor's spare room. The nav row's
+   ratified 16px gaps made it need 273 of the 260px the 320 shell offers
+   @measured 2026-12-19 by `npm run verify:browser` (check:render:dist, 7
+   routes), and /join's Facebook control wrapped to two lines at 64px —
+   both are room, not type. Below the nav-scale step (420px) only: the row's
+   gap drops one ladder rung (16 → 8, saving 24px, needed 249 of 260) and
+   the Facebook control's inline padding drops one rung (px-8 → 16px), so
+   its label fits one line and the control measures 48 again. No markup
+   changes; both rules key on handles the markup already carries. */
+@media (max-width: 419px){
+  header [data-nav-row]{ column-gap: 8px; }
+  [data-join-row][data-join-platform="Facebook"]{ padding-inline: 16px; }
+}
+
 /* ── Ruling 9 (operator letter 2026-12-18): the caps move here ──────────────
    The 52 `mx-auto|max-w-` writes left the markup; every rendered one was case 2 —
    the direct-child rule above never reaches them (they sit nested, or inside the

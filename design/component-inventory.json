@@ -177,7 +177,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/Navigation.astro:141"
+    "src/components/Navigation.astro:143"
    ]
   },
   {

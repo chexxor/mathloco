@@ -16,9 +16,9 @@
 // **234**, 42px inside the floor @measured 2026-11-28 by `node design/nav-fit.mjs --no-build` (Linux native,
 // Node 24.22.1, Firefox, faces settled). It is history, not the control: the sphere joined the anchor on
 // 2026-12-03 (MS45, S155, D549) and MS70 (S157, D551) took the lockup one rung up the ramp above 420px, so
-// the row `node design/nav-lockup.mjs --no-build` prints as its CONTROL today needs **273 of 276** at 320,
-// **360 of 376** at 420 and **411 of 580** at 640 @measured 2026-12-15 (Linux native, Node 24.22.1, Firefox,
-// faces settled) — re-measured in the same commit as round 20 item 10, which took the wordmark to PT Serif 700
+// the row `node design/nav-lockup.mjs --no-build` prints as its CONTROL today needs **273 of 276** at 320
+// at the ratified 16px gaps, **360 of 376** at 420 and **411 of 580** at 640 @measured 2026-12-15 (Linux
+// native, Node 24.22.1, Firefox, faces settled) — re-measured in the same commit as round 20 item 10, which took the wordmark to PT Serif 700
 // (+7px at the floor, +9px at the scale step, +11px at the wide step) and gave the identity anchor 48px of
 // protected space from the nav-scale step up (+48 at 420 and 640, absorbed at >=800 by the right-aligned
 // links); the 2026-12-14 figures (266 / 303 / 352) are the pre-item-10 row, and the 2026-12-03 figures
@@ -127,8 +127,10 @@ const navItems = [
           row's first item; from the nav-scale step (420px) up the anchor carries `nav-scale:me-12`, 48px of
           protected space on its trailing edge — the row's 16px gap still applies, so the first link sits 64px
           away, the protected space being the floor the remedy named, not a target. Below 420px the anchor
-          keeps the ratified 16px gap: the floor row fits by 3px @measured 2026-12-15 by
-          `node design/nav-lockup.mjs --no-build` (273 of 276 at 320, the bold wordmark's 7px widening
+          takes the R1 floor gap instead: below the nav-scale step `src/styles/shell.css` drops the row's
+          gap one ladder rung (16 → 8px, saving 24px) so the floor row needs **249 of the 260px** the
+          320 shell offers @measured 2026-12-19 by `npm run verify:browser` (check:render:dist; the
+          2026-12-15 control was 273 of 276 at the ratified 16px gaps, the bold wordmark's 7px widening
           included), and D100 prices the row as shipped — the masthead reading at phone widths is carried
           by the weight. At >=800 the links right-align
           (`data-nav-first`'s auto margin) and the protected space is absorbed. */}
