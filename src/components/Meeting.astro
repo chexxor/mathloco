@@ -93,7 +93,8 @@ const zone = meeting ? zoneWord(meeting) : '';
 // went red on the shipped page (the D515 interface the unification dropped), and a slot that a page re-words is
 // a second calendar waiting to happen. The slot stays - the module's ONE optional slot, the letter's interface -
 // with the computed word as its default; the three routes take the default, so the card renders one way.
-const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting` : 'Next meeting';
+const word = meeting ? relativeWord(meeting, clockNow()) : null;
+const roleWord = word ? `Today's meeting` : 'Next meeting';
 // No measure cap on the band (round 9 §3/§7): it lives in `main`'s 563px prose column, which IS the
 // measure. The band fills the column on both routes that carry it.
 ---
@@ -147,6 +148,11 @@ const roleWord = meeting && relativeWord(meeting, clockNow()) ? `Today's meeting
             (30.4px @320) stays the card's largest element, which is the row grammar's own rule. */}
         <p class="font-body tabular-nums lining-nums">
           <time datetime={meeting.date}>
+            {/* MS77 (S193, D588), same pattern as EventRow/EventCard: the relative word leads the hour in
+                the visible span only — the spoken name of the <time> reads "Today, Saturday, Dec 19 at
+                noon …", never the word twice. The kicker's role word above says the role; this word says
+                the day, and `check:dated-surfaces` reads it off the <time> text. */}
+            {word && <span class="text-label text-ink-3">{word}, </span>}
             <span class="sr-only">{formatDate(meeting.date, 'wide')} at </span>
             <span class="text-label text-ink-3">{timeSpan(meeting)}{zone}</span>
           </time>
