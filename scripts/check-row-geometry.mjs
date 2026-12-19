@@ -217,13 +217,21 @@ export const rowFindings = (rows, css) => {
   // body's own character advance (17.6px x 0.455 em), so 563px = the prose column = ~70 characters.
   const bodyMatch = /--text-body:\s*([0-9.]+)px/.exec(css);
   const bodyPx = bodyMatch ? Number(bodyMatch[1]) : null;
-  const tokens = [...new Map([...css.matchAll(MEASURE_TOKEN)].map((m) => {
+  // The Map is declared with its value type and filled in a loop rather than built from a mapped
+  // entries array: the two branches return different tuple shapes, and the union defeats Map's
+  // generic inference (astro check read the destructured value as `true | {…}` and hinted four
+  // `.value` accesses). Same insertion order, same last-write-wins on a repeated key.
+  /** @type {Map<string, false | { value: number; unit: string; via?: string }>} */
+  const tokenMap = new Map();
+  for (const m of css.matchAll(MEASURE_TOKEN)) {
     if (m[3]) {
       const ref = new RegExp(`--${m[3].slice(2)}:\\s*([0-9.]+)(em|px)`).exec(css);
-      return [`var(${m[3]})`, ref ? { value: Number(ref[1]), unit: ref[2], via: m[3] } : false];
+      tokenMap.set(`var(${m[3]})`, ref ? { value: Number(ref[1]), unit: ref[2], via: m[3] } : false);
+    } else {
+      tokenMap.set(`${m[1]}${m[2]}`, { value: Number(m[1]), unit: m[2] });
     }
-    return [`${m[1]}${m[2]}`, { value: Number(m[1]), unit: m[2] }];
-  }))];
+  }
+  const tokens = [...tokenMap];
   if (tokens.length) {
     for (const [key, t] of tokens) {
       if (!t) {

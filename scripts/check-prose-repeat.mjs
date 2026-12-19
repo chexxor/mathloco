@@ -95,7 +95,7 @@ const findRuns = (pages) => {
 
 /** Routes on which the row's own needles actually paint a shipped sentence. */
 const paintedRoutes = (row, pages) =>
-  new Set(pages.filter((p) => (row.needles ?? []).some((nd) => norm(nd) && p.prose.some((s) => norm(s.text).includes(norm(nd))))).map((p) => p.route));
+  new Set(pages.filter((p) => (row.needles ?? []).some((needle) => norm(needle) && p.prose.some((s) => norm(s.text).includes(norm(needle))))).map((p) => p.route));
 
 function verdict(pages, authored) {
   const fails = [];
@@ -260,7 +260,7 @@ for (const [name, target, plant, rule] of CASES) {
   let got;
   try {
     const plantedPages = target ? plantPages(name, target, plant) : pages;
-    const plantedAuthored = !target && plant ? (() => { const copy = JSON.parse(JSON.stringify(authored)); plant(copy); return copy; })() : authored;
+    const plantedAuthored = !target && plant ? (() => { const copy = structuredClone(authored); plant(copy); return copy; })() : authored;
     got = verdict(plantedPages, plantedAuthored).map((f) => f.rule);
   } catch (e) {
     console.log(`  ERROR  ${name}: ${e.message}`);
