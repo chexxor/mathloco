@@ -1032,6 +1032,11 @@ const run = (step) => new Promise((done) => {
 });
 
 const results = new Map();
+// The verdict-shaped record per step ({name, code, secs}), built as steps complete: the live print AND
+// the set verdict read this one shape, so the two cannot disagree - and a step can never be printed
+// under one shape and counted under another (the WARN-line defect the first browser run caught: the
+// runner's own result object nests the step under .step, and classify reads .name).
+const ranResults = [];
 const t0 = Date.now();
 // A wall-clock number with no load number next to it is not a measurement. Measured 2026-11-05 (Linux, 16 CPU):
 // `build` was 17.8-21.8s inside the set and **5.85s standalone in the same minute**, because a foreign process
@@ -1086,14 +1091,16 @@ while (remaining.length) {
   const waveResults = await Promise.all(wave.map(run));
   for (const r of waveResults) {
     results.set(r.step.name, r);
+    const res = { name: r.step.name, code: r.code, secs: r.secs };
+    ranResults.push(res);
     const secs = r.secs.toFixed(2).padStart(6);
     writeLog(r.step.name, r);
     // The state decision is the verdict module's (one home): red fails the run, yellow warns + named,
     // blue informs + named. The finding's own output prints for every non-green state — a yellow nobody
     // reads is the defect class D245 punished, so the WARN line names the step AND prints its findings.
-    const { state, line } = classify(r, tierOf(r.step.name), r.step.waiver);
+    const { state, line } = classify(res, tierOf(res.name), r.step.waiver);
     if (state === 'ok') {
-      console.log(`ok   ${r.step.name.padEnd(24)} ${secs}s`);
+      console.log(`ok   ${res.name.padEnd(24)} ${secs}s`);
     } else {
       console.log(`${line}  ${secs}s`);
       if (r.out) console.log(r.out.split('\n').map((l) => `     | ${l}`).join('\n'));
@@ -1107,7 +1114,7 @@ const sum = [...results.values()].reduce((a, r) => a + r.secs, 0).toFixed(1);
 // skipped (an artifact that was never measured), and a run exits non-zero only on a red failure or a skip.
 // Warn and info are named, not blocking (S240).
 const allResults = [
-  ...[...results.values()].map((r) => ({ name: r.step.name, code: r.code, secs: r.secs })),
+  ...ranResults,
   ...skippedSteps.map((name) => ({ name, code: 0, secs: 0, skipped: true })),
 ];
 const v = runVerdict(allResults, tierOf, WAIVERS);
