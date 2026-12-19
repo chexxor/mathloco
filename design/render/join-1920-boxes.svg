@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2084" viewBox="0 0 1920 2084" font-family="monospace" font-size="11">
-<rect width="1920" height="2084" fill="#faf9f6"/>
-<text x="8" y="16" fill="#333">check:fingerprint box evidence — /join @1920 (layout viewport corrected from --window-size 1920) — 46 leaves, shell 378-&gt;1542</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1980" viewBox="0 0 1920 1980" font-family="monospace" font-size="11">
+<rect width="1920" height="1980" fill="#faf9f6"/>
+<text x="8" y="16" fill="#333">check:fingerprint box evidence — /join @1920 (layout viewport corrected from --window-size 1920) — 41 leaves, shell 378-&gt;1542</text>
 <rect x="378" y="16" width="194" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Matheapolis [378-572]</title></rect>
 <rect x="1380" y="20" width="53" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Dates [1380-1433]</title></rect>
 <rect x="1449" y="20" width="43" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Chat [1449-1491]</title></rect>
@@ -11,61 +11,56 @@
 <rect x="378" y="512" width="563" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h2: What we do [378-941]</title></rect>
 <rect x="378" y="560" width="563" height="84" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: A social: an afternoon around a table at a bakery or a coffe [378-941]</title></rect>
 <rect x="378" y="656" width="563" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: People bring textbooks, problem sets, and half-finished proj [378-941]</title></rect>
-<rect x="378" y="745" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Rhythm [378-474]</title></rect>
+<rect x="378" y="736" width="96" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Rhythm [378-474]</title></rect>
 <rect x="498" y="736" width="443" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Every other Saturday at noon for a social; every other Wedne [498-941]</title></rect>
-<rect x="378" y="813" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Cost [378-474]</title></rect>
+<rect x="378" y="804" width="96" height="84" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Cost [378-474]</title></rect>
 <rect x="498" y="804" width="443" height="84" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Free. It's nice to buy a drink or a snack for yourself at th [498-941]</title></rect>
-<rect x="378" y="909" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: People [378-474]</title></rect>
+<rect x="378" y="900" width="96" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: People [378-474]</title></rect>
 <rect x="498" y="900" width="443" height="28" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Usually three to seven people at a table. [498-941]</title></rect>
-<rect x="378" y="949" width="96" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Bring [378-474]</title></rect>
+<rect x="378" y="940" width="96" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dt: Bring [378-474]</title></rect>
 <rect x="498" y="940" width="443" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>dd: Bring nothing, prepare nothing, and bring a question if you  [498-941]</title></rect>
 <rect x="378" y="1020" width="563" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Walk in, find a table, buy a coffee if you want one — that i [378-941]</title></rect>
 <rect x="378" y="1172" width="1164" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h2: Three ways in [378-1542]</title></rect>
 <rect x="402" y="1260" width="324" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h3: Come to a meeting [402-726]</title></rect>
-<rect x="402" y="1312" width="324" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Pick a date that works and sign up for that one. [402-726]</title></rect>
+<rect x="402" y="1312" width="324" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Pick a date that works and RSVP for that one. [402-726]</title></rect>
 <rect x="402" y="1380" width="324" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: See the dates [402-726]</title></rect>
-<rect x="402" y="1440" width="324" height="140" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The dates page lists each date and whatever the club has pos [402-726]</title></rect>
 <rect x="798" y="1260" width="324" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h3: Talk with us now [798-1122]</title></rect>
-<rect x="798" y="1312" width="324" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The conversation, on an ordinary day, in the club’s own Disc [798-1122]</title></rect>
+<rect x="798" y="1312" width="324" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The conversation, on an ordinary day, in the club's own Disc [798-1122]</title></rect>
 <rect x="798" y="1380" width="324" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the chat on Discord, opens in a new tab [798-1122]</title></rect>
 <rect x="1194" y="1260" width="324" height="40" fill="none" stroke="#1d4ed8" stroke-width="1"><title>h3: Follow the club [1194-1518]</title></rect>
-<rect x="1194" y="1312" width="324" height="84" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Meetup is where the club announces dates and keeps its RSVP  [1194-1518]</title></rect>
-<rect x="1194" y="1408" width="324" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1194-1518]</title></rect>
-<rect x="1194" y="1468" width="324" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Where the club announces dates, and keeps the RSVP list. [1194-1518]</title></rect>
-<rect x="1194" y="1536" width="324" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [1194-1518]</title></rect>
-<rect x="1194" y="1596" width="324" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club's own public Facebook group. [1194-1518]</title></rect>
-<rect x="378" y="1764" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: This page was rebuilt on Dec 17, 2026. [378-941]</title></rect>
-<rect x="378" y="1864" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Ask anyone at the table — the host is usually the one with a [378-941]</title></rect>
-<rect x="378" y="1884" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Or Alex Berg, the club’s named contact, on the club’s chat. [378-941]</title></rect>
-<rect x="378" y="1904" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: The club's first year was 2019. [378-941]</title></rect>
-<rect x="378" y="1944" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Minneapolis, Minnesota [378-941]</title></rect>
-<rect x="378" y="1964" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Formerly the Minneapolis Mathematics Book Club. [378-941]</title></rect>
-<rect x="378" y="1984" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: © 2026 Matheapolis [378-941]</title></rect>
-<rect x="378" y="2004" width="563" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Meetup, Discord and Facebook are the platforms’ own names; t [378-941]</title></rect>
-<rect x="1228" y="1756" width="112" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Add to a calendar [1228-1340]</title></rect>
-<rect x="1287" y="1796" width="53" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Conduct, what the club asks at its table [1287-1340]</title></rect>
-<rect x="1399" y="1756" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1399-1542]</title></rect>
-<rect x="1399" y="1796" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Discord server, opens in a new tab [1399-1542]</title></rect>
-<rect x="1388" y="1836" width="154" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [1388-1542]</title></rect>
-<line x1="378" y1="24" x2="378" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="381" y="36" fill="#dc2626">start 378</text>
-<line x1="402" y1="24" x2="402" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="405" y="36" fill="#dc2626">start 402</text>
-<line x1="498" y1="24" x2="498" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="501" y="36" fill="#dc2626">start 498</text>
-<line x1="798" y1="24" x2="798" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="801" y="36" fill="#dc2626">start 798</text>
-<line x1="1194" y1="24" x2="1194" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1197" y="36" fill="#dc2626">start 1194</text>
-<line x1="1228" y1="24" x2="1228" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1231" y="36" fill="#dc2626">start 1228</text>
-<line x1="1287" y1="24" x2="1287" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1290" y="36" fill="#dc2626">start 1287</text>
-<line x1="1380" y1="24" x2="1380" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1383" y="36" fill="#dc2626">start 1380</text>
-<line x1="1388" y1="24" x2="1388" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1391" y="36" fill="#dc2626">start 1388</text>
-<line x1="1399" y1="24" x2="1399" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1402" y="36" fill="#dc2626">start 1399</text>
-<line x1="1449" y1="24" x2="1449" y2="2084" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1452" y="36" fill="#dc2626">start 1449</text>
-<line x1="474" y1="24" x2="474" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="471" y="2076" fill="#059669" text-anchor="end">end 474</text>
-<line x1="572" y1="24" x2="572" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="569" y="2076" fill="#059669" text-anchor="end">end 572</text>
-<line x1="726" y1="24" x2="726" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="723" y="2076" fill="#059669" text-anchor="end">end 726</text>
-<line x1="941" y1="24" x2="941" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="938" y="2076" fill="#059669" text-anchor="end">end 941</text>
-<line x1="1122" y1="24" x2="1122" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1119" y="2076" fill="#059669" text-anchor="end">end 1122</text>
-<line x1="1340" y1="24" x2="1340" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1337" y="2076" fill="#059669" text-anchor="end">end 1340</text>
-<line x1="1433" y1="24" x2="1433" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1430" y="2076" fill="#059669" text-anchor="end">end 1433</text>
-<line x1="1491" y1="24" x2="1491" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1488" y="2076" fill="#059669" text-anchor="end">end 1491</text>
-<line x1="1518" y1="24" x2="1518" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1515" y="2076" fill="#059669" text-anchor="end">end 1518</text>
-<line x1="1542" y1="24" x2="1542" y2="2084" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1539" y="2076" fill="#059669" text-anchor="end">end 1542</text>
+<rect x="1194" y="1312" width="324" height="56" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Meetup carries the dates and the RSVP list. Facebook is the  [1194-1518]</title></rect>
+<rect x="1194" y="1380" width="324" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1194-1518]</title></rect>
+<rect x="1194" y="1440" width="324" height="48" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [1194-1518]</title></rect>
+<rect x="378" y="1536" width="563" height="84" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Want to ask something before you turn up? Somebody from the  [378-941]</title></rect>
+<rect x="378" y="1784" width="563" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Ask anyone at the table — the host is usually the one with a [378-941]</title></rect>
+<rect x="378" y="1820" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Meeting since 2019. [378-941]</title></rect>
+<rect x="378" y="1860" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Minneapolis, Minnesota [378-941]</title></rect>
+<rect x="378" y="1880" width="563" height="16" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: Formerly the Minneapolis Mathematics Book Club. [378-941]</title></rect>
+<rect x="378" y="1900" width="563" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>p: © 2026 Matheapolis. Meetup, Discord and Facebook are the pla [378-941]</title></rect>
+<rect x="1228" y="1700" width="112" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Add to a calendar [1228-1340]</title></rect>
+<rect x="1287" y="1740" width="53" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Conduct, what the club asks at its table [1287-1340]</title></rect>
+<rect x="1399" y="1700" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Meetup group, opens in a new tab [1399-1542]</title></rect>
+<rect x="1399" y="1740" width="143" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Discord server, opens in a new tab [1399-1542]</title></rect>
+<rect x="1388" y="1780" width="154" height="32" fill="none" stroke="#1d4ed8" stroke-width="1"><title>a: Join the Facebook group, opens in a new tab [1388-1542]</title></rect>
+<line x1="378" y1="24" x2="378" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="381" y="36" fill="#dc2626">start 378</text>
+<line x1="402" y1="24" x2="402" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="405" y="36" fill="#dc2626">start 402</text>
+<line x1="498" y1="24" x2="498" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="501" y="36" fill="#dc2626">start 498</text>
+<line x1="798" y1="24" x2="798" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="801" y="36" fill="#dc2626">start 798</text>
+<line x1="1194" y1="24" x2="1194" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1197" y="36" fill="#dc2626">start 1194</text>
+<line x1="1228" y1="24" x2="1228" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1231" y="36" fill="#dc2626">start 1228</text>
+<line x1="1287" y1="24" x2="1287" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1290" y="36" fill="#dc2626">start 1287</text>
+<line x1="1380" y1="24" x2="1380" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1383" y="36" fill="#dc2626">start 1380</text>
+<line x1="1388" y1="24" x2="1388" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1391" y="36" fill="#dc2626">start 1388</text>
+<line x1="1399" y1="24" x2="1399" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1402" y="36" fill="#dc2626">start 1399</text>
+<line x1="1449" y1="24" x2="1449" y2="1980" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/><text x="1452" y="36" fill="#dc2626">start 1449</text>
+<line x1="474" y1="24" x2="474" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="471" y="1972" fill="#059669" text-anchor="end">end 474</text>
+<line x1="572" y1="24" x2="572" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="569" y="1972" fill="#059669" text-anchor="end">end 572</text>
+<line x1="726" y1="24" x2="726" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="723" y="1972" fill="#059669" text-anchor="end">end 726</text>
+<line x1="941" y1="24" x2="941" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="938" y="1972" fill="#059669" text-anchor="end">end 941</text>
+<line x1="1122" y1="24" x2="1122" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1119" y="1972" fill="#059669" text-anchor="end">end 1122</text>
+<line x1="1340" y1="24" x2="1340" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1337" y="1972" fill="#059669" text-anchor="end">end 1340</text>
+<line x1="1433" y1="24" x2="1433" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1430" y="1972" fill="#059669" text-anchor="end">end 1433</text>
+<line x1="1491" y1="24" x2="1491" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1488" y="1972" fill="#059669" text-anchor="end">end 1491</text>
+<line x1="1518" y1="24" x2="1518" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1515" y="1972" fill="#059669" text-anchor="end">end 1518</text>
+<line x1="1542" y1="24" x2="1542" y2="1980" stroke="#059669" stroke-width="1" stroke-dasharray="1 3"/><text x="1539" y="1972" fill="#059669" text-anchor="end">end 1542</text>
 </svg>
