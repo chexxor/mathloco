@@ -796,10 +796,12 @@ const BROWSER = [
   // nine internal measurements it already runs JOBS-at-a-time by itself. Two browser pools in one wave buys
   // nothing here — the browser steps are almost all downstream of check:render:dist anyway — and it buys a
   // flake, which is the one thing a gate may not buy.
-  // Waiver per S240 ruling 4a (a persistent yellow carries a written waiver with a named trigger): R1's 8
-  // findings @320 (nav 273px-vs-260px on 7 routes + /join's 64px control) are parked on the operator's word,
-  // not on this step's verdict. No auto-escalation: the yellow stays yellow until a ruling moves it.
-  { name: 'check:render:dist', tier: 'yellow', waiver: { trigger: "the operator's R1 ruling (rec (a): keep §3's 24px verbatim, fix the nav floor separately)" }, desc: 'control geometry, contrast, bands, keylines, nav fit, the logo, the sign-up cluster', alone: true },
+  // R1's 8 findings @320 (nav 273px-vs-260px on 7 routes + /join's 64px control) were parked on the
+  // operator's word under S240 ruling 4a; the word came on 2026-12-20 (1a, D697), the fix landed in
+  // shell.css only (nav gap 16->8 below 420px, /join Facebook padding px-8->16px), and this step is green
+  // again — so the waiver is retired, not carried. The tier stays yellow: a future @320 regression is
+  // named, not ship-blocking, until a ruling moves it.
+  { name: 'check:render:dist', tier: 'yellow', desc: 'control geometry, contrast, bands, keylines, nav fit, the logo, the sign-up cluster', alone: true },
   { name: 'check:logo', tier: 'yellow', desc: 'the logo probe at 320 and 1240: painted ink and meaning', needs: ['check:render:dist'], alone: true },
   // A gate nobody can prove can go red is an assertion, not a detector (D118). `check:logo` sat green in the set
   // while its two probe paths were bare names resolving against the cwd (D489), because nothing could plant that
@@ -843,10 +845,12 @@ const BROWSER = [
   // literal "every text box" reading is unsatisfiable (98 structural flags on / alone; the brief's own
   // 3-up specimen fails it), so the gate keeps the axis calibration and adds the anchor. Falsified red
   // on round-15 HEAD {138,258}/{821,1302}; green on the converged tree.
-  // Waiver per S240 ruling 4a: the 2 known @1920 ends-findings (/ and /dates measured-ends vs the ratified
-  // design/edges.json — C2 5446bb6 moved the content-sized boxes after the record was ratified; edges.json
-  // frozen per D690) are an amendment/ratification matter for the operator, not a finding this step alone.
-  { name: 'check:fingerprint', tier: 'yellow', waiver: { trigger: "the operator's fingerprint ruling on the 2 known @1920 ends-findings vs the ratified design/edges.json (frozen per D690) — named when the operator rules" }, desc: 'round 16: one origin (the shell\u2019s left edge) and only the two legal ends (prose cap, shell right) for every ink-carrying block on all five routes at 1440/1920/390, measured on the built page through dist-measure (the /specimen canary from its own fixture build, D655 — it is not in the shipped artifact); overflow named too', needs: ['check:render:dist'], alone: true },
+  // The 2 known @1920 ends-findings (/ and /dates measured-ends vs the ratified design/edges.json — C2
+  // 5446bb6 moved the content-sized boxes after the record was ratified; edges.json frozen per D690)
+  // were parked on the operator's word under S240 ruling 4a; the word came on 2026-12-20 (2a), the
+  // amendment landed (two runs agreeing, box SVGs attached, references re-baselined), and this step is
+  // green again — so the waiver is retired, not carried.
+  { name: 'check:fingerprint', tier: 'yellow', desc: 'round 16: one origin (the shell\u2019s left edge) and only the two legal ends (prose cap, shell right) for every ink-carrying block on all five routes at 1440/1920/390, measured on the built page through dist-measure (the /specimen canary from its own fixture build, D655 — it is not in the shipped artifact); overflow named too', needs: ['check:render:dist'], alone: true },
   { name: 'check:fingerprint:selftest', tier: 'yellow', desc: 'the fingerprint gate can still fail (15 cases, 0 wrong @measured 2026-12-12 by `npm run check:fingerprint:selftest`: 8 plantings — the round-16 second-origin finding, the round-15 {138,258}/{821,1302} shape red on both rules, a card stopping at 1261, footer links exiting at 1503, a 3px seam, routes disagreeing on the origin, a missing route, an overflow, and the two mobile second-start/second-end cases — plus 7 clean controls incl. the apparatus-only route, the 1px seam, and the five-route control; the verdict is a pure function, so no browser and no build)', needs: ['check:render:dist', 'check:fingerprint'], alone: true },
   // Round 18 (critic letter 2026-12-12): measure containers, name every lane, ratify nothing. The leaf
   // gate above stays the regression detector; THIS is the composition standard: the letter's §1 container
