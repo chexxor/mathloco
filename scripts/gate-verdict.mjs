@@ -49,6 +49,27 @@ export function needSatisfied(result, tier) {
 }
 
 /**
+ * Classify ONE step result against its tier - the single home of the state decision, shared by the
+ * runner's live print and the set verdict below, so a step can never be printed as one state and
+ * counted as another.
+ * @param {{name:string, code:number, skipped?:boolean}} result
+ * @param {string} tier  the step's resolved tier (red / yellow / blue)
+ * @param {{trigger:string, recorded?:string}} [waiver]  the step's waiver, if it carries one
+ * @returns {{state:'ok'|'fail'|'warn'|'info'|'skipped', line:string}}
+ */
+export function classify(result, tier, waiver) {
+  if (result.skipped) return { state: 'skipped', line: `SKIP ${result.name}` };
+  if (result.code === 0) return { state: 'ok', line: `ok   ${result.name}` };
+  if (tier === 'red') return { state: 'fail', line: `FAIL ${result.name} (exit ${result.code})` };
+  if (tier === 'yellow') {
+    return waiver
+      ? { state: 'warn', line: `WARN ${result.name} (waived: ${waiver.trigger})` }
+      : { state: 'warn', line: `WARN ${result.name} (unwaived - record a waiver with a named trigger)` };
+  }
+  return { state: 'info', line: `INFO ${result.name} (exit ${result.code})` };
+}
+
+/**
  * The pure verdict over a set of step results.
  * @param {Array<{name:string, code:number, secs:number, skipped?:boolean}>} results
  * @param {(name:string)=>string} [tierOf]  name -> tier (default: every step red)
@@ -59,26 +80,13 @@ export function verdict(results, tierOf = () => DEFAULT_TIER, waivers = {}) {
   const lines = [];
   let ok = 0, warn = 0, info = 0, failed = 0, skipped = 0;
   for (const r of results) {
-    const tier = tierOf(r.name);
-    if (r.skipped) {
-      skipped++;
-      lines.push(`SKIP ${r.name}`);
-    } else if (r.code === 0) {
-      ok++;
-      lines.push(`ok   ${r.name}`);
-    } else if (tier === 'red') {
-      failed++;
-      lines.push(`FAIL ${r.name} (exit ${r.code})`);
-    } else if (tier === 'yellow') {
-      warn++;
-      const w = waivers[r.name];
-      lines.push(w
-        ? `WARN ${r.name} (waived: ${w.trigger})`
-        : `WARN ${r.name} (unwaived - record a waiver with a named trigger)`);
-    } else { // blue
-      info++;
-      lines.push(`INFO ${r.name} (exit ${r.code})`);
-    }
+    const { state, line } = classify(r, tierOf(r.name), waivers[r.name]);
+    lines.push(line);
+    if (state === 'ok') ok++;
+    else if (state === 'fail') failed++;
+    else if (state === 'warn') warn++;
+    else if (state === 'info') info++;
+    else skipped++;
   }
   // A run exits non-zero only on a hard failure or a skip - the two things that mean an artifact was never
   // measured. A warn or an info is named, not blocking (S240).
@@ -135,6 +143,17 @@ if (process.argv.includes('--selftest')) {
   check('verdict: a waived yellow names the trigger', true, vWaived.lines[0].includes('waived: the operator\'s R1 ruling'));
   const vUnwaived = verdict([{ name: 'y', code: 1, secs: 1 }], () => 'yellow');
   check('verdict: an unwaived yellow asks for a named trigger', true, vUnwaived.lines[0].includes('unwaived'));
+
+  // classify is the single home of the state decision: the runner prints through it, the verdict counts
+  // through it, and the two can never disagree about a step's state
+  check('classify: a green step is ok', { state: 'ok', line: 'ok   a' }, classify({ name: 'a', code: 0 }, 'red'));
+  check('classify: a red fail fails', 'fail', classify({ name: 'a', code: 1 }, 'red').state);
+  check('classify: a yellow fail warns, unwaived', true,
+    classify({ name: 'a', code: 1 }, 'yellow').line.includes('unwaived - record a waiver with a named trigger'));
+  check('classify: a yellow fail with a waiver names the trigger', true,
+    classify({ name: 'a', code: 1 }, 'yellow', { trigger: 'the operator\'s R1 ruling' }).line.includes('waived: the operator\'s R1 ruling'));
+  check('classify: a blue fail is info', { state: 'info', line: 'INFO a (exit 1)' }, classify({ name: 'a', code: 1 }, 'blue'));
+  check('classify: a skipped step is skipped whatever its tier', 'skipped', classify({ name: 'a', code: 1, skipped: true }, 'red').state);
 
   // a clean run exits 0; a skip exits 1 (an artifact that was never measured)
   check('verdict: all green -> exit 0', 0, verdict([{ name: 'a', code: 0, secs: 1 }], () => 'red').exitCode);
