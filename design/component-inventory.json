@@ -105,7 +105,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/Meeting.astro:101",
+    "src/components/Meeting.astro:102",
     "src/pages/dates.astro:54"
    ]
   },
@@ -122,7 +122,7 @@
    "callSites": [
     "src/components/EventCard.astro:213",
     "src/components/EventRow.astro:190",
-    "src/components/Meeting.astro:133"
+    "src/components/Meeting.astro:134"
    ]
   },
   {
