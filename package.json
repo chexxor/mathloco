@@ -28,6 +28,7 @@
     "verify": "node scripts/gate-run.mjs",
     "verify:browser": "node scripts/gate-run.mjs --browser",
     "verify:rig": "node scripts/gate-run.mjs --rig",
+    "gate:selftest": "node scripts/gate-verdict.mjs --selftest",
     "preview": "astro dev --host",
     "preview:workerd": "npm run build && astro preview",
     "astro": "astro",
