@@ -171,9 +171,12 @@ const WEEKDAY = /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/
 /** ---------- MS77: the instant, read off the artifact (S193, D588) ---------- */
 // The hour a card paints, in the shape the reader sees it: `12:00 pm – 1:00 pm Central`. An en dash, a hyphen
 // and Astro's `&ndash;` all occur in real artifacts, so all three are accepted rather than one remembered.
-const HOUR_SPAN = /(\d{1,2}):(\d{2})\s*(am|pm)\s*(?:\u2013|\u2014|-|&ndash;|&#8211;)\s*(\d{1,2}):(\d{2})\s*(am|pm)/i;
+// A word hour ("noon" / "midnight") has no digits or am/pm, so it is matched as its own alternative and
+// resolved by `to24` (operator ruling 2026-12-19: teach the gate the word form, keep the "noon" copy).
+const HOUR_PART = String.raw`(?:(\d{1,2}):(\d{2})\s*(am|pm)|(noon|midnight))`;
+const HOUR_SPAN = new RegExp(`${HOUR_PART}\\s*(?:\\u2013|\\u2014|-|&ndash;|&#8211;)\\s*${HOUR_PART}`, 'i');
 const RELATIVE_WORD = /\b(Today|Earlier today|Yesterday|Tomorrow),/i;
-const to24 = (h, m, ap) => `${String(Number(h) % 12 + (String(ap).toLowerCase() === 'pm' ? 12 : 0)).padStart(2, '0')}:${m}`;
+const to24 = (h, m, ap, word) => word ? (String(word).toLowerCase() === 'noon' ? '12:00' : '00:00') : `${String(Number(h) % 12 + (String(ap).toLowerCase() === 'pm' ? 12 : 0)).padStart(2, '0')}:${m}`;
 const decodeEntities = (s) => String(s)
   .replace(/&#39;|&apos;|&#x27;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&amp;/g, '&')
   .replace(/&ndash;|&#8211;/g, '\u2013').replace(/&mdash;|&#8212;/g, '\u2014').replace(/&rsquo;|&#8217;/g, '\u2019');
@@ -187,8 +190,8 @@ const clockSurfaces = (html) => [...html.matchAll(/<time\b([^>]*)>([\s\S]*?)<\/t
   return {
     date,
     text,
-    start: hour ? to24(hour[1], hour[2], hour[3]) : null,
-    end: hour ? to24(hour[4], hour[5], hour[6]) : null,
+    start: hour ? to24(hour[1], hour[2], hour[3], hour[4]) : null,
+    end: hour ? to24(hour[5], hour[6], hour[7], hour[8]) : null,
     word: (RELATIVE_WORD.exec(text) ?? [])[1] ?? null,
     at: m.index,
   };
