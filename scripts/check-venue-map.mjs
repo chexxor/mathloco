@@ -41,6 +41,7 @@
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
+import { spawnSync } from 'node:child_process';
 import { parseGeo, mapHref } from '../src/lib/venue-geo.mjs';
 // Parsed rather than imported: `import data from '../data/events.json'` is a JSON module and Node 24.22.1
 // refuses it here with ERR_IMPORT_ATTRIBUTE_MISSING; `scripts/check-rsvp.mjs` reads the same file the same way.
@@ -193,10 +194,18 @@ if (!SELFTEST) {
 // ---------------- selftest: plant each defect, require the named FAIL
 const SCRATCH = resolve('.design/tmp-venue-map-selftest');
 
+// The live /dates is zero-state from 2026-12-20: plant against a frozen dated render (2026-12-04) (D265).
+const FROZEN_OUT = resolve('.design/rendered-venue-map-selftest');
+const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-04', '--at', '2026-12-04T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+if (frozenRender.status !== 0) { console.error(`check:venue-map:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); process.exit(1); }
+const FROZEN_DATES = readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8');
+if (!FROZEN_DATES.includes('data-cta="venue-map"')) { console.error('check:venue-map:selftest: frozen render paints no map anchor - re-derive the frozen clock (D265).'); process.exit(1); }
+
 function plant(name, mutator) {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
   fixtureArtifact(DIST, dir);
+  writeFileSync(join(dir, 'dates', 'index.html'), FROZEN_DATES);
   const file = join(dir, 'dates', 'index.html');
   const html = readFileSync(file, 'utf8');
   // `null` means "plant nothing": the copy of the shipped artifact is the clean control, and a control that
@@ -212,7 +221,7 @@ function plant(name, mutator) {
  * literal no longer matched ANY row, so every planting became a no-op and the provider mutation printed a
  * verdict about nothing @measured 2026-12-06 by `npm run check:venue-map:selftest`. Reading it off the page is
  * what makes a class change or a new venue stop the selftest instead of silencing it. */
-const SAMPLE = readFileSync(pageFile('/dates', DIST), 'utf8');
+const SAMPLE = FROZEN_DATES;
 const SHIPPED = (SAMPLE.match(/<a\b[^>]*href="https:\/\/maps\.google\.com\/\?q=[^"]*"[^>]*data-cta="venue-map"[\s\S]*?<\/a>/) ?? [])[0];
 if (!SHIPPED) {
   console.error('check:venue-map:selftest: no ruled map anchor is in the rendered /dates page - re-read EventCard.astro and re-derive the planting rather than trusting this pattern (D265: a silent planting is a rule that stopped being tested).');

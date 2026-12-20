@@ -29,7 +29,8 @@
 // Instrument-blind states exit **2**, not 0: no artifact, or a scanned route set that is not `servedRoutes()`, or
 // a denominator with no Worker-rendered route (D117: a gate that audits every page and audits five passes by not looking).
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { servedRoutes, pageFile, renderedRoutes } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
@@ -250,6 +251,15 @@ function runSelftest() {
   if (!existsSync(DIST)) { console.error(`check:stray-number:selftest: no artifact at ${DIST} - the plantings mutate served pages, so build first (npm run verify)`); return 2; }
   const { routes, pages, skipped } = readPages();
   if (skipped.length) { console.error(`check:stray-number:selftest: no readable file for ${skipped.join(', ')} - the selftest cannot plant into pages it cannot read`); return 2; }
+  // Zero state (from 2026-12-20): the live /dates paints no row for the bare-0-in-a-row planting. Plant it
+  // against a frozen dated render (2026-12-18) instead (D265).
+  const datesPage = pages.find((p) => p.route === '/dates');
+  if (datesPage && !datesPage.html.includes('data-surface="row"')) {
+    const FROZEN_OUT = resolve('.design/rendered-stray-number-selftest');
+    const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+    if (frozenRender.status !== 0) { console.error(`check:stray-number:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); return 1; }
+    datesPage.html = readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8');
+  }
   const shipped = verdict(pages);
   const g = guardLines(routes, pages, shipped);
   for (const l of g.lines) console.log(l);

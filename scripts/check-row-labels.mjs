@@ -164,8 +164,12 @@ if (!existsSync(DIST)) { console.error(`check:row-labels: no artifact at ${DIST}
 
 if (!SELFTEST) {
   const routes = servedRoutes(DIST).filter((r) => pageHtml(DIST, r).includes('data-surface="row"'));
-  if (!routes.length) { console.error('check:row-labels: no built page paints a date row - the schedule is missing or the artifact is stale'); process.exit(1); }
   const expected = expectedLabels();
+  // Zero state (round 21 §2, live from 2026-12-20): the window holds no date, so no page paints a row -
+  // that is the designed empty state, not a missing schedule. A non-empty window with no rows is still
+  // the stale-artifact defect the old message named.
+  if (!routes.length && !expected.length) { console.log('ok - the window holds no date; no page paints a date row (zero state)'); process.exit(0); }
+  if (!routes.length) { console.error('check:row-labels: no built page paints a date row - the schedule is missing or the artifact is stale'); process.exit(1); }
   const fails = routes.flatMap((r) => verdict(pageHtml(DIST, r), r, expected));
   console.log(`check:row-labels - ${routes.length} page(s) with date rows; ${expected.length} window row(s) labelled ${expected.map((e) => `${e.date} ${e.label}`).join(', ')} @measured ${new Date().toISOString().slice(0, 10)} by this gate`);
   if (fails.length) {
@@ -191,6 +195,13 @@ if (frozenRender.status !== 0) {
   process.exit(1);
 }
 const FROZEN_HOME = readFileSync(join(FROZEN_OUT, 'index.html'), 'utf8');
+const FROZEN_DATES = readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8');
+if (!FROZEN_DATES.includes('data-surface="row"')) {
+  console.error('check-row-labels:selftest: the frozen render paints no /dates rows - re-derive the frozen clock (D265).');
+  process.exit(1);
+}
+// The /dates plantings judge against the frozen window, not the live one (zero state since 2026-12-20).
+const FROZEN_EXPECTED = scheduleWindow(JSON.parse(readFileSync(DATA, 'utf8')).events ?? [], '2026-12-18').shown.map((row) => ({ date: String(row.start ?? '').slice(0, 10), label: publishedName(row) }));
 if (!FROZEN_HOME.includes('data-surface="next-meeting"')) {
   console.error('check:row-labels:selftest: the frozen render paints no hero card - re-derive the frozen clock (D265).');
   process.exit(1);
@@ -201,13 +212,14 @@ function plant(name, mutator, route = '/dates') {
   rmSync(dir, { recursive: true, force: true });
   fixtureArtifact(DIST, dir);
   if (route === '/') writeFileSync(join(dir, 'index.html'), FROZEN_HOME);
+  if (route === '/dates') writeFileSync(join(dir, 'dates', 'index.html'), FROZEN_DATES);
   const file = pageFile(route, dir);
   if (!file) throw new Error(`no ${route} page in the fixture artifact - the resolver cannot plant on a route it cannot find`);
   const html = readFileSync(file, 'utf8');
   const next = mutator ? mutator(html) : html;
   if (mutator && next === html) throw new Error(`planting ${name} changed nothing - the markup it edits is not in the built page (D265: a silent planting)`);
   writeFileSync(file, next);
-  return verdict(readFileSync(file, 'utf8'), route, expectedLabels()).map((f) => f.rule);
+  return verdict(readFileSync(file, 'utf8'), route, route === '/' || route === '/dates' ? FROZEN_EXPECTED : expectedLabels()).map((f) => f.rule);
 }
 
 /** Find a row's label in the built page without hardcoding a date or the label's element (D265). Round 10

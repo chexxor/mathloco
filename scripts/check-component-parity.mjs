@@ -133,6 +133,9 @@ function firstDiff(a, b) {
   return { at: i, a: a.slice(Math.max(0, i - 25), i + 30), b: b.slice(Math.max(0, i - 25), i + 30) };
 }
 
+/** Surfaces whose shape is ruled per-route by round 21 §2 (letter 2026-12-17): the zero state paints a one-line homeLine on / and a body + two links on /dates - two different answers to the same state, by the letter's own spec, not two renderings of one component. Parity is held for every other surface. Trigger: a future letter re-specifying the zero state as one shared shape. */
+const PARITY_EXEMPT = new Set(['no-next-meeting']);
+
 /** Pure verdict over {route, html} records. */
 function verdict(pages) {
   const findings = [];
@@ -146,6 +149,7 @@ function verdict(pages) {
   }
 
   for (const [surface, list] of bySurface) {
+    if (PARITY_EXEMPT.has(surface)) continue; // §2 rules the zero-state shape per route
     const routes = new Set(list.map((i) => i.route));
     // rule 1: cross-route structural parity
     if (routes.size > 1) {
@@ -257,6 +261,10 @@ function selftest() {
   ]);
   control('two surfaces with different shapes are two components', [
     { route: '/dates', html: page('<div data-surface="masthead" class="m"><h1>Dates</h1></div><li data-surface="row" data-date="2026-12-09"><p>Study</p></li>') },
+  ]);
+  control('§2 zero state: no-next-meeting differs per route by ruling (round 21 §2)', [
+    { route: '/', html: page('<div data-surface="no-next-meeting" class="mt-6"><p class="text-body">Next meeting — to be announced.</p></div>') },
+    { route: '/dates', html: page('<div data-surface="no-next-meeting" class="mt-6"><p class="text-body">In the meantime the chat is open.</p><div class="flex"><a href="/chat">Join the chat</a></div></div>') },
   ]);
   control('same fact painted twice byte-identically on two routes', [
     { route: '/chat', html: page(band('tonal-band', '<p>Same</p>')) },

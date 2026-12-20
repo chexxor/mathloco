@@ -812,7 +812,19 @@ if (IS_MAIN && selftest) {
   // nobody has settled the hour yet (D172). Round-11 §1.5 re-anchored it on the WINDOW, not on `events[0]`:
   // the feed publishes only what is ahead, so the row that renders as a DATE must be an upcoming one — a
   // planting that unconfirms a past row plants nothing the bytes can show.
+  // Zero state (live from 2026-12-20: last held date 2026-12-19): the snapshot holds no upcoming row, so
+  // text plantings that need a published VEVENT and `unconfirmed` re-anchor on a row moved a week out —
+  // the same moveRow the runway plantings use. The planting then tests the rule, not the calendar's mood.
+  const ensureFutureRow = (d) => {
+    const day = clubToday(d);
+    const upcoming = (d.events ?? []).find((e) => String(e.status ?? '').toUpperCase() !== 'CANCELLED' && String(e.start ?? '').slice(0, 10) >= day);
+    if (upcoming) return d;
+    const first = (d.events ?? []).find((e) => String(e.status ?? '').toUpperCase() !== 'CANCELLED');
+    if (!first) throw new Error('selftest planting has rotted: the snapshot holds no non-cancelled row to move out');
+    return moveRow(first, dayShift(7));
+  };
   const unconfirmed = (d) => {
+    ensureFutureRow(d);
     const day = clubToday(d);
     const row = (d.events ?? []).find((e) => String(e.status ?? '').toUpperCase() !== 'CANCELLED' && String(e.start ?? '').slice(0, 10) >= day);
     if (!row) throw new Error('selftest planting has rotted: the snapshot holds no upcoming non-cancelled row to unconfirm — re-anchor the planting or add a row');
@@ -997,6 +1009,8 @@ if (IS_MAIN && selftest) {
     // a detector.
     {
       name: 'the-feed-url-points-at-a-page-this-build-does-not-hold',
+      // EVENT_PAGES holds only the Dec 19 12:00 page, now past; render as of Dec 18 so the row publishes.
+      today: '2026-12-18',
       text: (t) => {
         const rowsByUid = new Map((snapshot.events ?? []).map((r) => [String(r.uid ?? ''), r]));
         return String(t).replace(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g, (block) => {
@@ -1008,7 +1022,7 @@ if (IS_MAIN && selftest) {
       },
       rule: 'feed-url-shape',
     },
-    { name: 'the-url-dropped-from-a-row-with-a-page', text: (t) => t.replace(/^URL:[^\r]*(?:\r\n [^\r]*)*/gm, ''), rule: 'feed-url-shape' },
+    { name: 'the-url-dropped-from-a-row-with-a-page', today: '2026-12-18', text: (t) => t.replace(/^URL:[^\r]*(?:\r\n [^\r]*)*/gm, ''), rule: 'feed-url-shape' },
     { name: 'the-feed-url-is-the-club-s-own-page', clean: true, rule: 'feed-url-shape' },
     // D399: the framing, not the fact. **MS76 G8** (S185, D580) moved the generated range to the file level, so
     // this planting now writes the meta-commentary into an event body rather than editing a sentence that is no
@@ -1045,9 +1059,10 @@ if (IS_MAIN && selftest) {
   let missed = 0;
   for (const p of plantings) {
     const data = p.data ? p.data(clone()) : clone();
+    if (p.text && !p.today) ensureFutureRow(data); // text plantings need a published VEVENT (zero state, see above)
     let text;
     try {
-      const base = renderCalendar(data, renderOpts());
+      const base = renderCalendar(data, p.today ? { ...renderOpts(), today: p.today } : renderOpts());
       text = p.text ? p.text(base) : base;
     } catch (err) {
       // A renderer that refuses to emit the defect is a catch too, as long as the refusal names it.

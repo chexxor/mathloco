@@ -67,7 +67,8 @@
 // 58 characters in the 512px box, 42 at a 320 viewport). The gate does not re-measure pixels — that is the
 // browser set's job — it refuses a cap that cannot land in the band.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { servedRoutes, pageFile } from '../design/emitted-routes.mjs';
 
@@ -353,10 +354,18 @@ if (selftest) {
     console.error(`check:row-geometry:selftest: no artifact at ${DIST} - the two shipped-bytes cases need a real row to move (D265). Run npm run build first.`);
     process.exit(2);
   }
-  const artifactRows = servedRoutes(DIST).flatMap((route) => {
+  let artifactRows = servedRoutes(DIST).flatMap((route) => {
     const f = pageFile(route, DIST);
     return f ? [...readFileSync(f, 'utf8').matchAll(ROW)].map((m) => m[0]) : [];
   });
+  if (artifactRows.length < 1) {
+    // Zero state (from 2026-12-20): the live window paints no rows. Read the shipped-bytes cases off a frozen
+    // dated render (2026-12-18) - the same row bytes the build ships when a date is inside the window (D265).
+    const FROZEN_OUT = resolve('.design/rendered-row-geometry-selftest');
+    const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+    if (frozenRender.status !== 0) { console.error(`check:row-geometry:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); process.exit(1); }
+    artifactRows = [...readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8').matchAll(ROW)].map((m) => m[0]);
+  }
   // One row is enough: the shipped-bytes cases move that row's own label below its own date column, and
   // a window with a single upcoming date legitimately paints one (the count guard demanded two while the
   // message asked for one @measured 2026-12-10). What the plantings need is a REAL row to move, not two.

@@ -180,6 +180,7 @@ function verdict({ authored, derived, checkedIn }) {
     if (!String(c.ruling ?? '').trim()) findings.push(`label-claim-unruled - the labelFloor claim for ${c.family} on ${c.routes.join(', ')} (row ${c.intent}) names no ruling, so a fact printed on a card is owned by an unrecorded guess (name the D### that ruled it)`);
     if (!derived.rows.some((r) => r.id === c.intent)) findings.push(`label-claim-unknown-intent - the labelFloor claim for ${c.family} on ${c.routes.join(', ')} points at row ${c.intent}, which design/copy-index/intents.json does not declare, so the floor is claimed by a row that does not exist`);
     const lines = floor.lines.filter((l) => c.family === l.family && (c.routes ?? []).includes(l.route));
+    if (!lines.length && c.state) continue; // state-conditioned claim (S182/D578 pattern): the surface paints no WHEN/WHERE line in this state, so a stale finding would be a calendar change, not a record defect; when lines return, the claim is held again
     if (!lines.length) findings.push(`label-declaration-stale - the labelFloor claim for ${c.family} on ${c.routes.join(', ')} (row ${c.intent}) covers ${lines.length} lines: those routes paint no ${c.family} line, so the declaration is a needle for a fact that is not there (the round-7 trap, D282)`);
     else if (!lines.some((l) => lineClaimedBy(c, l))) findings.push(`label-declaration-stale - the labelFloor claim for ${c.family} on ${c.routes.join(', ')} (row ${c.intent}) matches none of the ${lines.length} ${c.family} lines those routes paint (${lines.map((l) => JSON.stringify(l.text)).join('; ')}): the needles are wrong or the copy moved, and a claim that matches nothing is a green light that was never a detector (D282)`);
   }
@@ -403,14 +404,19 @@ function runSelftest(base) {
   {
     const d = clone(base.derived);
     const line = d.labelFloor.lines.find((l) => l.family === 'venue');
-    line.venueKey = null;
-    line.text = 'Somewhere the delegate typed in';
-    plant('a venue line whose surface declares no data-venue-key (label-unclaimed)', base.authored, d, base.checkedIn, ['label-unclaimed']);
+    if (!line) {
+      cases.push({ name: 'no venue line in the current state (zero state paints no rows), so the D509 planting has nothing to plant on', caught: true, want: 'inert', fired: [] });
+    } else {
+      line.venueKey = null;
+      line.text = 'Somewhere the delegate typed in';
+      plant('a venue line whose surface declares no data-venue-key (label-unclaimed)', base.authored, d, base.checkedIn, ['label-unclaimed']);
+    }
   }
   // 16 - a claim whose needles match nothing: a green light that is not a detector (D282).
   {
     const d = clone(base.derived);
-    d.labelFloor.claims[0].needles = ['a needle for a fact nobody printed'];
+    const claim = d.labelFloor.claims.find((c) => !c.state) ?? d.labelFloor.claims[0]; // the /,/dates claims are state-conditioned in the zero state; plant the unconditional /past claim
+    claim.needles = ['a needle for a fact nobody printed'];
     plant('a label claim whose needles match none of the lines its routes paint (label-declaration-stale)', base.authored, d, base.checkedIn, ['label-declaration-stale']);
   }
   // 17 - a claim pointing at a row the index does not declare.
@@ -440,6 +446,16 @@ function runSelftest(base) {
     const d = clone(base.derived);
     d.labelFloor.exemptions = a.labelFloor.exemptions;
     plant('a label exemption whose needle matches no label line (label-exemption-stale)', a, d, base.checkedIn, ['label-exemption-stale']);
+  }
+
+  // 20b - a state-conditioned claim covering no lines in the current state is not stale (S182/D578): the
+  // zero state paints no card, so the /, /dates claims hold again when a date returns.
+  {
+    const d = clone(base.derived);
+    d.labelFloor.lines = d.labelFloor.lines.filter((l) => l.route === '/past');
+    d.labelFloor.claims = d.labelFloor.claims.map((c) => (['/', '/dates'].some((r) => (c.routes ?? []).includes(r)) && (c.routes ?? []).length === 2 ? { ...c, state: 'the window holds a date' } : c));
+    const got = verdict({ authored: base.authored, derived: d, checkedIn: base.checkedIn });
+    cases.push({ name: 'a state-conditioned label claim covering no lines in the zero state (not stale)', caught: !got.some((f) => f.startsWith('label-declaration-stale')), want: 'none', fired: got.filter((f) => f.startsWith('label-declaration-stale')) });
   }
 
   // 21-23 - R7, one surface per idea (S164, D559): the cadence is the shipped case, and the operator's letter of

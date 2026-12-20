@@ -32,6 +32,7 @@ import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { scheduleWindow, todayInZone } from '../src/lib/event-window.mjs';
 import { pageFile, servedRoutes, fixtureArtifact } from '../design/emitted-routes.mjs';
+import { spawnSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
 const SELFTEST = args.includes('--selftest');
@@ -110,17 +111,27 @@ if (!SELFTEST) {
 
 /* ------------------------------ the selftest (D282) ------------------------------ */
 
+// /dates plantings need >=2 rows; the live window is empty in zero state (from 2026-12-20). Plant against
+// a frozen dated render (2026-12-04: rows Dec 5, 9, 19) judged against that clock's window (D265).
+const FROZEN_OUT = resolve('.design/rendered-date-order-selftest');
+const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-04', '--at', '2026-12-04T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+if (frozenRender.status !== 0) { console.error(`check:date-order:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); process.exit(1); }
+const FROZEN_DATES = readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8');
+if (!FROZEN_DATES.includes('data-surface="row"')) { console.error('check:date-order:selftest: frozen render paints no /dates rows - re-derive the frozen clock (D265).'); process.exit(1); }
+const frozenWindowOrder = () => scheduleWindow(JSON.parse(readFileSync(DATA, 'utf8')).events ?? [], '2026-12-04').shown.map((r) => String(r.start ?? '').slice(0, 10));
+
 function plant(name, mutator, route) {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
   fixtureArtifact(DIST, dir);
+  if (route === '/dates') writeFileSync(join(dir, 'dates', 'index.html'), FROZEN_DATES);
   const file = pageFile(route, dir);
   if (!file) throw new Error(`no ${route} page in the fixture artifact (D265)`);
   const html = readFileSync(file, 'utf8');
   const next = mutator ? mutator(html) : html;
   if (mutator && next === html) throw new Error(`planting ${name} changed nothing - the markup it edits is not in the built page (D265: a silent planting)`);
   writeFileSync(file, next);
-  return verdict(readFileSync(file, 'utf8'), route, windowOrder()).map((f) => f.rule);
+  return verdict(readFileSync(file, 'utf8'), route, route === '/dates' ? frozenWindowOrder() : windowOrder()).map((f) => f.rule);
 }
 
 /** Move one row to a different position in the list without changing the set of dates.

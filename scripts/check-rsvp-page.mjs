@@ -375,7 +375,10 @@ const pageFindings = (html, { meetupEvents, discordEvents, eventRows, urls, fetc
   // is empty some weeks (record 0010's designed state), and `/past` prints nothing today because every date
   // the harvest holds that has finished was announced cancelled (D374, @measured 2026-11-16). What is not
   // legitimate on `/past` is a cluster, and rule 10 is what says so.
-  if (!surfaces.length && !clusters.length && dates) {
+  // Zero state (round 21 §2, live from 2026-12-20): /dates paints the no-next-meeting notice instead of
+  // rows - that notice IS the schedule-empty answer, so an empty page carrying it is not lost handles.
+  const zeroState = html.includes('data-surface="no-next-meeting"');
+  if (!surfaces.length && !clusters.length && dates && !zeroState) {
     fails.push(`${pageName} prints no date and no cluster: either the schedule is empty or its rows lost their data-surface/data-date handles`);
   }
   // A page that must not print a date: the homepage since D306 — until D340, which put ONE computed date

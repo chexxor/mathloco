@@ -125,7 +125,9 @@ export function verdict(html, ctx) {
   const reach = addDays(ctx.today, 28);
   const backed = new Set(rows.filter((d) => d <= reach).map(longOf).filter(Boolean));
   const missing = named.filter((d) => !backed.has(d));
-  const zeroHeadline = /^Nothing is scheduled\./.test(heading);
+  // Round 21 §2 (letter 2026-12-17) re-spoke the zero headline as "No date is set yet."; the old
+  // "Nothing is scheduled." form stays recognised so a frozen pre-§2 fixture still reads as zero state.
+  const zeroHeadline = /^(Nothing is scheduled\.|No date is set yet\.)/.test(heading);
   if (!missing.length) {
     if (pause) {
       fails.push('cadence-pause-stale: /dates paints the stated pause while every weekday the claim names is backed by the rows within 28 days - the pause is conditional by construction (Schedule.astro composes it only for missing weekdays); a pause that outlives its state is a stale sentence');
@@ -156,7 +158,7 @@ if (!selftest) {
   const named = [...new Set((p.claim.toLowerCase().match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/g) ?? []))];
   const clip = (s) => (s.length > 90 ? `${s.slice(0, 90)}…` : s);
   console.log(`clock ${today}  claim: ${p.claim ? `"${clip(p.claim)}"` : '(none painted)'}`);
-  console.log(`   named weekdays: ${named.join(', ') || '-'}   rows within 28d: ${p.rows.filter((d) => d <= addDays(today, 28)).join(' ') || 'none'}   pause: ${p.pause ? 'painted' : 'none'}   horizon: ${horizonPainted(html, horizon) ? 'painted' : 'none'}   heading: ${/Nothing is scheduled/.test(p.heading) ? 'zero state' : 'dated'}`);
+  console.log(`   named weekdays: ${named.join(', ') || '-'}   rows within 28d: ${p.rows.filter((d) => d <= addDays(today, 28)).join(' ') || 'none'}   pause: ${p.pause ? 'painted' : 'none'}   horizon: ${horizonPainted(html, horizon) ? 'painted' : 'none'}   heading: ${/^(Nothing is scheduled|No date is set yet)/.test(p.heading) ? 'zero state' : 'dated'}`);
   for (const x of fails) console.log(`FAIL  ${x}`);
   console.log(`check:cadence-claim: ${fails.length} finding(s) - ${fails.length ? 'FAIL' : 'the claim\u2019s weekdays are backed by the rows, or the page states the pause or the horizon'}`);
   process.exit(fails.length ? 1 : 0);
@@ -183,14 +185,26 @@ if (selftest) {
   const content = JSON.parse(readFileSync(ROOT_CONTENT, 'utf8'));
   const horizon = String(content?.datesAhead?.value ?? '');
   const claimSlot = String(content?.rhythmClaim?.value ?? '');
-  if (!horizonPainted(base, horizon)) {
-    console.error(`check:cadence-claim:selftest: the shipped lede does not carry the datesAhead horizon ${JSON.stringify(horizon)} - the fixture is gone; re-derive the plantings from the markup (D265).`);
+  // The shipped artifact is zero-state from 2026-12-20 (last held date 2026-12-19): its lede carries no
+  // horizon. Plant against a frozen dated render (the day before the Dec 19 meeting) instead - the
+  // horizon/claim plantings need the dated lede, exactly as check:card-parity's selftest does (D265).
+  const frozen = spawnSync('node', ['scripts/render-snapshot.mjs', '--routes', '/dates', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', `${OUT}-frozen`, '--quiet'], { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
+  if (frozen.status !== 0) { console.error(`check:cadence-claim:selftest: frozen render failed: ${frozen.stderr || frozen.stdout}`); process.exit(1); }
+  const datedBase = readFileSync(join(`${OUT}-frozen`, 'dates.html'), 'utf8');
+  if (!horizonPainted(datedBase, horizon)) {
+    console.error(`check:cadence-claim:selftest: the frozen dated lede does not carry the datesAhead horizon ${JSON.stringify(horizon)} - the fixture is gone; re-derive the plantings from the markup (D265).`);
     process.exit(1);
   }
-  if (!claimSlot || !base.includes(claimSlot)) {
-    console.error('check:cadence-claim:selftest: the shipped lede does not carry the rhythmClaim slot - the fixture is gone; re-derive the plantings from the markup (D265).');
+  if (!claimSlot || !datedBase.includes(claimSlot)) {
+    console.error('check:cadence-claim:selftest: the frozen dated lede does not carry the rhythmClaim slot - the fixture is gone; re-derive the plantings from the markup (D265).');
     process.exit(1);
   }
+  // The clean control below runs on `base` (dated); the shipped zero-state page is checked separately
+  // against the live clock so the zero headline is proved, not assumed.
+  const shipped = readFileSync(join(`${OUT}-selftest`, 'dates.html'), 'utf8');
+  const shippedFails = verdict(shipped, { today, horizon });
+  if (shippedFails.length) { console.error(`check:cadence-claim:selftest: the shipped page carries ${shippedFails.length} finding(s): ${shippedFails[0]}`); process.exit(1); }
+  console.log('ok    shipped zero-state control: the "No date is set yet." headline backs the claim');
   // The plantings mutate the lede through the TWO slots' values, not through p.claim: with the pause
   // mechanism gone, painted()'s claim extraction (lede minus pause spans) is the whole lede - claim AND
   // horizon - and a replace() typed on it swallows both strings at once. The slots are the one home of the
@@ -205,11 +219,11 @@ if (selftest) {
     { name: 'the zero headline carrying the state where the horizon would be', mutate: (h) => h.replace(/(<h1[^>]*>)[^<]*(<\/h1>)/, '$1Nothing is scheduled. The club meets every other Saturday; the next date is posted here, and on Meetup.$2'), expect: null },
   ];
   let bad = 0;
-  const clean = verdict(base, { today, horizon });
-  if (clean.length) { bad++; console.log(`FAIL  clean control: the shipped page carries ${clean.length} finding(s): ${clean[0]}`); }
-  else console.log('ok    clean control - the shipped page: the claim\u2019s weekdays are backed, or the horizon states the reach');
+  const clean = verdict(datedBase, { today: '2026-12-18', horizon });
+  if (clean.length) { bad++; console.log(`FAIL  clean control: the frozen dated page carries ${clean.length} finding(s): ${clean[0]}`); }
+  else console.log('ok    clean control - the frozen dated page: the claim\u2019s weekdays are backed, or the horizon states the reach');
   for (const c of cases) {
-    const fails = verdict(c.mutate(base), { today, horizon });
+    const fails = verdict(c.mutate(datedBase), { today: '2026-12-18', horizon });
     if (c.expect === null) {
       if (fails.length) { bad++; console.log(`FAIL  control "${c.name}" produced ${fails.length} finding(s) - the rule fires on data that is fine`); }
       else console.log(`ok    control "${c.name}" -> clean`);

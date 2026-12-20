@@ -299,6 +299,9 @@ if (frozenRender.status !== 0) {
   process.exit(1);
 }
 const HOME_HTML = readFileSync(join(FROZEN_OUT, 'index.html'), 'utf8');
+// The /dates stamp cases plant on the same frozen dated render: the zero-state shipped /dates carries no
+// freshness note, and the stamp rules (R8) only run on a page whose note carries the build handle.
+const FROZEN_DATES_HTML = readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8');
 // Read out of the shipped card, not typed from the component: MS77 (S193, D588) makes the hero name the first
 // meeting whose hour has not ended, so the venue - and therefore this line - changes with the calendar. A typed
 // address stops matching the day after the meeting it names ends, and the plantings that edit it become silent
@@ -323,6 +326,7 @@ function plant(name, mutator, target = 'index.html', frozenBase = true) {
   const file = join(dir, target);
   if (!existsSync(file)) throw Error(`${target} is not in the built artifact - the walker cannot plant on a page the build did not emit`);
   if (target === 'index.html' && frozenBase) writeFileSync(file, HOME_HTML);
+  if (target === 'dates/index.html' && frozenBase) writeFileSync(file, FROZEN_DATES_HTML);
   const html = readFileSync(file, 'utf8');
   const next = mutator ? mutator(html) : html;
   if (mutator && next === html) throw new Error(`planting ${name} changed nothing - the markup it edits is not in the built page`);

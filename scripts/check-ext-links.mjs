@@ -42,7 +42,8 @@
 //
 // The wording itself lives in `src/lib/rsvp.mjs` (`NEW_TAB_QUALIFIER`); this gate only checks the artifact.
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { PLATFORMS, NEW_TAB_QUALIFIER, newTabQualifier } from '../src/lib/rsvp.mjs';
 import { servedRoutes, pageFile, emittedRoutes, fixtureArtifact } from '../design/emitted-routes.mjs';
@@ -258,11 +259,19 @@ if (selftest) {
   // Plant the round-6 defect on a route the emitted-page walk cannot see: `/dates`, which the build does not
   // emit. If the denominator were the dist walk, this planting would print ok (D265: a silent planting).
   const SCRATCH = resolve('.design/tmp-ext-links-selftest');
+  // Zero state (from 2026-12-20): the shipped /dates paints no rows, hence no map exit. Plant against a frozen
+  // dated render (2026-12-18, one row) so the geo: retirement has a map exit to retire (D265).
+  const FROZEN_OUT = resolve('.design/rendered-ext-links-selftest');
+  const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+  if (frozenRender.status !== 0) { console.error(`check:ext-links:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); process.exit(1); }
+  const FROZEN_DATES = readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8');
+  if (!FROZEN_DATES.includes('data-cta="venue-map"')) { console.error('check:ext-links:selftest: frozen render paints no map anchor - re-derive the frozen clock (D265).'); process.exit(1); }
   const planted = (() => {
     rmSync(SCRATCH, { recursive: true, force: true });
     fixtureArtifact(DIST, SCRATCH);
     const file = pageFile('/dates', SCRATCH);
     if (!file) return { error: 'the fixture has no /dates page to plant into (D265)' };
+    writeFileSync(file, FROZEN_DATES);
     const html = readFileSync(file, 'utf8');
     const next = html.replace('<a href="https://maps.google.com/?q=44.9498412,-93.3824443"', '<a href="geo:44.9498412,-93.3824443?q=44.9498412,-93.3824443"');
     if (next === html) return { error: 'planting found no map exit on /dates to retire - the markup it edits is not in the built page (D265)' };

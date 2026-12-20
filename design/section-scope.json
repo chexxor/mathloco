@@ -34,18 +34,6 @@
           "note": "R4: a name is a label, not an explanation, so it stays in the answer block."
         },
         {
-          "needle": "on meetup",
-          "about": "the club and its next meeting",
-          "source": "HeroSection.astro proof cluster (MS86, D678/D679): the proof line reads data/meetup-proof.json through src/lib/meetup-proof.mjs",
-          "note": "State-bound by design (D679): the cluster paints only in the hero's with-date state, beside the meeting card - the reader returns null unless both painted figures and the date are present, so a tombstoned snapshot paints no line and this row goes stale with it (the D540 rule: the record follows the state). The figures are the club's standing proof - the rating and the founding year - fetched and dated by scripts/meetup-proof-harvest.mjs; the member count is fetched and dated in the same snapshot and D265 (check:rsvp-page rule 8) keeps it off the page. The founding year is a standing-proof figure, not the club-history narrative that pastLine carries in the closing block. scripts/check-proof-line.mjs holds the line to the snapshot."
-        },
-        {
-          "needle": "socializing around logic, games, and solving problems",
-          "about": "the club and its next meeting",
-          "source": "HeroSection.astro proof cluster (MS86, D679; amended by the operator's letter of 2026-12-17, D683): the audience sentence, the operator's own wording - the club socializes around logic, games, and solving problems, and anyone is welcome to join",
-          "note": "State-bound by design (D679), as the proof line above. The sentence answers \"who is this for\" - the hero's job - and carries the operator's own wording of 2026-12-17 (D683); the first draft drew near-verbatim words from the club's Meetup description."
-        },
-        {
           "needle": "table tent naming the group",
           "about": "the club and its next meeting",
           "source": "HeroSection.astro venue-logistics block (MS86, D680): how to find the table inside the venue, the operator's answer of 2026-12-17",
@@ -62,24 +50,6 @@
           "about": "the club and its next meeting",
           "source": "HeroSection.astro, lede - round 21 §1 (letter 2026-12-17) REPLACE",
           "note": "The operator’s final string adds the bakery to the list (\"at a bakery, a coffee shop, or a brewery in the Twin Cities\"); it replaces the lede row retired in the same commit, whose needle died with the old wording (the needle follows the copy in the commit that changes it, D413). Static copy - the needle carries no figure the harvest moves."
-        },
-        {
-          "needle": "people bring textbooks, problem sets, and half-finished projects",
-          "about": "the club and its next meeting",
-          "source": "HeroSection.astro, who-it-is-for line - round 21 §1 (letter 2026-12-17) ADD",
-          "note": "The deck’s ADD line; /join’s \"What we do\" carries the same sentence in a semicolon form and check:content’s near-duplicate rule holds the pair. Static copy."
-        },
-        {
-          "needle": "questions before you come? ask in the club's chat",
-          "about": "the club and its next meeting",
-          "source": "HeroSection.astro, before-you-come line - round 21 §1 (letter 2026-12-17) ADD",
-          "note": "Replaces the \"before you turn up\" sentence the retired row named: the question now routes to the club’s Discord server, the same destination the chat slot feeds. The row follows the state (D540) - it goes stale the day the sentence leaves the hero. Static copy."
-        },
-        {
-          "needle": "what the club is working on",
-          "about": "the club and its next meeting",
-          "source": "HeroSection.astro, working-on line - round 21 §1 (letter 2026-12-17) ADD",
-          "note": "States the chat’s bucket counts on / so the topic-list idea (intent I47) gains its alsoOn row on the home surface in the same commit. The needle is the sentence’s lead, not its figures: the counts ride src/lib/thread-groups.mjs’s record and move with the harvest (D540)."
         }
       ],
       "movedOut": [
@@ -175,16 +145,10 @@
       },
       "rows": [
         {
-          "needle": "how the club keeps its dates",
+          "needle": "next meeting — to be announced",
           "about": "the club and its next meeting",
-          "source": "src/components/CalendarAnswer.astro LABEL",
-          "note": "MS69 (S156, D550): the state's status word is now the name of the thing the block answers - how the club keeps its dates - rather than a statement that nothing is scheduled. It is a row because check:section-scope's paragraph floor counts it (six words) and R1 requires every painted paragraph to be registered."
-        },
-        {
-          "needle": "the club announces every date in its meetup group and posts it in its facebook group",
-          "about": "the club and its next meeting",
-          "source": "src/content.json schedule.empty.platformLine, read by value() in CalendarAnswer.astro",
-          "note": "MS50 (S130, D514): the sentence that explains the two controls painted under the ring. MS69 deleted `status`, `title` and `body` from that slot - an empty calendar is a state, not a fact a reader can use - and the ring's body line is one paragraph in every state: the window explanation first when the window is the reason, then the platform line. The title line is still NOT a row: it is a heading, and its words change with the state."
+          "source": "HeroSection.astro homeLine slot (round 21 §2, letter 2026-12-17)",
+          "note": "Zero state: the hero paints one line and the See the dates path, not the CalendarAnswer ring. Record follows the state (D540); the dated-state rows return with the card."
         }
       ]
     },
@@ -330,12 +294,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
           "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
-        },
-        {
-          "needle": "dates on this page were copied from the club's schedule on",
-          "about": "the club in its own words",
-          "source": "Footer.astro, freshness note - round 21 §1 (letter 2026-12-17) REPLACE",
-          "note": "Replaces the \"this page was rebuilt on\" row retired in the same commit. The clause paints only on surfaces that paint dates (Footer.astro rides datesPainted), so the row is registered on /, /dates and /past only; the build date rides the clause and the needle is its lead. check:freshness holds the literal in one home."
         }
       ]
     },
@@ -448,34 +406,16 @@
           "note": "Round-11 critique §4 W8 (2026-12-10): this paragraph carries the ratified claim plus, when the rows do not back a weekday the claim names, the conditional pause sentence (intent I67, composed by rhythm.mjs's pauseSentence, read by scripts/check-cadence-claim.mjs through the data-surface=\"cadence-pause\" handle). The needle is the claim's own words and stays true whether or not the pause paints, so the row cannot go stale with the calendar (the D540 class)."
         },
         {
-          "needle": "central",
+          "needle": "the next dates are posted here, on meetup, and in the chat",
           "about": "the club's dates",
-          "source": "Schedule.astro rows: timeSpan() from the snapshot row, plus zoneWord() in src/lib/event-item.mjs",
-          "note": "Round-10 follow-up (2026-12-10): the row facts moved from typed needles to the hero meeting card region's calendar-proof pattern. This region used to register each row's hour, venue name and address as typed needles; when the window moved on 2026-12-10 and the Dec 9 row left it, those needles went stale and check:section-scope went red for a calendar change nobody made - the defect D540 named (a name needle rots with the harvest). The needle is the one typed word in every hour sentence, the zone word; the venue facts are anchored by the handles the row paints (data-venue-name, data-venue-address), exactly as the hero meeting card region does. The same anatomy as the hero's row: the hour is the needle, the zone rides it, and the date is spoken once inside the <time>."
+          "source": "Schedule.astro zeroLede slot (round 21 §2)",
+          "note": "Zero state lede, second sentence."
         },
         {
-          "handle": "data-venue-name",
+          "needle": "in the meantime the chat is open",
           "about": "the club's dates",
-          "source": "venueName() in src/lib/event-item.mjs, over the venue field of data/events.json",
-          "note": "Anchored by the HANDLE, not a typed venue name: which place a row names is a function of the render clock, and a name typed here goes stale the day the row leaves the window (D540). The venue NAME is a label and the address under it the line you navigate to (MS49 ask 7, S128/D511); EventRow.astro paints both lines in the Where lane."
-        },
-        {
-          "handle": "data-venue-address",
-          "about": "the club's dates",
-          "source": "venueAddress() in src/lib/event-item.mjs (trailing state stripped from the card, never from the feed, D189)",
-          "note": "Anchored by the HANDLE for the same reason as the venue name (D540): the address is a function of the render clock, and the row that carries it changes with the window."
-        },
-        {
-          "needle": "also announced on",
-          "about": "the club's dates",
-          "source": "EventRow.astro's demoted exit sentence - round-11 critique §5 D4 (2026-12-10, operator-routed): the row's first exit is the date's own page (MS76, S179, D575) and is THE rsvp; the platform links ride a plain sentence under it; intent I68",
-          "note": "State-bound like the hero's row: the sentence paints only while the resolver returned a calendar exit for the row and every demoted label is the platform's own name (the resolver's 'several' state labels an exit with the event's title, and a sentence naming a title as a platform would be a claim the resolver did not make). The data this paints over is the same: every event the club has posted carries its own page @measured 2026-12-10. Same rule if the state changes: the record follows the fact in the commit that changes it (D540)."
-        },
-        {
-          "needle": "a date can change or be cancelled",
-          "about": "the club's dates",
-          "source": "Schedule.astro, closing sentence - round 21 §1 (letter 2026-12-17) REPLACE",
-          "note": "The deck’s closing sentence replaces the two retired rows: \"each date links to its own page on the club calendar\" (§1 removes the word \"calendar\"; check-claim-link re-derives to the row link’s own-page door in the same round, D413) and \"join and rsvp on meetup or facebook\" (the notifyLine slot’s last surface; the follow sentence under each row names the platforms instead). Static copy."
+          "source": "Schedule.astro zeroBody slot (round 21 §2)",
+          "note": "Zero state body, painted in the empty-window notice inside this section."
         }
       ],
       "movedOut": [
@@ -517,64 +457,16 @@
       },
       "rows": [
         {
-          "needle": "how the club keeps its dates",
+          "needle": "in the meantime the chat is open",
           "about": "the club's dates",
-          "source": "src/components/CalendarAnswer.astro LABEL",
-          "note": "The same status word the hero paints (D511 parity): one state, one voice, three surfaces."
-        },
-        {
-          "needle": "the club announces every date in its meetup group and posts it in its facebook group",
-          "about": "the club's dates",
-          "source": "src/content.json schedule.empty.platformLine",
-          "note": "The same slot the hero notice reads, on the page of record (D514). MS69 deleted the emptiness sentences that used to sit beside it."
-        },
-        {
-          "needle": "where the club posts its dates",
-          "about": "the club's dates",
-          "source": "src/components/CalendarAnswer.astro platforms block label (MS73, S163, D558)",
-          "note": "The label of the block the operator's letter of 2026-12-03 asked for: introduce the platforms, not the chat topics. The topics block is not painted on `/dates` any more, so the old 'what the club takes up' row is deleted rather than left as an allowance nothing paints (R1 measures coverage, D118)."
-        },
-        {
-          "needle": "meetup is where the club announces its dates and keeps the rsvp list",
-          "about": "the club's dates",
-          "source": "src/content.json schedule.empty.platformIntros.meetup (operator's letter, 2026-12-03)",
-          "note": "A punctuated sentence, not a gloss: the sentence filter in design/copy-reading.mjs has to read it, and design/copy-index.mjs claims it under I33."
-        },
-        {
-          "needle": "facebook is the club's own public facebook group",
-          "about": "the club's dates",
-          "source": "src/content.json schedule.empty.platformIntros.facebook",
-          "note": "Same block, same reader. The ring's `platformLine` is suppressed wherever these two sentences paint, so the page states the platforms' job once (D273)."
-        },
-        {
-          "needle": "who to ask",
-          "about": "the club's dates",
-          "source": "src/components/CalendarAnswer.astro contact block label (MS73, S163, D558)",
-          "note": "The label above the route to a person. Three words, so check:section-scope's paragraph test (3 words or more) still registers it."
-        },
-        {
-          "needle": "alex berg sets the club's dates and reads its chat",
-          "about": "the club's dates",
-          "source": "src/content.json leadership (operator's letter of 2026-12-03: 'Ask them to contact Alex Berg on those platforms')",
-          "note": "Replaces the old 'Want to ask before you come?' line: the same prose-weight chat path, now naming the person. One chat path per state (D264)."
-        },
-        {
-          "needle": "where the club sits",
-          "about": "the club's dates",
-          "source": "src/components/CalendarAnswer.astro venue block label",
-          "note": "MS69."
-        },
-        {
-          "needle": "coffee shops, bakeries and breweries in the twin cities",
-          "about": "the club's dates",
-          "source": "src/content.json venues.value (operator, 2026-11-03)",
-          "note": "The slot design/copy-inventory.mjs found painted nowhere for a year; MS69 gives it a home on the surfaces that have no rows to print. It is deliberately NOT painted on `/`: the hero lede states the same venue type, and check:content's near-duplicate rule fails a same-page repeat."
+          "source": "Schedule.astro zeroBody slot (round 21 §2)",
+          "note": "Zero state body; the CalendarAnswer blocks paint only in the beyond-window state."
         },
         {
           "needle": "this page was built on",
           "about": "the club's dates",
           "source": "src/components/Schedule.astro provenance line",
-          "note": "D306: an empty calendar still carries the build stamp, and check:dated-surfaces owns it."
+          "note": "D306: an empty calendar still carries the build stamp."
         }
       ]
     },
@@ -616,12 +508,6 @@
           "about": "the club in its own words",
           "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
           "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
-        },
-        {
-          "needle": "dates on this page were copied from the club's schedule on",
-          "about": "the club in its own words",
-          "source": "Footer.astro, freshness note - round 21 §1 (letter 2026-12-17) REPLACE",
-          "note": "Replaces the \"this page was rebuilt on\" row retired in the same commit. The clause paints only on surfaces that paint dates (Footer.astro rides datesPainted), so the row is registered on /, /dates and /past only; the build date rides the clause and the needle is its lead. check:freshness holds the literal in one home."
         }
       ]
     },

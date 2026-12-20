@@ -46,7 +46,8 @@
 // Instrument-blind states exit **2**, not 0: no artifact, a ruled route with no readable page, or a walker
 // that reads no bands at all (D117: a gate that audits nothing passes by not looking).
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { servedRoutes, pageFile, renderedRoutes } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
@@ -130,6 +131,9 @@ export function verdict(pages) {
   // not print is a second calendar. It lives in the pure verdict so the selftest's plantings reach it.
   const recordPage = pages.find((p) => p.route === '/dates');
   const record = recordPage ? [...recordPage.html.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]) : [];
+  // Zero state (live from 2026-12-20): the page of record prints no date, so no route paints a band - the
+  // band IS the next date. Zero bands is the designed empty state then, not a missing anchor.
+  const zeroState = record.length === 0;
   for (const p of pages) {
     const els = walkPage(p.html);
     const pageBands = [...els.values()].filter((e) => classHas(e.attrs, 'tonal-band'));
@@ -142,6 +146,7 @@ export function verdict(pages) {
       );
     }
     if (!inRuled) continue;
+    if (zeroState && pageBands.length === 0) continue; // no next date, no band - see above
     if (pageBands.length !== 1) {
       fails.push(
         `${p.route} paints ${pageBands.length} tonal bands (composition brief 2026-12-09 §4: exactly one per route - ` +
@@ -254,10 +259,11 @@ function guardLines(pages, v) {
     ok = false;
     lines.push(`  guard: instrument-blind - no readable page for ruled route(s) ${unread.join(', ')} (run \`npm run build && node scripts/render-snapshot.mjs\`; / and /dates are Worker-rendered, ADR-0012)`);
   } else lines.push(`  guard: all ${ruled.length} ruled routes read (incl. the Worker-rendered half: ${renderedRoutes(DIST).filter((r) => ruled.includes(r)).join(', ')})`);
-  if (v.bands.length < ruled.length) {
+  if (v.bands.length < ruled.length && recordDates(pages).length) {
     ok = false;
     lines.push(`  guard: instrument-blind - the walker read ${v.bands.length} band(s) across the ruled routes (< ${ruled.length}); a parser that matches no tags finds no bands and cannot be trusted green`);
-  } else lines.push(`  guard: ${v.bands.length} tonal band(s) read, one per ruled route`);
+  } else if (v.bands.length === 0) lines.push('  guard: zero state - the page of record prints no date, so no ruled route paints a band (by design)');
+  else lines.push(`  guard: ${v.bands.length} tonal band(s) read, one per ruled route`);
   return { ok, lines };
 }
 
@@ -360,7 +366,16 @@ const ASSERTS = [
 
 function runSelftest() {
   if (!existsSync(DIST)) { console.error(`check:tonal-mass:selftest: no artifact at ${DIST} - the plantings mutate served pages, so build first (npm run verify)`); return 2; }
-  const { pages, missing } = readPages();
+  let { pages, missing } = readPages();
+  if (!recordDates(pages).length) {
+    // Zero state: the live pages paint no bands for the plantings to edit. Plant against a frozen dated
+    // render (2026-12-18) - the band shape the routes paint when a date is inside the window (D265).
+    const FROZEN_OUT = resolve('.design/rendered-tonal-mass-selftest');
+    const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+    if (frozenRender.status !== 0) { console.error(`check:tonal-mass:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); return 1; }
+    pages = servedRoutes(DIST).map((r) => ({ route: r, html: readFileSync(join(FROZEN_OUT, r === '/' ? 'index.html' : `${r.slice(1)}.html`), 'utf8') }));
+    missing = [];
+  }
   if (missing.length) { console.error(`check:tonal-mass:selftest: no readable file for ${missing.join(', ')} - the selftest cannot plant into pages it cannot read`); return 2; }
   const shipped = verdict(pages);
   const g = guardLines(pages, shipped);

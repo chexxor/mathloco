@@ -19,8 +19,8 @@
   },
   {
     "route": "/dates",
-    "needle": "on the calendar",
-    "ruling": "round 21 §1 (letter 2026-12-17): the headline counts the calendar's dates - 'One date on the calendar.', 'Two dates on the calendar.', '{N} dates on the calendar.'; check:zero-state's headline rules (MS76) still hold the count to the rows printed",
-    "note": "Brief §2 seeded 'One date left this year' - §1 replaced the heading with the generated count form, so the needle moves to the family's invariant in the same commit that ships it: the count words ('One'/'Two'/...) ride the harvest, the predicate does not, and check:copy-freeze's own instruction says a GENERATED string's row moves with the data. 'on the calendar' is the one substring every count form carries (the singular 'One date on the calendar.' does NOT carry 'dates on the calendar'), and @measured 2026-12-18 by `grep -c 'on the calendar' .design/rendered/dates.html` it paints exactly once on the route - in the H1. If the window empties, the zero state carries the MS48 sentence until C3 restructures the block around §1's 'No date is set yet.', and this row moves with that state."
+    "needle": "No date is set yet.",
+    "ruling": "round 21 §2 (letter 2026-12-17): the zero-state H1, painted while the window holds no date; the count forms return with a date",
+    "note": "Moved with the zero state (D540): the §1 count headline paints only while the window holds a date; from 2026-12-20 the feed holds no upcoming date, so the freeze holds the §2 H1. The row moves back to a count-form needle when a date returns."
   }
 ]

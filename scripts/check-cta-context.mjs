@@ -205,7 +205,9 @@ if (selftest) {
     },
     {
       name: 'an invite that hides that it enrolls you in a server',
-      html: shell(`<p data-cta-block="discord-server">Join the club on Discord and read what people said this week. ${ext('discord-server', DISCORD, 'Join the chat')}</p>`),
+      // No 'chat' either: 'chat' is a ruled alias for the server (links.mjs, round 21 §2), so a planting
+      // that says it would prove nothing about the noun check.
+      html: shell(`<p data-cta-block="discord-server">Join the club on Discord and read what people said this week. ${ext('discord-server', DISCORD, 'Join on Discord')}</p>`),
       want: ['block-hides-what-it-asks'],
     },
     // MS48 (S126, D509) set the venue-map destination; MS76 (F9, S180, D576) moved its href from `geo:` to

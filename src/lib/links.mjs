@@ -118,6 +118,10 @@ export const CALL_TO_ACTION = {
     names: ['discord', 'server'],
     asks: ['join', 'joining', 'invite', 'adds', 'account'],
     noun: 'server',
+    // Round 21 §2 (letter 2026-12-17): the zero-state body calls this surface "the chat" - the site's
+    // own label for the server (the hero's homeLine, §2's "Join the chat on Discord"). The noun check
+    // accepts either word; "chat" alone still names the destination only via the label's "Discord".
+    nounWords: ['server', 'chat'],
     host: 'discord.com',
     configKey: 'discordInvite',
     says: 'The club keeps its own Discord server, and the invite adds you to it.',

@@ -48,6 +48,7 @@
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
+import { spawnSync } from 'node:child_process';
 import { CLOCK_ZONE, zoneWord } from '../src/lib/event-item.mjs';
 
 const args = process.argv.slice(2);
@@ -189,10 +190,19 @@ if (!SELFTEST) {
 
 /* ------------------------------ the selftest (D282) ------------------------------ */
 
+// /dates plantings need a dated card; the live /dates is zero-state from 2026-12-20. Plant against a
+// frozen dated render (2026-12-04) and read the hour literals off it (D265).
+const FROZEN_OUT = resolve('.design/rendered-time-zone-selftest');
+const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-04', '--at', '2026-12-04T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+if (frozenRender.status !== 0) { console.error(`check:time-zone:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); process.exit(1); }
+const FROZEN_DATES = readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8');
+if (!FROZEN_DATES.includes('data-surface="row"')) { console.error('check:time-zone:selftest: frozen render paints no /dates rows - re-derive the frozen clock (D265).'); process.exit(1); }
+
 function plant(name, mutator, route) {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
   fixtureArtifact(DIST, dir);
+  if (route === '/dates') writeFileSync(join(dir, 'dates', 'index.html'), FROZEN_DATES);
   const file = pageFile(route, dir);
   if (!file) throw new Error(`no ${route} page in the fixture artifact (D265)`);
   const html = readFileSync(file, 'utf8');
@@ -206,7 +216,7 @@ function plant(name, mutator, route) {
  * selftest instead of silently planting nothing (D265). Each was a typed literal here; when the snapshot moved
  * the rows off 2026-12-05 the three `<time>` plantings matched nothing and printed ERROR @measured 2026-12-06
  * by `npm run check:time-zone:selftest`. */
-const DATES_HTML = htmlOf(DIST, '/dates');
+const DATES_HTML = FROZEN_DATES;
 /* The span that paints the HOUR and its zone, not the first span wearing the card's label classes: round 10
  * §1a (critique 2026-12-09, S222/D622) moved the relative word to the FRONT of the <time>, so the card now
  * paints TWO `text-label text-ink-3` spans — the word ("Today, ") and the hour+zone — and a first-match read

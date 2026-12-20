@@ -263,7 +263,8 @@ export function contextVerdict(action) {
   if (!row.asks.some((w) => saysWord(whole, w))) {
     return { ok: false, rule: 'block-names-no-ask', detail: `nothing in the block or the label for "${id}" says what the visitor does there (needs one of: ${row.asks.join(', ')})` };
   }
-  if (row.noun && !saysWord(whole, row.noun)) {
+  const nounWords = row.nounWords ?? (row.noun ? [row.noun] : []);
+  if (nounWords.length && !nounWords.some((w) => saysWord(whole, w))) {
     return { ok: false, rule: 'block-hides-what-it-asks', detail: `"${id}" enrols the visitor in a ${row.noun} and nothing in the block or the label says so` };
   }
   return { ok: true };

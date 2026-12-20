@@ -280,6 +280,8 @@ if (frozenRender.status !== 0) {
   process.exit(1);
 }
 const shipped = readFileSync(join(FROZEN_OUT, 'index.html'), 'utf8');
+const FROZEN_DATES = readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8');
+if (!FROZEN_DATES.includes('data-surface="row"')) { console.error('check:card-parity:selftest: the frozen render paints no /dates rows - re-derive the frozen clock (D265).'); process.exit(1); }
 if (!shipped.includes('data-surface="next-meeting"')) {
   console.error('check:card-parity:selftest: the frozen render paints no hero card - re-derive the frozen clock (D265).');
   process.exit(1);
@@ -337,7 +339,10 @@ function plant(name, mutator, target = 'index.html') {
   fixtureArtifact(DIST, dir);
   const file = join(dir, target);
   if (!existsSync(file)) throw Error(`${target} is not in the built artifact`);
-  if (target === 'index.html') writeFileSync(file, shipped);
+  // Parity compares home against /dates, so both surfaces start from the frozen dated render - planting
+  // one against the live zero-state other measures nothing (zero state, from 2026-12-20).
+  writeFileSync(join(dir, 'index.html'), shipped);
+  writeFileSync(join(dir, 'dates', 'index.html'), FROZEN_DATES);
   const html = readFileSync(file, 'utf8');
   const next = mutator ? mutator(html) : html;
   if (mutator && next === html) throw Error(`planting ${name} changed nothing - the markup it edits is not in the built page`);

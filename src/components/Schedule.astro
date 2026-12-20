@@ -4,6 +4,7 @@ import EventRow from './EventRow.astro';
 import {
   content, value, answers, upcoming, formatDate, provenanceStamp,
 } from '../lib/content.ts';
+import { buildStamp } from '../lib/provenance.mjs';
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
 // can compare it against the same rule rather than a copy of it (D238).
 import { todayIn, snapshot } from '../lib/events.mjs';
@@ -532,7 +533,7 @@ const lede = compact
               days, the calendar date beyond it. `allowDate: !compact` is not a second format; it is D306's
               rule expressed as an argument, because `check:dated-surfaces` refuses any date-shaped string on
               `/` and lists `/schedule` as the one surface that may carry one. */}
-          <p class="mt-2 text-label text-ink-3 tabular-nums lining-nums">This page was built on {provenanceStamp(new Date().toISOString().slice(0, 10), { allowDate: !compact })}{snapshot.source?.fetchedAt ? `, and the club’s calendar was last read on ${provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}.` : '; no calendar source is wired to it yet.'}</p>
+          <p class="mt-2 text-label text-ink-3 tabular-nums lining-nums">This page was built on <span data-generated-on={new Date().toISOString().slice(0, 10)} class="tabular-nums lining-nums">{buildStamp(new Date().toISOString().slice(0, 10))}</span>{snapshot.source?.fetchedAt ? ', and the club’s calendar was last read on ' : '; no calendar source is wired to it yet.'}{snapshot.source?.fetchedAt && (<span data-generated-on={String(snapshot.source.fetchedAt).slice(0, 10)} class="tabular-nums lining-nums">{provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}</span>)}.</p>
         </div>
       )}
 

@@ -4,7 +4,7 @@
  "howToRegenerate": "npm run build && node design/copy-index.mjs   (the generator refuses a stale dist through design/dist-fresh.mjs)",
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
- "measuredAt": "2026-12-18",
+ "measuredAt": "2026-12-20",
  "artifact": "dist/client",
  "distFresh": true,
  "pagePurpose": {
@@ -27,29 +27,20 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 61,
-  "claimed": 61,
+  "bodySentences": 57,
+  "claimed": 57,
   "intents": 77,
   "shipped": 63,
   "drafted": 0,
   "missing": 14,
-  "duplicateIntentIds": 15,
+  "duplicateIntentIds": 13,
   "sentencesOnWrongPage": 0,
-  "labelLines": 12,
+  "labelLines": 5,
   "labelLinesUnclaimed": 0,
   "labelClaims": 3
  },
  "unclaimed": [],
  "doubleClaimed": [
-  {
-   "page": "/",
-   "section": "We work through math together",
-   "text": "Ask in the club's chat.",
-   "intents": [
-    "I39",
-    "I73"
-   ]
-  },
   {
    "page": "/",
    "section": "What we take up",
@@ -78,12 +69,12 @@
    ]
   },
   {
-   "page": "/dates",
-   "section": "One date on the calendar.",
-   "text": "RSVP on Meetup and you will be told if it moves.",
+   "page": "/past",
+   "section": "Past meetings",
+   "text": "It met at Angel Food Bakery, noon – 1:00 pm Central.",
    "intents": [
-    "I14",
-    "I21"
+    "I49",
+    "I50"
    ]
   },
   {
@@ -137,6 +128,7 @@
      "/",
      "/dates"
     ],
+    "state": "the window holds a date (scheduleWindow().shown is non-empty); in the zero state the card and rows paint nothing, so the claim covers no lines until a date returns",
     "intent": "I56",
     "needles": [
      "<weekday>, <month> <n>",
@@ -145,33 +137,8 @@
     ],
     "ruling": "D541; round 21 §1 (letter 2026-12-17)",
     "why": "the hero card and every /dates row are the same EventCard (D515), so the when-line cannot be edited on one surface alone; the fact is stated once and owned by the page whose purpose is picking a date.",
-    "lineCount": 4,
-    "lines": [
-     {
-      "surface": "next-meeting",
-      "kind": "leaf",
-      "text": "Dec 19 Sat",
-      "claimed": true
-     },
-     {
-      "surface": "next-meeting",
-      "kind": "time",
-      "text": "Saturday, Dec 19 at noon – 1:00 pm Central",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "leaf",
-      "text": "Dec 19 Sat",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "time",
-      "text": "Saturday, Dec 19 at noon – 1:00 pm Central",
-      "claimed": true
-     }
-    ]
+    "lineCount": 0,
+    "lines": []
    },
    {
     "family": "venue",
@@ -179,39 +146,15 @@
      "/",
      "/dates"
     ],
+    "state": "the window holds a date (scheduleWindow().shown is non-empty); in the zero state the card and rows paint nothing, so the claim covers no lines until a date returns",
     "intent": "I57",
     "needles": [
      "<venue-key>"
     ],
     "ruling": "D541",
     "why": "I46 is one venue, the next meeting's; the pattern 'every listed date prints where it is held' is a separate idea, and it is the one the row's handles actually paint.",
-    "lineCount": 4,
-    "lines": [
-     {
-      "surface": "next-meeting",
-      "kind": "name",
-      "text": "Angel Food Bakery venue location on a map, opens in a new tab",
-      "claimed": true
-     },
-     {
-      "surface": "next-meeting",
-      "kind": "address",
-      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "name",
-      "text": "Angel Food Bakery venue location on a map, opens in a new tab",
-      "claimed": true
-     },
-     {
-      "surface": "row",
-      "kind": "address",
-      "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-      "claimed": true
-     }
-    ]
+    "lineCount": 0,
+    "lines": []
    },
    {
     "family": "date",
@@ -224,8 +167,14 @@
     ],
     "ruling": "D541",
     "why": "a past row's only printed fact before MS64 was its date; the row that says /past lists every finished date owns that line. Round 21 §1 does not govern /past: the past-row date line keeps the 'Dec 9, 2026' shape, so this claim keeps the needle that matches it (the round-21 re-derivation belonged to I56's /,/dates claim alone).",
-    "lineCount": 4,
+    "lineCount": 5,
     "lines": [
+     {
+      "surface": "past-row",
+      "kind": "time",
+      "text": "Dec 19, 2026",
+      "claimed": true
+     },
      {
       "surface": "past-row",
       "kind": "time",
@@ -255,78 +204,14 @@
   ],
   "lines": [
    {
-    "route": "/",
-    "surface": "next-meeting",
-    "family": "date",
-    "kind": "leaf",
-    "text": "Dec 19 Sat",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/",
-    "surface": "next-meeting",
+    "route": "/past",
+    "surface": "past-row",
     "family": "date",
     "kind": "time",
-    "text": "Saturday, Dec 19 at noon – 1:00 pm Central",
+    "text": "Dec 19, 2026",
     "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery",
+    "venueKey": null,
     "timeIso": "2026-12-19"
-   },
-   {
-    "route": "/",
-    "surface": "next-meeting",
-    "family": "venue",
-    "kind": "name",
-    "text": "Angel Food Bakery venue location on a map, opens in a new tab",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/",
-    "surface": "next-meeting",
-    "family": "venue",
-    "kind": "address",
-    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "leaf",
-    "text": "Dec 19 Sat",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "date",
-    "kind": "time",
-    "text": "Saturday, Dec 19 at noon – 1:00 pm Central",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery",
-    "timeIso": "2026-12-19"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "name",
-    "text": "Angel Food Bakery venue location on a map, opens in a new tab",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
-   },
-   {
-    "route": "/dates",
-    "surface": "row",
-    "family": "venue",
-    "kind": "address",
-    "text": "8100 Minnetonka Boulevard, Saint Louis Park",
-    "date": "2026-12-19",
-    "venueKey": "Angel Food Bakery"
    },
    {
     "route": "/past",
@@ -596,7 +481,7 @@
     },
     {
      "page": "/dates",
-     "section": "One date on the calendar.",
+     "section": "No date is set yet.",
      "text": "Every other Saturday at noon for a social; every other Wednesday at 6 pm for a study session."
     },
     {
@@ -880,22 +765,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/dates",
-     "section": "One date on the calendar.",
-     "text": "A date can change or be cancelled — check this page before you plan around one."
-    },
-    {
-     "page": "/dates",
-     "section": "One date on the calendar.",
-     "text": "RSVP on Meetup and you will be told if it moves."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/dates"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -1050,17 +922,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/dates",
-     "section": "One date on the calendar.",
-     "text": "RSVP on Meetup and you will be told if it moves."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/dates"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -1240,16 +1104,6 @@
    "painted": [],
    "evidence": [
     {
-     "page": "/",
-     "section": "We work through math together",
-     "text": "People bring textbooks, problem sets, and half-finished projects."
-    },
-    {
-     "page": "/",
-     "section": "We work through math together",
-     "text": "Nobody is teaching and nobody is being tested."
-    },
-    {
      "page": "/conduct",
      "section": "The table is shared",
      "text": "Nobody is teaching and nobody is being tested."
@@ -1262,7 +1116,6 @@
    ],
    "fragmentsFound": [],
    "on": [
-    "/",
     "/conduct",
     "/join"
    ],
@@ -1439,6 +1292,12 @@
      "family": "date",
      "surface": "past-row",
      "kind": "time",
+     "text": "Dec 19, 2026"
+    },
+    {
+     "family": "date",
+     "surface": "past-row",
+     "kind": "time",
      "text": "Dec 9, 2026"
     },
     {
@@ -1487,32 +1346,7 @@
     "<month> <n> <weekday>"
    ],
    "soleSurface": false,
-   "labelLines": [
-    {
-     "family": "date",
-     "surface": "next-meeting",
-     "kind": "leaf",
-     "text": "Dec 19 Sat"
-    },
-    {
-     "family": "date",
-     "surface": "next-meeting",
-     "kind": "time",
-     "text": "Saturday, Dec 19 at noon – 1:00 pm Central"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "leaf",
-     "text": "Dec 19 Sat"
-    },
-    {
-     "family": "date",
-     "surface": "row",
-     "kind": "time",
-     "text": "Saturday, Dec 19 at noon – 1:00 pm Central"
-    }
-   ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1531,32 +1365,7 @@
     "<venue-key>"
    ],
    "soleSurface": false,
-   "labelLines": [
-    {
-     "family": "venue",
-     "surface": "next-meeting",
-     "kind": "name",
-     "text": "Angel Food Bakery venue location on a map, opens in a new tab"
-    },
-    {
-     "family": "venue",
-     "surface": "next-meeting",
-     "kind": "address",
-     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "name",
-     "text": "Angel Food Bakery venue location on a map, opens in a new tab"
-    },
-    {
-     "family": "venue",
-     "surface": "row",
-     "kind": "address",
-     "text": "8100 Minnetonka Boulevard, Saint Louis Park"
-    }
-   ],
+   "labelLines": [],
    "draftedFrom": null,
    "painted": [],
    "evidence": [],
@@ -1600,7 +1409,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Dates on this page were copied from the club's schedule on",
-     "onPages": 3
+     "onPages": 1
     }
    ],
    "fragmentsFound": [],
@@ -1627,11 +1436,6 @@
    "draftedFrom": null,
    "painted": [],
    "evidence": [
-    {
-     "page": "/",
-     "section": "We work through math together",
-     "text": "Ask in the club's chat."
-    },
     {
      "page": "/",
      "section": "What we take up",
@@ -1998,16 +1802,10 @@
     {
      "id": "I46",
      "fragment": "8100 minnetonka boulevard, saint louis park",
-     "on": [
-      "/",
-      "/dates"
-     ]
+     "on": []
     }
    ],
-   "on": [
-    "/",
-    "/dates"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2032,7 +1830,6 @@
      "id": "I47",
      "fragment": "13 threads",
      "on": [
-      "/",
       "/chat"
      ]
     },
@@ -2040,7 +1837,6 @@
      "id": "I47",
      "fragment": "14 threads",
      "on": [
-      "/",
       "/chat"
      ]
     },
@@ -2048,13 +1844,11 @@
      "id": "I47",
      "fragment": "4 threads",
      "on": [
-      "/",
       "/chat"
      ]
     }
    ],
    "on": [
-    "/",
     "/chat"
    ],
    "undeclared": []
@@ -2326,6 +2120,11 @@
     {
      "page": "/past",
      "section": "Past meetings",
+     "text": "It met at Angel Food Bakery, noon – 1:00 pm Central."
+    },
+    {
+     "page": "/past",
+     "section": "Past meetings",
      "text": "It met at Kowalski's Market, 6:00 pm – 8:00 pm Central."
     },
     {
@@ -2369,6 +2168,11 @@
    "draftedFrom": null,
    "painted": [],
    "evidence": [
+    {
+     "page": "/past",
+     "section": "Past meetings",
+     "text": "It met at Angel Food Bakery, noon – 1:00 pm Central."
+    },
     {
      "page": "/past",
      "section": "Past meetings",
@@ -2577,20 +2381,42 @@
    "intent": "the calendar's zero state names itself and offers the two things it can: hear about the next date first, and read the dates the club has held",
    "owner": "/",
    "status": "shipped",
-   "ruling": "round-11 critique §1.2 (2026-12-10, operator-routed)",
+   "ruling": "round-11 critique §1.2 (2026-12-10, operator-routed); round 21 §2 (letter 2026-12-17) for the / and /dates zero-state strings",
    "note": "Round-11 critique §1 (2026-12-10) supersedes D550's silence rule for the surfaces the critique names: the hero ring's title is \"No date is set yet.\" and its exits are \"Join the chat to hear first\" (the state's one primary control) + \"See past dates\" (secondary), both internal routes. The same state line paints on /chat and /join in place of the Meeting band (round-11 §1 table: /chat is \"The live channel with nothing scheduled\" - the designed state names the state instead of leaving the page's date anchor silently missing). The sentences are the critique's own words where it names them; the /chat and /join carry the same one sentence, one idea, so they are alsoOn carries with the critique as the ruling. The answering blocks below the ring (cadence, platforms, venue, contact) stay: the critique asks the state to NAME itself, not to stop answering (D550's blocks survive; only its silence rule is superseded, for these surfaces).",
    "needles": [
     "no date is set yet",
     "join the chat to hear first",
-    "see past dates"
+    "see past dates",
+    "next meeting — to be announced",
+    "the next dates are posted here, on meetup, and in the chat",
+    "in the meantime the chat is open"
    ],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "We work through math together",
+     "text": "Next meeting — to be announced."
+    },
+    {
+     "page": "/dates",
+     "section": "No date is set yet.",
+     "text": "The next dates are posted here, on Meetup, and in the chat as soon as they are set."
+    },
+    {
+     "page": "/dates",
+     "section": "No date is set yet.",
+     "text": "In the meantime the chat is open, and the Meetup group will tell you when a date is posted."
+    }
+   ],
    "fragmentsFound": [],
-   "on": [],
+   "on": [
+    "/",
+    "/dates"
+   ],
    "undeclared": []
   },
   {
@@ -2632,16 +2458,10 @@
     {
      "id": "I68",
      "fragment": "the date is also announced on",
-     "on": [
-      "/",
-      "/dates"
-     ]
+     "on": []
     }
    ],
-   "on": [
-    "/",
-    "/dates"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2789,17 +2609,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "We work through math together",
-     "text": "We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2817,17 +2629,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "We work through math together",
-     "text": "Ask in the club's chat."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2898,17 +2702,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/dates",
-     "section": "One date on the calendar.",
-     "text": "Dates are set a few weeks ahead."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/dates"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2927,17 +2723,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "We work through math together",
-     "text": "What the club is working on — 31 threads in the chat: 13 problems, 14 ideas, 4 tools."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {

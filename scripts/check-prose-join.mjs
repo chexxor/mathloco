@@ -47,6 +47,7 @@
  */
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { pageFile, servedRoutes, fixtureArtifact } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
@@ -164,6 +165,14 @@ function plant(name, mutator, route = '/chat') {
   fixtureArtifact(DIST, dir);
   const file = pageFile(route, dir);
   if (!file) throw new Error(`no ${route} page in the fixture artifact (D265)`);
+  // Zero state: the shipped /dates closing block no longer paints the §1 changeNote sentence. Plant that
+  // case against a frozen dated render (2026-12-18), where the sentence still ships (D265).
+  if (route === '/dates' && !readFileSync(file, 'utf8').includes('change or be cancelled')) {
+    const FROZEN_OUT = resolve('.design/rendered-prose-join-selftest');
+    const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+    if (frozenRender.status !== 0) { console.error(`check:prose-join:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); process.exit(1); }
+    writeFileSync(file, readFileSync(join(FROZEN_OUT, 'dates.html'), 'utf8'));
+  }
   const html = readFileSync(file, 'utf8');
   const next = mutator ? mutator(html) : html;
   if (mutator && next === html) throw new Error(`planting ${name} changed nothing - the markup it edits is not in the built page (D265: a silent planting)`);

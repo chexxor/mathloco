@@ -44,6 +44,7 @@
           "/",
           "/dates"
         ],
+        "state": "the window holds a date (scheduleWindow().shown is non-empty); in the zero state the card and rows paint nothing, so the claim covers no lines until a date returns",
         "intent": "I56",
         "needles": [
           "<weekday>, <month> <n>",
@@ -59,6 +60,7 @@
           "/",
           "/dates"
         ],
+        "state": "the window holds a date (scheduleWindow().shown is non-empty); in the zero state the card and rows paint nothing, so the claim covers no lines until a date returns",
         "intent": "I57",
         "needles": [
           "<venue-key>"
@@ -612,6 +614,7 @@
         "people bring textbooks, problem sets, and half-finished projects",
         "nobody is teaching and nobody is being tested"
       ],
+      "_state_note": "the / alsoOn below is with-date-state only (HeroSection paints it beside the meeting card); in the zero state the hero paints the homeLine instead",
       "ruling": "D529; round 21 §1 (letter 2026-12-17)",
       "note": "D529: this idea is stated four times across / and /join (I11, I12, I29). One page owns it; the rewrite round cuts the rest. Round-11 critique §5 D3 (2026-12-10, operator-routed) cut one of those statements: /join's 'Nothing is expected of you. People work on what they brought, and nobody sets an agenda.' is deleted - it was one of the three no-pressure statements at equal spacing - and this row lost its second needle in the same commit. The statement the page keeps is this row's own, in the value slot ('nobody is teaching and nobody is being tested'). D673 (MS75): the conduct policy states the same rule as its own §2 sentence ('Nobody is teaching and nobody is being tested.'), so the second needle claims it on /conduct and D673 adds /conduct to this row's alsoOn. Round 21 §1 keeps the /join body-2 semicolon form and adds the / period form; both are ruled final by the deck, so the row claims both surfaces.",
       "alsoOn": [
@@ -623,7 +626,8 @@
         {
           "page": "/",
           "why": "Round 21 §1's / \"Who it is for\" row carries the period form of the same idea (\"People bring textbooks, problem sets, and half-finished projects. Nobody is teaching and nobody is being tested.\"); the deck rules both forms final",
-          "ruling": "round 21 §1 (letter 2026-12-17)"
+          "ruling": "round 21 §1 (letter 2026-12-17)",
+          "state": "the hero's with-date state (scheduleWindow().shown is non-empty); in the zero state the hero paints the homeLine and this pair is not on /"
         }
       ]
     },
@@ -1076,9 +1080,12 @@
       "needles": [
         "no date is set yet",
         "join the chat to hear first",
-        "see past dates"
+        "see past dates",
+        "next meeting — to be announced",
+        "the next dates are posted here, on meetup, and in the chat",
+        "in the meantime the chat is open"
       ],
-      "ruling": "round-11 critique §1.2 (2026-12-10, operator-routed)",
+      "ruling": "round-11 critique §1.2 (2026-12-10, operator-routed); round 21 §2 (letter 2026-12-17) for the / and /dates zero-state strings",
       "note": "Round-11 critique §1 (2026-12-10) supersedes D550's silence rule for the surfaces the critique names: the hero ring's title is \"No date is set yet.\" and its exits are \"Join the chat to hear first\" (the state's one primary control) + \"See past dates\" (secondary), both internal routes. The same state line paints on /chat and /join in place of the Meeting band (round-11 §1 table: /chat is \"The live channel with nothing scheduled\" - the designed state names the state instead of leaving the page's date anchor silently missing). The sentences are the critique's own words where it names them; the /chat and /join carry the same one sentence, one idea, so they are alsoOn carries with the critique as the ruling. The answering blocks below the ring (cadence, platforms, venue, contact) stay: the critique asks the state to NAME itself, not to stop answering (D550's blocks survive; only its silence rule is superseded, for these surfaces).",
       "alsoOn": [
         {
@@ -1092,6 +1099,12 @@
           "why": "the same Meeting module on the same call; a band that vanishes without a word is the hole the null branch fills",
           "ruling": "round-11 critique §1 (2026-12-10)",
           "state": "the calendar holds no upcoming date"
+        },
+        {
+          "page": "/dates",
+          "why": "round 21 §2 re-speccifies the zero state on /dates: the H1 is 'No date is set yet.', the lede says where the next dates are posted, and the body says what to do meanwhile - the same zero-state idea, in /dates' own §2 words",
+          "ruling": "round 21 §2 (letter 2026-12-17)",
+          "state": "the calendar holds no upcoming date (all.length === 0)"
         }
       ]
     },

@@ -35,6 +35,7 @@
 // on control weight on purpose. The selftest mutates that weight to prove the rule really reads it (D471).
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 
 const args = process.argv.slice(2);
@@ -202,6 +203,9 @@ function plant(name, mutator, target = 'index.html', guard = 'dates-page') {
   fixtureArtifact(DIST, dir);
   const file = join(dir, target);
   if (!existsSync(file)) throw new Error(`${target} is not in the built artifact - the walker cannot plant on a page the build did not emit`);
+  // Zero state (from 2026-12-20): the live hero paints no data-ask region. Index plantings start from the
+  // frozen dated render (2026-12-18) - the hero shape the stack pointer sits in when a date is shown.
+  if (target === 'index.html') writeFileSync(file, FROZEN_HOME_HTML);
   const html = readFileSync(file, 'utf8');
   const next = mutator ? mutator(html) : html;
   if (mutator && next === html) throw new Error(`planting ${name} changed nothing - the markup it edits is not in the built page`);
@@ -228,7 +232,13 @@ if (walked.length !== emitted.length) {
 // what the old literal did when MS52 moved the class list. `data-event-stack` is the handle check:card-size,
 // check:schedule-window and check:section-scope already treat as the contract (D173), so a missing handle
 // throws rather than passing quietly.
-const heroHtml = readFileSync(pageFile('/', DIST), 'utf8');
+// Frozen dated render (2026-12-18): the live hero paints no data-ask region in zero state.
+const FROZEN_OUT = resolve('.design/rendered-cta-duplicates-selftest');
+const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+if (frozenRender.status !== 0) { console.error(`check:cta-duplicates:selftest: frozen render failed: ${frozenRender.stderr || frozenRender.stdout}`); process.exit(1); }
+const FROZEN_HOME_HTML = readFileSync(join(FROZEN_OUT, 'index.html'), 'utf8');
+if (!FROZEN_HOME_HTML.includes('data-ask')) { console.error('check:cta-duplicates:selftest: frozen render paints no data-ask region - re-derive the frozen clock (D265).'); process.exit(1); }
+const heroHtml = FROZEN_HOME_HTML;
 const REAL_STACK = (/<a\b[^>]*data-event-stack[\s\S]*?<\/a>/.exec(heroHtml) ?? [])[0];
 // The overflow pointer paints only when the hero has dates it is NOT printing (stackCount > 0), and a
 // window with one upcoming date legitimately paints none @measured 2026-12-10. The duplicate-control rule

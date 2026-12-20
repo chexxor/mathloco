@@ -135,6 +135,9 @@ const clockStates = (rows, tz) => {
   // same six states in the same order for every input (the selftest's clocks prove it).
   const states = [
     { name: 'real', today: real, why: 'the clock the Worker has' },
+    // Zero state (live from 2026-12-20): when the live window holds no date, `real` paints no rows and the
+    // row plantings have nothing to edit. A clock the day before the last held date still shows that row.
+    ...(openDates.length || last === real ? [] : [{ name: 'dated', today: addDays(last, -1), why: 'the day before the last held date: one row still inside the window' }]),
     ...(openDates.length ? [{ name: 'meeting-day', today: openDates[0], why: 'the day a meeting is happening' }] : []),
     ...(lastOpen ? [{ name: 'last-open', today: lastOpen, why: 'the last date still inside the window' }] : []),
     { name: 'day-after', today: addDays(last, 1), why: 'every date the snapshot holds is behind the clock' },
@@ -504,7 +507,8 @@ if (selftest) {
    * `npm run check:calendar-degradation:selftest`. */
   const datedHandles = (html, surface) => [...html.matchAll(new RegExp(`data-surface="${surface}"[^>]*data-date="(\\d{4}-\\d{2}-\\d{2})"`, 'g'))].map((m) => m[1]);
   const PAST_ROW_DATE = datedHandles(pastPage.html, 'past-row')[0] ?? '';
-  const DATES_ROW_DATE = datedHandles(pages['real']['/dates'].html, 'row').pop() ?? '';
+  const datedPage = pages['dated'] ?? pages['real'];
+  const DATES_ROW_DATE = datedHandles(datedPage['/dates'].html, 'row').pop() ?? '';
   if (!PAST_ROW_DATE || !DATES_ROW_DATE) {
     console.error('check:calendar-degradation:selftest: no dated surface handle is in the fixture artifact - re-derive the planting from the markup rather than trusting a literal in this file (D265).');
     process.exit(1);
@@ -549,12 +553,12 @@ if (selftest) {
     { name: 'the /dates title rewritten as "No date is on the calendar yet." while a date sits past the window', route: '/dates', page: beyond, mutate: (h) => h.replace('The next date is past the window this page shows.', 'No date is on the calendar yet.'), expect: 'notice-claims-no-dates' },
     { name: `a date that has not happened printed on /past (row dated ${PAST_ROW_DATE} re-dated 2027-06-01)`, route: '/past', page: pastPage, mutate: (h) => h.replace(`data-surface="past-row" data-date="${PAST_ROW_DATE}"`, 'data-surface="past-row" data-date="2027-06-01"'), expect: 'past-surface-prints-a-future' },
     { name: `a CANCELLED snapshot date printed on /past (${CANCELLED_DATE} - behind the clock, so the future rule alone cannot catch it)`, route: '/past', page: pastPage, mutate: (h) => h.replace(`data-surface="past-row" data-date="${PAST_ROW_DATE}"`, `data-surface="past-row" data-date="${CANCELLED_DATE}"`), expect: 'date-not-in-window' },
-    { name: `a /dates row dated past the 8-week horizon (row dated ${DATES_ROW_DATE} re-dated 2027-06-01)`, route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2027-06-01"'), expect: 'date-not-in-window' },
+    { name: `a /dates row dated past the 8-week horizon (row dated ${DATES_ROW_DATE} re-dated 2027-06-01)`, route: '/dates', page: datedPage['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2027-06-01"'), expect: 'date-not-in-window' },
     // Re-anchored 2026-12-18 (Ruling 9): the notice's cap class left the markup for the shell's rule, so
     // the deletion keys on the handle, not the class list — the handle is the contract (D265).
     { name: 'the /past empty notice deleted (the state /past held on 2026-11-16)', route: '/past', page: { html: pages['real']['/past'].html.replace(/<li data-surface="past-row"[\s\S]*?<\/li>/g, ''), clock: pastPage.clock, plan: pastWindow(rows.filter((r) => String(r.status ?? '').toUpperCase() === 'CANCELLED'), pastPage.clock) }, mutate: (h) => h.replace(/<div[^>]*data-surface="calendar-answer"[^>]*>[\s\S]*?<\/div>\s*<\/div>/, ''), expect: 'surface-silent' },
     // The D545 pair: the shape of a date that is not a date, on the artifact and in the data.
-    { name: `a /dates row printed with data-date="2026-13-45" (the row dated ${DATES_ROW_DATE})`, route: '/dates', page: pages['real']['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2026-13-45"'), expect: 'painted-date-not-a-real-date' },
+    { name: `a /dates row printed with data-date="2026-13-45" (the row dated ${DATES_ROW_DATE})`, route: '/dates', page: datedPage['/dates'], mutate: (h) => h.replace(`data-date="${DATES_ROW_DATE}"`, 'data-date="2026-13-45"'), expect: 'painted-date-not-a-real-date' },
     // The nav chip's 2026-02-29 planting left with the chip (operator ruling 2026-12-14): it mutated a
     // `data-nav-date` the build no longer paints, so it would have mutated nothing (the D265 class). The
     // rule still has its planting above (the /dates row's month-13 date), and the guard assertions below

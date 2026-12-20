@@ -220,7 +220,7 @@ const CASES = [
   // 2026-12-18 (Ruling 9): the lede's cap class left the markup for the shell's rule; D265 says the
   // anchor is the class the page ships NOW (the string reads 1 on the built /dates @2026-12-18).
   ['the-how-it-works-card-back-on-dates', '/dates', (raw) => {
-    const lede = /<p class="mt-6 text-body text-ink-2 font-body">[\s\S]*?<\/p>/.exec(raw);
+    const lede = /<p class="mt-4 text-lede text-ink-2 font-body">[\s\S]*?<\/p>/.exec(raw); // re-derived 2026-12-20: the zero-state lede (round 21 §2) carries mt-4 text-lede, not the dated lede's mt-6 text-body
     if (!lede) throw new Error('the /dates lede slot is not in the built page (D265)');
     const at = lede.index + lede[0].length;
     const injected = '<h2 class="text-subhead font-semibold text-ink">How it works</h2>' + howItWorksCard;
