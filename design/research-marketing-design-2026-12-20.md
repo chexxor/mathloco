@@ -4,7 +4,7 @@ Compiled 2026-12-20 (Linux native). Every source section names a professional
 or professional educator, a URL, and the date consulted (2026-12-20). No
 unsourced claim: every lesson below was read on the extracted page, and every
 verdict cites a gate, probe, or file read on this branch (`feat/r1-nav-floor`,
-HEAD `ddcebee`). Nothing here changes `PLAN.md`, milestones, skills, gates,
+HEAD `a9f5e24`). Nothing here changes `PLAN.md`, milestones, skills, gates,
 copy, tokens, or markup — proposed changes are listed as decisions for the
 operator in the closing section. This file complements, and does not replace,
 `design/research-2026-12-20.md` (visual-design principles, responsive design,
@@ -161,20 +161,20 @@ contrast, performance, IA — measured there).
 ## C. Measurement — marketing (this site, read 2026-12-20)
 
 Verdicts: **HONOURS** / **VIOLATES** / **UNMEASURED**. Evidence is a gate,
-probe, or file, not memory. `verify` at this tip was 188 ok / 0 failed
-(2026-12-20, prior session, re-asserted in NEXT.md); individual gates named
+probe, or file, not memory. `verify` at this tip was 177 ok / 0 failed
+(2026-12-20 UTC, re-run on `a9f5e24`); individual gates named
 below were read from their source this session.
 
 ### A1 Buttons (Holst/Baymard)
 
 - **Primary stands out uniquely; one primary per page — HONOURS.**
   `npm run check:primary-action` asserts at most one `data-control="primary"`
-  per built page (DESIGN.md "One page, one primary", 6 built pages measured
-  2026-11-18 by that gate); `src/components/CallToAction.astro:ROLE` gives
+  per built page (DESIGN.md "One page, one primary"; the gate's control is
+  the six built pages as they ship); `src/components/CallToAction.astro:ROLE` gives
   primary ink fill / band-text label vs secondary paper fill + keyline.
 - **Descriptive microcopy stating what happens on click — HONOURS.**
   Join labels name platform + action: "Join the Meetup group", "Join the
-  Discord chat", "Join the Facebook group", "See the dates"
+  chat on Discord", "Join the Facebook group", "See the dates"
   (`src/lib/rsvp.mjs:801,821,837,904`); `check:cta-context` and
   `check:cta-duplicates` gate CTA context/duplication; `check:ext-links`
   refuses a platform named twice in a label.
