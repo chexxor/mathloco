@@ -67,7 +67,8 @@
  *   FAIL  zero-surface-silent          the calendar is at zero and the surface that owes the visitor an
  *                                        answer paints no state block: `/` and `/dates` owe their
  *                                        `data-surface="no-next-meeting"` wrapper, `/chat` and `/join` owe
- *                                        the `role="status"` null branch of `Meeting.astro`. Silence is not
+ *                                        `MeetingPointer`'s one-line pointer to `/dates` (round 20, Sin 6).
+ *                                        Silence is not
  *                                        a state (record 0010, DESIGN.md "States").
  *   FAIL  zero-answer-unposted         the calendar is at zero and the surface's answer never names where
  *                                        the next date will be posted — the service audit's P0-3 (2026-
@@ -337,13 +338,15 @@ export function verdict(html, route, ctx) {
   }
 
   // 7. The zero state owes every surface an answer. `/` and `/dates` owe the `no-next-meeting` wrapper;
-  //    `/chat` and `/join` owe `Meeting.astro`'s `role="status"` null branch. Silence is not a state.
+  //    `/chat` and `/join` owe `MeetingPointer`'s one-line pointer to `/dates` (round 20, Sin 6 — the
+  //    dark `Meeting.astro` band left these two routes for a wayfinding line, so a `role="status"` null
+  //    branch is no longer their shape; the pointer is their answer). Silence is not a state.
   if (zero) {
     if ((route === '/' || route === '/dates') && !/data-surface="no-next-meeting"/.test(html)) {
       fails.push(`zero-surface-silent: ${route} at clock ${today} holds a zero calendar and paints no data-surface="no-next-meeting" state - a visitor cannot tell "no date is set" from "this page broke" (record 0010)`);
     }
-    if ((route === '/chat' || route === '/join') && !/role="status"/.test(html)) {
-      fails.push(`zero-surface-silent: ${route} at clock ${today} holds a zero calendar and paints no role="status" null branch - the meeting module's zero state (round-11 §1) is the page's answer`);
+    if ((route === '/chat' || route === '/join') && !/<a\b[^>]*href="\/dates"[^>]*data-lane="measure"[^>]*>Next meeting/.test(html)) {
+      fails.push(`zero-surface-silent: ${route} at clock ${today} holds a zero calendar and paints no MeetingPointer line to /dates - a visitor cannot tell "no date is set" from "this page broke" (record 0010)`);
     }
   }
 

@@ -24,7 +24,8 @@
  * dist gate reads. A missing artifact is a finding, not a skip (D245's lesson).
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pageFile, servedRoutes } from '../design/emitted-routes.mjs';
 
@@ -128,11 +129,21 @@ const run = () => {
 };
 
 const selftestRun = () => {
-  const root = readPage('/');
-  const dates = readPage('/dates');
+  // The shipped artifact is zero-state after the last meeting, so its `/` paints no Event block for the
+  // dated plantings to edit. Render a frozen dated snapshot (the day before the Dec 19 meeting) and plant
+  // the dated cases against it; the zero/past controls stay on the shipped artifact.
+  const frozenOut = resolve('.design/rendered-jsonld-selftest');
+  const render = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', frozenOut, '--quiet'], { capture: true, text: true });
+  if (render.status !== 0) {
+    console.error(`check:jsonld-event:selftest: could not render the frozen dated snapshot (exit ${render.status}): ${render.stderr || render.stdout}`);
+    return 1;
+  }
+  const readFrozen = (name) => readFileSync(join(frozenOut, name), 'utf8');
+  const root = readFrozen('index.html');
+  const dates = readFrozen('dates.html');
   const zero = readPage('/chat');
   const past = readPage('/past');
-  if (root === null || dates === null || zero === null || past === null) {
+  if (zero === null || past === null) {
     console.log('check:jsonld-event:selftest — no artifact; run build + render:snapshot first');
     return 1;
   }

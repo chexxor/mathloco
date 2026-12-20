@@ -51,6 +51,7 @@
 // Cost @measured 2026-11-29 by `node scripts/check-card-parity.mjs` / `--selftest` (Linux native, Node 24.22.1,
 // no browser): gate 0.05s, selftest 0.10s.
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 
@@ -270,10 +271,19 @@ if (!SELFTEST) {
 
 // ---------------- selftest
 const SCRATCH = resolve('.design/tmp-card-parity-selftest');
-// The literals below are read out of the built artifact, not typed from the component: a literal that stops
-// existing makes the selftest say so (D265) rather than silently planting nothing.
-const shippedFile = pageFile('/', DIST);
-const shipped = shippedFile ? readFileSync(shippedFile, 'utf8') : '';
+// The literals below are read out of a frozen dated render, not the shipped artifact: a zero-state build
+// paints no hero card for the literals to read (D265). The frozen clock is the day before the Dec 19 meeting.
+const FROZEN_OUT = resolve('.design/rendered-card-parity-selftest');
+const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+if (frozenRender.status !== 0) {
+  console.error(`check:card-parity:selftest: could not render the frozen dated snapshot (exit ${frozenRender.status}): ${frozenRender.stderr || frozenRender.stdout}`);
+  process.exit(1);
+}
+const shipped = readFileSync(join(FROZEN_OUT, 'index.html'), 'utf8');
+if (!shipped.includes('data-surface="next-meeting"')) {
+  console.error('check:card-parity:selftest: the frozen render paints no hero card - re-derive the frozen clock (D265).');
+  process.exit(1);
+}
 // Both literals are READ out of the artifact rather than typed here. The hero's hour and venue change with the
 // calendar (MS77 makes the hero name the first meeting that has not ended), so a literal hard-coded to one
 // meeting stops matching the day after it ends and the selftest silently plants nothing (D265) - which is
@@ -327,6 +337,7 @@ function plant(name, mutator, target = 'index.html') {
   fixtureArtifact(DIST, dir);
   const file = join(dir, target);
   if (!existsSync(file)) throw Error(`${target} is not in the built artifact`);
+  if (target === 'index.html') writeFileSync(file, shipped);
   const html = readFileSync(file, 'utf8');
   const next = mutator ? mutator(html) : html;
   if (mutator && next === html) throw Error(`planting ${name} changed nothing - the markup it edits is not in the built page`);

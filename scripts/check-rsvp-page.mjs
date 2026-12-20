@@ -185,9 +185,14 @@ const SPELL_RE = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|t
  *  forbids both on a page. A source that names a number is not permission to paint it. */
 const sourcedSlotValues = (() => {
   const parsed = JSON.parse(readFileSync(CONTENT, 'utf8'));
-  return Object.values(parsed)
-    .filter((slot) => typeof slot === 'object' && typeof slot?.value === 'string' && slot.source && slot.asOf)
-    .map((slot) => String(slot.value).toLowerCase());
+  const out = [];
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (typeof node.value === 'string' && node.source && node.asOf) out.push(node.value.toLowerCase());
+    for (const child of Object.values(node)) walk(child);
+  };
+  walk(parsed);
+  return out;
 })();
 const paintedFromSource = (hit) => sourcedSlotValues.some((v) => v.includes(String(hit).toLowerCase()));
 

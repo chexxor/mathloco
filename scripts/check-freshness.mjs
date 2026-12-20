@@ -72,6 +72,7 @@
 // Cost @measured 2026-11-29 by `node scripts/gate-run.mjs build check:freshness check:freshness:selftest`
 // (Linux native, Node 24.22.1, no browser): gate 0.11s, selftest 0.14s.
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { resolve, join, relative } from 'node:path';
 import { servedRoutes, pageFile, fixtureArtifact } from '../design/emitted-routes.mjs';
 import { PHRASES } from './check-provenance.mjs';
@@ -289,7 +290,15 @@ const NOTE_LIT = "Dates on this page were copied from the club's schedule on <sp
 // Read out of the component's own words via DATE_CLAUSE above (one home for the literal), so a wording change
 // in Footer.astro stops the selftest instead of silently planting nothing (D265).
 const DELETED_LEGEND = "The * beside a date means the club's own schedule is where it came from.";
-const HOME_HTML = existsSync(pageFile('/', DIST)) ? readFileSync(pageFile('/', DIST), 'utf8') : '';
+// The hero card (and its venue-address line) exists only on a dated render; a zero-state shipped artifact
+// paints none. Read ADDRESS_LIT off a frozen dated render, and plant the index.html cases against it.
+const FROZEN_OUT = resolve('.design/rendered-freshness-selftest');
+const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+if (frozenRender.status !== 0) {
+  console.error(`check:freshness:selftest: could not render the frozen dated snapshot (exit ${frozenRender.status}): ${frozenRender.stderr || frozenRender.stdout}`);
+  process.exit(1);
+}
+const HOME_HTML = readFileSync(join(FROZEN_OUT, 'index.html'), 'utf8');
 // Read out of the shipped card, not typed from the component: MS77 (S193, D588) makes the hero name the first
 // meeting whose hour has not ended, so the venue - and therefore this line - changes with the calendar. A typed
 // address stops matching the day after the meeting it names ends, and the plantings that edit it become silent
@@ -307,12 +316,13 @@ const STAMP = (date) => `<p class="mt-2 tabular-nums lining-nums"><span class="t
 const injectStamp = (h, date) => h.replace(/<\/main>/, `${STAMP(date)}</main>`);
 if (!ADDRESS_LIT) { console.error('check:freshness:selftest: the hero card paints no venue-address line - the stamp plantings have nothing to edit, so re-read Meeting.astro before trusting this selftest (D265).'); process.exit(1); }
 
-function plant(name, mutator, target = 'index.html') {
+function plant(name, mutator, target = 'index.html', frozenBase = true) {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
   fixtureArtifact(DIST, dir);
   const file = join(dir, target);
-  if (!existsSync(file)) throw new Error(`${target} is not in the built artifact - the walker cannot plant on a page the build did not emit`);
+  if (!existsSync(file)) throw Error(`${target} is not in the built artifact - the walker cannot plant on a page the build did not emit`);
+  if (target === 'index.html' && frozenBase) writeFileSync(file, HOME_HTML);
   const html = readFileSync(file, 'utf8');
   const next = mutator ? mutator(html) : html;
   if (mutator && next === html) throw new Error(`planting ${name} changed nothing - the markup it edits is not in the built page`);
@@ -336,7 +346,7 @@ if (!HOME_HTML.includes(ADDRESS_LIT)) {
   console.error('check:freshness:selftest: the shipped card line this selftest edits is not in dist/client/index.html - re-read Meeting.astro and re-derive the planting rather than trusting this line (D265: a silent planting is a rule that stopped being tested).');
   process.exit(1);
 }
-if (!readFileSync(pageFile('/', DIST), 'utf8').includes(NOTE_LIT)) {
+if (!HOME_HTML.includes(NOTE_LIT)) {
   console.error('check:freshness:selftest: the shipped footer key this selftest edits is not in dist/client/index.html - re-read Footer.astro rather than trusting this line (D265).');
   process.exit(1);
 }
@@ -433,16 +443,16 @@ const CASES = [
   // stays, the dates leave.
   ['date-claim-without-dates', NESTED_STRIP, NESTED_TARGET],
   // The same defect on the flat-emitted route, so the walker's coverage is tested by the new rule as well.
-  ['date-claim-without-dates', insertKey, FLAT_BARE],
+  ['date-claim-without-dates', insertKey, FLAT_BARE, false],
   // ...and the pair from the other side: a page that DOES paint dates loses the clause.
   ['date-claim-missing-where-dated', (h) => h.replace(DATE_CLAUSE, ''), DATE_TARGET],
 ];
 
 let wrong = 0;
 console.log(`check:freshness selftest - ${CASES.length} cases planted in copies of ${DIST}`);
-for (const [expected, mutator, target = 'index.html'] of CASES) {
+for (const [expected, mutator, target = 'index.html', frozenBase = true] of CASES) {
   let got;
-  try { got = plant(expected, mutator, target); } catch (e) { console.log(`  ERROR  ${expected}: ${e.message}`); wrong++; continue; }
+  try { got = plant(expected, mutator, target, frozenBase); } catch (e) { console.log(`  ERROR  ${expected}: ${e.message}`); wrong++; continue; }
   if (expected === 'control-shipped-artifact' || expected.endsWith('-clean')) {
     const ok = got.length === 0;
     console.log(`  ${ok ? 'ok   ' : 'WRONG'} ${expected} [${target}]: expected clean, got ${got.join(', ') || 'none'}`);

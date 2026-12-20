@@ -48,6 +48,7 @@
  * order they come in (that is `check:date-order`'s, MS76 G2). One rule, one home.
  */
 import { existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 // The snapshot is read with readFileSync, not imported: `src/lib/events.mjs` imports `data/events.json`, and
 // a plain `node` process cannot import JSON (MS42, D264). The window and vocabulary rules are the JSON-free
@@ -181,10 +182,25 @@ if (!SELFTEST) {
 /** Every planting edits a COPY of dist, never the artifact (design/README.md: a measurement step must not
  *  mutate what gets deployed). `fixtureArtifact` puts the server-rendered routes back at their conventional
  *  paths so a planting has a file to edit (ADR-0012, D512). */
+// Hero plantings need a dated hero card; a zero-state shipped artifact paints none. Render a frozen dated
+// snapshot once and plant the `/` cases against it (the /dates cases keep the shipped artifact).
+const FROZEN_OUT = resolve('.design/rendered-row-labels-selftest');
+const frozenRender = spawnSync('node', ['scripts/render-snapshot.mjs', '--today', '2026-12-18', '--at', '2026-12-18T18:00:00Z', '--out', FROZEN_OUT, '--quiet'], { capture: true, text: true });
+if (frozenRender.status !== 0) {
+  console.error(`check:row-labels:selftest: could not render the frozen dated snapshot (exit ${frozenRender.status}): ${frozenRender.stderr || frozenRender.stdout}`);
+  process.exit(1);
+}
+const FROZEN_HOME = readFileSync(join(FROZEN_OUT, 'index.html'), 'utf8');
+if (!FROZEN_HOME.includes('data-surface="next-meeting"')) {
+  console.error('check:row-labels:selftest: the frozen render paints no hero card - re-derive the frozen clock (D265).');
+  process.exit(1);
+}
+
 function plant(name, mutator, route = '/dates') {
   const dir = join(SCRATCH, name);
   rmSync(dir, { recursive: true, force: true });
   fixtureArtifact(DIST, dir);
+  if (route === '/') writeFileSync(join(dir, 'index.html'), FROZEN_HOME);
   const file = pageFile(route, dir);
   if (!file) throw new Error(`no ${route} page in the fixture artifact - the resolver cannot plant on a route it cannot find`);
   const html = readFileSync(file, 'utf8');

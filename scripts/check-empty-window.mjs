@@ -54,7 +54,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { HORIZON_WEEKS, MAX_ROWS, scheduleWindow, todayInZone } from '../src/lib/event-window.mjs';
+import { HORIZON_WEEKS, MAX_ROWS, dateOf, scheduleWindow, todayInZone } from '../src/lib/event-window.mjs';
 import { pageFile, servedRoutes } from '../design/emitted-routes.mjs';
 import { standingExits } from '../src/lib/rsvp.mjs';
 
@@ -154,8 +154,13 @@ export function verdict(html, plan, today, page) {
   if (windowEmpty && !notice) {
     fails.push(`empty-window-silent: the window holds no date (${today} + ${HORIZON_WEEKS} weeks = ${plan.horizonEnd}, cap ${MAX_ROWS}, ${plan.total} open date(s) in the snapshot) and ${page} paints no ${HANDLE}`);
   }
-  if (!windowEmpty && notice) {
-    fails.push(`notice-contradicts-the-window: ${page} paints ${HANDLE} while the window holds ${plan.shown.length} date(s), first ${plan.shown.map((r) => r.date ?? r.start).join(', ')}`);
+  // Date-only ambiguity: scheduleWindow is day-granular, so a row dated TODAY is still "open" at 00:01
+  // and finished by the render instant hours later (headlineMeeting is hour-aware; this gate is not).
+  // Only a row strictly ahead of today contradicts the notice — a today-only window may have been
+  // rendered after the meeting ended, which is exactly the zero state the notice answers.
+  const aheadOfToday = plan.shown.filter((r) => dateOf(r) > today);
+  if (aheadOfToday.length && notice) {
+    fails.push(`notice-contradicts-the-window: ${page} paints ${HANDLE} while the window holds ${aheadOfToday.length} date(s) ahead of ${today}, first ${aheadOfToday.map((r) => r.date ?? r.start).join(', ')}`);
   }
   if (!notice) return fails;
 
@@ -356,7 +361,7 @@ if (selftest) {
     { name: 'the empty-window block is deleted outright', html: stripSpan(hero, HANDLE), expect: 'empty-window-silent' },
     { name: 'a past date painted on the page in the same state', html: hero.replace('data-surface="no-next-meeting"', 'data-surface="no-next-meeting" data-date="2026-12-12"'), expect: 'notice-prints-a-date' },
     { name: 'a row printed behind the clock', html: dates.replace(/<section class="bg-paper py-8[^"]*"/, (m) => `${m} data-surface="row" data-date="2026-11-07"`), expect: 'past-date-painted' },
-    { name: 'the notice painted while a date is ahead (the contradiction)', html: hero, plan: scheduleWindow(rows, '2026-12-01'), expect: 'notice-contradicts-the-window' },
+    { name: 'the notice painted while a date is ahead (the contradiction)', html: hero, today: '2026-12-01', plan: scheduleWindow(rows, '2026-12-01'), expect: 'notice-contradicts-the-window' },
     // The MS69 grammar's plantings, on the state that still owns it (beyond-window: dates past the horizon).
     { name: 'clean control — the ring hero at the beyond-window clock', html: ringHero, today: RING, plan: ringPlan, expect: 'clean' },
     { name: 'clean control — the ring /dates at the same clock', html: ringDates, today: RING, plan: ringPlan, expect: 'clean' },
