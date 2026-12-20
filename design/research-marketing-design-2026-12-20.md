@@ -100,23 +100,26 @@ contrast, performance, IA — measured there).
   (Creative Boom example); fixed body size regardless of viewport impairs
   small-screen reading; ad-hoc breakpoints instead of declarative interpolation.
 
-### B2. Type, grids and colour — Stanford Decanter (Stanford University)
+### B2. Line length, font size, and line height — Laura Franz
 
-- **Author / credibility:** Stanford University's Decanter design system,
-  maintained by Stanford Web Services — professional educators/designers
-  publishing a university design system (institutional source; page names no
-  individual author, so only its published guidance is used).
-- **Source:** "Type, grids and color" —
-  https://decanter.stanford.edu/for-designers/type-grids-and-color
+- **Author / credibility:** Laura Franz, Professor at UMass Dartmouth,
+  teaching type classes including a Web Typography class in the Graduate
+  program (Smashing Magazine byline, 29 Sep 2014).
+- **Source:** "Size Matters: Balancing Line Length And Font Size In
+  Responsive Web Design" —
+  https://www.smashingmagazine.com/2014/09/balancing-line-length-font-size-responsive-web-design/
   (consulted 2026-12-20).
-- **Lessons:** long-form text 20–23 px, shorter lengths 18–20 px; line length
-  45–75 characters (up to 90 to fit a grid); line height 1.4–1.5 em for long
-  form, 1.2–1.3 em for short lengths, compact for headings; modular scaling
-  so type scales with screen size without manual per-breakpoint rescaling;
-  grids = columns + gaps; colour follows a named identity palette, not ad-hoc
-  picks.
-- **Pitfalls:** line length, line height and font size chosen independently
-  destroy the reading experience; manual per-breakpoint type rescaling.
+- **Lessons:** ideal measure 45–75 characters (65 is the classic
+  sweet spot), broadened to 45–85 for web pages; line height has no perfect
+  value but ~150% of font size is the rule of thumb, and smaller type needs
+  *more* leading, not less; in responsive design preserve a comfortable
+  font size over the ideal measure — sacrifice measure for readability
+  rather than shrinking type to hold a measure; measure can drive
+  breakpoints, but font size must stay readable on hand-held devices.
+- **Pitfalls:** shrinking type to 12–14 px to retain a measure on small
+  devices (pinch-and-zoom); enlarging type to 19–26 px to retain a measure
+  on large devices (horizontal flow breaks); treating line length, font
+  size and line height as independent choices.
 
 ### B3. Grid systems — Josef Müller-Brockmann, Massimo Vignelli, via IxDF
 
@@ -140,13 +143,17 @@ contrast, performance, IA — measured there).
   breaking baseline rhythm; not learning the grid ("an art that requires
   practice", Müller-Brockmann).
 
-### B4. Colour harmony — Joann & Arielle Eckstut, via IxDF
+### B4. Colour harmony — Joann & Arielle Eckstut (IxDF host)
 
 - **Author / credibility:** Joann Eckstut, colour consultant, founder of The
   Roomworks, one of 12 designers chosen by the Color Association of the USA
   for its yearly colour forecast; Arielle Eckstut, author and co-founder of
-  LittleMissMatched. Lesson text via the Interaction Design Foundation
-  (design educator).
+  LittleMissMatched. The colour-harmony lessons are presented by the two
+  Eckstuts themselves in the video embedded on the IxDF topic page ("In
+  this video, Joann and Arielle Eckstut, leading color consultants and
+  authors, give six tips…") and named as course experts on the IxDF
+  roster; the Interaction Design Foundation (design educator, CC BY-SA
+  topic page) hosts and defines the term, it is not the lesson author.
 - **Source:** "What is Color Harmony?" —
   https://ixdf.org/literature/topics/color-harmony (consulted 2026-12-20);
   course roster: https://ixdf.org/courses/visual-design-the-ultimate-guide
@@ -267,28 +274,25 @@ below were read from their source this session.
   8-step ladder (4–64 px, `check:scale`) with macro tokens (96/160/24 px);
   nothing derives spacing from body size, and no gate reads that relation.
 
-### B2 Type, grids, colour (Stanford Decanter)
+### B2 Line length, font size, line height (Franz)
 
-- **Line length 45–75 ch — HONOURS.** `check:row-geometry` guards the row
-  measure token and refuses caps outside 12–60 em; `src/styles/shell.css:75`
-  caps prose at `--measure`.
-- **Line height 1.4–1.5 long form / 1.2–1.3 short — VIOLATES (in letter,
-  narrowly).** Every step carries a line-height companion, but the ramp's
-  companions are fixed px (e.g. body 17.6 px / 28 px = 1.59;
-  display-4 62.9 / 68 = 1.08), so long-form body exceeds the 1.5 ceiling and
-  display falls below the 1.2 floor for short lengths. The prior file
-  recorded only "≥1.2× its size" — that test passes; Decanter's band does not
-  for the extremes. Evidence: `global.css:231-276`.
-- **Font size 20–23 px long form — VIOLATES (in letter).** Body is 17.6 px
-  (`global.css:254`), below Decanter's 20 px floor (and below the 18 px
-  short-length floor only by design, since body is long-form here).
-- **Modular scaling without per-breakpoint rescaling — VIOLATES.**
-  Same finding as B1 fluid: fixed steps switched at breakpoints, no
-  interpolation.
-- **Grids = columns + gaps — HONOURS.** `.shell` is a two-column grid
-  (`minmax(0, var(--measure)) minmax(0, 1fr)`, `column-gap: var(--gap)`,
-  `shell.css:65-72`), collapsing to one column ≤900 px; `.row` is a
-  label/content grid (`shell.css:86-93`).
+- **Line length 45–75 ch (45–85 web) — HONOURS.** `check:row-geometry`
+  guards the row measure token and refuses caps outside 12–60 em;
+  `src/styles/shell.css:75` caps prose at `--measure`.
+- **Line height ~150% of font size — VIOLATES (at the extremes).** Every
+  step carries a line-height companion, but the ramp's companions are fixed
+  px (body 17.6 px / 28 px = 1.59, above the ~150% rule of thumb;
+  display-4 62.9 / 68 = 1.08, far below it). The prior file recorded only
+  "≥1.2× its size" — that test passes; the ~150% rule of thumb does not for
+  the extremes. Evidence: `global.css:231-276`.
+- **Comfortable font size, not too small — HONOURS.** Body is 17.6 px
+  (`global.css:254`), above the 12–14 px shrink-to-fit sizes Franz warns
+  against and in line with her 17 px Georgia handheld example. No shipped
+  body size sits below 16 px.
+- **Preserve font size over measure in responsive design — UNMEASURED.**
+  No gate reads whether the measure token or the font size yields first at
+  the ≤900 px collapse; both are fixed tokens (`--measure`, the ramp).
+  The per-breakpoint fixed-step system itself is the B1 fluid finding.
 
 ### B3 Grid systems (Müller-Brockmann / Vignelli, via IxDF)
 
@@ -336,14 +340,15 @@ milestones, skills, gates, copy, tokens, or markup is made here.
    Decision: rule the exception, or raise nav targets at ≤420 px. *Ranking
    changes if* a tap-measurement probe (`check:render:dist` target census)
    finds a shipped pressable below 44 px other than the nav links.
-3. **Body leading 1.59 and display 1.08 vs Decanter's bands (B2).** Decision:
-   accept (this site's own ≥1.2 rule) or retune companions. *Ranking changes
-   if* a readability probe (e.g. `check:row-geometry` extended to leading
-   ratios) flags body or display outside 1.2–1.5.
-4. **Body 17.6 px vs Decanter's 20 px long-form floor (B2).** Decision:
-   accept (Rutter's own @min body was 17 px) or raise. *Ranking changes if*
-   a legibility measurement at 320 px (`check:render:dist` screenshot
-   review) shows body text below comfortable size.
+3. **Body leading 1.59 and display 1.08 vs Franz's ~150% rule of thumb (B2).**
+   Decision: accept (this site's own ≥1.2 rule) or retune companions.
+   *Ranking changes if* a readability probe (e.g. `check:row-geometry`
+   extended to leading ratios) flags body or display outside 1.2–1.6.
+4. **Body 17.6 px comfortable-size floor (B2, Franz).** Decision: accept
+   (Rutter's own @min body was 17 px; Franz's handheld example is 17 px) or
+   raise. *Ranking changes if* a legibility measurement at 320 px
+   (`check:render:dist` screenshot review) shows body text below comfortable
+   size.
 5. **Button states unmeasured (A1).** Decision: add a state-pair contrast
    probe under `add-a-gate`, or accept DESIGN.md's hover rule as sufficient.
    *Ranking changes if* a manual state census finds a hover/focus pair under
@@ -372,13 +377,13 @@ milestones, skills, gates, copy, tokens, or markup is made here.
    that R1 just fixed; con — below the 44 px phone bar DESIGN.md sets.
    Recommendation: **rule the exception explicitly** (it is already de facto
    ruled by the R1 ruling; write it down).
-3. **Leading bands (E3).** Retune companions: pro — meets Decanter's 1.2–1.5
-   band; con — display 1.08 is a deliberate tight-display choice, not an error.
-   Recommendation: **leave as-is**; record this site's ≥1.2 rule as the
-   authority over Decanter's band.
-4. **Body 17.6 px (E4).** Raise to 20 px: pro — Decanter's long-form floor;
-   con — Rutter's own @min body was 17 px, and 17.6 is on the ×1.2 ramp.
-   Recommendation: **leave as-is**.
+3. **Leading bands (E3).** Retune companions: pro — meets Franz's ~150% rule
+   of thumb; con — display 1.08 is a deliberate tight-display choice, not an
+   error. Recommendation: **leave as-is**; record this site's ≥1.2 rule as
+   the authority over the rule of thumb.
+4. **Body 17.6 px (E4).** Raise: pro — more air for long-form prose;
+   con — Rutter's own @min body was 17 px, Franz's handheld example is
+   17 px, and 17.6 is on the ×1.2 ramp. Recommendation: **leave as-is**.
 5. **Button-state probe (E5).** Add a gate: pro — closes an unmeasured A1
    lesson; con — new gate cost in `verify` for a surface already ruled by
    DESIGN.md's hover rule. Recommendation: **defer** until a second state
