@@ -16,7 +16,8 @@
     "/dates",
     "/join",
     "/past",
-    "site-band"
+    "site-band",
+    "/privacy"
   ],
   "labelFloor": {
     "rule": "MS65 (S149, D541): the two label families a reader actually asks about - WHEN and WHERE - are inside the index's floor on the three routes that paint a meeting surface. Every date line and every venue line those surfaces paint is claimed by the row named below, or exempted by a named ruling. Everything else label-shaped (link labels, bucket counts, nav) stays outside the floor until a rewrite round removes the duplicate rows that make one fact appear on three routes - that is option (c) of the gate question the operator answered on 2026-12-01 (S147, D539), and docs/copy-index-plan-2026-11-30.md §7 carries the pricing.",
@@ -1269,6 +1270,27 @@
       ],
       "ruling": "round 21 §1 (letter 2026-12-17)",
       "note": "Round 21 §1's /chat empty-state REPLACE: \"No summary this week. The summary covers the channel's last seven days, and is written once the week settles.\" A plain paragraph — no border, no fill, no box (§1 + §4 r4). The pending state is what the server paints; the browser-established branches keep their own grammar (I24's note)."
+    },
+    {
+      "id": "I79",
+      "intent": "what this site collects, shares and remembers: no cookies or analytics; the chat summary's messages go to Anthropic with usernames removed, kept as a summary for one day; the sign-up platform choice is remembered in the visitor's own browser; sign-up links leave for Meetup, Discord and Facebook",
+      "owner": "/privacy",
+      "status": "shipped",
+      "needles": [
+        "no cookies, and no analytics counting people",
+        "the messages go to anthropic",
+        "with the people's usernames taken out first",
+        "only the summary is kept, for one day",
+        "remembers which platform you chose, in your own browser only",
+        "signing up opens meetup, discord or facebook",
+        "a page you read sends nothing to a server and keeps nothing about you",
+        "the chat summary on /chat is written from the last week",
+        "if a summary is wrong, it is gone within one day on its own",
+        "the choice never leaves your browser"
+      ],
+      "ruling": "operator answers 2026-12-20 (2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2), D700",
+      "note": "Privacy statement ruled 2026-12-20 (2a-Q1: new /privacy route; 2a-Q2: usernames redacted before summarisation, gated on the fixture diff in D700; 2a-Q3: localStorage disclosure on /privacy only; 2a-Q4: the one-day summary TTL stated as the deletion mechanism, no contact). The wording is a delegate draft shipped under those option answers, listed for ratification in the session report; a rejection retracts it in a follow-up commit - the I71 standing-grant shape. Every claim is checkable against src/lib/discord.ts and src/lib/rsvp.mjs (D281). soleSurface: the statement is made on /privacy alone; the footer link is chrome.",
+      "soleSurface": true
     }
   ]
 }

@@ -1,0 +1,43 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+---
+
+{/* Privacy statement, operator answers 2026-12-20 (2a-Q1 A: new /privacy
+    route; 2a-Q2 2: usernames redacted before summarisation; 2a-Q3 a:
+    the localStorage disclosure on /privacy only; 2a-Q4 2: the one-day
+    summary TTL stated as the deletion mechanism, no contact) - D700.
+    The wording is a delegate draft shipped under those option answers and
+    listed for ratification in the session report; every claim is
+    checkable against src/lib/discord.ts (the summariser and its 24h,
+    summary-only cache) and src/lib/rsvp.mjs (D281, the remembered
+    platform). Authored through the ruled S141 order: intent row I79
+    first, evidence regenerated off the build, the contract rows, then
+    this markup. The page is reached only from the closing band's
+    "Privacy" link (the /conduct precedent, S173/D568: no fifth nav
+    label). */}
+<Layout title="Privacy — Matheapolis" path="/privacy">
+  <main id="main" class="py-16">
+    <h1 class="text-display-1 font-extrabold text-ink" data-lane="measure">Privacy</h1>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">What this site does not collect</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      No cookies, and no analytics counting people. A page you read sends nothing to a server and keeps nothing about you.
+    </p>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">What the chat summary sends</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      The chat summary on /chat is written from the last week of messages in the club's Discord server. The messages go to Anthropic, the company that runs the model that writes the summary, with the people's usernames taken out first. Only the summary is kept, for one day, and the raw messages are never saved or shown. If a summary is wrong, it is gone within one day on its own.
+    </p>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">What this site remembers</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      When you open a link to sign up, this site remembers which platform you chose, in your own browser only. The choice never leaves your browser, and one visit to your browser's settings clears it.
+    </p>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Where your links go</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      Signing up opens Meetup, Discord or Facebook, and each platform's own privacy statement governs after that.
+    </p>
+  </main>
+</Layout>

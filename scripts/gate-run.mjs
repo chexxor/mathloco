@@ -107,6 +107,13 @@ const DEPLOY = [
   // before anyone builds (D118). Cost @measured 2026-11-14 by this step: 0.04s gate, 0.03s selftest.
   { name: 'check:scale', tier: 'yellow', desc: 'every margin/padding/gap step written in src/ is one of DESIGN.md\u2019s eight (4 8 12 16 24 32 48 64); no half steps, no bracket px; round 9 §2 whitelists the three macro token names (--space-section/chapter/group) in arbitrary-value form and nothing else' },
   { name: 'check:scale:selftest', tier: 'yellow', desc: 'the spacing-scale gate can still fail (16 cases: 9 plantings — gap-5, mt-23, py-10, mt-7, gap-3.5, p-[13px], a responsive-prefix case, an unwhitelisted macro token, and mt-[96px]/mt-24 proving the whitelist licenses names not values — and 7 clean controls, incl. a comment quoting the defect, which must NOT fire, a sizing utility, which is not a spacing one, and the three whitelisted token writes)' },
+  // The privacy rulings of 2026-12-20 (operator answers 2a, D700): usernames
+  // never reach the chat summariser, and /privacy is reachable from the
+  // closing band through a registry destination. Source-only, so before
+  // `build` (D118) - a re-added `${username}:` prefix is caught on the
+  // branch that adds it. Truth class (S240): red.
+  { name: 'check:privacy', tier: 'red', desc: 'no .author.username reaches the chat summariser in src/lib/discord.ts, the closing band carries the /privacy link with data-cta="privacy-page", the registry declares the privacy-page destination, and src/pages/privacy.astro exists (operator answers 2a, D700)' },
+  { name: 'check:privacy:selftest', tier: 'red', desc: 'the privacy gate can still fail (4 plantings: the username prefix restored, the band link dropped, the registry destination dropped, the /privacy page deleted; plus the real sources as clean control)' },
   { name: 'check:design', tier: 'yellow', desc: 'every design path a doc or script cites resolves' },
   // A path a script *cites* is audited by check:design; a path a script *executes* was not. On 2026-11-24
   // D487 renamed design/mark-*.mjs to design/logo-*.mjs and the rename swept the `design/` prefix out of the

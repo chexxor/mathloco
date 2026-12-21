@@ -33,6 +33,7 @@ const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/dates': "The club's next dates, where they are, and how to RSVP.",
   '/join': "Three ways in: a meeting, the chat, or the club's feeds.",
   '/chat': "The club's Discord server, and the threads worth reading.",
+  '/privacy': 'What this site collects, shares and remembers: no cookies, no analytics, and one day of chat summaries.',
 };
 const description = PAGE_DESCRIPTIONS[path] ?? seo.description;
 const robots = noindex ? 'noindex,nofollow' : 'index,follow';

@@ -283,6 +283,47 @@
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         }
       ]
+    },
+    {
+      "route": "/privacy",
+      "audience": "first-visitor",
+      "sections": [
+        {
+          "section": "Privacy",
+          "audience": "first-visitor",
+          "goal": "a visitor who has never attended knows, before deciding whether to come, what this site collects, shares and remembers - no cookies or analytics, the chat summary's messages sent to Anthropic with usernames removed and kept as a summary for one day, the sign-up platform choice remembered in their own browser, and sign-up links that leave for Meetup, Discord and Facebook (operator answers 2a, 2026-12-20, D700)",
+          "style": "club-voice",
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+        },
+        {
+          "section": "What this site does not collect",
+          "audience": "first-visitor",
+          "goal": "a visitor believes the site sets no cookies, runs no analytics, and keeps nothing about a page they read",
+          "style": "club-voice",
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+        },
+        {
+          "section": "What the chat summary sends",
+          "audience": "first-visitor",
+          "goal": "a visitor knows the /chat summary is written from the last week of Discord messages, that the messages go to Anthropic with usernames taken out first, that only the summary is kept for one day, and that a wrong summary is gone within one day on its own (2a-Q2 2, 2a-Q4 2)",
+          "style": "club-voice",
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+        },
+        {
+          "section": "What this site remembers",
+          "audience": "first-visitor",
+          "goal": "a visitor knows the sign-up platform choice is remembered in their own browser only, never leaves it, and clears from the browser's settings (2a-Q3 a)",
+          "style": "club-voice",
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+        },
+        {
+          "section": "Where your links go",
+          "audience": "first-visitor",
+          "goal": "a visitor knows the sign-up links leave this site for Meetup, Discord and Facebook, whose own privacy statements govern what happens next",
+          "style": "club-voice",
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+        }
+      ]
     }
   ],
   "hollowRuled": [

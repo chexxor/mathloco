@@ -1001,6 +1001,85 @@
           "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
         }
       ]
+    },
+    {
+      "page": "/privacy",
+      "tag": "main",
+      "attrs": [
+        [
+          "id",
+          "main"
+        ]
+      ],
+      "region": "privacy",
+      "subject": "what this site collects, shares and remembers",
+      "rows": [
+        {
+          "needle": "no cookies, and no analytics counting people",
+          "about": "what this site collects, shares and remembers",
+          "source": "pages/privacy.astro §1 (operator answers 2a, D700)",
+          "note": "One subject per section (R1): the privacy statement is one statement, so the whole of <main> is one region and every paragraph registers to it. The needle is §1's typed opening."
+        },
+        {
+          "needle": "the messages go to anthropic",
+          "about": "what this site collects, shares and remembers",
+          "source": "pages/privacy.astro §2 (operator answers 2a-Q2 2, 2a-Q4 2, D700)",
+          "note": "The §2 paragraph also carries the one-day summary TTL (2a-Q4 2) and the username redaction (2a-Q2 2); both are checkable against src/lib/discord.ts."
+        },
+        {
+          "needle": "remembers which platform you chose, in your own browser only",
+          "about": "what this site collects, shares and remembers",
+          "source": "pages/privacy.astro §3 (operator answer 2a-Q3 a, D700)",
+          "note": "The localStorage disclosure, on /privacy only (2a-Q3 a); the mechanism is src/lib/rsvp.mjs D281."
+        },
+        {
+          "needle": "the sign-up links lead to meetup, discord and facebook",
+          "about": "what this site collects, shares and remembers",
+          "source": "pages/privacy.astro §4 (operator answers 2a, D700)",
+          "note": "The third-party exits named in the statement; their own statements govern after the link."
+        }
+      ]
+    },
+    {
+      "page": "/privacy",
+      "tag": "footer",
+      "attrs": [
+        [
+          "class",
+          "bg-ink text-band-text"
+        ]
+      ],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        {
+          "needle": "ask anyone at the table",
+          "about": "the club in its own words",
+          "source": "src/content.json hostLine"
+        },
+        {
+          "needle": "formerly the minneapolis mathematics book club",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon"
+        },
+        {
+          "needle": "meetup, discord and facebook are the platforms’ own names",
+          "about": "the club in its own words",
+          "source": "Footer.astro small print"
+        },
+        {
+          "needle": "© 2026 matheapolis",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon line",
+          "note": "the mark line is the closing block speaking as itself, not a source claim."
+        },
+        {
+          "needle": "meeting since 2019",
+          "about": "the club in its own words",
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
+        }
+      ]
     }
   ],
   "exemptions": [

@@ -22,15 +22,15 @@
   "missing": "the site has no sentence for this idea and needs one; the drafted text sits in docs/copy-index-plan-2026-11-30.md"
  },
  "totals": {
-  "routes": 7,
+  "routes": 8,
   "metadataClaims": 1,
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 57,
-  "claimed": 57,
-  "intents": 77,
-  "shipped": 63,
+  "bodySentences": 66,
+  "claimed": 66,
+  "intents": 78,
+  "shipped": 64,
   "drafted": 0,
   "missing": 14,
   "duplicateIntentIds": 13,
@@ -1455,13 +1455,13 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Ask anyone at the table — the host is usually the one with a math book.",
-     "onPages": 7
+     "onPages": 8
     },
     {
      "page": "site-band",
      "section": "exit band",
      "text": "Or Alex Berg, the club's named contact, in the club's chat.",
-     "onPages": 7
+     "onPages": 8
     }
    ],
    "fragmentsFound": [],
@@ -1491,7 +1491,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Meeting since 2019.",
-     "onPages": 7
+     "onPages": 8
     }
    ],
    "fragmentsFound": [],
@@ -1518,7 +1518,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Formerly the Minneapolis Mathematics Book Club.",
-     "onPages": 7
+     "onPages": 8
     }
    ],
    "fragmentsFound": [],
@@ -1545,7 +1545,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Meetup, Discord and Facebook are the platforms' own names; this site is the club's, and is not sponsored or endorsed by any of them.",
-     "onPages": 7
+     "onPages": 8
     }
    ],
    "fragmentsFound": [],
@@ -1579,7 +1579,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     }
    ],
@@ -1590,7 +1591,8 @@
     "/conduct",
     "/dates",
     "/join",
-    "/past"
+    "/past",
+    "/privacy"
    ],
    "undeclared": []
   },
@@ -1623,7 +1625,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     },
     {
@@ -1636,7 +1639,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     },
     {
@@ -1649,7 +1653,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     },
     {
@@ -1662,7 +1667,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     }
    ],
@@ -1673,7 +1679,8 @@
     "/conduct",
     "/dates",
     "/join",
-    "/past"
+    "/past",
+    "/privacy"
    ],
    "undeclared": []
   },
@@ -1723,7 +1730,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     },
     {
@@ -1736,7 +1744,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     },
     {
@@ -1749,7 +1758,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     },
     {
@@ -1762,7 +1772,8 @@
       "/conduct",
       "/dates",
       "/join",
-      "/past"
+      "/past",
+      "/privacy"
      ]
     }
    ],
@@ -1773,7 +1784,8 @@
     "/conduct",
     "/dates",
     "/join",
-    "/past"
+    "/past",
+    "/privacy"
    ],
    "undeclared": []
   },
@@ -2754,6 +2766,82 @@
    "fragmentsFound": [],
    "on": [
     "/chat"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I79",
+   "intent": "what this site collects, shares and remembers: no cookies or analytics; the chat summary's messages go to Anthropic with usernames removed, kept as a summary for one day; the sign-up platform choice is remembered in the visitor's own browser; sign-up links leave for Meetup, Discord and Facebook",
+   "owner": "/privacy",
+   "status": "shipped",
+   "ruling": "operator answers 2026-12-20 (2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2), D700",
+   "note": "Privacy statement ruled 2026-12-20 (2a-Q1: new /privacy route; 2a-Q2: usernames redacted before summarisation, gated on the fixture diff in D700; 2a-Q3: localStorage disclosure on /privacy only; 2a-Q4: the one-day summary TTL stated as the deletion mechanism, no contact). The wording is a delegate draft shipped under those option answers, listed for ratification in the session report; a rejection retracts it in a follow-up commit - the I71 standing-grant shape. Every claim is checkable against src/lib/discord.ts and src/lib/rsvp.mjs (D281). soleSurface: the statement is made on /privacy alone; the footer link is chrome.",
+   "needles": [
+    "no cookies, and no analytics counting people",
+    "the messages go to anthropic",
+    "with the people's usernames taken out first",
+    "only the summary is kept, for one day",
+    "remembers which platform you chose, in your own browser only",
+    "signing up opens meetup, discord or facebook",
+    "a page you read sends nothing to a server and keeps nothing about you",
+    "the chat summary on /chat is written from the last week",
+    "if a summary is wrong, it is gone within one day on its own",
+    "the choice never leaves your browser"
+   ],
+   "soleSurface": true,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/privacy",
+     "section": "What this site does not collect",
+     "text": "No cookies, and no analytics counting people."
+    },
+    {
+     "page": "/privacy",
+     "section": "What this site does not collect",
+     "text": "A page you read sends nothing to a server and keeps nothing about you."
+    },
+    {
+     "page": "/privacy",
+     "section": "What the chat summary sends",
+     "text": "The chat summary on /chat is written from the last week of messages in the club's Discord server."
+    },
+    {
+     "page": "/privacy",
+     "section": "What the chat summary sends",
+     "text": "The messages go to Anthropic, the company that runs the model that writes the summary, with the people's usernames taken out first."
+    },
+    {
+     "page": "/privacy",
+     "section": "What the chat summary sends",
+     "text": "Only the summary is kept, for one day, and the raw messages are never saved or shown."
+    },
+    {
+     "page": "/privacy",
+     "section": "What the chat summary sends",
+     "text": "If a summary is wrong, it is gone within one day on its own."
+    },
+    {
+     "page": "/privacy",
+     "section": "What this site remembers",
+     "text": "When you open a link to sign up, this site remembers which platform you chose, in your own browser only."
+    },
+    {
+     "page": "/privacy",
+     "section": "What this site remembers",
+     "text": "The choice never leaves your browser, and one visit to your browser's settings clears it."
+    },
+    {
+     "page": "/privacy",
+     "section": "Where your links go",
+     "text": "Signing up opens Meetup, Discord or Facebook, and each platform's own privacy statement governs after that."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/privacy"
    ],
    "undeclared": []
   }

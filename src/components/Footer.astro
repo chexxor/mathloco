@@ -237,7 +237,7 @@ const pastLine = value(content.pastLine);
         `signUpPaths()` already prints "Join the Meetup group", and `check:join-page` already pins "Join the Meetup
         group" on `/join`. `check:rsvp-page` and `check:page-exit` read the `data-rsvp-platform` handles and the
         hrefs, not these words, so relabelling moves no gate. */}
-    <div data-cta-block="calendar-feed conduct-page meetup-group discord-server facebook-group">
+    <div data-cta-block="calendar-feed conduct-page privacy-page meetup-group discord-server facebook-group">
     <nav
       aria-label="Where to next"
       class="justify-end flex flex-wrap items-start gap-x-12 gap-y-4"
@@ -281,6 +281,17 @@ const pastLine = value(content.pastLine);
         class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
       >
         Conduct<span class="sr-only">, what the club asks at its table</span>
+      </a>
+      {/* Privacy statement, operator answer 2a-Q1 = A, 2026-12-20 (D700):
+          the same band-only route as /conduct (S173/D568 priced the band
+          link and refused the fifth nav label) - the destination word
+          itself, with the sr-only disclosure carrying the ask. */}
+      <a
+        href='/privacy'
+        data-cta="privacy-page"
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+      >
+        Privacy<span class="sr-only">, what this site collects and shares</span>
       </a>
     </span>
     {/* The platforms group, in the order `EXIT_BAND_PLATFORMS` declares (Meetup, Discord, Facebook; rule

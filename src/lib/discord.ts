@@ -244,9 +244,15 @@ export async function getDiscordSummary(env: DiscordEnv): Promise<CachedData> {
 
         if (!channelMessages || channelMessages.length === 0) continue;
 
-        const messageContent = channelMessages
-          .map((msg) => `${msg.author.username}: ${msg.content}`)
-          .join('\n');
+        // Usernames are deliberately dropped here (operator ruling 2a-Q2 = 2,
+        // 2026-12-20, D700): the summariser receives message content only.
+        // The fixture diff that gated the ruling (@measured 2026-12-20 by
+        // .design/privacy-fixture-redaction.mjs, two Haiku calls) produced
+        // the same topics, the same housekeeping filter, and no usernames
+        // in either output - redaction cost nothing the summary needs.
+        // NO_PEOPLE_RULE in the prompt already forbids usernames in the
+        // reply; this stops them leaving the club's server at all.
+        const messageContent = channelMessages.map((msg) => msg.content).join('\n');
 
         // The window the summary covers, in the site's own date register (round-7 review, `/chat`/Revise:
         // "print the summary window in words ('Nov 1-12'), not `11/1/2026 - 11/12/2026` — the only M/D/Y

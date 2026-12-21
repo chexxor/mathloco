@@ -283,6 +283,19 @@ export const CALL_TO_ACTION = {
     href: '/conduct',
     says: '',
   },
+  // The club's own privacy statement, /privacy (operator answer 2a-Q1 = A,
+  // 2026-12-20, D700): what the site collects, shares and remembers,
+  // reached only from the band (the /conduct precedent, S173/D568).
+  // The label is the destination word itself (D309's one-name rule), so
+  // the row's ask is the word the link's own sr-only disclosure carries,
+  // and the shared band block carries no prose of this destination's own.
+  'privacy-page': {
+    where: 'the club’s own /privacy, which states what the site collects, shares and remembers',
+    names: ['privacy'],
+    asks: ['collect', 'share', 'remember'],
+    href: '/privacy',
+    says: '',
+  },
   // The club's own past-dates page, /past. Round-11 critique §1.2 (2026-12-10) gives it the hero's
   // zero-state second exit - "See past dates" - because a calendar with nothing ahead still carries the
   // dates it has held, and the state's only honest promise is about the next one, not the last one.

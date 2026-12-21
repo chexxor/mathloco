@@ -95,6 +95,8 @@
     "check:join:selftest": "node scripts/check-join-page.mjs --selftest",
     "check:dated-surfaces": "node scripts/check-dated-surfaces.mjs",
     "check:dated-surfaces:selftest": "node scripts/check-dated-surfaces.mjs --selftest",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "check:privacy:selftest": "node scripts/check-privacy.mjs --selftest",
     "check:page-exit": "node scripts/check-page-exit.mjs",
     "check:page-exit:selftest": "node scripts/check-page-exit.mjs --selftest",
     "check:naming": "node scripts/check-naming.mjs",
