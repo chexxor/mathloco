@@ -41,7 +41,37 @@
     if (!main) throw new Error('no <main> on the page — the §3 grid is the denominator this rule reads');
     const sections = [...document.querySelectorAll('section')].filter((s) => !s.parentElement.closest('section') && visible(s));
     let blocks = sections;
-    if (sections.length === 1) {
+    // Grid mains (/chat, /join): a DOM-order break (next.top - prev.bottom)
+    // reads negative when the next section sits BESIDE the previous one, and
+    // wrong when it stacks below it in the same column — the row's height is
+    // set by the tallest sibling, so a kid's break against its DOM predecessor
+    // reads the row's excess height, not the break. Breaks run row to row:
+    // kids cluster into rows by `top - marginTop`, and the break is the next
+    // row's highest painted top against the previous row's lowest painted
+    // bottom (a grid item's margin-top offsets inside its own track, so track
+    // starts meet at the boundary and only the painted edges carry the gap).
+    const gridRowBreaks = () => {
+      const rowOf = (kid) => {
+        const cs = getComputedStyle(kid);
+        return kid.getBoundingClientRect().top - parseFloat(cs.marginTop || 0);
+      };
+      const rows = new Map();
+      for (const kid of [...main.children].filter(visible)) {
+        const start = Math.round(rowOf(kid));
+        if (!rows.has(start)) rows.set(start, []);
+        rows.get(start).push(kid);
+      }
+      const starts = [...rows.keys()].sort((a, b) => a - b);
+      for (let i = 1; i < starts.length; i++) {
+        const prevBottom = Math.max(...rows.get(starts[i - 1]).map((k) => k.getBoundingClientRect().bottom));
+        const nextTop = Math.min(...rows.get(starts[i]).map((k) => k.getBoundingClientRect().top));
+        out.between.push(Math.round(nextTop - prevBottom));
+      }
+      blocks.__gridHandled = true;
+    };
+    if (getComputedStyle(main).display === 'grid' && sections.length !== 1) {
+      gridRowBreaks(); // `within` still walks the sections below.
+    } else if (sections.length === 1) {
       // One section: the visible blocks `main` paints beside it are the page's other endpoints.
       // Round-14 closeout (2026-12-11): this shape was written when `/chat`'s island was a boxless
       // `display:contents` wrapper, so "beside" meant the masthead alone and its first/last spanned
@@ -59,39 +89,7 @@
       if (before.length || trailing.length) {
         blocks = [];
         if (getComputedStyle(main).display === 'grid') {
-          // Operator 2026-12-21: /chat's main is a two-column grid. A
-          // stacked-page masthead endpoint (section.top - intro.bottom)
-          // reads negative by construction when the section sits BESIDE
-          // the intro, and wrong when it stacks BELOW it in the same
-          // column: the row's height is set by the tallest sibling, so a
-          // kid's break against its DOM predecessor reads the row's
-          // excess height, not the break. Breaks run row to row instead.
-          const kids = [...main.children].filter(visible);
-          // A row's start is a kid's top minus its own margin-top: kids sharing
-          // a row share that start even when the taller sibling sets the track
-          // height, so a kid's break against its DOM predecessor reads the
-          // row's excess height, not the break. Breaks run row to row:
-          // next row's start minus the previous row's lowest painted bottom.
-          const rowOf = (kid) => {
-            const cs = getComputedStyle(kid);
-            return kid.getBoundingClientRect().top - parseFloat(cs.marginTop || 0);
-          };
-          const rows = new Map();
-          for (const kid of kids) {
-            const start = Math.round(rowOf(kid));
-            if (!rows.has(start)) rows.set(start, []);
-            rows.get(start).push(kid);
-          }
-          const starts = [...rows.keys()].sort((a, b) => a - b);
-          for (let i = 1; i < starts.length; i++) {
-            // A grid item's margin-top offsets it inside its own track, so
-            // the painted break is the next row's highest painted top
-            // against the previous row's lowest painted bottom - not the
-            // track starts, which meet at the track boundary.
-            const prevBottom = Math.max(...rows.get(starts[i - 1]).map((k) => k.getBoundingClientRect().bottom));
-            const nextTop = Math.min(...rows.get(starts[i]).map((k) => k.getBoundingClientRect().top));
-            out.between.push(Math.round(nextTop - prevBottom));
-          }
+          gridRowBreaks();
           blocks = [sec]; // `within` still walks the one section only.
           blocks.__gridHandled = true;
         } else if (before.length) {

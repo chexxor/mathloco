@@ -68,7 +68,15 @@ const bring = value(content.bring);
 ---
 
 <Layout title="Join — Matheapolis" path="/join">
-  <main id="main" class="py-8">
+  {/* Operator 2026-12-21: /join becomes a two-column grid at >=900px, like
+      /chat's. Left column: the masthead and "What we do" (prose). Right
+      column: the Slaught & Lennes plate at the top, then "Three ways in"
+      below it. Below 900px the grid is block and the DOM order reads
+      masthead, plate, what we do, ways in. The plate stays after the h1 in
+      the DOM: check:naming fails any text between <main> and the first
+      heading, and the figcaption is text. */}
+  <main id="main" class="py-8 min-[900px]:grid min-[900px]:grid-cols-[minmax(0,var(--measure))_minmax(0,1fr)] min-[900px]:gap-x-(--gap) min-[900px]:items-start">
+    <div class="min-[900px]:col-start-1 min-[900px]:row-start-1">
     {/* The eyebrow is deleted rather than moved: this page's h1 is its name and the paragraph under it is
        already the subtitle the read asks for. S040, second design read §1, 2026-11-14; `check:naming` now
        fails any text between `<main>` and the first heading. (The h1 used to be "Ways in", the phrase the
@@ -113,6 +121,9 @@ const bring = value(content.bring);
         stays on `/` and `/dates`, and the line paints no date (`join-date-painted` stands as the regression
         rule; D409's date-free page returns, and the footer's date clause left with it). */}
     <MeetingPointer />
+    </div>
+    {/* Plate at the top of the right column (operator 2026-12-21). */}
+    <HorizonBand />
 
     {/* The pitch, promoted (2026-11-19, **S076**, **D450**) — and round 9 §6 (composition brief 2026-12-09)
         re-presents it: "cost/people/bring as one particulars list". The three claims the promotion carried
@@ -146,7 +157,7 @@ const bring = value(content.bring);
         stays gone. */}
     {/* Round 9 §2: the section break is a macro step, not a ladder number — `check:macro-space` (G2) reads
         the breaks off the painted page and requires {96, 128, 160} at >= 3x the within-section rhythm. */}
-    <section class="mt-(--space-section)" aria-labelledby="join-what-we-do" data-lane="measure">
+    <section class="mt-(--space-section) min-[900px]:col-start-1 min-[900px]:row-start-2" aria-labelledby="join-what-we-do" data-lane="measure">
       <h2 id="join-what-we-do" class="text-heading font-bold text-ink">What we do</h2>
       {/* The two things the club actually runs, in the organizer's own terms from the calendar feed, and
           without a frequency word: "we gather … to work in parallel" and "study independently, side by
@@ -303,7 +314,7 @@ const bring = value(content.bring);
         once, and `check:cta-context` reads those blocks and stays green on both anchors. The h2 and the card
         lines are the anchors' context; the record of that is the blocks themselves, not a union on the
         section. */}
-    <section class="mt-(--space-section) bleed" aria-labelledby="join-ways">
+    <section class="mt-(--space-section) apparatus min-[900px]:col-start-2 min-[900px]:row-start-2" aria-labelledby="join-ways">
       <h2 id="join-ways" class="text-heading font-bold text-ink">Three ways in</h2>
       {/* The cluster takes the `.bleed` contract (round 9 §3): three equal cards need the page's full width,
           not the 563px prose lane — at the prose measure three cards would be 170px each, and "three equal
@@ -319,7 +330,10 @@ const bring = value(content.bring);
           heights left the shorter cards ~100px of dead space under their last line (measured 2026-12-13: all
           three cards 441px tall at 1920 — the tallest card's natural height, the other two stretched to it).
           Each card now carries its own content height; the gutters and the keyline are unchanged. */}
-      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3 items-start">
+      {/* Operator 2026-12-21: the cards stack in the right column (one per
+          row) rather than three-up across the bleed; at the apparatus
+          column's width a three-up card is ~170px and its control wraps. */}
+      <div class="mt-6 grid grid-cols-1 gap-6 items-start">
         {kinds.map((kind) => {
           const rows = channels.filter((c) => c.kind === kind);
           const id = `join-${kind}`;
@@ -401,12 +415,6 @@ const bring = value(content.bring);
         Want to ask something before you turn up? Ask in the Discord server.
       </p>
     </section>
-
-    {/* Operator 2026-12-21: the Slaught & Lennes 1910 leaf-122 plate (HorizonBand,
-        PS-5) moves here from `/`, closing the page after the ways in. It is a
-        direct child of `main`, so `.apparatus` places it in the shell's second
-        column at >=900px as it did on the home page. */}
-    <HorizonBand />
 
     {/* Round 9 §6 (composition brief 2026-12-09): "Your first one" is dissolved into the two clusters, not
         deleted with its sentences. The room rules it carried ("Walk in, find a table…", "Nothing is expected

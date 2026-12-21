@@ -5,9 +5,10 @@ import euler1910 from '../assets/photos/horizon-euler1910.png';
 /**
  * PS-5 — the horizon: ONE public-domain plate, captioned.
  *
- * **Usage (2026-12-21, operator): painted on `/join` only** — closing that page after the ways in, as a
- * direct child of `main` so `.apparatus` places it in the shell's second column at >=900px. It shipped on
- * `/` from D347 to 2026-12-21; the history below is that home-page record and stays as such.
+ * **Usage (2026-12-21, operator): painted on `/join` only** — at the top of that page's right column,
+ * beside the masthead, as a direct child of `main` so `.apparatus` places it in the shell's second
+ * column at >=900px. It shipped on `/` from D347 to 2026-12-21; the history below is that home-page
+ * record and stays as such.
  *
  * Standing on the section break between the club's reasons and the schedule.
  *
@@ -112,9 +113,11 @@ const plate = {
     this build produces. The plate adds a surface between sections; it does not open a hole inside one.** */}
 {/* Round 9 §2 (composition brief 2026-12-09): the break between `/`'s full-bleed bands is a macro step —
     `check:macro-space` (G2) reads the breaks off the painted page and requires {96, 128, 160}. */}
-{/* Operator 2026-12-21: the plate moves to the shell's second column (`.apparatus` = grid-column 2
-    above 900px, full width below) instead of hanging from the origin across the full shell. */}
-<section class="bg-paper py-8 mt-(--space-section) apparatus" aria-label="Plate from a public-domain mathematics book">
+{/* Operator 2026-12-21 (second move, same day): top of /join's right column, row 1 — `.apparatus`
+    puts it in grid-column 2 at >=900px (full width below) and `row-start-1` keeps it with the masthead's
+    row; no `mt-(--space-section)` here, because row 1 has no break above it and a grid item's margin
+    offsets inside its own track rather than between rows. */}
+<section class="bg-paper py-8 apparatus min-[900px]:row-start-1" aria-label="Plate from a public-domain mathematics book">
   {/* `flex` on the wrapper is not styling: check:space records a `data-slot` box only for a child of a grid or
       flex container, so a PS box inside a plain block is invisible to the survey and to every design round that
       reads it. Measured 2026-11-03: PS-5 was absent from the slot list until its parent became a flex container.
