@@ -336,11 +336,16 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
       words); until it does, the plate is on a lane. */}
   {/* Operator 2026-12-21: copy left, Byrne leaf right at >=900px (grid columns
       minmax(0, --measure) / 1fr, gap --gap, items start); stacked below.
+      Revised 2026-12-21 (the /chat masthead, applied): kicker / h1 / lede take
+      one header spanning both columns (`.hero-header`, col-span-2); the
+      meeting card and its answers take row 2 beside the plate, so both
+      columns start on one baseline. DOM order is unchanged, so the
+      below-900px stack and every fold gate see the same page.
       Expressed in Tailwind classes, not a <style> block: a style block scopes
       the component and stamps data-astro-cid on every element, which breaks
       class-anchored plantings in check:calendar-degradation:selftest. */}
   <div class='bleed min-[900px]:grid min-[900px]:grid-cols-[minmax(0,var(--measure))_minmax(0,1fr)] min-[900px]:gap-x-[var(--gap)] min-[900px]:items-start'>
-    <div class='mb-12'>
+    <div class='hero-header min-[900px]:col-span-2'>
       {/* 2026-11-14 (S040, second design read §1): nothing sits ABOVE a page's h1 any more. The descriptor used
           to sit here as an eyebrow; the words are the same ones D243 settled, and `check:copy` still asserts this
           string against `seo.title`, so only the position moved - the name first, then what it is, the way a
@@ -403,6 +408,8 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
       <p class='mt-3 text-lede text-ink-2 sm:mt-6 font-body'>
         Matheapolis meets around a table at a bakery, a coffee shop, or a brewery in the Twin Cities.
       </p>
+    </div>
+    <div class='mb-12 min-[900px]:row-start-2'>
 
       {/* The operator's rulings letter of 2026-11-16 (R9, D357) is what put one sentence HERE, between the
           locator and the meeting block. R9 accepts the answers-first order and names the one part of it it
@@ -797,11 +804,11 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
 
     </div>
     {/* Operator 2026-12-21: the Byrne leaf moves to the shell's second column at >=900px,
-        beside the copy instead of below the first paragraph. Below 900px it stacks under
-        the copy, as before. */}
+        beside the meeting card (row 2, under the spanning masthead) instead of beside
+        the headline. Below 900px it stacks under the copy, as before. */}
     <div
       data-slot="PS-1"
-      class='mt-12 relative min-[900px]:col-start-2 min-[900px]:row-start-1'
+      class='mt-12 relative min-[900px]:mt-8 min-[900px]:col-start-2 min-[900px]:row-start-2'
     >
       <!-- PS-1, the hero media slot. It WAS a column — columns 9-12 of the hero's 12-column grid, a 376-wide
            box the round-13 survey measured at 376x702 @measured 2026-12-03 by `node design/
