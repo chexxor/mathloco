@@ -62,8 +62,11 @@ const DISCORD_URL = config.URLs.discordInvite;
         tree grounds (the live channel, the threads) — no hour, no frequency, no promise. */}
     {/* Operator 2026-12-21: two columns at >=900px - the masthead, pointer and invite in the measure
         column, the chat contents (thread archive + live summaries) in the second column. Below 900px
-        the columns stack, as the shell does. */}
-    <div class="chat-left">
+        the columns stack, as the shell does. Revised 2026-12-21: the masthead, pointer and invite
+        take one header spanning both columns (`.chat-header`, grid-column 1 / -1); the header's
+        content stays at measure width, so the headline's typography is unchanged and only the
+        column headings below it align on one baseline. */}
+    <div class="chat-header">
     <p class="kicker mb-2" data-kicker data-lane="measure">Chat</p>
     <h1 class="text-display-1 sm:text-display-3 lg:text-display-4 font-extrabold text-ink mb-4" data-lane="measure">
       You can meet us in the chat
@@ -135,12 +138,9 @@ const DISCORD_URL = config.URLs.discordInvite;
         2026-11-20: nine subjects an agent wrote down from memory became 31 topics harvested off two years of the
         club's channels, each one signed by the operator and traceable to messages (**D461**, **D464**). The
         section lives in its own component now, with its source, its order, and the rule that keeps evidence off
-        the page. It paints INSIDE `.chat-left` (operator 2026-12-21): as a separate grid row with a
-        `--space-section` margin the invite left a 96px hole under it, and as a row the macro-space gate
-        reads that gap row-to-row, so a smaller margin there would fail it. In the column flow it takes a
-        within-column `mt-12` instead. */}
-    <ThreadArchive />
+        the page. */}
     </div>
+    <ThreadArchive />
 
     {/* Round-8 review (2026-11-18), `/chat`/Revise: "'The channel is the live thing' appears three times…
         Cut lines 37-40 entirely — 'The chat itself' says nothing the first two didn't." The section is deleted,
@@ -167,11 +167,12 @@ const DISCORD_URL = config.URLs.discordInvite;
         column-gap: var(--gap);
         align-items: start;
       }
-      /* Operator 2026-12-21 (revised): the non-recent content - the intro, the
-         invite and the undated thread archive - flows in the left column;
-         the recent, live chat summaries stand alone in the right column. */
-      .chat-left { grid-column: 1; grid-row: 1; }
-      .chat-summary { grid-column: 2; grid-row: 1; }
+      /* Operator 2026-12-21 (revised): one header spans both columns; below it the
+         undated thread archive flows in the left column and the recent, live chat
+         summaries stand alone in the right column, both on the macro break. */
+      .chat-header { grid-column: 1 / -1; grid-row: 1; }
+      .chat-layout > section { grid-column: 1; grid-row: 2; }
+      .chat-summary { grid-column: 2; grid-row: 2; }
     }
   </style>
   {/* Every page the build emits closes with the exit band (D115, enforced by check:page-exit). This page has
