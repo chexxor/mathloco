@@ -337,7 +337,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
   {/* Operator 2026-12-21: copy left, Byrne leaf right at >=900px (grid columns
       minmax(0, --measure) / 1fr, gap --gap, items start); stacked below.
       Revised 2026-12-21 (the /chat masthead, applied): kicker / h1 / lede take
-      one header spanning both columns (`.hero-header`, col-span-2); the
+      one header spanning both columns (col-span-2); the
       meeting card and its answers take row 2 beside the plate, so both
       columns start on one baseline. DOM order is unchanged, so the
       below-900px stack and every fold gate see the same page.
@@ -345,7 +345,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
       the component and stamps data-astro-cid on every element, which breaks
       class-anchored plantings in check:calendar-degradation:selftest. */}
   <div class='bleed min-[900px]:grid min-[900px]:grid-cols-[minmax(0,var(--measure))_minmax(0,1fr)] min-[900px]:gap-x-[var(--gap)] min-[900px]:items-start'>
-    <div class='hero-header min-[900px]:col-span-2'>
+    <div class='min-[900px]:col-span-2'>
       {/* 2026-11-14 (S040, second design read §1): nothing sits ABOVE a page's h1 any more. The descriptor used
           to sit here as an eyebrow; the words are the same ones D243 settled, and `check:copy` still asserts this
           string against `seo.title`, so only the position moved - the name first, then what it is, the way a
