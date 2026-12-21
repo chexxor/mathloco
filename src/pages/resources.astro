@@ -1,8 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import euclid1903 from '../assets/photos/horizon-euclid1903.png';
-import euler1910 from '../assets/photos/horizon-euler1910.png';
 // No Schedule band here: the compact width prints no date (D306), so it is
 // the home page's join band, not a next-event card - duplicating it on
 // /resources would restate the home page's How-it-works sentences on a
@@ -15,11 +12,8 @@ import euler1910 from '../assets/photos/horizon-euler1910.png';
     data/discord-threads.json). Categories B–F only; A ("Saying a problem
     clearly") is parked for lack of a seed. Societies are named as text:
     the link ceiling allows six hosts outside the footer, so only the two
-    operator-named bookstores and JetPens carry anchors. The two plates
-    in the right column are the site's own public-domain horizon leaves
-    (Euclid 1903, leaf 297; Slaught & Lennes 1910, leaf 122), re-used
-    with their provenance captions rather than new photography — the
-    venue/join photographs stay unpainted under their rulings.
+    operator-named bookstores and JetPens carry anchors. No plates on this page now: the two public-domain horizon leaves
+    (Euclid 1903, Slaught & Lennes 1910) rode with the removed categories.
     S141 order: intent rows I86–I88 first, evidence regenerated, then
     this markup. Reach is the closing band's "Resources" link (2a). */}
 <Layout title="Resources — Matheapolis" path="/resources">
@@ -29,87 +23,23 @@ import euler1910 from '../assets/photos/horizon-euler1910.png';
       Resources the club has actually discussed — and what it did with each one. The right column is the club's own thread gloss, not a pitch for the resource; it is what the people in the chat said.
     </p>
 
-    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Proofs and foundations</h2>
-    <div class="mt-4 space-y-6" data-lane="measure">
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Constructive foundations of hyperreal numbers</p>
-        <div>
-          <p class="text-body text-ink-2 font-body">Infinitesimals built from filters rather than assumed — a proof, not an assumption.</p>
-          <figure class="mt-3">
-            <Image src={euclid1903} alt="Solid figures: octahedron, dodecahedron, icosahedron." class="w-full" loading="lazy" decoding="async" />
-            <figcaption class="mt-2 text-micro text-ink-3 font-body">Euclid, The elements of Euclid for the use of schools and colleges (Macmillan, 1903), leaf 297 — Internet Archive.</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Frobenius theorem on division algebras</p>
-        <p class="text-body text-ink-2 font-body">Which real algebras let you divide, and what you give up to do it — one proof at a time.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Pigeonhole principle in proofs</p>
-        <p class="text-body text-ink-2 font-body">The one-line principle that forces a collision.</p>
-      </div>
-    </div>
-
-    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Counting and probability</h2>
-    <div class="mt-4 space-y-6" data-lane="measure">
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Stars and bars counting for ice cream cones</p>
-        <div>
-          <p class="text-body text-ink-2 font-body">Counting choices where repeats are allowed, with scoops as the picture people can hold.</p>
-          <figure class="mt-3">
-            <Image src={euler1910} alt="A construction with center O tangent to four arcs." class="w-full" loading="lazy" decoding="async" />
-            <figcaption class="mt-2 text-micro text-ink-3 font-body">Slaught &amp; Lennes, Plane geometry, with problems and applications (Allyn and Bacon, 1910), leaf 122 — Cornell University Library scan.</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Generating functions and binary representations</p>
-        <p class="text-body text-ink-2 font-body">Counting partitions with infinite products, one bit at a time.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Ramsey number R(3,3) and monochromatic triangles</p>
-        <p class="text-body text-ink-2 font-body">How many people at a party guarantee three who all know each other.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Gambler's ruin with draws</p>
-        <p class="text-body text-ink-2 font-body">How long a random walk lasts when a draw is possible — the people in the chat tracked it step by step.</p>
-      </div>
-    </div>
-
-    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Programming and proof tools</h2>
-    <div class="mt-4 space-y-6" data-lane="measure">
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Learning OCaml and functional programming</p>
-        <p class="text-body text-ink-2 font-body">The language the club is picking up, and the functional habits it brings.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Type systems for proof assistants</p>
-        <p class="text-body text-ink-2 font-body">The type systems behind the tools that check a proof line by line.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-        <p class="text-body font-medium text-ink">Verified compilers and the F* proof assistant</p>
-        <p class="text-body text-ink-2 font-body">Compilers whose correctness is proved, and F* as the tool people use to do it.</p>
-      </div>
-    </div>
-
     <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Communities and societies</h2>
-    <div class="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2" data-lane="measure">
+    <div class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3" data-lane="measure">
       <p class="text-body font-medium text-ink">Professional societies for mathematics and computing</p>
       <p class="text-body text-ink-2 font-body">AMS, MAA, SIAM, IEEE and ACM — what each one is for.</p>
     </div>
 
     <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Books and bookstores</h2>
     <div class="mt-4 space-y-6" data-lane="measure">
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2" data-cta-block="black-letter">
+      <div class="grid grid-cols-2 gap-x-4 gap-y-3" data-cta-block="black-letter">
         <p class="text-body font-medium text-ink"><a href="https://www.blackletterbook.com/" target="_blank" rel="noopener noreferrer" data-cta="black-letter" class="underline">Black Letter<span class="sr-only">, opens in a new tab</span></a></p>
         <p class="text-body text-ink-2 font-body">A bookstore the club goes to — visit it for a book the club reads.</p>
       </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2" data-cta-block="book-house">
+      <div class="grid grid-cols-2 gap-x-4 gap-y-3" data-cta-block="book-house">
         <p class="text-body font-medium text-ink"><a href="https://www.bookhouseindinkytown.com/" target="_blank" rel="noopener noreferrer" data-cta="book-house" class="underline">Book House<span class="sr-only">, opens in a new tab</span></a></p>
         <p class="text-body text-ink-2 font-body">The Dinkytown bookstore the club goes to — visit it for a book the club reads.</p>
       </div>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2" data-cta-block="jetpens-pencils">
+      <div class="grid grid-cols-2 gap-x-4 gap-y-3" data-cta-block="jetpens-pencils">
         <p class="text-body font-medium text-ink"><a href="https://www.jetpens.com/Rotating-Mechanical-Pencils/ct/2511" target="_blank" rel="noopener noreferrer" data-cta="jetpens-pencils" class="underline">Rotating mechanical pencils<span class="sr-only">, opens in a new tab</span></a></p>
         <p class="text-body text-ink-2 font-body">The pencils for the table — for homework, proofs, and everything else. Buy them from JetPens.</p>
       </div>

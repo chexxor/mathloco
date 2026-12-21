@@ -30,13 +30,13 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 122,
-  "claimed": 122,
+  "bodySentences": 112,
+  "claimed": 112,
   "intents": 91,
   "shipped": 76,
   "drafted": 0,
   "missing": 15,
-  "duplicateIntentIds": 15,
+  "duplicateIntentIds": 14,
   "sentencesOnWrongPage": 0,
   "labelLines": 5,
   "labelLinesUnclaimed": 0,
@@ -1923,8 +1923,7 @@
      "label": "Gambler's ruin with draws",
      "text": "how long a random walk lasts when a draw is possible",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
@@ -1938,16 +1937,14 @@
      "label": "Stars and bars counting for ice cream cones",
      "text": "counting choices where repeats are allowed, with scoops as the picture",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
      "label": "Ramsey number R(3,3) and monochromatic triangles",
      "text": "how many people at a party guarantee three who all know each other",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
@@ -2031,16 +2028,14 @@
      "label": "Constructive foundations of hyperreal numbers",
      "text": "infinitesimals built from filters rather than assumed",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
      "label": "Frobenius theorem on division algebras",
      "text": "which real algebras let you divide, and what you give up to do it",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
@@ -2054,8 +2049,7 @@
      "label": "Generating functions and binary representations",
      "text": "counting partitions with infinite products, one bit at a time",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
@@ -2083,8 +2077,7 @@
      "label": "Pigeonhole principle in proofs",
      "text": "the one-line principle that forces a collision",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
@@ -2119,16 +2112,14 @@
      "label": "Learning OCaml and functional programming",
      "text": "the language the club is picking up, and the functional habits it brings",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
      "label": "Type systems for proof assistants",
      "text": "the type systems behind the tools that check a proof line by line",
      "on": [
-      "/chat",
-      "/resources"
+      "/chat"
      ]
     },
     {
@@ -2149,8 +2140,7 @@
    "evidence": [],
    "fragmentsFound": [],
    "on": [
-    "/chat",
-    "/resources"
+    "/chat"
    ],
    "undeclared": []
   },
@@ -3281,56 +3271,6 @@
      "page": "/resources",
      "section": "Resources",
      "text": "The right column is the club's own thread gloss, not a pitch for the resource; it is what the people in the chat said."
-    },
-    {
-     "page": "/resources",
-     "section": "Proofs and foundations",
-     "text": "Infinitesimals built from filters rather than assumed — a proof, not an assumption."
-    },
-    {
-     "page": "/resources",
-     "section": "Proofs and foundations",
-     "text": "Which real algebras let you divide, and what you give up to do it — one proof at a time."
-    },
-    {
-     "page": "/resources",
-     "section": "Proofs and foundations",
-     "text": "The one-line principle that forces a collision."
-    },
-    {
-     "page": "/resources",
-     "section": "Counting and probability",
-     "text": "Counting choices where repeats are allowed, with scoops as the picture people can hold."
-    },
-    {
-     "page": "/resources",
-     "section": "Counting and probability",
-     "text": "Counting partitions with infinite products, one bit at a time."
-    },
-    {
-     "page": "/resources",
-     "section": "Counting and probability",
-     "text": "How many people at a party guarantee three who all know each other."
-    },
-    {
-     "page": "/resources",
-     "section": "Counting and probability",
-     "text": "How long a random walk lasts when a draw is possible — the people in the chat tracked it step by step."
-    },
-    {
-     "page": "/resources",
-     "section": "Programming and proof tools",
-     "text": "The language the club is picking up, and the functional habits it brings."
-    },
-    {
-     "page": "/resources",
-     "section": "Programming and proof tools",
-     "text": "The type systems behind the tools that check a proof line by line."
-    },
-    {
-     "page": "/resources",
-     "section": "Programming and proof tools",
-     "text": "Compilers whose correctness is proved, and F* as the tool people use to do it."
     },
     {
      "page": "/resources",
