@@ -214,14 +214,14 @@
     },
     {
       "id": "I06",
-      "intent": "the whole topic list is on the chat page, and every name there is one the club has actually talked about",
+      "intent": "the whole topic list is on the chat page, and every name there is a thread the club has actually talked about",
       "owner": "/",
       "status": "shipped",
       "needles": [
-        "the whole list is on the chat page"
+        "the whole list lives on the chat page"
       ],
       "ruling": "D524",
-      "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents."
+      "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents. Reworded 2026-12-21 under the vision letter §5 (the author's 'This is not me' pick); delegate draft in the approved Meetup voice, pending ratification."
     },
     {
       "id": "I07",
@@ -460,11 +460,11 @@
     },
     {
       "id": "I16",
-      "intent": "the club has its own Discord server and the invite adds you to it",
+      "intent": "join us on the club's discord server — the invite adds you straight in",
       "owner": "/chat",
       "status": "shipped",
       "needles": [
-        "the club keeps its own discord server"
+        "join us on the club's discord server"
       ],
       "ruling": "D525",
       "alsoOn": [
@@ -473,7 +473,8 @@
           "why": "the home page states the server exists in its own words; D525 keeps the sentence on /chat and leaves / with only the invite link",
           "ruling": "D525"
         }
-      ]
+      ],
+      "note": "Reworded 2026-12-21 under the vision letter §5 (the author's 'This is not me' pick); delegate draft in the approved Meetup voice, pending ratification."
     },
     {
       "id": "I17",

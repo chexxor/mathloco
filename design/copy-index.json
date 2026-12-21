@@ -27,13 +27,13 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 66,
-  "claimed": 66,
+  "bodySentences": 64,
+  "claimed": 64,
   "intents": 78,
   "shipped": 64,
   "drafted": 0,
   "missing": 14,
-  "duplicateIntentIds": 13,
+  "duplicateIntentIds": 12,
   "sentencesOnWrongPage": 0,
   "labelLines": 5,
   "labelLinesUnclaimed": 0,
@@ -41,15 +41,6 @@
  },
  "unclaimed": [],
  "doubleClaimed": [
-  {
-   "page": "/",
-   "section": "What we take up",
-   "text": "Threads that are open in the club's chat.",
-   "intents": [
-    "I04",
-    "I39"
-   ]
-  },
   {
    "page": "/conduct",
    "section": "What is not welcome",
@@ -388,17 +379,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "What we take up",
-     "text": "Threads that are open in the club's chat."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -419,7 +402,7 @@
     {
      "page": "/",
      "section": "What we take up",
-     "text": "Any of them can be dropped mid-sentence, and the list changes when the chat changes."
+     "text": "Any of them can be dropped mid-sentence, and the list changes as the chat does."
     }
    ],
    "fragmentsFound": [],
@@ -430,13 +413,13 @@
   },
   {
    "id": "I06",
-   "intent": "the whole topic list is on the chat page, and every name there is one the club has actually talked about",
+   "intent": "the whole topic list is on the chat page, and every name there is a thread the club has actually talked about",
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
-   "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents.",
+   "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents. Reworded 2026-12-21 under the vision letter §5 (the author's 'This is not me' pick); delegate draft in the approved Meetup voice, pending ratification.",
    "needles": [
-    "the whole list is on the chat page"
+    "the whole list lives on the chat page"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -446,7 +429,7 @@
     {
      "page": "/",
      "section": "What we take up",
-     "text": "The whole list is on the chat page, and every name there is one the club has actually talked about."
+     "text": "The whole list lives on the chat page — every name there is a thread the club has actually talked about."
     }
    ],
    "fragmentsFound": [],
@@ -695,23 +678,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "How it works",
-     "text": "Bring nothing, prepare nothing, and bring a question if you have one."
-    },
-    {
-     "page": "/join",
-     "section": "What we do",
-     "text": "Bring nothing, prepare nothing, and bring a question if you have one."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/",
-    "/join"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -805,12 +774,13 @@
   },
   {
    "id": "I16",
-   "intent": "the club has its own Discord server and the invite adds you to it",
+   "intent": "join us on the club's discord server — the invite adds you straight in",
    "owner": "/chat",
    "status": "shipped",
    "ruling": "D525",
+   "note": "Reworded 2026-12-21 under the vision letter §5 (the author's 'This is not me' pick); delegate draft in the approved Meetup voice, pending ratification.",
    "needles": [
-    "the club keeps its own discord server"
+    "join us on the club's discord server"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -820,12 +790,12 @@
     {
      "page": "/",
      "section": "How it works",
-     "text": "The club keeps its own Discord server, and the invite adds you to it."
+     "text": "Join us on the club's Discord server — the invite adds you straight in."
     },
     {
      "page": "/chat",
      "section": "You can meet us in the chat",
-     "text": "The club keeps its own Discord server, and the invite adds you to it."
+     "text": "Join us on the club's Discord server — the invite adds you straight in."
     }
    ],
    "fragmentsFound": [],
@@ -872,7 +842,7 @@
     {
      "page": "/join",
      "section": "What we do",
-     "text": "A social: an afternoon around a table at a bakery or a coffee shop."
+     "text": "A social is an afternoon around a table at a bakery or a coffee shop, talking over whatever people brought."
     }
    ],
    "fragmentsFound": [],
@@ -899,7 +869,7 @@
     {
      "page": "/join",
      "section": "What we do",
-     "text": "A study session: an evening working side by side on whatever each person is learning, with help when someone asks for it."
+     "text": "A study session is an evening working side by side on whatever each person is learning — we help each other when someone asks."
     }
    ],
    "fragmentsFound": [],
@@ -1267,7 +1237,7 @@
     {
      "page": "/join",
      "section": "Follow the club",
-     "text": "Somebody from the club reads the channel, and the place to ask is the club's Discord server — the invite joins you to it."
+     "text": "The club's Discord server is the place — the invite joins you to it, and people from the club read the channel."
     }
    ],
    "fragmentsFound": [],
@@ -1439,7 +1409,7 @@
     {
      "page": "/",
      "section": "What we take up",
-     "text": "Threads that are open in the club's chat."
+     "text": "The threads open in the club's chat — proofs, problems, and whatever someone has been curious about lately."
     },
     {
      "page": "/conduct",
@@ -2760,7 +2730,7 @@
     {
      "page": "/chat",
      "section": "Tools and communities the club is learning",
-     "text": "The summary covers the channel's last seven days, and is written once the week settles."
+     "text": "No summary this week yet — it covers the last seven days of chat, and lands once the week wraps up."
     }
    ],
    "fragmentsFound": [],

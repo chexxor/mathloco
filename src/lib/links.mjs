@@ -124,7 +124,7 @@ export const CALL_TO_ACTION = {
     nounWords: ['server', 'chat'],
     host: 'discord.com',
     configKey: 'discordInvite',
-    says: 'The club keeps its own Discord server, and the invite adds you to it.',
+    says: 'Join us on the club\'s Discord server — the invite adds you straight in.',
   },
   // The club's standing group on Meetup — the group root, not a date (D361's two tiers: “joining a thing that
   // persists, which is not a question about a date”). Its sentence is the clause `/join` already paints from

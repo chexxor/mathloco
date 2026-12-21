@@ -1,24 +1,20 @@
 # The author's vision — an ask, 2026-11-19
 
-This is a **letter the author has not sent**. It is the tracked home of the one thing the copy mechanism
+This is a **letter the author sent on 2026-12-21**. It is the tracked home of the one thing the copy mechanism
 cannot supply: what the club's own author means when they say the site is for someone. `design/copy-contract.json`
 points at it, and `npm run check:copy-contract` reads it. Everything below the questions is written by the
 delegate and is a draft; the words the author puts in the bracketed slots are the author's, and they are the
 only place a section's reader, its goal, and its voice get ruled.
 
-**Where the letter stands.** The author answered on 2026-11-19, in their own words, for question 1 (one
-reader, all five pages), two of the four slots in question 2, and most of question 3. Those answers are landed
-below with their date beside each one. The brackets that are left — after `/` and after `/dates` in question 2,
-question 4's three sentences, question 5's one sentence — are why `status` still reads `unsent`: the gate
-(`vision-letter-shipped-while-unfilled`) fails a `sent` letter with a bracket under it, and it is right to, because
-half an author's answers is not the site's vision. Question 3 also carries a half the author could not answer —
-"I don't know what we should *not* communicate. I'll need ideas from you" — so the delegate's list of candidates
-is filed below as a proposal the author picks from, and picking from it is the errand's, not this seat's.
-
+**Where the letter stands.** The author answered on 2026-11-19 (question 1 for all pages,
+   question 2 for `/join` and `/chat`, most of question 3) and completed it on 2026-12-21 (question 2 for
+   `/` and `/dates` and, by extension to all eight pages, `/conduct`, `/privacy` and `/404`; the question 3
+   pick; the three question 4 sentences from the Meetup descriptions; the question 5 picks). `status` reads
+   `sent`; the gate (`vision-letter-shipped-while-unfilled`) would fail any bracket that survived under it.
 **Rules this letter keeps.** A slot stays bracketed, in the DESIGN.md convention, until the author fills it — DESIGN.md's Copy rule:
 brackets stay until a source exists, and an unfilled slot never ships as a fact. The delegate does not answer
-these questions in place of the author; it files the letter and runs the gate. When the author fills the slots,
-they change one word here — `status: unsent` to `status: sent` — and the gate fails while any bracket remains
+these questions in place of the author; it files the letter and runs the gate. When the author filled the slots,
+they changed one word here — `status: unsent` to `status: sent` — and the gate failed while any bracket remained
 (`vision-letter-shipped-while-unfilled`), so a half-filled letter cannot become the site's vision.
 
 **What the letter changes when it is sent.** `design/copy-contract.json` holds one row per section of every
@@ -48,11 +44,24 @@ Answer in the words the club uses, not in the words a page uses about itself.
      reader for all pages, so the page keeps the reader and its **copy** has to move: a visitor who has never
      attended does not want a shelf of finished dates, they want to know the club has been real for a while and
      is still going. The copy half is MS39's, and it is still open.
+   - `/conduct` — the same (confirmed by the author, 2026-12-21: the letter covers every page, S241/D702).
+   - `/privacy` — the same (confirmed by the author, 2026-12-21).
+   - `/404` — `anyone`: chrome and a designed state a stranger and a member both need, written once (the
+     contract's `anyone` audience, confirmed by the author, 2026-12-21).
 2. **What can that reader DO when they leave the page?** One verb and its object each, in the author's own
    words — a place, a date, a thing to carry, a question to ask, a channel to open. If the answer is "nothing;
    they only learn what the club is", say that, and say which page is allowed to be like that.
-   - after reading `/` — [what they can do — the author answered for `/join` and `/chat` only]
-   - after reading `/dates` — [what they can do — the author answered for `/join` and `/chat` only]
+   - after reading `/` — "A visitor should be able to decide whether this group is for them, and a primary
+     goal of this website is to give enough information and in a friendly and welcoming way, to encourage
+     people to try reaching out and/or meeting up to chat. A visitor should also be able to actually do
+     those things, join our online chat rooms and be linked to places to RSVP to an event." (the author,
+     2026-12-21). **Both states** (the author's "why not both?", 2026-12-21): the goal is written for the
+     page with a date set *and* for the empty state, which carries its own goal in the contract's
+     `variants` mechanism.
+   - after reading `/dates` — the same answer as for `/`, above (the author, 2026-12-21, one answer for
+     both pages): decide whether the group is for them, be encouraged in a friendly and welcoming way to
+     reach out and/or meet up to chat, and actually do it — join the online chat rooms and be linked to
+     places to RSVP to an event. **Both states**: with a date set and in the empty state.
    - after reading `/join` — "they should have a path from this page to a page that is dedicated towards
      persuading the visitor that joining is a good choice for them" (the author, 2026-11-19). **No such page
      exists today**: `/join` is the page, and its own sections are the persuasion. So this answer names a
@@ -65,6 +74,15 @@ Answer in the words the club uses, not in the words a page uses about itself.
      written for that round: the persuasion is the author's words, moved, because a seat may not invent a
      promise in order to make a page persuasive. The sixth route stays parked, and what un-parks it is a
      communication read saying the page cannot carry the pitch, not another copy round.
+   - after reading `/conduct` — the same answer as for `/` and `/dates`, above (confirmed by the author,
+     2026-12-21): a visitor who has never attended can tell whether the group is for them, and can reach
+     out or meet up. The reporting row additionally addresses a member who needs to raise something —
+     that second reader is stated in the contract row with its reason (`shiftWhy`), not silent.
+   - after reading `/privacy` — the same answer as for `/` and `/dates`, above (confirmed by the author,
+     2026-12-21): a visitor can tell, before deciding whether to come, what this site collects, shares
+     and remembers, and can then reach out or meet up.
+   - after reading `/404` — they get back to a date, the chat, or home, rather than a dead end (the
+     contract's goal, confirmed by the author, 2026-12-21).
    - after reading `/chat` — "an understanding of what the group has chatted about recently, so they can be sure
      the group is alive recently and still taking actions and that there are real humans active behind the
      scenes" (the author, 2026-11-19). The shipped page does not give that today: its thread list is
@@ -109,19 +127,48 @@ Answer in the words the club uses, not in the words a page uses about itself.
      - **a photograph** — "photographs will come later." That is a record on MS32, not an un-park: the row keeps
        both of its clauses (a real meeting photograph ≥1600px 3:2 natural light, and the `<role>-<mediaUid>`
        name) and nothing ships until both hold.
-   - **What remains refused:** [the list the author asked the delegate to propose — filed below, and the
-     author's pick from it is still open]
+   - **The author's pick from the proposal below, 2026-12-21:** all rows are **kept off** except two
+     dispositions: **(1) what someone brings / must prepare is removed from the site** — "each event
+     might have different requirements" (the author, 2026-12-21), so the `bring` slot is emptied and
+     both particulars lists lose the row; and **(4) what the club is for is stated positively, in the
+     author's words**: "the club is a group of like-minded people. People who want to understand
+     foundations of things and improve their understanding of the world." The ambience, hours and
+     parking claims stay refused; the positive definition is the club's own. Row (11), the adversarial
+     refusal, is kept off; whether a gate is built for it is still open (the census row H1b holds it
+     meanwhile). The current-focus tension is settled the same day: **"no current focus" comes out of
+     the `/join` sentence** — the chat thread list is the derivation. Cadence painting: `/dates` only
+     (the author's answer, 2026-12-21, re-confirming S164/D559).
 4. **Three sentences in your own voice.** Copy three sentences you wrote about the club — from a message, a
    post, an email — the way you would say it to a person. Not three adjectives about the tone: the sentences.
    The gate cannot check these; a reader comparing the shipped copy against them can, and that comparison is
    what makes the voice one thing rather than a wish.
-   - [your sentence one]
-   - [your sentence two]
-   - [your sentence three]
+   - "Whether you are a seasoned mathematician or simply mathematically minded, you are welcome here.
+     Bring your books or notes and your curiosity." (from the club's Meetup event descriptions,
+     scraped 2026-12-21 at the author's direction; approved by the author, 2026-12-21)
+   - "We gather twice a month on weekday evenings to work in parallel. We are each on our own path but
+     let's help each other to continue our studies and learning." (Meetup event descriptions, scraped
+     2026-12-21; approved by the author, 2026-12-21)
+   - "We look forward to learning alongside you!" (Meetup event descriptions, scraped 2026-12-21;
+     approved by the author, 2026-12-21, as the swap for the algorithm sentence)
 5. **What would make a stranger stop reading?** Name the sentence on a shipped page that reads to you as
    somebody else's writing. One sentence per page is enough to start; the census that prints every candidate is
    `npm run check:copy-contract --print-hollow`.
-   - [the sentence, and the page it sits on]
+   - "Threads that are open in the club's chat. Any of them can be dropped mid-sentence, and the list
+     changes when the chat changes." — `/` (the author, 2026-12-21: "This is not me")
+   - "The whole list is on the chat page, and every name there is one the club has actually talked
+     about." — `/` (the author, 2026-12-21: "This is not me")
+   - "The club keeps its own Discord server, and the invite adds you to it." — the Discord door's
+     sentence in `src/lib/links.mjs`, painted on `/` and `/chat` (the author, 2026-12-21: "This is not me")
+   - "A social: an afternoon around a table at a bakery or a coffee shop. A study session: an evening
+     working side by side on whatever each person is learning, with help when someone asks for it." —
+     `/join` (the author, 2026-12-21: "This is not me")
+   - "No summary this week. The summary covers the channel's last seven days, and is written once the
+     week settles." — `/chat` (delegate audit candidate, approved by the author, 2026-12-21)
+   - "The dates still to come are the page of record." — `/past` (delegate audit candidate, approved
+     by the author, 2026-12-21)
+   - "Want to ask something before you turn up? Somebody from the club reads the channel, and the place
+     to ask is the club's Discord server — the invite joins you to it." — `/join` (delegate audit
+     candidate, approved by the author, 2026-12-21)
 
 ## What each answer changes, by hand
 

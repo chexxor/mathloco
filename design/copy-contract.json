@@ -7,8 +7,8 @@
   "why": "Every section of a built page is a function of three inputs: the reader it is written for, what that reader can do or believe once they leave the section, and the voice register it is written in. The communication reviews priced lines of copy (rounds 6, 7, 8) and never once asked those three questions of a section, so thirty-odd rounds of line edits produced a patchwork: sentences that pass every shape rule - length, duplication, source, anchor ceiling, escapes, dated surfaces - while carrying nothing a reader can act on. This record is the missing address: it names the reader per section, and npm run check:copy-contract fails when a section has no reader, when a page addresses two readers in one voice, or when the count of sentences carrying no reader-usable fact gets longer.",
   "vision": {
     "letter": "docs/the-authors-vision-2026-11-19.md",
-    "status": "unsent",
-    "note": "The site's one vision belongs to the author of the club, not to the delegate. The letter exists as a scaffold, and its slots stay bracketed until the author fills them (DESIGN.md's Copy rule: brackets stay until a source exists). The gate fails a letter that calls itself sent while any slot is still bracketed; an unsent letter prints and exits 0, because sending it is the operator's ask, parked with its trigger in PLAN.md §Milestones. Until the letter is sent, every row below carries settledBy naming the delegate as its author, and the rows are a draft the author corrects rather than a vision anyone owns. The author answered parts of the letter on 2026-11-19: question 1 for all five pages, question 2 for `/join` and `/chat` only, and most of question 3. Those answers are landed in the letter's slots beside their date, and the rows whose reader the letter settles now say so in `settledBy` instead of reading a blanket draft. `status` stays `unsent` because brackets remain - after `/` and `/dates` in question 2, question 4's three sentences, question 5's one sentence - and the gate fails a `sent` letter with a bracket under it."
+    "status": "sent",
+    "note": "The site's one vision belongs to the author of the club. The letter was sent on 2026-12-21 (S241/D702: it covers all eight routes); every bracket is filled, and the rows below now carry the author's words for audience, goal and style. The gate fails a letter that calls itself sent while any slot is still bracketed; it reads `status` from this record and the brackets from the letter."
   },
   "audiences": {
     "first-visitor": "the author's words, 2026-11-19: 'visitors who have never attended an event' - a person who has never met the club and is deciding whether to come; the author ruled this reader for every page, so no page is written for a member or for a feed subscriber",
@@ -17,10 +17,10 @@
     "anyone": "chrome and states a stranger and a member both need, written once - a 404, a nav, an exit band"
   },
   "styles": {
-    "club-voice": "the club speaking about itself: present tense, no marketing, no promise the tree cannot ground (D92, D379's register)",
-    "invitation": "a sentence that says do something, addressed to a person: come, bring, ask, sign up",
-    "data-voice": "a line naming a fact and where it came from, in D322's provenance register",
-    "state-voice": "a designed state naming what is missing, where the record lives, and the path out (record 0010: missing content is a designed state, never a blank)"
+    "club-voice": "the club speaking as a group of like-minded people who want to understand foundations of things and improve their understanding of the world (the operator's Q3 definition, 2026-12-21): present tense, warm, welcoming — 'Whether you are a seasoned mathematician or simply mathematically minded, you are welcome here. Bring your books or notes and your curiosity.' and 'We look forward to learning alongside you!' (the letter's Q4 sentences, 2026-12-21); no marketing, no promise the tree cannot ground (D92, D379)",
+    "invitation": "a sentence that says do something, addressed to a person: come, bring, ask, sign up — in the club's own voice, e.g. 'If you have an algorithm or related topic you want to discuss, come and hang out with us!' (the Meetup voice the letter's Q4 sentences are drawn from, 2026-12-21)",
+    "data-voice": "a line naming a fact and where it came from, in D322's provenance register — the letter's Q4 sentences ground the club-voice end of the spectrum; data-voice stays the provenance end (the /dates built-on line, the /privacy disclosure)",
+    "state-voice": "a designed state naming what is missing, where the record lives, and the path out (record 0010: missing content is a designed state, never a blank) — register unchanged by the letter; the Q5 rewrites of 2026-12-21 keep state sentences in the club's voice"
   },
   "pages": [
     {
@@ -30,25 +30,25 @@
         {
           "section": "We work through math together",
           "audience": "first-visitor",
-          "goal": "they can name the club, place it in a city, see the next date and the place it is at, and start by signing up for that date or reading the chat - and believe, from the proof line at the card, that the club is established and active (its rating and its founding year, each fetched and dated; the member count is fetched and dated in the snapshot, and D265 keeps it off the page), that the club is a group of people who socialize around logic, games, and solving problems and that anyone is welcome to join, and that a named person answers a question before they turn up, that they can find the table once inside (people with math books out, or a table tent naming the group), and that the venues the club has used have no steps",
+          "goal": "The operator's vision letter (sent 2026-12-21, Q2, both states): the visitor can decide whether the group is for them, is given enough information in a friendly and welcoming way that encourages them to reach out and/or meet up to chat, and can actually do it — join the online chat rooms and be linked to places to RSVP to an event. they can name the club, place it in a city, see the next date and the place it is at, and start by signing up for that date or reading the chat - and believe, from the proof line at the card, that the club is established and active (its rating and its founding year, each fetched and dated; the member count is fetched and dated in the snapshot, and D265 keeps it off the page), that the club is a group of people who socialize around logic, games, and solving problems and that anyone is welcome to join, and that a named person answers a question before they turn up, that they can find the table once inside (people with math books out, or a table tent naming the group), and that the venues the club has used have no steps",
           "ms44": "MS44 R4 (S119, the operator's walk of 2026-11-26): this block answers and does not explain. As of 2026-11-27 the meeting block is a two-zone card (`data-event-rail` before `data-event-copy`, the grammar /dates rows already carry) and the 'There is no syllabus...' paragraph sits under 'How it works' instead; design/section-scope.json is the record check:section-scope reads.",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; section renamed with the h1 under S221/D621 (2026-12-09): the masthead now carries the claim, the wordmark stays in the header nav and footer, and the lede's first sentence names the club; MS86 (D679, the service audit's P1-1, 2026-12-17) adds the three beliefs the proof cluster carries - fetched standing proof, audience, named contact - to the goal as a delegate draft pending the operator's ratification, the goal's own workflow listing new sentences in the session report; MS86 logistics (D680, the operator's answers of 2026-12-17) add the finding-the-table and step-free beliefs as a delegate draft pending ratification"
+          "settledBy": "reader and goal ruled by the operator's vision letter, sent 2026-12-21 (Q1, Q2 both states); style grounded in the letter's Q4 sentences. reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; section renamed with the h1 under S221/D621 (2026-12-09): the masthead now carries the claim, the wordmark stays in the header nav and footer, and the lede's first sentence names the club; MS86 (D679, the service audit's P1-1, 2026-12-17) adds the three beliefs the proof cluster carries - fetched standing proof, audience, named contact - to the goal as a delegate draft pending the operator's ratification, the goal's own workflow listing new sentences in the session report; MS86 logistics (D680, the operator's answers of 2026-12-17) add the finding-the-table and step-free beliefs as a delegate draft pending ratification"
         },
         {
           "section": "What we take up",
           "audience": "first-visitor",
-          "goal": "they can recognise at least one subject as something they would want to think about, and they know the chat is where a thread lives",
+          "goal": "The operator's vision letter (sent 2026-12-21, Q2, both states): the visitor can decide whether the group is for them, is given enough information in a friendly and welcoming way that encourages them to reach out and/or meet up to chat, and can actually do it — join the online chat rooms and be linked to places to RSVP to an event. they can recognise at least one subject as something they would want to think about, and they know the chat is where a thread lives",
           "ms44": "MS44 R1 (S119): as of 2026-11-27 this band paints threads and the chat pointer only. The host line, the first-year line and the Meetup sentence left it - two went to the closing block, one to the schedule band - and the more-topics action is a control-weighted keyline control that ends the section (round 25 priced it: 118x18 inline -> 159x32 control, +4px of section). check:section-scope fails the build if a fact comes back here.",
           "style": "club-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+          "settledBy": "reader and goal ruled by the operator's vision letter, sent 2026-12-21 (Q1, Q2 both states); style grounded in the letter's Q4 sentences. reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         },
         {
           "section": "How it works",
           "audience": "first-visitor",
-          "goal": "they can decide whether to come: when the club meets (the Rhythm row - the ratified cadence string from src/content.json's rhythmClaim slot, round 10 D5 / S222 / D622, identical to /dates' lede and /join's Rhythm row), what to carry, what it costs, and how many people sit around the table. Round 10 D4 (S222/D622) took two rows out: the Format row (the no-syllabus paragraph - a 40-word paragraph in a list whose other rows are single sentences; I12 moves to missing with the sentence quoted) and the Changes row (the date-change caveat at equal weight to 'Cost: Free' - hedging that suppresses action; the caveat travels on /dates' lede, I14, and the band's data-note, I38)",
+          "goal": "The operator's vision letter (sent 2026-12-21, Q2, both states): the visitor can decide whether the group is for them, is given enough information in a friendly and welcoming way that encourages them to reach out and/or meet up to chat, and can actually do it — join the online chat rooms and be linked to places to RSVP to an event. they can decide whether to come: when the club meets (the Rhythm row - the ratified cadence string from src/content.json's rhythmClaim slot, round 10 D5 / S222 / D622, identical to /dates' lede and /join's Rhythm row), what to carry, what it costs, and how many people sit around the table. Round 10 D4 (S222/D622) took two rows out: the Format row (the no-syllabus paragraph - a 40-word paragraph in a list whose other rows are single sentences; I12 moves to missing with the sentence quoted) and the Changes row (the date-change caveat at equal weight to 'Cost: Free' - hedging that suppresses action; the caveat travels on /dates' lede, I14, and the band's data-note, I38)",
           "style": "invitation",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+          "settledBy": "reader and goal ruled by the operator's vision letter, sent 2026-12-21 (Q1, Q2 both states); style grounded in the letter's Q4 sentences. reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
         }
       ]
     },
@@ -59,9 +59,9 @@
         {
           "section": "No date is set yet.",
           "audience": "first-visitor",
-          "goal": "they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences. Round 21 §1 (letter 2026-12-17) re-spoke the masthead: the heading counts every date the calendar holds - “One date on the calendar.”, “Two dates on the calendar.”, “{N} dates on the calendar.” - and the year-filtered branch with its “The next dates, and what happens at each” heading dies with it, because §1 counts the calendar, not the year. The lede is the ratified rhythm claim (round 10 D5, **S222**/**D622**, the src/content.json `rhythmClaim` slot) plus the publication horizon “Dates are set a few weeks ahead.” (the `datesAhead` slot, intent I76); the round-11 §4 W8 pause sentence is GONE - §1 bans it and calls it false while the feed holds one date: a schedule sentence describes the pattern, it does not assert the next occurrence. The closing sentence carries where a date change reaches the reader (“A date can change or be cancelled - check this page before you plan around one. RSVP on Meetup and you will be told if it moves.”), and `notifyLine` leaves the page with it - the follow sentence under each row names the platforms instead. The heading text carries the count, so a harvest that changes it makes this row stale on purpose - the contract's job is to force the decision each time the heading changes.",
+          "goal": "The operator's vision letter (sent 2026-12-21, Q2, both states): the visitor can decide whether the group is for them, is given enough information in a friendly and welcoming way that encourages them to reach out and/or meet up to chat, and can actually do it — join the online chat rooms and be linked to places to RSVP to an event. they can tell which of the two formats is theirs, they can trust the dates below as read from the club's own calendar rather than typed by the page, they know how a change to one of those dates reaches them, and when the window holds no date at all they can name the two platforms the club posts a date on and the person they can ask - the operator's letter of 2026-12-03 (**S163**, **D558**) is what replaced the chat-topic list with those sentences. Round 21 §1 (letter 2026-12-17) re-spoke the masthead: the heading counts every date the calendar holds - “One date on the calendar.”, “Two dates on the calendar.”, “{N} dates on the calendar.” - and the year-filtered branch with its “The next dates, and what happens at each” heading dies with it, because §1 counts the calendar, not the year. The lede is the ratified rhythm claim (round 10 D5, **S222**/**D622**, the src/content.json `rhythmClaim` slot) plus the publication horizon “Dates are set a few weeks ahead.” (the `datesAhead` slot, intent I76); the round-11 §4 W8 pause sentence is GONE - §1 bans it and calls it false while the feed holds one date: a schedule sentence describes the pattern, it does not assert the next occurrence. The closing sentence carries where a date change reaches the reader (“A date can change or be cancelled - check this page before you plan around one. RSVP on Meetup and you will be told if it moves.”), and `notifyLine` leaves the page with it - the follow sentence under each row names the platforms instead. The heading text carries the count, so a harvest that changes it makes this row stale on purpose - the contract's job is to force the decision each time the heading changes.",
           "style": "data-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; heading composition ruled by the round-11 critique §1.3 (2026-12-10); masthead re-spoken by round 21 §1 (letter 2026-12-17) (the generated count heading, the rhythm-plus-horizon lede, the pause deleted, the closing sentence's ruling); lede pause ruled by the round-11 critique §4 W8 (2026-12-10) and deleted by round 21 §1 (letter 2026-12-17) Zero state (round 21 §2, letter 2026-12-17): the H1 is the §2 zero-state string while all.length === 0; the count forms return with a date.",
+          "settledBy": "reader and goal ruled by the operator's vision letter, sent 2026-12-21 (Q1, Q2 both states); style grounded in the letter's Q4 sentences. reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19; heading composition ruled by the round-11 critique §1.3 (2026-12-10); masthead re-spoken by round 21 §1 (letter 2026-12-17) (the generated count heading, the rhythm-plus-horizon lede, the pause deleted, the closing sentence's ruling); lede pause ruled by the round-11 critique §4 W8 (2026-12-10) and deleted by round 21 §1 (letter 2026-12-17) Zero state (round 21 §2, letter 2026-12-17): the H1 is the §2 zero-state string while all.length === 0; the count forms return with a date.",
           "ms76": "MS76 (S177, S182, D573, D578): the series headings are gone, so the page has one section - the list itself. `scripts/check-date-order.mjs` holds the chronological order, `scripts/check-row-labels.mjs` holds the label each row carries, and the 'How it works' card is deleted from this route (the same eight sentences shipped verbatim on `/` @measured 2026-12-05 by `node .design/tmp-repeat.mjs`). Round 9 (D614): the section's heading is now the derived count claim; the row moved with it in the same commit (a row that names a heading the build stopped making is contract-stale by design).",
           "variants": [
             {
@@ -226,35 +226,36 @@
           "audience": "first-visitor",
           "goal": "a visitor who has never attended can tell, before deciding whether the room is for them, that this page is the club's own statement of what the table asks - who may come, how the table is shared, what is not welcome, what happens when something goes wrong, and who sets it (MS75). The heading is the plain word because the tagline is metadata-only (R8, D673) and the band link, the h1 and the route carry one name (D309)",
           "style": "club-voice",
-          "settledBy": "the page and its heading are the operator's sign-off of the assembled conduct text, 2026-12-16 (D673, goal mxpnxa9s); the audience is the site's standing reader (operator's letter of 2026-11-19); style is a delegate draft in the club-voice register the chat and problems rows already carry, changeable in one edit"
+          "settledBy": "the page and its heading are the operator's sign-off of the assembled conduct text, 2026-12-16 (D673, goal mxpnxa9s); the audience is the site's standing reader (operator's letter of 2026-11-19); style is a delegate draft in the club-voice register the chat and problems rows already carry, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         },
         {
           "section": "Anyone can come",
           "audience": "first-visitor",
           "goal": "a visitor who has never attended knows the door is open: no membership, no RSVP beyond a name, nobody chosen by age, experience or field of study - the draft's §1 as signed, with the membership rule the index owns elsewhere (I10) stated in the page's own words",
           "style": "club-voice",
-          "settledBy": "the draft's §1, signed off 2026-12-16 (D673); the goal's reading is a delegate summary of the signed sentences, changeable in one edit"
+          "settledBy": "the draft's §1, signed off 2026-12-16 (D673); the goal's reading is a delegate summary of the signed sentences, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         },
         {
           "section": "The table is shared",
           "audience": "first-visitor",
           "goal": "a visitor can picture the room before arriving: people work on what they brought, nobody teaches and nobody tests, and the shared table has three named ways it stops being shared - the draft's §2 as signed, framing clause dropped, with the study rule the index owns elsewhere (I29) stated in the page's own words",
           "style": "club-voice",
-          "settledBy": "the draft's §2, signed off 2026-12-16 (D673); the goal's reading is a delegate summary of the signed sentences, changeable in one edit"
+          "settledBy": "the draft's §2, signed off 2026-12-16 (D673); the goal's reading is a delegate summary of the signed sentences, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         },
         {
           "section": "What is not welcome",
           "audience": "first-visitor",
           "goal": "a visitor knows the behaviour that is not welcome at a meeting or in the club's chat, and that 'I was just joking' is not a defence - the draft's §3 as signed, which is also the chat coverage the operator ruled (no separate variant: the existing sentence reaches the chat)",
           "style": "club-voice",
-          "settledBy": "the draft's §3, signed off 2026-12-16 (D673); the chat-coverage reading is the operator's third ruling of 2026-12-15 carried by D673; the goal's phrasing is a delegate summary, changeable in one edit"
+          "settledBy": "the draft's §3, signed off 2026-12-16 (D673); the chat-coverage reading is the operator's third ruling of 2026-12-15 carried by D673; the goal's phrasing is a delegate summary, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         },
         {
           "section": "What happens when something goes wrong",
           "audience": "first-visitor",
           "goal": "a visitor - or a member who needs to raise something - knows the reporting route (whoever runs the evening, the chat, or Alex Berg, who sets the club's dates and reads the chat) and the consequence the club asks: the behaviour stops, or the person may not be invited back - the draft's §4 as signed, bracket filled by the operator's concerns-to-Alex-Berg ruling, with consequence 4a named",
           "style": "club-voice",
-          "settledBy": "the draft's §4, signed off 2026-12-16 (D673); the bracket fill and consequence 4a are the operator's rulings of 2026-12-15 carried by D673; the goal's phrasing is a delegate summary, changeable in one edit"
+          "settledBy": "the draft's §4, signed off 2026-12-16 (D673); the bracket fill and consequence 4a are the operator's rulings of 2026-12-15 carried by D673; the goal's phrasing is a delegate summary, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences.",
+          "shiftWhy": "This row additionally addresses a member who needs to raise something — the reporting route is a duty the club owes its own people, not only a promise to visitors (letter Q2, /conduct, 2026-12-21)."
         }
       ]
     },
@@ -280,7 +281,7 @@
           "audience": "anyone",
           "goal": "they get back to a date, the chat, or home, rather than a dead end",
           "style": "state-voice",
-          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+          "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19 Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         }
       ]
     },
@@ -293,35 +294,35 @@
           "audience": "first-visitor",
           "goal": "a visitor who has never attended knows, before deciding whether to come, what this site collects, shares and remembers - no cookies or analytics, the chat summary's messages sent to Anthropic with usernames removed and kept as a summary for one day, the sign-up platform choice remembered in their own browser, and sign-up links that leave for Meetup, Discord and Facebook (operator answers 2a, 2026-12-20, D700)",
           "style": "club-voice",
-          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         },
         {
           "section": "What this site does not collect",
           "audience": "first-visitor",
           "goal": "a visitor believes the site sets no cookies, runs no analytics, and keeps nothing about a page they read",
           "style": "club-voice",
-          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         },
         {
           "section": "What the chat summary sends",
           "audience": "first-visitor",
           "goal": "a visitor knows the /chat summary is written from the last week of Discord messages, that the messages go to Anthropic with usernames taken out first, that only the summary is kept for one day, and that a wrong summary is gone within one day on its own (2a-Q2 2, 2a-Q4 2)",
           "style": "club-voice",
-          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         },
         {
           "section": "What this site remembers",
           "audience": "first-visitor",
           "goal": "a visitor knows the sign-up platform choice is remembered in their own browser only, never leaves it, and clears from the browser's settings (2a-Q3 a)",
           "style": "club-voice",
-          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         },
         {
           "section": "Where your links go",
           "audience": "first-visitor",
           "goal": "a visitor knows the sign-up links leave this site for Meetup, Discord and Facebook, whose own privacy statements govern what happens next",
           "style": "club-voice",
-          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit"
+          "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         }
       ]
     }
