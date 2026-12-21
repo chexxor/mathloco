@@ -1,6 +1,5 @@
 ---
 import HeroSection from '../components/HeroSection.astro';
-import HorizonBand from '../components/HorizonBand.astro';
 import Layout from '../layouts/Layout.astro';
 import Schedule from '../components/Schedule.astro';
 import WhyJoinUs from '../components/WhyJoinUs.astro';
@@ -33,7 +32,8 @@ const datesPainted = Boolean(headlineMeeting(upcoming(), todayIn(), clockNow()))
 <Layout title='Matheapolis — a Minneapolis math club' path="/" datesPainted={datesPainted}>
   <HeroSection />
   <WhyJoinUs />
-  <HorizonBand />
+  {/* HorizonBand (the Slaught & Lennes leaf 122 plate) moved to /join on
+      2026-12-21, operator: the diagram belongs with the ways in. */}
   {/* D306 (2026-11-14, superseding the date half of D227): the homepage prints NO date — `/schedule` is the only
       surface that does, and `check:dated-surfaces` fails any other page that prints one. What this band carries is
       the join mechanics D228 merged into it (heading, "How it works", the roster sentence and its age, the photo

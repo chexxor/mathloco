@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import config from '../config.json';
 import MeetingPointer from '../components/MeetingPointer.astro';
+import HorizonBand from '../components/HorizonBand.astro';
 import { JOIN_KIND_COPY, joinChannels, paintedKinds } from '../lib/rsvp.mjs';
 import { answers, content, value } from '../lib/content.ts';
 // Round 9 §4 (composition brief 2026-12-09) ruled this route's tonal mass as a band carrying the next
@@ -400,6 +401,12 @@ const bring = value(content.bring);
         Want to ask something before you turn up? Ask in the Discord server.
       </p>
     </section>
+
+    {/* Operator 2026-12-21: the Slaught & Lennes 1910 leaf-122 plate (HorizonBand,
+        PS-5) moves here from `/`, closing the page after the ways in. It is a
+        direct child of `main`, so `.apparatus` places it in the shell's second
+        column at >=900px as it did on the home page. */}
+    <HorizonBand />
 
     {/* Round 9 §6 (composition brief 2026-12-09): "Your first one" is dissolved into the two clusters, not
         deleted with its sentences. The room rules it carried ("Walk in, find a table…", "Nothing is expected

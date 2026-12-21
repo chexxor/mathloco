@@ -157,7 +157,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/index.astro:34"
+    "src/pages/index.astro:33"
    ]
   },
   {
@@ -167,7 +167,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/index.astro:36"
+    "src/pages/join.astro:409"
    ]
   },
   {
@@ -198,7 +198,7 @@
    "restSpread": false,
    "callSites": [
     "src/pages/chat.astro:91",
-    "src/pages/join.astro:114"
+    "src/pages/join.astro:115"
    ]
   },
   {
@@ -314,7 +314,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/index.astro:35"
+    "src/pages/index.astro:34"
    ]
   }
  ]

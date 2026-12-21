@@ -206,19 +206,6 @@
       "tag": "section",
       "attrs": [
         [
-          "aria-label",
-          "Plate from a public-domain mathematics book"
-        ]
-      ],
-      "region": "the plate",
-      "subject": "a page from a book the club reads",
-      "rows": []
-    },
-    {
-      "page": "/",
-      "tag": "section",
-      "attrs": [
-        [
           "aria-labelledby",
           "when-we-meet"
         ]
@@ -608,6 +595,19 @@
           "note": "The deck keeps the string; the row registers it because the gate found it painted with no row. Static copy."
         }
       ]
+    },
+    {
+      "page": "/join",
+      "tag": "section",
+      "attrs": [
+        [
+          "aria-label",
+          "Plate from a public-domain mathematics book"
+        ]
+      ],
+      "region": "the plate",
+      "subject": "a page from a book the club reads",
+      "rows": []
     },
     {
       "page": "/join",
