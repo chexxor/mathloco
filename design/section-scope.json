@@ -456,12 +456,6 @@
           "about": "the club's dates",
           "source": "Schedule.astro zeroBody slot (round 21 §2)",
           "note": "Zero state body; the CalendarAnswer blocks paint only in the beyond-window state."
-        },
-        {
-          "needle": "this page was built on",
-          "about": "the club's dates",
-          "source": "src/components/Schedule.astro provenance line",
-          "note": "D306: an empty calendar still carries the build stamp."
         }
       ]
     },

@@ -19,7 +19,7 @@
   "styles": {
     "club-voice": "the club speaking as a group of like-minded people who want to understand foundations of things and improve their understanding of the world (the operator's Q3 definition, 2026-12-21): present tense, warm, welcoming — 'Whether you are a seasoned mathematician or simply mathematically minded, you are welcome here. Bring your books or notes and your curiosity.' and 'We look forward to learning alongside you!' (the letter's Q4 sentences, 2026-12-21); no marketing, no promise the tree cannot ground (D92, D379)",
     "invitation": "a sentence that says do something, addressed to a person: come, bring, ask, sign up — in the club's own voice, e.g. 'If you have an algorithm or related topic you want to discuss, come and hang out with us!' (the Meetup voice the letter's Q4 sentences are drawn from, 2026-12-21)",
-    "data-voice": "a line naming a fact and where it came from, in D322's provenance register — the letter's Q4 sentences ground the club-voice end of the spectrum; data-voice stays the provenance end (the /dates built-on line, the /privacy disclosure)",
+    "data-voice": "a line naming a fact and where it came from, in D322's provenance register — the letter's Q4 sentences ground the club-voice end of the spectrum; data-voice stays the provenance end (the footer's freshness note, the /privacy disclosure; the /dates built-on line was removed by the operator 2026-12-21)",
     "state-voice": "a designed state naming what is missing, where the record lives, and the path out (record 0010: missing content is a designed state, never a blank) — register unchanged by the letter; the Q5 rewrites of 2026-12-21 keep state sentences in the club's voice"
   },
   "pages": [

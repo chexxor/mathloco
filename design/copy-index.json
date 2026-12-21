@@ -27,12 +27,12 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 64,
-  "claimed": 64,
+  "bodySentences": 63,
+  "claimed": 63,
   "intents": 78,
-  "shipped": 64,
+  "shipped": 63,
   "drafted": 0,
-  "missing": 14,
+  "missing": 15,
   "duplicateIntentIds": 12,
   "sentencesOnWrongPage": 0,
   "labelLines": 5,
@@ -41,6 +41,15 @@
  },
  "unclaimed": [],
  "doubleClaimed": [
+  {
+   "page": "/",
+   "section": "What we take up",
+   "text": "The whole list lives on the chat page — everything there is something we have actually discussed, and you can read the threads there.",
+   "intents": [
+    "I06",
+    "I77"
+   ]
+  },
   {
    "page": "/conduct",
    "section": "What is not welcome",
@@ -388,38 +397,29 @@
    "id": "I05",
    "intent": "the topic list is not a syllabus: it changes when the chat changes",
    "owner": "/chat",
-   "status": "shipped",
+   "status": "missing",
    "ruling": "D524",
-   "needles": [
-    "dropped mid-sentence",
-    "list changes when the chat changes"
-   ],
+   "note": "Operator ruling 2026-12-21 (Q5 ratification): the clause carrying this idea - 'Any of them can be dropped mid-sentence, and the list changes as the chat does.' - is deleted from WhyJoinUs.astro. The intent goes missing, not deleted: ids are never reused, and the threads intro still ships the list's source ('proofs, problems, and whatever someone has been curious about lately').",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "What we take up",
-     "text": "Any of them can be dropped mid-sentence, and the list changes as the chat does."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
    "id": "I06",
-   "intent": "the whole topic list is on the chat page, and every name there is a thread the club has actually talked about",
+   "intent": "the whole topic list is on the chat page, and everything there is something we have actually discussed",
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
-   "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents. Reworded 2026-12-21 under the vision letter §5 (the author's 'This is not me' pick); delegate draft in the approved Meetup voice, pending ratification.",
+   "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents. Reworded 2026-12-21 under the vision letter §5 (the author's 'This is not me' pick); delegate draft in the approved Meetup voice, pending ratification. Operator ruling 2026-12-21: the second clause is the operator's own words - 'everything there is something we have actually discussed.'",
    "needles": [
-    "the whole list lives on the chat page"
+    "the whole list lives on the chat page",
+    "everything there is something we have actually discussed"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -429,7 +429,7 @@
     {
      "page": "/",
      "section": "What we take up",
-     "text": "The whole list lives on the chat page — every name there is a thread the club has actually talked about."
+     "text": "The whole list lives on the chat page — everything there is something we have actually discussed, and you can read the threads there."
     }
    ],
    "fragmentsFound": [],
@@ -1217,12 +1217,10 @@
    "owner": "/join",
    "status": "shipped",
    "ruling": "round 21 §1 (letter 2026-12-17)",
-   "note": "Operator letter 2026-12-16, the /join dedup ask: the paragraph was the page's second Discord link (the chat door's control is the first), so it left with the ask. The sentence is quoted here so a letter can ask it back verbatim: \"Want to ask something before you turn up? Somebody from the club reads the channel, and the place to ask is the club's Discord server — the invite joins you to it.\" The D432 broken-door fix (the anchor landed on the invite because the mailto is declined, D403) travels with the paragraph. Status missing, not deleted: ids are never reused (I23/I63/I64 set the pattern). The trigger to re-price it is the next round that touches /join's \"Three ways in\" cluster or an operator letter. ROUND 21 §1 (letter 2026-12-17) restores the paragraph: the /join table's Closing row is a KEEP row carrying the very sentence this note quotes, so the wait the note named (\"a letter can ask it back verbatim\") has been answered. The superseded ruling (operator letter 2026-12-16 removal) stays as history above. The D432 broken-door fix travels with the paragraph.",
+   "note": "Operator letter 2026-12-16, the /join dedup ask: the paragraph was the page's second Discord link (the chat door's control is the first), so it left with the ask. The sentence is quoted here so a letter can ask it back verbatim: \"Want to ask something before you turn up? Somebody from the club reads the channel, and the place to ask is the club's Discord server — the invite joins you to it.\" The D432 broken-door fix (the anchor landed on the invite because the mailto is declined, D403) travels with the paragraph. Status missing, not deleted: ids are never reused (I23/I63/I64 set the pattern). The trigger to re-price it is the next round that touches /join's \"Three ways in\" cluster or an operator letter. ROUND 21 §1 (letter 2026-12-17) restores the paragraph: the /join table's Closing row is a KEEP row carrying the very sentence this note quotes, so the wait the note named (\"a letter can ask it back verbatim\") has been answered. The superseded ruling (operator letter 2026-12-16 removal) stays as history above. The D432 broken-door fix travels with the paragraph. Operator ruling 2026-12-21 (Q5 ratification): the explanatory tail - 'the invite joins you to it, and people from the club read the channel.' - is removed; the shipped sentence is now 'Want to ask something before you turn up? Ask in the Discord server.' (the gate's near-duplicate detector refused both 'is the place' and 'is where to ask' against the 'Talk with us now' Discord line - two place-statements for one server on one page - so the imperative carries the same fact with only the platform's own name shared)",
    "needles": [
     "want to ask something before you turn up?",
-    "somebody from the club reads the channel",
-    "the place to ask is the club's discord server",
-    "the invite joins you to it"
+    "ask in the discord server"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -1237,7 +1235,7 @@
     {
      "page": "/join",
      "section": "Follow the club",
-     "text": "The club's Discord server is the place — the invite joins you to it, and people from the club read the channel."
+     "text": "Ask in the Discord server."
     }
    ],
    "fragmentsFound": [],
@@ -2705,9 +2703,17 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "What we take up",
+     "text": "The whole list lives on the chat page — everything there is something we have actually discussed, and you can read the threads there."
+    }
+   ],
    "fragmentsFound": [],
-   "on": [],
+   "on": [
+    "/"
+   ],
    "undeclared": []
   },
   {
@@ -2716,11 +2722,10 @@
    "owner": "/chat",
    "status": "shipped",
    "ruling": "round 21 §1 (letter 2026-12-17)",
-   "note": "Round 21 §1's /chat empty-state REPLACE: \"No summary this week. The summary covers the channel's last seven days, and is written once the week settles.\" A plain paragraph — no border, no fill, no box (§1 + §4 r4). The pending state is what the server paints; the browser-established branches keep their own grammar (I24's note).",
+   "note": "Round 21 §1's /chat empty-state REPLACE: \"No summary this week. The summary covers the channel's last seven days, and is written once the week settles.\" A plain paragraph — no border, no fill, no box (§1 + §4 r4). The pending state is what the server paints; the browser-established branches keep their own grammar (I24's note). Operator ruling 2026-12-21 (Q5 ratification): the shipped sentence is now 'No summary this week yet - it usually covers the last seven days of chat.'",
    "needles": [
     "no summary this week",
-    "covers the channel's last seven days",
-    "written once the week settles"
+    "usually covers the last seven days of chat"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -2730,7 +2735,7 @@
     {
      "page": "/chat",
      "section": "Tools and communities the club is learning",
-     "text": "No summary this week yet — it covers the last seven days of chat, and lands once the week wraps up."
+     "text": "No summary this week yet — it usually covers the last seven days of chat."
     }
    ],
    "fragmentsFound": [],

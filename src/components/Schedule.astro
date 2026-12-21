@@ -2,9 +2,8 @@
 import config from '../config.json';
 import EventRow from './EventRow.astro';
 import {
-  content, value, answers, upcoming, formatDate, provenanceStamp,
+  content, value, answers, upcoming, formatDate,
 } from '../lib/content.ts';
-import { buildStamp } from '../lib/provenance.mjs';
 // The window rules live outside this component so the gate that reads the built page (`scripts/check-schedule-window.mjs`)
 // can compare it against the same rule rather than a copy of it (D238).
 import { todayIn, snapshot } from '../lib/events.mjs';
@@ -526,14 +525,9 @@ const lede = compact
           ) : (
             <CalendarAnswer surface="dates" state={emptyState} />
           )}
-          {/* D306: an empty calendar still renders this block on both widths, so it must not print a date either -
-              that was the 2026-11-14 audit's third finding (with no open date, `/` would have painted "built Nov 14,
-              2026" and `/schedule` a provenance date with no `data-date` handle). Ages carry the same freshness. */}
-          {/* D322 (2026-11-14 design read §D6): one provenance format for the whole site - an age inside 30
-              days, the calendar date beyond it. `allowDate: !compact` is not a second format; it is D306's
-              rule expressed as an argument, because `check:dated-surfaces` refuses any date-shaped string on
-              `/` and lists `/schedule` as the one surface that may carry one. */}
-          <p class="mt-2 text-label text-ink-3 tabular-nums lining-nums">This page was built on <span data-generated-on={new Date().toISOString().slice(0, 10)} class="tabular-nums lining-nums">{buildStamp(new Date().toISOString().slice(0, 10))}</span>{snapshot.source?.fetchedAt ? ', and the club’s calendar was last read on ' : '; no calendar source is wired to it yet.'}{snapshot.source?.fetchedAt && (<span data-generated-on={String(snapshot.source.fetchedAt).slice(0, 10)} class="tabular-nums lining-nums">{provenanceStamp(String(snapshot.source.fetchedAt).slice(0, 10), { allowDate: !compact })}</span>)}.</p>
+          {/* The "This page was built on … calendar last read on …" provenance line used to paint here
+              (D306/D322). The operator removed it 2026-12-21: the footer's freshness note (round 21 §1)
+              carries the one provenance fact that remains, and a second stamp under the band only repeated it. */}
         </div>
       )}
 

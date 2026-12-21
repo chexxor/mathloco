@@ -152,7 +152,7 @@
             pending/SSR surface (I24 moves to `missing`; the live and empty branches keep their bot
             wording, a deck-exhaustiveness finding the session report carries), and §1's two sentences are
             the state's own answer: what the summary is, and when it arrives. -->
-        No summary this week yet — it covers the last seven days of chat, and lands once the week wraps up.
+        No summary this week yet — it usually covers the last seven days of chat.
       </p>
     </div>
   {:else if phase === 'failed'}
