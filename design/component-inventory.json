@@ -15,7 +15,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:693",
+    "src/components/HeroSection.astro:698",
     "src/components/Schedule.astro:526",
     "src/pages/past.astro:163"
    ]
@@ -40,7 +40,7 @@
    "callSites": [
     "src/pages/404.astro:55",
     "src/pages/404.astro:63",
-    "src/pages/chat.astro:109"
+    "src/pages/chat.astro:113"
    ]
   },
   {
@@ -52,7 +52,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/pages/chat.astro:147"
+    "src/pages/chat.astro:153"
    ]
   },
   {
@@ -147,7 +147,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:145"
+    "src/layouts/Layout.astro:148"
    ]
   },
   {
@@ -187,7 +187,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:504"
+    "src/components/HeroSection.astro:509"
    ]
   },
   {
@@ -197,7 +197,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/chat.astro:87",
+    "src/pages/chat.astro:91",
     "src/pages/join.astro:114"
    ]
   },
@@ -208,7 +208,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:142"
+    "src/layouts/Layout.astro:145"
    ]
   },
   {
@@ -227,7 +227,7 @@
    "restSpread": false,
    "callSites": [
     "src/components/EventArt.astro:51",
-    "src/components/HeroSection.astro:809"
+    "src/components/HeroSection.astro:817"
    ]
   },
   {
@@ -241,7 +241,7 @@
    "callSites": [
     "src/components/EventCard.astro:171",
     "src/components/EventRow.astro:172",
-    "src/components/HeroSection.astro:503",
+    "src/components/HeroSection.astro:508",
     "src/components/SignUpLinks.astro:181"
    ]
   },
@@ -294,7 +294,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/chat.astro:135"
+    "src/pages/chat.astro:140"
    ]
   },
   {
@@ -304,7 +304,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/ThreadArchive.astro:215"
+    "src/components/ThreadArchive.astro:217"
    ]
   },
   {

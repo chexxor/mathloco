@@ -422,7 +422,10 @@ function runSelftest(base) {
   // 17 - a claim pointing at a row the index does not declare.
   {
     const d = clone(base.derived);
-    d.labelFloor.claims[0].intent = 'I88';
+    // I88 was the pick when this planting landed; 4315fa1 made I88 a declared
+    // `missing` row (ids are never reused), so the pick now names a real row
+    // and plants nothing. I99 is declared nowhere.
+    d.labelFloor.claims[0].intent = 'I99';
     plant('a label claim owned by a row that does not exist (label-claim-unknown-intent)', base.authored, d, base.checkedIn, ['label-claim-unknown-intent']);
   }
   // 18 - a claim with no ruling behind it.

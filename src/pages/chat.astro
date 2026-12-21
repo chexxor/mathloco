@@ -163,9 +163,12 @@ const DISCORD_URL = config.URLs.discordInvite;
         column-gap: var(--gap);
         align-items: start;
       }
+      /* Operator 2026-12-21 (revised): the non-recent content - the intro and the
+         undated thread archive - stacks in the left column; the recent, live
+         chat summaries stand alone in the right column. */
       .chat-left { grid-column: 1; grid-row: 1; }
-      .chat-layout > section { grid-column: 2; grid-row: 1; }
-      .chat-summary { grid-column: 2; grid-row: 2; }
+      .chat-layout > section { grid-column: 1; grid-row: 2; }
+      .chat-summary { grid-column: 2; grid-row: 1; }
     }
   </style>
   {/* Every page the build emits closes with the exit band (D115, enforced by check:page-exit). This page has
