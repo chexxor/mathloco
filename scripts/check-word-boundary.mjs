@@ -64,6 +64,7 @@ const OUT = argOne('--out', '.design/rendered');
  *  and a new row is added only with the sentence that needs it. */
 const PROPER = new Set([
   'Meetup', 'Discord', 'Facebook', 'Mobilizon',          // the platforms the club posts on
+  'Anthropic',                                            // the model company named on /privacy (D700)
   'Voronoi',                                              // the graph-placement gloss on /chat
   'Angel', 'Kowalski', 'Minneapolis', 'Saint', 'Twin',   // venue and place names ("at Angel Food Bakery", "Twin Cities")
   'Matheapolis', 'Alex', 'Berg',                         // the club and its contact

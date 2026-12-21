@@ -147,7 +147,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:144"
+    "src/layouts/Layout.astro:145"
    ]
   },
   {
@@ -208,7 +208,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:141"
+    "src/layouts/Layout.astro:142"
    ]
   },
   {

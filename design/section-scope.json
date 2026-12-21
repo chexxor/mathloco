@@ -1033,7 +1033,7 @@
           "note": "The localStorage disclosure, on /privacy only (2a-Q3 a); the mechanism is src/lib/rsvp.mjs D281."
         },
         {
-          "needle": "the sign-up links lead to meetup, discord and facebook",
+          "needle": "signing up opens meetup, discord or facebook",
           "about": "what this site collects, shares and remembers",
           "source": "pages/privacy.astro §4 (operator answers 2a, D700)",
           "note": "The third-party exits named in the statement; their own statements govern after the link."
