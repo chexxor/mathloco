@@ -221,9 +221,6 @@
         Nobody typed these lines. A summary service reads the last fortnight of the channel and writes them,
         and the channel above is where the club actually talks.
       </p>
-      <p class="text-label text-ink-3">
-        Written by our bot from recent channel activity.
-      </p>
       {#each data?.channels ?? [] as channel (channel.id)}
         {@const summary = summaries.get(channel.id)}
         <!-- One ground, one edge (D149-3c, record 0018): this card used to carry BOTH a `panel` fill and an
@@ -284,6 +281,11 @@
           {/if}
         </div>
       {/each}
+      <!-- Operator 2026-12-21: the attribution closes the section, under the channel cards,
+           instead of opening it above them. -->
+      <p class="text-label text-ink-3">
+        Written by our bot from recent channel activity.
+      </p>
     </div>
   {/if}
 </div>

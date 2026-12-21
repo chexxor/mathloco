@@ -107,8 +107,8 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
     would stack 31 items into one ~1012px column across 800-960 — a regression the token's reservation
     never asked for. `--breakpoint-layout` stays reserved until a `layout:` class paints it. */}
 {topics.length > 0 && (
-  <section class="mt-(--space-section) apparatus" id="threads" aria-labelledby="threads-heading">
-    <h2 id="threads-heading" class="text-heading font-bold text-ink mb-4">What the club is pulling on</h2>
+  <section class="mt-(--space-section)" id="threads" aria-labelledby="threads-heading">
+    <h2 id="threads-heading" class="text-heading font-bold text-ink mb-4">Topics the club has discussed</h2>
     {/* Round-12 §5 D5 (critique 2026-12-10): the lede "Thirty-one threads the club is pulling on." is DELETED -
         the same string as this heading three lines apart, restating the sum of the three group counts. The
         heading plus the group counts already say it, and saying it twice is the tell of a page assembled from
@@ -140,9 +140,10 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
     {/* The wrapper is the bare `<div data-thread-groups>` the gate looks for byte for byte (D173: a handle
         is part of the interface); the grid is the div inside it. */}
     <div data-thread-groups>
-    {/* Operator 2026-12-21: the archive now sits in /chat's second column (553px at the shell's cap),
-        so the groups run one per row until the shell reaches its cap, then two across. */}
-    <div class="grid grid-cols-1 gap-x-8 gap-y-8 min-[1212px]:grid-cols-2">
+    {/* Operator 2026-12-21 (revised): the archive sits in /chat's left (measure) column,
+        so the groups run one per row. No `.apparatus` on the section: that class pins
+        grid-column 2 in shell.css and overrode chat.astro's left-column placement. */}
+    <div class="grid grid-cols-1 gap-x-8 gap-y-8">
       {groups.map((g) => (
         <div data-thread-group={g.slug} data-thread-count={g.topics.length} aria-labelledby={`thread-group-${g.slug}`}>
           {/* h3, not h2: this section's heading is the h2 above, and `check:outline` refuses a ladder that skips a
