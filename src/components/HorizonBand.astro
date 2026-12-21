@@ -107,7 +107,9 @@ const plate = {
     this build produces. The plate adds a surface between sections; it does not open a hole inside one.** */}
 {/* Round 9 §2 (composition brief 2026-12-09): the break between `/`'s full-bleed bands is a macro step —
     `check:macro-space` (G2) reads the breaks off the painted page and requires {96, 128, 160}. */}
-<section class="bg-paper py-8 mt-(--space-section)" aria-label="Plate from a public-domain mathematics book">
+{/* Operator 2026-12-21: the plate moves to the shell's second column (`.apparatus` = grid-column 2
+    above 900px, full width below) instead of hanging from the origin across the full shell. */}
+<section class="bg-paper py-8 mt-(--space-section) apparatus" aria-label="Plate from a public-domain mathematics book">
   {/* `flex` on the wrapper is not styling: check:space records a `data-slot` box only for a child of a grid or
       flex container, so a PS box inside a plain block is invisible to the survey and to every design round that
       reads it. Measured 2026-11-03: PS-5 was absent from the slot list until its parent became a flex container.

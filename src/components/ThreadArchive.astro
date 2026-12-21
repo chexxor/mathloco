@@ -140,7 +140,9 @@ const { groups, ungrouped } = threadGroups(archive, grouping);
     {/* The wrapper is the bare `<div data-thread-groups>` the gate looks for byte for byte (D173: a handle
         is part of the interface); the grid is the div inside it. */}
     <div data-thread-groups>
-    <div class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
+    {/* Operator 2026-12-21: the archive now sits in /chat's second column (553px at the shell's cap),
+        so the groups run one per row until the shell reaches its cap, then two across. */}
+    <div class="grid grid-cols-1 gap-x-8 gap-y-8 min-[1212px]:grid-cols-2">
       {groups.map((g) => (
         <div data-thread-group={g.slug} data-thread-count={g.topics.length} aria-labelledby={`thread-group-${g.slug}`}>
           {/* h3, not h2: this section's heading is the h2 above, and `check:outline` refuses a ladder that skips a

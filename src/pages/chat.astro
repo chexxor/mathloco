@@ -32,7 +32,7 @@ const DISCORD_URL = config.URLs.discordInvite;
 ---
 
 <Layout title="Chat — Matheapolis" path="/chat">
-  <main id="main" class="py-8">
+  <main id="main" class="py-8 chat-layout">
     {/* No eyebrow above the h1 (S040, second design read §1, 2026-11-14): the page's name is its h1, and the
         line under it says what the page holds. "Community Chat" above the heading was a locator the nav already
         supplies - `check:naming` (D309) holds nav, title, band and heading to one word, and the new rule in the
@@ -60,6 +60,10 @@ const DISCORD_URL = config.URLs.discordInvite;
         knowing real people are behind the club — in the invitation register the row already
         declares: "you" is the subject, "us" is the people, and the claim stays inside what the
         tree grounds (the live channel, the threads) — no hour, no frequency, no promise. */}
+    {/* Operator 2026-12-21: two columns at >=900px - the masthead, pointer and invite in the measure
+        column, the chat contents (thread archive + live summaries) in the second column. Below 900px
+        the columns stack, as the shell does. */}
+    <div class="chat-left">
     <p class="kicker mb-2" data-kicker data-lane="measure">Chat</p>
     <h1 class="text-display-1 sm:text-display-3 lg:text-display-4 font-extrabold text-ink mb-4" data-lane="measure">
       You can meet us in the chat
@@ -132,6 +136,7 @@ const DISCORD_URL = config.URLs.discordInvite;
         club's channels, each one signed by the operator and traceable to messages (**D461**, **D464**). The
         section lives in its own component now, with its source, its order, and the rule that keeps evidence off
         the page. */}
+    </div>
     <ThreadArchive />
 
     {/* Round-8 review (2026-11-18), `/chat`/Revise: "'The channel is the live thing' appears three times…
@@ -144,8 +149,25 @@ const DISCORD_URL = config.URLs.discordInvite;
         Discord control plus the band's link, which is the count `check:rsvp-page` prints as 1 outside the band
         against the ceiling of 6 D358 ratified. Deleting the card moves no anchor and adds no URL. */}
 
+    <div class="chat-summary mt-(--space-section)">
     <DiscordSummary client:visible discordUrl={DISCORD_URL} />
+    </div>
   </main>
+
+  <style>
+    .chat-layout { display: block; }
+    @media (min-width: 900px) {
+      .chat-layout {
+        display: grid;
+        grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+        column-gap: var(--gap);
+        align-items: start;
+      }
+      .chat-left { grid-column: 1; grid-row: 1; }
+      .chat-layout > section { grid-column: 2; grid-row: 1; }
+      .chat-summary { grid-column: 2; grid-row: 2; }
+    }
+  </style>
   {/* Every page the build emits closes with the exit band (D115, enforced by check:page-exit). This page has
      one island and one CTA; without the band a visitor who arrives here from a shared link has the nav above
      and nothing below. */}

@@ -58,16 +58,30 @@
       const trailing = beside.filter(follows);
       if (before.length || trailing.length) {
         blocks = [];
-        if (before.length) {
+        if (getComputedStyle(main).display === 'grid') {
+          // Operator 2026-12-21: /chat's main is a two-column grid, so the
+          // section sits BESIDE the intro, not below it. A stacked-page
+          // masthead endpoint (section.top - intro.bottom) reads negative
+          // by construction. The break that exists here is the section's
+          // own offset from the grid's content top - its mt-(--space-section)
+          // - and each trailing block's offset from the section's bottom.
+          const contentTop = main.getBoundingClientRect().top + parseFloat(getComputedStyle(main).paddingTop || 0);
+          blocks.push({ __top: true, top: contentTop, bottom: contentTop });
+          blocks.push(sec);
+          blocks.push(...trailing);
+        } else if (before.length) {
           const first = before[0].getBoundingClientRect();
           const last = before[before.length - 1].getBoundingClientRect();
           blocks.push({ __masthead: true, top: first.top, bottom: last.bottom });
+          blocks.push(sec);
+          blocks.push(...trailing);
+        } else {
+          blocks.push(sec);
+          blocks.push(...trailing);
         }
-        blocks.push(sec);
-        blocks.push(...trailing);
       }
     }
-    const boxOf = (b) => (b.__masthead ? b : b.getBoundingClientRect());
+    const boxOf = (b) => (b.__masthead || b.__top ? b : b.getBoundingClientRect());
     for (let i = 1; i < blocks.length; i++) {
       out.between.push(Math.round(boxOf(blocks[i]).top - boxOf(blocks[i - 1]).bottom));
     }
