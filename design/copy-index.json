@@ -33,9 +33,9 @@
   "bodySentences": 112,
   "claimed": 112,
   "intents": 91,
-  "shipped": 76,
+  "shipped": 75,
   "drafted": 0,
-  "missing": 15,
+  "missing": 16,
   "duplicateIntentIds": 14,
   "sentencesOnWrongPage": 0,
   "labelLines": 5,
@@ -2553,7 +2553,10 @@
     "a concern reaches alex berg",
     "the club asks the behaviour to stop",
     "the person may not be invited back",
-    "the club's leadership sets this conduct"
+    "the club's leadership sets this conduct",
+    "whether you are a seasoned mathematician or simply mathematically minded",
+    "we are each on our own path at the table",
+    "we want every person at the table to feel welcome"
    ],
    "soleSurface": true,
    "labelLines": [],
@@ -2563,12 +2566,22 @@
     {
      "page": "/conduct",
      "section": "Anyone can come",
-     "text": "Nobody at the table is chosen by age, how long they have done math, what they study, or whether they have come before."
+     "text": "Whether you are a seasoned mathematician or simply mathematically minded, bring your books or notes and your curiosity — you are welcome here."
+    },
+    {
+     "page": "/conduct",
+     "section": "Anyone can come",
+     "text": "Nobody at the table is chosen by age, how long they've done math, what they study, or whether they've come before."
     },
     {
      "page": "/conduct",
      "section": "The table is shared",
      "text": "People bring textbooks, problem sets and half-finished projects."
+    },
+    {
+     "page": "/conduct",
+     "section": "The table is shared",
+     "text": "We are each on our own path at the table, but let's help each other to continue our studies and learning."
     },
     {
      "page": "/conduct",
@@ -2579,6 +2592,11 @@
      "page": "/conduct",
      "section": "The table is shared",
      "text": "Talking over them, taking the board, or explaining a result to the room instead of answering the question asked are the three ways a shared table stops being shared."
+    },
+    {
+     "page": "/conduct",
+     "section": "What is not welcome",
+     "text": "We want every person at the table to feel welcome."
     },
     {
      "page": "/conduct",
@@ -2613,7 +2631,7 @@
     {
      "page": "/conduct",
      "section": "What happens when something goes wrong",
-     "text": "The club's leadership sets this conduct."
+     "text": "The club's leadership sets this conduct, and we look forward to learning alongside you."
     }
    ],
    "fragmentsFound": [],
@@ -3240,48 +3258,17 @@
    "id": "I88",
    "intent": "these are resources the club has actually discussed, with what it did with each",
    "owner": "/resources",
-   "status": "shipped",
+   "status": "missing",
    "ruling": "operator answers 5 and 6a (2026-12-21): harvest from chat, two-column listings",
-   "needles": [
-    "resources the club has actually discussed",
-    "the right column is the club's own thread gloss",
-    "infinitesimals built from filters rather than assumed",
-    "which real algebras let you divide, and what you give up to do it",
-    "the one-line principle that forces a collision",
-    "counting choices where repeats are allowed, with scoops as the picture",
-    "counting partitions with infinite products, one bit at a time",
-    "how many people at a party guarantee three who all know each other",
-    "how long a random walk lasts when a draw is possible",
-    "the language the club is picking up, and the functional habits it brings",
-    "the type systems behind the tools that check a proof line by line",
-    "compilers whose correctness is proved",
-    "want to work on one of these"
-   ],
+   "note": "Operator 2026-12-21: the lede naming these resources and the three gloss categories (Proofs and foundations, Counting and probability, Programming and proof tools) are removed; the idea goes missing, not deleted - ids are never reused. The surviving categories carry I86/I87/I92.",
+   "needles": [],
    "soleSurface": false,
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/resources",
-     "section": "Resources",
-     "text": "Resources the club has actually discussed — and what it did with each one."
-    },
-    {
-     "page": "/resources",
-     "section": "Resources",
-     "text": "The right column is the club's own thread gloss, not a pitch for the resource; it is what the people in the chat said."
-    },
-    {
-     "page": "/resources",
-     "section": "Books and bookstores",
-     "text": "Want to work on one of these?"
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/resources"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -3424,13 +3411,14 @@
   },
   {
    "id": "I92",
-   "intent": "rotating mechanical pencils for the table, via JetPens",
+   "intent": "nice pencils for the table, via JetPens",
    "owner": "/resources",
    "status": "shipped",
    "ruling": "operator answer 2026-12-21 (JetPens link named)",
+   "note": "Operator 2026-12-21: 'The pencils for the table' becomes 'Nice pencils' and the 'Buy them from JetPens.' sentence is removed; the link keeps the product name 'Rotating mechanical pencils'.",
    "needles": [
     "rotating mechanical pencils",
-    "the pencils for the table"
+    "nice pencils"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -3440,7 +3428,7 @@
     {
      "page": "/resources",
      "section": "Books and bookstores",
-     "text": "The pencils for the table — for homework, proofs, and everything else."
+     "text": "Nice pencils — for homework, proofs, and everything else."
     }
    ],
    "fragmentsFound": [],

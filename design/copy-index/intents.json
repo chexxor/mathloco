@@ -1198,7 +1198,10 @@
         "a concern reaches alex berg",
         "the club asks the behaviour to stop",
         "the person may not be invited back",
-        "the club's leadership sets this conduct"
+        "the club's leadership sets this conduct",
+        "whether you are a seasoned mathematician or simply mathematically minded",
+        "we are each on our own path at the table",
+        "we want every person at the table to feel welcome"
       ],
       "ruling": "D673",
       "note": "D673 (MS75, operator sign-off 2026-12-16): the conduct policy the club signed. The copy is the four sections of docs/conduct-draft-2026-12-04.md as assembled and signed - the §4 reporting bracket filled by Alex Berg ('A concern reaches Alex Berg, who sets the club's dates and reads the chat.'), the §2 framing clause dropped, and a one-line 'Who sets it' added. Two sentences on the page restate rules this index already owns elsewhere and are NOT claimed here: §1's 'You just come; an RSVP with your name is all the club asks.' is I10's (the membership rule; its 'you just come' needle reaches /conduct, so D673 adds /conduct to I10's alsoOn), and §2's 'Nobody is teaching and nobody is being tested.' is I29's (the study rule; D673 adds it as I29's second needle and /conduct to I29's alsoOn). The eleven needles here are the conduct policy's own sentences. Status is drafted with the sign-off recorded; design/copy-index.mjs derives it to shipped once the artifact carries the copy. soleSurface: the conduct policy is stated on /conduct alone - the band's 'Conduct' link is chrome and the tagline is metadata (R8), neither a body surface.",
@@ -1433,23 +1436,10 @@
       "id": "I88",
       "intent": "these are resources the club has actually discussed, with what it did with each",
       "owner": "/resources",
-      "status": "shipped",
-      "needles": [
-        "resources the club has actually discussed",
-        "the right column is the club's own thread gloss",
-        "infinitesimals built from filters rather than assumed",
-        "which real algebras let you divide, and what you give up to do it",
-        "the one-line principle that forces a collision",
-        "counting choices where repeats are allowed, with scoops as the picture",
-        "counting partitions with infinite products, one bit at a time",
-        "how many people at a party guarantee three who all know each other",
-        "how long a random walk lasts when a draw is possible",
-        "the language the club is picking up, and the functional habits it brings",
-        "the type systems behind the tools that check a proof line by line",
-        "compilers whose correctness is proved",
-        "want to work on one of these"
-      ],
-      "ruling": "operator answers 5 and 6a (2026-12-21): harvest from chat, two-column listings"
+      "status": "missing",
+      "needles": [],
+      "ruling": "operator answers 5 and 6a (2026-12-21): harvest from chat, two-column listings",
+      "note": "Operator 2026-12-21: the lede naming these resources and the three gloss categories (Proofs and foundations, Counting and probability, Programming and proof tools) are removed; the idea goes missing, not deleted - ids are never reused. The surviving categories carry I86/I87/I92."
     },
     {
       "id": "I89",
@@ -1493,14 +1483,15 @@
     },
     {
       "id": "I92",
-      "intent": "rotating mechanical pencils for the table, via JetPens",
+      "intent": "nice pencils for the table, via JetPens",
       "owner": "/resources",
       "status": "shipped",
       "needles": [
         "rotating mechanical pencils",
-        "the pencils for the table"
+        "nice pencils"
       ],
-      "ruling": "operator answer 2026-12-21 (JetPens link named)"
+      "ruling": "operator answer 2026-12-21 (JetPens link named)",
+      "note": "Operator 2026-12-21: 'The pencils for the table' becomes 'Nice pencils' and the 'Buy them from JetPens.' sentence is removed; the link keeps the product name 'Rotating mechanical pencils'."
     }
   ]
 }

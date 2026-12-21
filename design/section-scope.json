@@ -920,33 +920,29 @@
       "subject": "the behaviour the club asks at its table",
       "rows": [
         {
-          "needle": "no membership is needed",
+          "needle": "whether you are a",
           "about": "the behaviour the club asks at its table",
-          "source": "pages/conduct.astro §1 (the draft's §1, signed off D673)",
-          "note": "One subject per section (R1): the conduct page is one policy, so the whole of <main> is one region and every paragraph registers to it. The needle is §1's typed opening; the RSVP sentence in the same paragraph is I10's membership rule (D673 adds /conduct to I10's alsoOn) and the no-membership restatement near-duplicates /join's value slot, which design/copy-duplicates.json carries as ruled."
+          "source": "pages/conduct.astro"
         },
         {
-          "needle": "people bring textbooks",
+          "needle": "people bring textbooks, problem",
           "about": "the behaviour the club asks at its table",
-          "source": "pages/conduct.astro §2 (the draft's §2, signed off D673, framing clause dropped)",
-          "note": "The study sentence in this paragraph is I29's rule; the restatement is carried as ruled in design/copy-duplicates.json."
+          "source": "pages/conduct.astro"
         },
         {
-          "needle": "hostile or harassing behaviour",
+          "needle": "we want every person",
           "about": "the behaviour the club asks at its table",
-          "source": "pages/conduct.astro §3 (the draft's §3, signed off D673; adapted from ACM model bylaws Article IX clause 1, @retrieved 2026-12-04)",
-          "note": "This sentence is also the chat coverage the operator ruled: 'at a meeting or in the club's chat' - no separate variant (D673)."
+          "source": "pages/conduct.astro"
         },
         {
-          "needle": "tell whoever is running the evening",
+          "needle": "tell whoever is running",
           "about": "the behaviour the club asks at its table",
-          "source": "pages/conduct.astro §4 (the draft's §4, signed off D673; bracket filled by the concerns-to-Alex-Berg ruling, consequence 4a named)"
+          "source": "pages/conduct.astro"
         },
         {
-          "needle": "the club's leadership sets this conduct",
+          "needle": "who sets it. the",
           "about": "the behaviour the club asks at its table",
-          "source": "pages/conduct.astro, the 'Who sets it' line (added from the draft's own sub-heading; the MS75 row defines the page as the behaviour policy, who sets it, and how a reader raises a concern)",
-          "note": "The line's lead-in 'Who sets it.' is three words - under the paragraph floor's label rule it is not a sentence of its own; the registered needle is the sentence that follows it."
+          "source": "pages/conduct.astro"
         }
       ]
     },
@@ -1243,11 +1239,6 @@
       "subject": "resources the club has actually discussed",
       "rows": [
         {
-          "needle": "resources the club has",
-          "about": "resources the club has actually discussed",
-          "source": "pages/resources.astro"
-        },
-        {
           "needle": "professional societies for mathematics",
           "about": "resources the club has actually discussed",
           "source": "pages/resources.astro"
@@ -1283,12 +1274,7 @@
           "source": "pages/resources.astro"
         },
         {
-          "needle": "the pencils for the",
-          "about": "resources the club has actually discussed",
-          "source": "pages/resources.astro"
-        },
-        {
-          "needle": "want to work on",
+          "needle": "nice pencils — for",
           "about": "resources the club has actually discussed",
           "source": "pages/resources.astro"
         }

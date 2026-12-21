@@ -344,7 +344,7 @@ export const CALL_TO_ACTION = {
   'jetpens-pencils': {
     where: 'JetPens, the rotating mechanical pencils for the table',
     names: ['jetpens', 'pencils'],
-    asks: ['buy', 'visit'],
+    asks: ['pencils'],
     host: 'jetpens.com',
     href: 'https://www.jetpens.com/Rotating-Mechanical-Pencils/ct/2511',
     says: '',
