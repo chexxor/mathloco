@@ -15,8 +15,8 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:698",
-    "src/components/Schedule.astro:526",
+    "src/components/HeroSection.astro:702",
+    "src/components/Schedule.astro:527",
     "src/pages/past.astro:163"
    ]
   },
@@ -40,7 +40,7 @@
    "callSites": [
     "src/pages/404.astro:55",
     "src/pages/404.astro:63",
-    "src/pages/chat.astro:113"
+    "src/pages/chat.astro:116"
    ]
   },
   {
@@ -52,7 +52,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/pages/chat.astro:153"
+    "src/pages/chat.astro:157"
    ]
   },
   {
@@ -135,7 +135,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/Schedule.astro:565"
+    "src/components/Schedule.astro:566"
    ]
   },
   {
@@ -167,7 +167,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/join.astro:409"
+    "src/pages/join.astro:126"
    ]
   },
   {
@@ -187,7 +187,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:509"
+    "src/components/HeroSection.astro:513"
    ]
   },
   {
@@ -197,8 +197,8 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/chat.astro:91",
-    "src/pages/join.astro:115"
+    "src/pages/chat.astro:94",
+    "src/pages/join.astro:123"
    ]
   },
   {
@@ -227,7 +227,7 @@
    "restSpread": false,
    "callSites": [
     "src/components/EventArt.astro:51",
-    "src/components/HeroSection.astro:817"
+    "src/components/Schedule.astro:871"
    ]
   },
   {
@@ -241,7 +241,7 @@
    "callSites": [
     "src/components/EventCard.astro:171",
     "src/components/EventRow.astro:172",
-    "src/components/HeroSection.astro:508",
+    "src/components/HeroSection.astro:512",
     "src/components/SignUpLinks.astro:181"
    ]
   },
@@ -269,7 +269,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/Schedule.astro:610"
+    "src/components/Schedule.astro:611"
    ]
   },
   {
@@ -294,7 +294,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/pages/chat.astro:140"
+    "src/pages/chat.astro:143"
    ]
   },
   {
@@ -304,7 +304,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/components/ThreadArchive.astro:217"
+    "src/components/ThreadArchive.astro:218"
    ]
   },
   {
