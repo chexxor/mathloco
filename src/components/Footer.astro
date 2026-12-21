@@ -237,7 +237,7 @@ const pastLine = value(content.pastLine);
         `signUpPaths()` already prints "Join the Meetup group", and `check:join-page` already pins "Join the Meetup
         group" on `/join`. `check:rsvp-page` and `check:page-exit` read the `data-rsvp-platform` handles and the
         hrefs, not these words, so relabelling moves no gate. */}
-    <div data-cta-block="calendar-feed conduct-page privacy-page meetup-group discord-server facebook-group">
+    <div data-cta-block="calendar-feed conduct-page privacy-page about-page method-page resources-page meetup-group discord-server facebook-group">
     <nav
       aria-label="Where to next"
       class="justify-end flex flex-wrap items-start gap-x-12 gap-y-4"
@@ -292,6 +292,30 @@ const pastLine = value(content.pastLine);
         class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
       >
         Privacy<span class="sr-only">, what this site collects and shares</span>
+      </a>
+      {/* About, method and resources (operator answers 1a/2a/3a/5/6a, 2026-12-21):
+          the same band-only route as /conduct and /privacy (S173/D568) - the
+          destination word itself, with the sr-only disclosure carrying the ask. */}
+      <a
+        href='/about'
+        data-cta="about-page"
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+      >
+        About<span class="sr-only">, learn what the club is and why it exists</span>
+      </a>
+      <a
+        href='/method'
+        data-cta="method-page"
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+      >
+        Method<span class="sr-only">, see how a meeting runs</span>
+      </a>
+      <a
+        href='/resources'
+        data-cta="resources-page"
+        class='py-2 text-label font-medium hover:text-accent-on-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-text'
+      >
+        Resources<span class="sr-only">, find resources the club has actually discussed</span>
       </a>
     </span>
     {/* The platforms group, in the order `EXIT_BAND_PLATFORMS` declares (Meetup, Discord, Facebook; rule

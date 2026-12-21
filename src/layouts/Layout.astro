@@ -34,6 +34,9 @@ const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/join': "Three ways in: a meeting, the chat, or the club's feeds.",
   '/chat': "The club's Discord server, and the threads worth reading.",
   '/privacy': 'What this site collects, shares and remembers: no cookies, no analytics, and one day of chat summaries.',
+  '/about': 'What Matheapolis is: a group of like-minded people who want to understand foundations of things.',
+  '/method': 'How a Matheapolis meeting runs: show up, say what you are working on, work side by side, come back.',
+  '/resources': 'Resources the club has actually discussed, with what it did with each one.',
 };
 const description = PAGE_DESCRIPTIONS[path] ?? seo.description;
 const robots = noindex ? 'noindex,nofollow' : 'index,follow';

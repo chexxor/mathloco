@@ -14,7 +14,10 @@
   "/join": "choose a way in, and know what the first one is like",
   "/past": "see that the club has a history, not just a calendar",
   "/404": "recover: get back to the two places that hold everything",
-  "site-band": "the standing exit on every page: every way out, stated once"
+  "site-band": "the standing exit on every page: every way out, stated once",
+  "/about": "what the club is, why it exists, and what it is not",
+  "/method": "how a meeting runs, and what it intentionally avoids",
+  "/resources": "resources the club has actually discussed, and where to buy a book"
  },
  "statusVocabulary": {
   "shipped": "the artifact carries at least one sentence matching a needle",
@@ -22,18 +25,18 @@
   "missing": "the site has no sentence for this idea and needs one; the drafted text sits in docs/copy-index-plan-2026-11-30.md"
  },
  "totals": {
-  "routes": 8,
+  "routes": 11,
   "metadataClaims": 1,
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 63,
-  "claimed": 63,
-  "intents": 78,
-  "shipped": 63,
+  "bodySentences": 122,
+  "claimed": 122,
+  "intents": 91,
+  "shipped": 76,
   "drafted": 0,
   "missing": 15,
-  "duplicateIntentIds": 12,
+  "duplicateIntentIds": 15,
   "sentencesOnWrongPage": 0,
   "labelLines": 5,
   "labelLinesUnclaimed": 0,
@@ -48,6 +51,15 @@
    "intents": [
     "I06",
     "I77"
+   ]
+  },
+  {
+   "page": "/about",
+   "section": "About",
+   "text": "You're not the only one who wants to know 'Why?' and 'How?' Matheapolis is a group of like-minded people who want to understand foundations of things and improve their understanding of the world.",
+   "intents": [
+    "I80",
+    "I81"
    ]
   },
   {
@@ -843,11 +855,17 @@
      "page": "/join",
      "section": "What we do",
      "text": "A social is an afternoon around a table at a bakery or a coffee shop, talking over whatever people brought."
+    },
+    {
+     "page": "/method",
+     "section": "What it isn't",
+     "text": "A social is an afternoon around a table at a bakery or a coffee shop, talking over whatever people brought."
     }
    ],
    "fragmentsFound": [],
    "on": [
-    "/join"
+    "/join",
+    "/method"
    ],
    "undeclared": []
   },
@@ -870,11 +888,17 @@
      "page": "/join",
      "section": "What we do",
      "text": "A study session is an evening working side by side on whatever each person is learning — we help each other when someone asks."
+    },
+    {
+     "page": "/method",
+     "section": "What it isn't",
+     "text": "A study session is an evening working side by side on whatever each person is learning — we help each other when someone asks."
     }
    ],
    "fragmentsFound": [],
    "on": [
-    "/join"
+    "/join",
+    "/method"
    ],
    "undeclared": []
   },
@@ -1074,6 +1098,11 @@
    "painted": [],
    "evidence": [
     {
+     "page": "/about",
+     "section": "What the club is",
+     "text": "People bring textbooks, problem sets, and half-finished projects, and work on them side by side."
+    },
+    {
      "page": "/conduct",
      "section": "The table is shared",
      "text": "Nobody is teaching and nobody is being tested."
@@ -1086,6 +1115,7 @@
    ],
    "fragmentsFound": [],
    "on": [
+    "/about",
     "/conduct",
     "/join"
    ],
@@ -1423,13 +1453,13 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Ask anyone at the table — the host is usually the one with a math book.",
-     "onPages": 8
+     "onPages": 11
     },
     {
      "page": "site-band",
      "section": "exit band",
      "text": "Or Alex Berg, the club's named contact, in the club's chat.",
-     "onPages": 8
+     "onPages": 11
     }
    ],
    "fragmentsFound": [],
@@ -1459,7 +1489,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Meeting since 2019.",
-     "onPages": 8
+     "onPages": 11
     }
    ],
    "fragmentsFound": [],
@@ -1486,7 +1516,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Formerly the Minneapolis Mathematics Book Club.",
-     "onPages": 8
+     "onPages": 11
     }
    ],
    "fragmentsFound": [],
@@ -1513,7 +1543,7 @@
      "page": "site-band",
      "section": "exit band",
      "text": "Meetup, Discord and Facebook are the platforms' own names; this site is the club's, and is not sponsored or endorsed by any of them.",
-     "onPages": 8
+     "onPages": 11
     }
    ],
    "fragmentsFound": [],
@@ -1543,24 +1573,30 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     }
    ],
    "on": [
     "/",
     "/404",
+    "/about",
     "/chat",
     "/conduct",
     "/dates",
     "/join",
+    "/method",
     "/past",
-    "/privacy"
+    "/privacy",
+    "/resources"
    ],
    "undeclared": []
   },
@@ -1589,12 +1625,15 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     },
     {
@@ -1603,12 +1642,15 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     },
     {
@@ -1617,12 +1659,15 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     },
     {
@@ -1631,24 +1676,30 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     }
    ],
    "on": [
     "/",
     "/404",
+    "/about",
     "/chat",
     "/conduct",
     "/dates",
     "/join",
+    "/method",
     "/past",
-    "/privacy"
+    "/privacy",
+    "/resources"
    ],
    "undeclared": []
   },
@@ -1694,12 +1745,15 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     },
     {
@@ -1708,12 +1762,15 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     },
     {
@@ -1722,12 +1779,15 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     },
     {
@@ -1736,24 +1796,30 @@
      "on": [
       "/",
       "/404",
+      "/about",
       "/chat",
       "/conduct",
       "/dates",
       "/join",
+      "/method",
       "/past",
-      "/privacy"
+      "/privacy",
+      "/resources"
      ]
     }
    ],
    "on": [
     "/",
     "/404",
+    "/about",
     "/chat",
     "/conduct",
     "/dates",
     "/join",
+    "/method",
     "/past",
-    "/privacy"
+    "/privacy",
+    "/resources"
    ],
    "undeclared": []
   },
@@ -1857,7 +1923,8 @@
      "label": "Gambler's ruin with draws",
      "text": "how long a random walk lasts when a draw is possible",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
@@ -1871,14 +1938,16 @@
      "label": "Stars and bars counting for ice cream cones",
      "text": "counting choices where repeats are allowed, with scoops as the picture",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
      "label": "Ramsey number R(3,3) and monochromatic triangles",
      "text": "how many people at a party guarantee three who all know each other",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
@@ -1962,14 +2031,16 @@
      "label": "Constructive foundations of hyperreal numbers",
      "text": "infinitesimals built from filters rather than assumed",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
      "label": "Frobenius theorem on division algebras",
      "text": "which real algebras let you divide, and what you give up to do it",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
@@ -1983,7 +2054,8 @@
      "label": "Generating functions and binary representations",
      "text": "counting partitions with infinite products, one bit at a time",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
@@ -2011,7 +2083,8 @@
      "label": "Pigeonhole principle in proofs",
      "text": "the one-line principle that forces a collision",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
@@ -2046,14 +2119,16 @@
      "label": "Learning OCaml and functional programming",
      "text": "the language the club is picking up, and the functional habits it brings",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
      "label": "Type systems for proof assistants",
      "text": "the type systems behind the tools that check a proof line by line",
      "on": [
-      "/chat"
+      "/chat",
+      "/resources"
      ]
     },
     {
@@ -2074,7 +2149,8 @@
    "evidence": [],
    "fragmentsFound": [],
    "on": [
-    "/chat"
+    "/chat",
+    "/resources"
    ],
    "undeclared": []
   },
@@ -2817,6 +2893,619 @@
    "fragmentsFound": [],
    "on": [
     "/privacy"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I80",
+   "intent": "you are not the only one who wants to know why and how",
+   "owner": "/about",
+   "status": "shipped",
+   "ruling": "operator answers 1a/2a (2026-12-21); mantra wording operator-preferred 2026-12-21",
+   "note": "The /about lede's opening line, in the operator's preferred wording: \"You're not the only one who wants to know 'Why?' and 'How?'\" - it names the other people at the table, not the reader's troubles.",
+   "needles": [
+    "not the only one who wants to know",
+    "why? and 'how?'"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/about",
+     "section": "About",
+     "text": "You're not the only one who wants to know 'Why?' and 'How?' Matheapolis is a group of like-minded people who want to understand foundations of things and improve their understanding of the world."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/about"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I81",
+   "intent": "the club is a group of like-minded people who want to understand foundations and improve their understanding of the world",
+   "owner": "/about",
+   "status": "shipped",
+   "ruling": "Q3 definition (letter 2026-12-21), operator answers 1a",
+   "note": "The Q3 definition, quoted from the vision letter rather than paraphrased.",
+   "needles": [
+    "a group of like-minded people",
+    "understand foundations"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/about",
+     "section": "About",
+     "text": "You're not the only one who wants to know 'Why?' and 'How?' Matheapolis is a group of like-minded people who want to understand foundations of things and improve their understanding of the world."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/about"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I82",
+   "intent": "mathematicians should not feel alone; collaboration is essential",
+   "owner": "/about",
+   "status": "shipped",
+   "ruling": "letter 2026-12-21 (Q4 sentences)",
+   "note": "Why the club exists, from the letter's Q4 sentences.",
+   "needles": [
+    "should not feel alone",
+    "collaboration is essential",
+    "the club is the room where people work it through together"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/about",
+     "section": "Why it exists",
+     "text": "Mathematicians should not feel alone with a hard problem, and collaboration is essential to understanding it — people work it through together at the table."
+    },
+    {
+     "page": "/about",
+     "section": "Why it exists",
+     "text": "The club is the room where people work it through together, at the same table, instead of in isolation."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/about"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I83",
+   "intent": "math gets easier when you stop trying to do it alone; show up, say what you are working on, work side by side, come back",
+   "owner": "/method",
+   "status": "shipped",
+   "ruling": "operator answer 3a (2026-12-21); SUAW method reference supplied 2026-12-21",
+   "needles": [
+    "stop trying to do it alone",
+    "show up at the same time, in the same place",
+    "say what you're working on",
+    "everything else grows around that",
+    "show up at the set time and place",
+    "that's how strangers become regulars",
+    "before the work starts, say what you're stuck on",
+    "a problem you can say out loud is a problem the table can help with",
+    "everyone works on their own thing, at their own pace",
+    "talk when it helps, stay quiet when it doesn't",
+    "no one is teaching, and no one is being tested",
+    "say what you got done, or where you're stuck",
+    "sharing with the people at the table is optional",
+    "the same time, the same place, the same people",
+    "coming back matters more than what you produced this time",
+    "i don't know where to start\" is a complete answer"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/method",
+     "section": "The Matheapolis method",
+     "text": "Math gets easier when people stop trying to do it alone."
+    },
+    {
+     "page": "/method",
+     "section": "The Matheapolis method",
+     "text": "Show up at the same time, in the same place, with other people who want to understand how things work."
+    },
+    {
+     "page": "/method",
+     "section": "The Matheapolis method",
+     "text": "Say what you're working on to the people around you."
+    },
+    {
+     "page": "/method",
+     "section": "The Matheapolis method",
+     "text": "Everything else grows around that table."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "Show up at the set time and place."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "That's how strangers become regulars at the table."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "Say what you're working on, to the people beside you."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "Before the work starts, say what you're stuck on, or what you're trying to understand, to the people beside you."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "\"I don't know where to start\" is a complete answer to give the people beside you."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "A problem you can say out loud is a problem the table can help with."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "Everyone works on their own thing, at their own pace, beside the people around them."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "Talk when it helps, stay quiet when it doesn't."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "No one is teaching, and no one is being tested."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "Say what you got done, or where you're stuck, to the people beside you."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "Sharing with the people at the table is optional, and it's about progress, not performance."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "The same time, the same place, the same people."
+    },
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "Coming back matters more than what you produced this time."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/method"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I84",
+   "intent": "if you cannot communicate a problem, you cannot prove it",
+   "owner": "/method",
+   "status": "shipped",
+   "ruling": "operator answer 3a (2026-12-21)",
+   "note": "The club's own assertion in its voice, not a sourced fact; the fact lexicon must not treat it as one.",
+   "needles": [
+    "if you can't communicate it, you can't prove it"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/method",
+     "section": "The method",
+     "text": "This is the step that matters most for the people at the table: if you can't communicate it, you can't prove it."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/method"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I85",
+   "intent": "the method sets no agenda, no teaching, no critique; advice is opt-in",
+   "owner": "/method",
+   "status": "shipped",
+   "ruling": "operator answer 3a (2026-12-21)",
+   "needles": [
+    "nobody sets an agenda",
+    "advice is opt-in",
+    "no syllabus, no reading list, no current focus",
+    "no teaching, no critique, and no required output",
+    "no hierarchy by experience or credentials",
+    "the person who has been coming for a year and the person who just arrived sit at the same table"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/method",
+     "section": "What the method intentionally avoids",
+     "text": "No syllabus, no reading list, no current focus."
+    },
+    {
+     "page": "/method",
+     "section": "What the method intentionally avoids",
+     "text": "No teaching, no critique, and no required output for people who brought their own work."
+    },
+    {
+     "page": "/method",
+     "section": "What the method intentionally avoids",
+     "text": "People work on what they brought, and advice is opt-in: ask before offering."
+    },
+    {
+     "page": "/method",
+     "section": "What the method intentionally avoids",
+     "text": "No hierarchy by experience or credentials: people sit at the same table."
+    },
+    {
+     "page": "/method",
+     "section": "What the method intentionally avoids",
+     "text": "The person who has been coming for a year and the person who just arrived sit at the same table."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/method"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I86",
+   "intent": "the bigger room: professional societies AMS, MAA, SIAM, IEEE and ACM",
+   "owner": "/resources",
+   "status": "shipped",
+   "ruling": "operator answer 2026-12-21 (communities & societies, for sure)",
+   "note": "Societies are named as text, no hrefs: the link ceiling allows six hosts outside the footer, and 5 societies + 2 bookstores + JetPens would exceed it (scripts/check-link-ceiling.mjs).",
+   "needles": [
+    "ams, maa, siam, ieee and acm"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/resources",
+     "section": "Communities and societies",
+     "text": "AMS, MAA, SIAM, IEEE and ACM — what each one is for."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/resources"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I87",
+   "intent": "bookstores the club goes to: Black Letter and Book House",
+   "owner": "/resources",
+   "status": "shipped",
+   "ruling": "operator answer 2026-12-21 (bookstore URLs named)",
+   "needles": [
+    "black letter",
+    "book house",
+    "a bookstore the club goes to",
+    "the dinkytown bookstore the club goes to"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/resources",
+     "section": "Books and bookstores",
+     "text": "A bookstore the club goes to — visit it for a book the club reads."
+    },
+    {
+     "page": "/resources",
+     "section": "Books and bookstores",
+     "text": "The Dinkytown bookstore the club goes to — visit it for a book the club reads."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/resources"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I88",
+   "intent": "these are resources the club has actually discussed, with what it did with each",
+   "owner": "/resources",
+   "status": "shipped",
+   "ruling": "operator answers 5 and 6a (2026-12-21): harvest from chat, two-column listings",
+   "needles": [
+    "resources the club has actually discussed",
+    "the right column is the club's own thread gloss",
+    "infinitesimals built from filters rather than assumed",
+    "which real algebras let you divide, and what you give up to do it",
+    "the one-line principle that forces a collision",
+    "counting choices where repeats are allowed, with scoops as the picture",
+    "counting partitions with infinite products, one bit at a time",
+    "how many people at a party guarantee three who all know each other",
+    "how long a random walk lasts when a draw is possible",
+    "the language the club is picking up, and the functional habits it brings",
+    "the type systems behind the tools that check a proof line by line",
+    "compilers whose correctness is proved",
+    "want to work on one of these"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/resources",
+     "section": "Resources",
+     "text": "Resources the club has actually discussed — and what it did with each one."
+    },
+    {
+     "page": "/resources",
+     "section": "Resources",
+     "text": "The right column is the club's own thread gloss, not a pitch for the resource; it is what the people in the chat said."
+    },
+    {
+     "page": "/resources",
+     "section": "Proofs and foundations",
+     "text": "Infinitesimals built from filters rather than assumed — a proof, not an assumption."
+    },
+    {
+     "page": "/resources",
+     "section": "Proofs and foundations",
+     "text": "Which real algebras let you divide, and what you give up to do it — one proof at a time."
+    },
+    {
+     "page": "/resources",
+     "section": "Proofs and foundations",
+     "text": "The one-line principle that forces a collision."
+    },
+    {
+     "page": "/resources",
+     "section": "Counting and probability",
+     "text": "Counting choices where repeats are allowed, with scoops as the picture people can hold."
+    },
+    {
+     "page": "/resources",
+     "section": "Counting and probability",
+     "text": "Counting partitions with infinite products, one bit at a time."
+    },
+    {
+     "page": "/resources",
+     "section": "Counting and probability",
+     "text": "How many people at a party guarantee three who all know each other."
+    },
+    {
+     "page": "/resources",
+     "section": "Counting and probability",
+     "text": "How long a random walk lasts when a draw is possible — the people in the chat tracked it step by step."
+    },
+    {
+     "page": "/resources",
+     "section": "Programming and proof tools",
+     "text": "The language the club is picking up, and the functional habits it brings."
+    },
+    {
+     "page": "/resources",
+     "section": "Programming and proof tools",
+     "text": "The type systems behind the tools that check a proof line by line."
+    },
+    {
+     "page": "/resources",
+     "section": "Programming and proof tools",
+     "text": "Compilers whose correctness is proved, and F* as the tool people use to do it."
+    },
+    {
+     "page": "/resources",
+     "section": "Books and bookstores",
+     "text": "Want to work on one of these?"
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/resources"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I89",
+   "intent": "the method is not a class, workshop or critique group; the same structure repeats and coming back is the point",
+   "owner": "/method",
+   "status": "shipped",
+   "ruling": "operator answer 3a (2026-12-21)",
+   "needles": [
+    "it's not a class, a study group with an agenda, or a place to get your work checked",
+    "it's a repeatable structure that makes it easier",
+    "both are the same method",
+    "the same structure repeats week after week",
+    "you just show up, and the work gets done",
+    "the table is where the progress happens",
+    "ready to try it once"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/method",
+     "section": "What it isn't",
+     "text": "It's not a class, a study group with an agenda, or a place to get your work checked; people come to return to their own problem."
+    },
+    {
+     "page": "/method",
+     "section": "What it isn't",
+     "text": "It's a repeatable structure that makes it easier for people to return to the problem."
+    },
+    {
+     "page": "/method",
+     "section": "What it isn't",
+     "text": "Both are the same method, at different hours of the week."
+    },
+    {
+     "page": "/method",
+     "section": "Why it works",
+     "text": "The same structure repeats week after week, so there is nothing to decide and nothing to prove."
+    },
+    {
+     "page": "/method",
+     "section": "Why it works",
+     "text": "You just show up, and the work gets done."
+    },
+    {
+     "page": "/method",
+     "section": "Why it works",
+     "text": "The table is where the progress happens; the people are why it keeps happening, through the weeks when working alone would have failed."
+    },
+    {
+     "page": "/method",
+     "section": "Why it works",
+     "text": "Ready to try it once?"
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/method"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I90",
+   "intent": "the club has met since 2019, first as the Minneapolis Mathematics Book Club",
+   "owner": "/about",
+   "status": "shipped",
+   "ruling": "operator answer 1a (2026-12-21); year from content.json tenure slot (vision letter 2026-11-19)",
+   "needles": [
+    "the club has met since 2019",
+    "the table, the twice-monthly rhythm, and the chat between meetings have stayed the same"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/about",
+     "section": "Meeting since 2019",
+     "text": "The club has met since 2019, under a name that has changed since then."
+    },
+    {
+     "page": "/about",
+     "section": "Meeting since 2019",
+     "text": "The table, the twice-monthly rhythm, and the chat between meetings have stayed the same through it."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/about"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I91",
+   "intent": "the club is not a class, credential or hierarchy, and nobody is chosen by background",
+   "owner": "/about",
+   "status": "shipped",
+   "ruling": "operator answer 1a (2026-12-21)",
+   "needles": [
+    "not a class, not a credential, and not a hierarchy",
+    "nobody is chosen by age, background, or how long they have done math",
+    "there is no membership, no testing, and nothing to prepare",
+    "a minneapolis math club that meets around a table"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/about",
+     "section": "What the club is",
+     "text": "A Minneapolis math club that meets around a table at a bakery, a coffee shop, or a brewery."
+    },
+    {
+     "page": "/about",
+     "section": "What the club is",
+     "text": "There is no membership, no testing, and nothing to prepare — just bring a question if you have one."
+    },
+    {
+     "page": "/about",
+     "section": "What it is not",
+     "text": "Not a class, not a credential, and not a hierarchy: nobody sits above anyone else at the table."
+    },
+    {
+     "page": "/about",
+     "section": "What it is not",
+     "text": "Nobody is chosen by age, background, or how long they have done math, and no one teaches or tests anyone else."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/about"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I92",
+   "intent": "rotating mechanical pencils for the table, via JetPens",
+   "owner": "/resources",
+   "status": "shipped",
+   "ruling": "operator answer 2026-12-21 (JetPens link named)",
+   "needles": [
+    "rotating mechanical pencils",
+    "the pencils for the table"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/resources",
+     "section": "Books and bookstores",
+     "text": "The pencils for the table — for homework, proofs, and everything else."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/resources"
    ],
    "undeclared": []
   }

@@ -1,0 +1,44 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+---
+
+{/* About, operator answers 1a/2a (2026-12-21): all three pages, footer-band
+    reachability (nav stays Dates / Chat / Join). Authored through the ruled
+    S141 order: intent rows I80-I82 first, evidence regenerated off the build,
+    then this markup. The identity sentence is the Q3 definition verbatim;
+    the mantra is the operator's preferred wording. Reach is the closing
+    band's "About" link (the /conduct precedent, S173/D568). */}
+<Layout title="About — Matheapolis" path="/about">
+  <main id="main" class="py-16">
+    <h1 class="text-display-1 font-extrabold text-ink" data-lane="measure">About</h1>
+    <p class="mt-4 text-body text-ink-2 font-body" data-lane="measure">
+      You're not the only one who wants to know 'Why?' and 'How?' Matheapolis is a group of like-minded people who want to understand foundations of things and improve their understanding of the world.
+    </p>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">What the club is</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      A Minneapolis math club that meets around a table at a bakery, a coffee shop, or a brewery. People bring textbooks, problem sets, and half-finished projects, and work on them side by side. There is no membership, no testing, and nothing to prepare — just bring a question if you have one.
+    </p>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Why it exists</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      Mathematicians should not feel alone with a hard problem, and collaboration is essential to understanding it — people work it through together at the table. The club is the room where people work it through together, at the same table, instead of in isolation.
+    </p>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Meeting since 2019</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      The club has met since 2019, under a name that has changed since then. The table, the twice-monthly rhythm, and the chat between meetings have stayed the same through it.
+    </p>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">What it is not</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      Not a class, not a credential, and not a hierarchy: nobody sits above anyone else at the table. Nobody is chosen by age, background, or how long they have done math, and no one teaches or tests anyone else.
+    </p>
+
+    <h2 class="mt-12 text-heading font-bold text-ink" data-lane="measure">Where to go next</h2>
+    <p class="mt-2 text-body text-ink-2 font-body" data-lane="measure">
+      See the next date on <a href="/dates" class="underline">/dates</a>, how a meeting runs on <a href="/method" class="underline">/method</a>, or the three ways in on <a href="/join" class="underline">/join</a>.
+    </p>
+  </main>
+</Layout>

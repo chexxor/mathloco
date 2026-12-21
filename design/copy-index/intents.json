@@ -17,7 +17,10 @@
     "/join",
     "/past",
     "site-band",
-    "/privacy"
+    "/privacy",
+    "/about",
+    "/method",
+    "/resources"
   ],
   "labelFloor": {
     "rule": "MS65 (S149, D541): the two label families a reader actually asks about - WHEN and WHERE - are inside the index's floor on the three routes that paint a meeting surface. Every date line and every venue line those surfaces paint is claimed by the row named below, or exempted by a named ruling. Everything else label-shaped (link labels, bucket counts, nav) stays outside the floor until a rewrite round removes the duplicate rows that make one fact appear on three routes - that is option (c) of the gate question the operator answered on 2026-12-01 (S147, D539), and docs/copy-index-plan-2026-11-30.md §7 carries the pricing.",
@@ -129,7 +132,10 @@
     "/join": "choose a way in, and know what the first one is like",
     "/past": "see that the club has a history, not just a calendar",
     "/404": "recover: get back to the two places that hold everything",
-    "site-band": "the standing exit on every page: every way out, stated once"
+    "site-band": "the standing exit on every page: every way out, stated once",
+    "/about": "what the club is, why it exists, and what it is not",
+    "/method": "how a meeting runs, and what it intentionally avoids",
+    "/resources": "resources the club has actually discussed, and where to buy a book"
   },
   "intents": [
     {
@@ -502,6 +508,11 @@
           "page": "/join",
           "why": "D526: the definition belongs on the page where the reader chooses between the two kinds; /join keeps one sentence and points at /dates",
           "ruling": "D526"
+        },
+        {
+          "page": "/method",
+          "why": "The method page restates the social definition in its What-it-isn't section, where the two meeting kinds are distinguished (operator answer 3a, 2026-12-21).",
+          "ruling": "operator answer 3a (2026-12-21)"
         }
       ]
     },
@@ -520,6 +531,11 @@
           "page": "/join",
           "why": "D526, same as I18",
           "ruling": "D526"
+        },
+        {
+          "page": "/method",
+          "why": "The method page restates the study-session definition in its What-it-isn't section (operator answer 3a, 2026-12-21).",
+          "ruling": "operator answer 3a (2026-12-21)"
         }
       ]
     },
@@ -629,6 +645,11 @@
           "why": "Round 21 §1's / \"Who it is for\" row carries the period form of the same idea (\"People bring textbooks, problem sets, and half-finished projects. Nobody is teaching and nobody is being tested.\"); the deck rules both forms final",
           "ruling": "round 21 §1 (letter 2026-12-17)",
           "state": "the hero's with-date state (scheduleWindow().shown is non-empty); in the zero state the hero paints the homeLine and this pair is not on /"
+        },
+        {
+          "page": "/about",
+          "why": "The About page restates the bring-and-no-teaching rule in What the club is (operator answer 1a, 2026-12-21).",
+          "ruling": "operator answer 1a (2026-12-21)"
         }
       ]
     },
@@ -924,7 +945,14 @@
         "by": "operator",
         "on": "2026-12-01"
       },
-      "note": "Round 4's 103 questions: 31 ask what a bare title means, 18 ask whether it is a link. The gloss text is in docs/chat-buckets-plan-2026-11-30.md option 5 and the priced table is docs/copy-index-plan-2026-11-30.md §6.1; MS63 ships it in bucket batches. D461 forbids an unsigned sentence beside a signed topic. draftedIn is not decoration: a gloss line is lowercase and unpunctuated, so design/copy-reading.mjs's sentence filter drops it and the needles rule alone cannot catch it reaching a page (D537). Signed 2026-12-01: the operator accepted recommendations 1-4 (**S147**, **D539**) - the 31 per-topic lines of §6.1 as written, in bucket batches 13 / 14 / 4. Shipped text lives on each archive entry's `gloss` field in data/discord-threads.json; this row points at the doc the wording came from rather than hosting it (D264), and check:thread-topics sweeps `gloss` with the same patterns it sweeps a topic."
+      "note": "Round 4's 103 questions: 31 ask what a bare title means, 18 ask whether it is a link. The gloss text is in docs/chat-buckets-plan-2026-11-30.md option 5 and the priced table is docs/copy-index-plan-2026-11-30.md §6.1; MS63 ships it in bucket batches. D461 forbids an unsigned sentence beside a signed topic. draftedIn is not decoration: a gloss line is lowercase and unpunctuated, so design/copy-reading.mjs's sentence filter drops it and the needles rule alone cannot catch it reaching a page (D537). Signed 2026-12-01: the operator accepted recommendations 1-4 (**S147**, **D539**) - the 31 per-topic lines of §6.1 as written, in bucket batches 13 / 14 / 4. Shipped text lives on each archive entry's `gloss` field in data/discord-threads.json; this row points at the doc the wording came from rather than hosting it (D264), and check:thread-topics sweeps `gloss` with the same patterns it sweeps a topic.",
+      "alsoOn": [
+        {
+          "page": "/resources",
+          "why": "Two-column listings (operator answer 6a, 2026-12-21): column 2 reuses the signed thread glosses verbatim under the same topics.",
+          "ruling": "operator answer 6a (2026-12-21)"
+        }
+      ]
     },
     {
       "id": "I49",
@@ -1288,6 +1316,191 @@
       "ruling": "operator answers 2026-12-20 (2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2), D700",
       "note": "Privacy statement ruled 2026-12-20 (2a-Q1: new /privacy route; 2a-Q2: usernames redacted before summarisation, gated on the fixture diff in D700; 2a-Q3: localStorage disclosure on /privacy only; 2a-Q4: the one-day summary TTL stated as the deletion mechanism, no contact). The wording is a delegate draft shipped under those option answers, listed for ratification in the session report; a rejection retracts it in a follow-up commit - the I71 standing-grant shape. Every claim is checkable against src/lib/discord.ts and src/lib/rsvp.mjs (D281). soleSurface: the statement is made on /privacy alone; the footer link is chrome.",
       "soleSurface": true
+    },
+    {
+      "id": "I80",
+      "intent": "you are not the only one who wants to know why and how",
+      "owner": "/about",
+      "status": "shipped",
+      "needles": [
+        "not the only one who wants to know",
+        "why? and 'how?'"
+      ],
+      "ruling": "operator answers 1a/2a (2026-12-21); mantra wording operator-preferred 2026-12-21",
+      "note": "The /about lede's opening line, in the operator's preferred wording: \"You're not the only one who wants to know 'Why?' and 'How?'\" - it names the other people at the table, not the reader's troubles."
+    },
+    {
+      "id": "I81",
+      "intent": "the club is a group of like-minded people who want to understand foundations and improve their understanding of the world",
+      "owner": "/about",
+      "status": "shipped",
+      "needles": [
+        "a group of like-minded people",
+        "understand foundations"
+      ],
+      "ruling": "Q3 definition (letter 2026-12-21), operator answers 1a",
+      "note": "The Q3 definition, quoted from the vision letter rather than paraphrased."
+    },
+    {
+      "id": "I82",
+      "intent": "mathematicians should not feel alone; collaboration is essential",
+      "owner": "/about",
+      "status": "shipped",
+      "needles": [
+        "should not feel alone",
+        "collaboration is essential",
+        "the club is the room where people work it through together"
+      ],
+      "ruling": "letter 2026-12-21 (Q4 sentences)",
+      "note": "Why the club exists, from the letter's Q4 sentences."
+    },
+    {
+      "id": "I83",
+      "intent": "math gets easier when you stop trying to do it alone; show up, say what you are working on, work side by side, come back",
+      "owner": "/method",
+      "status": "shipped",
+      "needles": [
+        "stop trying to do it alone",
+        "show up at the same time, in the same place",
+        "say what you're working on",
+        "everything else grows around that",
+        "show up at the set time and place",
+        "that's how strangers become regulars",
+        "before the work starts, say what you're stuck on",
+        "a problem you can say out loud is a problem the table can help with",
+        "everyone works on their own thing, at their own pace",
+        "talk when it helps, stay quiet when it doesn't",
+        "no one is teaching, and no one is being tested",
+        "say what you got done, or where you're stuck",
+        "sharing with the people at the table is optional",
+        "the same time, the same place, the same people",
+        "coming back matters more than what you produced this time",
+        "i don't know where to start\" is a complete answer"
+      ],
+      "ruling": "operator answer 3a (2026-12-21); SUAW method reference supplied 2026-12-21"
+    },
+    {
+      "id": "I84",
+      "intent": "if you cannot communicate a problem, you cannot prove it",
+      "owner": "/method",
+      "status": "shipped",
+      "needles": [
+        "if you can't communicate it, you can't prove it"
+      ],
+      "ruling": "operator answer 3a (2026-12-21)",
+      "note": "The club's own assertion in its voice, not a sourced fact; the fact lexicon must not treat it as one."
+    },
+    {
+      "id": "I85",
+      "intent": "the method sets no agenda, no teaching, no critique; advice is opt-in",
+      "owner": "/method",
+      "status": "shipped",
+      "needles": [
+        "nobody sets an agenda",
+        "advice is opt-in",
+        "no syllabus, no reading list, no current focus",
+        "no teaching, no critique, and no required output",
+        "no hierarchy by experience or credentials",
+        "the person who has been coming for a year and the person who just arrived sit at the same table"
+      ],
+      "ruling": "operator answer 3a (2026-12-21)"
+    },
+    {
+      "id": "I86",
+      "intent": "the bigger room: professional societies AMS, MAA, SIAM, IEEE and ACM",
+      "owner": "/resources",
+      "status": "shipped",
+      "needles": [
+        "ams, maa, siam, ieee and acm"
+      ],
+      "ruling": "operator answer 2026-12-21 (communities & societies, for sure)",
+      "note": "Societies are named as text, no hrefs: the link ceiling allows six hosts outside the footer, and 5 societies + 2 bookstores + JetPens would exceed it (scripts/check-link-ceiling.mjs)."
+    },
+    {
+      "id": "I87",
+      "intent": "bookstores the club goes to: Black Letter and Book House",
+      "owner": "/resources",
+      "status": "shipped",
+      "needles": [
+        "black letter",
+        "book house",
+        "a bookstore the club goes to",
+        "the dinkytown bookstore the club goes to"
+      ],
+      "ruling": "operator answer 2026-12-21 (bookstore URLs named)"
+    },
+    {
+      "id": "I88",
+      "intent": "these are resources the club has actually discussed, with what it did with each",
+      "owner": "/resources",
+      "status": "shipped",
+      "needles": [
+        "resources the club has actually discussed",
+        "the right column is the club's own thread gloss",
+        "infinitesimals built from filters rather than assumed",
+        "which real algebras let you divide, and what you give up to do it",
+        "the one-line principle that forces a collision",
+        "counting choices where repeats are allowed, with scoops as the picture",
+        "counting partitions with infinite products, one bit at a time",
+        "how many people at a party guarantee three who all know each other",
+        "how long a random walk lasts when a draw is possible",
+        "the language the club is picking up, and the functional habits it brings",
+        "the type systems behind the tools that check a proof line by line",
+        "compilers whose correctness is proved",
+        "want to work on one of these"
+      ],
+      "ruling": "operator answers 5 and 6a (2026-12-21): harvest from chat, two-column listings"
+    },
+    {
+      "id": "I89",
+      "intent": "the method is not a class, workshop or critique group; the same structure repeats and coming back is the point",
+      "owner": "/method",
+      "status": "shipped",
+      "needles": [
+        "it's not a class, a study group with an agenda, or a place to get your work checked",
+        "it's a repeatable structure that makes it easier",
+        "both are the same method",
+        "the same structure repeats week after week",
+        "you just show up, and the work gets done",
+        "the table is where the progress happens",
+        "ready to try it once"
+      ],
+      "ruling": "operator answer 3a (2026-12-21)"
+    },
+    {
+      "id": "I90",
+      "intent": "the club has met since 2019, first as the Minneapolis Mathematics Book Club",
+      "owner": "/about",
+      "status": "shipped",
+      "needles": [
+        "the club has met since 2019",
+        "the table, the twice-monthly rhythm, and the chat between meetings have stayed the same"
+      ],
+      "ruling": "operator answer 1a (2026-12-21); year from content.json tenure slot (vision letter 2026-11-19)"
+    },
+    {
+      "id": "I91",
+      "intent": "the club is not a class, credential or hierarchy, and nobody is chosen by background",
+      "owner": "/about",
+      "status": "shipped",
+      "needles": [
+        "not a class, not a credential, and not a hierarchy",
+        "nobody is chosen by age, background, or how long they have done math",
+        "there is no membership, no testing, and nothing to prepare",
+        "a minneapolis math club that meets around a table"
+      ],
+      "ruling": "operator answer 1a (2026-12-21)"
+    },
+    {
+      "id": "I92",
+      "intent": "rotating mechanical pencils for the table, via JetPens",
+      "owner": "/resources",
+      "status": "shipped",
+      "needles": [
+        "rotating mechanical pencils",
+        "the pencils for the table"
+      ],
+      "ruling": "operator answer 2026-12-21 (JetPens link named)"
     }
   ]
 }

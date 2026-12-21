@@ -325,6 +325,143 @@
           "settledBy": "operator answers 2a-Q1 A, 2a-Q2 2, 2a-Q3 a, 2a-Q4 2 (2026-12-20, D700) ruled the route and the scope; the goal phrasing is a delegate summary of the shipped sentences, changeable in one edit Audience and goal confirmed by the operator's letter extension of 2026-12-21 (S241/D702); style grounded in the letter's Q4 sentences."
         }
       ]
+    },
+    {
+      "route": "/about",
+      "audience": "first-visitor",
+      "sections": [
+        {
+          "section": "About",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor believes there are other people who want to know 'Why?' and 'How?', and can name the club as a group of like-minded people who understand foundations of things",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "What the club is",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can say where the club meets, that people bring their own work, and that there is no membership, testing or preparation",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Why it exists",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor believes mathematicians should not feel alone with a hard problem, and that collaboration is essential to understanding it",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Meeting since 2019",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor believes the club is established, meeting since 2019, and that the table, the twice-monthly rhythm, and the chat between meetings have stayed the same",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "What it is not",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor believes the club is not a class, credential or hierarchy, and nobody is chosen by background",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Where to go next",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can reach the dates, the method, or the ways in from one paragraph",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        }
+      ]
+    },
+    {
+      "route": "/method",
+      "audience": "first-visitor",
+      "sections": [
+        {
+          "section": "The Matheapolis method",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can state the method in one breath: show up at the same time and place, say what they are working on, work side by side, come back",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "What it isn't",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can distinguish a social from a study session, and believe the method is a repeatable structure, not a class or critique group",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "The method",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can run a meeting themselves: arrive, say what they are working on, work side by side, wrap up, come back",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "What the method intentionally avoids",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor believes there is no syllabus, teaching, critique or hierarchy, and advice is opt-in",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Why it works",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor believes the repeated structure, not willpower, is what brings people back",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        }
+      ]
+    },
+    {
+      "route": "/resources",
+      "audience": "first-visitor",
+      "sections": [
+        {
+          "section": "Resources",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor believes these are resources the club has actually discussed, and sees what the club did with each in the right column",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Proofs and foundations",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can start a proof from solid ground, with three topics the club has worked through",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Counting and probability",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can count a thing without double-counting it, with four topics the club has worked through",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Programming and proof tools",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can check a proof line by line instead of trusting it, with three topics the club has worked through",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Communities and societies",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can find the bigger room the club sits in: the AMS, MAA, SIAM, IEEE and ACM",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        },
+        {
+          "section": "Books and bookstores",
+          "audience": "first-visitor",
+          "goal": "a first-time visitor can buy a book from a bookstore the club goes to, or pick up the table's pencils",
+          "style": "club-voice",
+          "settledBy": "operator answers 1a/2a/3a/5/6a (2026-12-21) ruled the routes and reach; goals are delegate drafts pending ratification; style grounded in the letter's Q4 sentences."
+        }
+      ]
     }
   ],
   "hollowRuled": [

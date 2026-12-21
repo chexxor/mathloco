@@ -1069,6 +1069,371 @@
           "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
         }
       ]
+    },
+    {
+      "page": "/about",
+      "tag": "main",
+      "attrs": [
+        [
+          "id",
+          "main"
+        ]
+      ],
+      "region": "about",
+      "subject": "what the club is and why it exists",
+      "rows": [
+        {
+          "needle": "you're not the only",
+          "about": "what the club is and why it exists",
+          "source": "pages/about.astro"
+        },
+        {
+          "needle": "a minneapolis math club",
+          "about": "what the club is and why it exists",
+          "source": "pages/about.astro"
+        },
+        {
+          "needle": "mathematicians should not feel",
+          "about": "what the club is and why it exists",
+          "source": "pages/about.astro"
+        },
+        {
+          "needle": "the club has met",
+          "about": "what the club is and why it exists",
+          "source": "pages/about.astro"
+        },
+        {
+          "needle": "not a class, not",
+          "about": "what the club is and why it exists",
+          "source": "pages/about.astro"
+        },
+        {
+          "needle": "see the next date",
+          "about": "what the club is and why it exists",
+          "source": "pages/about.astro"
+        }
+      ]
+    },
+    {
+      "page": "/about",
+      "tag": "footer",
+      "attrs": [
+        [
+          "class",
+          "bg-ink text-band-text"
+        ]
+      ],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        {
+          "needle": "ask anyone at the table",
+          "about": "the club in its own words",
+          "source": "src/content.json hostLine"
+        },
+        {
+          "needle": "formerly the minneapolis mathematics book club",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon"
+        },
+        {
+          "needle": "meetup, discord and facebook are the platforms’ own names",
+          "about": "the club in its own words",
+          "source": "Footer.astro small print"
+        },
+        {
+          "needle": "© 2026 matheapolis",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon line",
+          "note": "the mark line is the closing block speaking as itself, not a source claim."
+        },
+        {
+          "needle": "meeting since 2019",
+          "about": "the club in its own words",
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
+        }
+      ]
+    },
+    {
+      "page": "/method",
+      "tag": "main",
+      "attrs": [
+        [
+          "id",
+          "main"
+        ]
+      ],
+      "region": "method",
+      "subject": "how a meeting runs and what it intentionally avoids",
+      "rows": [
+        {
+          "needle": "math gets easier when",
+          "about": "how a meeting runs and what it intentionally avoids",
+          "source": "pages/method.astro"
+        },
+        {
+          "needle": "it's not a class,",
+          "about": "how a meeting runs and what it intentionally avoids",
+          "source": "pages/method.astro"
+        },
+        {
+          "needle": "nothing here is clever.",
+          "about": "how a meeting runs and what it intentionally avoids",
+          "source": "pages/method.astro"
+        },
+        {
+          "needle": "ready to try it",
+          "about": "how a meeting runs and what it intentionally avoids",
+          "source": "pages/method.astro"
+        }
+      ]
+    },
+    {
+      "page": "/method",
+      "tag": "footer",
+      "attrs": [
+        [
+          "class",
+          "bg-ink text-band-text"
+        ]
+      ],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        {
+          "needle": "ask anyone at the table",
+          "about": "the club in its own words",
+          "source": "src/content.json hostLine"
+        },
+        {
+          "needle": "formerly the minneapolis mathematics book club",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon"
+        },
+        {
+          "needle": "meetup, discord and facebook are the platforms’ own names",
+          "about": "the club in its own words",
+          "source": "Footer.astro small print"
+        },
+        {
+          "needle": "© 2026 matheapolis",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon line",
+          "note": "the mark line is the closing block speaking as itself, not a source claim."
+        },
+        {
+          "needle": "meeting since 2019",
+          "about": "the club in its own words",
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
+        }
+      ]
+    },
+    {
+      "page": "/resources",
+      "tag": "main",
+      "attrs": [
+        [
+          "id",
+          "main"
+        ]
+      ],
+      "region": "resources",
+      "subject": "resources the club has actually discussed",
+      "rows": [
+        {
+          "needle": "resources the club has",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "constructive foundations of hyperreal",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "infinitesimals built from filters",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "frobenius theorem on division",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "which real algebras let",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "pigeonhole principle in proofs",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "the one-line principle that",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "stars and bars counting",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "counting choices where repeats",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "generating functions and binary",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "counting partitions with infinite",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "ramsey number r(3,3) and",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "how many people at",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "gambler's ruin with draws",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "how long a random",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "learning ocaml and functional",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "the language the club",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "type systems for proof",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "the type systems behind",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "verified compilers and the",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "compilers whose correctness is",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "professional societies for mathematics",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "ams, maa, siam, ieee",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "black letter , opens",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "a bookstore the club",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "book house , opens",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "the dinkytown bookstore the",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "rotating mechanical pencils ,",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "the pencils for the",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        },
+        {
+          "needle": "want to work on",
+          "about": "resources the club has actually discussed",
+          "source": "pages/resources.astro"
+        }
+      ]
+    },
+    {
+      "page": "/resources",
+      "tag": "footer",
+      "attrs": [
+        [
+          "class",
+          "bg-ink text-band-text"
+        ]
+      ],
+      "region": "closing block",
+      "subject": "the club in its own words",
+      "rows": [
+        {
+          "needle": "ask anyone at the table",
+          "about": "the club in its own words",
+          "source": "src/content.json hostLine"
+        },
+        {
+          "needle": "formerly the minneapolis mathematics book club",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon"
+        },
+        {
+          "needle": "meetup, discord and facebook are the platforms’ own names",
+          "about": "the club in its own words",
+          "source": "Footer.astro small print"
+        },
+        {
+          "needle": "© 2026 matheapolis",
+          "about": "the club in its own words",
+          "source": "Footer.astro colophon line",
+          "note": "the mark line is the closing block speaking as itself, not a source claim."
+        },
+        {
+          "needle": "meeting since 2019",
+          "about": "the club in its own words",
+          "source": "Footer.astro, tenure slot - round 21 §1 (letter 2026-12-17) REPLACE",
+          "note": "§1 rules the footer tenure \"Meeting since 2019.\"; it replaces the \"the club’s first year was 2019\" narrative row retired in the same commit. The year is a standing-proof figure; the fetched figure keeps its one home in the hero’s proof cluster (scripts/check-proof-line.mjs), and check:proof-line exempts this footer slot by the same ruling."
+        }
+      ]
     }
   ],
   "exemptions": [

@@ -296,6 +296,59 @@ export const CALL_TO_ACTION = {
     href: '/privacy',
     says: '',
   },
+  // The club's own about, method and resources pages (operator answers 1a/2a/3a/5/6a,
+  // 2026-12-21): reached only from the band (the /conduct precedent, S173/D568;
+  // nav stays Dates / Chat / Join). The label is the destination word itself
+  // (D309's one-name rule), so the row's ask rides the link's own sr-only
+  // disclosure and the shared band block carries no prose of its own.
+  'about-page': {
+    where: 'the club’s own /about, which states what the club is and why it exists',
+    names: ['about'],
+    asks: ['learn', 'see'],
+    href: '/about',
+    says: '',
+  },
+  'method-page': {
+    where: 'the club’s own /method, which states how a meeting runs and what it intentionally avoids',
+    names: ['method'],
+    asks: ['see', 'learn'],
+    href: '/method',
+    says: '',
+  },
+  'resources-page': {
+    where: 'the club’s own /resources, which lists resources the club has actually discussed',
+    names: ['resources'],
+    asks: ['see', 'find'],
+    href: '/resources',
+    says: '',
+  },
+  // Off-site destinations on /resources (operator-named 2026-12-21). The
+  // link ceiling allows six hosts outside the footer, so the five
+  // societies are text only and these three hosts carry the anchors.
+  'black-letter': {
+    where: 'Black Letter, a Minneapolis bookstore the club goes to',
+    names: ['black letter'],
+    asks: ['visit', 'read', 'buy'],
+    host: 'blackletterbook.com',
+    href: 'https://www.blackletterbook.com/',
+    says: '',
+  },
+  'book-house': {
+    where: 'Book House, the Dinkytown bookstore the club goes to',
+    names: ['book house'],
+    asks: ['visit', 'read', 'buy'],
+    host: 'bookhouseindinkytown.com',
+    href: 'https://www.bookhouseindinkytown.com/',
+    says: '',
+  },
+  'jetpens-pencils': {
+    where: 'JetPens, the rotating mechanical pencils for the table',
+    names: ['jetpens', 'pencils'],
+    asks: ['buy', 'visit'],
+    host: 'jetpens.com',
+    href: 'https://www.jetpens.com/Rotating-Mechanical-Pencils/ct/2511',
+    says: '',
+  },
   // The club's own past-dates page, /past. Round-11 critique §1.2 (2026-12-10) gives it the hero's
   // zero-state second exit - "See past dates" - because a calendar with nothing ahead still carries the
   // dates it has held, and the state's only honest promise is about the next one, not the last one.
