@@ -170,12 +170,12 @@
       },
       "rows": [
         {
-          "needle": "threads that are open in the club's chat",
+          "needle": "the threads open in the club's chat",
           "about": "threads the club takes up",
           "source": "WhyJoinUs.astro"
         },
         {
-          "needle": "the whole list is on the chat page",
+          "needle": "the whole list lives on the chat page",
           "about": "threads the club takes up",
           "source": "WhyJoinUs.astro"
         }
@@ -238,17 +238,12 @@
           "note": "MS47 ask 5: the attendee policy, re-homed from the hero answer block. Same call /join paints, so the two surfaces cannot be edited apart (D247 inverted)."
         },
         {
-          "needle": "bring nothing, prepare nothing",
-          "about": "how a meeting works",
-          "source": "Schedule.astro compact card"
-        },
-        {
           "needle": "usually three to seven people at a table",
           "about": "how a meeting works",
           "source": "src/content.json turnout"
         },
         {
-          "needle": "the club keeps its own discord server",
+          "needle": "join us on the club's discord server",
           "about": "how a meeting works",
           "source": "ctaSays('discord-server')",
           "note": "The conversation is part of how a meeting works; the invite line is its own standing sentence (S022)."
@@ -315,7 +310,7 @@
           "source": "pages/chat.astro"
         },
         {
-          "needle": "the club keeps its own discord server",
+          "needle": "join us on the club's discord server",
           "about": "the chat",
           "source": "ctaSays('discord-server')"
         },
@@ -553,7 +548,7 @@
       "subject": "how a meeting works",
       "rows": [
         {
-          "needle": "a social: an afternoon around a table at a bakery",
+          "needle": "a social is an afternoon around a table at a bakery",
           "about": "how a meeting works",
           "source": "pages/join.astro"
         },
@@ -684,7 +679,7 @@
           "source": "pages/past.astro"
         },
         {
-          "needle": "the dates still to come are the page of record",
+          "needle": "the dates still to come are listed there",
           "about": "meetings that have finished",
           "source": "pages/past.astro"
         },

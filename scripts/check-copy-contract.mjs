@@ -400,11 +400,14 @@ function runSelftest(base) {
     if (p0.sections?.length > 1) { p0.sections[1].audience = 'a-returning-member'; delete p0.sections[1].shiftWhy; }
     plant('an undeclared audience shift inside one page (audience-shift-undeclared)', rec, base.pages, base.letter, ['audience-shift-undeclared']);
   }
-  // 6 - the letter shipped as the author's while a slot is still bracketed
+  // 6 - the letter shipped as the author's while a slot is still bracketed. The shipped letter is
+  // sent and filled (2026-12-21), so the planting injects a bracketed slot into the letter text
+  // rather than relying on the real letter still carrying one — a planting keyed to a state the tree
+  // has left passes forever (D265's silent-planting trap).
   {
     const rec = clone(base.record);
     rec.vision = { ...(rec.vision ?? {}), status: 'sent' };
-    plant("an unfilled letter shipped as the author's vision (vision-letter-shipped-while-unfilled)", rec, base.pages, base.letter, ['vision-letter-shipped-while-unfilled']);
+    plant("an unfilled letter shipped as the author's vision (vision-letter-shipped-while-unfilled)", rec, base.pages, base.letter + '\n   - [a bracketed slot that never got filled]\n', ['vision-letter-shipped-while-unfilled']);
   }
   // 7 - the letter deleted outright
   {
