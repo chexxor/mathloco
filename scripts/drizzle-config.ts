@@ -70,11 +70,13 @@ export function localD1File(): string {
     );
   }
 
+  // SAFETY: readdirSync with `recursive: true` returns relative paths as strings at runtime
+  // (Node >= 20.12); the cast only narrows the overload's `string | Buffer` union.
   const found = (fs.readdirSync(root, { encoding: 'utf-8', recursive: true }) as unknown as string[])
     .map((f) => String(f))
     .filter((f) => f.endsWith('.sqlite') && path.basename(f) !== 'metadata.sqlite')
     .map((f) => path.resolve(root, f))
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 
   if (found.length === 0) {
     throw new Error(

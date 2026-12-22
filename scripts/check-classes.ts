@@ -169,7 +169,7 @@ function suggest(candidate: string, names: string[]): string | undefined {
   // Suggest against the utility part: a typo is usually there, and variants multiply the
   // edit distance without saying anything useful.
   const parts = candidate.split(':');
-  const utility = parts[parts.length - 1];
+  const utility = parts.at(-1) ?? '';
   const prefix = parts.slice(0, -1);
   const limit = Math.max(2, Math.floor(utility.length / 3));
 

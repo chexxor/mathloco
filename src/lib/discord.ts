@@ -3,14 +3,14 @@ import type {
   ChannelSummary,
   DiscordChannel,
   DiscordMessage,
-} from '../types/discord';
+} from '../types/discord.ts';
 import {
   CLAUDE_MAX_RETRIES,
   CLAUDE_TIMEOUT_MS,
   DEFAULT_CLAUDE_MODEL,
   MAX_SUMMARY_INPUT_CHARS,
   SUMMARY_SYSTEM_PROMPT,
-} from './claude';
+} from './claude.ts';
 
 // This module talks to two HTTP APIs with plain `fetch`, on purpose. It used to import
 // `@discordjs/rest`, `discord-api-types` and `@anthropic-ai/sdk`, which rolled up into a
@@ -264,7 +264,7 @@ export async function getDiscordSummary(env: DiscordEnv): Promise<CachedData> {
         // on, and the stamp beside it now reads Central too - see `formatStamp` in the island.
         // A KV entry written before this change still carries the slash form until the 24h TTL rotates it.
         const latestMessage = channelMessages[0];
-        const oldestMessage = channelMessages[channelMessages.length - 1];
+        const oldestMessage = channelMessages.at(-1) ?? channelMessages[0];
         const timeRange = summaryWindow(new Date(oldestMessage.timestamp), new Date(latestMessage.timestamp));
 
         // Generate summary using Claude

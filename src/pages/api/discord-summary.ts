@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { getDiscordSummary } from '../../lib/discord';
+import { getDiscordSummary } from '../../lib/discord.ts';
 
 export const GET: APIRoute = async () => {
   try {

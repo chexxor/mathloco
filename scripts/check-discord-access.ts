@@ -66,8 +66,12 @@ async function main(): Promise<void> {
   const fileVars = readDevVars();
   const wranglerVars = readWranglerVars();
   const value = (name: Var) => process.env[name] || fileVars[name] || wranglerVars[name] || '';
-  const sourceOf = (name: Var) =>
-    process.env[name] ? 'environment' : fileVars[name] ? '.dev.vars' : wranglerVars[name] ? 'wrangler.toml [vars]' : 'nowhere';
+  const sourceOf = (name: Var) => {
+    if (process.env[name]) return 'environment';
+    if (fileVars[name]) return '.dev.vars';
+    if (wranglerVars[name]) return 'wrangler.toml [vars]';
+    return 'nowhere';
+  };
 
   const token = value('DISCORD_TOKEN');
   const guildArg = process.argv.find((arg, index) => index >= 2 && !arg.startsWith('-'));

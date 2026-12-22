@@ -141,7 +141,7 @@ check(config.workers_dev === true, 'workers_dev = true (the domain-free review U
 //    deploys successfully and then does nothing at all.
 const cacheBinding = kv.find((k) => k.binding === EXPECTED.cacheBinding);
 check(
-  !!cacheBinding && KV_ID.test(String(cacheBinding.id ?? '')) && cacheBinding.id === EXPECTED.cacheNamespace,
+  cacheBinding !== undefined && KV_ID.test(String(cacheBinding.id ?? '')) && cacheBinding.id === EXPECTED.cacheNamespace,
   `KV ${EXPECTED.cacheBinding} -> ${cacheBinding ? String(cacheBinding.id) : 'NOT BOUND'}`,
   'the shared cache is what stops every cold isolate re-paying Discord + Claude, and the 7-day ' +
     'stale-serving grace path reads KV - without this binding that safety net is dead code. ' +
@@ -156,21 +156,21 @@ check(
 const previewsKv = (previews.kv_namespaces ?? []) as { binding?: string; id?: string }[];
 const previewCache = previewsKv.find((k) => k.binding === EXPECTED.cacheBinding);
 check(
-  !!previewCache && previewCache.id === EXPECTED.cacheNamespacePreview,
+  previewCache !== undefined && previewCache.id === EXPECTED.cacheNamespacePreview,
   `previews bind ${EXPECTED.cacheBinding} -> ${previewCache ? String(previewCache.id) : 'NOT BOUND'}`,
   'Previews inherit nothing from production settings. Without its own namespace a branch writes ' +
     'into the cache real visitors read, so a branch naming a retired model id would poison live ' +
     'summaries. Add [[previews.kv_namespaces]].',
 );
 check(
-  !!previewCache && !!cacheBinding && previewCache.id !== cacheBinding.id,
+  previewCache !== undefined && cacheBinding !== undefined && previewCache.id !== cacheBinding.id,
   'the Preview cache namespace differs from the production one',
   'namespaces that share an id share rows - the same reason Previews get their own D1.',
 );
 
 const prodBinding = d1.find((d) => d.binding === 'DB');
 check(
-  !!prodBinding && prodBinding.database_name === EXPECTED.prodDb && UUID.test(String(prodBinding.database_id)),
+  prodBinding !== undefined && prodBinding.database_name === EXPECTED.prodDb && UUID.test(String(prodBinding.database_id)),
   `D1 binding DB -> ${prodBinding ? `${prodBinding.database_name} / ${prodBinding.database_id}` : 'missing'}`,
   'a UUID here is the difference between a binding and a guess; `wrangler d1 list` prints the real ids',
 );
@@ -185,7 +185,7 @@ check(
 );
 
 const previewD1 = (previews.d1_databases ?? []).find((d) => d.database_name === EXPECTED.previewDb);
-check(!!previewD1, `previews bind D1 to ${EXPECTED.previewDb}`, 'Previews inherit nothing from production settings; ' +
+check(previewD1 !== undefined, `previews bind D1 to ${EXPECTED.previewDb}`, 'Previews inherit nothing from production settings; ' +
   'a Preview sharing the prod database_id shares prod rows. Add [[previews.d1_databases]].');
 check(
   previews.vars?.DISCORD_GUILD_ID === EXPECTED.guildId,

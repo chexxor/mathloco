@@ -63,6 +63,15 @@ const SLOTS = [
     quality: 82,
     ruled: "round 10 shot list 1 (PS-3 532x128), filled with the club's own frame 2026-11-25",
   },
+  {
+    slot: 'home',             // -> src/assets/photos/home.jpg, fills PS-6 on / beside the hero card
+    source: 1,
+    ratio: [3, 2],
+    top: 115,                 // middle of the 231px band range: 2765x1843 from 2765x2074
+    out: [1106, 738],         // 2x of the 553px right column at 1240 (1164 shell - 563 measure - 48 gap)
+    quality: 82,
+    ruled: "operator 2026-12-22: a club photograph above the fold on /; MS32 spec (>=1600px, 3:2) met from the existing frame",
+  },
 ];
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');

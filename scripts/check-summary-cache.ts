@@ -11,8 +11,8 @@
 
 import { spawnSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
-import { getDiscordSummary, type DiscordEnv } from '../src/lib/discord';
-import type { CachedData } from '../src/types/discord';
+import { getDiscordSummary, type DiscordEnv } from '../src/lib/discord.ts';
+import type { CachedData } from '../src/types/discord.ts';
 
 type Case = 'warm-kv' | 'stale-on-error' | 'no-cache-on-failure' | 'live-write' | 'live-reread';
 const OFFLINE_CASES: Case[] = ['warm-kv', 'stale-on-error', 'no-cache-on-failure'];
@@ -80,6 +80,9 @@ async function runCase(name: Case): Promise<boolean> {
   const live = name === 'live-write' || name === 'live-reread';
   const kv = new FakeKV();
 
+  // SAFETY: the env object below is complete by construction — every DiscordEnv field is
+  // set explicitly (tokens, guild id, API key, SUMMARY_CACHE) — so the cast only bridges
+  // the FakeKV stand-in to the real KVNamespace binding shape.
   const env = {
     DISCORD_TOKEN: live ? devVars.DISCORD_TOKEN || '' : 'not-a-real-token',
     DISCORD_GUILD_ID: live ? devVars.DISCORD_GUILD_ID || '' : '0000000000000000000',

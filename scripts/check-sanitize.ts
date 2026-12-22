@@ -2,8 +2,8 @@
  * Adversarial checks for src/lib/sanitize.ts, which guards the Discord summary that the
  * page renders. Run with: npm run check:sanitize
  */
-import { parseSummaryBlocks, sanitizeSummaryHtml } from '../src/lib/sanitize';
-import type { SummaryBlock } from '../src/lib/sanitize';
+import { parseSummaryBlocks, sanitizeSummaryHtml } from '../src/lib/sanitize.ts';
+import type { SummaryBlock } from '../src/lib/sanitize.ts';
 
 const escapeHtml = (value: string): string =>
   value.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);

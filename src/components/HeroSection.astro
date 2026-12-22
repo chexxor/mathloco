@@ -12,6 +12,7 @@
 // the resolver's bytes) ships unchanged — the card's height is the band's, and the parity acceptance (item 9)
 // holds by construction, not by coincidence.
 import Meeting from './Meeting.astro';
+import PhotoSlot from './PhotoSlot.astro';
 // MS78 (S194, D589) / MS79 (S195, D590): the exits' platform marks and the sprite claim that follows them.
 // The hero owns the exits now, so the hero claims the sprite (`spriteFor` returns the platforms this render
 // has not shipped a glyph for yet, D297).
@@ -815,7 +816,23 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
 
     </div>
     {/* The Byrne leaf (PS-1) used to sit in this grid's second column; operator 2026-12-21 moves
-        it down to `Schedule.astro`'s compact band, beside "How it works". The hero grid is
-        now header (spanning) over the meeting card alone. */}
+        it down to `Schedule.astro`'s compact band, beside "How it works". PS-6 takes the
+        second column back, with a photograph instead of a plate: operator 2026-12-22, a club
+        photograph above the fold on /. The file is cut by `npm run photos` (scripts/prepare-
+        photos.mjs, slot 'home') from the operator's own landscape frame at Angel Food Bakery
+        (2765x2074, sha256 95bb0f8d...), 3:2, EXIF stripped, at 2x of this column's 553px
+        @measured 2026-12-22 by the script's own printout — the MS32 spec (>=1600px, 3:2,
+        natural light) met from a frame already on disk. On <900px the grid is one column and
+        the plate stacks below the meeting card, so the fold answers at 320/390 are untouched:
+        check:card-size measures the card, and the card still leads. The alt quotes the frame's
+        recorded note (prepare-photos.mjs SOURCES), not an inferred scene (D170). */}
+    <div data-slot="PS-6" class="mb-12 min-[900px]:row-start-2 min-[900px]:mb-0">
+      <PhotoSlot
+        slot="home"
+        ratio="3 / 2"
+        alt="A member writing in a notebook propped on a laptop"
+        provenance="The club's own photograph, taken at Angel Food Bakery"
+      />
+    </div>
   </div>
 </main>

@@ -243,11 +243,11 @@ export type Content = {
   photos: { placeholders: boolean };
 };
 
-const merge = (base: unknown, over: unknown): unknown => {
-  if (!isObj(base) || !isObj(over)) return over === undefined ? base : over;
+const merge = <T>(base: T, over: unknown): T => {
+  if (!isObj(base) || !isObj(over)) return (over === undefined ? base : over) as T;
   const out: Record<string, unknown> = { ...(base as object) };
   for (const [k, v] of Object.entries(over as object)) out[k] = merge((base as Record<string, unknown>)[k], v);
-  return out;
+  return out as T;
 };
 
 // A pattern rather than an import: `import '../content.local.json'` would be a build error on every clone
@@ -266,7 +266,7 @@ const merge = (base: unknown, over: unknown): unknown => {
 // (check:deploy) rather than only a build.
 const overlays = Object.entries(import.meta.glob('../content.local/*.json', { eager: true, import: 'default' }) as Record<string, unknown>)
   .sort(([a], [b]) => a.localeCompare(b));
-if (overlays.length) console.log(`[content.ts] build-time content overlays: ${overlays.map(([k]) => k).join(', ')}`);
+if (overlays.length) console.error(`[content.ts] build-time content overlays: ${overlays.map(([k]) => k).join(', ')}`);
 
 export const content = overlays.reduce((acc, [, over]) => merge(acc, over), tracked as unknown) as Content;
 
@@ -369,10 +369,12 @@ export const formatDate = (iso: string, style: 'wide' | 'short' | 'label' = 'sho
   // Round 10 D1 (critique 2026-12-09): the nav badge's aria-label names the date without a weekday
   // ("December 9") — the pill is the shape, the anchor's name carries the sentence. Same UTC parsing as
   // the other two styles, so a build in any zone cannot name the day before the one the organizer wrote.
-  const opts: Intl.DateTimeFormatOptions =
-    style === 'label'
-      ? { month: 'long', day: 'numeric' }
-      : { weekday: style === 'wide' ? 'long' : 'short', day: 'numeric', month: 'short' };
+  let opts: Intl.DateTimeFormatOptions;
+  if (style === 'label') {
+    opts = { month: 'long', day: 'numeric' };
+  } else {
+    opts = { weekday: style === 'wide' ? 'long' : 'short', day: 'numeric', month: 'short' };
+  }
   return new Intl.DateTimeFormat('en-US', { ...opts, timeZone: 'UTC' }).format(dt);
 };
 
