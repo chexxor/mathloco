@@ -636,14 +636,18 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           proves (D265 keeps the member count off the page; review-count and past-event counts
           stay unharvested, Rule 0). Spans, not divs, inside the cluster: check-proof-line's
           cluster walk stops at the first </div>. The founding-year numeral carries the declared
-          data-proof-stat handle check:stray-number reads; the rating is a decimal, outside that rule. */}
+          data-proof-stat handle check:stray-number reads; the rating is a decimal, outside that rule.
+          Round 28 (§1.1 revised, specialist round 2): numerals at the ramp's top step with a band's
+          worth of air — `text-display-4` from `sm` up (the phone floor keeps display-3, DESIGN.md's
+          ban on display-4 below 375) and `mt-(--space-section)` above the row; no frame, no divider.
+          The frame the round-1 draft proposed was dropped: the numeral is the idea. */}
       {proof !== null && (
         <div data-proof-line class="mt-4 text-body text-ink-2 font-body [&_p+p]:mt-4">
-          <span class="grid grid-cols-2 gap-6">
+          <span class="mt-(--space-section) grid grid-cols-2 gap-6">
             <span data-proof-stat class="block">
-              <span class="block text-display-3 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.rating}</span></span>{'\n'}<span class="kicker block">Rated<br />on Meetup</span>
+              <span class="block text-display-3 sm:text-display-4 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.rating}</span></span>{'\n'}<span class="kicker block">Rated<br />on Meetup</span>
             </span>{'\n'}<span data-proof-stat class="block">
-              <span class="block text-display-3 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.founded}</span></span>{'\n'}<span class="kicker block">Meeting<br />since</span>
+              <span class="block text-display-3 sm:text-display-4 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.founded}</span></span>{'\n'}<span class="kicker block">Meeting<br />since</span>
             </span>
           </span>
           <p>

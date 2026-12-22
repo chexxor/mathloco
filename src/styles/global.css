@@ -197,6 +197,10 @@ button:focus-visible {
      (a ring at the page's top edge reads as a closed box, and the top edge is already the window's);
      every other boundary stays `inset-shadow-rule`. */
   --inset-shadow-rule-b: inset 0 -1px 0 0 var(--color-rule);
+  /* Round 28 (§1.4): the mirror — a TOP-edge-only hairline, for the image-first caption that sits under a
+     full-bleed plate. Same mechanism as `-b` (1px of `rule`, an inset shadow, never a border), drawn at
+     the caption's top edge so the line separates plate from caption without boxing either. */
+  --inset-shadow-rule-t: inset 0 1px 0 0 var(--color-rule);
   --inset-shadow-accent: inset 0 0 0 1px var(--color-accent);
   /* RETIRED (round 20, work-order item 5): the four `--inset-shadow-path-*` chip keylines left @theme with
      the join-path hues they ringed — they never shipped (git log -S 'inset-shadow-path-' returns only the

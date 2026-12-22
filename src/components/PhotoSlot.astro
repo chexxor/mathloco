@@ -60,6 +60,11 @@ type Props = {
    * year-and-publisher or a leaf number with no caption under it.
    */
   provenance?: string;
+  /** Round 28 (§1.4, trailrunnersclub offer-card treatment): draw the plate image-first — the image
+      full-bleed of its column, and the provenance line as a caps caption under a hairline instead of a
+      body-size source note. No panel, fill or shadow is added (the figure was never one); only the caption's
+      register changes. PS-1 (the Byrne leaf) passes this; every other slot keeps the source-note form. */
+  imageFirst?: boolean;
   class?: string;
 };
 
@@ -108,7 +113,11 @@ if (photo && !Astro.props.alt && !Astro.props.decorative) {
         style={`aspect-ratio: ${ratio};`}
       />
       {Astro.props.provenance && (
-        <figcaption class="mt-2 text-micro text-ink-3 font-body">{Astro.props.provenance}</figcaption>
+        Astro.props.imageFirst ? (
+          <figcaption class="mt-3 inset-shadow-rule-t pt-2 text-micro font-semibold uppercase tracking-wide text-ink-2">{Astro.props.provenance}</figcaption>
+        ) : (
+          <figcaption class="mt-2 text-micro text-ink-3 font-body">{Astro.props.provenance}</figcaption>
+        )
       )}
     </figure>
   ) : placeholders ? (

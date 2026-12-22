@@ -1,0 +1,294 @@
+{
+  "round": 28,
+  "idea": "trailrunnersclub §1.3 big-numeral date block",
+  "widths": [
+    1240,
+    640,
+    390,
+    320
+  ],
+  "variants": [
+    "C0",
+    "A",
+    "B"
+  ],
+  "measuredAt": "2026-12-22T05:28:40.459Z",
+  "results": {
+    "320": {
+      "done": true,
+      "errors": [],
+      "vw": 320,
+      "vh": 1400,
+      "facesLoaded": true,
+      "variants": {
+        "C0": {
+          "leaf": {
+            "w": 112,
+            "h": 104
+          },
+          "day": {
+            "w": 80,
+            "h": 48
+          },
+          "dayFontPx": 43.7,
+          "monthFontPx": 13.3,
+          "weekdayFontPx": 13.3,
+          "row": {
+            "w": 276,
+            "h": 308
+          },
+          "rowHeight": 308,
+          "dayOverflowLeaf": -32
+        },
+        "A": {
+          "leaf": {
+            "w": 112,
+            "h": 124
+          },
+          "day": {
+            "w": 80,
+            "h": 68
+          },
+          "dayFontPx": 62.9,
+          "monthFontPx": 11.1,
+          "weekdayFontPx": 11.1,
+          "row": {
+            "w": 276,
+            "h": 328
+          },
+          "rowHeight": 328,
+          "dayOverflowLeaf": -32
+        },
+        "B": {
+          "leaf": {
+            "w": 112,
+            "h": 124
+          },
+          "day": {
+            "w": 80,
+            "h": 68
+          },
+          "dayFontPx": 62.9,
+          "monthFontPx": 11.1,
+          "weekdayFontPx": 11.1,
+          "row": {
+            "w": 276,
+            "h": 328
+          },
+          "rowHeight": 328,
+          "dayOverflowLeaf": -32
+        }
+      },
+      "docScrollWidth": 308,
+      "hOverflow": false,
+      "elapsedMs": 9
+    },
+    "390": {
+      "done": true,
+      "errors": [],
+      "vw": 390,
+      "vh": 1400,
+      "facesLoaded": true,
+      "variants": {
+        "C0": {
+          "leaf": {
+            "w": 112,
+            "h": 104
+          },
+          "day": {
+            "w": 80,
+            "h": 48
+          },
+          "dayFontPx": 43.7,
+          "monthFontPx": 13.3,
+          "weekdayFontPx": 13.3,
+          "row": {
+            "w": 346,
+            "h": 308
+          },
+          "rowHeight": 308,
+          "dayOverflowLeaf": -32
+        },
+        "A": {
+          "leaf": {
+            "w": 112,
+            "h": 124
+          },
+          "day": {
+            "w": 80,
+            "h": 68
+          },
+          "dayFontPx": 62.9,
+          "monthFontPx": 11.1,
+          "weekdayFontPx": 11.1,
+          "row": {
+            "w": 346,
+            "h": 328
+          },
+          "rowHeight": 328,
+          "dayOverflowLeaf": -32
+        },
+        "B": {
+          "leaf": {
+            "w": 112,
+            "h": 124
+          },
+          "day": {
+            "w": 80,
+            "h": 68
+          },
+          "dayFontPx": 62.9,
+          "monthFontPx": 11.1,
+          "weekdayFontPx": 11.1,
+          "row": {
+            "w": 346,
+            "h": 328
+          },
+          "rowHeight": 328,
+          "dayOverflowLeaf": -32
+        }
+      },
+      "docScrollWidth": 378,
+      "hOverflow": false,
+      "elapsedMs": 31
+    },
+    "640": {
+      "done": true,
+      "errors": [],
+      "vw": 640,
+      "vh": 1400,
+      "facesLoaded": true,
+      "variants": {
+        "C0": {
+          "leaf": {
+            "w": 112,
+            "h": 104
+          },
+          "day": {
+            "w": 80,
+            "h": 48
+          },
+          "dayFontPx": 43.7,
+          "monthFontPx": 13.3,
+          "weekdayFontPx": 13.3,
+          "row": {
+            "w": 580,
+            "h": 308
+          },
+          "rowHeight": 308,
+          "dayOverflowLeaf": -32
+        },
+        "A": {
+          "leaf": {
+            "w": 112,
+            "h": 124
+          },
+          "day": {
+            "w": 80,
+            "h": 68
+          },
+          "dayFontPx": 62.9,
+          "monthFontPx": 11.1,
+          "weekdayFontPx": 11.1,
+          "row": {
+            "w": 580,
+            "h": 328
+          },
+          "rowHeight": 328,
+          "dayOverflowLeaf": -32
+        },
+        "B": {
+          "leaf": {
+            "w": 112,
+            "h": 124
+          },
+          "day": {
+            "w": 80,
+            "h": 68
+          },
+          "dayFontPx": 62.9,
+          "monthFontPx": 11.1,
+          "weekdayFontPx": 11.1,
+          "row": {
+            "w": 580,
+            "h": 328
+          },
+          "rowHeight": 328,
+          "dayOverflowLeaf": -32
+        }
+      },
+      "docScrollWidth": 628,
+      "hOverflow": false,
+      "elapsedMs": 32
+    },
+    "1240": {
+      "done": true,
+      "errors": [],
+      "vw": 1240,
+      "vh": 1400,
+      "facesLoaded": true,
+      "variants": {
+        "C0": {
+          "leaf": {
+            "w": 112,
+            "h": 104
+          },
+          "day": {
+            "w": 80,
+            "h": 48
+          },
+          "dayFontPx": 43.7,
+          "monthFontPx": 13.3,
+          "weekdayFontPx": 13.3,
+          "row": {
+            "w": 1192,
+            "h": 160
+          },
+          "rowHeight": 160,
+          "dayOverflowLeaf": -32
+        },
+        "A": {
+          "leaf": {
+            "w": 112,
+            "h": 124
+          },
+          "day": {
+            "w": 80,
+            "h": 68
+          },
+          "dayFontPx": 62.9,
+          "monthFontPx": 11.1,
+          "weekdayFontPx": 11.1,
+          "row": {
+            "w": 1192,
+            "h": 180
+          },
+          "rowHeight": 180,
+          "dayOverflowLeaf": -32
+        },
+        "B": {
+          "leaf": {
+            "w": 112,
+            "h": 124
+          },
+          "day": {
+            "w": 80,
+            "h": 68
+          },
+          "dayFontPx": 62.9,
+          "monthFontPx": 11.1,
+          "weekdayFontPx": 11.1,
+          "row": {
+            "w": 1192,
+            "h": 180
+          },
+          "rowHeight": 180,
+          "dayOverflowLeaf": -32
+        }
+      },
+      "docScrollWidth": 1240,
+      "hOverflow": false,
+      "elapsedMs": 30
+    }
+  }
+}

@@ -42,21 +42,39 @@ type Props = {
       a fifth one there would fail `check:registers` (G1), while `/dates` holds four with it. Kept as one
       class token per surface so `check:classes` sees a literal on both sides. */
   dayClass?: string;
+  /** Round 28 (trailrunnersclub §1.3, operator's pick B, 2026-12-22): draw the day numeral FIRST, with
+      month and weekday stacked beneath it in micro caps — the calendar-card order the idea borrows, and
+      the scan target first. The default keeps the shipped month / day / weekday order for `/` and
+      `/chat`. The `/dates` row passes this with `text-display-4` (62.9px, the ramp's ceiling); the
+      specimen priced both orders at identical geometry (leaf 112×124, row +20px, no overflow at
+      1240/640/390/320 — `design/grill/round28/report.json`). */
+  dayFirst?: boolean;
 };
 
-const { date, widthClass = 'w-28', dayClass = 'text-heading' } = Astro.props;
+const { date, widthClass = 'w-28', dayClass = 'text-heading', dayFirst = false } = Astro.props;
 const parts = dateParts(date);
 ---
 
 <div aria-hidden="true" data-leaf data-event-rail class={`bg-tint rounded-control ${widthClass} self-start lg:self-auto flex-shrink-0 px-4 py-3 text-center`}>
-  <p class="text-label font-semibold uppercase tracking-wide text-ink-2">{parts.month}</p>
   {/* `data-leaf-day` is the numeral's own handle (D173): the render gate's display-step rule reads it to
       tell the §6 numeral surface from a display-size paragraph that is really a second headline. The handle
       sits on the element that PAINTS the numeral, because the probe measures painters.
       Round-11 §5 D1: the day numeral takes the numeral register's face (`--font-numeral`, global.css) -
       the date numeral is one of the three surfaces the critique names, and the other two are the thread
       count (ThreadArchive) and the year (already at the micro register: the footer's © line and the
-      history line). */}
-  <p data-leaf-day class={`${dayClass} font-extrabold font-numeral tabular-nums lining-nums text-ink`}>{parts.day}</p>
-  <p class="text-label text-ink-3">{parts.weekday}</p>
+      history line). Round 28 (dayFirst): the same three lines, reordered — day first, month and weekday
+      in micro caps beneath it. */}
+  {dayFirst ? (
+    <>
+      <p data-leaf-day class={`${dayClass} font-extrabold font-numeral tabular-nums lining-nums text-ink`}>{parts.day}</p>
+      <p class="text-micro font-semibold uppercase tracking-wide text-ink-2">{parts.month}</p>
+      <p class="text-micro text-ink-3">{parts.weekday}</p>
+    </>
+  ) : (
+    <>
+      <p class="text-label font-semibold uppercase tracking-wide text-ink-2">{parts.month}</p>
+      <p data-leaf-day class={`${dayClass} font-extrabold font-numeral tabular-nums lining-nums text-ink`}>{parts.day}</p>
+      <p class="text-label text-ink-3">{parts.weekday}</p>
+    </>
+  )}
 </div>
