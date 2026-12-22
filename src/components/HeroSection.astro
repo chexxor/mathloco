@@ -642,8 +642,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           <span class="grid grid-cols-2 gap-6">
             <span data-proof-stat class="block">
               <span class="block text-display-3 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.rating}</span></span>{'\n'}<span class="kicker block">Rated<br />on Meetup</span>
-            </span>
-            <span data-proof-stat class="block">
+            </span>{'\n'}<span data-proof-stat class="block">
               <span class="block text-display-3 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.founded}</span></span>{'\n'}<span class="kicker block">Meeting<br />since</span>
             </span>
           </span>
