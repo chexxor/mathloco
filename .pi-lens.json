@@ -40,7 +40,8 @@
       "ignorePaths": [
         "design/ratify-check.mjs",
         "design/round21.mjs",
-        "design/grill/palette-remap.mjs"
+        "design/grill/palette-remap.mjs",
+        "design/grill/round28-big-numeral.mjs"
       ]
     },
     "unchecked-throwing-call-js": {
