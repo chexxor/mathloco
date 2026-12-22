@@ -43,7 +43,7 @@ const listItems = (html) => {
 
 /** The "the rest of the list" anchor, if there is one. */
 const restLink = (html) => {
-  const m = /<a\b([^>]*)>([\s\S]*?)<\/a>/.exec(/the rest of the list[\s\S]*?<\/a>|<a\b[^>]*>[\s\S]{0,120}the rest of the list[\s\S]*?<\/a>/.exec(html)?.[0] ?? '');
+  const m = /<a\b([^>]*)>([\s\S]*?)<\/a>/.exec(/the rest of the list[\s\S]*?<\/a>|<a\b[^>]*>[\s\S]{0,120}the rest of the list[\s\S]*?<\/a>/i.exec(html)?.[0] ?? '');
   if (!m) return null;
   return { href: /href="([^"]*)"/.exec(m[1])?.[1] ?? '', text: m[2].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() };
 };
@@ -77,14 +77,14 @@ function verdict({ cap, items, home, chat }) {
 if (selftest) {
   const CAP = 6;
   const list = (n) => `<ul class="mt-6 grid grid-cols-1 gap-x-8 md:grid-cols-2">${'<li class="py-2 text-body font-body">a thread</li>'.repeat(n)}</ul>`;
-  const rest = '<p class="mt-4"><a href="/chat#threads">the rest of the list <span aria-hidden="true">→</span></a></p>';
+  const rest = '<p class="mt-4"><a href="/chat#threads">The rest of the list <span aria-hidden="true">→</span></a></p>';
   const goodHome = `<div>${list(CAP)}${rest}</div>`;
   const chat = '<section id="threads"><h2>Threads</h2></section>';
   const cases = [
     { name: 'the shipped shape', home: goodHome, chat, cap: CAP, items: 9, want: [] },
     { name: 'cap declared but nine bullets painted', home: `<div>${list(9)}${rest}</div>`, chat, cap: CAP, items: 9, want: ['count-over-cap'] },
     { name: 'the rest link deleted', home: `<div>${list(CAP)}</div>`, chat, cap: CAP, items: 9, want: ['rest-link-missing'] },
-    { name: 'the rest link points at Meetup', home: `<div>${list(CAP)}<p><a href="https://www.meetup.com/club/">the rest of the list</a></p></div>`, chat, cap: CAP, items: 9, want: ['rest-link-lying'] },
+    { name: 'the rest link points at Meetup', home: `<div>${list(CAP)}<p><a href="https://www.meetup.com/club/">The rest of the list</a></p></div>`, chat, cap: CAP, items: 9, want: ['rest-link-lying'] },
     { name: 'the anchor is dead on the page it links to', home: goodHome, chat: '<section><h2>Threads</h2></section>', cap: CAP, items: 9, want: ['dead-anchor'] },
     { name: 'a list that dropped two items silently', home: `<div>${list(4)}${rest}</div>`, chat, cap: CAP, items: 9, want: ['count-not-cap'] },
     { name: 'no cap declared in the component', home: goodHome, chat, cap: NaN, items: 9, want: ['cap-undeclared'] },

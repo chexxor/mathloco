@@ -335,7 +335,7 @@ const FIXTURE_PAGE = `
     <p>Threads that are open in the club's chat.</p>
     <ul><li>Proofs</li><li>Topology</li></ul>
     <div class="mt-4 flex flex-wrap items-center gap-x-4">
-      <a href="/chat#threads" class="px-4 py-2 rounded-control inset-shadow-rule text-label font-semibold">the rest of the list</a>
+      <a href="/chat#threads" class="px-4 py-2 rounded-control inset-shadow-rule text-label font-semibold">The rest of the list</a>
     </div>
   </section>
   <section aria-labelledby="d">

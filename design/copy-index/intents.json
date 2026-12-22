@@ -222,11 +222,10 @@
       "owner": "/",
       "status": "shipped",
       "needles": [
-        "the whole list lives on the chat page",
-        "everything there is something we have actually discussed"
+        "full list of topics the club has discussed"
       ],
       "ruling": "D524",
-      "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents. Reworded 2026-12-21 under the vision letter §5 (the author's 'This is not me' pick); delegate draft in the approved Meetup voice, pending ratification. Operator ruling 2026-12-21: the second clause is the operator's own words - 'everything there is something we have actually discussed.'"
+      "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents. Review 2026-12-21 #8: the two-sentence form restated the section lede and the link; cut to one sentence carrying the ask verb check:cta-context requires."
     },
     {
       "id": "I07",
@@ -729,7 +728,7 @@
       "owner": "/past",
       "status": "shipped",
       "needles": [
-        "every date on our own calendar that has finished and was not called off"
+        "every finished date that was not called off"
       ],
       "ruling": "D520",
       "note": "MS65 (S149, D541) makes this row the owner of every date line a past row prints, which is why the label floor's /past claim names it."
@@ -1351,11 +1350,10 @@
       "status": "shipped",
       "needles": [
         "should not feel alone",
-        "collaboration is essential",
-        "the club is the room where people work it through together"
+        "collaboration is essential"
       ],
       "ruling": "letter 2026-12-21 (Q4 sentences)",
-      "note": "Why the club exists, from the letter's Q4 sentences."
+      "note": "Why the club exists, from the letter's Q4 sentences. Review 2026-12-21 (#6): the second sentence (\"The club is the room where people work it through together, at the same table, instead of in isolation.\") restated the first and was cut; the needle left with it."
     },
     {
       "id": "I83",

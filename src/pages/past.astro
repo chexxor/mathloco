@@ -111,7 +111,7 @@ const olderText = win.hiddenCap > 0
   <main id="main" class="py-16">
     <h1 class="text-display-1 font-extrabold text-ink" data-lane="measure">Past meetings</h1>
     <p class="mt-2 text-lede text-ink-2 mb-8" data-lane="measure">
-      Every date on our own calendar that has finished and was not called off.
+      Every finished date that was not called off.
     </p>
 
     {/* Two states of one list, written as separate branches rather than one ternary over a fragment:
@@ -187,7 +187,7 @@ const olderText = win.hiddenCap > 0
         href="/dates"
         class="underline text-ink-2 hover:text-accent"
       >The dates still to come</a
-      > are listed there.
+      > are listed on the <a href="/dates" class="underline text-ink-2 hover:text-accent">dates page</a>.
     </p>
   </main>
   {/* MS81 A13 (S212, D607): the same count the list above tests (`win.total > 0`, from `pastWindow` in

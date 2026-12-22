@@ -88,10 +88,9 @@ function verdict(html, snap) {
   }
 
   if (!cluster) {
-    // HeroSection paints the cluster only beside a next meeting (its `nextMeeting && proof` guard), so a
-    // zero-state page legitimately paints no line — the no-next-meeting surface is its state, and
-    // check:zero-state owns that answer. The omission rule bites only on a dated page.
-    if (/data-surface="no-next-meeting"/.test(html)) return findings;
+    // Review 2026-12-21 #2: the cluster now paints whenever the snapshot is healthy, zero state
+    // included (the with-date-only guard was removed), so a missing cluster on a healthy snapshot
+    // is a finding on every state.
     findings.push('the snapshot proves the rating and the founding year but no proof line paints on /');
     return findings;
   }
@@ -174,7 +173,8 @@ function selftest() {
   check('clean control: healthy snapshot + the shipped cluster', verdict(page(cluster()), healthy), 0);
   check('clean control: tombstone + a page with no cluster', verdict(page('<p>The club meets around a table.</p>'), tomb), 0);
   check('planting: healthy snapshot, no cluster paints', verdict(page('<p>nothing here</p>'), healthy), 1, /no proof line paints/);
-  check('clean control: healthy snapshot, zero-state page paints no cluster', verdict(page('<div data-surface="no-next-meeting"><p>No date is set yet.</p></div>'), healthy), 0);
+  check('planting: healthy snapshot, zero-state page paints no cluster (review 2026-12-21 #2)', verdict(page('<div data-surface="no-next-meeting"><p>No date is set yet.</p></div>'), healthy), 1, /no proof line paints/);
+  check('clean control: healthy snapshot, zero-state page paints the cluster', verdict(page(`<div data-surface="no-next-meeting"><p>No date is set yet.</p></div>${cluster()}`), healthy), 0);
   check('planting: a proven figure does not paint', verdict(page(cluster({ rating: 'rated' })), healthy), 1, /does not paint on the line/);
   check('planting: a defaulted figure (line says rated 5.0, snapshot proves 4.9)', verdict(page(cluster({ rating: 'rated 5.0' })), healthy), 1, /does not paint on the line/);
   check('planting: data-fetched stale against the snapshot', verdict(page(cluster({ date: '2026-12-16' })), healthy), 1, /does not match the snapshot's fetchedAt/);

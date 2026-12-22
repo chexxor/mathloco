@@ -608,7 +608,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
             behind all of them. The handle is a data attribute, not a class: a class no stylesheet or
             utility generates is a defect check:classes names, and a structural handle is a data
             attribute everywhere else in this tree.
-          - It prints in the WITH-DATE state only (D679), guarded by a comparison (check:falsy-render,
+          - It prints whenever the snapshot is healthy, including the zero state (review 2026-12-21 #2: the with-date-only guard, D679, hid the line exactly when the hero needed standing proof; the snapshot-healthy guard below is the only one now), guarded by a comparison (check:falsy-render,
             S216/D612 - Astro paints 0 when a numeric guard is 0, so the guard compares). The reader
             returns null unless both painted figures and the date are present, so a failed fetch omits the
             whole line, never defaults it (Rule 0).
@@ -631,7 +631,7 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           round 21 §1 (the operator's letter of 2026-12-17): "Before you come" asks the same question
           without the name, below the logistics block. Both are listed for the operator's ratification in
           the 2026-12-17 session report (D679), per the goal's workflow. */}
-      {nextMeeting && proof !== null && (
+      {proof !== null && (
         <div data-proof-line class="mt-4 text-body text-ink-2 font-body [&_p+p]:mt-4">
           <p>
             We are <span data-fetched={proof.fetchedAt}>rated {proof.rating}</span> on Meetup, and have been <span data-fetched={proof.fetchedAt}>meeting since {proof.founded}</span>.

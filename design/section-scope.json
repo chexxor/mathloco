@@ -40,6 +40,16 @@
           "note": "State-bound by design (D680), like the proof cluster: logistics answer how a visitor gets in once they are there, so they print in the hero's with-date state, but guarded by nextMeeting alone - the operator's fact, not a fetched figure, so a tombstoned proof snapshot does not erase it. The row goes stale with the slot (D540): a cleared slot paints no sentence."
         },
         {
+          "needle": "we are rated",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro proof cluster (MS86, D678): rating from the committed Meetup snapshot, data-fetched"
+        },
+        {
+          "needle": "socializing around logic",
+          "about": "the club and its next meeting",
+          "source": "HeroSection.astro proof cluster: the operator's audience wording of 2026-12-17 (D683)"
+        },
+        {
           "needle": "no steps in the venues",
           "about": "the club and its next meeting",
           "source": "HeroSection.astro venue-logistics block (MS86, D680): the access fact of the venues the club has used, the operator's answer of 2026-12-17",
@@ -175,7 +185,7 @@
           "source": "WhyJoinUs.astro"
         },
         {
-          "needle": "the whole list lives on the chat page",
+          "needle": "full list of topics the club has discussed",
           "about": "threads the club takes up",
           "source": "WhyJoinUs.astro"
         }
@@ -663,7 +673,7 @@
       "subject": "meetings that have finished",
       "rows": [
         {
-          "needle": "every date on our own calendar that has finished",
+          "needle": "every finished date that was not called off",
           "about": "meetings that have finished",
           "source": "pages/past.astro"
         },
@@ -673,7 +683,7 @@
           "source": "pages/past.astro"
         },
         {
-          "needle": "the dates still to come are listed there",
+          "needle": "the dates still to come are listed on the",
           "about": "meetings that have finished",
           "source": "pages/past.astro"
         },

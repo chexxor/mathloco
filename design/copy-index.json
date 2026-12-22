@@ -45,15 +45,6 @@
  "unclaimed": [],
  "doubleClaimed": [
   {
-   "page": "/",
-   "section": "What we take up",
-   "text": "The whole list lives on the chat page — everything there is something we have actually discussed, and you can read the threads there.",
-   "intents": [
-    "I06",
-    "I77"
-   ]
-  },
-  {
    "page": "/about",
    "section": "About",
    "text": "You're not the only one who wants to know 'Why?' and 'How?' Matheapolis is a group of like-minded people who want to understand foundations of things and improve their understanding of the world.",
@@ -428,10 +419,9 @@
    "owner": "/",
    "status": "shipped",
    "ruling": "D524",
-   "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents. Reworded 2026-12-21 under the vision letter §5 (the author's 'This is not me' pick); delegate draft in the approved Meetup voice, pending ratification. Operator ruling 2026-12-21: the second clause is the operator's own words - 'everything there is something we have actually discussed.'",
+   "note": "A pointer, not a claim about the club. Refused as body copy on /chat: a page does not announce its own contents. Review 2026-12-21 #8: the two-sentence form restated the section lede and the link; cut to one sentence carrying the ask verb check:cta-context requires.",
    "needles": [
-    "the whole list lives on the chat page",
-    "everything there is something we have actually discussed"
+    "full list of topics the club has discussed"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -441,7 +431,7 @@
     {
      "page": "/",
      "section": "What we take up",
-     "text": "The whole list lives on the chat page — everything there is something we have actually discussed, and you can read the threads there."
+     "text": "Read the full list of topics the club has discussed on the chat page."
     }
    ],
    "fragmentsFound": [],
@@ -1282,7 +1272,7 @@
    "ruling": "D520",
    "note": "MS65 (S149, D541) makes this row the owner of every date line a past row prints, which is why the label floor's /past claim names it.",
    "needles": [
-    "every date on our own calendar that has finished and was not called off"
+    "every finished date that was not called off"
    ],
    "soleSurface": false,
    "labelLines": [
@@ -1323,7 +1313,7 @@
     {
      "page": "/past",
      "section": "Past meetings",
-     "text": "Every date on our own calendar that has finished and was not called off."
+     "text": "Every finished date that was not called off."
     }
    ],
    "fragmentsFound": [],
@@ -2673,9 +2663,17 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [],
+   "evidence": [
+    {
+     "page": "/",
+     "section": "We work through math together",
+     "text": "We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join."
+    }
+   ],
    "fragmentsFound": [],
-   "on": [],
+   "on": [
+    "/"
+   ],
    "undeclared": []
   },
   {
@@ -2787,17 +2785,9 @@
    "labelLines": [],
    "draftedFrom": null,
    "painted": [],
-   "evidence": [
-    {
-     "page": "/",
-     "section": "What we take up",
-     "text": "The whole list lives on the chat page — everything there is something we have actually discussed, and you can read the threads there."
-    }
-   ],
+   "evidence": [],
    "fragmentsFound": [],
-   "on": [
-    "/"
-   ],
+   "on": [],
    "undeclared": []
   },
   {
@@ -2966,11 +2956,10 @@
    "owner": "/about",
    "status": "shipped",
    "ruling": "letter 2026-12-21 (Q4 sentences)",
-   "note": "Why the club exists, from the letter's Q4 sentences.",
+   "note": "Why the club exists, from the letter's Q4 sentences. Review 2026-12-21 (#6): the second sentence (\"The club is the room where people work it through together, at the same table, instead of in isolation.\") restated the first and was cut; the needle left with it.",
    "needles": [
     "should not feel alone",
-    "collaboration is essential",
-    "the club is the room where people work it through together"
+    "collaboration is essential"
    ],
    "soleSurface": false,
    "labelLines": [],
@@ -2981,11 +2970,6 @@
      "page": "/about",
      "section": "Why it exists",
      "text": "Mathematicians should not feel alone with a hard problem, and collaboration is essential to understanding it — people work it through together at the table."
-    },
-    {
-     "page": "/about",
-     "section": "Why it exists",
-     "text": "The club is the room where people work it through together, at the same table, instead of in isolation."
     }
    ],
    "fragmentsFound": [],
