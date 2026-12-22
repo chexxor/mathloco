@@ -15,7 +15,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:712",
+    "src/components/HeroSection.astro:716",
     "src/components/Schedule.astro:527",
     "src/pages/past.astro:163"
    ]
@@ -116,12 +116,13 @@
    "props": [
     "date",
     "widthClass",
-    "dayClass"
+    "dayClass",
+    "dayFirst"
    ],
    "restSpread": false,
    "callSites": [
     "src/components/EventCard.astro:213",
-    "src/components/EventRow.astro:190",
+    "src/components/EventRow.astro:191",
     "src/components/Meeting.astro:134"
    ]
   },
@@ -222,6 +223,7 @@
     "decorative",
     "class",
     "provenance",
+    "imageFirst",
     "caption"
    ],
    "restSpread": false,
