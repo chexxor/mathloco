@@ -15,7 +15,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:702",
+    "src/components/HeroSection.astro:715",
     "src/components/Schedule.astro:527",
     "src/pages/past.astro:163"
    ]
