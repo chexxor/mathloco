@@ -72,6 +72,15 @@ const SLOTS = [
     quality: 82,
     ruled: "operator 2026-12-22: a club photograph above the fold on /; MS32 spec (>=1600px, 3:2) met from the existing frame",
   },
+  {
+    slot: 'dates',            // -> src/assets/photos/dates.jpg, fills PS-7 on /dates, below the rows
+    source: 0,
+    ratio: [3, 2],
+    top: 0,                   // widest 3:2 band (1843x1229): cup, cube bag, sheet and notebook in frame
+    out: [1126, 751],         // 2x of the 563px measure cap the call site declares
+    quality: 82,
+    ruled: "operator 2026-12-22: a club photograph on /dates; MS32 spec (>=1600px, 3:2) met from the existing portrait frame, below the rows so the fold keeps the dates",
+  },
 ];
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');

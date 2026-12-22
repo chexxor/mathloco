@@ -710,5 +710,6 @@ and a renumber silently re-points every one of them at a different decision.
 - **D705** (2026-12-22) — 2026-12-22: **The /past door returns on /dates — D404's trigger fired; quiet inline link, both states**
 - **D706** (2026-12-22) — 2026-12-22: **Trail Runners ideas §1.3/§1.4/§1.1 built (round 28) — operator pick B for §1.3**
 - **D707** (2026-12-22) — 2026-12-22: **A club photograph above the fold on `/` (PS-6, `home.jpg`)**
+- **D708** (2026-12-22) — 2026-12-22: **A club photograph on `/dates` (PS-7, `dates.jpg`); nav stays at three labels**
 
-Defined: 702 (D1-D707). Unused ids: D315, D400, D401, D402, D466.
+Defined: 703 (D1-D708). Unused ids: D315, D400, D401, D402, D466.

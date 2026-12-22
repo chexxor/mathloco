@@ -608,6 +608,22 @@ const lede = compact
               stamps under the last row describe a date the rows above were built from, and `check:rsvp-page`
               still keys the cluster on a printed date. `/events.ics` lives in this row rather than in a second
               paragraph below it: one path to one file, and the sentence under it is about that path. */}
+          {/* PS-7, the /dates photograph (operator 2026-12-22, the PS-6 pattern on /). Cut by
+              `npm run photos` (slot 'dates') from the operator's portrait Angel Food frame
+              (1843x2448, sha256 ce8d053f...), 3:2 band 1843x1229 at top=0, 2x of the 563px
+              measure cap below — the MS32 spec met from a frame already on disk. It sits BELOW
+              the rows, lede and omitted note, on purpose: MS71 moved the old PS-2 strip below the
+              rows because a 338px band above them pushed the first row to y=735 at 1240x900, and
+              this page's job is the dates. The alt quotes the frame's recorded note in
+              prepare-photos.mjs SOURCES (D170); provenance is the Angel Food line, undated (D218). */}
+          <div data-slot="PS-7" class="mt-6 max-w-[var(--measure)]">
+            <PhotoSlot
+              slot="dates"
+              ratio="3 / 2"
+              alt="The Angel Food cup, the handwritten sheet with the hand-drawn squares"
+              provenance="The club's own photograph, taken at Angel Food Bakery"
+            />
+          </div>
           <SignUpLinks item={items[0]} />
           {/* Round-7 review (2026-11-18), `/dates`/Remove (D431): the reach sentence and the address meta-note are
               both gone from the page. The reach stays inside the file, where the subscriber holds it (`src/lib/ics.mjs`

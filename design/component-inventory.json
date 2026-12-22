@@ -230,7 +230,8 @@
    "callSites": [
     "src/components/EventArt.astro:51",
     "src/components/HeroSection.astro:830",
-    "src/components/Schedule.astro:884"
+    "src/components/Schedule.astro:620",
+    "src/components/Schedule.astro:900"
    ]
   },
   {
@@ -272,7 +273,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/Schedule.astro:611"
+    "src/components/Schedule.astro:627"
    ]
   },
   {
