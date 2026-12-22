@@ -631,11 +631,24 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           round 21 §1 (the operator's letter of 2026-12-17): "Before you come" asks the same question
           without the name, below the logistics block. Both are listed for the operator's ratification in
           the 2026-12-17 session report (D679), per the goal's workflow. */}
+      {/* Review 2026-12-21: the proof figures restyled as a stats row on the trailrunnersclub.com
+          model — big numeral, stacked micro label — carrying only the two figures the snapshot
+          proves (D265 keeps the member count off the page; review-count and past-event counts
+          stay unharvested, Rule 0). Spans, not divs, inside the cluster: check-proof-line's
+          cluster walk stops at the first </div>. The founding-year numeral carries the declared
+          data-proof-stat handle check:stray-number reads; the rating is a decimal, outside that rule. */}
       {proof !== null && (
         <div data-proof-line class="mt-4 text-body text-ink-2 font-body [&_p+p]:mt-4">
-          <p>
-            We are <span data-fetched={proof.fetchedAt}>rated {proof.rating}</span> on Meetup, and have been <span data-fetched={proof.fetchedAt}>meeting since {proof.founded}</span>.
-          </p>
+          <span class="grid grid-cols-2 gap-6">
+            <span data-proof-stat class="block">
+              <span class="block text-display-3 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.rating}</span></span>
+              <span class="kicker block">Rated<br />on Meetup</span>
+            </span>
+            <span data-proof-stat class="block">
+              <span class="block text-display-3 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.founded}</span></span>
+              <span class="kicker block">Meeting<br />since</span>
+            </span>
+          </span>
           <p>
             We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join.
           </p>

@@ -45,6 +45,7 @@ const NUMBER_HANDLES = [
   ['data-event-rail', 'the rail the leaf sits in (MS78, S194, D589)'],
   ['data-status-code', 'the HTTP status a not-found page prints as its own subtitle (S216, D612)'],
   ['data-thread-count-label', 'the thread group count on /chat — the display-2 numeral the column’s own word labels ("13 threads"), round 9 §6 (composition brief 2026-12-09, D614); the word is a sibling span, so the numeral’s own text is the number alone'],
+  ['data-proof-stat', 'the founding-year numeral in the / hero proof stats row (D704, review 2026-12-21): the micro label beneath it names what it counts, the same sibling-word shape as data-thread-count-label; the rating is a decimal and outside this rule'],  
   // The nav badge's `data-nav-date` handle left this table with the chip itself (operator ruling 2026-12-14):
   // a handle no surface carries is a hole in the vocabulary, not a declaration.
 ];

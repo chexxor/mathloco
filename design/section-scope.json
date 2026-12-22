@@ -40,9 +40,9 @@
           "note": "State-bound by design (D680), like the proof cluster: logistics answer how a visitor gets in once they are there, so they print in the hero's with-date state, but guarded by nextMeeting alone - the operator's fact, not a fetched figure, so a tombstoned proof snapshot does not erase it. The row goes stale with the slot (D540): a cleared slot paints no sentence."
         },
         {
-          "needle": "we are rated",
+          "needle": "rated on meetup",
           "about": "the club and its next meeting",
-          "source": "HeroSection.astro proof cluster (MS86, D678): rating from the committed Meetup snapshot, data-fetched"
+          "source": "HeroSection.astro proof stats row (review 2026-12-21): rating from the committed Meetup snapshot, data-fetched"
         },
         {
           "needle": "socializing around logic",
