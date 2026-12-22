@@ -52,21 +52,14 @@ const datesPainted = win.shown.length > 0;
         `Event` beside the rows it describes. The block and the page's `data-start` handle come off the same
         read, and `scripts/check-jsonld-event.mjs` holds them to agreeing on the built bytes. */}
     <EventJsonLd meeting={win.shown[0] ?? null} />
-    {/* The sibling the window names but does not hold (D374) — **unlinked by D404, and the route noindexed**.
+    {/* The sibling the window names but does not hold (D374) — **unlinked by D404, door restored by D705**.
         Round-6 review (2026-11-16), `/dates`/Remove: "Never link to an empty shelf". @measured 2026-11-17
         against `data/events.json`: 8 rows, two of them dated before today (2026-11-07 and 2026-11-11), and
         both carry `status: CANCELLED` — so `isPast` in `src/lib/event-window.mjs` returns false for all of
-        them and `/past` lists nothing today. What ships is therefore the shelf with no door to it,
-        and `past.astro` carries the `noindex` the same letter asked for on the other half of the ruling.
-
-        The deferral, with its trigger (D148's rule: a parking lot nobody can reconstruct is a lost item):
-        the link comes back in this page's own copy the day `/past` holds **three completed meetings** —
-        `pastWindow(publishableRows(snapshot.events).rows, todayIn()).total >= 3`, which is the number the
-        page's own list prints. Until then the route stays **built** (D117: a path is a file, and nothing here
-        names a path the build does not emit), it keeps its `data-surface="past-row"` contract, and
-        `check:dated-surfaces` still rules it as a page that prints dates. D374's reasoning for a page at all
-        is untouched; only the pointer into it left. The paragraph is deleted rather than reworded, because
-        "looking for a date that has already passed?" is a pointer to a disappointment, and a question the
-        page cannot answer with content is not a question to ask. */}
+        them and `/past` listed nothing then. The deferral's trigger (D148) was three completed meetings —
+        `pastWindow(publishableRows(snapshot.events).rows, todayIn()).total >= 3` — and @measured 2026-12-22
+        the total is 5, so `Schedule.astro` paints the quiet inline "See past dates" link under the rows
+        (intent I93). The route stays built (D117) and keeps its `data-surface="past-row"` contract; only
+        the pointer left and came back, on evidence. */}
   </main>
 </Layout>

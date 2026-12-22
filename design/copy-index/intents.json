@@ -1490,6 +1490,17 @@
       ],
       "ruling": "operator answer 2026-12-21 (JetPens link named)",
       "note": "Operator 2026-12-21: 'The pencils for the table' becomes 'Nice pencils' and the 'Buy them from JetPens.' sentence is removed; the link keeps the product name 'Rotating mechanical pencils'."
+    },
+    {
+      "id": "I93",
+      "intent": "on /dates, a reader who wants to look back can reach /past, the record of meetings the club has already held",
+      "owner": "/dates",
+      "status": "shipped",
+      "needles": [
+        "already held"
+      ],
+      "ruling": "D404 trigger fired + operator 2026-12-22",
+      "note": "D404 unlinked /past from /dates until pastWindow total >= 3 completed meetings; @measured 2026-12-22 the publishable rows hold 5 finished, uncalled-off dates (2026-11-21, 2026-11-25, 2026-12-05, 2026-12-09, 2026-12-19), so the door returns on the page of record as a quiet inline link in the standing-row grammar, painted in both the with-rows and empty states (inside the rows fragment it vanished exactly when the window held nothing; the /dates CalendarAnswer ring's standing exits are the two groups, not /past)."
     }
   ]
 }

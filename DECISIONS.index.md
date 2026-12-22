@@ -707,5 +707,6 @@ and a renumber silently re-points every one of them at a different decision.
 - **D702** (2026-12-21) — 2026-12-21: **The vision letter covers every page (operator ruling, 2026-12-21: "Yes, it should cover every page")**
 - **D703** (2026-12-21) — 2026-12-21: **MS39 closes on the sent letter; the persistent browser yellows are waived, not fixed (delegate decision on the operator's sent letter of 2026-12-21, commits 88e029e/6dd8b19 on staging)**
 - **D704** — Proof figures as a stats row; `data-proof-stat` handle
+- **D705** (2026-12-22) — 2026-12-22: **The /past door returns on /dates — D404's trigger fired; quiet inline link, both states**
 
-Defined: 699 (D1-D704). Unused ids: D315, D400, D401, D402, D466.
+Defined: 700 (D1-D705). Unused ids: D315, D400, D401, D402, D466.

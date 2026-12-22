@@ -5,7 +5,7 @@
  "generatedBy": "design/copy-index.mjs",
  "authoredIn": "design/copy-index/intents.json",
  "measuredAt": "2026-12-21",
- "artifact": "dist/client",
+ "artifact": ".design/rendered",
  "distFresh": true,
  "pagePurpose": {
   "/": "the club's offer in one screen: decide whether this is the kind of thing you want",
@@ -30,10 +30,10 @@
   "metadataSlotsMissing": 0,
   "metadataRoutesUnknown": 0,
   "metadataPainted": 0,
-  "bodySentences": 112,
-  "claimed": 112,
-  "intents": 91,
-  "shipped": 75,
+  "bodySentences": 113,
+  "claimed": 113,
+  "intents": 92,
+  "shipped": 76,
   "drafted": 0,
   "missing": 16,
   "duplicateIntentIds": 14,
@@ -3418,6 +3418,33 @@
    "fragmentsFound": [],
    "on": [
     "/resources"
+   ],
+   "undeclared": []
+  },
+  {
+   "id": "I93",
+   "intent": "on /dates, a reader who wants to look back can reach /past, the record of meetings the club has already held",
+   "owner": "/dates",
+   "status": "shipped",
+   "ruling": "D404 trigger fired + operator 2026-12-22",
+   "note": "D404 unlinked /past from /dates until pastWindow total >= 3 completed meetings; @measured 2026-12-22 the publishable rows hold 5 finished, uncalled-off dates (2026-11-21, 2026-11-25, 2026-12-05, 2026-12-09, 2026-12-19), so the door returns on the page of record as a quiet inline link in the standing-row grammar, painted in both the with-rows and empty states (inside the rows fragment it vanished exactly when the window held nothing; the /dates CalendarAnswer ring's standing exits are the two groups, not /past).",
+   "needles": [
+    "already held"
+   ],
+   "soleSurface": false,
+   "labelLines": [],
+   "draftedFrom": null,
+   "painted": [],
+   "evidence": [
+    {
+     "page": "/dates",
+     "section": "No date is set yet.",
+     "text": "Every meeting the club has already held is in one place."
+    }
+   ],
+   "fragmentsFound": [],
+   "on": [
+    "/dates"
    ],
    "undeclared": []
   }

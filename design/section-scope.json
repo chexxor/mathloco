@@ -408,6 +408,11 @@
           "about": "the club's dates",
           "source": "Schedule.astro zeroBody slot (round 21 §2)",
           "note": "Zero state body, painted in the empty-window notice inside this section."
+        },
+        {
+          "needle": "already held",
+          "about": "the club's dates",
+          "source": "Schedule.astro past-page link (intent I93, D705) — painted for !compact in both states, under the rows fragment"
         }
       ],
       "movedOut": [

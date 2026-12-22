@@ -227,7 +227,7 @@
    "restSpread": false,
    "callSites": [
     "src/components/EventArt.astro:51",
-    "src/components/Schedule.astro:871"
+    "src/components/Schedule.astro:884"
    ]
   },
   {

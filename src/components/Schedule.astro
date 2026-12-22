@@ -619,6 +619,19 @@ const lede = compact
         </>
       )}
 
+      {/* The /past door, back on the page of record (D705; D404's trigger fired @measured 2026-12-22 —
+          five finished, uncalled-off dates, past the three-meeting threshold). Painted for `!compact` in
+          BOTH states: inside the rows fragment it vanished the moment the window held nothing, which is
+          exactly the state where a look-back exit earns its place, and the /dates ring reaches /past
+          through no other door (CalendarAnswer's standing exits are the two groups). Quiet inline link
+          in the standing-row grammar: a look-back exit, not a second primary. `data-cta-block` carries
+          the context words check:cta-context counts. */}
+      {!compact && (
+        <div class="mt-6" data-cta-block="past-page">
+          <p class="text-body text-ink-2 font-body">Every meeting the club has already held is in one place. <a href="/past" data-cta="past-page" class="text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">See past dates <span aria-hidden="true">→</span></a></p>
+        </div>
+      )}
+
       {/* The join band's mechanics, absorbed into this section on 2026-11-07 (D228). The tinted card is a
           FILL, not a boundary, so the section still has one keylined box (the preview card) and the page has
           one dark region (the footer). PS-3 stays named here for the same reason PS-4 stays named in the
