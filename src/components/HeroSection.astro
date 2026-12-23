@@ -633,20 +633,26 @@ const noDate: { state: 'no-dates' | 'beyond-window' } | null = nextMeeting ? nul
           without the name, below the logistics block. Both are listed for the operator's ratification in
           the 2026-12-17 session report (D679), per the goal's workflow. */}
       {/* Review 2026-12-21: the proof figures restyled as a stats row on the trailrunnersclub.com
-          model — big numeral, stacked micro label — carrying only the two figures the snapshot
-          proves (D265 keeps the member count off the page; review-count and past-event counts
-          stay unharvested, Rule 0). Spans, not divs, inside the cluster: check-proof-line's
-          cluster walk stops at the first </div>. The founding-year numeral carries the declared
-          data-proof-stat handle check:stray-number reads; the rating is a decimal, outside that rule.
+          model — big numeral, stacked micro label — carrying only the figures the snapshot
+          proves (D265 keeps the member count off the page; the past-event count stays
+          unharvested, Rule 0). The third cell (the ratings count) is the critic's round-29
+          item 3: the brief's rating / ratings count / meetings-held shape, with the founding
+          year as the meetings-held stand-in the snapshot proves (60 ratings @measured
+          2026-12-23 by `node scripts/meetup-proof-harvest.mjs --dry`). Spans, not divs, inside
+          the cluster: check-proof-line's cluster walk stops at the first </div>. The integer
+          numerals carry the declared data-proof-stat handle check:stray-number reads; the
+          rating is a decimal, outside that rule.
           Round 28 (§1.1 revised, specialist round 2): numerals at the ramp's top step with a band's
           worth of air — `text-display-4` from `sm` up (the phone floor keeps display-3, DESIGN.md's
           ban on display-4 below 375) and `mt-(--space-section)` above the row; no frame, no divider.
           The frame the round-1 draft proposed was dropped: the numeral is the idea. */}
       {proof !== null && (
         <div data-proof-line class="mt-4 text-body text-ink-2 font-body [&_p+p]:mt-4">
-          <span class="mt-(--space-section) grid grid-cols-2 gap-6">
+          <span class="mt-(--space-section) grid grid-cols-3 gap-6">
             <span data-proof-stat class="block">
               <span class="block text-display-3 sm:text-display-4 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.rating}</span></span>{'\n'}<span class="kicker block">Rated<br />on Meetup</span>
+            </span>{'\n'}<span data-proof-stat class="block">
+              <span class="block text-display-3 sm:text-display-4 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.ratingsCount}</span></span>{'\n'}<span class="kicker block">ratings<br />on Meetup</span>
             </span>{'\n'}<span data-proof-stat class="block">
               <span class="block text-display-3 sm:text-display-4 font-extrabold tabular-nums lining-nums text-ink"><span data-fetched={proof.fetchedAt}>{proof.founded}</span></span>{'\n'}<span class="kicker block">Meeting<br />since</span>
             </span>

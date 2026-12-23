@@ -410,9 +410,9 @@
           "note": "Zero state body, painted in the empty-window notice inside this section."
         },
         {
-          "needle": "already held",
+          "needle": "listed newest first",
           "about": "the club's dates",
-          "source": "Schedule.astro past-page link (intent I93, D705) — painted for !compact in both states, under the rows fragment"
+          "source": "Schedule.astro past-page link (intent I93, D705) — painted for !compact in both states, under the rows fragment. The echo sentence ('already held ... in one place') was cut 2026-12-23 (D710); this line carries the cta-context word floor instead."
         }
       ],
       "movedOut": [

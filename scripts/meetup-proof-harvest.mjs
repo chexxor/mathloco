@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// meetup-proof-harvest: fetch the club's Meetup group page and write the three standing
-// figures it carries (members, rating, founding year) as a committed snapshot,
-// data/meetup-proof.json (D678). The / hero's proof line PRINTS the rating and the founding
-// year; the member count is recorded here, fetched and dated, and D265 keeps it off the page
+// meetup-proof-harvest: fetch the club's Meetup group page and write the standing
+// figures it carries (members, rating, ratings count, founding year) as a committed snapshot,
+// data/meetup-proof.json (D678). The / hero's proof line PRINTS the rating, the ratings
+// count and the founding year; the member count is recorded here, fetched and dated, and D265 keeps it off the page
 // (check:rsvp-page rule 8 forbids a headcount reaching a page - the figure is a fetched fact
 // this round records, not one it paints).
 //
@@ -16,9 +16,10 @@
 // fresh as the build; a self-expiry runway is parked with its trigger (D678).
 //
 // Rule 0, in harvest form: a figure is either fetched and dated or it is omitted - never
-// defaulted. The review-count (59) and past-meetings (129) shapes are NOT harvested: both are
-// UNVERIFIED in the static fetch (service-audit ledger rows 15, 17), so the snapshot does not
-// carry them and the proof line does not print them.
+// defaulted. The past-meetings shape is NOT harvested: it is UNVERIFIED in the static fetch
+// (service-audit ledger row 17), so the snapshot does not carry it and the proof line
+// does not print it. The review-count shape was verified 2026-12-23 in the page's
+// `__NEXT_DATA__` Apollo state (`eventRatings.total`), so `ratingsCount` now harvests.
 //
 // Three paths, one per outcome:
 //   fetch ok + parse ok   -> write the healthy snapshot, exit 0
@@ -42,24 +43,31 @@ const UA = 'matheapolis.com (https://matheapolis.com, 1.0) meetup-proof-harvest/
 
 // -------------------------------------------------------------------------------- parse
 
-// The three narrow regexes the 2026-12-17 ledger rows 14-16 confirmed and the same-day fetch
-// re-confirmed (HTTP 200 / 183,476 B). Each is deliberately narrow: it matches the one shape the
-// figure arrives in, so a Meetup redesign that moves any of the three fails loudly (a tombstone)
-// instead of quietly reading a wrong number. Pure and exported so the selftest can plant without
-// a network.
+// The narrow regexes the 2026-12-17 ledger rows 14-16 confirmed and the same-day fetch
+// re-confirmed (HTTP 200 / 183,476 B), plus the ratings count, proved 2026-12-23 from the
+// same fetch's `__NEXT_DATA__` Apollo state: `"eventRatings":{"__typename":"GroupStatsEventRatings",
+// "average":4.88,"total":60}`. The review-count shape the header used to call UNVERIFIED is
+// verified in that structured-data form (the visible "60 ratings" text is the same figure's
+// rendering); the past-meetings shape stays unharvested (ledger row 17). Each regex is
+// deliberately narrow: it matches the one shape the figure arrives in, so a Meetup redesign
+// that moves any of the four fails loudly (a tombstone) instead of quietly reading a wrong
+// number. Pure and exported so the selftest can plant without a network.
 export function parseProof(html) {
   const members = />([\d,]+)\s+members\s*<\/a>/i.exec(html);
   const rating = /text-fill-primary-enabled">\s*([\d.]+)\s*<\/span>/i.exec(html);
+  const ratingsCount = /"eventRatings":\{"__typename":"GroupStatsEventRatings","average":[\d.]+,"total":(\d+)\}/.exec(html);
   const founded = /"foundedDate":"(\d{4}-\d{2}-\d{2})/.exec(html);
   const missing = [];
   if (!members) missing.push('members');
   if (!rating) missing.push('rating');
+  if (!ratingsCount) missing.push('ratingsCount');
   if (!founded) missing.push('founded');
   if (missing.length) throw new Error(`could not prove: ${missing.join(', ')}`);
   const year = founded[1].slice(0, 4);
   return {
     members: { ok: true, value: Number(members[1].replace(/,/g, '')) },
     rating: { ok: true, value: rating[1] },
+    ratingsCount: { ok: true, value: Number(ratingsCount[1]) },
     founded: { ok: true, value: year },
   };
 }
@@ -83,6 +91,7 @@ function tombstone(fetchedAtIso, error) {
     fetchedAt: null,
     members: { ok: false, value: null },
     rating: { ok: false, value: null },
+    ratingsCount: { ok: false, value: null },
     founded: { ok: false, value: null },
     error,
   };
@@ -105,16 +114,19 @@ function selftest() {
     if (!pass) wrong++;
     console.log(`  ${pass ? 'PASS' : 'FAIL'} ${name} -> ${got}`);
   };
-  // Synthetic-minimal control: the three shapes and nothing else.
-  const complete = '<a href="/x/members/">286 members</a> <span class="ds2-m16 text-ds2-text-fill-primary-enabled">4.9</span> "foundedDate":"2019-04-19T00:00:00-05:00"';
+  // Synthetic-minimal control: the four shapes and nothing else.
+  const complete = '<a href="/x/members/">286 members</a> <span class="ds2-m16 text-ds2-text-fill-primary-enabled">4.9</span> "eventRatings":{"__typename":"GroupStatsEventRatings","average":4.88,"total":60} "foundedDate":"2019-04-19T00:00:00-05:00"';
   check('clean control: complete snippet parses', () => JSON.stringify(parseProof(complete)), /^ok:/);
   // Plantings: each figure removed in turn must be NAMED as unprovable.
   check('members missing is named', () => parseProof(complete.replace(/>286 members<\/a>/, '')), /throw:.*members/);
   check('rating missing is named', () => parseProof(complete.replace(/text-fill-primary-enabled">4\.9<\/span>/, '')), /throw:.*rating/);
+  check('ratingsCount missing is named', () => parseProof(complete.replace(/"eventRatings":\{[^}]*\}/, '')), /throw:.*ratingsCount/);
   check('founded missing is named', () => parseProof(complete.replace(/"foundedDate":"[^"]*"/, '')), /throw:.*founded/);
   check('empty page proves nothing', () => parseProof('<html></html>'), /throw:.*members.*rating.*founded/);
   // A wrong-shaped rating (not a number) must not slip through as "4.9x".
   check('malformed rating is refused', () => parseProof(complete.replace('>4.9<', '>four point nine<')), /throw:.*rating/);
+  // A ratings count in the wrong shape (a string total) must not slip through as 60.
+  check('malformed ratingsCount is refused', () => parseProof(complete.replace('"total":60', '"total":"60"')), /throw:.*ratingsCount/);
   console.log(`meetup-proof-harvest --selftest: ${cases} cases, ${wrong} wrong`);
   return wrong ? 1 : 0;
 }
@@ -152,12 +164,12 @@ async function main() {
   }
   const doc = snapshot(figures, fetchedAtIso);
   if (dry) {
-    console.log(`dry run: members=${figures.members.value} rating=${figures.rating.value} founded=${figures.founded.value} - nothing written`);
+    console.log(`dry run: members=${figures.members.value} rating=${figures.rating.value} ratingsCount=${figures.ratingsCount.value} founded=${figures.founded.value} - nothing written`);
     return 0;
   }
   writeFileSync(OUT, `${JSON.stringify(doc, null, 2)}\n`);
-  console.log(`wrote ${OUT}: members=${figures.members.value} rating=${figures.rating.value} founded=${figures.founded.value} fetchedAt=${doc.fetchedAt}`);
-  console.log(`(review-count and past-meetings are NOT harvested: UNVERIFIED in the static fetch, Rule 0 omits them - ledger rows 15, 17)`);
+  console.log(`wrote ${OUT}: members=${figures.members.value} rating=${figures.rating.value} ratingsCount=${figures.ratingsCount.value} founded=${figures.founded.value} fetchedAt=${doc.fetchedAt}`);
+  console.log(`(past-meetings is NOT harvested: UNVERIFIED in the static fetch, Rule 0 omits it - ledger row 17)`);
   return 0;
 }
 

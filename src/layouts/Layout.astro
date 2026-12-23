@@ -81,6 +81,7 @@ import Footer from '../components/Footer.astro';
     <meta property="og:description" content={seo.description} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content={seo.canonical + seo.image} />
+    <meta property="og:image:alt" content="Matheapolis, a Minneapolis math club — share card" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content={seo.name} />
@@ -89,6 +90,11 @@ import Footer from '../components/Footer.astro';
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={seo.description} />
 
+    {/* One title template (D710, 2026-12-23): `<name> — Matheapolis` with an em-dash joiner on
+        every route. The homepage is the one inversion — `Matheapolis — a Minneapolis math club`
+        (seo.title, coupled by check:copy) — and /past + /conduct carry the tagline after the
+        `Matheapolis` comma because R8 metadataOnly (I61) keeps it in their <title> slots. Joiner
+        only: never hyphenate, never rename a page here to match a heading. */}
     <title>{title}</title>
 
   </head>

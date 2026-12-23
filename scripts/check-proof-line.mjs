@@ -67,7 +67,7 @@ const figureOk = (f) => f && f.ok === true && f.value != null;
 function verdict(html, snap) {
   const findings = [];
   const cluster = CLUSTER_RE.exec(html);
-  const healthy = !!(snap && snap.fetchedAt && figureOk(snap.rating) && figureOk(snap.founded));
+  const healthy = !!(snap && snap.fetchedAt && figureOk(snap.rating) && figureOk(snap.ratingsCount) && figureOk(snap.founded));
 
   // D265 holds on every branch: the member count paints nowhere, healthy snapshot or not.
   for (const m of html.matchAll(MEMBERS_RE)) {
@@ -101,7 +101,7 @@ function verdict(html, snap) {
 
   // 1. Every painted figure the snapshot proves paints (raw bytes - norm() would fold 4.9 to
   //    <n> and prove nothing). The member count is not in this list: D265 keeps it off the page.
-  for (const key of ['rating', 'founded']) {
+  for (const key of ['rating', 'ratingsCount', 'founded']) {
     const expected = String(snap[key].value);
     if (!inner.includes(expected)) {
       findings.push(`${key} "${expected}" is proven by the snapshot but does not paint on the line`);
@@ -139,6 +139,7 @@ function selftest() {
     fetchedAt: '2026-12-17',
     members: { ok: true, value: 286 },
     rating: { ok: true, value: '4.9' },
+    ratingsCount: { ok: true, value: 60 },
     founded: { ok: true, value: '2019' },
   };
   const tomb = {
@@ -150,12 +151,13 @@ function selftest() {
   const cluster = (o = {}) => {
     const d = o.date ?? '2026-12-17';
     const r = o.rating ?? 'rated 4.9';
+    const rc = o.ratingsCount ?? '60 ratings';
     const f = o.founded ?? 'meeting since 2019';
     const attrs = ' data-proof-line';
     const sd = o.undated ? '' : ` data-fetched="${d}"`;
     const cls = 'mt-4 max-w-(--layout-measure) text-body text-ink-2 font-body [&_p+p]:mt-4';
     const members = o.members ? `<p><span${sd}>${o.members} members</span> on Meetup.</p>` : '';
-    return `<div${attrs} class="${cls}">${members}<p>We are <span${sd}>${r}</span> on Meetup, and have been <span${sd}>${f}</span>.</p><p>We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join.</p><p>Ask Alex Berg in the club's chat before you turn up.</p></div>`;
+    return `<div${attrs} class="${cls}">${members}<p>We are <span${sd}>${r}</span> on Meetup, with <span${sd}>${rc}</span>, and have been <span${sd}>${f}</span>.</p><p>We are a group of people interested in socializing around logic, games, and solving problems, and anyone is welcome to join.</p><p>Ask Alex Berg in the club's chat before you turn up.</p></div>`;
   };
   const page = (body) => `<html><body><nav><a href="/dates">Dates</a></nav>${body}<footer>The club's chat.<p class="mt-1 text-micro" data-proof-tenure>Meeting since 2019.</p></footer></body></html>`;
   // The fixture footer now mirrors the real tree's §1 tenure slot, so every clean control
@@ -176,6 +178,8 @@ function selftest() {
   check('planting: healthy snapshot, zero-state page paints no cluster (review 2026-12-21 #2)', verdict(page('<div data-surface="no-next-meeting"><p>No date is set yet.</p></div>'), healthy), 1, /no proof line paints/);
   check('clean control: healthy snapshot, zero-state page paints the cluster', verdict(page(`<div data-surface="no-next-meeting"><p>No date is set yet.</p></div>${cluster()}`), healthy), 0);
   check('planting: a proven figure does not paint', verdict(page(cluster({ rating: 'rated' })), healthy), 1, /does not paint on the line/);
+  check('planting: the ratings count does not paint (third cell, critic round-29 item 3)', verdict(page(cluster({ ratingsCount: 'ratings' })), healthy), 1, /ratingsCount .* does not paint on the line/);
+  check('planting: a defaulted ratings count (line says 61, snapshot proves 60)', verdict(page(cluster({ ratingsCount: '61 ratings' })), healthy), 1, /ratingsCount .* does not paint on the line/);
   check('planting: a defaulted figure (line says rated 5.0, snapshot proves 4.9)', verdict(page(cluster({ rating: 'rated 5.0' })), healthy), 1, /does not paint on the line/);
   check('planting: data-fetched stale against the snapshot', verdict(page(cluster({ date: '2026-12-16' })), healthy), 1, /does not match the snapshot's fetchedAt/);
   check('planting: undated cluster', verdict(page(cluster({ undated: true })), healthy), 1, /no data-fetched|undated/);
@@ -218,7 +222,7 @@ function main() {
     for (const f of findings) console.log(`  - ${f}`);
     return 1;
   }
-  console.log(`check-proof-line: proof line carries only snapshot-proven figures (rated ${snap.rating.value}, meeting since ${snap.founded.value}), data-fetched ${snap.fetchedAt}, single surface; member count ${snap.members && snap.members.ok ? snap.members.value : 'unproven'} fetched and kept off the page (D265)`);
+  console.log(`check-proof-line: proof line carries only snapshot-proven figures (rated ${snap.rating.value}, ${snap.ratingsCount.value} ratings, meeting since ${snap.founded.value}), data-fetched ${snap.fetchedAt}, single surface; member count ${snap.members && snap.members.ok ? snap.members.value : 'unproven'} fetched and kept off the page (D265)`);
   return 0;
 }
 
