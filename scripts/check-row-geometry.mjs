@@ -26,12 +26,15 @@
 //                               it searched for an `<h2>` inside a div that ships none, so a row whose heading sat
 //                               above its entire date column printed 0 findings @measured 2026-12-08 by
 //                               `node .design/tmp-row-order.mjs` over the shipped `/dates` rows.
-//   row-label-after-stamp       Round 10 (S223 2a, D627) re-derived this gate's order slot. A11's row half —
+//   row-label-after-hour        Round 10 (S223 2a, D627) re-derived this gate's order slot. A11's row half —
 //                               "a list row dates itself before it names itself" (**S211**, **D606**, enforced
 //                               here as `row-heading-before-date`) — is superseded for the row's format label:
-//                               the ruled shape puts the micro-caps label ABOVE the stamp numeral, so the rule
-//                               now fails a row whose `data-row-label` element (heading or p — the handle is
-//                               the contract, D173) is painted after the leaf or after the hour sentence. The
+//                               the ruled shape put the micro-caps label ABOVE the stamp numeral, so the rule
+//                               then failed a row whose `data-row-label` element (heading or p — the handle is
+//                               the contract, D173) was painted after the leaf or after the hour sentence.
+//                               Round 30 (operator's pick, 2026-12-23) took the label out of the stamp lane
+//                               (its varying length grew the rail); it now opens the facts lane, so the
+//                               rule fails only a label painted after the hour sentence. The
 //                               hero card is a different object and its opposite order stays owned by
 //                               `check:card-parity`'s `card-title-after-date` (**S210**, **D605**). One rule,
 //                               one home (**S015**): this one is the label against the stamp; `row-zone-order`
@@ -92,7 +95,7 @@ const EM_PER_CHAR = 0.455;
 const BAND = [40, 75]; // DESIGN.md: the reading band prose is kept inside.
 
 const ROW = /<li\b[^>]*data-surface="row"[\s\S]*?<\/li>/g;
-// The row's format label, wherever it is painted (round 10, S223/D627): a micro-caps `<p>` above the stamp
+// The row's format label, wherever it is painted (Round 30, 2026-12-23): a micro-caps `<p>` opening the facts lane
 // numeral in the shipped shape, an `<h2>` in the shapes that came before. The HANDLE is the contract (D173),
 // so the rule reads the element that carries it rather than pinning one tag — a gate pinned to `<h2` stops
 // testing the day the element changes, which is the D268 trap this gate's own header warns about.
@@ -188,18 +191,18 @@ export const rowFindings = (rows, css) => {
         });
       }
     }
-    // Round 10 (S223 2a, D627): A11's row half is superseded — the row NAMES itself first, as the micro-caps
-    // label above the stamp numeral. The re-derived rule fails the row whose label is painted after the date
-    // it labels: both the leaf (the date drawn) and the hour sentence (the date said) have to FOLLOW it. A
-    // label below either is the pre-round-10 order (or lower). The comparison is against the whole row, not
-    // the head — the label sits above the entire date column, which is exactly the half `row-date-out-of-head`
+    // Round 30 (operator's pick, 2026-12-23): the format label opens the facts lane, after the stamp
+    // (the date drawn, lane 1) and before the hour sentence (the date said, lane 2). The re-derived rule
+    // fails only a label painted after the hour sentence — the stamp is no longer the label's neighbour,
+    // so a label after the leaf is the ruled shape, not the defect. The comparison is against the whole
+    // row, not the head — the label sits in lane 2, which is exactly the half `row-date-out-of-head`
     // stopped covering when the title moved (see the header).
     const labelIdx = row.search(LABEL);
     const sentenceIdx = row.search(DATE_SENTENCE);
-    if (labelIdx >= 0 && ((leaf >= 0 && labelIdx > leaf) || (sentenceIdx >= 0 && labelIdx > sentenceIdx))) {
+    if (labelIdx >= 0 && sentenceIdx >= 0 && labelIdx > sentenceIdx) {
       fails.push({
-        rule: 'row-label-after-stamp',
-        detail: `row ${i + 1} paints its format label at byte ${labelIdx} after its date — leaf at ${leaf}, hour sentence at ${sentenceIdx}. The ruled shape (S223 2a, superseding A11's row half, S211/D606) puts the micro-caps label ABOVE the stamp numeral: the label leads, then the date it names. A label below the date is the pre-round-10 order; the hero's band shape stays check:card-parity's (S210).`,
+        rule: 'row-label-after-hour',
+        detail: `row ${i + 1} paints its format label at byte ${labelIdx} after its hour sentence (byte ${sentenceIdx}); leaf at ${leaf}. The ruled shape (Round 30, superseding S223 2a's label-above-stamp) opens the facts lane with the micro-caps label, before the When lane it names. A label below the hour sentence is the pre-round-10 order; the hero's band shape stays check:card-parity's (S210).`,
       });
     }
     if (leaf >= 0 && copy >= 0 && !(leaf < copy)) {
@@ -335,16 +338,16 @@ if (selftest) {
   // The shipped-bytes cases below pair the artifact's rows with that rule, because that is
   // what ships: the artifact's wrappers carry the handle and no cap class.
   const SHIPPED_CSS = CSS + '.shell [data-copy-prose]{max-inline-size:var(--measure)}';
-  // Round 10 (S223/D627): the two-column row's shape as a fixture — the label `<p>` above the stamp, the
-  // facts in a two-column `<dl>`, the head inside the When lane. Round-12 item 4 (S225/D636) moved the
-  // shipped row to three lanes, so this fixture is no longer the shipped shape — it stays because the rules
-  // it plants against (label above the stamp, leaf before copy) are lane-composition-independent: they read
-  // the handles, and a fixture that keeps the old shape proves the rules did not bend with the markup.
+  // Round 30 (operator's pick, 2026-12-23): the three-lane row's shape as a fixture — the stamp
+  // (lane 1), then the format label opening the facts lane (lane 2), then the two-column `<dl>` with the
+  // head inside the When lane. The fixture is the shipped shape again: the rules it plants against
+  // (label before the hour sentence, leaf before copy) are handle-based, so a fixture that keeps the
+  // lanes proves the rules did not bend with the markup.
   const ruled = (labelBelow = false, date = '2026-11-21', venue = 'Angel Food Bakery') => {
     const label = `<p class="kicker" data-row-label="Social">Social</p>`;
-    const rail = `<div data-when class="flex flex-col gap-2"><div aria-hidden="true" data-leaf class="bg-tint"><p class="text-label">Nov</p><p class="text-display-2">21</p></div></div>`;
+    const rail = `<div data-when class="flex flex-col gap-2"><div aria-hidden="true" data-leaf class="bg-tint"><p class="text-micro font-semibold uppercase tracking-wide text-ink-2">Nov</p><p class="text-display-4">21</p><p class="text-micro text-ink-3">Sat</p></div></div>`;
     const dl = `<dl data-copy data-event-copy class="min-w-0 grid"><dt class="kicker">When</dt><dd><div data-head><p><time datetime="${date}"><span class="text-label text-ink-3">Sat 21 · 12:00 Central</span></time></p></div></dd><dt class="kicker">Where</dt><dd><div data-copy-prose class="max-w-measure"><p class="text-body">${venue}</p></div></dd></dl>`;
-    return row(`<article class="rounded-card">${labelBelow ? `${rail}${dl}${label}` : `${label}${rail}${dl}`}</article>`, date, venue);
+    return row(`<article class="rounded-card">${labelBelow ? `${rail}${dl}${label}` : `${rail}${label}${dl}`}</article>`, date, venue);
   };
   // MS81 (A11) planted the heading order in fixture bytes; round 10 (S223 2a) plants the ruled order in the
   // SHIPPED bytes, not in a fixture. The `head()` helper above still writes the title inside `data-head`,
@@ -378,7 +381,7 @@ if (selftest) {
     process.exit(2);
   }
   /** Move a shipped row's label element to the END of its `<article>` - below the stamp and the hour
-   *  sentence, the pre-round-10 order (or lower). This is the regression S223 2a's rule is about, planted
+   *  sentence, the pre-round-10 order (or lower). This is the regression Round 30's rule is about, planted
    *  in the bytes the build actually ships. */
   const moveRowLabelBelow = (r) => {
     const m = /<(p|h\d)\b[^>]*data-row-label="[^"]*"[^>]*>[^<]*<\/\1>/.exec(r);
@@ -457,15 +460,16 @@ if (selftest) {
       <div data-copy><div data-head><p class="tabular-nums"><time datetime="2026-12-05"><span class="text-label text-ink-3">Sat 5 · 12:00</span></time></p><h2>B</h2></div><div data-copy-prose class="max-w-measure"><p class="text-body">Angel Food Bakery</p></div></div>`, '2026-12-05', 'Angel Food Bakery')], css: CSS, want: [] },
     { name: 'clean control: the widest cap still inside the band (34em ~ 75)', rows: [shipped], css: '--container-measure:34em', want: [] },
     { name: 'clean control: an empty calendar paints no rows', rows: [], css: CSS, want: [] },
-    // Round 10 (S223 2a): the ruled shape's own clean control and planting, in fixture bytes - the label
-    // above the stamp is clean, the label below the date column is the defect the re-derived rule names.
-    { name: 'clean control: the ruled shape - label above the stamp, facts in the dl', rows: [ruled()], css: CSS, want: [] },
-    { name: 'the label is painted below the date column (the pre-round-10 order)', rows: [ruled(true)], css: CSS, want: ['row-label-after-stamp'] },
-    // The shipped-bytes cases (S223 2a, re-keyed from MS81's A11 plantings): the clean control is the row the
-    // build ships today - label above the stamp, then the date drawn and said - and the planting is the
-    // regression the re-derived rule names, made by moving that row's real label below its real date column.
+    // Round 30: the ruled shape's own clean control and planting, in fixture bytes - the label opening the
+    // facts lane (after the stamp, before the hour sentence) is clean; a label below the hour sentence is
+    // the defect the re-derived rule names.
+    { name: 'clean control: the ruled shape - label opens facts lane, facts in the dl', rows: [ruled()], css: CSS, want: [] },
+    { name: 'the label is painted below the hour sentence (the pre-round-10 order)', rows: [ruled(true)], css: CSS, want: ['row-label-after-hour'] },
+    // The shipped-bytes cases (Round 30, re-keyed from S223 2a): the clean control is the row the build
+    // ships today - stamp, then the label opening lane 2, then the hour sentence - and the planting is
+    // the regression the re-derived rule names, made by moving that row's real label below its real date.
     { name: 'clean control: every row the shipped artifact paints', rows: artifactRows, css: SHIPPED_CSS, want: [] },
-    { name: 'a shipped row label moved below its whole date column', rows: artifactRows.map(moveRowLabelBelow), css: SHIPPED_CSS, want: ['row-label-after-stamp'] },
+    { name: 'a shipped row label moved below its hour sentence', rows: artifactRows.map(moveRowLabelBelow), css: SHIPPED_CSS, want: ['row-label-after-hour'] },
   ];
 
   let bad = 0;
@@ -510,17 +514,17 @@ if (isMain) {
       return `${p.route}: ${dated.length} dated row(s), ${keys.size} venue handle(s)`;
     })
     .filter((s) => s);
-  // Round 10 (S223 2a): the order is printed, not asserted. "The label leads the stamp" is the claim the
-  // operator's letter ruled, so the gate prints the byte offsets it compared - the label, the leaf (the date
+  // Round 30: the order is printed, not asserted. "The label opens the facts lane" is the claim the
+  // operator's pick ruled, so the gate prints the byte offsets it compared - the label, the leaf (the date
   // drawn), the hour sentence (the date said) - for every row on every served route.
   const orderLines = pagesWithRows
     .filter((p) => p.rows.length)
-    .map((p) => `${p.route} ${p.rows.map((r, i) => `row ${i + 1}: label@${r.search(LABEL)} leaf@${r.indexOf(LEAF)} hour@${r.search(DATE_SENTENCE)}`).join(', ')}`)
+    .map((p) => `${p.route} ${p.rows.map((r, i) => `row ${i + 1}: leaf@${r.indexOf(LEAF)} label@${r.search(LABEL)} hour@${r.search(DATE_SENTENCE)}`).join(', ')}`)
     .join(' | ');
   console.log(`check:row-geometry — ${rows.length} row(s) across ${pages.filter((p) => ROW.test(p.html)).length} page(s); measure ${tokens.join(', ') || 'MISSING'} = ~${Math.round(parseFloat(tokens[0]) / EM_PER_CHAR)} characters of serif prose at 0.455 em/char; venue handles ${venueLines.join('; ') || 'none'} (the zone word belongs to check:time-zone since MS76, S178)`);
-  console.log(`  painted order (S223 2a, superseding A11's row half): ${orderLines || 'no rows'}`);
+  console.log(`  painted order (Round 30, superseding S223 2a): ${orderLines || 'no rows'}`);
   for (const f of fails) console.log(`  FAIL ${f.rule}  ${f.detail}`);
-  console.log(fails.length ? `\n${fails.length} finding(s).` : '\nEvery row is a rail and a capped copy zone, in that order, its label above its stamp, its date painted and said after it, with no art painted, its date a <time>, and its venue handle grounded in the row\'s own printed copy.');
+  console.log(fails.length ? `\n${fails.length} finding(s).` : '\nEvery row is a rail and a capped copy zone, in that order, its label opening the facts lane before the hour sentence, its date painted and said after it, with no art painted, its date a <time>, and its venue handle grounded in the row\'s own printed copy.');
   process.exit(fails.length ? 1 : 0);
 }
 

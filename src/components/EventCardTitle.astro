@@ -13,8 +13,10 @@
  * leads — that was **A11** (**S211**, **D606**), enforced by `check:row-geometry`'s `row-heading-before-date`.
  * **S223**, **D627** supersedes that row half for the format name: the round-10 critique (S222) asks for the
  * format name "as micro-caps label above the numeral", and the operator's letter of 2026-12-10 confirmed it
- * (option 2a), so the row paints its format word as a `.kicker` `<p>` ABOVE the stamp — the `label` branch
- * below — and `check:row-geometry`'s rule is re-derived for that shape in the same round. MS49's ask 5
+ * (option 2a), so the row paints its format word as a `.kicker` `<p>` — the `label` branch
+ * below — and `check:row-geometry`'s rule is re-derived for that shape in the same round. Round 30
+ * (operator's pick, 2026-12-23) moved the label out of the stamp lane and into the facts lane, where
+ * it opens the lane beside the facts it names; the handle and the words are unchanged. MS49's ask 5
  * (S128, D511) still keeps the day out of the words. So the two surfaces
  * want two orders — and the heading's WORDS and its handle must not drift between them. That is why the heading
  * is a component rather than two copies of an `<h2>`: the class list and the `data-row-label` handle have one
@@ -39,13 +41,12 @@
 type Props = {
   /** The heading text. The card's own name: the hero's role ("Next meeting", "Today's meeting") or a row's format word. */
   heading: string;
-  /** Round 10 (S223/D627): the row surface's format name is a micro-caps label ABOVE the stamp numeral, not a
-   * heading in the copy lane. Round-12 item 4 (S225/D636) moved the label into the row's stamp lane (the
-   * three-lane grid's first track), so the `lg:col-span-2` the two-column shape needed to put it above the
-   * whole grid is gone with that grid; the lane's own flex column keeps it above the numeral. The handle and
-   * the words stay in this one home (D515); the surface chooses only where the label is painted. Absent, the
-   * heading is the card's role name — an `<h2>` in the kicker register, because on `/` it is the card block's
-   * section heading. */
+  /** Round 10 (S223/D627): the row surface's format name is a micro-caps label, not a heading in the
+   * copy lane. Round 30 (operator's pick, 2026-12-23) paints it as the first element of the facts lane
+   * (lane 2), beside the facts it names — out of the stamp lane, whose constant width the varying
+   * format word broke. The handle and the words stay in this one home (D515); the surface chooses only
+   * where the label is painted. Absent, the heading is the card's role name — an `<h2>` in the kicker
+   * register, because on `/` it is the card block's section heading. */
   label?: boolean;
 };
 

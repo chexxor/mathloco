@@ -157,7 +157,7 @@ const zone = zoneWord(item);
 // @measured 2026-11-29, every `venue.city` in data/events.json ends ", Minnesota").
 const venueName = item.venueName ?? null;
 const venueAddress = item.venueAddress ?? null;
-// The row's format word — the label above the stamp numeral. Same lookup `publishedName()` owns (D339),
+// The row's format word — the label opening lane 2 (Round 30 moved it out of the stamp lane). Same lookup `publishedName()` owns (D339),
 // already resolved into `item.title` by `asUpcomingItems`; `filled()` keeps a row whose feed carries no name
 // from painting an empty label (DESIGN.md "States"). The word moved element in round 10 (S223/D627); the word
 // itself did not change, which is what keeps the copy pipeline's evidence intact.
@@ -179,16 +179,18 @@ const heading = filled(item.title) ? item.title : '';
   <article class={band
     ? 'rounded-card tonal-band px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)] lg:gap-6'
     : 'rounded-card inset-shadow-rule px-4 py-4 sm:px-6 flex flex-col gap-4 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)] lg:gap-6'}>
-    {/* Round-12 item 4 (S225, D636): LANE 1 — the stamp. The format label (S223 2a's micro-caps `<p>` above
-        the numeral) and the date drawn, in one column: the label leads, the stamp follows, and both sit in
-        the rail's own 7rem track, so the three-lane grid (stamp | facts | action) keeps every handle the
-        two-column shape carried (D173). `data-when` stays the rail's handle and wraps the leaf exactly as
-        it did — the label is its sibling inside the lane, not its content. */}
+    {/* Round-12 item 4 (S225, D636): LANE 1 — the stamp: the date drawn in the rail's own 7rem track, so the
+        three-lane grid (stamp | facts | action) keeps every handle the two-column shape carried (D173).
+        Round 30 (operator's pick, 2026-12-23) took the format label out of this lane: the stamp alone
+        holds the rail's constant width. `data-when` stays the rail's handle and wraps the leaf exactly as
+        it did. */}
     <div class="flex flex-col gap-2 min-w-0">
-      {heading && <EventCardTitle heading={heading} label />}
       <div data-when class="flex flex-col gap-2">
-        {/* Round 28 (§1.3, pick B): day numeral first at display-4, month/weekday in micro caps beneath. */}
-        <EventLeaf date={item.date} dayClass="text-display-4" dayFirst />
+        {/* Round 30 (operator's pick, 2026-12-23): the stamp — three-letter month above the display-4
+            numeral, three-letter weekday below it, both micro caps. No format word above the stamp:
+            its varying length ("Social" vs "Study session") grew the rail and misaligned the numeral
+            against the facts lane. The format word now opens lane 2, beside the facts it names. */}
+        <EventLeaf date={item.date} dayClass="text-display-4" stamp />
       </div>
     </div>
     {/* Round-12 item 4 (S225, D636): LANE 2 — the facts. The row's own second line (D92: a series name and
@@ -196,6 +198,7 @@ const heading = filled(item.title) ? item.title : '';
         the named-hole path, not painted prose — it stays written because a feed that carries one must still
         say it) and the When/Where `<dl>` below it. */}
     <div class="min-w-0 flex flex-col gap-3">
+      {heading && <EventCardTitle heading={heading} label />}
       {item.series && <p class="text-body text-ink-2 font-body">{item.series}</p>}
     {/* Round 10 (S223): the facts as a two-column `<dl>` — the label column (`dt`, the kicker register, R4)
         and the fact column (`dd`). One link per fact row (**S223**'s 1a reading of the critique's "one link

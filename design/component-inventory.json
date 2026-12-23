@@ -93,7 +93,7 @@
    "restSpread": false,
    "callSites": [
     "src/components/EventCard.astro:198",
-    "src/components/EventRow.astro:188"
+    "src/components/EventRow.astro:201"
    ]
   },
   {
@@ -117,12 +117,12 @@
     "date",
     "widthClass",
     "dayClass",
-    "dayFirst"
+    "stamp"
    ],
    "restSpread": false,
    "callSites": [
     "src/components/EventCard.astro:213",
-    "src/components/EventRow.astro:191",
+    "src/components/EventRow.astro:193",
     "src/components/Meeting.astro:134"
    ]
   },

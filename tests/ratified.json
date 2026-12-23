@@ -2,25 +2,25 @@
   {
     "route": "/chat",
     "needle": "You can meet us in the chat",
-    "ruling": "round-11 §5 D2 (2026-12-10): H1 uses we or you, never 'the club'; the rename is recorded in design/copy-contract.json's settledBy",
-    "note": "Brief §2 seeded 'meets us in the chat' — the stale tree's round-12 wording. The current tree ships the round-11 rename, which is newer and ratified; the freeze holds the wording the tree actually carries (round-14 §0: the critic's tree predates the fixes it lists)."
+    "ruling": "round-11 \u00a75 D2 (2026-12-10): H1 uses we or you, never 'the club'; the rename is recorded in design/copy-contract.json's settledBy",
+    "note": "Brief \u00a72 seeded 'meets us in the chat' \u2014 the stale tree's round-12 wording. The current tree ships the round-11 rename, which is newer and ratified; the freeze holds the wording the tree actually carries (round-14 \u00a70: the critic's tree predates the fixes it lists)."
   },
   {
     "route": "/",
-    "needle": "the whole leaf",
-    "ruling": "MS71 (S159/S160, D553/D554): the Byrne plate's provenance line, HeroSection.astro",
-    "note": "Brief §2 seeded 'then the whole leaf' as a 'corrected caption' — no commit in this repo ever carried that string; the shipped provenance is '... proposition XV — the whole leaf'. The freeze holds what ships."
+    "needle": "Book IV, proposition XV.",
+    "ruling": "Round 30 (D712, operator pick 1B, 2026-12-23): the Byrne plate now renders as a 3:2 crop, not the whole leaf \u2014 the provenance drops \"the whole leaf\" and the freeze holds the new wording",
+    "note": "Supersedes MS71 (S159/S160, D553/D554) wording: the whole-leaf claim is false at a 3:2 crop. The freeze holds what ships."
   },
   {
     "route": "/chat",
     "needle": "13 threads",
-    "ruling": "D522 (MS54) + round-14 §4a: the group counts, derived by src/lib/thread-groups.mjs; copy-index row I47",
-    "note": "Present in the brief's seeds and in the tree; after §4a the count is also the disclosure link, so this needle now freezes the affordance's words too."
+    "ruling": "D522 (MS54) + round-14 \u00a74a: the group counts, derived by src/lib/thread-groups.mjs; copy-index row I47",
+    "note": "Present in the brief's seeds and in the tree; after \u00a74a the count is also the disclosure link, so this needle now freezes the affordance's words too."
   },
   {
     "route": "/dates",
     "needle": "No date is set yet.",
-    "ruling": "round 21 §2 (letter 2026-12-17): the zero-state H1, painted while the window holds no date; the count forms return with a date",
-    "note": "Moved with the zero state (D540): the §1 count headline paints only while the window holds a date; from 2026-12-20 the feed holds no upcoming date, so the freeze holds the §2 H1. The row moves back to a count-form needle when a date returns."
+    "ruling": "round 21 \u00a72 (letter 2026-12-17): the zero-state H1, painted while the window holds no date; the count forms return with a date",
+    "note": "Moved with the zero state (D540): the \u00a71 count headline paints only while the window holds a date; from 2026-12-20 the feed holds no upcoming date, so the freeze holds the \u00a72 H1. The row moves back to a count-form needle when a date returns."
   }
 ]

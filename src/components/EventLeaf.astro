@@ -42,16 +42,16 @@ type Props = {
       a fifth one there would fail `check:registers` (G1), while `/dates` holds four with it. Kept as one
       class token per surface so `check:classes` sees a literal on both sides. */
   dayClass?: string;
-  /** Round 28 (trailrunnersclub §1.3, operator's pick B, 2026-12-22): draw the day numeral FIRST, with
-      month and weekday stacked beneath it in micro caps — the calendar-card order the idea borrows, and
-      the scan target first. The default keeps the shipped month / day / weekday order for `/` and
-      `/chat`. The `/dates` row passes this with `text-display-4` (62.9px, the ramp's ceiling); the
-      specimen priced both orders at identical geometry (leaf 112×124, row +20px, no overflow at
-      1240/640/390/320 — `design/grill/round28/report.json`). */
-  dayFirst?: boolean;
+  /** Round 30 (operator's pick, 2026-12-23): the `/dates` row's stamp — three-letter month ABOVE the
+      numeral, three-letter weekday BELOW it, both in micro caps. The fixed-width 3-letter pair keeps
+      the rail column constant, where the format word above the stamp ("Social" vs "Study session") grew
+      it and pulled the numeral and the facts out of vertical alignment. The default keeps the shipped
+      month / day / weekday order at label size for `/` and `/chat`. The `/dates` row passes this with
+      `text-display-4` (62.9px, the ramp's ceiling). */
+  stamp?: boolean;
 };
 
-const { date, widthClass = 'w-28', dayClass = 'text-heading', dayFirst = false } = Astro.props;
+const { date, widthClass = 'w-28', dayClass = 'text-heading', stamp = false } = Astro.props;
 const parts = dateParts(date);
 ---
 
@@ -62,12 +62,13 @@ const parts = dateParts(date);
       Round-11 §5 D1: the day numeral takes the numeral register's face (`--font-numeral`, global.css) -
       the date numeral is one of the three surfaces the critique names, and the other two are the thread
       count (ThreadArchive) and the year (already at the micro register: the footer's © line and the
-      history line). Round 28 (dayFirst): the same three lines, reordered — day first, month and weekday
-      in micro caps beneath it. */}
-  {dayFirst ? (
+      history line). Round 30 (stamp): the same three lines in the default order — month above the
+      numeral, weekday below it — but month and weekday in micro caps, so the rail column holds one
+      width on every row. */}
+  {stamp ? (
     <>
-      <p data-leaf-day class={`${dayClass} font-extrabold font-numeral tabular-nums lining-nums text-ink`}>{parts.day}</p>
       <p class="text-micro font-semibold uppercase tracking-wide text-ink-2">{parts.month}</p>
+      <p data-leaf-day class={`${dayClass} font-extrabold font-numeral tabular-nums lining-nums text-ink`}>{parts.day}</p>
       <p class="text-micro text-ink-3">{parts.weekday}</p>
     </>
   ) : (
