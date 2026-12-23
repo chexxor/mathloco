@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 31 — a colour for the series, on the shipped stamp; and type/motion</title>
+<style>
+:root {
+  --paper: oklch(97.35% 0.0139 88.7); --ink: oklch(18.92% 0.0149 81.4);
+  --ink-2: oklch(45.17% 0.0252 85.9); --ink-3: oklch(50.5% 0.03 86);
+  --rule: oklch(60% 0.04 86.6); --accent: oklch(50.57% 0.1321 35.7);
+  --tint: oklch(91.92% 0.0285 74.3);
+  --series-study: oklch(51% 0.11 205); /* candidate, 4.90 on paper — same L as path-calendar, own role */
+  --series-social: oklch(51% 0.11 145); /* candidate, 5.09 on paper */
+}
+@font-face { font-family: 'Public Sans Variable'; font-style: normal; font-display: block; font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'PT Serif'; font-style: normal; font-display: block; font-weight: 400;
+  src: url('../../node_modules/@fontsource/pt-serif/files/pt-serif-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'PT Serif'; font-style: normal; font-display: block; font-weight: 700;
+  src: url('../../node_modules/@fontsource/pt-serif/files/pt-serif-latin-700-normal.woff2') format('woff2'); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'PT Serif', Georgia, serif; }
+h1, h2, p, dl { margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 96px; }
+h1.q { font-family: 'Public Sans Variable', sans-serif; font-weight: 800; font-size: 36.4px; line-height: 40px; }
+h2.q { font-family: 'Public Sans Variable', sans-serif; font-weight: 800; font-size: 30.4px; line-height: 34px; margin: 48px 0 8px; }
+.note { font-family: 'Public Sans Variable', sans-serif; font-size: 13.3px; line-height: 20px; color: var(--ink-2); max-width: 70ch; }
+.cand { padding: 24px 0 32px; border-bottom: 1px solid var(--rule); }
+.cand-head { font-family: 'Public Sans Variable', sans-serif; font-size: 13.3px; line-height: 20px; color: var(--ink-2); margin-bottom: 16px; }
+.cand-head b { color: var(--ink); }
+.frame { width: 640px; max-width: 100%; margin: 0 auto; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); padding: 24px; }
+.kicker { font-family: 'Public Sans Variable', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.micro { font-family: 'Public Sans Variable', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+/* The SHIPPED round-30 stamp: month above, numeral, weekday below — micro caps. */
+.date-row { display: flex; gap: 24px; padding: 16px; box-shadow: inset 0 0 0 1px var(--rule); border-radius: 8px; margin-bottom: 12px; }
+.stamp { flex: none; width: 112px; text-align: center; background: var(--tint); border-radius: 8px; padding: 12px; }
+.stamp .m { font-weight: 600; color: var(--ink-2); }
+.stamp .num { font-family: 'Public Sans Variable', sans-serif; font-weight: 800; font-size: 62.9px; line-height: 64px; font-variant-numeric: tabular-nums lining-nums; }
+.stamp .w { color: var(--ink-3); }
+.facts { font-size: 17.6px; line-height: 24px; color: var(--ink-2); }
+.facts .fmt { font-family: 'Public Sans Variable', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+/* Colour candidates touch ONLY the stamp numeral + the lane-2 format word. Never links, never grounds. */
+.col-study .study .num, .col-study .study .fmt { color: var(--series-study); }
+.col-both .social .num, .col-both .social .fmt { color: var(--series-social); }
+.col-both .study .num, .col-both .study .fmt { color: var(--series-study); }
+.cta { display: inline-flex; padding: 12px 24px; font-family: 'Public Sans Variable', sans-serif; font-size: 13.3px; font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--rule); border-radius: 8px; margin: 8px 8px 0 0; text-decoration: none; color: var(--ink); }
+a.cta:hover { background: var(--tint); transition-duration: 150ms; }
+.motion-250 .cta { transition: background-color 250ms ease-out; }
+.stat { font-family: 'Public Sans Variable', sans-serif; font-weight: 800; }
+.stat-1 { font-size: 43.7px; line-height: 48px; }
+.stat-2 { font-size: 36.4px; line-height: 40px; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0s !important; animation-duration: 0s !important; } }
+</style></head><body>
+<div class="wrap">
+<h1 class="q">Round 31 — colour on the shipped stamp; type &amp; motion</h1>
+<p class="note">Round 30 shipped the stamp (month above / weekday below, micro caps) and moved the format word into lane 2, and you picked no colour. The goal still wants a series distinction and type/motion polish — this round previews both, on the shipped shape, so a pick here lands without re-litigating the stamp. Real copy throughout; frames at 640px (the row's three-lane shape prices there).</p>
+
+<h2 class="q">Q1. One series colour role, on the shipped stamp</h2>
+<p class="note">The colour touches only the stamp numeral and the lane-2 format word. Never link text, never a ground, never the venue. Contrast is text-on-paper (the row's ground) at the normal-text bar; the candidate hues already carry 4.90 / 5.09 @measured by the round-30 specimen.</p>
+
+<div class="cand"><p class="cand-head"><b>A — status quo (round 30, shipped):</b> ink only. Series distinguished by the word alone.</p>
+<div class="frame">
+<div class="date-row"><div class="stamp"><div class="micro m">Dec</div><div class="num">5</div><div class="micro w">Sat</div></div><div class="facts"><div class="fmt">Social</div>Matheapolis - Bimonthly Social<br>Sat, Dec 5 · noon – 1:00 pm Central<br>Angel Food Bakery</div></div>
+<div class="date-row"><div class="stamp"><div class="micro m">Dec</div><div class="num">9</div><div class="micro w">Wed</div></div><div class="facts"><div class="fmt">Study session</div>Common Denominator — Study Session<br>Wed, Dec 9 · 6:00 – 8:00 pm Central<br>Kowalski's Market</div></div>
+</div></div>
+
+<div class="cand"><p class="cand-head"><b>B — recommended:</b> one new role, <code>--color-series-study</code> (deep teal, 4.90 on paper). Study sessions only; Social stays ink. One new token, recorded as a decision; <code>check:contrast</code> re-run with the new pair.</p>
+<div class="frame col-study">
+<div class="date-row"><div class="stamp"><div class="micro m">Dec</div><div class="num">5</div><div class="micro w">Sat</div></div><div class="facts"><div class="fmt">Social</div>Matheapolis - Bimonthly Social<br>Sat, Dec 5 · noon – 1:00 pm Central<br>Angel Food Bakery</div></div>
+<div class="date-row study"><div class="stamp"><div class="micro m">Dec</div><div class="num">9</div><div class="micro w">Wed</div></div><div class="facts"><div class="fmt">Study session</div>Common Denominator — Study Session<br>Wed, Dec 9 · 6:00 – 8:00 pm Central<br>Kowalski's Market</div></div>
+</div></div>
+
+<div class="cand"><p class="cand-head"><b>C:</b> two new roles — Social pole-green (5.09), Study teal (4.90). Both series coloured; the pair reintroduces the "chart legend" look round 20 ruled against, and costs two tokens.</p>
+<div class="frame col-both">
+<div class="date-row social"><div class="stamp"><div class="micro m">Dec</div><div class="num">5</div><div class="micro w">Sat</div></div><div class="facts"><div class="fmt">Social</div>Matheapolis - Bimonthly Social<br>Sat, Dec 5 · noon – 1:00 pm Central<br>Angel Food Bakery</div></div>
+<div class="date-row study"><div class="stamp"><div class="micro m">Dec</div><div class="num">9</div><div class="micro w">Wed</div></div><div class="facts"><div class="fmt">Study session</div>Common Denominator — Study Session<br>Wed, Dec 9 · 6:00 – 8:00 pm Central<br>Kowalski's Market</div></div>
+</div></div>
+
+<h2 class="q">Q2. Type &amp; motion polish (existing tiers only)</h2>
+<p class="note">DESIGN.md prices colour at <code>duration-150</code> and movement at <code>duration-250 ease-out</code>, with a global <code>prefers-reduced-motion</code> guard; <code>check:reduced-motion</code> fails any new animation without a tier and guard. No new steps, no new fonts.</p>
+
+<div class="cand"><p class="cand-head"><b>A — status quo:</b> controls change instantly on hover (no transition written).</p>
+<div class="frame"><a class="cta" href="#A">Join the chat →</a><a class="cta" href="#A">Join the Meetup group →</a></div></div>
+
+<div class="cand"><p class="cand-head"><b>B — recommended:</b> tint fill on hover at <code>duration-150</code> (the colour tier). Instant under reduced motion via the global guard.</p>
+<div class="frame"><a class="cta" href="#B">Join the chat →</a><a class="cta" href="#B">Join the Meetup group →</a></div></div>
+
+<div class="cand"><p class="cand-head"><b>C:</b> B plus a 250ms ease-out nudge of the arrow (movement tier). The only candidate that moves anything; kept as an option, not a recommendation — the site has shipped 0 animations by design.</p>
+<div class="frame motion-250"><a class="cta" href="#C">Join the chat →</a><a class="cta" href="#C">Join the Meetup group →</a></div></div>
+
+<h2 class="q">Q3. Phone stats — verify only (already fixed at 4bb017a)</h2>
+<p class="note">Display-1, 3-across below <code>sm</code>. Shown here so the pick records that it was re-measured on a Worker render this round, not assumed.</p>
+<div class="cand"><div class="frame"><p><span class="stat stat-1">8</span> &nbsp; <span class="stat stat-1">15</span> &nbsp; <span class="stat stat-1">13</span></p><p class="note">dates &nbsp;·&nbsp; venues &nbsp;·&nbsp; threads (display-1, 43.7px)</p></div></div>
+</div>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "round": 31,
+  "date": "2026-12-23",
+  "status": "preview only - awaiting operator picks; no src/ changes",
+  "questions": {
+    "Q1": "Series colour role on the shipped round-30 stamp (month above / weekday below, format word in lane 2): A status quo ink-only | B one new role --color-series-study (deep teal, 4.90 on paper) for study sessions only (recommended) | C two roles, Social pole-green + Study teal",
+    "Q2": "Type & motion: A status quo instant hover | B tint fill on hover at duration-150 (recommended, existing colour tier) | C B plus 250ms ease-out arrow nudge (only candidate that moves anything)",
+    "Q3": "Phone stats verify-only: confirmed below on a Worker render; no change proposed"
+  },
+  "workerRenderMeasurement": {
+    "method": "wrangler dev (dist/server/wrangler.json, port 8787) + Playwright Chromium, GET / networkidle; [data-fetched] stat numerals; Linux native, Node 24.22.1",
+    "measured": [
+      { "width": 320, "fontSize": "36.4px (display-1)", "numerals": ["4.9", "60", "2019"], "sameRowY": 516, "docW": 320, "scrollW": 320, "overflowX": false },
+      { "width": 390, "fontSize": "36.4px (display-1)", "numerals": ["4.9", "60", "2019"], "sameRowY": 444, "docW": 390, "scrollW": 390, "overflowX": false },
+      { "width": 1240, "fontSize": "62.9px (display-4)", "numerals": ["4.9", "60", "2019"], "sameRowY": 380, "docW": 1240, "scrollW": 1240, "overflowX": false }
+    ],
+    "note": "3-across, one row, no horizontal overflow at 320/390/1240 on a real Worker render. The 4bb017a fix holds."
+  }
+}
