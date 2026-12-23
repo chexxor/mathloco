@@ -267,6 +267,8 @@
     "round17:specimen": "node design/grill/round17-build.mjs",
     "plates": "node scripts/plate-asset.mjs",
     "photos": "node scripts/prepare-photos.mjs",
+    "pre-push": "node scripts/pre-push.mjs",
+    "hooks:install": "node scripts/install-hooks.mjs",
     "check:space": "node design/whitespace-survey.mjs",
     "check:venue-map": "node scripts/check-venue-map.mjs",
     "check:venue-map:selftest": "node scripts/check-venue-map.mjs --selftest",

@@ -68,11 +68,43 @@ const ALLOWLIST: AllowlistEntry[] = [
   },
   {
     name: 'css-select',
+    severity: 'high',
+    reason:
+      'Inherits the css-what and domutils advisories (via: ["css-what", "domutils"] @measured 2026-12-23 by '
+      + '`npm audit --json --omit=dev`: range <=6.0.0, severity high via domutils); no own advisory, no patched '
+      + 'release short of the semver-major cone downgrade to astro 5.15.9. Build-time only: '
+      + '`grep -rl css-select dist | wc -l` = 0 @measured 2026-12-23. Re-check with the css-what and domutils entries.',
+  },
+  {
+    name: 'domutils',
+    severity: 'high',
+    reason:
+      'Own advisories (GHSA sources 1254456: deeply nested / wide documents cause quadratic CPU or stack '
+      + 'overflow in find(), removeSubsets() and text extraction), range <=4.0.2, installed 3.2.2. Reached only '
+      + 'through css-select -> svgo -> astro, the build-time compiler and image pipeline: '
+      + '`grep -rl domutils dist | wc -l` = 0 @measured 2026-12-23, so none of this code reaches a page or the '
+      + 'Worker. npm\'s only remediation is the semver-major downgrade to astro 5.15.9. Re-check when astro '
+      + 'ships a release whose cone carries domutils >4.0.2.',
+  },
+  {
+    name: 'postcss-selector-parser',
     severity: 'moderate',
     reason:
-      'Inherits every css-what advisory (via: ["css-what"]); no own advisory, no patched release short of the '
-      + 'semver-major cone downgrade. Build-time only: @measured 2026-12-10 `grep -rl css-select dist | wc -l` '
-      + '= 0. Re-check with the css-what entry.',
+      'Own advisory (GHSA source 1254467: quadratic complexity in selector parsing allows CPU exhaustion), '
+      + 'range 4.0.0-rc.0 - 6.1.5, installed 6.1.5. Reached only through @tailwindcss/typography -> the '
+      + 'Tailwind v4 build-time CSS compiler (@plugin in src/styles/global.css): '
+      + '`grep -rl postcss-selector-parser dist | wc -l` = 0 @measured 2026-12-23, so none of this code ships. '
+      + 'npm\'s only remediation is the semver-major downgrade to @tailwindcss/typography 0.5.4. Re-check '
+      + 'when typography ships a release whose cone carries postcss-selector-parser >6.1.5.',
+  },
+  {
+    name: '@tailwindcss/typography',
+    severity: 'moderate',
+    reason:
+      'Inherits the postcss-selector-parser advisory (via: ["postcss-selector-parser"] @measured 2026-12-23); '
+      + 'no own advisory, no patched release short of the semver-major downgrade to 0.5.4. Build-time CSS '
+      + 'compiler only (@plugin in src/styles/global.css): `grep -rl @tailwindcss/typography dist | wc -l` = 0 '
+      + '@measured 2026-12-23. Re-check with the postcss-selector-parser entry.',
   },
   {
     name: 'svgo',
