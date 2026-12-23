@@ -13,7 +13,7 @@
 // gate-skeleton audit reads the runner, not hooks.
 //
 // Protocol (git pre-push): stdin carries one line per ref being pushed:
-//   <local-sha> SP <local-ref> SP <remote-sha> SP <remote-ref> LF
+//   <local-ref> SP <local-sha> SP <remote-ref> SP <remote-sha> LF
 // Only pushes whose REMOTE ref is refs/heads/staging or refs/heads/main are
 // gated; pushing a feature branch runs nothing (the operator merges by letter,
 // and a red feature branch is a normal work state). A ref deletion (local sha
@@ -43,7 +43,7 @@ const refs = stdin
   .map((line) => line.trim())
   .filter(Boolean)
   .map((line) => {
-    const [localSha, , , remoteRef] = line.split(/\s+/);
+    const [, localSha, remoteRef] = line.split(/\s+/);
     return { localSha, remoteRef };
   });
 
