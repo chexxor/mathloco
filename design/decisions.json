@@ -155,7 +155,7 @@
     "also": "add prefers-reduced-motion: reduce - grep finds no occurrence anywhere in src/ today."
   },
   "controlHeights": {
-    "value": "32 / 40 / 48 px, and nothing painted outside that set — but 40px is now a BOX height, not a button step (D139)",
+    "value": "32 / 40 / 48 px, and nothing painted outside that set \u2014 but 40px is now a BOX height, not a button step (D139)",
     "rule": "height = ceil4(measured line box) + 2 x an S3 pad. Pads only from 4,8,12,16,24,32,48,64. 32 = chip/inline/quiet (never a phone tap target), 40 = boxes only (a notice, a row pad), 48 = every pressable block on the join path.",
     "reachable_set": "chrome text 13.3px: 24,28,32,36,40,44,48,52,56,64 - 16px body controls: 28..60",
     "source": "round 6 Q1, operator took A (2026-10-31)",
@@ -453,17 +453,17 @@
   },
   "round9Rulings": {
     "value": "operator rulings 2026-11-02 on grill round 9: H-A approved, K-B accepted provisionally, PH-B chosen, S-B chosen; the gold<->path-discord 27-degree twin is ruled a defect; body line-spacing gets its own round",
-    "h_a": "No new hue. The measured reasons: the only open window (246-274) yields an accent at 4.56 on paper and 4.5 on ink — both clearing by under 0.1, i.e. inside the noise of a font change — and its nearest commerce brand sits at 0.11, worse than gold's ratified 0.135 floor (D88). A warm accent is legal only after the R-4 re-arrangement, which costs 12 measured pairs to re-solve and re-measure. So the free win is area and meaning, not a new token.",
-    "k_b": "One route line in gold (gold-on-ink on dark grounds). Coverage is flat across K-A..K-D (ink share 8.10-8.15% of box; 3930-3973 px at the 1.5 device-px floor of 4508-4536; 60.5-62.6% of its ink at the 3.0 bar), and the 4.82 gold pair is already painted by the shipped mark's accents — so the ruling buys a visible difference between the two lines (12.02 vs 4.82 separates in greyscale; 4.82 vs 4.59 does not) and costs no geometry. Re-measure with logo-pixels.mjs before the mark shrinks further.",
+    "h_a": "No new hue. The measured reasons: the only open window (246-274) yields an accent at 4.56 on paper and 4.5 on ink \u2014 both clearing by under 0.1, i.e. inside the noise of a font change \u2014 and its nearest commerce brand sits at 0.11, worse than gold's ratified 0.135 floor (D88). A warm accent is legal only after the R-4 re-arrangement, which costs 12 measured pairs to re-solve and re-measure. So the free win is area and meaning, not a new token.",
+    "k_b": "One route line in gold (gold-on-ink on dark grounds). Coverage is flat across K-A..K-D (ink share 8.10-8.15% of box; 3930-3973 px at the 1.5 device-px floor of 4508-4536; 60.5-62.6% of its ink at the 3.0 bar), and the 4.82 gold pair is already painted by the shipped mark's accents \u2014 so the ruling buys a visible difference between the two lines (12.02 vs 4.82 separates in greyscale; 4.82 vs 4.59 does not) and costs no geometry. Re-measure with logo-pixels.mjs before the mark shrinks further.",
     "ph_b": "Colour where it means something AND real photographs, with the places reserved now so the shot list has sizes and an empty state has a defined look. Sizes in .notes/asset-sources.md; drawn to scale in design/grill/round-10-photos.html.",
-    "not_a_ruling": "S-A/S-B/S-C was NOT answered — the operator's 'Q1' was a new question about whitespace, not the surface policy. Ask it again; S-B remains the recommendation (2 to 5 hue families, reader-visible share 0.0% to 0.4%, every pair clears).",
+    "not_a_ruling": "S-A/S-B/S-C was NOT answered \u2014 the operator's 'Q1' was a new question about whitespace, not the surface policy. Ask it again; S-B remains the recommendation (2 to 5 hue families, reader-visible share 0.0% to 0.4%, every pair clears).",
     "ruled_at": "2026-11-02",
     "s_b": "Surface policy S-B: colour where it means something. S-C (colour as area) is rejected as a paint strategy - measured, its area was 46.9% faint tint and 0.5% strong, so a wash the census cannot even see as colour. Area is carried by photographs (PH-B), not by tinting fields.",
     "discord_defect": "gold <-> path-discord at 27 degrees is a DEFECT, not an accepted exception: the shipped palette breaks its own >=40 degree reserved-hue rule. The fix re-homes path-discord into the only open window (246-274) and moves 12 measured pairs' predictions, so it is its own measured round, not a global.css edit. gold <-> gold-on-ink at 22 degrees stays accepted: one colour in two lights.",
     "line_spacing": "Body line-spacing is its own round (11). The ladder is body 17.6/24 (1.36) and lede 21.1/28 (1.33) against a published 1.5 floor; a 28px body line box (1.59) moves every geometry the system depends on - the ratified 80px one-line notice, the island boxes, the 158px hero button measured in round 8. Measure with lines:measure:dist and mark-pixels, do not guess."
   },
   "areaAndWhitespace": {
-    "value": "measured, not ratified — 'mostly whitespace' is an area problem with four different remedies, and the page is thin rather than wide",
+    "value": "measured, not ratified \u2014 'mostly whitespace' is an area problem with four different remedies, and the page is thin rather than wide",
     "instrument": "design/whitespace-survey.mjs (npm run check:space), records in .design/tmp-whitespace/. Two bars, named: painted = delta-OKLab >= 0.05 against each pixel's own ground (the same bar okcolor.mjs uses in token space); emptiness = rows in the block-flow walk with no painted pixel at all.",
     "measured": "1240: document 2495px tall (2607px after the lazy image decodes - a 112px reflow), painted 4.56%, empty runs >= 60px = 8 runs totalling 42.0% of height, biggest 217px. 390: 4078px tall (4190px settled), painted 8.16%, 35.7% empty in 14 runs, biggest 141px. Surfaces at 1240: header 1240x72 paints 1.0% and carries 18 chars; main 1208x564 paints 6.4%, 468 chars; section.bg-panel 1240x853 paints 6.9%, 866 chars, empty 45px at its top and 60px at its bottom; section.bg-paper 1240x646 paints 4.7%, 263 chars, empty 170px top / 278px bottom; footer 1240x248 paints 0.7%, 131 chars, empty 83px top / 53px bottom. Media: hero mark 372x232.5 (2.8% of the page, mean chroma 0.027), Meetup png 200x192 (1.24%, mean chroma 0.226), six card icons 24x24. Columns (grid/flex children): hero copy 672x516, hero media 372x564, join copy 526x316, join media 526x165, feature cards 366.7x204.7 with a 319x157 interior. Content width 1180 at 1240, 346 at 390. position:fixed elements excluded from the walk: none. Structure: declared padding 256px + inter-surface gaps 224px (header->main 128, main->section 96).",
     "the_finding": "Read per line, no surface is over-long and npm run lines reports no line-length failure, so the emptiness is not line length: it is thin content per surface, structural gaps, and the absence of media. At 390 the emptiness moves inside section.bg-panel (nine runs of 79-126px between cards) rather than at section ends. The panel section's 866 characters are six generic boilerplate cards, so 'more copy' would worsen the site while improving the number.",
@@ -472,17 +472,17 @@
     "tooling": "design/round10.mjs builds the slot specimen from the survey JSON and then measures the DRAWING back in Firefox, exiting 1 if any box is > 1px off the number printed in its own data-w/data-h (it caught a missing box-sizing on first run). okcolor.mjs gained oklabBytes()/distLab() plus a selftest assertion that the pixel-space distance equals the token-space distance at both the 0.5 and 0.25 bars, so the survey's pixel bar and the token drift bar cannot be two different measurements."
   },
   "thirdPartyMarks": {
-    "value": "ruled 2026-11-02 — a third party's mark is never our brand colour; platforms are named in our type, and any mark shown is the official file, unmodified, labelled",
-    "why_measured_first": "The round-9 census found exactly two hue families on the landing page: ours (150-180deg, 3.234%) and Meetup's red (0-30deg, 0.523%, mean chroma 0.226 — the highest in the system). The png paints 1.24% of the desktop page. So the site's strongest colour belongs to another company, and removing it costs 0.52 points of chromatic share (3.77% -> ~3.25%). The operator's two instructions (less drab, fewer foreign marks) pull opposite ways; area and true content have to pay.",
+    "value": "ruled 2026-11-02 \u2014 a third party's mark is never our brand colour; platforms are named in our type, and any mark shown is the official file, unmodified, labelled",
+    "why_measured_first": "The round-9 census found exactly two hue families on the landing page: ours (150-180deg, 3.234%) and Meetup's red (0-30deg, 0.523%, mean chroma 0.226 \u2014 the highest in the system). The png paints 1.24% of the desktop page. So the site's strongest colour belongs to another company, and removing it costs 0.52 points of chromatic share (3.77% -> ~3.25%). The operator's two instructions (less drab, fewer foreign marks) pull opposite ways; area and true content have to pay.",
     "retrieved": "Discord's brand page (curl + Firefox UA, 2026-11-02): the marks are 'the exclusive property of Discord Inc'; 'You must have permission from Discord before using any of the Discord Marks or Brand Assets except as permitted here'; use may not 'imply that you are Discord, or somehow sponsored by or acting on behalf of Discord'; the don'ts include editing, distorting or recolouring the logo. Meetup's are NOT retrievable from this rig: /brand is a JS shell, /terms/ and help.meetup.com return 403, only /license-attribution/index.html is a real document and it is about their use of third-party licences. Recorded as UNVERIFIED, not as absent.",
-    "doctrine": "Nominative use (9th Circuit, summarised from a tertiary source, not primary): the thing cannot readily be identified without the mark; only as much of the mark as that requires — the worked example is 'the words but not the font or symbol'; and nothing suggests sponsorship. A link to the club's own Meetup page is factor-1 use; a 200x192 png is more than identification requires.",
-    "applied": "1) name platforms in our own words + a link; the path-* hues stay ours (path-meetup oklch(47% 0.15 315) vs the png's rgb(237 28 64)). 2) if a mark appears it is the official file, unmodified, in clearspace, next to the name — a recoloured third-party mark is the risk their terms name. 3) one static footer line, specific wording, no TrademarkNotice component (a component invites conditional logic that will be wrong; the line costs ~16px of a 131px footer). 4) keep the account links — demoting a mark is not demoting the funnel.",
+    "doctrine": "Nominative use (9th Circuit, summarised from a tertiary source, not primary): the thing cannot readily be identified without the mark; only as much of the mark as that requires \u2014 the worked example is 'the words but not the font or symbol'; and nothing suggests sponsorship. A link to the club's own Meetup page is factor-1 use; a 200x192 png is more than identification requires.",
+    "applied": "1) name platforms in our own words + a link; the path-* hues stay ours (path-meetup oklch(47% 0.15 315) vs the png's rgb(237 28 64)). 2) if a mark appears it is the official file, unmodified, in clearspace, next to the name \u2014 a recoloured third-party mark is the risk their terms name. 3) one static footer line, specific wording, no TrademarkNotice component (a component invites conditional logic that will be wrong; the line costs ~16px of a 131px footer). 4) keep the account links \u2014 demoting a mark is not demoting the funnel.",
     "also_found": "The png's markup says width=200 height=80 while the file is 834x799, and preflight sets img { height: auto }, so the rendered box is 200x192; lazy-loaded, it reflowed the document 2495 -> 2607px (112px) when it decoded. Every photo slot therefore carries a declared aspect ratio.",
-    "queue": "Drop or shrink the png in src/components/JoinCommunity.astro and add the footer attribution line. Not a colour edit — its cost is stated above.",
+    "queue": "Drop or shrink the png in src/components/JoinCommunity.astro and add the footer attribution line. Not a colour edit \u2014 its cost is stated above.",
     "applied_2026_11_02": {
       "removed": "public/Meetup_Logo.png deleted; no built page references it (grep count 0)",
       "replaced_with": "one sentence naming both destinations + the two existing call-to-action buttons (\"Join on Meetup\", \"Join the chat\")",
-      "attribution": "footer line: \"Meetup and Discord are trademarks of their owners. This site is the club's own — not sponsored or endorsed by either.\"",
+      "attribution": "footer line: \"Meetup and Discord are trademarks of their owners. This site is the club's own \u2014 not sponsored or endorsed by either.\"",
       "measured_effect": "the most saturated thing on the page (Meetup red rgb(237,28,64), C 0.226, 0.48% of desktop pixels / 1.04% of mobile) is gone; colour a reader would name falls to 0.02% at 1240 and 0.05% at 320"
     }
   },
@@ -510,11 +510,11 @@
     ],
     "sizes_measured_2026_11_02": {
       "PS-1 hero column": "376x564 at 1240 (mark paints 376x235 -> 329px of the column empty); reserved place 376x250 above the mark, costs no page height",
-      "PS-3 join column": "532x128 at 1240, 310x245 at 390 — height comes from the call-to-action, so a photo here is ~152px of GROWTH, not a reclamation",
+      "PS-3 join column": "532x128 at 1240, 310x245 at 390 \u2014 height comes from the call-to-action, so a photo here is ~152px of GROWTH, not a reclamation",
       "PS-2 venue strip (proposed)": "widest containers the page reports: 1192 at 1240, 358 at 390 -> 1192x320 / 358x230",
       "PS-4 event card (proposed)": "card 371x205; p-6 leaves a 323x157 interior -> thumb 323x110",
       "note": "px figures move ~4px with scrollbar presence; the ratio is the contract, the px is the shot list",
-      "how the specimen gets them": "design/grill/round10-build.mjs looks slots up by the page's own data-slot label via the check:space report and throws if a matcher finds nothing — it does not remember numbers"
+      "how the specimen gets them": "design/grill/round10-build.mjs looks slots up by the page's own data-slot label via the check:space report and throws if a matcher finds nothing \u2014 it does not remember numbers"
     }
   },
   "scheduleSource": [
@@ -531,7 +531,7 @@
   ],
   "colourInstrument": {
     "decision": "the survey crops the WHOLE settled page, not a fixed viewport; a cached variant measurement carries a fingerprint of the page it measured",
-    "why": "three silent defects found 2026-11-02, recorded in design/records/0015: (1) a fixed 1600px/2100px crop cropped out the ink footer, which is the page's biggest colour area, so before/after colour numbers were computed on different pages; (2) the probe measured before lazy images decoded, so the page grew after the crop was chosen (2495 -> 2607); (3) rhythm variants were cached in .design keyed by variant name with no fingerprint, so a stale cached run was compared against a fresh baseline — a \"+30px tall\" that was not real. None of them announced themselves.",
+    "why": "three silent defects found 2026-11-02, recorded in design/records/0015: (1) a fixed 1600px/2100px crop cropped out the ink footer, which is the page's biggest colour area, so before/after colour numbers were computed on different pages; (2) the probe measured before lazy images decoded, so the page grew after the crop was chosen (2495 -> 2607); (3) rhythm variants were cached in .design keyed by variant name with no fingerprint, so a stale cached run was compared against a fresh baseline \u2014 a \"+30px tall\" that was not real. None of them announced themselves.",
     "numbers": "whole-page settled, after mark removal: 1240x2492 chromatic 12.6% but reader-named colour (C>=0.08) 0.02%; 320x4652 10.1% / 0.05%; before removal 0.48% / 1.04% of the page was Meetup red at mean chroma 0.226",
     "caveat_shipped": "the chromatic headline counts dark ink: --color-ink is C 0.045 and the bar is 0.04, so 12.6% is mostly the footer. The census prints the C>=0.08 bar and the faint 0.01-0.04 band beside it, and says so.",
     "superseded": "the 22.5%/7.46% and 13.7%/0.29% pair in this file's colourPresence entry compared a footer-less crop against a footer-inclusive crop; it was one defect of instrument, not a finding about the site. Re-measured with one instrument: 0.05% -> 0.02% at 1240, 1.06% -> 0.05% at 320.",
@@ -561,5 +561,13 @@
     "rule": "D116 (specimen and built page report the same thing) + record 0009 (the source publishes a name; a measurement matches the name). The probe still truncates for PRINT, never for a rule.",
     "enforcement": "design/render-gate.mjs role table {primary:48, secondary:48}; design/render-gate-selftest.mjs plants a 32px primary and a stripped role so the gate must go red (D118)",
     "open": "a chip (24px) and a quiet (32px) control declare no role and stay outside it - if one ever appears at phone widths as a tap target, that is its own ruling"
+  },
+  "round30": {
+    "date": "2026-12-23",
+    "Q1": "1B - PS-1 Byrne leaf 3:2 landscape crop (was 376/549 whole leaf); no file re-cut; whole-leaf caption dropped",
+    "Q2": "No series colour role - stamp redesign: three-letter month above numeral, three-letter weekday below, micro caps; format word moves from stamp lane to open facts lane (lane 2) so rail width is constant",
+    "decision": "D712",
+    "evidence": "design/grill/round-30/report.json (Worker-render PS-1 measurements); render gate PASS 11 routes x 5 widths; check:row-geometry selftest 28/28; check:contrast exit 0",
+    "supersedes": "goal objective's colour-role criterion for this round - operator pick 2026-12-23 (later explicit instruction); goal objective itself is immutable, /goal-tweak required to reconcile"
   }
 }

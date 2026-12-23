@@ -1,0 +1,19 @@
+{
+  "round": 30,
+  "date": "2026-12-23",
+  "operatorPicks": {
+    "Q1": "1B - Byrne leaf (PS-1) as 3:2 landscape crop instead of 376/549 portrait whole leaf; whole-leaf caption dropped; file not re-cut (PhotoSlot ratio is CSS aspect-ratio, object-cover)",
+    "Q2": "No series colour role. Stamp redesign instead: three-letter month above the display-4 numeral, three-letter weekday below it, micro caps; format word (Social / Study session) moved out of the stamp lane to open lane 2 (facts), so the rail column holds constant width and numeral/facts align vertically"
+  },
+  "workerRenderMeasurement": {
+    "method": "wrangler dev (dist/server/wrangler.json, port 8787) + Playwright Chromium, GET / networkidle; PS-1 img getBoundingClientRect; Linux native, Node 24.22.1",
+    "measured": [
+      { "width": 320, "imgW": 272, "imgH": 181.33, "imgRatio": 1.5, "oldRatioHeightAtSameWidth": 397.1, "reductionPx": 215.8 },
+      { "width": 390, "imgW": 342, "imgH": 228, "imgRatio": 1.5, "oldRatioHeightAtSameWidth": 499.4, "reductionPx": 271.4 },
+      { "width": 1240, "imgW": 512, "imgH": 341.33, "imgRatio": 1.5, "oldRatioHeightAtSameWidth": 747.6, "reductionPx": 406.3 }
+    ],
+    "note": "Width is unchanged by the ratio change (grid column); old height is the same measured width at the superseded 376/549 ratio. The file:// whitespace probe paints 0px (known artifact); this is the Worker-render number the goal's verification contract requires."
+  },
+  "stampVerification": "Frozen dated render (--today 2026-12-18) shows Dec / 19 / Sat in the leaf with Social opening lane 2; check:row-geometry selftest 28 cases 0 wrong (rule re-derived: row-label-after-hour); check:row-labels selftest 9 cases 0 wrong; check:contrast exit 0 (no token added)",
+  "decision": "D712 (.notes/DECISIONS.md, host-local; tracked one-line entry in DECISIONS.index.md)"
+}
