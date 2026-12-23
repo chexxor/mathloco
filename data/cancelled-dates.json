@@ -1,0 +1,10 @@
+{
+  "_rule": "Authored cancellation record for dates the club called off that this repo never published as CONFIRMED (so no UID/url exists and no VEVENT may be invented for them - ADR-0010, D72). This file is the one home for such cancellations; src/pages/past.astro renders it as the 'Called off' section. Only print a date whose cancellation the operator has confirmed in words; absence from a feed is not a cancellation. Fields: date (YYYY-MM-DD, the date that was called off), series (the organizer's own series wording, as publishedName() expects), confirmedBy (who confirmed the cancellation and when). Do NOT add time or venue here: an instance that was never harvested has no harvested hour or place to print.",
+  "cancelled": [
+    {
+      "date": "2026-12-23",
+      "series": "Common Denominator - Study Session",
+      "confirmedBy": "operator, 2026-12-22"
+    }
+  ]
+}

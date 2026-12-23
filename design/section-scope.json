@@ -893,6 +893,25 @@
     },
     {
       "page": "/past",
+      "tag": "section",
+      "attrs": [
+        [
+          "data-surface",
+          "called-off"
+        ]
+      ],
+      "region": "called off",
+      "subject": "dates called off before they happened",
+      "rows": [
+        {
+          "needle": "called off",
+          "about": "dates called off before they happened",
+          "source": "pages/past.astro, rendered from data/cancelled-dates.json (D711) — dates the operator confirmed cancelled that this repo never published as CONFIRMED, so they carry no UID and no VEVENT; the distinct called-off-row handle keeps past-row rules truthful"
+        }
+      ]
+    },
+    {
+      "page": "/past",
       "tag": "div",
       "attrs": [
         [

@@ -713,5 +713,6 @@ and a renumber silently re-points every one of them at a different decision.
 - **D708** (2026-12-22) — 2026-12-22: **A club photograph on `/dates` (PS-7, `dates.jpg`); nav stays at three labels**
 - **D709** (2026-12-23) — 2026-12-23: **`audit:gate` allowlist re-measured; pre-push hook gates `staging`/`main`**
 - **D710** (2026-12-23) — 2026-12-23: **One `<title>` template, third stats cell, /dates echo cut — critic round 29**
+- **D711** (2026-12-23) — 2026-12-23: **Dec 23 called off — a distinct "Called off" record on /past**
 
-Defined: 705 (D1-D710). Unused ids: D315, D400, D401, D402, D466.
+Defined: 706 (D1-D711). Unused ids: D315, D400, D401, D402, D466.

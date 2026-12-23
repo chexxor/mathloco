@@ -15,9 +15,9 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/components/HeroSection.astro:717",
+    "src/components/HeroSection.astro:723",
     "src/components/Schedule.astro:527",
-    "src/pages/past.astro:163"
+    "src/pages/past.astro:185"
    ]
   },
   {
@@ -148,7 +148,7 @@
    ],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:148"
+    "src/layouts/Layout.astro:154"
    ]
   },
   {
@@ -209,7 +209,7 @@
    "props": [],
    "restSpread": false,
    "callSites": [
-    "src/layouts/Layout.astro:145"
+    "src/layouts/Layout.astro:151"
    ]
   },
   {
@@ -229,7 +229,7 @@
    "restSpread": false,
    "callSites": [
     "src/components/EventArt.astro:51",
-    "src/components/HeroSection.astro:830",
+    "src/components/HeroSection.astro:836",
     "src/components/Schedule.astro:620",
     "src/components/Schedule.astro:900"
    ]
