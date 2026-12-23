@@ -276,6 +276,13 @@
           "goal": "they can tell what this page holds and where the club's finished sessions are written down, and when nothing has finished yet they can name the platforms the club posts dates on, the venue it uses and the person to ask",
           "style": "state-voice",
           "settledBy": "reader ruled by the operator's letter of 2026-11-19 ('All pages are written for visitors who have never attended an event'); goal and style still a delegate draft, 2026-11-19"
+        },
+        {
+          "section": "Called off",
+          "audience": "first-visitor",
+          "goal": "a visitor who saw a date announced and then saw it vanish can find it named as called off, rather than the date simply not being there",
+          "style": "state-voice",
+          "settledBy": "operator confirmed the Dec 23, 2026 cancellation 2026-12-22 (D711); delegate draft for goal and style, same as the Past meetings row"
         }
       ]
     },
