@@ -1,0 +1,10 @@
+{
+  "round": 33,
+  "date": "2026-12-23",
+  "status": "preview only - superseded by round 34 pick; no src/ changes from this round",
+  "questions": {
+    "Q1": "Distinction without a colour code: A status quo | B voice (Social serif italic title-case vs Study sans micro-caps) | C plate shape (Social open ink ring vs Study tint plate) | D pictogram (two heads / open book)",
+    "Q2": "Type & motion shown in action: A instant | B tint fill duration-150 (recommended) | C B + 250ms ease-out arrow nudge. Interactive specimen: hover/focus each card link or press 'Animate all three'."
+  },
+  "outcome": "Operator picked Q2 = B. Q1: operator likes D unless B variations convince - round 34 shows B1-B5 controlled variations plus D as comparator. Final Q1 pick: 1D (D713)."
+}

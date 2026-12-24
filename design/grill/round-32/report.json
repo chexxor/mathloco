@@ -1,0 +1,11 @@
+{
+  "round": 32,
+  "date": "2026-12-23",
+  "status": "preview only - superseded by round 34 pick; no src/ changes from this round",
+  "direction": "Operator direction (2026-12-23): if events are coloured, highlight the social - inviting, casual, fun. Study session stays ink in every candidate.",
+  "questions": {
+    "Q1": "Social highlight hue/treatment: A status quo ink-only | B1 one new role --color-series-social deep gold oklch(55% 0.13 62) 4.67 on paper (recommended) | B2 B1 + warm stamp fill | C warm coral oklch(55% 0.13 35) 4.77 | D existing rust accent (rejected in specimen) | E pole green (rejected in specimen)",
+    "Q2": "Carried from round 31 - type & motion: A instant hover | B tint fill duration-150 (recommended) | C B + 250ms arrow nudge"
+  },
+  "outcome": "Operator rejected the colour framing itself (2026-12-23): a differently coloured date says 'why?' and no explanation is being added. Round 33 reworks Q1 around self-evident distinction (voice / plate / pictogram); round 34 breaks voice into B1-B5. Final Q1 pick: 1D pictogram (D713)."
+}

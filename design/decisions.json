@@ -569,5 +569,13 @@
     "decision": "D712",
     "evidence": "design/grill/round-30/report.json (Worker-render PS-1 measurements); render gate PASS 11 routes x 5 widths; check:row-geometry selftest 28/28; check:contrast exit 0",
     "supersedes": "goal objective's colour-role criterion for this round - operator pick 2026-12-23 (later explicit instruction); goal objective itself is immutable, /goal-tweak required to reconcile"
+  },
+  "round31_34": {
+    "date": "2026-12-23",
+    "Q1": "1D - pictogram series distinction: two heads for Social, open book for Study session (EventCardTitle label branch, aria-hidden); colour candidates from rounds 31-32 (teal/gold/coral) superseded after operator ruled colour needs an explanation that is not being added; no token added",
+    "Q2": "2B - row exit links gain transition duration-150 + hover:bg-tint (hover:bg-accent-strong on the dark band's first exit)",
+    "decision": "D713",
+    "evidence": "design/grill/round-32/report.json, round-33/report.json, round-34/report.json (picks + glyph proof via gitignored overlay, then clean rebuild); check:row-labels selftest 9/9 and check:row-geometry selftest 28/28 after glyph-tolerant planting fixes; npm run verify 188 ok / 2 waived warns / 0 failed at adda71a",
+    "supersedes": "goal objective's 'one new series colour role' criterion - operator pick 1D recorded 2026-12-23 after B-variation previews; goal objective itself is immutable, /goal-tweak required to reconcile"
   }
 }

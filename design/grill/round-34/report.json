@@ -1,0 +1,16 @@
+{
+  "round": 34,
+  "date": "2026-12-23",
+  "status": "preview only - landed as D713 at adda71a on staging, unpushed",
+  "questions": {
+    "Q1": "B variations, each changing one ingredient from round-33 B: B1 round-33 B unchanged (serif italic title-case 18px vs sans kicker) | B2 slant removed (serif upright) | B3 minimal pair (both serif title-case, slant only) | B4 size held constant (both kicker-size caps; Social serif italic caps) | B5 weight instead of slant (Social italic regular, Study upright bold) | D pictogram comparator, unchanged",
+    "Q2": "Already picked: B (tint fill, duration-150)"
+  },
+  "pick": {
+    "Q1": "1D",
+    "Q2": "2B",
+    "operator_words": "Slide 2: I still like the icons, unchanged from the earlier decision."
+  },
+  "implementation": "EventCardTitle.astro label branch: two-heads glyph for 'Social', open-book glyph for 'Study session' (aria-hidden, keyed off publishedName() words). EventRow.astro: exit links gain transition duration-150 + hover:bg-tint (hover:bg-accent-strong on dark band first exit). check:row-labels and check:row-geometry selftest plantings made glyph-tolerant.",
+  "evidence": "Glyph proof: gitignored src/content.local/events-proof.json overlay (one Social, one Study session, future dates) built + rendered both labels with both glyphs, then removed and rebuilt clean. npm run verify exit 0 at adda71a: 188 ok, 2 waived warns (footer-mass), 0 failed."
+}
