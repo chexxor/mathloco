@@ -51,7 +51,13 @@ type Props = {
 };
 
 const { heading, label = false } = Astro.props;
+// Round 34 (operator pick 1D, 2026-12-23): the row's format word carries a literal pictogram —
+// two heads for a Social, an open book for a Study session. The picture names itself, so no colour
+// code and no legend are needed (the round-31/32 colour candidates were superseded). The glyphs live
+// here, in the label's one home (D515), keyed off the same heading words `publishedName()` owns; an
+// unknown heading paints no glyph rather than a guessed one. aria-hidden: the word beside it already
+// says it, and check:row-labels strips the tags before comparing the painted words to the handle.
 ---
 {label
-  ? <p class="kicker" data-row-label={heading}>{heading}</p>
+  ? <p class="kicker" data-row-label={heading}>{heading === 'Social' && <svg class="w-4 h-4 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5" /><circle cx="16" cy="10" r="4.4" /></svg>}{heading === 'Study session' && <svg class="w-4 h-4 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6c-2-1.6-4.6-2.2-8-2.2v14c3.4 0 6 0.6 8 2.2 2-1.6 4.6-2.2 8-2.2v-14c-3.4 0-6 0.6-8 2.2z" /><path d="M12 6v14" /></svg>}{heading}</p>
   : <h2 class="kicker lg:col-span-2" data-row-label={heading}>{heading}</h2>}

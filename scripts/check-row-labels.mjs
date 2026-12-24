@@ -229,6 +229,15 @@ const firstRowLabel = (h) => {
   if (!m) throw new Error('planting needs a row with a data-row-label; the window prints none - re-derive this planting from the built page (D265)');
   return m[1];
 };
+// Round 34 (1D): the row label's element now carries a pictogram <svg> before the word, so plantings
+// may not anchor on `data-row-label="X">X<` (D265). These helpers rewrite the FIRST labelled element's
+// handle and/or trailing visible word, preserving any glyph markup in between.
+const LABEL_ELEM = /(<(?:p|h\d)\b[^>]*data-row-label=")([^"]*)("[\s\S]*?>)((?:<[^>]+>)*)([^<]*)(<\/(?:p|h\d)>)/;
+const rewriteFirstLabel = (h, { handle, visible } = {}) => {
+  const m = LABEL_ELEM.exec(h);
+  if (!m) throw new Error('planting found no labelled element to rewrite (D265)');
+  return h.slice(0, m.index) + m[1] + (handle ?? m[2]) + m[3] + m[4] + (visible ?? m[5]) + m[6] + h.slice(m.index + m[0].length);
+};
 
 const CASES = [
   // The shipped artifact is the clean control: a green production run must be green here too (D265).
@@ -239,13 +248,10 @@ const CASES = [
   // 1. the row's own label deleted: MS53's emptied heading, back. The regex reads the element the row
   //    paints — `<p>` since round 10 (S223/D627), `<h\d` before it — and the first data-row-label on
   //    /dates is the row's, because the hero is not on this page.
-  ['row-label-missing', (h) => h.replace(/<(p|h\d)\b[^>]*data-row-label="[^"]*"[^>]*>[^<]*<\/\1>/, '')],
+  ['row-label-missing', (h) => h.replace(/<(p|h\d)\b[^>]*data-row-label="[^"]*"[^>]*>[\s\S]*?<\/\1>/, '')],
   // 2. a label the site does not own. The replacement is the handle-and-words pair as a string, so it is
   //    tag-agnostic (D265: a planting keyed to a literal the build stops printing passes forever).
-  ['row-label-unmapped', (h) => {
-    const label = firstRowLabel(h);
-    return h.replace(`data-row-label="${label}">${label}<`, 'data-row-label="Book club">Book club<');
-  }],
+  ['row-label-unmapped', (h) => rewriteFirstLabel(h, { handle: 'Book club', visible: 'Book club' })],
   // 3. the label taken from the wrong row: two rows of the same page swapped, every count still honest.
   ['row-label-disagrees', (h) => {
     let page = h;
@@ -265,14 +271,13 @@ const CASES = [
       const other = publishedSeriesNames().find((n) => n !== label);
       if (!other) throw new Error('planting row-label-disagrees needs two vocabulary words to disagree with; this build owns one');
       const next = new Date(Date.parse(`${dm[1]}T12:00:00Z`) + 7 * 86400000).toISOString().slice(0, 10);
-      const clone = first.split(dm[1]).join(next)
-        .replace(`data-row-label="${label}">${label}<`, `data-row-label="${other}">${other}<`);
+      const clone = rewriteFirstLabel(first.split(dm[1]).join(next), { handle: other, visible: other });
       page = page.replace(first, first + clone);
       labels = [...page.matchAll(/data-row-label="([^"]*)"/g)].map((m) => m[1]);
     }
     const a = labels[0], b = labels[1];
     if (a === b) throw new Error('planting row-label-disagrees found two identical labels - the window holds one format word, so swapping it proves nothing (D265)');
-    return page.replace(`data-row-label="${a}">${a}<`, `data-row-label="${b}">${a}<`);
+    return rewriteFirstLabel(page, { handle: b });
   }],
   // 4. the handle and the painted words disagree. The words become a DIFFERENT vocabulary word read off
   //    the resolver's list, not a literal: a planting keyed to "Study session"/"Social" passes forever the
@@ -281,7 +286,7 @@ const CASES = [
     const label = firstRowLabel(h);
     const other = publishedSeriesNames().find((n) => n !== label);
     if (!other) throw new Error('planting row-label-not-painted needs two vocabulary words to disagree with; this build owns one');
-    return h.replace(`data-row-label="${label}">${label}<`, `data-row-label="${label}">${other}<`);
+    return rewriteFirstLabel(h, { visible: other });
   }],
   // 5. the grouping MS76 removed comes back: one series heading planted above the first row.
   //    Re-keyed to the HANDLE (S225/D636): the planting used to match the ul's class literal, and a class

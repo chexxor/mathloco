@@ -384,7 +384,9 @@ if (selftest) {
    *  sentence, the pre-round-10 order (or lower). This is the regression Round 30's rule is about, planted
    *  in the bytes the build actually ships. */
   const moveRowLabelBelow = (r) => {
-    const m = /<(p|h\d)\b[^>]*data-row-label="[^"]*"[^>]*>[^<]*<\/\1>/.exec(r);
+    // Round 34 (1D): the label element now carries a pictogram <svg> before the word, so the element
+    // body is not [^<]* — match through to the close tag (D265).
+    const m = /<(p|h\d)\b[^>]*data-row-label="[^"]*"[^>]*>[\s\S]*?<\/\1>/.exec(r);
     if (!m) throw new Error('a shipped row carries no label element to move (D265)');
     const cut = r.replace(m[0], '');
     if (!cut.includes('</article>')) throw new Error('the shipped row has no <article> to plant below its date column - the row grammar changed (D265)');

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 33 — no colour code: voice, plate, pictogram · Q2 motion in action</title>
+<style>
+:root {
+  --paper: oklch(97.35% 0.0139 88.7); --ink: oklch(18.92% 0.0149 81.4);
+  --ink-2: oklch(45.17% 0.0252 85.9); --ink-3: oklch(50.5% 0.03 86);
+  --rule: oklch(60% 0.04 86.6); --accent: oklch(50.57% 0.1321 35.7);
+  --tint: oklch(91.92% 0.0285 74.3);
+}
+@font-face { font-family: 'Public Sans Variable'; font-style: normal; font-display: block; font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Public Sans Variable'; font-style: italic; font-display: block; font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-italic.woff2') format('woff2-variations'); }
+@font-face { font-family: 'PT Serif'; font-style: normal; font-display: block; font-weight: 400;
+  src: url('../../node_modules/@fontsource/pt-serif/files/pt-serif-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'PT Serif'; font-style: italic; font-display: block; font-weight: 400;
+  src: url('../../node_modules/@fontsource/pt-serif/files/pt-serif-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'PT Serif'; font-style: normal; font-display: block; font-weight: 700;
+  src: url('../../node_modules/@fontsource/pt-serif/files/pt-serif-latin-700-normal.woff2') format('woff2'); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'PT Serif', Georgia, serif; }
+h1, h2, p { margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 96px; }
+h1.q { font-family: 'Public Sans Variable', sans-serif; font-weight: 800; font-size: 36.4px; line-height: 40px; }
+h2.q { font-family: 'Public Sans Variable', sans-serif; font-weight: 800; font-size: 30.4px; line-height: 34px; margin: 56px 0 8px; }
+.note { font-family: 'Public Sans Variable', sans-serif; font-size: 13.3px; line-height: 20px; color: var(--ink-2); max-width: 72ch; }
+.cand { padding: 24px 0 32px; border-bottom: 1px solid var(--rule); }
+.cand-head { font-family: 'Public Sans Variable', sans-serif; font-size: 13.3px; line-height: 20px; color: var(--ink-2); margin-bottom: 16px; }
+.cand-head b { color: var(--ink); }
+.frame { width: 640px; max-width: 100%; margin: 0 auto; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); padding: 24px; }
+.micro { font-family: 'Public Sans Variable', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+/* Shipped round-30 stamp: month above, numeral, weekday below. */
+.date-row { display: flex; gap: 24px; padding: 16px; box-shadow: inset 0 0 0 1px var(--rule); border-radius: 8px; margin-bottom: 12px; }
+.stamp { flex: none; width: 112px; text-align: center; background: var(--tint); border-radius: 8px; padding: 12px; }
+.stamp .m { font-weight: 600; color: var(--ink-2); }
+.stamp .num { font-family: 'Public Sans Variable', sans-serif; font-weight: 800; font-size: 62.9px; line-height: 64px; font-variant-numeric: tabular-nums lining-nums; }
+.stamp .w { color: var(--ink-3); }
+.facts { font-size: 17.6px; line-height: 24px; color: var(--ink-2); }
+.facts .fmt { font-family: 'Public Sans Variable', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+.facts .fmt .glyph { display: inline-block; vertical-align: -2px; margin-right: 6px; color: var(--ink-2); }
+
+/* B — VOICE: Social format word in serif italic title-case (invitation voice);
+   Study stays the sans micro-caps kicker (timetable voice). No token, same ink. */
+.voice .social .fmt { font-family: 'PT Serif', Georgia, serif; font-style: italic; font-weight: 400;
+  font-size: 18px; line-height: 24px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+/* C — PLATE: Social stamp is an open ring, no tint fill; Study keeps the tint plate. */
+.plate .social .stamp { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); border-radius: 50%; padding: 12px 4px; }
+.plate .social .stamp .num { line-height: 1.05; }
+
+/* D — PICTOGRAM: a literal mark before the format word. Social = two heads;
+   Study = open book. Ink only, same kicker otherwise. */
+.pict .fmt .glyph { color: var(--ink-2); }
+
+/* ---- Q2: motion in action. Hover or focus the card's link. ---- */
+.motion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+.mcard { box-shadow: inset 0 0 0 1px var(--rule); border-radius: 8px; padding: 20px; background: var(--paper); }
+.mcard h3 { font-family: 'Public Sans Variable', sans-serif; font-weight: 800; font-size: 20px; line-height: 24px; margin-bottom: 6px; }
+.mcard .sub { font-family: 'Public Sans Variable', sans-serif; font-size: 12px; line-height: 18px; color: var(--ink-3); margin-bottom: 16px; }
+.mcard .demo { font-family: 'Public Sans Variable', sans-serif; font-weight: 700; font-size: 15px; color: var(--ink);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; margin: -8px -12px;
+  border-radius: 6px; }
+.mcard .demo .arr { transition: transform 250ms ease-out; }
+.mode-a .demo:hover, .mode-a .demo:focus-visible, .mode-a .demo.demoing { background: var(--tint); color: var(--ink); }
+.mode-b .demo { transition: background-color 150ms ease, color 150ms ease; }
+.mode-b .demo:hover, .mode-b .demo:focus-visible, .mode-b .demo.demoing { background: var(--tint); color: var(--ink); }
+.mode-c .demo { transition: background-color 150ms ease, color 150ms ease; }
+.mode-c .demo:hover, .mode-c .demo:focus-visible, .mode-c .demo.demoing { background: var(--tint); color: var(--ink); }
+.mode-c .demo:hover .arr, .mode-c .demo:focus-visible .arr, .mode-c .demo.demoing .arr { transform: translateX(4px); }
+.runall { font-family: 'Public Sans Variable', sans-serif; font-weight: 700; font-size: 14px; padding: 8px 16px;
+  border-radius: 6px; box-shadow: inset 0 0 0 1px var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0s !important; animation-duration: 0s !important; } }
+</style></head><body>
+<div class="wrap">
+<h1 class="q">Round 33 — distinction without a colour code</h1>
+<p class="note">Operator's objection to round 31/32 (2026-12-23): a date coloured differently says <em>why?</em> and we are not adding an explanation. So Q1 below is reworked: every candidate makes the difference <strong>self-evident</strong> — by voice, by plate shape, or by a literal picture — instead of by a hue that needs a legend. Rows use the shipped round-30 stamp (month above / weekday below, format word in lane 2). Preview only: nothing ships, no token, until a pick is recorded as a decision.</p>
+
+<h2 class="q">Q1 — how does a reader tell a social from a study session?</h2>
+
+<div class="cand"><p class="cand-head"><b>A — status quo (shipped round 30):</b> both format words in the same sans micro-caps kicker, both stamps tinted. The word alone distinguishes them; nothing visual does.</p>
+<div class="frame">
+<div class="date-row"><div class="stamp"><div class="micro m">Dec</div><div class="num">5</div><div class="micro w">Sat</div></div><div class="facts"><div class="fmt">Social</div>Matheapolis — Bimonthly Social<br>Sat, Dec 5 · noon – 1:00 pm Central<br>Angel Food Bakery</div></div>
+<div class="date-row"><div class="stamp"><div class="micro m">Dec</div><div class="num">9</div><div class="micro w">Wed</div></div><div class="facts"><div class="fmt">Study session</div>Common Denominator — Study Session<br>Wed, Dec 9 · 6:00 – 8:00 pm Central<br>Kowalski's Market</div></div>
+</div></div>
+
+<div class="cand"><p class="cand-head"><b>B — recommended: voice.</b> The <em>Social</em> format word is set in PT Serif italic, title-case — the club's invitation voice, the same face as the body prose. <em>Study session</em> keeps the sans micro-caps kicker — the timetable voice. A reader feels "come eat" vs "be there to work" before reading either word. No new token, no new glyph home, same ink (contrast unchanged).</p>
+<div class="frame voice">
+<div class="date-row social"><div class="stamp"><div class="micro m">Dec</div><div class="num">5</div><div class="micro w">Sat</div></div><div class="facts"><div class="fmt">Social</div>Matheapolis — Bimonthly Social<br>Sat, Dec 5 · noon – 1:00 pm Central<br>Angel Food Bakery</div></div>
+<div class="date-row"><div class="stamp"><div class="micro m">Dec</div><div class="num">9</div><div class="micro w">Wed</div></div><div class="facts"><div class="fmt">Study session</div>Common Denominator — Study Session<br>Wed, Dec 9 · 6:00 – 8:00 pm Central<br>Kowalski's Market</div></div>
+</div></div>
+
+<div class="cand"><p class="cand-head"><b>C — plate shape.</b> The <em>Social</em> stamp is an open ink ring on paper — round, open, a gathering. The <em>Study</em> stamp keeps the tinted rectangular plate — a bounded block of work. Honest caveat: shape is still a convention, not a literal picture, and the ring needs re-checking on the dark band row (first row on /dates), where ink-on-ink would fail — the band variant would need the ring in the band's accent-on-ink.</p>
+<div class="frame plate">
+<div class="date-row social"><div class="stamp"><div class="micro m">Dec</div><div class="num">5</div><div class="micro w">Sat</div></div><div class="facts"><div class="fmt">Social</div>Matheapolis — Bimonthly Social<br>Sat, Dec 5 · noon – 1:00 pm Central<br>Angel Food Bakery</div></div>
+<div class="date-row"><div class="stamp"><div class="micro m">Dec</div><div class="num">9</div><div class="micro w">Wed</div></div><div class="facts"><div class="fmt">Study session</div>Common Denominator — Study Session<br>Wed, Dec 9 · 6:00 – 8:00 pm Central<br>Kowalski's Market</div></div>
+</div></div>
+
+<div class="cand"><p class="cand-head"><b>D — pictogram.</b> A literal picture before the format word: two overlapping heads for a <em>Social</em>, an open book for a <em>Study session</em>. Pictures carry their meaning with them — no legend, no convention to learn. Cost: two new glyphs need one home (the PlatformMarks sprite pattern) and a gate that checks they paint where the format word is. Ink only.</p>
+<div class="frame pict">
+<div class="date-row social"><div class="stamp"><div class="micro m">Dec</div><div class="num">5</div><div class="micro w">Sat</div></div><div class="facts"><div class="fmt"><svg class="glyph" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="16" cy="10" r="4.4"/></svg>Social</div>Matheapolis — Bimonthly Social<br>Sat, Dec 5 · noon – 1:00 pm Central<br>Angel Food Bakery</div></div>
+<div class="date-row"><div class="stamp"><div class="micro m">Dec</div><div class="num">9</div><div class="micro w">Wed</div></div><div class="facts"><div class="fmt"><svg class="glyph" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6c-2-1.6-4.6-2.2-8-2.2v14c3.4 0 6 0.6 8 2.2 2-1.6 4.6-2.2 8-2.2v-14c-3.4 0-6 0.6-8 2.2z"/><path d="M12 6v14"/></svg>Study session</div>Common Denominator — Study Session<br>Wed, Dec 9 · 6:00 – 8:00 pm Central<br>Kowalski's Market</div></div>
+</div></div>
+
+<h2 class="q">Q2 — type &amp; motion, in action</h2>
+<p class="note">Hover (or focus) each card's link — or press the button to play all three, for touch screens. All three use the existing tint fill; only the timing differs. Everything freezes under <code>prefers-reduced-motion</code>.</p>
+<button class="runall" type="button" onclick="document.querySelectorAll('.demo').forEach(d=>{d.classList.add('demoing'); setTimeout(()=>d.classList.remove('demoing'),900);})">▶ Animate all three</button>
+<div class="motion-grid">
+  <div class="mcard mode-a"><h3>A — instant</h3><p class="sub">No transition. The fill appears and disappears the moment the pointer lands or leaves.</p><a class="demo" href="#a">RSVP on Meetup <span class="arr" aria-hidden="true">→</span></a></div>
+  <div class="mcard mode-b"><h3>B — recommended: duration-150</h3><p class="sub">Background fades in over 150ms, same speed out. The site's existing motion tier; nothing else moves.</p><a class="demo" href="#b">RSVP on Meetup <span class="arr" aria-hidden="true">→</span></a></div>
+  <div class="mcard mode-c"><h3>C — B + arrow nudge</h3><p class="sub">Same 150ms fill, plus the arrow slides 4px right over 250ms ease-out — the only candidate that moves anything.</p><a class="demo" href="#c">RSVP on Meetup <span class="arr" aria-hidden="true">→</span></a></div>
+</div>
+<p class="note" style="margin-top:16px">Answer in the same reply, e.g. <code>1B, 2B</code>. If Q1 is A, say so — "no distinction beyond the word" is a legitimate pick and ends the colour question for good.</p>
+</div>
+<script>
+// Keyboard users get the same affordance as hover via :focus-visible above; nothing else to wire.
+</script>
+</body></html>

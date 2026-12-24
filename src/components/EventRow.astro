@@ -294,8 +294,8 @@ const heading = filled(item.title) ? item.title : '';
             — THE rsvp — and the platform links ride the sentence below it. */}
         {lineExits.map((e, i) => (
           <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class={band && i === 0
-            ? 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
-            : 'min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'}>{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
+            ? 'min-h-8 inline-flex items-center gap-1 rounded-control px-1 text-label font-medium text-accent-on-ink underline decoration-accent-on-ink underline-offset-2 hover:bg-accent-strong hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition duration-150'
+            : 'min-h-8 inline-flex items-center gap-1 rounded-control px-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:bg-tint hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition duration-150'}>{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
         ))}
         {/* Round-11 §5 D4 (critique 2026-12-10, operator-routed): the demoted platforms, in a plain sentence.
             The anchors keep every byte `check:rsvp-page` judges them on (href, platform, date stamp, label,
@@ -317,7 +317,7 @@ const heading = filled(item.title) ? item.title : '';
             {demoted.map((e, i) => (
               <>
                 {i > 0 && <>{i === demoted.length - 1 ? ' and ' : ', '}</>}
-                <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
+                <a href={e.href} target="_blank" rel="noopener noreferrer" data-cta={e.cta} data-rsvp-platform={e.platform} data-rsvp-date={item.date} class="min-h-8 inline-flex items-center gap-1 rounded-control px-1 text-label font-medium text-ink underline decoration-rule underline-offset-2 hover:bg-tint hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition duration-150">{e.platform && <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + markId(e.platform)}></use></svg>}{e.label}{e.srOnly && <span class="sr-only">{e.srOnly}</span>}</a>
               </>
             ))}
             .
